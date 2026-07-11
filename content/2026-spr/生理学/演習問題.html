@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 中間 演習問題（Season順 + 図示 + Mock）</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:15px;line-height:1.65;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.55em;border-bottom:3px solid #283593;padding-bottom:.3em;}
+h2{font-size:1.25em;margin-top:1.8em;color:#283593;border-left:5px solid #283593;padding-left:.4em;}
+h3{font-size:1.05em;margin-top:1.2em;color:#555;}
+.guide{background:#e3f2fd;border:1px solid #90caf9;border-radius:6px;padding:.7em 1em;font-size:.95em;margin:1em 0;}
+.q{border:1px solid #ccc;border-radius:6px;padding:.7em 1em;margin:1em 0;background:#fafafa;}
+.qno{font-size:.85em;color:#777;margin:0 0 .3em;font-weight:600;}
+.qtxt{margin:.2em 0 .5em;font-weight:600;}
+.choices{margin:.3em 0 .3em 1.5em;padding:0;list-style:upper-alpha;}
+.choices li{margin:.15em 0;}
+details{margin-top:.5em;background:#fff;border:1px solid #ddd;border-radius:4px;padding:.5em .8em;}
+details[open]{background:#fffde7;border-color:#fdd835;}
+summary{cursor:pointer;color:#1565c0;font-weight:600;font-size:.95em;}
+.ans{font-weight:700;color:#c62828;margin:.4em 0 .2em;}
+.why{font-size:.9em;color:#555;margin:.2em 0;}
+.ref{font-size:.85em;color:#1565c0;margin:.3em 0 0;font-weight:600;}
+.q.cross{background:#fff3e0;border-color:#fb8c00;}
+.q.cross .qno{color:#e65100;}
+.q.draw{background:#ede7f6;border-color:#7e57c2;}
+.q.draw .qno{color:#4527a0;}
+.q.mock{background:#e8f5e9;border-color:#43a047;}
+.q.mock .qno{color:#2e7d32;}
+figure{margin:.5em 0;text-align:center;}
+figure svg{display:block;margin:.3em auto;}
+.cap{font-size:.85em;color:#555;}
+.section-tag{display:inline-block;font-size:.75em;background:#283593;color:#fff;border-radius:3px;padding:1px 6px;margin-left:.5em;}
+.section-tag.warm{background:#43a047;}
+.section-tag.mech{background:#fb8c00;}
+.section-tag.cross{background:#c62828;}
+</style>
+</head>
+<body>
+
+<h1>生理学 中間 演習問題</h1>
+
+<div class="guide">
+<b>使い方</b><br>
+・<b>Season 1→6 の順</b>に解く。各Season 5問（緑=ウォームアップ／橙=機構／赤=Season間接続）<br>
+・各問は <b>4択選択</b>。「答え＋解説」をクリックで開く<br>
+・解説には<b>背骨のSeason参照</b>と<b>誤答3つの理由</b>付き<br>
+・最後に <b>図示課題 4問</b>＋<b>Mock試験 20問（順序シャッフル・本番想定）</b><br>
+・Mock は<b>カンペだけで</b>解く練習として使うと効果的<br>
+</div>
+
+<!-- ============================================ -->
+<h2>Season 1 — 細胞という単位</h2>
+
+<div class="q">
+<p class="qno">Q1-1 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">セントラルドグマの正しい順序はどれか。</p>
+<ol class="choices">
+<li>タンパク質 → RNA → DNA</li>
+<li>RNA → DNA → タンパク質</li>
+<li>DNA → RNA → タンパク質</li>
+<li>DNA → タンパク質 → RNA</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：C</p>
+<p>DNA から RNA への過程が<b>転写</b>（酵素はRNAポリメラーゼ）、RNA からタンパク質が<b>翻訳</b>（コドンが指定し、tRNAが運び、リボソームが連結）。複製は DNA→DNA。</p>
+<p class="why">A：完全逆。B：DNA は途中に来ない。D：タンパク質はRNAを作らない。</p>
+<p class="ref">→ Season 1 セントラルドグマ</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q1-2 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">細胞小器官と役割の組み合わせで誤っているものはどれか。</p>
+<ol class="choices">
+<li>核 — 遺伝情報の保持</li>
+<li>ミトコンドリア — ATP の産生</li>
+<li>ゴルジ体 — DNA の複製</li>
+<li>細胞膜 — 外と内を仕切る</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：C</p>
+<p>ゴルジ体はタンパク質の合成・加工。DNAの複製は核の中で行われる。</p>
+<p class="why">A,B,D は全て正しい組み合わせ。役割の取り違えは選択頻出。</p>
+<p class="ref">→ Season 1 細胞小器官</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q1-3 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">「生命は平衡状態になることを免れている」とは何を意味するか。</p>
+<ol class="choices">
+<li>生命はエネルギーを持たない</li>
+<li>生命はエネルギーの流れの中で秩序を保つ（散逸構造）</li>
+<li>生命は完全な平衡である</li>
+<li>生命はエントロピーを持たない</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>シュレディンガーの生命観。平衡＝エントロピー最大＝崩壊。生命はエネルギーが流れ続けることでかろうじて秩序を保つ「散逸構造」（プリゴジン）。</p>
+<p class="why">A：エネルギーで動くので誤。C：平衡を「免れている」のが本質。D：エントロピーは持つが増大しないように努める。</p>
+<p class="ref">→ Season 1 散逸構造</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q1-4 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">脂質二重膜だけ（膜タンパクなし）の人工膜では、何が起こるか。</p>
+<ol class="choices">
+<li>全ての物質が自由に通過する</li>
+<li>特定の物質の選択的な輸送ができなくなる</li>
+<li>細胞膜が消失する</li>
+<li>DNA が外に漏れる</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>脂質二重膜は非極性小分子は通すが、イオン・大型極性分子は通さない。一方、「特定のイオン・物質を選んで通す」には<b>膜タンパク</b>（チャネル・トランスポーター・ポンプ）が必須。膜タンパクが無いと選択輸送ができず、結果として細胞は活動できない。</p>
+<p class="why">A：逆で、イオンや大型分子は通れない。C：脂質二重膜自体は残る。D：DNAは核内、関係ない。</p>
+<p class="ref">→ Season 1 細胞膜・膜タンパク</p>
+</details>
+</div>
+
+<div class="q cross">
+<p class="qno">Q1-5 <span class="section-tag cross">Season間接続</span></p>
+<p class="qtxt">細胞膜の「イオンを通さない／選んで通す」性質は、次のSeasonでどう活きるか。最も適切なものはどれか。</p>
+<ol class="choices">
+<li>イオンが自由に通れるおかげで栄養を取り込める</li>
+<li>イオンの内外差が「位置エネルギー」となり、膜輸送（S2）や電位（S5）の源になる</li>
+<li>イオンは細胞にとって不要なので通さない</li>
+<li>イオンが核内で DNA と結合する</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>膜が選択的に通すから、Na/Cl/Ca は細胞外に多く、K は細胞内に多い、という<b>濃度差</b>が維持される。この内外差が Season 2（膜輸送 受動・能動）、Season 5（静止電位・活動電位）の<b>出発点</b>。流れを貫くキー。</p>
+<p class="ref">→ Season 1 → Season 2・Season 5 への接続</p>
+</details>
+</div>
+
+<!-- ============================================ -->
+<h2>Season 2 — エネルギーと膜輸送</h2>
+
+<div class="q">
+<p class="qno">Q2-1 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">膜を横切る輸送3種の説明で正しい組み合わせはどれか。</p>
+<ol class="choices">
+<li>浸透＝勾配に逆らう／受動＝水だけ／能動＝エネルギー不要</li>
+<li>浸透＝水／受動＝勾配に従う（エネ不要）／能動＝勾配に逆らう（ATP要）</li>
+<li>浸透＝ATP要／受動＝水／能動＝勾配に従う</li>
+<li>受動も能動もエネルギーが必要</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>浸透＝水の移動（アクアポリン、イオン不可）。受動輸送＝勾配に従うのでエネルギー不要（物質はトランスポーター、イオンはチャネル）。能動輸送＝勾配に逆らうため<b>ATP</b>が要る（ポンプ）。</p>
+<p class="why">勾配に「逆らう」ならエネルギーが要る、「従う」ならエネルギー不要、という原則を覚えればよい。</p>
+<p class="ref">→ Season 2 膜輸送3種</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q2-2 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">ミトコンドリアの電子伝達系まで使った場合、グルコース1分子から得られるATPは約何個か。</p>
+<ol class="choices">
+<li>2 個</li>
+<li>10 個</li>
+<li>30 個</li>
+<li>100 個</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：C</p>
+<p>解糖系だけでは ATP は 2 個。クエン酸回路＋電子伝達系まで進むと NADH/FADH₂ が H⁺勾配を作って ATP 合成酵素を回転させ、合計<b>約 30 個</b>に。</p>
+<p class="why">A：解糖のみの値。B,D：覚え違い。</p>
+<p class="ref">→ Season 2 ATP収率</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q2-3 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">電子伝達系で H⁺（プロトン）が膜間腔に汲み上げられる目的として最も適切なのは。</p>
+<ol class="choices">
+<li>細胞外に老廃物として捨てるため</li>
+<li>H⁺の電気化学的勾配（プロトン駆動力）を作り、ATP 合成酵素を回転させるため</li>
+<li>DNA の塩基対を切断するため</li>
+<li>細胞膜の流動性を上げるため</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>NADH 等の電子が複合体を経由する各段で H⁺を膜間腔へ汲み上げる→ ΔV＋ΔpH のプロトン駆動力 → ATP 合成酵素（F₁Fₒ）の Fₒ が H⁺で回転 → F₁ の β サブユニットが ADP をリン酸化して ATP を作る。</p>
+<p class="why">A：細胞外ではない。C,D：無関係。</p>
+<p class="ref">→ Season 2 電子伝達系・ATP合成酵素</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q2-4 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">クエン酸回路を 1 周すると、アセチル CoA 1 分子からの産物として正しいのはどれか。</p>
+<ol class="choices">
+<li>NADH × 1、FADH₂ × 3、ATP × 2</li>
+<li>NADH × 3、FADH₂ × 1、GTP × 1、CO₂ × 2</li>
+<li>NADH × 2、FADH₂ × 2、CO₂ × 4</li>
+<li>ATP × 30 が直接作られる</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>アセチルCoA（2C）＋オキサロ酢酸（4C）→ クエン酸（6C）→ 1周で <b>NADH ×3・FADH₂ ×1・GTP ×1・CO₂ ×2</b>。NADH/FADH₂ は電子伝達系でATPを大量に作る原料になる。</p>
+<p class="why">D：30個は最終収率（解糖＋電子伝達系まで）であって、クエン酸回路で直接作られる ATP（GTP）は1個。</p>
+<p class="ref">→ Season 2 クエン酸回路</p>
+</details>
+</div>
+
+<div class="q cross">
+<p class="qno">Q2-5 <span class="section-tag cross">Season間接続</span></p>
+<p class="qtxt">Season 2 で得た ATP は、次の Season 3 で何を動かす燃料になるか。</p>
+<ol class="choices">
+<li>核内の DNA 複製</li>
+<li>細胞骨格上を移動するモータータンパクや、筋収縮のミオシン</li>
+<li>細胞膜の脂質合成</li>
+<li>体温の維持のためだけに使われる</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>ATP の主な使い道の1つが「機械的な動き」。Season 3 で詳しく見るが、モータータンパク（ミオシン・キネシン・ダイニン）は ATP を使って細胞骨格上を移動し、筋収縮のクロスブリッジサイクルでも ATP が使われる。</p>
+<p class="ref">→ Season 2 → Season 3</p>
+</details>
+</div>
+
+<!-- ============================================ -->
+<h2>Season 3 — 動く細胞</h2>
+
+<div class="q">
+<p class="qno">Q3-1 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">モータータンパクと細胞骨格の対応で正しいのはどれか。</p>
+<ol class="choices">
+<li>ミオシン↔微小管／キネシン↔アクチン</li>
+<li>ミオシン↔アクチン／キネシン・ダイニン↔微小管</li>
+<li>すべてのモーターはアクチン上で働く</li>
+<li>ダイニンはアクチン上を +端へ動く</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>ミオシンはアクチン上（II型=筋収縮、V型=小胞輸送）。キネシンは微小管 <b>+端へ</b>、ダイニンは微小管 <b>−端へ</b>。繊毛・鞭毛はダイニンによる微小管の滑り運動。</p>
+<p class="why">A：逆。C：微小管系もある。D：ダイニンは微小管で、向きも逆。</p>
+<p class="ref">→ Season 3 モーター対応</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q3-2 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">細胞骨格 3 種とエネルギー源・挙動の対応で正しいのはどれか。</p>
+<ol class="choices">
+<li>アクチン＝GTP・動的不安定性／微小管＝ATP・トレッドミル</li>
+<li>アクチン＝ATP・トレッドミル／微小管＝GTP・動的不安定性</li>
+<li>中間径フィラメントは ATP を使って運動する</li>
+<li>3 種類ともすべて GTP を使う</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>アクチン＝<b>ATP</b>・+端伸長/−端縮小（トレッドミル）。微小管＝<b>GTP</b>・両端で重合脱重合（動的不安定性／カタストロフ）。中間径フィラメントは運動しない（引張支持）。</p>
+<p class="why">混同しやすいので注意。GTP/ATP の取り違えは典型的ひっかけ。</p>
+<p class="ref">→ Season 3 細胞骨格 3 種</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q3-3 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">筋収縮のクロスブリッジサイクルで「力発生」が起こる段階はどれか。</p>
+<ol class="choices">
+<li>ミオシンとアクチンが強結合する瞬間</li>
+<li>ATP がミオシン頭部に結合してアクチンから離れる時</li>
+<li>ATP→ADP+Pi の加水分解でミオシン頭部が起き上がる時</li>
+<li>ADP が放出されて頭部が首振り運動する時</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：D</p>
+<p>サイクル：①強結合（ヌクレオチド無）→②ATP結合で離れる→③ATP→ADP+Pi 加水分解で頭部「起き上がる」（弱結合状態）→④<b>ADP 放出で首振り＝力発生</b>→①…</p>
+<p class="why">力発生は ADP 放出時。①は結合した状態、②は離れる、③は準備段階。</p>
+<p class="ref">→ Season 3 クロスブリッジサイクル</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q3-4 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">筋収縮における Ca²⁺ の役割として最も適切なのは。</p>
+<ol class="choices">
+<li>ミオシン頭部に直接結合して力を発生させる</li>
+<li>アクチンを分解する</li>
+<li>トロポニン複合体に結合し、トロポミオシンをずらしてミオシン結合部位を露出させる</li>
+<li>ATP を合成する</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：C</p>
+<p>静止時はトロポニン・トロポミオシンがアクチン上のミオシン結合部位を塞いでいる。Ca²⁺ がトロポニンに結合 → 構造変化 → トロポミオシンがずれる → ミオシン結合部位が露出 → ミオシンが結合できるようになり収縮開始。</p>
+<p class="why">A：直接結合ではない。B,D：無関係。</p>
+<p class="ref">→ Season 3 Ca²⁺の役割</p>
+</details>
+</div>
+
+<div class="q cross">
+<p class="qno">Q3-5 <span class="section-tag cross">Season間接続</span></p>
+<p class="qtxt">筋収縮のトリガーとなる Ca²⁺ は、次の Season 4 でも重要な役割を果たす。Season 4 で Ca²⁺ が放出される経路はどれか。</p>
+<ol class="choices">
+<li>Gs 経路でアデニル酸シクラーゼから直接放出される</li>
+<li>Gq 経路で IP₃ が小胞体の Ca²⁺ チャネルを開き、Ca²⁺ が放出される</li>
+<li>Gi 経路で cAMP が増えて Ca²⁺ が放出される</li>
+<li>細胞内受容体が Ca²⁺ を作り出す</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>GPCR の Gq 経路：受容体→Gq→ホスホリパーゼC→IP₃＋DAG→IP₃ が小胞体の Ca²⁺ チャネルを開く→Ca²⁺ 放出。この Ca²⁺ が Season 3 の筋収縮や Season 6 の LTP でも主役になる<b>共通言語</b>。</p>
+<p class="ref">→ Season 3 → Season 4（Ca²⁺ シグナル）</p>
+</details>
+</div>
+
+<!-- ============================================ -->
+<h2>Season 4 — 細胞内シグナル</h2>
+
+<div class="q">
+<p class="qno">Q4-1 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">膜表面受容体 3 型と応答時間の対応で正しいのはどれか。</p>
+<ol class="choices">
+<li>GPCR＝ミリ秒／イオンチャネル型＝分〜時間／酵素共役型＝秒〜分</li>
+<li>GPCR＝秒〜分／イオンチャネル型＝ミリ秒／酵素共役型＝分〜時間</li>
+<li>3 型ともすべてミリ秒で応答する</li>
+<li>イオンチャネル型は分〜時間と最も遅い</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>イオンチャネル型は<b>最速のミリ秒</b>（リガンドが結合すると即孔が開く）、GPCR は秒〜分（Gタンパクと下流経路を介するため）、酵素共役型は分〜時間（リン酸化カスケード＋遺伝子発現）。</p>
+<p class="ref">→ Season 4 受容体 3 型と速さ</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q4-2 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">Gタンパク経路 3 種と二次メッセンジャーの対応で正しいのはどれか。</p>
+<ol class="choices">
+<li>Gs→cAMP 減／Gi→cAMP 増／Gq→DAG＋IP₃</li>
+<li>Gs→cAMP 増／Gi→cAMP 減／Gq→DAG＋IP₃（Ca²⁺放出）</li>
+<li>3 種ともすべて cAMP を増やす</li>
+<li>Gq は Na⁺ チャネルを開く</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>Gs→アデニル酸シクラーゼ↑→cAMP 増→PKA。Gi→cAMP 減。Gq→ホスホリパーゼC→DAG＋IP₃→IP₃ が小胞体から Ca²⁺ 放出。</p>
+<p class="why">Gs と Gi の取り違えは典型誤答。</p>
+<p class="ref">→ Season 4 Gタンパク経路</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q4-3 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">疎水性シグナル分子（ステロイドホルモンなど）の受容体はどこにあり、どう働くか。</p>
+<ol class="choices">
+<li>膜表面に受容体があり、ms オーダーで応答する</li>
+<li>細胞内に受容体があり、結合後に核へ移行して転写を調節する（遅・長期）</li>
+<li>細胞外液中に受容体が浮遊している</li>
+<li>ミトコンドリア内膜で ATP を作る</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>疎水性分子は脂質二重膜を<b>通れる</b>ので、受容体は<b>細胞内</b>に。リガンドが結合した受容体は核へ移行し、DNA に結合（Zn²⁺ ジンクフィンガー）して転写を調節する。遺伝子発現を伴うので遅いが長期的。</p>
+<p class="why">A：親水性シグナルの話。C,D：無関係。</p>
+<p class="ref">→ Season 4 疎水性 vs 親水性</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q4-4 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">GPCR にリガンドが結合した後、G タンパク質が結合できるようになる理由として正しいのは。</p>
+<ol class="choices">
+<li>ATP が加水分解されてエネルギーが得られるから</li>
+<li>GPCR が構造変化を起こし、G タンパク質との相互作用部位ができるから</li>
+<li>リガンドが G タンパク質と直接結合するから</li>
+<li>GPCR がイオンを直接通すから</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>「情報伝達の本質＝タンパク質の構造変化」。リガンドが GPCR の細胞外側に結合 → 受容体全体の立体構造が変わる → 細胞質側に G タンパクが結合できる相互作用部位が露出 → G タンパクの α サブユニットが GDP→GTP に変わって活性化。</p>
+<p class="ref">→ Season 4 GPCR の仕組み</p>
+</details>
+</div>
+
+<div class="q cross">
+<p class="qno">Q4-5 <span class="section-tag cross">Season間接続</span></p>
+<p class="qtxt">Season 4 で見た「イオンチャネル型受容体（最速 ms）」は、次の Season 5・6 ではどこで活躍するか。</p>
+<ol class="choices">
+<li>細胞内受容体として核内で転写を調節する</li>
+<li>シナプス後膜でリガンド（神経伝達物質）の結合を受け、イオン流入で電位変化を作る</li>
+<li>ミトコンドリア内膜で H⁺ を汲み上げる</li>
+<li>核膜孔として働く</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>Season 6 のシナプス伝達 4 ステップで、後膜の<b>リガンド依存イオンチャネル（=Season 4 のイオンチャネル型受容体）</b>に神経伝達物質が結合し、Na⁺/Ca²⁺/Cl⁻ が流入して EPSP/IPSP を作る。ニコチン性ACh受容体・NMDA・AMPA・GABA_A 等が代表例。</p>
+<p class="ref">→ Season 4 → Season 6</p>
+</details>
+</div>
+
+<!-- ============================================ -->
+<h2>Season 5 — 電位の旅</h2>
+
+<div class="q">
+<p class="qno">Q5-1 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">神経細胞を電気回路として表したとき、各要素の対応で正しいのはどれか。</p>
+<ol class="choices">
+<li>脂質二重膜＝抵抗／イオンチャネル＝コンデンサ</li>
+<li>脂質二重膜＝コンデンサ／イオンチャネル＝抵抗／濃度勾配＝電池</li>
+<li>3 要素ともすべて抵抗</li>
+<li>脂質二重膜＝電池／チャネル＝発電機</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>脂質膜は電荷を貯める→<b>コンデンサ C_M</b>。チャネルはイオン（電流）を流す→<b>抵抗 g_K</b>。濃度勾配は起電力→<b>電池 E_K</b>。並列に繋いだ等価回路で受動応答 V(t)=Vmax(1−e^(−t/RC)) を導出できる。</p>
+<p class="ref">→ Season 5 等価電気回路</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q5-2 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">授業で示された典型的な静止膜電位の値はどれか。また、K⁺ 単独で Nernst 式から計算した値は。</p>
+<ol class="choices">
+<li>実測 +65 mV／Nernst +83 mV</li>
+<li>実測 0 mV／Nernst 0 mV</li>
+<li>実測 −65 mV／Nernst −83 mV</li>
+<li>実測 −200 mV／Nernst +20 mV</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：C</p>
+<p>Nernst 式 \( V=62\log_{10}(C_o/C_i) \) で K⁺（外5mM, 内110mM）を計算すると約 −83 mV。実測の静止電位は −65 mV（Na⁺も少し漏れるため Nernst より少し正側に振れる）。</p>
+<p class="ref">→ Season 5 静止膜電位・Nernst式</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q5-3 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">活動電位の脱分極相と再分極相のチャネル開閉の順序として正しいのはどれか。</p>
+<ol class="choices">
+<li>K⁺ チャネルが先に開き、その後 Na⁺ チャネルが開く</li>
+<li>Na⁺ と K⁺ が完全に同時に開く</li>
+<li>Na⁺ チャネルが先に開いて脱分極、その後遅れて K⁺ チャネルが開いて再分極</li>
+<li>Na⁺ チャネルのみ開く</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：C</p>
+<p>閾値を超える → <b>電位依存性 Na⁺ チャネルが速く開く</b>（正のフィードバックで脱分極が一気に進み +40 mV へ） → Na⁺ チャネル不活性化 → <b>遅れて電位依存性 K⁺ チャネルが開く</b> → K⁺ が外へ流出して再分極。「Na先・K後」が合言葉。</p>
+<p class="ref">→ Season 5 活動電位サイクル</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q5-4 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">活動電位が「全か無かの法則」「減衰せず伝導」「一方向にしか伝わらない」性質を持つ理由として誤っているものはどれか。</p>
+<ol class="choices">
+<li>閾値を超えた瞬間に正のフィードバックで一気に立ち上がるため、大きさは刺激強度に依らず一定</li>
+<li>軸索上で次々と隣のチャネルを開くため、距離で弱まらない</li>
+<li>不活性化した Na⁺ チャネルがしばらく開けない不応期があるため、後ろへ戻れない</li>
+<li>活動電位は刺激の大きさに比例した振幅で減衰しながら伝わる</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：D（誤っているもの）</p>
+<p>D が誤り。活動電位は<b>全か無か</b>＝刺激強度に比例しない・一定振幅。減衰もしない。A,B,C が活動電位の3つの性質を正しく説明している。</p>
+<p class="ref">→ Season 5 活動電位の性質</p>
+</details>
+</div>
+
+<div class="q cross">
+<p class="qno">Q5-5 <span class="section-tag cross">Season間接続</span></p>
+<p class="qtxt">活動電位が軸索終末に到達したとき、次の Season 6 で最初に起こることは何か。</p>
+<ol class="choices">
+<li>電位依存性 K⁺ チャネルが開いて K⁺ が流入する</li>
+<li>電位依存性 Ca²⁺ チャネルが開いて Ca²⁺ が細胞内に流入する</li>
+<li>核内で DNA 転写が始まる</li>
+<li>ミトコンドリアが ATP 産生を停止する</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>シナプス伝達 4 ステップの①。軸索終末で電位依存性 Ca²⁺ チャネルが開く → 細胞内に Ca²⁺ 流入 → シナプス小胞と膜の融合（Rab/SNARE）→ 神経伝達物質放出（②）→ 後膜の受容体結合（③）→ イオン流入（④）。電気→化学→電気変換の出発点が Ca²⁺。</p>
+<p class="ref">→ Season 5 → Season 6（シナプス伝達 4 ステップ）</p>
+</details>
+</div>
+
+<!-- ============================================ -->
+<h2>Season 6 — シナプスと記憶</h2>
+
+<div class="q">
+<p class="qno">Q6-1 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">GABA_A 受容体と GABA_B 受容体の説明で正しい組み合わせはどれか。</p>
+<ol class="choices">
+<li>GABA_A＝GPCR／GABA_B＝Cl⁻チャネル</li>
+<li>GABA_A＝Cl⁻チャネル（イオンチャネル型）／GABA_B＝GPCR</li>
+<li>どちらも Na⁺ チャネル型</li>
+<li>どちらも GPCR で、cAMP を増やす</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p><b>GABA_A＝Cl⁻ を通すイオンチャネル型（速い・ms）</b>、<b>GABA_B＝GPCR（遅い）</b>。両者の取り違えは典型誤答。GABA_A 異常はてんかん・自閉症と関連。</p>
+<p class="ref">→ Season 6 GABA_A vs GABA_B</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q6-2 <span class="section-tag warm">ウォームアップ</span></p>
+<p class="qtxt">興奮性シナプスと抑制性シナプスの伝達物質・イオンの対応で正しいのはどれか。</p>
+<ol class="choices">
+<li>興奮性＝Cl⁻流入／抑制性＝Na⁺流入</li>
+<li>興奮性＝Na⁺・Ca²⁺流入／抑制性＝Cl⁻流入</li>
+<li>どちらも K⁺ のみ流入</li>
+<li>興奮性は伝達物質を放出しない</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>興奮性（脱分極）：グルタミン酸→AMPA/NMDA、ACh→ニコチン性ACh受容体 → Na⁺（NMDAは Ca²⁺ も）流入。抑制性（過分極）：GABA→GABA_A、グリシン→グリシン受容体 → Cl⁻ 流入。</p>
+<p class="ref">→ Season 6 興奮性 vs 抑制性</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q6-3 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">シナプス伝達 4 ステップの正しい順序はどれか。</p>
+<ol class="choices">
+<li>受容体結合 → Ca²⁺ チャネル開 → 伝達物質放出 → イオン流入</li>
+<li>伝達物質放出 → Ca²⁺ チャネル開 → 受容体結合 → イオン流入</li>
+<li>Ca²⁺ チャネル開 → 伝達物質放出 → 受容体結合 → イオン流入</li>
+<li>イオン流入 → 受容体結合 → 伝達物質放出 → Ca²⁺ チャネル開</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：C</p>
+<p>①活動電位が軸索終末に到達 → 電位依存性 Ca²⁺ チャネル開 → ②小胞から神経伝達物質放出（エキソサイトーシス）→ ③後膜のリガンド依存イオンチャネル（受容体）に結合 → ④特定イオン流入で EPSP/IPSP。電気→化学→電気の変換。</p>
+<p class="ref">→ Season 6 シナプス伝達 4 ステップ</p>
+</details>
+</div>
+
+<div class="q">
+<p class="qno">Q6-4 <span class="section-tag mech">機構</span></p>
+<p class="qtxt">LTP（長期増強）でシナプス後膜に起こる変化として正しいのは。</p>
+<ol class="choices">
+<li>Na⁺ チャネルが完全に消失する</li>
+<li>AMPA 受容体が増加し、スパインが拡大する</li>
+<li>AMPA 受容体が減少し、スパインが縮小する</li>
+<li>Cl⁻ 流入が増える</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：B</p>
+<p>LTP＝シナプス伝達効率が長期間（1時間以上）増強される現象。後膜では AMPA 受容体が増え、樹状突起のスパインが拡大する。海馬で起き、陳述的記憶の基盤。<br>逆の LTD は AMPA 減・スパイン縮小（小脳で起き、手続き記憶）。</p>
+<p class="ref">→ Season 6 LTP/LTD</p>
+</details>
+</div>
+
+<div class="q cross">
+<p class="qno">Q6-6 <span class="section-tag cross">全Season統合</span></p>
+<p class="qtxt">Ca²⁺ は全 Season を通して登場した。Ca²⁺ の役割として誤っているものはどれか。</p>
+<ol class="choices">
+<li>Season 3：トロポニンに結合し、筋収縮の引き金となる</li>
+<li>Season 4：Gq 経路で IP₃ が小胞体から Ca²⁺ を放出させる（細胞内シグナルとして）</li>
+<li>Season 6：軸索終末で電位依存性 Ca²⁺ チャネルが開き、神経伝達物質放出のトリガーとなる</li>
+<li>Season 2：解糖系で直接 Ca²⁺ から ATP が合成される</li>
+</ol>
+<details><summary>答え＋解説</summary>
+<p class="ans">正解：D（誤っているもの）</p>
+<p>D は誤り。Ca²⁺ から ATP は作られない。ATP はミトコンドリアで作られる。<br>A,B,C は Ca²⁺ の重要な役割。Ca²⁺ は<b>細胞内の共通シグナル言語</b>として、運動・シグナル・記憶を貫く。背骨を語る上での主役。</p>
+<p class="ref">→ 背骨全体（Season 3・4・6 共通）</p>
+</details>
+</div>
+
+<!-- ============================================ -->
+<h2>図示課題 4問</h2>
+
+<p>各回の「本日の課題」がそのまま試験で 1 問以上出ると予想される。<b>まず自分で描いてから</b>、解答例を見て答え合わせ。</p>
+
+<div class="q draw">
+<p class="qno">図示Q1（第3回課題）</p>
+<p class="qtxt">筋肉（サルコメア）の模式図を描きなさい。要素：Z盤2本／ミオシンフィラメント（太線・中央）／アクチンフィラメント（細線・Z盤に付く）／アクチンが動く方向の矢印。</p>
+<details><summary>解答例を見る</summary>
+<figure>
+<svg width="240" height="104" viewBox="0 0 240 104">
+<line x1="20" y1="8" x2="20" y2="94" stroke="#000" stroke-width="3"/><line x1="220" y1="8" x2="220" y2="94" stroke="#000" stroke-width="3"/>
+<text x="10" y="103" font-size="9">Z盤</text><text x="210" y="103" font-size="9">Z盤</text>
+<g stroke="#000" stroke-width="1.2">
+<line x1="20" y1="28" x2="108" y2="28"/><line x1="20" y1="52" x2="108" y2="52"/><line x1="20" y1="76" x2="108" y2="76"/>
+<line x1="220" y1="28" x2="132" y2="28"/><line x1="220" y1="52" x2="132" y2="52"/><line x1="220" y1="76" x2="132" y2="76"/>
+</g>
+<g stroke="#000" stroke-width="4.5">
+<line x1="78" y1="28" x2="162" y2="28"/><line x1="78" y1="52" x2="162" y2="52"/><line x1="78" y1="76" x2="162" y2="76"/>
+</g>
+<text x="34" y="20" font-size="8">細=アクチン</text><text x="92" y="94" font-size="8">太=ミオシン</text>
+<line x1="58" y1="88" x2="92" y2="88" stroke="#000" stroke-width="1.2" marker-end="url(#mD1)"/>
+<line x1="182" y1="88" x2="148" y2="88" stroke="#000" stroke-width="1.2" marker-end="url(#mD1)"/>
+<defs><marker id="mD1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z"/></marker></defs>
+</svg>
+</figure>
+<p>解説：Z盤の間に太線のミオシンと細線のアクチンが交互に並ぶ。Ca²⁺ がトロポニンに結合してミオシン結合部位が露出すると、ミオシンがアクチンを中央方向に引っ張る（フィラメント自体は縮まない）。これが「滑り説」。</p>
+<p class="ref">→ Season 3 筋収縮</p>
+</details>
+</div>
+
+<div class="q draw">
+<p class="qno">図示Q2（第4回課題）</p>
+<p class="qtxt">グルタミン酸の結合により開口する Ca²⁺ チャネルの様子を、模式図で描きなさい。記号：グルタミン酸＝●／Ca²⁺ チャネル／Ca²⁺ の流れ＝太矢印。細胞外と細胞内を区別すること。</p>
+<details><summary>解答例を見る</summary>
+<figure>
+<svg width="220" height="92" viewBox="0 0 220 92">
+<line x1="8" y1="36" x2="212" y2="36" stroke="#000"/><line x1="8" y1="50" x2="212" y2="50" stroke="#000"/>
+<text x="10" y="17" font-size="9">細胞外 (Ca²⁺多)</text><text x="10" y="83" font-size="9">細胞内</text>
+<path d="M98,31 L94,55 M126,31 L130,55" stroke="#000" stroke-width="2.5" fill="none"/>
+<text x="136" y="46" font-size="9">Ca²⁺チャネル</text>
+<circle cx="112" cy="25" r="4.5" fill="#000"/><text x="120" y="23" font-size="9">●グルタミン酸</text>
+<line x1="112" y1="31" x2="112" y2="78" stroke="#000" stroke-width="3.5" marker-end="url(#mD2)"/>
+<text x="116" y="72" font-size="9">Ca²⁺</text>
+<defs><marker id="mD2" markerWidth="9" markerHeight="9" refX="4" refY="7" orient="auto"><path d="M0,0 L8,0 L4,8 Z"/></marker></defs>
+</svg>
+</figure>
+<p>解説：グルタミン酸（●）が受容体（イオンチャネル型）に結合 → チャネル開口 → 細胞外に多い Ca²⁺ が電気化学的勾配に従って細胞内へ流入。応答はミリ秒の最速。図の横に「結合→開口→Ca²⁺ 流入（勾配に従う）」と添えると満点。</p>
+<p class="ref">→ Season 4 イオンチャネル型受容体</p>
+</details>
+</div>
+
+<div class="q draw">
+<p class="qno">図示Q3（第5回課題）</p>
+<p class="qtxt">神経細胞の等価電気回路を図示しなさい。記号：電池／コンデンサ／抵抗。各要素が何に対応するか（脂質膜・チャネル・濃度勾配）も書き加えること。</p>
+<details><summary>解答例を見る</summary>
+<figure>
+<svg width="200" height="88" viewBox="0 0 200 88">
+<rect x="38" y="12" width="124" height="62" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M38,30 L38,36 L31,39 L45,43 L31,47 L45,51 L38,54 L38,60" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="4" y="44" font-size="9">抵抗 gK</text>
+<line x1="32" y1="66" x2="44" y2="66" stroke="#000" stroke-width="1.2"/><line x1="35" y1="70" x2="41" y2="70" stroke="#000" stroke-width="2.5"/>
+<text x="4" y="72" font-size="9">電池 EK</text>
+<line x1="155" y1="38" x2="169" y2="38" stroke="#000" stroke-width="2"/><line x1="155" y1="44" x2="169" y2="44" stroke="#000" stroke-width="2"/>
+<text x="172" y="44" font-size="9">Cₘ</text>
+<line x1="162" y1="12" x2="162" y2="38" stroke="#000" stroke-width="1.2"/><line x1="162" y1="44" x2="162" y2="74" stroke="#000" stroke-width="1.2"/>
+</svg>
+</figure>
+<p>解説：脂質二重膜＝コンデンサ Cₘ／イオンチャネル＝抵抗 g_K／濃度勾配＝電池 E_K。これら3つを並列に並べる。電流を流したときの応答は V(t)=Vmax(1−e^(−t/RC)) で、RC 回路の充電そのもの。kosei の回路理論の知識でそのまま描ける。</p>
+<p class="ref">→ Season 5 等価電気回路</p>
+</details>
+</div>
+
+<div class="q draw">
+<p class="qno">図示Q4（第6回課題）</p>
+<p class="qtxt">シナプスの構造を模式図で描きなさい。必須要素：軸索終末／シナプス小胞／シナプス間隙／神経伝達物質／神経伝達物質受容体／シナプス後膜。</p>
+<details><summary>解答例を見る</summary>
+<figure>
+<svg width="220" height="116" viewBox="0 0 220 116">
+<path d="M36,6 Q110,2 184,6 L184,42 Q110,50 36,42 Z" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="70" y="20" font-size="9">軸索終末</text>
+<circle cx="84" cy="33" r="5" fill="none" stroke="#000"/><circle cx="110" cy="36" r="5" fill="none" stroke="#000"/><circle cx="136" cy="33" r="5" fill="none" stroke="#000"/>
+<text x="142" y="32" font-size="9">小胞</text>
+<text x="2" y="60" font-size="9">間隙</text><line x1="36" y1="56" x2="184" y2="56" stroke="#999" stroke-dasharray="3,3"/>
+<circle cx="108" cy="49" r="2.3" fill="#000"/><circle cx="114" cy="52" r="2.3" fill="#000"/><circle cx="102" cy="52" r="2.3" fill="#000"/>
+<text x="120" y="50" font-size="9">伝達物質</text>
+<rect x="36" y="62" width="148" height="13" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M100,62 L97,75 M120,62 L123,75" stroke="#000" stroke-width="2.2" fill="none"/>
+<text x="126" y="71" font-size="9">受容体</text>
+<text x="38" y="88" font-size="9">シナプス後膜</text>
+</svg>
+</figure>
+<p>解説：軸索終末（上）に小胞 → 間隙 200〜300nm → 後膜に受容体。図の脇に「①Ca²⁺チャネル開→②伝達物質放出→③受容体結合→④イオン流入」と4ステップを書き添えると完璧。電気→化学→電気の変換装置。</p>
+<p class="ref">→ Season 6 シナプス伝達</p>
+</details>
+</div>
+
+<!-- ============================================ -->
+<h2>Mock 試験（20問・Season順シャッフル）</h2>
+
+<div class="guide">
+<b>本番想定モード</b>：50 分以内、<b>カンペだけ</b>を見ながら解く。全部解いてから採点。<br>
+出題範囲：Season 1〜6 ランダム。試験本番の感覚を掴むために。
+</div>
+
+<div class="q mock">
+<p class="qno">M1</p>
+<p class="qtxt">活動電位中の Na⁺ チャネルと K⁺ チャネルの開口タイミングとして正しいのは。</p>
+<ol class="choices">
+<li>K⁺ チャネル → Na⁺ チャネルの順で開く</li>
+<li>両者は完全に同時に開く</li>
+<li>Na⁺ チャネルが先に開き、その後 K⁺ チャネルが遅れて開く</li>
+<li>Na⁺ チャネルのみ開く</li>
+</ol>
+<details><summary>答え</summary><p class="ans">C</p><p class="ref">Season 5</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M2</p>
+<p class="qtxt">アクチンフィラメントの「トレッドミル現象」とは何か。</p>
+<ol class="choices">
+<li>フィラメントが完全に分解される現象</li>
+<li>プラス端で伸長し、マイナス端で縮小する現象</li>
+<li>細胞外へ分泌される現象</li>
+<li>DNA と結合する現象</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B</p><p class="ref">Season 3</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M3</p>
+<p class="qtxt">疎水性シグナル分子の受容体として代表的なものは。</p>
+<ol class="choices">
+<li>細胞内受容体</li>
+<li>イオンチャネル</li>
+<li>GPCR のみ</li>
+<li>リボソーム</li>
+</ol>
+<details><summary>答え</summary><p class="ans">A</p><p class="ref">Season 4</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M4</p>
+<p class="qtxt">細胞膜の主な機能として誤っているものはどれか。</p>
+<ol class="choices">
+<li>情報を受け取る</li>
+<li>栄養の取り込み</li>
+<li>老廃物の排出</li>
+<li>DNA の複製</li>
+</ol>
+<details><summary>答え</summary><p class="ans">D（誤の特定）</p><p class="ref">Season 1</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M5</p>
+<p class="qtxt">活動電位が神経終末に到達した際、神経伝達物質放出の引き金となるのは。</p>
+<ol class="choices">
+<li>電位依存性 Cl⁻ チャネル開口</li>
+<li>電位依存性 Ca²⁺ チャネル開口</li>
+<li>K⁺ チャネル閉鎖</li>
+<li>DNA 転写開始</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B</p><p class="ref">Season 6</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M6</p>
+<p class="qtxt">細胞内受容体の DNA 結合モチーフに結合するイオンは何か。</p>
+<ol class="choices">
+<li>Ca²⁺</li>
+<li>Mg²⁺</li>
+<li>Zn²⁺</li>
+<li>Fe²⁺</li>
+</ol>
+<details><summary>答え</summary><p class="ans">C</p><p class="ref">Season 4</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M7</p>
+<p class="qtxt">ミトコンドリアの内膜の特徴として正しいものは。</p>
+<ol class="choices">
+<li>平坦で構造がない</li>
+<li>外膜より厚いだけ</li>
+<li>ひだ状（クリステ）構造を持つ</li>
+<li>DNA のみで構成される</li>
+</ol>
+<details><summary>答え</summary><p class="ans">C</p><p class="ref">Season 2</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M8</p>
+<p class="qtxt">興奮性細胞の例として適切でないものはどれか。</p>
+<ol class="choices">
+<li>ニューロン</li>
+<li>内耳の有毛細胞</li>
+<li>骨格筋細胞</li>
+<li>赤血球</li>
+</ol>
+<details><summary>答え</summary><p class="ans">D</p><p class="ref">Season 5</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M9</p>
+<p class="qtxt">LTP が記憶・学習の基盤と考えられる理由として最も適切なのは。</p>
+<ol class="choices">
+<li>一度起きると DNA が消失するため</li>
+<li>神経細胞数が急増するため</li>
+<li>活動電位が消失するため</li>
+<li>神経細胞間の結合強度が変化するため</li>
+</ol>
+<details><summary>答え</summary><p class="ans">D</p><p class="ref">Season 6</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M10</p>
+<p class="qtxt">10⁻⁹〜10⁻¹¹ M という低濃度のリガンドでも作用するのはどれか。</p>
+<ol class="choices">
+<li>イオンチャネル型受容体</li>
+<li>酵素共役型受容体</li>
+<li>GPCR</li>
+<li>細胞内受容体</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B</p><p class="ref">Season 4</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M11</p>
+<p class="qtxt">細胞骨格を構成する3種類の要素として正しい組み合わせはどれか。</p>
+<ol class="choices">
+<li>アクチン、DNA、RNA</li>
+<li>アクチンフィラメント、微小管、中間径フィラメント</li>
+<li>ミトコンドリア、リボソーム、ゴルジ体</li>
+<li>微小管、リソソーム、核膜</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B</p><p class="ref">Season 3</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M12</p>
+<p class="qtxt">GABA_B 受容体について正しいものは。</p>
+<ol class="choices">
+<li>イオンチャネル型受容体</li>
+<li>電位依存性チャネル</li>
+<li>GPCR に分類される</li>
+<li>Na⁺ のみ透過する</li>
+</ol>
+<details><summary>答え</summary><p class="ans">C</p><p class="ref">Season 6</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M13</p>
+<p class="qtxt">神経細胞内の膜電位を測定する際に用いられる方法として正しいのは。</p>
+<ol class="choices">
+<li>細胞外に電極 1 本だけ置く</li>
+<li>細胞内に微小電極を刺入し、不関電極との電位差を計測する</li>
+<li>DNA 染色を行い蛍光を測定する</li>
+<li>光のみで直接測定する</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B</p><p class="ref">Season 5</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M14</p>
+<p class="qtxt">純粋な脂質二重膜を自由に通過しやすい物質はどれか。</p>
+<ol class="choices">
+<li>イオン</li>
+<li>大型極性分子</li>
+<li>非極性小分子</li>
+<li>タンパク質</li>
+</ol>
+<details><summary>答え</summary><p class="ans">C</p><p class="ref">Season 1</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M15</p>
+<p class="qtxt">繊毛や鞭毛の屈曲運動の原因として正しいものは。</p>
+<ol class="choices">
+<li>アクチンの分解</li>
+<li>微小管同士の滑り運動（ダイニンによる）</li>
+<li>DNA の伸長</li>
+<li>中間径フィラメントの収縮</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B</p><p class="ref">Season 3</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M16</p>
+<p class="qtxt">GPCR に結合する G タンパク質の特徴として誤っているものは。</p>
+<ol class="choices">
+<li>α、β、γ から成る3量体である</li>
+<li>ATP と結合する</li>
+<li>活性化されると cAMP の産生を促進することができるものがある</li>
+<li>活性化されると cAMP の産生を抑制することができるものがある</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B（GTP/GDPと結合する）</p><p class="ref">Season 4</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M17</p>
+<p class="qtxt">活動電位が発生し始める（急速な脱分極）段階で最初に起こるのは。</p>
+<ol class="choices">
+<li>電位依存性 K⁺ チャネルが開き、K⁺ が流入する</li>
+<li>電位依存性 Na⁺ チャネルが開き、Na⁺ が流入する</li>
+<li>Na⁺ チャネルと K⁺ チャネルが同時に完全開口する</li>
+<li>K⁺ チャネルが閉じ、膜電位が 0 mV で固定される</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B</p><p class="ref">Season 5</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M18</p>
+<p class="qtxt">NMDA 受容体の特徴として最も適切なものは。</p>
+<ol class="choices">
+<li>Cl⁻ のみ透過する</li>
+<li>Na⁺ や Ca²⁺ を透過する</li>
+<li>GABA によって活性化される</li>
+<li>5 つのサブユニットのみからなる</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B</p><p class="ref">Season 6</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M19</p>
+<p class="qtxt">機械と生物のシステムデザインの最も大きな違いはどれか。</p>
+<ol class="choices">
+<li>材料の違いのみ</li>
+<li>構造維持にエネルギーを必要とするか、また発熱を許容できるか</li>
+<li>大きさの違い</li>
+<li>色の違い</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B</p><p class="ref">Season 1</p></details>
+</div>
+
+<div class="q mock">
+<p class="qno">M20</p>
+<p class="qtxt">筋収縮における Ca²⁺ の役割として正しいものは。</p>
+<ol class="choices">
+<li>コフィリンに結合し、アクチンの分解を促進する</li>
+<li>トロポニン複合体に結合し、アクチンのミオシン結合部位を露出する</li>
+<li>DNA ポリメラーゼに結合し、DNA を合成する</li>
+<li>微小管の重合を促進する</li>
+</ol>
+<details><summary>答え</summary><p class="ans">B</p><p class="ref">Season 3</p></details>
+</div>
+
+<div class="guide" style="background:#fff3e0;border-color:#fb8c00">
+<b>採点と振り返り</b><br>
+Mock 20問のうち <b>17問以上正解（85%）</b>なら本番でもおそらく合格圏。<br>
+間違えた問題は <b>必ず該当 Season の HTML に戻る</b>。試験前夜の最重要復習ポイント。<br>
+図示課題はカンペ裏面の図を見て、白紙に <b>3 回写経</b>すれば手が覚える。
+</div>
+
+</body>
+</html>

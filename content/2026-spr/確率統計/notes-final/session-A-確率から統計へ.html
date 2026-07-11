@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session A: 確率から統計へ（用語土台）</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.checklist {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em 0.8em 1em;
+  margin: 1em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.warn-big {
+  background: #fff3e0;
+  border: 2px solid #f9a825;
+  padding: 1em 1.2em;
+  margin: 1.5em 0;
+  border-radius: 6px;
+  font-size: 1.05em;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session A: 確率から統計へ（用語土台）</h1>
+
+<div class="banner">
+このセッションは<strong>軽め</strong>。期末範囲（スライド07〜12）ぜんぶの土台になる言葉を、短時間で固めるのが狙い。計算はまだ出てこない。ここで「推定量と推定値の違い」だけは絶対に落とさないこと。ここが分かっていないと Session B 以降の Fisher 情報量も最尤推定も宙に浮く。
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>この順で進める（前提依存 → 重要度で決めた）。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>確率と統計は向きが逆 [★]</strong> — 法則→データ か、データ→法則か<br>
+      <span class="why">まず全体の視点を反転させる。ここが統計の入口</span>
+    </li>
+    <li>
+      <strong>観測データ = i.i.d. 確率変数の実現値 [★★]</strong> — 独立 × 同分布<br>
+      <span class="why">以降すべての前提。データを確率変数とみなす約束</span>
+    </li>
+    <li>
+      <strong>推定量（確率変数） vs 推定値（定数） [★★★]</strong> — 最重要<br>
+      <span class="why">期待値・分散を論じられる対象を確定させる。ここが全ての軸</span>
+    </li>
+    <li>
+      <strong>不偏性・標本平均・不偏分散 [★★★]</strong> — \(E[\hat\theta]=\theta\)、分母 \(n-1\) が鍵<br>
+      <span class="why">推定量の「良さ」の第一基準。記述問題で問われやすい</span>
+    </li>
+    <li>
+      <strong>加法的雑音モデル \(X_i=\theta+\varepsilon_i\) [★★]</strong> — 誤差の4仮定<br>
+      <span class="why">「なぜ標本平均が不偏になるか」の具体モデル。要点4の裏付け</span>
+    </li>
+    <li>
+      <strong>大数の法則・中心極限定理 [★]</strong> — 位置づけだけ<br>
+      <span class="why">推定の正当性と誤差評価の土台。証明は Session D で使うので、ここでは役割だけ</span>
+    </li>
+  </ol>
+  <h3>出題予測</h3>
+  <ul>
+    <li><strong>定義・記述問題</strong>: 推定量と推定値の区別（要点3）、i.i.d. の定義（要点2）、不偏性（要点4）</li>
+    <li><strong>理由記述</strong>: 不偏分散の分母がなぜ \(n-1\) か（要点4）</li>
+    <li><strong>位置づけ問題</strong>: 大数の法則・中心極限定理が何のためにあるか（要点6）</li>
+    <li>いずれも大問1〜3を解く前提。単独の小問（概念記述）で顔を出す可能性がある</li>
+  </ul>
+</section>
+
+<!-- ============ 深掘り 1 ============ -->
+<section>
+  <h2>1. 確率と統計は向きが逆</h2>
+
+  <div class="key-point">
+    <strong>一言で:</strong> 確率は「法則 → 実現値」（モデルを決めてデータの出方を予測）、統計は「実現値 → 法則」（観測したデータから背後のモデルを推測）。<strong>矢印の向きが逆</strong>。
+  </div>
+
+  <h3>対比表</h3>
+  <table>
+    <tr><th></th><th>確率（中間の内容）</th><th>統計（期末の内容）</th></tr>
+    <tr><td>既知</td><td>分布・母数 \(\theta\)</td><td>観測データ \(x_1,\dots,x_n\)</td></tr>
+    <tr><td>知りたい</td><td>データがどう出るか</td><td>背後の分布・母数 \(\theta\)</td></tr>
+    <tr><td>向き</td><td>モデル → データ</td><td>データ → モデル</td></tr>
+    <tr><td>問いの型</td><td>順問題（予測）</td><td>逆問題（推測）</td></tr>
+  </table>
+
+  <h3>具体例（電気系のアナロジー）</h3>
+  <div class="example">
+    <p>抵抗値 \(R\) が既知の回路に電圧をかけ、出力波形を予測する — これが<strong>確率</strong>（順問題）。<br>
+    逆に、出力波形だけを観測して「この回路の \(R\) はいくつか」を当てる — これが<strong>統計</strong>（逆問題 = システム同定）。</p>
+    <p>同じ回路とデータを見ていても、<strong>どちらを既知としてどちらを求めるか</strong>で立場が反転する。統計は測定値から素性を逆算する側だと思えばよい。</p>
+  </div>
+
+  <div class="caution">
+    <strong>混同しやすい点:</strong> 統計でも確率の道具（分布・期待値・特性関数）はフルに使う。向きが逆になるだけで、確率を捨てるわけではない。中間で鍛えた特性関数の計算は期末でもそのまま得点源になる。
+  </div>
+
+  <p class="bridge">→ 「データから法則を当てる」には、まずデータを数式で扱える対象にする必要がある。そこで観測データを確率変数とみなす。</p>
+</section>
+
+<!-- ============ 深掘り 2 ============ -->
+<section>
+  <h2>2. 観測データ = i.i.d. 確率変数の実現値</h2>
+
+  <div class="key-point">
+    <strong>約束:</strong> 観測データ \(x_1,\dots,x_n\) は、独立で同一の分布に従う確率変数 \(X_1,\dots,X_n\)（<strong>i.i.d.</strong> = independent and identically distributed）が実際に取った値（実現値）とみなす。
+  </div>
+
+  <p>i.i.d. は 2 つの条件がセットになった言葉。それぞれ定義を分けて押さえる。</p>
+
+  <table>
+    <tr><th></th><th>独立性 (independent)</th><th>同分布性 (identically distributed)</th></tr>
+    <tr>
+      <td>意味</td>
+      <td>互いに影響しない</td>
+      <td>全員が同じ分布から生まれる</td>
+    </tr>
+    <tr>
+      <td>定義（式）</td>
+      <td>同時分布が周辺分布の<strong>積に分解</strong><br>\(P(X_1\le x_1,\dots,X_n\le x_n)=\prod_{i=1}^n P(X_i\le x_i)\)</td>
+      <td>任意の区間 \((a,b]\) について<strong>各区間確率が等しい</strong><br>\(P(a\lt X_i\le b)\) が \(i\) によらない</td>
+    </tr>
+  </table>
+
+  <h3>具体例（測定の反復）</h3>
+  <div class="example">
+    <p>同じ真値 \(\theta\) を持つ電圧を、同じテスタで \(n\) 回測る。</p>
+    <ul>
+      <li><strong>独立</strong>: 1 回目の読みが 2 回目に影響しない（前の測定を引きずらない）</li>
+      <li><strong>同分布</strong>: どの回も同じ真値 + 同じ性質の雑音 → 全ての回が同じ分布</li>
+    </ul>
+    <p>だから \(X_1,\dots,X_n\) は i.i.d.。得られた数値 \(x_1,\dots,x_n\) はその 1 回分の実現値。</p>
+  </div>
+
+  <div class="caution">
+    <strong>ここを外すと崩れる:</strong> 独立性は「積に分解できる」、同分布性は「各 \(X_i\) の分布が同じ」。この 2 つは別物。片方だけでは i.i.d. とは言わない。独立でも分布が違えば同分布ではないし、同分布でも影響し合えば独立ではない。
+  </div>
+
+  <p class="bridge">→ データ \(X_i\) を確率変数にできたので、それらを組み合わせて作る「推定の道具」も確率変数になる。ここが次の最重要ポイント。</p>
+</section>
+
+<!-- ============ 深掘り 3 ============ -->
+<section>
+  <h2>3. ★推定量（確率変数） vs 推定値（定数）</h2>
+
+  <div class="warn-big">
+    <strong>このセッション最重要。</strong> 試験でも口頭でも即答できるようにする。<br>
+    <strong>推定量 = 確率変数（データの関数）／推定値 = 定数（データを入れた後の数）</strong>
+  </div>
+
+  <div class="key-point">
+    <strong>推定量</strong> \(\hat\theta=\hat\theta(X_1,\dots,X_n)\): 確率変数 \(X_i\) の関数なので、それ自体が<strong>確率変数</strong>。データを取る前の「計算手続き」。<br>
+    <strong>推定値</strong> \(\hat\theta(x_1,\dots,x_n)\): 実際の数値 \(x_i\) を代入した後の<strong>定数</strong>。1 つの数。
+  </div>
+
+  <h3>なぜ期待値・分散を語れるのは「推定量」だけか</h3>
+  <p>推定量は確率変数だから<strong>分布を持つ</strong>。分布があるので \(E[\hat\theta]\)、\(\mathrm{Var}(\hat\theta)\) が定義できる。不偏性・有効性・漸近正規性は、すべて<strong>推定量の分布の性質</strong>として語られる。</p>
+  <p>推定値は 1 回の実験で出た 1 つの数にすぎない。定数に期待値も分散もない。「当たったか外れたか」しか言えず、良し悪しを平均的に論じられない。だから推定の理論は全部「量」の側で展開する。</p>
+
+  <h3>具体例（標本平均）</h3>
+  <div class="example">
+    <p>標本平均という推定量 \(\bar X=\frac1n\sum_{i=1}^n X_i\) を考える。</p>
+    <ul>
+      <li>同じ測定を明日もう一度やれば、\(\bar X\) は<strong>違う値</strong>になる。何度も繰り返せば \(\bar X\) はばらつく → 分布を持つ → \(E[\bar X]\)、\(\mathrm{Var}(\bar X)\) が言える。これが<strong>推定量</strong>の顔。</li>
+      <li>今日の実験で出た \(\bar x=5.2\) という<strong>数値</strong>は<strong>推定値</strong>。定数なのでばらつかない。</li>
+    </ul>
+    <p>記号の使い分け: 大文字 \(X_i\)・\(\bar X\)（確率変数 = 量）、小文字 \(x_i\)・\(\bar x\)（実現値 = 値）。</p>
+  </div>
+
+  <div class="caution">
+    <strong>試験で狙われる区別:</strong> 「\(\bar X\) の分散を求めよ」は<strong>推定量</strong>の話（意味がある）。「\(\bar x=5.2\) の分散」は無意味（定数だから 0）。答案で大文字・小文字を混ぜると、この理解が無いと見なされる。
+  </div>
+
+  <p class="bridge">→ 推定量の分布が語れるようになった。では「良い推定量」とは何か。まず第一の基準が不偏性。</p>
+</section>
+
+<!-- ============ 深掘り 4 ============ -->
+<section>
+  <h2>4. 不偏性・標本平均・不偏分散</h2>
+
+  <div class="key-point">
+    <strong>不偏性:</strong> \(E[\hat\theta]=\theta\)。推定量の期待値が真値にぴったり一致すること。系統的なズレ（バイアス）が無く、<strong>平均的には当たる</strong>という性質。
+  </div>
+
+  <h3>標本平均 — 母平均の不偏推定量</h3>
+  <div class="derivation">
+    \[
+    \bar X=\frac1n\sum_{i=1}^n X_i,\qquad
+    E[\bar X]=\frac1n\sum_{i=1}^n E[X_i]=\frac1n\cdot n\mu=\mu.
+    \]
+    各 \(X_i\) の平均が \(\mu\) なので、\(\bar X\) は \(\mu\) の不偏推定量。
+  </div>
+
+  <h3>不偏分散 — 分母が \(n-1\) の理由</h3>
+  <div class="key-point">
+    \[
+    s^2=\frac{1}{n-1}\sum_{i=1}^n (X_i-\bar X)^2
+    \]
+    分母を \(n\) でなく \(\boldsymbol{n-1}\) にするのが不偏性の鍵。これで \(E[s^2]=\sigma^2\) が成り立つ。
+  </div>
+  <p>直感的な理由。偏差 2 乗和 \(\sum(X_i-\bar X)^2\) は、真値 \(\mu\) からの \(\sum(X_i-\mu)^2\) より<strong>必ず小さい</strong>。なぜなら \(\bar X\) はデータ自身から作った「一番フィットする中心」で、2 乗和を最小にする点だからだ。データで中心を決めた分、ばらつきを過小評価する。</p>
+  <p>これを式にすると \(E\!\left[\sum(X_i-\bar X)^2\right]=(n-1)\sigma^2\)。だから \(n\) で割ると平均的に足りず、\(n-1\) で割ってちょうど \(\sigma^2\) に戻る。「\(\bar X\) を推定に 1 個使ったので自由度が 1 減る」と覚える。</p>
+
+  <div class="caution">
+    <strong>よくある誤り:</strong> 分母を \(n\) にした \(\frac1n\sum(X_i-\bar X)^2\) は分散の最尤推定量ではあるが、<strong>不偏ではない</strong>（\(\frac{n-1}{n}\sigma^2\) と過小評価）。「不偏分散」と言われたら分母は \(n-1\)。
+  </div>
+
+  <p class="bridge">→ なぜ \(E[\bar X]=\theta\) と言えるのか、その裏にある測定のモデルが加法的雑音モデル。</p>
+</section>
+
+<!-- ============ 深掘り 5 ============ -->
+<section>
+  <h2>5. 加法的雑音モデル \(X_i=\theta+\varepsilon_i\)</h2>
+
+  <div class="key-point">
+    <strong>モデル:</strong> \(X_i=\theta+\varepsilon_i\)。\(\theta\) は求めたい真値（母数）、\(\varepsilon_i\) は各測定に乗る誤差。<br>
+    <strong>誤差の 4 仮定:</strong> ①各 \(\varepsilon_i\) は独立、②同分布、③\(E[\varepsilon_i]=0\)、④\(E[\varepsilon_i^2]<\infty\)。
+  </div>
+
+  <p>4 仮定の役割を分けて見る。①②で \(\varepsilon_i\)（したがって \(X_i\)）が i.i.d. になる。③は「誤差に偏りが無い」= 平均的にはゼロ。④は「誤差のパワーが有限」= 分散が存在する。</p>
+
+  <div class="derivation">
+    ③ から各測定の期待値が真値に一致する:
+    \[
+    E[X_i]=\theta+E[\varepsilon_i]=\theta+0=\theta.
+    \]
+    よって \(E[\bar X]=\theta\)。<strong>加法的雑音モデルが要点4の不偏性を保証している。</strong>
+  </div>
+
+  <h3>具体例（電圧測定）</h3>
+  <div class="example">
+    <p>真の電圧 \(\theta\) をテスタで \(n\) 回測る。各読み取り値は</p>
+    \[
+    X_i=\underbrace{\theta}_{\text{真値}}+\underbrace{\varepsilon_i}_{\text{熱雑音など}}.
+    \]
+    <p>雑音は平均 0（③: 上振れ下振れが釣り合う）、パワー有限（④）。何度も測って平均を取れば雑音が打ち消し合い、\(\bar X\) が \(\theta\) に近づく。この「打ち消し」を厳密に言うのが次の大数の法則。</p>
+  </div>
+
+  <div class="caution">
+    <strong>④を軽視しない:</strong> \(E[\varepsilon_i^2]<\infty\)（分散が有限）は、後で中心極限定理を使うための入場券。分散が発散する誤差では正規近似も信頼区間も成り立たない。
+  </div>
+
+  <p class="bridge">→ 「平均を取れば真値に近づく／その誤差はどれくらいか」を保証するのが、大数の法則と中心極限定理。</p>
+</section>
+
+<!-- ============ 深掘り 6 ============ -->
+<section>
+  <h2>6. 大数の法則・中心極限定理（位置づけだけ）</h2>
+
+  <div class="banner">
+  この 2 つは<strong>証明しない</strong>。ここでは「何のためにあるか」という役割だけ押さえる。実際に武器として使うのは Session D（漸近正規性 → 信頼区間・検定）。
+  </div>
+
+  <div class="key-point">
+    <strong>大数の法則 (LLN):</strong> \(n\to\infty\) で \(\bar X\to\mu\)。データを増やせば標本平均が真値に近づく。<br>
+    <strong>役割 → 推定の正当性（一致性）:</strong> 「たくさん測れば当たる」を保証する土台。
+  </div>
+
+  <div class="key-point">
+    <strong>中心極限定理 (CLT):</strong> \(\sqrt{n}(\bar X-\mu)\) が正規分布 \(N(0,\sigma^2)\) に近づく。標本平均のばらつきが正規分布で近似できる。<br>
+    <strong>役割 → 誤差評価の土台:</strong> 「どれくらい当たるか」を正規分布で定量化。信頼区間・検定はここから出る。
+  </div>
+
+  <table>
+    <tr><th>定理</th><th>主張（ざっくり）</th><th>何のため</th></tr>
+    <tr><td>大数の法則</td><td>\(\bar X\to\mu\)</td><td>推定の正当性（当たる）</td></tr>
+    <tr><td>中心極限定理</td><td>\(\sqrt{n}(\bar X-\mu)\to N(0,\sigma^2)\)</td><td>誤差の大きさを評価（信頼区間・検定）</td></tr>
+  </table>
+
+  <div class="caution">
+    <strong>役割を取り違えない:</strong> LLN は「近づく」だけで、どれくらい速い／どれくらいずれるかは言わない。ずれの分布まで言うのが CLT。信頼区間の幅を出すのは常に CLT（正規近似）側。
+  </div>
+
+  <p class="bridge">→ Session B・C で分布処理の 6 ステップ（規格化・平均・分散・特性関数・Fisher 情報量・最尤推定量）を体に入れ、Session D でこの CLT を漸近正規性として運用する。</p>
+</section>
+
+<!-- ============ 30秒セルフチェック ============ -->
+<section>
+  <h2>30 秒セルフチェック</h2>
+  <p>見ずに口頭で答えられるか。詰まったら該当セクションに戻る。</p>
+
+  <h3>① 確率と統計の向きの違いを一文で。</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>確率は「法則 → 実現値」（分布・母数を既知としてデータの出方を予測する順問題）、統計は「実現値 → 法則」（観測データから背後の分布・母数を推測する逆問題）。矢印が逆。</p>
+  </details>
+
+  <h3>② 推定量と推定値の違いは? なぜ期待値・分散を語れるのは推定量だけか。</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>推定量 \(\hat\theta(X_1,\dots,X_n)\) は確率変数（データの関数）、推定値 \(\hat\theta(x_1,\dots,x_n)\) は代入後の定数。推定量は確率変数なので<strong>分布を持つ</strong> → \(E[\hat\theta]\)・\(\mathrm{Var}(\hat\theta)\) が定義できる。推定値は 1 つの数（定数）で分布が無いので、平均も分散も語れない。</p>
+  </details>
+
+  <h3>③ 不偏分散 \(s^2\) の分母がなぜ \(n-1\) か。</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>偏差 2 乗和 \(\sum(X_i-\bar X)^2\) は、データ自身から作った \(\bar X\) を中心にするため \(\sum(X_i-\mu)^2\) より小さくなり、ばらつきを過小評価する。\(E\!\left[\sum(X_i-\bar X)^2\right]=(n-1)\sigma^2\) なので、\(n-1\) で割ると \(E[s^2]=\sigma^2\) となり不偏になる。\(\bar X\) を 1 個使った分、自由度が 1 減ると覚える。（分母 \(n\) だと過小評価で不偏でない。）</p>
+  </details>
+
+  <h3>④ 加法的雑音モデルの誤差 \(\varepsilon_i\) の仮定を 4 つ。</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>①独立、②同分布（①②で i.i.d.）、③\(E[\varepsilon_i]=0\)（偏りなし）、④\(E[\varepsilon_i^2]<\infty\)（分散有限）。③から \(E[X_i]=\theta\) が出て、標本平均 \(\bar X\) が不偏になる。④は後で CLT（正規近似）を使うための条件。</p>
+  </details>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - 直前 Session: 通し演習と最終確認</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.flowcard {
+  background: #f3e5f5;
+  border: 2px solid #8e24aa;
+  padding: 1em 1.2em;
+  margin: 1.2em 0;
+  border-radius: 6px;
+}
+.flowcard h3 { margin-top: 0; color: #6a1b9a; }
+.checklist {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em 0.8em 1em;
+  margin: 1em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.warn-big {
+  background: #fff3e0;
+  border: 2px solid #f9a825;
+  padding: 1em 1.2em;
+  margin: 1.5em 0;
+  border-radius: 6px;
+  font-size: 1.05em;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>直前 Session: 通し演習と最終確認</h1>
+
+<div class="warn-big">
+<strong>🎯 試験まで残り 1 日</strong><br>
+このセッションの目的は <strong>新しい知識を入れる</strong> ことではなく、<strong>すでに学んだ流れを定着させる</strong> こと。<br>
+ここからは詰め込まない。<strong>通し演習 → 弱点確認 → 流れの再確認</strong> の順で進める。
+</div>
+
+<!-- ============ このセッションの流れ ============ -->
+<section>
+  <h2>このセッションの流れ</h2>
+
+  <ol>
+    <li><strong>通し演習</strong> (90 分): 過去問 1 年分を本番形式で解く</li>
+    <li><strong>採点 + 穴の確認</strong> (15 分): 詰まった箇所だけ復習</li>
+    <li><strong>流れの最終確認</strong> (15 分): 各セッションの核を 30 秒で説明できるか</li>
+    <li><strong>用語復習 (Session 0 の保険)</strong> (5 分): パターン破りに備える</li>
+    <li><strong>明日の心構え</strong> (5 分): 試験当日の動き方</li>
+  </ol>
+
+  <p>合計約 2 時間。これ以上やらない方が良い (詰め込みすぎは逆効果)。</p>
+</section>
+
+<!-- ============ 1. 通し演習 ============ -->
+<section>
+  <h2>1. 通し演習: 過去問 1 年分</h2>
+
+  <h3>どの年を解くか</h3>
+
+  <p><strong>2024 年</strong>を推奨する。理由:</p>
+  <ul>
+    <li>大問1 の Taylor 展開が <strong>明示的に (i) で問われる</strong> 形 (Session 4 で練習した形)</li>
+    <li>大問2 が <strong>条件付独立を使う最も典型的なパターン</strong> (AI 3種)</li>
+    <li>2023 はやや独特な癌検診の設定、2025 は表記が複雑</li>
+  </ul>
+
+  <p>ファイル: <code>/Users/kosei/edu/2026-spr/確率統計/past_exam/exam2024.pdf</code></p>
+
+  <h3>本番形式のルール</h3>
+
+  <div class="key-point">
+    <ul>
+      <li><strong>90 分</strong> でタイマーをセット (実際の試験時間は未確認だが、90 分を目安)</li>
+      <li>参考資料: PDF の「参考」欄 (Taylor 展開・極限公式) <strong>のみ</strong> 見てよい</li>
+      <li>セッションHTMLや暗記カードは <strong>見ない</strong></li>
+      <li>計算用紙を用意して、本番のように解答を書く</li>
+      <li>詰まったら飛ばして次へ。最後に戻る</li>
+    </ul>
+  </div>
+
+  <h3>時間配分の目安</h3>
+
+  <table>
+    <tr><th>パート</th><th>時間</th><th>方針</th></tr>
+    <tr><td>大問1 (a)〜(b)</td><td>5 分</td><td>瞬殺 (一様・正規の特性関数)</td></tr>
+    <tr><td>大問1 (c)〜(e)</td><td>15 分</td><td>正規化 → 分散 → 特性関数 の3ステップ</td></tr>
+    <tr><td>大問1 (f)〜(h)</td><td>15 分</td><td>独立和の分散・特性関数・密度</td></tr>
+    <tr><td>大問1 (i)〜(j)</td><td>15 分</td><td>Taylor 展開 → n 乗の極限</td></tr>
+    <tr><td>大問2 (a)〜(e)</td><td>30 分</td><td>事象記号化 → 条件整理 → 公式適用</td></tr>
+    <tr><td>見直し</td><td>10 分</td><td>計算ミス・式の整理</td></tr>
+  </table>
+
+  <h3>解き終わったら採点</h3>
+
+  <p>解答は以下のセッションHTMLを参照:</p>
+  <ul>
+    <li>大問1 (a)(b) → <a href="session1-特性関数.html">Session 1</a></li>
+    <li>大問1 (c)(d)(e) → <a href="session2-密度から特性関数.html">Session 2</a></li>
+    <li>大問1 (f)(g)(h) → <a href="session3-独立性と積.html">Session 3</a></li>
+    <li>大問1 (i)(j) → <a href="session4-CLT.html">Session 4</a></li>
+    <li>大問2 → <a href="session6-大問2演習集中.html">Session 6</a></li>
+  </ul>
+
+  <div class="caution">
+    <strong>詰まった箇所だけ復習</strong>: 全部復習する必要はない。間違えた問題の周辺だけ、該当 Session を読み直す。
+  </div>
+</section>
+
+<!-- ============ 2. 流れの最終確認 ============ -->
+<section>
+  <h2>2. 流れの最終確認 — 各セッションの核を口頭で 30 秒</h2>
+
+  <p>以下の問いに、見ずに 30 秒で答えられるかチェック。詰まったらその Session に戻る。</p>
+
+  <h3>① 特性関数って何が嬉しいの? (Session 1)</h3>
+  <details class="answer">
+    <summary>30秒答案</summary>
+    <p>分布の情報を別表現にした関数 \(\phi(s) = E[e^{isX}]\)。3 つの嬉しいことがある:</p>
+    <ol>
+      <li>独立和が積に分解: \(\phi_{X+Y} = \phi_X \phi_Y\)</li>
+      <li>分布と1対1対応 (反転公式)</li>
+      <li>Taylor 係数 = モーメント</li>
+    </ol>
+  </details>
+
+  <h3>② \(U(a,b)\) と \(N(0,1)\) の特性関数の導出は? (Session 1)</h3>
+  <details class="answer">
+    <summary>30秒答案</summary>
+    <ul>
+      <li>\(U(a,b)\): 密度 \(1/(b-a)\) を区間で積分 → \((e^{ibs} - e^{ias})/(is(b-a))\)</li>
+      <li>\(N(0,1)\): 指数を平方完成 \((isx - x^2/2 = -(x-is)^2/2 - s^2/2)\) → \(e^{-s^2/2}\) を外に出す → 残りの中心ずれた正規分布の全積分が 1</li>
+    </ul>
+  </details>
+
+  <h3>③ 未知の密度関数が出たら何をする? (Session 2)</h3>
+  <details class="answer">
+    <summary>30秒答案</summary>
+    <ol>
+      <li>正規化定数を \(\int f = 1\) から決める</li>
+      <li>分散を \(E[X^2] - (E[X])^2\) で計算 (部分積分や対称性を活用)</li>
+      <li>特性関数を定義通り計算 (指数を一つにまとめる or 部分積分)</li>
+    </ol>
+  </details>
+
+  <h3>④ 独立和の特性関数はなぜ積になる? (Session 3)</h3>
+  <details class="answer">
+    <summary>30秒答案</summary>
+    <p>\(\phi_{X+Y}(s) = E[e^{is(X+Y)}] = E[e^{isX} \cdot e^{isY}] \overset{\text{独立}}{=} E[e^{isX}] E[e^{isY}] = \phi_X(s) \phi_Y(s)\)。独立性で期待値が積に分解できるから。</p>
+    <p>(分散は \(\mathrm{Var}(X \pm Y) = \mathrm{Var}(X) + \mathrm{Var}(Y)\)、差でも足す)</p>
+  </details>
+
+  <h3>⑤ CLT はなぜ成り立つ? (Session 4)</h3>
+  <details class="answer">
+    <summary>30秒答案</summary>
+    <ol>
+      <li>標準化した \(Y_{nk} = (X_k - \mu)/(\sigma \sqrt{n})\) は \(E = 0\), \(\mathrm{Var} = 1/n\)</li>
+      <li>\(T_n = \sum Y_{nk}\) の特性関数 = \(\phi_{Y_{n1}}^n\) (独立和)</li>
+      <li>Taylor 展開: \(\phi_{Y_{n1}}(s) = 1 - s^2/(2n) + r_n/n\)</li>
+      <li>n 乗の極限: \((1 - s^2/(2n))^n \to e^{-s^2/2}\)</li>
+      <li>これは \(N(0,1)\) の特性関数。1対1対応で \(T_n \to N(0,1)\)</li>
+    </ol>
+    <p>本質: <strong>1次は標準化で消え、3次以降は n で潰れる。残るのは 2 次 = 分散だけ</strong></p>
+  </details>
+
+  <h3>⑥ Bayes はどう出す? (Session 5)</h3>
+  <details class="answer">
+    <summary>30秒答案</summary>
+    <ol>
+      <li>条件付確率の定義: \(P(B|A) = P(A \cap B)/P(A)\)</li>
+      <li>連鎖則: \(P(A)P(B|A) = P(B)P(A|B)\) (左右等価)</li>
+      <li>\(P(B)\) で割る: \(P(A|B) = P(A)P(B|A)/P(B)\) ← Bayes 基本形</li>
+      <li>一般形は分母 \(P(B)\) を全確率 \(\sum P(A_k)P(B|A_k)\) で展開</li>
+    </ol>
+  </details>
+
+  <h3>⑦ 条件付独立とは? いつ使う? (Session 5・6)</h3>
+  <details class="answer">
+    <summary>30秒答案</summary>
+    <p>\(P(A \cap B | C) = P(A|C) P(B|C)\)。「\(C\) を与えた世界で A, B が独立」。</p>
+    <p>使い所: 過去問では「\(K^c\) のもとで A, B 独立」「\(A^c\) のもとで B, C 独立」「\(M^c\) のもとで F, T 独立」のように、<strong>余事象のもとで独立</strong>という形でほぼ毎年出る。\(P(A \cap B|C)\) を積に分解するために使う。</p>
+  </details>
+
+  <h3>⑧ 文章題の必殺技 4ステップは? (Session 5)</h3>
+  <details class="answer">
+    <summary>30秒答案</summary>
+    <ol>
+      <li>事象を記号化 (例: K=癌, A=検査A陽性)</li>
+      <li>既知の確率を全て書き下す (周辺/条件付/同時/独立性の仮定 を分けて整理)</li>
+      <li>求めたい確率を式で書く</li>
+      <li>連鎖則・全確率・Bayes に当てはめる</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ============ 3. 用語復習 (Session 0 の保険) ============ -->
+<section>
+  <h2>3. 用語復習 (Session 0 の保険)</h2>
+
+  <p>過去問ゼロ出題範囲だが、用語記述問題が出たときの保険。各 1 行で答えられるか。</p>
+
+  <h3>σ加法族</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>確率測度の定義域となる事象の集まりで、(1) \(\Omega \in \mathcal{F}\), (2) 余事象で閉じる, (3) 可算和で閉じる、を満たす。無限試行で素朴な加法性が破綻するのを救うために導入。</p>
+  </details>
+
+  <h3>Lebesgue 測度</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>「区間 \([a, b]\) の確率を \(b - a\) (長さ) と定義する」確率測度。連続値の確率を矛盾なく扱える。定義域は Borel 集合族。</p>
+  </details>
+
+  <h3>可算集合 / 非可算集合</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p><strong>可算</strong>: 自然数で番号付けできる集合 (自然数・整数・有理数)。<strong>非可算</strong>: できない集合 (無理数・実数)。Cantor の対角線論法で証明。</p>
+  </details>
+
+  <h3>"ほとんど確実 (a.s.)"</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>事象の余事象が零集合 = 確率 0 で起こらない、つまり <strong>確率 1 で成り立つ</strong>。「確率 0」と「起こらない」は別であることに注意。</p>
+  </details>
+
+  <h3>Čebyšëv の不等式</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(P(|X - E[X]| > a) \leq \mathrm{Var}(X)/a^2\)。「分散が小さい変数は平均から大きく外れにくい」を定量化。大数の弱法則の証明に使う。</p>
+  </details>
+
+  <h3>大数の法則 (弱・強)</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>独立な確率変数列の標本平均 \(S_n/n\) が真の平均 \(\mu\) に収束する。<strong>弱法則</strong>: 確率収束。<strong>強法則</strong> (Kolmogorov): 概収束 (a.s.)。</p>
+  </details>
+
+  <h3>モーメント / 中心モーメント</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(k\) 次モーメント \(m_k = E[X^k]\)、\(k\) 次中心モーメント \(\mu_k = E[(X - E[X])^k]\)。<strong>分散は2次の中心モーメント</strong> (\(\mu_2 = \mathrm{Var}(X)\))。</p>
+  </details>
+</section>
+
+<!-- ============ 4. 暗記カード (公式集) ============ -->
+<section>
+  <h2>4. 暗記カード — 試験開始前に頭の中で復唱</h2>
+
+  <p>これらは「導出できる」のが理想だが、念のため最終確認用にまとめる。</p>
+
+  <h3>特性関数</h3>
+  <div class="key-point">
+\[
+\begin{aligned}
+\phi(s) &= E[e^{isX}] \\
+U(a,b): \phi(s) &= \frac{e^{ibs} - e^{ias}}{is(b-a)} \\
+U(-1,1): \phi(s) &= \frac{\sin s}{s} \\
+U(0,1): \phi(s) &= \frac{e^{is} - 1}{is} \\
+N(0,1): \phi(s) &= e^{-s^2/2} \\
+N(\mu, \sigma^2): \phi(s) &= \exp(i\mu s - \sigma^2 s^2/2) \\
+\mathrm{Exp}(\alpha): \phi(s) &= \frac{\alpha}{\alpha - is} = \frac{1}{1 - is/\alpha}
+\end{aligned}
+\]
+  </div>
+
+  <h3>主要分布の (平均, 分散)</h3>
+  <table>
+    <tr><th>分布</th><th>平均</th><th>分散</th></tr>
+    <tr><td>\(U(a, b)\)</td><td>\((a+b)/2\)</td><td>\((b-a)^2/12\)</td></tr>
+    <tr><td>\(N(\mu, \sigma^2)\)</td><td>\(\mu\)</td><td>\(\sigma^2\)</td></tr>
+    <tr><td>\(\mathrm{Exp}(\alpha)\) (密度 \(\alpha e^{-\alpha x}\))</td><td>\(1/\alpha\)</td><td>\(1/\alpha^2\)</td></tr>
+  </table>
+
+  <h3>独立性</h3>
+  <div class="key-point">
+\[
+\begin{aligned}
+\text{独立} &\Rightarrow E[XY] = E[X] E[Y] \\
+\text{独立} &\Rightarrow \mathrm{Var}(X \pm Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) \\
+\text{独立} &\Rightarrow \phi_{X+Y}(s) = \phi_X(s) \cdot \phi_Y(s) \\
+\text{独立} &\Rightarrow \phi_{X-Y}(s) = \phi_X(s) \cdot \phi_Y(-s)
+\end{aligned}
+\]
+  </div>
+
+  <h3>Bayes・条件付確率</h3>
+  <div class="key-point">
+\[
+\begin{aligned}
+P(B|A) &= \frac{P(A \cap B)}{P(A)} \\
+\text{連鎖則:} \quad P(A \cap B) &= P(A) P(B|A) = P(B) P(A|B) \\
+\text{全確率:} \quad P(B) &= \sum_k P(A_k) P(B|A_k) \\
+\text{Bayes 基本:} \quad P(A|B) &= \frac{P(A) P(B|A)}{P(B)} \\
+\text{Bayes 一般:} \quad P(A_i|B) &= \frac{P(A_i) P(B|A_i)}{\sum_k P(A_k) P(B|A_k)} \\
+\text{条件付独立:} \quad P(A \cap B | C) &= P(A|C) P(B|C)
+\end{aligned}
+\]
+  </div>
+
+  <h3>Taylor 展開・極限</h3>
+  <div class="key-point">
+\[
+\begin{aligned}
+e^x &= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots \\
+\sin x &= x - \frac{x^3}{6} + \cdots, \quad \frac{\sin x}{x} = 1 - \frac{x^2}{6} + O(x^4) \\
+\cos x &= 1 - \frac{x^2}{2} + \frac{x^4}{24} - \cdots \\
+\frac{1}{1 + x} &= 1 - x + x^2 - \cdots \quad (|x| < 1) \\
+\lim_{n \to \infty} \left(1 + \frac{a}{n}\right)^n &= e^a
+\end{aligned}
+\]
+  </div>
+
+  <h3>CLT 証明の 5 ステップ</h3>
+  <div class="flowcard">
+    <h3>CLT 証明の流れ</h3>
+    <ol>
+      <li><strong>標準化</strong>: \(Y_{nk} = (X_k - \mu)/(\sigma \sqrt{n})\)、\(E = 0, \mathrm{Var} = 1/n\)</li>
+      <li><strong>積に分解</strong>: \(\phi_{T_n}(s) = \phi_Y(s/\sqrt{n})^n\) (独立同分布)</li>
+      <li><strong>Taylor 展開</strong>: \(\phi_Y(s/\sqrt{n}) = 1 - s^2/(2n) + r_n(s)/n\)</li>
+      <li><strong>n 乗の極限</strong>: \((1 - s^2/(2n) + r_n/n)^n \to e^{-s^2/2}\)</li>
+      <li><strong>1対1対応</strong>: \(e^{-s^2/2}\) は \(N(0,1)\) の特性関数なので \(T_n \to N(0,1)\)</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 5. 明日の心構え ============ -->
+<section>
+  <h2>5. 明日の心構え</h2>
+
+  <div class="warn-big">
+    <strong>試験当日 (6/2 火)</strong>
+  </div>
+
+  <h3>試験前 (朝)</h3>
+  <div class="checklist">
+    <ul>
+      <li>暗記カードと <a href="session-final-直前確認.html">この直前 Session</a> をざっと眺める</li>
+      <li>新しいことを覚えようとしない (混乱の元)</li>
+      <li>「3つのご利益」「CLT の 5 ステップ」「Bayes は条件付確率の定義から導ける」を頭の中で復唱</li>
+      <li>軽い朝食。糖分は適度に</li>
+    </ul>
+  </div>
+
+  <h3>試験中</h3>
+  <div class="checklist">
+    <ul>
+      <li><strong>大問1 から順番に</strong>。(a) から誘導に従えば自然に流れる</li>
+      <li>計算ミスしないように、各ステップで何を求めたか書く</li>
+      <li>詰まったら<strong>飛ばして次へ</strong>。最後に戻る</li>
+      <li>大問1 (i)(j) の Taylor 展開は <strong>(参考) 欄の公式</strong> を使うので必ず参照</li>
+      <li>大問2 は <strong>事象記号化 → 既知の確率を表に整理</strong> から始める</li>
+      <li>残り 10 分は見直し (符号ミス・式の整理)</li>
+    </ul>
+  </div>
+
+  <h3>もし詰まったら</h3>
+  <div class="caution">
+    <ul>
+      <li><strong>大問1 (e) の特性関数</strong> が出ない → \(\phi_Y(s) = \phi_U(s)^2\) など独立和の関係を使ってみる</li>
+      <li><strong>Taylor 展開の係数</strong> が分からない → 2次の係数 \(=  -E[X^2]/2 = -\mathrm{Var}(X)/2\) (\(E[X]=0\) のとき)</li>
+      <li><strong>大問2 で道具が分からない</strong> → 求めたい確率を式で書く。条件付なら Bayes、同時確率なら連鎖則 or 独立性</li>
+    </ul>
+  </div>
+
+  <h3>試験後</h3>
+  <p>解いたら忘れる。第14回の試験 (7/21) と試験範囲は違うので、終わったら次に向けてリフレッシュ。</p>
+</section>
+
+<!-- ============ 最後のメッセージ ============ -->
+<section>
+  <h2>最後に</h2>
+
+  <div class="banner">
+    <p>過去問 3 年分のパターンを完全に押さえた。大問1 は誘導に従えば必ず解ける。大問2 も 4ステップ手順で機械的に処理できる。</p>
+    <p>不安があれば、それは「もっとできる」というサインではなく、「ここまでやった」という証拠。</p>
+    <p>明日は <strong>「導出できる」道具を1つずつ取り出して使う</strong> だけ。落ち着いて。</p>
+  </div>
+</section>
+
+</body>
+</html>

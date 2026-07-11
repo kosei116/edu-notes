@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第11回演習問題レポート</title>
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  @page { size: A4; margin: 25mm; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "游明朝", "Yu Mincho", "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", serif;
+    font-size: 11pt;
+    line-height: 1.8;
+    color: #000;
+    max-width: 160mm;
+    margin: 0 auto;
+  }
+  .cover {
+    width: 160mm;
+    height: 247mm;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+  }
+  .course { font-size: 14pt; margin-bottom: 1.5em; }
+  .title  { font-size: 22pt; font-weight: bold; margin: 1em 0 3em; letter-spacing: 0.1em; }
+  .info   { font-size: 14pt; line-height: 2.4; }
+  h1, h2, h3 {
+    font-family: "游ゴシック", "Yu Gothic", "ＭＳ ゴシック", sans-serif;
+    font-weight: bold;
+  }
+  h1 { font-size: 14pt; text-align: center; margin: 1em 0 1.5em; }
+  h2 { font-size: 12pt; margin: 1.2em 0 0.3em; }
+  h3 { font-size: 11pt; margin: 0.8em 0 0.2em; }
+  p  { text-indent: 0; margin: 0 0 0.4em; }
+  mjx-container { margin: 0.4em 0; }
+  @media print {
+    h1, h2, h3 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="course">量子力学</p>
+  <p class="title">第11回演習問題レポート</p>
+  <div class="info">
+    <p>提出日:2026年7月6日</p>
+    <p>学籍番号:1Y25F098</p>
+    <p>氏名:土井 康生</p>
+  </div>
+</div>
+
+<h1>演習問題 解答</h1>
+
+<h2>第十回演習問題(問5〜問8)</h2>
+
+<h3>問5.</h3>
+<p>デカルト成分 (6.18)〜(6.20) に、第十回問3で得た偏微分の変換</p>
+\[ \partial_x = \sin\theta\cos\varphi\,\partial_r + \frac{\cos\theta\cos\varphi}{r}\,\partial_\theta - \frac{\sin\varphi}{r\sin\theta}\,\partial_\varphi,\quad
+\partial_y = \sin\theta\sin\varphi\,\partial_r + \frac{\cos\theta\sin\varphi}{r}\,\partial_\theta + \frac{\cos\varphi}{r\sin\theta}\,\partial_\varphi,\quad
+\partial_z = \cos\theta\,\partial_r - \frac{\sin\theta}{r}\,\partial_\theta \]
+<p>と $x=r\sin\theta\cos\varphi$ 等を代入する。どの成分でも $\partial_r$ 項は相殺する。$\hat L_z=(\hbar/i)(x\,\partial_y - y\,\partial_x)$ では $\partial_\theta$ 項も消え、$\partial_\varphi$ の係数だけが</p>
+\[ r\sin\theta\cos\varphi\cdot\frac{\cos\varphi}{r\sin\theta} - r\sin\theta\sin\varphi\cdot\!\left(-\frac{\sin\varphi}{r\sin\theta}\right) = \cos^2\!\varphi + \sin^2\!\varphi = 1 \]
+<p>と残るので $\hat L_z=(\hbar/i)\,\partial_\varphi$ (6.21)。$\hat L_x=(\hbar/i)(y\,\partial_z - z\,\partial_y)$ は $\partial_\theta$ の係数が $-\sin\varphi(\sin^2\!\theta+\cos^2\!\theta)=-\sin\varphi$、$\partial_\varphi$ が $-\cot\theta\cos\varphi$、$\hat L_y=(\hbar/i)(z\,\partial_x - x\,\partial_z)$ は同じ計算で $\cos\varphi$ と $-\cot\theta\sin\varphi$ になる。よって</p>
+\[ \hat L_x = \frac{\hbar}{i}\!\left(-\sin\varphi\,\partial_\theta - \cot\theta\cos\varphi\,\partial_\varphi\right)\ (6.22),\qquad
+\hat L_y = \frac{\hbar}{i}\!\left(\cos\varphi\,\partial_\theta - \cot\theta\sin\varphi\,\partial_\varphi\right)\ (6.23) \]
+
+<h3>問6.</h3>
+<p>$\hat L^2 = \hat L_x^2 + \hat L_y^2 + \hat L_z^2$ を計算する。(6.21)〜(6.23) を $\hat L_i=(\hbar/i)\Lambda_i$ と略記すると $\Lambda_z=\partial_\varphi$、$\Lambda_x=-\sin\varphi\,\partial_\theta-\cot\theta\cos\varphi\,\partial_\varphi$、$\Lambda_y=\cos\varphi\,\partial_\theta-\cot\theta\sin\varphi\,\partial_\varphi$ で、$\hat L^2=-\hbar^2(\Lambda_x^2+\Lambda_y^2+\Lambda_z^2)$。$\Lambda_x,\Lambda_y$ は演算子の積なので、外側の微分が内側の $\sin\varphi,\cos\varphi,\cot\theta$ に作用する項($\partial_\theta\cot\theta=-1/\sin^2\!\theta$ 等)を残し、$\partial_\theta\partial_\varphi=\partial_\varphi\partial_\theta$ を使って展開すると</p>
+\[ \Lambda_x^2 = \sin^2\!\varphi\,\partial_\theta^2 + \cot\theta\cos^2\!\varphi\,\partial_\theta + \cot^2\!\theta\cos^2\!\varphi\,\partial_\varphi^2 + 2\cot\theta\sin\varphi\cos\varphi\,\partial_\theta\partial_\varphi - \sin\varphi\cos\varphi\,\frac{1+\cos^2\!\theta}{\sin^2\!\theta}\,\partial_\varphi \]
+\[ \Lambda_y^2 = \cos^2\!\varphi\,\partial_\theta^2 + \cot\theta\sin^2\!\varphi\,\partial_\theta + \cot^2\!\theta\sin^2\!\varphi\,\partial_\varphi^2 - 2\cot\theta\sin\varphi\cos\varphi\,\partial_\theta\partial_\varphi + \sin\varphi\cos\varphi\,\frac{1+\cos^2\!\theta}{\sin^2\!\theta}\,\partial_\varphi \]
+<p>を得る。両者を足すと $\partial_\theta\partial_\varphi$ の交差項と $\partial_\varphi$ の1階項は符号が逆で相殺し、$\partial_\theta^2,\ \partial_\theta,\ \partial_\varphi^2$ の係数はそれぞれ $1,\ \cot\theta,\ \cot^2\!\theta$ になる。$\Lambda_z^2=\partial_\varphi^2$ を加えれば $\partial_\varphi^2$ の係数は $\cot^2\!\theta+1=1/\sin^2\!\theta$。ゆえに</p>
+\[ \hat L^2 = -\hbar^2\!\left[\frac{\partial^2}{\partial\theta^2} + \cot\theta\,\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\!\theta}\frac{\partial^2}{\partial\varphi^2}\right] \qquad (6.29) \]
+
+<h3>問7.</h3>
+<p>デカルト表示の交換関係 (6.47)〜(6.49) を導く。まず $[\hat L_x,\hat L_y]$ を計算する。</p>
+\[ [\hat L_x,\hat L_y] = [y\hat p_z - z\hat p_y,\ z\hat p_x - x\hat p_z] \]
+<p>$[A-B,C-D]=[A,C]-[A,D]-[B,C]+[B,D]$ で4つの交換子に展開する。座標どうし・運動量どうしは可換で、異なる成分の座標と運動量も可換だから、$[z,\hat p_z]=i\hbar$ を含む2項だけが残る。</p>
+\[ [y\hat p_z, z\hat p_x] = y\,[\hat p_z, z]\,\hat p_x = -i\hbar\, y\hat p_x \]
+\[ [z\hat p_y, x\hat p_z] = x\,[z,\hat p_z]\,\hat p_y = i\hbar\, x\hat p_y \]
+<p>残る $[y\hat p_z, x\hat p_z]$ と $[z\hat p_y, z\hat p_x]$ は $0$ である。展開式でこの2項の符号はともに $+$ だから</p>
+\[ [\hat L_x,\hat L_y] = -i\hbar\, y\hat p_x + i\hbar\, x\hat p_y = i\hbar\,(x\hat p_y - y\hat p_x) = i\hbar\,\hat L_z \qquad (6.47) \]
+<p>残る (6.48) $[\hat L_y,\hat L_z]=i\hbar\hat L_x$、(6.49) $[\hat L_z,\hat L_x]=i\hbar\hat L_y$ は $x\to y\to z\to x$ の巡回置換で同型の計算をすれば同じ形で得られる。</p>
+
+<h3>問8.</h3>
+<p>(6.50)〜(6.52) $[\hat L_x,\hat L^2]=[\hat L_y,\hat L^2]=[\hat L_z,\hat L^2]=0$ を示す。代表として $[\hat L_z,\hat L^2]$ を書く。$[A,B^2]=[A,B]B+B[A,B]$ を用い、(6.47)〜(6.49) から $[\hat L_z,\hat L_x]=i\hbar\hat L_y,\ [\hat L_z,\hat L_y]=-i\hbar\hat L_x$ が読み取れる。</p>
+\[ [\hat L_z,\hat L_x^2] = [\hat L_z,\hat L_x]\hat L_x + \hat L_x[\hat L_z,\hat L_x] = i\hbar(\hat L_y\hat L_x + \hat L_x\hat L_y) \]
+\[ [\hat L_z,\hat L_y^2] = [\hat L_z,\hat L_y]\hat L_y + \hat L_y[\hat L_z,\hat L_y] = -i\hbar(\hat L_x\hat L_y + \hat L_y\hat L_x) \]
+\[ [\hat L_z,\hat L_z^2] = 0 \]
+<p>3つを足すと反対称な組合せが消え合って $[\hat L_z,\hat L^2]=0$ になる。$[\hat L_x,\hat L^2],\ [\hat L_y,\hat L^2]$ も同じ手続きで(あるいは巡回対称性から直ちに) $0$。</p>
+
+<h2>第十一回演習問題(問1〜問4)</h2>
+
+<h3>問1.</h3>
+<p>昇降演算子 $\hat L_+ \equiv \hat L_x + i\hat L_y,\ \hat L_- \equiv \hat L_x - i\hat L_y$ について、エルミート共役の関係 (6.77) $\hat L_+^\dagger = \hat L_-$、(6.78) $\hat L_-^\dagger = \hat L_+$ を示す。$\hat L_x,\hat L_y$ はエルミート演算子である($\hat L_z = x\hat p_y - y\hat p_x$ で $x$ と $\hat p_y$ はエルミートかつ $[x,\hat p_y]=0$ ゆえ積 $x\hat p_y$ もエルミート、他成分も同様)。したがって $(cA)^\dagger = c^*A^\dagger$ と $i^*=-i$ から</p>
+\[ \hat L_+^\dagger = (\hat L_x + i\hat L_y)^\dagger = \hat L_x^\dagger - i\hat L_y^\dagger = \hat L_x - i\hat L_y = \hat L_- \]
+\[ \hat L_-^\dagger = (\hat L_x - i\hat L_y)^\dagger = \hat L_x^\dagger + i\hat L_y^\dagger = \hat L_x + i\hat L_y = \hat L_+ \]
+
+<h3>問2.</h3>
+<p>(6.79) $\hat L^2 = \hat L_+\hat L_- + \hat L_z^2 - \hbar\hat L_z$、(6.80) $\hat L^2 = \hat L_-\hat L_+ + \hat L_z^2 + \hbar\hat L_z$ を示す。まず</p>
+\[ \hat L_+\hat L_- = (\hat L_x + i\hat L_y)(\hat L_x - i\hat L_y) = \hat L_x^2 + \hat L_y^2 - i[\hat L_x,\hat L_y] \]
+<p>を展開し、$[\hat L_x,\hat L_y] = i\hbar\hat L_z$ を用いれば</p>
+\[ \hat L_+\hat L_- = \hat L_x^2 + \hat L_y^2 + \hbar\hat L_z \]
+<p>よって $\hat L_x^2 + \hat L_y^2 = \hat L_+\hat L_- - \hbar\hat L_z$ を得る。$\hat L^2 = \hat L_x^2 + \hat L_y^2 + \hat L_z^2$ に代入して</p>
+\[ \hat L^2 = \hat L_+\hat L_- + \hat L_z^2 - \hbar\hat L_z \qquad (6.79) \]
+<p>逆順の積は</p>
+\[ \hat L_-\hat L_+ = (\hat L_x - i\hat L_y)(\hat L_x + i\hat L_y) = \hat L_x^2 + \hat L_y^2 + i[\hat L_x,\hat L_y] = \hat L_x^2 + \hat L_y^2 - \hbar\hat L_z \]
+<p>から $\hat L_x^2 + \hat L_y^2 = \hat L_-\hat L_+ + \hbar\hat L_z$ で、代入して</p>
+\[ \hat L^2 = \hat L_-\hat L_+ + \hat L_z^2 + \hbar\hat L_z \qquad (6.80) \]
+
+<h3>問3.</h3>
+<p>(6.81) $[\hat L_+,\hat L_-] = 2\hbar\hat L_z$、(6.82) $[\hat L_+,\hat L_z] = -\hbar\hat L_+$、(6.83) $[\hat L_-,\hat L_z] = \hbar\hat L_-$ を示す。(6.47)〜(6.49) から $[\hat L_x,\hat L_y]=i\hbar\hat L_z,\ [\hat L_y,\hat L_z]=i\hbar\hat L_x,\ [\hat L_z,\hat L_x]=i\hbar\hat L_y$。したがって $[\hat L_x,\hat L_z]=-i\hbar\hat L_y$。</p>
+\[ [\hat L_+,\hat L_-] = [\hat L_x + i\hat L_y,\ \hat L_x - i\hat L_y] = -i[\hat L_x,\hat L_y] + i[\hat L_y,\hat L_x] = -2i(i\hbar\hat L_z) = 2\hbar\hat L_z \]
+<p>次に</p>
+\[ [\hat L_+,\hat L_z] = [\hat L_x,\hat L_z] + i[\hat L_y,\hat L_z] = -i\hbar\hat L_y + i(i\hbar\hat L_x) = -\hbar(\hat L_x + i\hat L_y) = -\hbar\hat L_+ \]
+<p>同様に</p>
+\[ [\hat L_-,\hat L_z] = [\hat L_x,\hat L_z] - i[\hat L_y,\hat L_z] = -i\hbar\hat L_y - i(i\hbar\hat L_x) = \hbar(\hat L_x - i\hat L_y) = \hbar\hat L_- \]
+
+<h3>問4.</h3>
+<p>(6.84) $[\hat L_+,\hat L^2] = [\hat L_-,\hat L^2] = 0$ を示す。問8の結果 (6.50) $[\hat L_x,\hat L^2]=0$、(6.51) $[\hat L_y,\hat L^2]=0$ を線形結合すればよく</p>
+\[ [\hat L_+,\hat L^2] = [\hat L_x,\hat L^2] + i[\hat L_y,\hat L^2] = 0 \]
+\[ [\hat L_-,\hat L^2] = [\hat L_x,\hat L^2] - i[\hat L_y,\hat L^2] = 0 \]
+<p>を得る。</p>
+
+</body>
+</html>

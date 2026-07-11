@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第9回演習問題レポート</title>
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  @page { size: A4; margin: 25mm; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "游明朝", "Yu Mincho", "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", serif;
+    font-size: 11pt;
+    line-height: 1.8;
+    color: #000;
+    max-width: 160mm;
+    margin: 0 auto;
+  }
+  .cover {
+    width: 160mm;
+    height: 247mm;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+  }
+  .course { font-size: 14pt; margin-bottom: 1.5em; }
+  .title  { font-size: 22pt; font-weight: bold; margin: 1em 0 3em; letter-spacing: 0.1em; }
+  .info   { font-size: 14pt; line-height: 2.4; }
+  h1, h2, h3 {
+    font-family: "游ゴシック", "Yu Gothic", "ＭＳ ゴシック", sans-serif;
+    font-weight: bold;
+  }
+  h1 { font-size: 14pt; text-align: center; margin: 1em 0 1.5em; }
+  h2 { font-size: 12pt; margin: 1.2em 0 0.3em; }
+  h3 { font-size: 11pt; margin: 0.8em 0 0.2em; }
+  p  { text-indent: 0; margin: 0 0 0.4em; }
+  mjx-container { margin: 0.4em 0; }
+  @media print {
+    h1, h2, h3 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="course">量子力学</p>
+  <p class="title">第9回演習問題レポート</p>
+  <div class="info">
+    <p>提出日:2026年6月23日</p>
+    <p>学籍番号:1Y25F098</p>
+    <p>氏名:土井 康生</p>
+  </div>
+</div>
+
+<h1>第八回演習問題 解答</h1>
+
+<h2>問1.</h2>
+<p>$u_n(x)=\sqrt{2/a}\sin(n\pi x/a)$ より</p>
+\[ \langle u_n|u_n\rangle = \frac{2}{a}\int_0^a \sin^2\!\left(\frac{n\pi x}{a}\right) dx \]
+<p>半角公式 $\sin^2\theta=(1-\cos 2\theta)/2$ で書き換える。</p>
+\[ \langle u_n|u_n\rangle = \frac{2}{a}\cdot\frac{1}{2}\int_0^a\!\left[1-\cos\!\left(\frac{2n\pi x}{a}\right)\right] dx \]
+\[ = \frac{1}{a}\left[ x - \frac{a}{2n\pi}\sin\!\left(\frac{2n\pi x}{a}\right)\right]_0^a \]
+<p>第2項は $x=0,a$ どちらでも $\sin(2n\pi)=\sin 0 =0$ なので消える。</p>
+\[ \langle u_n|u_n\rangle = \frac{1}{a}\cdot a = 1 \]
+
+<h2>問2.</h2>
+<p>$n\neq m$ の場合を考える。積和公式 $\sin A\sin B = \tfrac{1}{2}[\cos(A-B)-\cos(A+B)]$ を使う。</p>
+\[ \langle u_n|u_m\rangle = \frac{2}{a}\int_0^a \sin\!\left(\frac{n\pi x}{a}\right)\sin\!\left(\frac{m\pi x}{a}\right) dx \]
+\[ = \frac{1}{a}\int_0^a\!\left[\cos\!\left(\frac{(n-m)\pi x}{a}\right) - \cos\!\left(\frac{(n+m)\pi x}{a}\right)\right] dx \]
+<p>$n\neq m$ なら $n-m,\,n+m$ はともに非零整数なので</p>
+\[ \int_0^a \cos\!\left(\frac{k\pi x}{a}\right) dx = \left[\frac{a}{k\pi}\sin\!\left(\frac{k\pi x}{a}\right)\right]_0^a = \frac{a}{k\pi}\big(\sin(k\pi)-0\big) = 0 \quad(k\in\mathbb{Z}\setminus\{0\}) \]
+<p>これが両項に効いて $\langle u_n|u_m\rangle=0$。$n=m$ のときは問1から $1$。まとめて</p>
+\[ \langle u_n|u_m\rangle = \delta_{n,m} \]
+
+<h2>問3.</h2>
+<p>(4.22) の関係 $\langle\psi|\hat{A}|\phi\rangle^* = \langle\phi|\hat{A}|\psi\rangle$ で $\psi=\psi_a,\ \phi=\psi_b$ と取る。</p>
+\[ \langle\psi_a|\hat{A}|\psi_b\rangle^* = \langle\psi_b|\hat{A}|\psi_a\rangle \tag{i} \]
+<p>$\hat{A}\psi_b=b\psi_b$ より左辺は</p>
+\[ \langle\psi_a|\hat{A}|\psi_b\rangle^* = \big(b\langle\psi_a|\psi_b\rangle\big)^* = b^*\langle\psi_a|\psi_b\rangle^* = b\,\langle\psi_b|\psi_a\rangle \]
+<p>$\hat{A}\psi_a=a\psi_a$ より右辺は</p>
+\[ \langle\psi_b|\hat{A}|\psi_a\rangle = a\langle\psi_b|\psi_a\rangle \]
+<p>$b,a$ はエルミート性から実数なので $b^*=b,\ a^*=a$、また $\langle\psi_a|\psi_b\rangle^*=\langle\psi_b|\psi_a\rangle$ を用いた。これを (i) に戻すと</p>
+\[ b\,\langle\psi_b|\psi_a\rangle = a\,\langle\psi_b|\psi_a\rangle \]
+<p>移項して</p>
+\[ (b-a)\langle\psi_b|\psi_a\rangle = 0 \]
+<p>これが (4.23) である。元の表記に合わせて書き直すなら $\langle\psi_b|\psi_a\rangle=\langle\psi_a|\psi_b\rangle^*$ を一回使うだけで形が揃う。</p>
+
+<h2>問4.</h2>
+<p>固有状態展開 (4.25) の波動関数</p>
+\[ \psi(x,t) = \sum_n a_n u_n(x) e^{-iE_n t/\hbar} \]
+<p>を $\hat{E}=\hat{H}$ に作用させると、$\hat{H}u_n=E_n u_n$ から</p>
+\[ \hat{E}\psi(x,t) = \sum_m a_m E_m u_m(x) e^{-iE_m t/\hbar} \]
+<p>期待値は</p>
+\[ \langle\hat{E}\rangle = \int_0^a dx\,\psi^*(x,t)\hat{E}\psi(x,t) \]
+\[ = \int_0^a dx\left(\sum_n a_n u_n e^{-iE_n t/\hbar}\right)^{\!*}\left(\sum_m a_m E_m u_m e^{-iE_m t/\hbar}\right) \]
+\[ = \sum_{n,m} a_n^* a_m E_m\, e^{-i(E_m-E_n)t/\hbar}\int_0^a dx\, u_n^* u_m \]
+<p>(4.17) より積分は $\delta_{n,m}$ なので $m=n$ だけ残る。指数も $1$ になり</p>
+\[ \langle\hat{E}\rangle = \sum_n |a_n|^2 E_n \]
+<p>これが (4.30) である。</p>
+
+<h2>問5.</h2>
+
+<h3>① 規格化因子 $N$</h3>
+<p>$\{u_n\}$ の直交性から、$\langle\psi|\psi\rangle$ では異なる $n$ の交差項が全て消える。残るのは展開係数の二乗和。</p>
+\[ \langle\psi|\psi\rangle = |N|^2\big(|2|^2 + |1-2i|^2 + |-3i|^2\big) = |N|^2(4 + 5 + 9) = 18|N|^2 \]
+<p>$\langle\psi|\psi\rangle=1$ から $|N|^2 = 1/18$。位相を実正に取れば</p>
+\[ N = \frac{1}{\sqrt{18}} = \frac{1}{3\sqrt{2}} \]
+
+<h3>② 各量子数の存在確率</h3>
+<p>$n$ 番目の状態にいる確率は $|N c_n|^2$。$c_1=2,\ c_2=1-2i,\ c_3=-3i$ なので</p>
+\[ P_1 = \frac{|2|^2}{18} = \frac{4}{18} = \frac{2}{9} \]
+\[ P_2 = \frac{|1-2i|^2}{18} = \frac{5}{18} \]
+\[ P_3 = \frac{|-3i|^2}{18} = \frac{9}{18} = \frac{1}{2} \]
+<p>和は $2/9+5/18+1/2 = 4/18+5/18+9/18 = 1$ で規格化を満たす。</p>
+
+<h3>③ エネルギー期待値</h3>
+<p>(4.30) より $\langle\hat{E}\rangle = \sum_n E_n|a_n|^2$。$E_n=\hbar^2\pi^2 n^2/(2ma^2)$ を代入する。</p>
+\[ \langle\hat{E}\rangle = \frac{\hbar^2\pi^2}{2ma^2}\!\left(1\cdot\frac{2}{9} + 4\cdot\frac{5}{18} + 9\cdot\frac{1}{2}\right) \]
+<p>分母を18にそろえて</p>
+\[ 1\cdot\frac{2}{9} + 4\cdot\frac{5}{18} + 9\cdot\frac{1}{2} = \frac{4}{18}+\frac{20}{18}+\frac{81}{18} = \frac{105}{18} = \frac{35}{6} \]
+<p>よって</p>
+\[ \langle\hat{E}\rangle = \frac{35\,\hbar^2\pi^2}{12\,ma^2} \]
+
+<h2>問6.</h2>
+
+<h3>① $\hat{x}_i\cdot\hat{x}_j=\delta_{i,j}$</h3>
+<p>定義通りに $\hat{x}_i^T\hat{x}_j$ を計算する。$\hat{x}_i$ の第 $k$ 成分は $\delta_{i,k}$ なので</p>
+\[ \hat{x}_i^T\hat{x}_j = \sum_{k=1}^{3}\delta_{i,k}\delta_{j,k} = \delta_{i,j} \]
+<p>具体例として $\hat{x}_1^T\hat{x}_2 = (1\,0\,0)(0,1,0)^T = 0$、$\hat{x}_1^T\hat{x}_1 = 1$ などとなり矛盾しない。</p>
+
+<h3>② $\sum_i \hat{x}_i:\hat{x}_i = \mathbf{1}$</h3>
+<p>$\hat{x}_i\hat{x}_i^T$ は第 $(i,i)$ 成分のみが $1$ で他は $0$ の $3\times 3$ 行列。たとえば</p>
+\[ \hat{x}_1\hat{x}_1^T = \begin{pmatrix}1\\0\\0\end{pmatrix}(1\;0\;0) = \begin{pmatrix}1&0&0\\0&0&0\\0&0&0\end{pmatrix} \]
+<p>同様に $\hat{x}_2\hat{x}_2^T,\ \hat{x}_3\hat{x}_3^T$ はそれぞれ第 $(2,2),\,(3,3)$ 成分のみ $1$。3つを足すと</p>
+\[ \sum_{i=1}^{3}\hat{x}_i\hat{x}_i^T = \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix} = \mathbf{1} \]
+
+<h3>③ $\mathbf{1}\mathbf{A}$ の計算</h3>
+<p>$\hat{x}_i^T\mathbf{A}$ はスカラーで $\mathbf{A}$ の第 $i$ 成分 $a_i$ に等しい。これを使うと</p>
+\[ \left(\sum_{i=1}^{3}\hat{x}_i\hat{x}_i^T\right)\mathbf{A} = \sum_{i=1}^{3}\hat{x}_i\,(\hat{x}_i^T\mathbf{A}) = \sum_{i=1}^{3} a_i\hat{x}_i = \begin{pmatrix}a_1\\a_2\\a_3\end{pmatrix} = \mathbf{A} \]
+<p>$\hat{x}_i^T\mathbf{A}=a_i$ は射影、$a_i\hat{x}_i$ で再構成、という流れ。完備性条件はこの「分解して足し直しても元に戻る」を保証する関係になっている。</p>
+
+<h2>問7.</h2>
+
+<h3>①</h3>
+\[ \langle\psi_i|\psi_j\rangle = \int_{-\infty}^{\infty} \psi_i^*(x)\psi_j(x)\,dx \]
+
+<h3>②</h3>
+<p>$\{\psi_i\}$ が規格直交基底のとき</p>
+\[ \langle\psi_i|\psi_j\rangle = \delta_{i,j} \]
+
+<h3>③</h3>
+<p>問6① の $\hat{x}_i^T\hat{x}_j=\delta_{i,j}$ と ② の $\langle\psi_i|\psi_j\rangle=\delta_{i,j}$ を見比べると、$|\psi_j\rangle$ が縦ベクトルに対応するなら $\langle\psi_i|$ は横ベクトルに対応する。さらに内積で複素共役が取られている点を考えると、$\langle\psi_i|$ は単なる転置ではなく複素共役と転置を併せたエルミート共役。</p>
+\[ \langle\psi_i| = (|\psi_i\rangle)^\dagger \]
+<p>つまりブラはケットのエルミート共役 (双対ベクトル) であり、$\hat{x}_i^T$ の対応物にあたる。</p>
+
+<h3>④</h3>
+<p>問6② の $\sum_i \hat{x}_i\hat{x}_i^T=\mathbf{1}$ に対応する条件。$\hat{x}_i$ をケット、$\hat{x}_i^T$ をブラに置き換えれば</p>
+\[ \sum_i |\psi_i\rangle\langle\psi_i| = \hat{\mathbf{1}} \]
+<p>これが状態ベクトルの完備性条件。$\hat{\mathbf{1}}$ は恒等演算子。</p>
+
+<h3>⑤</h3>
+<p>任意の $|\psi\rangle$ に ④ の両辺を作用させる。</p>
+\[ |\psi\rangle = \hat{\mathbf{1}}|\psi\rangle = \left(\sum_i |\psi_i\rangle\langle\psi_i|\right)|\psi\rangle = \sum_i |\psi_i\rangle\langle\psi_i|\psi\rangle \]
+<p>$c_i\equiv\langle\psi_i|\psi\rangle$ と置けば</p>
+\[ |\psi\rangle = \sum_i c_i|\psi_i\rangle \]
+<p>展開係数 $c_i$ は $|\psi\rangle$ を $|\psi_i\rangle$ の方向に射影した内積として得られる。これは問6③ で $\mathbf{A}=\sum_i a_i\hat{x}_i$ となったのと同じ構造。</p>
+
+<h2>問8.</h2>
+<p>パリティ演算子の定義 $\hat{P}\psi(x)=\psi(-x)$ から、(A.2) の右辺第1項は</p>
+\[ \int_{-\infty}^{\infty} dx\,\psi^*(x)\hat{P}\psi(x) = \int_{-\infty}^{\infty} dx\,\psi^*(x)\psi(-x) \]
+<p>第2項はその複素共役なので</p>
+\[ \left(\int_{-\infty}^{\infty} dx\,\psi^*(x)\psi(-x)\right)^{\!*} = \int_{-\infty}^{\infty} dx\,\psi(x)\psi^*(-x) = \int_{-\infty}^{\infty} dx\,\psi^*(-x)\psi(x) \]
+<p>これで (A.3) になる。第2項で $y=-x$ と置換すると $dy=-dx$、積分区間は $\infty$ から $-\infty$ に反転するが、$\int_\infty^{-\infty}=-\int_{-\infty}^{\infty}$ で符号が戻り</p>
+\[ \int_{-\infty}^{\infty} dx\,\psi^*(-x)\psi(x) = \int_{-\infty}^{\infty} dy\,\psi^*(y)\psi(-y) \]
+<p>変数名を $y$ から $x$ に書き換えれば第1項と完全に一致する。差はゼロ、すなわち</p>
+\[ \int dx\,\psi^*(x)\hat{P}\psi(x) - \left(\int dx\,\psi^*(x)\hat{P}\psi(x)\right)^{\!*} = 0 \]
+<p>(4.8) の意味でエルミート性が言える。</p>
+
+<h2>問9.</h2>
+<p>交換子は $[\hat{A},\hat{B}]=\hat{A}\hat{B}-\hat{B}\hat{A}$ で定義される。</p>
+<p><strong>反対称性:</strong></p>
+\[ [\hat{B},\hat{A}] = \hat{B}\hat{A}-\hat{A}\hat{B} = -(\hat{A}\hat{B}-\hat{B}\hat{A}) = -[\hat{A},\hat{B}] \]
+<p><strong>線形性:</strong> 演算子の和とスカラー倍は分配されるので</p>
+\[ [\alpha\hat{A}+\beta\hat{B},\hat{C}] = (\alpha\hat{A}+\beta\hat{B})\hat{C} - \hat{C}(\alpha\hat{A}+\beta\hat{B}) \]
+\[ = \alpha\hat{A}\hat{C} + \beta\hat{B}\hat{C} - \alpha\hat{C}\hat{A} - \beta\hat{C}\hat{B} \]
+\[ = \alpha(\hat{A}\hat{C}-\hat{C}\hat{A}) + \beta(\hat{B}\hat{C}-\hat{C}\hat{B}) = \alpha[\hat{A},\hat{C}] + \beta[\hat{B},\hat{C}] \]
+<p>両方とも示せた。</p>
+
+</body>
+</html>

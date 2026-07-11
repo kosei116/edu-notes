@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 期末模擬試験 A・B — 本番形式</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 820px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.7em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.35em;
+  margin-top: 2.5em;
+  color: #333;
+  border-left: 6px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.15em;
+  margin-top: 1.6em;
+  color: #444;
+}
+h4 {
+  font-size: 1.0em;
+  margin-top: 1.2em;
+  color: #555;
+}
+ol, ul { padding-left: 1.6em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.derivation {
+  background: #f3f8ff;
+  border-left: 4px solid #1976d2;
+  padding: 0.8em 1.1em;
+  margin: 1em 0;
+}
+.spine {
+  background: linear-gradient(90deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%);
+  border: 2px solid #f57c00;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin: 1.5em 0;
+}
+.spine h4 { margin-top: 0; color: #e65100; }
+table { border-collapse: collapse; margin: 1em 0; font-size: 0.95em; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.badge {
+  display: inline-block;
+  background: #1976d2;
+  color: #fff;
+  font-size: 0.75em;
+  padding: 0.1em 0.5em;
+  border-radius: 3px;
+  margin-left: 0.3em;
+  vertical-align: middle;
+}
+.badge.star3 { background: #e53935; }
+.badge.star2 { background: #fb8c00; }
+.badge.star1 { background: #757575; }
+.problem {
+  background: #fafafa;
+  border: 1px dashed #999;
+  padding: 1em 1.2em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+.problem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 0.4em;
+  margin-bottom: 0.6em;
+}
+.problem-header strong { color: #1565c0; font-size: 1.05em; }
+.points {
+  background: #1565c0;
+  color: #fff;
+  font-size: 0.85em;
+  padding: 0.15em 0.6em;
+  border-radius: 3px;
+}
+.solstep { margin: 0.6em 0; padding-left: 0.6em; border-left: 3px solid #90caf9; }
+details {
+  margin-top: 0.8em;
+  background: #f5f8fc;
+  border: 1px solid #b0c4de;
+  border-radius: 4px;
+  padding: 0.6em 0.9em;
+}
+details[open] {
+  background: #eef4fb;
+}
+details > summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #0d47a1;
+  padding: 0.2em 0;
+  outline: none;
+}
+details > summary:hover { color: #1976d2; }
+.answer-body { margin-top: 0.8em; padding-top: 0.5em; border-top: 1px dashed #b0c4de; }
+.answer-body p { margin: 0.6em 0; }
+.set-header {
+  background: #e3f2fd;
+  border: 2px solid #1976d2;
+  border-radius: 6px;
+  padding: 1em 1.3em;
+  margin: 2em 0 1em;
+}
+.set-header h2 { border: none; margin: 0; padding: 0; color: #0d47a1; }
+.time-advice {
+  background: #fff9e6;
+  border: 1px solid #f9a825;
+  border-radius: 4px;
+  padding: 0.9em 1.1em;
+  margin: 1em 0;
+  white-space: pre-wrap;
+  font-size: 0.95em;
+  line-height: 1.7;
+}
+.meta {
+  color: #555;
+  font-size: 0.95em;
+  margin: 0.5em 0 1em;
+}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>量子力学 期末模擬試験 セットA・B</h1>
+
+<p class="meta">担当: 宗田／電生2年 &nbsp; | &nbsp; 各セット 90分 / 100点 &nbsp; | &nbsp; 本番形式 (5問構成)</p>
+
+<!-- ============ 受け方 ============ -->
+<section>
+<h2>受け方 — 本番の注意</h2>
+
+<div class="spine">
+<h4>基本ルール</h4>
+<ol>
+<li><strong>1セット90分・100点。</strong> 通しで解いてから解答を開く。途中で解答をチラ見しない。</li>
+<li><strong>時間配分は各セット冒頭に記載</strong>。目安に沿って進め、5分早めに区切ってミス見直しに回す。</li>
+<li><strong>解答は details 要素の中に折りたたみ</strong>。「解答を見る」をクリックして自己採点する。</li>
+<li>白紙で出さないこと。証明系は途中式・恒等式・定義の列挙だけでも部分点。</li>
+<li>持ち込み可 (自筆ノート) を前提。ノート冒頭に <code>[x,p]=iℏ</code>, <code>L̂_∓L̂_±=L̂²−L̂_z²∓ℏL̂_z</code>, <code>E_l=l(l+1)ℏ²/(2I)</code>, <code>u_n=√(2/L)sin(nπx/L)</code>, <code>E_n=n²π²ℏ²/(2mL²)</code> を見開きで置いておく。</li>
+</ol>
+</div>
+
+<div class="key-point">
+<strong>優先順位:</strong> 「取れる問題を先に取る」。証明系で詰まったら次へ。剛体回転子・調和振動子・井戸の「係数表→機械計算」パターンは最優先で完答する。
+</div>
+
+<div class="caution">
+<strong>ミスの典型:</strong>
+<ul>
+<li>複素係数の絶対値2乗を <code>(1-2i)²</code> と書く → 正しくは <code>|1-2i|² = 1+4 = 5</code>。</li>
+<li>エネルギー期待値・確率の分母 <code>Σ|c|²</code> を落とす。</li>
+<li>時間発展で位相に <code>m</code> 依存を書いてしまう (\(E_l\) は \(l\) のみに依存)。</li>
+<li>証明問題で「エルミート性を使った」と一言添えない (減点対象)。</li>
+</ul>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ============ セット A ============ -->
+<!-- ============================================================ -->
+
+<div class="set-header">
+<h2>セットA — 証明・記述重視 (90分 / 100点)</h2>
+<p class="meta">Born解釈、エルミート性、Ehrenfest、角運動量、剛体回転子。証明の骨格暗記が試される。</p>
+</div>
+
+<div class="time-advice">【時間配分（合計90分）】
+- 問1（15点・Born解釈＋確率流）: 10分 — 定型文で確実に取る。書き出し暗記推奨。
+- 問2（20点・エルミート性から実固有値＋直交性）: 15分 — 証明のロジック順を暗記。式変形は短い。
+- 問3（20点・Ehrenfest定理）: 15分 — シュレディンガー方程式から機械的に導出。落とせない。
+- 問4（30点・角運動量：交換関係＋L̂±関係式＋mの制限）: 30分 — セット最難関。(1)(2)を先に確実に、(3)は時間があれば深く。
+- 問5（15点・剛体回転子の期待値と確率）: 15分 — 規格化→計算の順で機械的に。ケアレスミス注意。
+- 見直し: 5分
+
+【戦略】
+1. 全問題文を最初の3分で読み、記号定義を確認する。
+2. 問1・問3は暗記型なので先に片付ける（20-25分で40点確保）。
+3. 問2・問4の証明系は「途中式を省略しない」ことで部分点狙い。特に問4は各小問が独立なので、詰まったら次へ。
+4. 問5は最後の余裕時間で計算ミス防止。分母√(和)を最後まで書く。
+5. 持ち込み可（自筆ノート）を前提に、L̂²・L̂z・L̂±の作用式、球面調和関数の直交条件、[x,p]=iℏをノート冒頭に見開きで置いておく。</div>
+
+<!-- 問1 -->
+<div class="problem">
+<div class="problem-header">
+<strong>問1. Born の確率解釈と波動関数への制約，確率の連続の式</strong>
+<span class="points">15点</span>
+</div>
+
+<p>1次元系の波動関数 \(\psi(x,t)\) について，以下の問いに答えなさい。</p>
+
+<p>(1) \(\psi(x,t)\) に対する Born の確率解釈を述べなさい（4点）。</p>
+
+<p>(2) (1) の解釈が \(\psi(x,t)\) に対してもたらす制約（規格化可能性を含め少なくとも3つ）を列挙し，それぞれの物理的意味を簡潔に説明しなさい（5点）。</p>
+
+<p>(3) シュレディンガー方程式 \(i\hbar\,\partial\psi/\partial t = \left[-\dfrac{\hbar^2}{2m}\dfrac{\partial^2}{\partial x^2}+V(x)\right]\psi\) から，確率密度 \(\rho(x,t)=|\psi(x,t)|^2\) が満たす連続の式
+\[\frac{\partial \rho}{\partial t}+\frac{\partial j}{\partial x}=0\]
+を導き，確率流 \(j(x,t)\) の具体形を求めなさい（6点）。</p>
+
+<details>
+<summary>解答を見る (15点)</summary>
+<div class="answer-body">
+
+<p><strong>【(1) Born の解釈】</strong> \(|\psi(x,t)|^2\,dx\) は，時刻 \(t\) に粒子を位置 \(x\) と \(x+dx\) の間に見出す確率を与える。すなわち \(|\psi(x,t)|^2\) は確率密度である。</p>
+
+<p><strong>【(2) 制約】</strong></p>
+<ul>
+<li>(a) <strong>規格化可能性</strong>: 全空間で粒子が存在する確率は 1 なので \(\int_{-\infty}^{\infty}|\psi|^2\,dx=1\)，したがって \(\psi\) は自乗可積分でなければならない。</li>
+<li>(b) <strong>一価性</strong>: 空間の同じ点で確率密度が一意に定まる必要があるため，\(\psi\) は一価関数。</li>
+<li>(c) <strong>連続性</strong>: 確率密度およびその流れが不連続にならないため，\(\psi\) は連続。</li>
+<li>(d) <strong>導関数の連続性</strong>: ポテンシャルが有限であれば \(\partial\psi/\partial x\) も連続（\(\delta\)関数など特異ポテンシャルは例外）。</li>
+<li>(e) <strong>無限遠での消滅</strong>: 規格化可能性の帰結として \(|x|\to\infty\) で \(\psi\to 0\)。</li>
+</ul>
+
+<p><strong>【(3) 確率の連続の式】</strong></p>
+<p>シュレディンガー方程式
+\[i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V\psi \quad(\ast)\]
+と，その複素共役（\(V\)は実数）
+\[-i\hbar\frac{\partial\psi^\ast}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi^\ast}{\partial x^2}+V\psi^\ast \quad(\ast\ast)\]
+を用いる。\(\dfrac{\partial\rho}{\partial t}=\dfrac{\partial}{\partial t}(\psi^\ast\psi)=\psi^\ast\dfrac{\partial\psi}{\partial t}+\psi\dfrac{\partial\psi^\ast}{\partial t}\) に \((\ast)\)，\((\ast\ast)\) を代入すると \(V\) の項は打ち消しあい，
+\[\frac{\partial\rho}{\partial t}=-\frac{\hbar}{2mi}\left(\psi^\ast\frac{\partial^2\psi}{\partial x^2}-\psi\frac{\partial^2\psi^\ast}{\partial x^2}\right).\]
+右辺は \(-\dfrac{\partial}{\partial x}\left[\dfrac{\hbar}{2mi}\left(\psi^\ast\dfrac{\partial\psi}{\partial x}-\psi\dfrac{\partial\psi^\ast}{\partial x}\right)\right]\) と書けるので，確率流を
+\[\boxed{\,j(x,t)=\frac{\hbar}{2mi}\left(\psi^\ast\frac{\partial\psi}{\partial x}-\psi\frac{\partial\psi^\ast}{\partial x}\right)=\frac{\hbar}{m}\mathrm{Im}\left(\psi^\ast\frac{\partial\psi}{\partial x}\right)\,}\]
+と定義すれば \(\dfrac{\partial\rho}{\partial t}+\dfrac{\partial j}{\partial x}=0\) が成立する。</p>
+
+<p><strong>【採点基準の目安】</strong></p>
+<ul>
+<li>(1) 「確率密度」と明言 4点。</li>
+<li>(2) 3つ挙げて各1〜2点，計5点満点。</li>
+<li>(3) 導出手順（両式引き算→\(V\)消去→全微分化）3点，\(j\) の正しい表式 3点。</li>
+</ul>
+
+</div>
+</details>
+</div>
+
+<!-- 問2 -->
+<div class="problem">
+<div class="problem-header">
+<strong>問2. エルミート演算子の基本性質: 固有値の実数性と固有関数の直交性</strong>
+<span class="points">20点</span>
+</div>
+
+<p>内積を \(\langle\phi|\psi\rangle=\int\phi^\ast(x)\psi(x)\,dx\) と定義し，演算子 \(\hat A\) がエルミート，すなわち任意の \(\phi,\psi\) に対して
+\[\langle\phi|\hat A\psi\rangle=\langle\hat A\phi|\psi\rangle\]
+を満たすとする。\(\hat A\) の固有値方程式を \(\hat A\varphi_n=a_n\varphi_n\) とする。</p>
+
+<p>(1) \(\hat A\) の固有値 \(a_n\) がすべて実数であることを証明しなさい（7点）。</p>
+
+<p>(2) 異なる固有値 \(a_m\neq a_n\) に属する固有関数 \(\varphi_m,\varphi_n\) が直交する（\(\langle\varphi_m|\varphi_n\rangle=0\)）ことを証明しなさい（7点）。</p>
+
+<p>(3) 任意の波動関数 \(\psi\) を \(\{\varphi_n\}\) で展開し \(\psi=\sum_n c_n\varphi_n\) とするとき，展開係数 \(c_n\) を \(\varphi_n,\psi\) を用いて表しなさい。また，エネルギー演算子 \(\hat E\)（固有値 \(E_n\)，固有関数 \(\varphi_n\)）に対して
+\[\langle\hat E\rangle=\sum_n|c_n|^2 E_n\]
+が成立することを示しなさい（6点）。</p>
+
+<details>
+<summary>解答を見る (20点)</summary>
+<div class="answer-body">
+
+<p><strong>【(1) 固有値の実数性】</strong></p>
+<p>\(\hat A\varphi_n=a_n\varphi_n\) に対し，\(\varphi_n\) との内積をとる: \(\langle\varphi_n|\hat A\varphi_n\rangle=a_n\langle\varphi_n|\varphi_n\rangle\)。
+一方，エルミート性より \(\langle\varphi_n|\hat A\varphi_n\rangle=\langle\hat A\varphi_n|\varphi_n\rangle=\langle a_n\varphi_n|\varphi_n\rangle=a_n^\ast\langle\varphi_n|\varphi_n\rangle\)（内積の第一引数の複素数は共役として出る）。
+したがって \((a_n-a_n^\ast)\langle\varphi_n|\varphi_n\rangle=0\)。\(\langle\varphi_n|\varphi_n\rangle\neq 0\) なので \(a_n=a_n^\ast\)，すなわち \(a_n\in\mathbb{R}\)。\(\square\)</p>
+
+<p><strong>【(2) 固有関数の直交性】</strong></p>
+<p>\(\hat A\varphi_n=a_n\varphi_n\)，\(\hat A\varphi_m=a_m\varphi_m\) に対して，
+\[\langle\varphi_m|\hat A\varphi_n\rangle=a_n\langle\varphi_m|\varphi_n\rangle.\]
+エルミート性より
+\[\langle\varphi_m|\hat A\varphi_n\rangle=\langle\hat A\varphi_m|\varphi_n\rangle=a_m^\ast\langle\varphi_m|\varphi_n\rangle=a_m\langle\varphi_m|\varphi_n\rangle\quad((1)\text{より }a_m\in\mathbb{R}).\]
+両者の差をとると \((a_n-a_m)\langle\varphi_m|\varphi_n\rangle=0\)。\(a_m\neq a_n\) なので \(\langle\varphi_m|\varphi_n\rangle=0\)。\(\square\)</p>
+
+<p><strong>【(3) 展開係数とエネルギー期待値】</strong></p>
+<p>\(\{\varphi_n\}\) を規格直交系 \(\langle\varphi_m|\varphi_n\rangle=\delta_{mn}\) とすると，\(\psi=\sum_n c_n\varphi_n\) の両辺と \(\varphi_m\) の内積をとって
+\[\langle\varphi_m|\psi\rangle=\sum_n c_n\langle\varphi_m|\varphi_n\rangle=c_m.\quad\therefore\ \boxed{c_n=\langle\varphi_n|\psi\rangle=\int\varphi_n^\ast(x)\psi(x)dx.}\]</p>
+
+<p>エネルギー期待値:
+\[\langle\hat E\rangle=\langle\psi|\hat E|\psi\rangle=\sum_{m,n}c_m^\ast c_n\langle\varphi_m|\hat E\varphi_n\rangle=\sum_{m,n}c_m^\ast c_n E_n\delta_{mn}=\sum_n|c_n|^2 E_n.\ \square\]</p>
+
+<p>物理的意味: \(|c_n|^2\) は測定でエネルギー \(E_n\) を観測する確率であり，期待値はその確率重み付き平均となっている。</p>
+
+<p><strong>【採点基準の目安】</strong></p>
+<ul>
+<li>(1) エルミート性の適用 3点，\(a_n=a_n^\ast\) の結論 4点。</li>
+<li>(2) 二方向からの評価と \(a_m\) の実数性利用 5点，結論 2点。</li>
+<li>(3) \(c_n=\langle\varphi_n|\psi\rangle\) 3点，期待値の展開と \(\delta_{mn}\) 適用 3点。</li>
+</ul>
+
+</div>
+</details>
+</div>
+
+<!-- 問3 -->
+<div class="problem">
+<div class="problem-header">
+<strong>問3. Ehrenfest 型定理と保存量の条件</strong>
+<span class="points">20点</span>
+</div>
+
+<p>波動関数 \(\psi\) が時間依存シュレディンガー方程式 \(i\hbar\,\partial\psi/\partial t=\hat H\psi\) に従うものとする（\(\hat H\) はエルミート）。演算子 \(\hat A\) は陽に時間 \(t\) に依存してよいとする。</p>
+
+<p>(1) 期待値 \(\langle\hat A\rangle_t=\langle\psi|\hat A|\psi\rangle\) に対して
+\[\frac{d}{dt}\langle\hat A\rangle_t=\left\langle\frac{\partial\hat A}{\partial t}\right\rangle_t+\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle_t\]
+が成立することを証明しなさい（8点）。</p>
+
+<p>(2) オブザーバブル \(O\)（演算子 \(\hat O\)）が保存量であるための条件を，(1) の結果を用いて説明しなさい（4点）。</p>
+
+<p>(3) ハミルトニアン \(\hat H=\hat p^2/2m+V(x)\) に対して，(1) の関係式を用いて次を導きなさい（各4点，計8点）。
+\[\frac{d}{dt}\langle x\rangle=\frac{\langle\hat p\rangle}{m},\qquad \frac{d}{dt}\langle\hat p\rangle=-\left\langle\frac{dV}{dx}\right\rangle\]
+（必要なら \([x,\hat p]=i\hbar\)，\([\hat p,f(x)]=-i\hbar\,f'(x)\) を用いてよい。）</p>
+
+<details>
+<summary>解答を見る (20点)</summary>
+<div class="answer-body">
+
+<p><strong>【(1) 導出】</strong></p>
+<p>\[\frac{d}{dt}\langle\hat A\rangle_t=\int\frac{\partial\psi^\ast}{\partial t}\hat A\psi\,dx+\int\psi^\ast\frac{\partial\hat A}{\partial t}\psi\,dx+\int\psi^\ast\hat A\frac{\partial\psi}{\partial t}dx.\]
+シュレディンガー方程式より \(\dfrac{\partial\psi}{\partial t}=\dfrac{1}{i\hbar}\hat H\psi\)，その複素共役 \(\dfrac{\partial\psi^\ast}{\partial t}=-\dfrac{1}{i\hbar}(\hat H\psi)^\ast\)。\(\hat H\) のエルミート性から \(\int(\hat H\psi)^\ast\hat A\psi\,dx=\int\psi^\ast\hat H\hat A\psi\,dx\)。したがって
+\[\frac{d}{dt}\langle\hat A\rangle_t=-\frac{1}{i\hbar}\int\psi^\ast\hat H\hat A\psi\,dx+\int\psi^\ast\frac{\partial\hat A}{\partial t}\psi\,dx+\frac{1}{i\hbar}\int\psi^\ast\hat A\hat H\psi\,dx\]
+\[=\left\langle\frac{\partial\hat A}{\partial t}\right\rangle_t+\frac{1}{i\hbar}\langle\hat A\hat H-\hat H\hat A\rangle_t=\left\langle\frac{\partial\hat A}{\partial t}\right\rangle_t+\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle_t.\ \square\]</p>
+
+<p><strong>【(2) 保存量の条件】</strong></p>
+<p>\(\hat O\) が陽な時間依存を持たない（\(\partial\hat O/\partial t=0\)）とき，\(\dfrac{d\langle\hat O\rangle}{dt}=\dfrac{i}{\hbar}\langle[\hat H,\hat O]\rangle\)。よって \(\langle\hat O\rangle\) が常に時間不変となる十分条件は
+\[\boxed{\ [\hat H,\hat O]=0\ \text{かつ}\ \partial\hat O/\partial t=0\ }\]
+このとき \(\hat H\) と \(\hat O\) は同時対角化可能で，\(\hat O\) の固有値は良い量子数となる。</p>
+
+<p><strong>【(3) \(x,\hat p\) への適用】</strong></p>
+<p>\(\hat A=x\)（時間非依存）とすると，\([\hat H,x]=\left[\dfrac{\hat p^2}{2m},x\right]+[V(x),x]=\dfrac{1}{2m}[\hat p^2,x]\)。ここで \([\hat p^2,x]=\hat p[\hat p,x]+[\hat p,x]\hat p=-2i\hbar\hat p\) を用いると \([\hat H,x]=-\dfrac{i\hbar}{m}\hat p\)。よって
+\[\frac{d}{dt}\langle x\rangle=\frac{i}{\hbar}\left\langle -\frac{i\hbar}{m}\hat p\right\rangle=\frac{\langle\hat p\rangle}{m}.\ \square\]</p>
+
+<p>\(\hat A=\hat p\)（時間非依存）とすると，\([\hat H,\hat p]=[V(x),\hat p]=-[\hat p,V(x)]=i\hbar\dfrac{dV}{dx}\)。よって
+\[\frac{d}{dt}\langle\hat p\rangle=\frac{i}{\hbar}\left\langle i\hbar\frac{dV}{dx}\right\rangle=-\left\langle\frac{dV}{dx}\right\rangle.\ \square\]</p>
+
+<p>この二式を合わせると \(m\dfrac{d^2\langle x\rangle}{dt^2}=-\langle dV/dx\rangle\)（Ehrenfestの定理），古典的な Newton の運動方程式の期待値版に対応する。</p>
+
+<p><strong>【採点基準の目安】</strong></p>
+<ul>
+<li>(1) 3項展開 3点，シュレディンガー方程式代入 2点，エルミート性で交換子形にする 3点。</li>
+<li>(2) \([\hat H,\hat O]=0\) と明言 3点，物理的意味 1点。</li>
+<li>(3) \([\hat H,x]\) の計算と \(d\langle x\rangle/dt\) 4点，\([\hat H,\hat p]\) の計算と \(d\langle\hat p\rangle/dt\) 4点。</li>
+</ul>
+
+</div>
+</details>
+</div>
+
+<!-- 問4 -->
+<div class="problem">
+<div class="problem-header">
+<strong>問4. 角運動量: 交換関係, 昇降演算子 \(\hat L_\pm\) の関係式, 量子数 \(m\) の制限</strong>
+<span class="points">30点</span>
+</div>
+
+<p>角運動量演算子を \(\hat{\mathbf L}=\hat{\mathbf r}\times\hat{\mathbf p}\)，成分を \(\hat L_x=\hat y\hat p_z-\hat z\hat p_y\)，\(\hat L_y=\hat z\hat p_x-\hat x\hat p_z\)，\(\hat L_z=\hat x\hat p_y-\hat y\hat p_x\) とする。正準交換関係 \([\hat x_i,\hat p_j]=i\hbar\delta_{ij}\)，\([\hat x_i,\hat x_j]=[\hat p_i,\hat p_j]=0\) を仮定する。\(\hat{\mathbf L}^2\) と \(\hat L_z\) の同時固有関数を \(|Y_{l,m}\rangle\)（規格化）とし，\(\hat{\mathbf L}^2|Y_{l,m}\rangle=\hbar^2 l(l+1)|Y_{l,m}\rangle\)，\(\hat L_z|Y_{l,m}\rangle=\hbar m|Y_{l,m}\rangle\) を満たすものとする。昇降演算子を \(\hat L_\pm=\hat L_x\pm i\hat L_y\) と定義する。</p>
+
+<p>(1) 交換関係 \([\hat L_x,\hat L_y]=i\hbar\hat L_z\) を導きなさい（6点）。</p>
+
+<p>(2) 交換関係 \([\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm\)，\([\hat{\mathbf L}^2,\hat L_\pm]=0\)，および \(\hat L_+\hat L_-=\hat{\mathbf L}^2-\hat L_z^2+\hbar\hat L_z\)，\(\hat L_-\hat L_+=\hat{\mathbf L}^2-\hat L_z^2-\hbar\hat L_z\) を示しなさい（8点）。</p>
+
+<p>(3) \(\hat L_\pm|Y_{l,m}\rangle\) が \(\hat L_z\) の固有値 \(\hbar(m\pm 1)\) に属することを示し，つづいて次式を証明しなさい（10点）。
+\[\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,|Y_{l,m\pm 1}\rangle\]</p>
+
+<p>(4) (3) の結果から，\(m\) は \(-l\le m\le l\) に制限されることを説明しなさい。また，これから原子中の電子配置に対して導かれる規則を述べなさい（6点）。</p>
+
+<details>
+<summary>解答を見る (30点)</summary>
+<div class="answer-body">
+
+<p><strong>【(1) \([\hat L_x,\hat L_y]=i\hbar\hat L_z\)】</strong></p>
+<p>\[[\hat L_x,\hat L_y]=[\hat y\hat p_z-\hat z\hat p_y,\ \hat z\hat p_x-\hat x\hat p_z].\]
+展開し，交換する演算子どうしのペアは消える:
+\[=[\hat y\hat p_z,\hat z\hat p_x]-[\hat y\hat p_z,\hat x\hat p_z]-[\hat z\hat p_y,\hat z\hat p_x]+[\hat z\hat p_y,\hat x\hat p_z].\]
+中の2つは0。\([\hat y\hat p_z,\hat z\hat p_x]=\hat y[\hat p_z,\hat z]\hat p_x=-i\hbar\hat y\hat p_x\)，\([\hat z\hat p_y,\hat x\hat p_z]=\hat p_y\hat x[\hat z,\hat p_z]=i\hbar\hat x\hat p_y\)。
+\[\therefore [\hat L_x,\hat L_y]=-i\hbar\hat y\hat p_x+i\hbar\hat x\hat p_y=i\hbar(\hat x\hat p_y-\hat y\hat p_x)=i\hbar\hat L_z.\ \square\]
+（同様に \([\hat L_y,\hat L_z]=i\hbar\hat L_x\)，\([\hat L_z,\hat L_x]=i\hbar\hat L_y\)。）</p>
+
+<p><strong>【(2) \(\hat L_\pm\) を含む恒等式】</strong></p>
+<ul>
+<li>(a) \([\hat L_z,\hat L_\pm]=[\hat L_z,\hat L_x]\pm i[\hat L_z,\hat L_y]=i\hbar\hat L_y\pm i(-i\hbar\hat L_x)=\pm\hbar(\hat L_x\pm i\hat L_y)=\pm\hbar\hat L_\pm\)。</li>
+<li>(b) \([\hat{\mathbf L}^2,\hat L_x]=[\hat{\mathbf L}^2,\hat L_y]=[\hat{\mathbf L}^2,\hat L_z]=0\) は既知。したがって \([\hat{\mathbf L}^2,\hat L_\pm]=0\)。</li>
+<li>(c) \(\hat L_+\hat L_-=(\hat L_x+i\hat L_y)(\hat L_x-i\hat L_y)=\hat L_x^2+\hat L_y^2-i[\hat L_x,\hat L_y]=\hat L_x^2+\hat L_y^2+\hbar\hat L_z=\hat{\mathbf L}^2-\hat L_z^2+\hbar\hat L_z\)。同様に \(\hat L_-\hat L_+=\hat{\mathbf L}^2-\hat L_z^2-\hbar\hat L_z\)。\(\square\)</li>
+</ul>
+
+<p><strong>【(3) \(\hat L_\pm|Y_{l,m}\rangle\) の関係式】</strong></p>
+<p><em>ステップ1（\(\hat L_z\) の固有値が \(\hbar(m\pm 1)\)）:</em> \([\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm\) を \(|Y_{l,m}\rangle\) に作用させると
+\[\hat L_z(\hat L_\pm|Y_{l,m}\rangle)=\hat L_\pm\hat L_z|Y_{l,m}\rangle\pm\hbar\hat L_\pm|Y_{l,m}\rangle=\hbar(m\pm 1)(\hat L_\pm|Y_{l,m}\rangle).\]
+また \([\hat{\mathbf L}^2,\hat L_\pm]=0\) より \(\hat{\mathbf L}^2(\hat L_\pm|Y_{l,m}\rangle)=\hbar^2 l(l+1)(\hat L_\pm|Y_{l,m}\rangle)\)。よって \(\hat L_\pm|Y_{l,m}\rangle=C_\pm(l,m)\,|Y_{l,m\pm 1}\rangle\)。</p>
+
+<p><em>ステップ2（係数決定）:</em> \((\hat L_+)^\dagger=\hat L_-\)，\((\hat L_-)^\dagger=\hat L_+\) より，\(\||\hat L_\pm Y_{l,m}\rangle\|^2=\langle Y_{l,m}|\hat L_\mp\hat L_\pm|Y_{l,m}\rangle\)。(2) の恒等式を用いて:
+\[\||\hat L_\pm Y_{l,m}\rangle\|^2=\hbar^2\left[l(l+1)-m(m\pm 1)\right]\]
+位相を正の実数にとって
+\[\boxed{\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,|Y_{l,m\pm 1}\rangle.}\ \square\]</p>
+
+<p><strong>【(4) \(m\) の制限と原子構造への帰結】</strong></p>
+<p>ノルムは非負なので \(l(l+1)-m(m\pm 1)\ge 0\)。\(m\) の最大値 \(m_{\max}\) では \(\hat L_+|Y_{l,m_{\max}}\rangle=0\) が要求され，\(l(l+1)-m_{\max}(m_{\max}+1)=0\Rightarrow m_{\max}=l\)。同様に最小値では \(\hat L_-|Y_{l,m_{\min}}\rangle=0\) から \(m_{\min}=-l\)。したがって
+\[\boxed{-l\le m\le l\quad(\text{整数刻み，計 }2l+1\text{ 個}).}\]</p>
+
+<p><strong>原子構造への帰結:</strong> 与えられた \(l\)（\(s,p,d,f,\dots\) 軌道）に対して \(m\) は \(2l+1\) 個の値をとる。したがって \(s\) 軌道（\(l=0\)）は1個，\(p\) 軌道（\(l=1\)）は3個，\(d\) 軌道（\(l=2\)）は5個の空間状態（軌道）を持ち，主量子数 \(n\) の殻には \(\sum_{l=0}^{n-1}(2l+1)=n^2\) 個の軌道が属する。（電子スピンを踏まえた収容電子数 \(2n^2\)・周期表の s(2),p(6),d(10) 構造は今年の講義範囲外なので触れない。）</p>
+
+<p><strong>【採点基準の目安】</strong></p>
+<ul>
+<li>(1) 展開 3点，交換関係適用 2点，\(\hat L_z\) の形にまとめ 1点。</li>
+<li>(2) 3組すべて正 8点（各項2〜3点）。</li>
+<li>(3) 固有値シフトの証明 3点，ノルム評価 5点，最終式 2点。</li>
+<li>(4) \(m_{\max}=l,m_{\min}=-l\) の導出 3点，原子への帰結 3点。</li>
+</ul>
+
+</div>
+</details>
+</div>
+
+<!-- 問5 -->
+<div class="problem">
+<div class="problem-header">
+<strong>問5. 剛体回転子: 規格化・エネルギー期待値・確率</strong>
+<span class="points">15点</span>
+</div>
+
+<p>ハミルトニアン \(\hat H=\hat{\mathbf L}^2/2I\) に対する剛体回転子の波動関数が，球面調和関数 \(Y_{l,m}(\theta,\phi)\) を用いて次で与えられるとする（\(Y_{l,m}\) は規格直交系）。
+\[\psi(\theta,\phi)=N\left\{Y_{0,0}+(1-2i)Y_{1,0}+\sqrt{3}\,Y_{2,-1}+2Y_{2,1}\right\}\]</p>
+
+<p>(1) 規格化因子 \(N\) を求めなさい（3点）。</p>
+
+<p>(2) エネルギー期待値 \(\langle\hat H\rangle\) を求めなさい（5点）。</p>
+
+<p>(3) 次の確率を求めなさい。(a) \(\mathrm{Prob}(l=2)\)，(b) \(\mathrm{Prob}(m=0)\)，(c) \(\mathrm{Prob}(E=3\hbar^2/I)\)（各点数 (a) 2点，(b) 2点，(c) 3点）。</p>
+
+<details>
+<summary>解答を見る (15点)</summary>
+<div class="answer-body">
+
+<p><strong>【準備】</strong> \(\hat H|Y_{l,m}\rangle=E_l|Y_{l,m}\rangle\)，\(E_l=\dfrac{\hbar^2 l(l+1)}{2I}\)。したがって</p>
+<ul>
+<li>\(E_0=0\)（\(l=0\)）</li>
+<li>\(E_1=\hbar^2/I\)（\(l=1\)）</li>
+<li>\(E_2=3\hbar^2/I\)（\(l=2\)）</li>
+</ul>
+
+<p>展開係数の絶対値2乗（\(N\)を除く）:</p>
+<ul>
+<li>\(Y_{0,0}\): \(|1|^2=1\)</li>
+<li>\(Y_{1,0}\): \(|1-2i|^2=1+4=5\)</li>
+<li>\(Y_{2,-1}\): \(|\sqrt{3}|^2=3\)</li>
+<li>\(Y_{2,1}\): \(|2|^2=4\)</li>
+</ul>
+<p>合計: \(1+5+3+4=13\)。</p>
+
+<p><strong>【(1) 規格化】</strong> \(|N|^2\cdot 13=1\Rightarrow \boxed{N=1/\sqrt{13}}\)。</p>
+
+<p><strong>【(2) エネルギー期待値】</strong>
+\[\langle\hat H\rangle=\frac{1}{13}\left[1\cdot E_0+5\cdot E_1+3\cdot E_2+4\cdot E_2\right]=\frac{1}{13}\left[0+5\cdot\frac{\hbar^2}{I}+7\cdot\frac{3\hbar^2}{I}\right]=\frac{26}{13}\cdot\frac{\hbar^2}{I}=\boxed{\frac{2\hbar^2}{I}}.\]</p>
+
+<p><strong>【(3) 各確率】</strong></p>
+<ul>
+<li>(a) \(\mathrm{Prob}(l=2)=\dfrac{3+4}{13}=\boxed{\dfrac{7}{13}}\)。</li>
+<li>(b) \(\mathrm{Prob}(m=0)=\dfrac{1+5}{13}=\boxed{\dfrac{6}{13}}\)。</li>
+<li>(c) \(E=3\hbar^2/I\) は \(l=2\) に対応。\(\mathrm{Prob}(E=3\hbar^2/I)=\mathrm{Prob}(l=2)=\boxed{\dfrac{7}{13}}\)。</li>
+</ul>
+
+<p><strong>【採点基準の目安】</strong></p>
+<ul>
+<li>(1) \(|N|^2=1/13\) 3点。</li>
+<li>(2) 各 \(E_l\) の代入と加算 3点，最終値 \(2\hbar^2/I\) 2点。</li>
+<li>(3) (a) 2点，(b) 2点，(c) \(l=2\Leftrightarrow E=3\hbar^2/I\) の対応と結果 3点。</li>
+</ul>
+
+</div>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<!-- ============ セット B ============ -->
+<!-- ============================================================ -->
+
+<div class="set-header">
+<h2>セットB — 計算・応用重視 (90分 / 100点)</h2>
+<p class="meta">剛体回転子、無限井戸、\(m\) 量子化の導出、パリティ。「係数表→機械計算」の型を身体に入れる。</p>
+</div>
+
+<div class="time-advice">【時間配分の目安 (90分)】
+- 問1 剛体回転子: 18分 (規格化→期待値→確率を機械的に。ここは満点狙い)
+- 問2 井戸×固有関数展開: 15分 (E_n=n²ε とおいて式を短く)
+- 問3 井戸のu_n/E_n導出: 18分 (境界条件→sin解→規格化の流れを丁寧に)
+- 問4 -l≤m≤l の導出: 20分 (交換子→昇降作用→ノルム非負の3段構え。ここが差がつく)
+- 問5 パリティ・交換子: 12分
+- 見直し: 7分
+
+【方針】
+1. 問1・問2は "|係数|² の合計→N、|係数|²·観測値/合計 で期待値・確率" の一発パターン。落とすと大幅減点なので最優先で完璧に。
+2. 問3の導出は宗田先生が中間範囲を再確認する典型パターン。sin(kL)=0 → k_n=nπ/L の流れを覚えておく。
+3. 問4は L_∓L_± = L²−L_z²∓ℏL_z の恒等式が鍵。ここを暗記しておくと3段目が一瞬で片付く。
+4. 問5(2)のパリティ分解は「x^奇 → 奇関数、x^偶 → 偶関数」で機械的に分けるだけ。落ち着けば取れる。
+5. 分からない問題は飛ばして、取れる問題を先に完成させること。特に問1と問3の前半は絶対に取る。</div>
+
+<!-- B問1 -->
+<div class="problem">
+<div class="problem-header">
+<strong>問1. 剛体回転子の規格化・エネルギー期待値・確率</strong>
+<span class="points">25点</span>
+</div>
+
+<p>ハミルトニアン \(\hat H=\hat{\mathbf L}^2/2I\) で表される剛体回転子の状態が、球面調和関数 \(Y_{l,m}(\theta,\phi)\) を用いて次式で与えられる。
+\[\psi(\theta,\phi)=N\bigl\{2Y_{0,0}(\theta,\phi)+(1-i)Y_{1,0}(\theta,\phi)+Y_{1,1}(\theta,\phi)+\sqrt3\,Y_{2,-2}(\theta,\phi)\bigr\}\]
+\(Y_{l,m}\) は正規直交系 \(\bigl(\int Y_{l,m}^{*}Y_{l',m'}\sin\theta\,d\theta\,d\phi=\delta_{ll'}\delta_{mm'}\bigr)\) とする。</p>
+
+<p>(1) 規格化因子 \(N\) を求めよ。\(N>0\) に取れ。</p>
+<p>(2) エネルギー期待値 \(\langle\hat H\rangle\) を \(\hbar,I\) の式で求めよ。</p>
+<p>(3) 以下の観測確率を求めよ。<br>
+　(a) \(\mathrm{Prob}(l=1)\)<br>
+　(b) \(\mathrm{Prob}(m=0)\)<br>
+　(c) \(\mathrm{Prob}(E=3\hbar^2/I)\)</p>
+
+<details>
+<summary>解答を見る (25点)</summary>
+<div class="answer-body">
+
+<p><strong>【要点】</strong> \(\hat{\mathbf L}^2 Y_{l,m}=\hbar^2 l(l+1)Y_{l,m}\)、\(\hat L_z Y_{l,m}=m\hbar Y_{l,m}\)、\(E_l=\hbar^2 l(l+1)/(2I)\)。展開係数の絶対値二乗の総和で規格化、\(\sum|c_i|^2 o_i / \sum|c_i|^2\) で期待値・確率。</p>
+
+<p><strong>■ (1) 規格化 (7点)</strong></p>
+<p>\(|c_i|^2\) の総和は
+\[|2|^2+|1-i|^2+|1|^2+|\sqrt3|^2=4+2+1+3=10\]
+よって \(\langle\psi|\psi\rangle = |N|^2\cdot 10=1\)
+\[\boxed{\,N=\dfrac{1}{\sqrt{10}}\,}\]</p>
+
+<p><strong>■ (2) エネルギー期待値 (6点)</strong></p>
+<p>各成分のエネルギー固有値は \(E_l=\hbar^2 l(l+1)/(2I)\) より</p>
+<ul>
+<li>\(l=0\): \(E_0=0\)</li>
+<li>\(l=1\): \(E_1=\hbar^2\cdot 2/(2I)=\hbar^2/I\)</li>
+<li>\(l=2\): \(E_2=\hbar^2\cdot 6/(2I)=3\hbar^2/I\)</li>
+</ul>
+<p>\[\langle\hat H\rangle=\dfrac{1}{10}\bigl[4\cdot 0+2\cdot\tfrac{\hbar^2}{I}+1\cdot\tfrac{\hbar^2}{I}+3\cdot\tfrac{3\hbar^2}{I}\bigr]=\dfrac{2+1+9}{10}\dfrac{\hbar^2}{I}=\dfrac{12}{10}\dfrac{\hbar^2}{I}\]
+\[\boxed{\,\langle\hat H\rangle=\dfrac{6\hbar^2}{5I}\,}\]</p>
+
+<p><strong>■ (3) 観測確率 (各4点、計12点)</strong></p>
+<p>(a) \(l=1\) に対応する成分は \(Y_{1,0}\) (\(|1-i|^2=2\)) と \(Y_{1,1}\) (\(|1|^2=1\))。
+\[\mathrm{Prob}(l=1)=\dfrac{2+1}{10}=\boxed{\,\dfrac{3}{10}\,}\]</p>
+
+<p>(b) \(m=0\) に対応する成分は \(Y_{0,0}\) (\(|2|^2=4\)) と \(Y_{1,0}\) (\(|1-i|^2=2\))。
+\[\mathrm{Prob}(m=0)=\dfrac{4+2}{10}=\boxed{\,\dfrac{3}{5}\,}\]</p>
+
+<p>(c) \(E=3\hbar^2/I\) は \(l=2\) に対応。該当成分は \(Y_{2,-2}\) (\(|\sqrt3|^2=3\)) のみ。
+\[\mathrm{Prob}(E=3\hbar^2/I)=\dfrac{3}{10}=\boxed{\,\dfrac{3}{10}\,}\]</p>
+
+<p><strong>【落とし穴】</strong> \(|1-i|^2=1^2+1^2=2\) を \(|1-i|^2=1\) と間違えないこと。「\(E\)の期待値」は成分ごとに \(E_l\) の重み平均で、\(l\) の期待値ではない。</p>
+
+</div>
+</details>
+</div>
+
+<!-- B問2 -->
+<div class="problem">
+<div class="problem-header">
+<strong>問2. 無限障壁井戸における固有関数展開とエネルギー期待値</strong>
+<span class="points">20点</span>
+</div>
+
+<p>幅 \(L\) の無限障壁量子井戸 \(\bigl(V(x)=0\ (0<x<L),\ V=\infty\ (\text{その他})\bigr)\) 中の質量 \(m\) の粒子について、時刻 \(t=0\) における波動関数が
+\[\psi(x,0)=A\bigl\{u_1(x)+2u_2(x)-i\,u_3(x)\bigr\}\]
+で与えられている。\(u_n(x)\) はエネルギー固有関数(\(n=1,2,3,\dots\))、エネルギー固有値は \(E_n=n^2\pi^2\hbar^2/(2mL^2)\)。</p>
+
+<p>(1) 規格化定数 \(A\) を求めよ(\(A>0\))。</p>
+<p>(2) エネルギー期待値 \(\langle\hat H\rangle\) を求めよ。</p>
+<p>(3) \(E=4E_1\) を観測する確率を求めよ。</p>
+<p>(4) 時刻 \(t>0\) における波動関数 \(\psi(x,t)\) を書け。</p>
+
+<details>
+<summary>解答を見る (20点)</summary>
+<div class="answer-body">
+
+<p><strong>【要点】</strong> \(u_n\) は正規直交完備系なので、展開係数 \(a_n\) を使って \(|a_n|^2\) が「エネルギー \(E_n\) を観測する確率」。時間発展は各固有状態に \(e^{-iE_nt/\hbar}\) を付ける。</p>
+
+<p><strong>■ (1) 規格化 (5点)</strong></p>
+<p>\[\langle\psi|\psi\rangle=|A|^2\bigl(|1|^2+|2|^2+|-i|^2\bigr)=|A|^2(1+4+1)=6|A|^2=1\]
+\[\boxed{\,A=\dfrac{1}{\sqrt 6}\,}\]</p>
+
+<p><strong>■ (2) エネルギー期待値 (6点)</strong></p>
+<p>\(E_1\equiv\pi^2\hbar^2/(2mL^2)\) とおくと \(E_2=4E_1\), \(E_3=9E_1\)。
+\[\langle\hat H\rangle=\dfrac{1}{6}\bigl[|1|^2E_1+|2|^2\cdot 4E_1+|-i|^2\cdot 9E_1\bigr]=\dfrac{1+16+9}{6}E_1=\dfrac{26}{6}E_1=\dfrac{13}{3}E_1\]
+\[\boxed{\,\langle\hat H\rangle=\dfrac{13\pi^2\hbar^2}{6mL^2}\,}\]</p>
+
+<p><strong>■ (3) \(E=4E_1\) 観測確率 (4点)</strong></p>
+<p>\(E=4E_1\) は \(n=2\) に対応。\(|a_2|^2 = |2/\sqrt 6|^2=4/6\)。
+\[\boxed{\,\mathrm{Prob}(E=4E_1)=\dfrac{2}{3}\,}\]</p>
+
+<p><strong>■ (4) 時間発展 (5点)</strong></p>
+<p>エネルギー固有状態は \(u_n(x)e^{-iE_nt/\hbar}\) の位相で発展するので、線形結合の各項に位相を付ければよい。
+\[\boxed{\,\psi(x,t)=\dfrac{1}{\sqrt 6}\bigl\{u_1(x)e^{-iE_1 t/\hbar}+2u_2(x)e^{-iE_2 t/\hbar}-i\,u_3(x)e^{-iE_3 t/\hbar}\bigr\}\,}\]
+ここで \(E_n=n^2\pi^2\hbar^2/(2mL^2)\)。</p>
+
+<p><strong>【落とし穴】</strong> (3) の確率は \(|A|^2|c_2|^2\) ではなく、既に規格化された係数 \(A c_2=2/\sqrt 6\) の絶対値二乗として \(4/6\) とする。(2) で \(E_2\) を \(2E_1\) と誤らないこと (\(E_n \propto n^2\))。</p>
+
+</div>
+</details>
+</div>
+
+<!-- B問3 -->
+<div class="problem">
+<div class="problem-header">
+<strong>問3. 1次元無限障壁井戸のエネルギー固有関数と確率</strong>
+<span class="points">20点</span>
+</div>
+
+<p>1次元無限障壁量子井戸
+\[V(x)=\begin{cases}0 & (0<x<L)\\ \infty & (\text{その他})\end{cases}\]
+中の質量 \(m\) の粒子に対する時間非依存Schrödinger方程式
+\[-\dfrac{\hbar^2}{2m}\dfrac{d^2u(x)}{dx^2}+V(x)u(x)=E\,u(x)\]
+を考える。</p>
+
+<p>(1) 井戸内での一般解、境界条件、規格化条件を用いて、エネルギー固有関数 \(u_n(x)\) とエネルギー固有値 \(E_n\) を導出せよ。導出過程を明示すること。(12点)</p>
+
+<p>(2) 波動関数が
+\[\psi(x)=\sqrt{\dfrac{2}{L}}\bigl\{\alpha\sin(\pi x/L)+\beta\sin(3\pi x/L)\bigr\}\quad(\alpha,\beta\in\mathbb R,\ \alpha^2+\beta^2=1)\]
+で与えられるとき、エネルギーを測定して \(E_1\) を得る確率を \(\alpha,\beta\) で表せ。(4点)</p>
+
+<p>(3) さらに \(\alpha=\beta\) の場合、この状態のパリティは井戸中心 \(x=L/2\) に関して偶か奇か。理由と共に答えよ。(4点)</p>
+
+<details>
+<summary>解答を見る (20点)</summary>
+<div class="answer-body">
+
+<p><strong>【要点】</strong> 無限深井戸の解は sin 型・波数量子化 \(k_n L=n\pi\)。井戸中心 \(x=L/2\) に関する対称性は \(\sin(n\pi x/L)\) が \(n\): 奇→偶関数、\(n\): 偶→奇関数。</p>
+
+<p><strong>■ (1) 固有関数・固有値の導出 (12点)</strong></p>
+
+<p>(i) 井戸内 (\(V=0\)) での方程式:
+\[\dfrac{d^2u}{dx^2}=-k^2u,\qquad k^2\equiv\dfrac{2mE}{\hbar^2}\ (>0)\]
+一般解 \(u(x)=A\sin(kx)+B\cos(kx)\)。</p>
+
+<p>(ii) 境界条件: 井戸壁 \(x=0,L\) で \(V=\infty\) より、波動関数は壁の外でゼロで、連続性から
+\[u(0)=0,\quad u(L)=0\]
+\(u(0)=0 \Rightarrow B=0\)。よって \(u(x)=A\sin(kx)\)。
+\(u(L)=A\sin(kL)=0\) で \(A\ne 0\) を要求すると
+\[kL=n\pi\quad(n=1,2,3,\dots)\ \Rightarrow\ k_n=\dfrac{n\pi}{L}\]
+(\(n=0\) は自明解 \(u=0\)、\(n<0\) は正符号と符号違いなので独立ではない。)</p>
+
+<p>(iii) エネルギー固有値:
+\[\boxed{\,E_n=\dfrac{\hbar^2 k_n^2}{2m}=\dfrac{n^2\pi^2\hbar^2}{2mL^2}\quad(n=1,2,3,\dots)\,}\]</p>
+
+<p>(iv) 規格化: \(\int_0^L|u_n|^2 dx=|A|^2\int_0^L\sin^2(n\pi x/L)dx=|A|^2\cdot L/2=1\) より \(A=\sqrt{2/L}\)。
+\[\boxed{\,u_n(x)=\sqrt{\dfrac{2}{L}}\sin\!\bigl(\dfrac{n\pi x}{L}\bigr)\quad(0<x<L)\,}\]</p>
+
+<p><strong>■ (2) \(E_1\) 観測確率 (4点)</strong></p>
+<p>\(\psi=\alpha u_1+\beta u_3\) の形なので、既に規格直交系での展開。
+\[\boxed{\,\mathrm{Prob}(E=E_1)=|\alpha|^2=\alpha^2\,}\]</p>
+
+<p><strong>■ (3) パリティ判定 (4点)</strong></p>
+<p>井戸中心を原点に移すと \(y=x-L/2\)。\(\sin(n\pi x/L)=\sin(n\pi y/L+n\pi/2)\)。</p>
+<ul>
+<li>\(n=1\): \(\sin(\pi y/L+\pi/2)=\cos(\pi y/L)\) → <strong>偶関数</strong></li>
+<li>\(n=3\): \(\sin(3\pi y/L+3\pi/2)=-\cos(3\pi y/L)\) → <strong>偶関数</strong></li>
+</ul>
+<p>\(\alpha=\beta\) の場合、\(\psi\) は偶関数どうしの和なので、<strong>井戸中心に関して偶</strong>である。
+\[\boxed{\,\text{偶関数 (parity }=+1\text{)}\,}\]</p>
+
+<p>(参考) 一般に \(u_n\) は井戸中心に関して \(n\) が奇 → 偶、\(n\) が偶 → 奇。今回は \(n=1,3\) で共に偶なので、線形結合も偶。</p>
+
+<p><strong>【落とし穴】</strong> 導出過程で \(u(0)=u(L)=0\) の要求を「連続性から」と一言添えると論理が閉じる。\(n=0\) を除外する理由(自明解になる)も書けると完璧。</p>
+
+</div>
+</details>
+</div>
+
+<!-- B問4 -->
+<div class="problem">
+<div class="problem-header">
+<strong>問4. 球面調和関数の量子化 \(-l\le m\le l\) の導出</strong>
+<span class="points">20点</span>
+</div>
+
+<p>角運動量演算子 \(\hat{\mathbf L}=(\hat L_x,\hat L_y,\hat L_z)\) に対し、昇降演算子 \(\hat L_\pm\equiv\hat L_x\pm i\hat L_y\) を定義する。球面調和関数を \(Y_{l,m}(\theta,\phi)\)、これを状態ベクトルで \(|Y_{l,m}\rangle\) と書き、次式を満たすとする。
+\[\hat{\mathbf L}^2|Y_{l,m}\rangle=\hbar^2 l(l+1)|Y_{l,m}\rangle,\qquad \hat L_z|Y_{l,m}\rangle=\hbar m|Y_{l,m}\rangle\]
+交換関係 \([\hat L_x,\hat L_y]=i\hbar\hat L_z\) 等(巡回)および \([\hat{\mathbf L}^2,\hat L_i]=0\) は既知として用いてよい。</p>
+
+<p>(1) \([\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm\) を示せ。(4点)</p>
+<p>(2) \(\hat L_\pm|Y_{l,m}\rangle\) が \(\hat L_z\) の固有値 \((m\pm1)\hbar\) の固有状態であることを示せ。(4点)</p>
+<p>(3) \(\hat L_\mp\hat L_\pm=\hat{\mathbf L}^2-\hat L_z^{\,2}\mp\hbar\hat L_z\) を示せ。(4点)</p>
+<p>(4) (3) と、状態のノルムが非負であること \(\bigl\|\hat L_\pm|Y_{l,m}\rangle\bigr\|^2\ge 0\) を用いて、量子数 \(m\) の取りうる範囲が \(-l\le m\le l\) となることを示せ。(8点)</p>
+
+<details>
+<summary>解答を見る (20点)</summary>
+<div class="answer-body">
+
+<p><strong>【要点】</strong> (1)→(2) で \(\hat L_\pm\) が \(m\) を \(\pm 1\) 動かすことが分かる。(3)→(4) で「\(m\) を大きくしすぎるとノルム負」の矛盾を作り、範囲を決める。</p>
+
+<p><strong>■ (1) \([\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm\) (4点)</strong></p>
+<p>\[[\hat L_z,\hat L_\pm]=[\hat L_z,\hat L_x]\pm i[\hat L_z,\hat L_y]=i\hbar\hat L_y\pm i(-i\hbar\hat L_x)=\pm\hbar(\hat L_x\pm i\hat L_y)=\pm\hbar\hat L_\pm\ \Box\]
+(ここで \([\hat L_z,\hat L_x]=i\hbar\hat L_y\), \([\hat L_z,\hat L_y]=-i\hbar\hat L_x\) を用いた。)</p>
+
+<p><strong>■ (2) \(\hat L_\pm|Y_{l,m}\rangle\) の \(\hat L_z\) 固有値 (4点)</strong></p>
+<p>(1) より \(\hat L_z\hat L_\pm=\hat L_\pm\hat L_z\pm\hbar\hat L_\pm\)。両辺を \(|Y_{l,m}\rangle\) に作用させて
+\[\hat L_z\bigl(\hat L_\pm|Y_{l,m}\rangle\bigr)=\hat L_\pm\hat L_z|Y_{l,m}\rangle\pm\hbar\hat L_\pm|Y_{l,m}\rangle=(m\hbar\pm\hbar)\hat L_\pm|Y_{l,m}\rangle=(m\pm 1)\hbar\cdot\hat L_\pm|Y_{l,m}\rangle\]
+よって \(\hat L_\pm|Y_{l,m}\rangle\) は \(\hat L_z\) の固有値 \((m\pm 1)\hbar\) の固有状態。\(\Box\)</p>
+
+<p><strong>■ (3) \(\hat L_\mp\hat L_\pm=\hat{\mathbf L}^2-\hat L_z^{\,2}\mp\hbar\hat L_z\) (4点)</strong></p>
+<p>定義から
+\[\hat L_\mp\hat L_\pm=(\hat L_x\mp i\hat L_y)(\hat L_x\pm i\hat L_y)=\hat L_x^{\,2}+\hat L_y^{\,2}\pm i(\hat L_x\hat L_y-\hat L_y\hat L_x)\]
+\[=\hat L_x^{\,2}+\hat L_y^{\,2}\pm i[\hat L_x,\hat L_y]=\hat L_x^{\,2}+\hat L_y^{\,2}\pm i(i\hbar\hat L_z)=\hat L_x^{\,2}+\hat L_y^{\,2}\mp\hbar\hat L_z\]
+\(\hat{\mathbf L}^2=\hat L_x^{\,2}+\hat L_y^{\,2}+\hat L_z^{\,2}\) より \(\hat L_x^{\,2}+\hat L_y^{\,2}=\hat{\mathbf L}^2-\hat L_z^{\,2}\) を代入して
+\[\hat L_\mp\hat L_\pm=\hat{\mathbf L}^2-\hat L_z^{\,2}\mp\hbar\hat L_z\ \Box\]</p>
+
+<p><strong>■ (4) 量子化 \(-l\le m\le l\) の導出 (8点)</strong></p>
+
+<p>\(\hat L_x,\hat L_y\) はエルミートなので \(\hat L_\pm^{\dagger}=\hat L_\mp\)。したがって
+\[\bigl\|\hat L_\pm|Y_{l,m}\rangle\bigr\|^2=\langle Y_{l,m}|\hat L_\pm^{\dagger}\hat L_\pm|Y_{l,m}\rangle=\langle Y_{l,m}|\hat L_\mp\hat L_\pm|Y_{l,m}\rangle\]</p>
+
+<p>(3) を用いて
+\[=\langle Y_{l,m}|\hat{\mathbf L}^2-\hat L_z^{\,2}\mp\hbar\hat L_z|Y_{l,m}\rangle=\hbar^2 l(l+1)-\hbar^2 m^2\mp\hbar\cdot\hbar m=\hbar^2\bigl[l(l+1)-m(m\pm 1)\bigr]\]</p>
+
+<p>ノルム非負より
+\[l(l+1)-m(m\pm 1)\ge 0\]</p>
+
+<p>(i) 上昇側 (\(\hat L_+\)): \(l(l+1)-m(m+1)\ge 0\iff (l-m)(l+m+1)\ge 0\)</p>
+<p>(ii) 下降側 (\(\hat L_-\)): \(l(l+1)-m(m-1)\ge 0\iff (l+m)(l-m+1)\ge 0\)</p>
+
+<p>\(l\ge 0\) かつ両不等式が共に成立するのは
+\[\boxed{\,-l\le m\le l\,}\]
+この範囲でのみ、\(\hat L_\pm\) を作用させた状態のノルムが物理的に許される(非負)。\(\Box\)</p>
+
+<p>(補足) 端点 \(m=l\) では \(\hat L_+|Y_{l,l}\rangle=0\)(ノルム0)となり、それ以上上げられない。同様に \(m=-l\) で \(\hat L_-|Y_{l,-l}\rangle=0\)。よって \(m\) は \(-l,-l+1,\dots,l-1,l\) の \(2l+1\) 個。</p>
+
+<p><strong>【落とし穴】</strong> (4) で「ノルムが実数だから」ではなく「ノルムが非負だから」が本質。\(\hat L_\pm^{\dagger}=\hat L_\mp\) を明示すること。</p>
+
+</div>
+</details>
+</div>
+
+<!-- B問5 -->
+<div class="problem">
+<div class="problem-header">
+<strong>問5. 交換子と同時固有関数・パリティ演算子</strong>
+<span class="points">15点</span>
+</div>
+
+<p>(1) 演算子 \(\hat A,\hat B\) が \([\hat A,\hat B]=0\) を満たし、かつ \(\hat A\) の固有値がすべて縮退していないとする。\(\hat A\) の固有関数 \(|u_n\rangle\) (\(\hat A|u_n\rangle=a_n|u_n\rangle\)) が同時に \(\hat B\) の固有関数でもあることを示せ。(7点)</p>
+
+<p>(2) パリティ演算子 \(\hat P\) を \(\hat P\psi(x)=\psi(-x)\) で定義する。波動関数
+\[\varphi(x)=N(x+x^2)e^{-x^2/2}\quad(N>0)\]
+をパリティの固有関数の和として \(\varphi=c_+\varphi_++c_-\varphi_-\) (\(\hat P\varphi_\pm=\pm\varphi_\pm\)、\(\|\varphi_\pm\|=1\)) と分解した時、パリティ測定で \(P=+1\) を得る確率 \(|c_+|^2\) を求めよ。必要なら次の積分値を用いてよい。
+\[\int_{-\infty}^{\infty}x^2 e^{-x^2}dx=\dfrac{\sqrt\pi}{2},\qquad \int_{-\infty}^{\infty}x^4 e^{-x^2}dx=\dfrac{3\sqrt\pi}{4}\]
+(8点)</p>
+
+<details>
+<summary>解答を見る (15点)</summary>
+<div class="answer-body">
+
+<p><strong>■ (1) 同時固有関数の証明 (7点)</strong></p>
+<p>\([\hat A,\hat B]=0\) より \(\hat A\hat B=\hat B\hat A\)。\(\hat A|u_n\rangle=a_n|u_n\rangle\) の両辺に \(\hat B\) を作用させ、順序を入れ替えると
+\[\hat B\hat A|u_n\rangle=a_n\hat B|u_n\rangle\ \Longleftrightarrow\ \hat A(\hat B|u_n\rangle)=a_n(\hat B|u_n\rangle)\]
+すなわち \(\hat B|u_n\rangle\) もまた \(\hat A\) の固有値 \(a_n\) の固有関数である。</p>
+
+<p>\(\hat A\) の固有値 \(a_n\) が縮退していない (対応する固有関数は \(|u_n\rangle\) のスカラー倍しか存在しない) ので、ある定数 \(b_n\) が存在して
+\[\hat B|u_n\rangle=b_n|u_n\rangle\]
+と書ける。これは \(|u_n\rangle\) が \(\hat B\) の固有関数(固有値 \(b_n\))であることを意味する。\(\Box\)</p>
+
+<p>(注) 縮退がある場合は、\(\hat B\) は縮退部分空間内で行列を持ち、そこを対角化すれば同時固有関数が取れる、というのが一般命題。</p>
+
+<p><strong>■ (2) パリティ測定確率 (8点)</strong></p>
+<p>偶奇に分解する。\(x^2\) は偶、\(x\) は奇、\(e^{-x^2/2}\) は偶。よって
+\[\varphi(x)=\underbrace{N x^2 e^{-x^2/2}}_{\varphi_+ 成分\,(偶)}+\underbrace{N x\, e^{-x^2/2}}_{\varphi_- 成分\,(奇)}\]</p>
+
+<p>偶成分と奇成分は \(\hat P\) の直交固有関数なので、\(P=+1\) 観測確率は
+\[\mathrm{Prob}(P=+1)=\dfrac{\int|Nx^2 e^{-x^2/2}|^2 dx}{\int|\varphi|^2 dx}=\dfrac{\int x^4 e^{-x^2}dx}{\int(x^2+x^4)e^{-x^2}dx}\]
+(クロス項 \(\int x\cdot x^2 e^{-x^2}dx=\int x^3 e^{-x^2}dx=0\) が奇関数積分で消えることに注意。)</p>
+
+<p>与えられた積分値より
+\[\int x^4 e^{-x^2}dx=\dfrac{3\sqrt\pi}{4},\qquad \int x^2 e^{-x^2}dx=\dfrac{\sqrt\pi}{2}=\dfrac{2\sqrt\pi}{4}\]
+\[\mathrm{Prob}(P=+1)=\dfrac{3\sqrt\pi/4}{3\sqrt\pi/4+2\sqrt\pi/4}=\dfrac{3}{5}\]
+\[\boxed{\,|c_+|^2=\dfrac{3}{5}\,}\]</p>
+
+<p><strong>【落とし穴】</strong> (2) では \(\varphi\) が既に規格化済み (\(\|\varphi\|=1\)) とは書かれていないので、分母に \(\|\varphi\|^2\) を含めて比を取る。クロス項が奇関数積分で消えるという指摘をしないと減点対象。</p>
+
+</div>
+</details>
+</div>
+
+<!-- ============ 締め ============ -->
+<section>
+<h2>模試の後にやること</h2>
+
+<div class="spine">
+<h4>採点 → 弱点抽出 → 反復</h4>
+<ol>
+<li>各セット終了後にすぐ採点。<strong>時間を空けない</strong>。</li>
+<li>間違えた問題は <code>~/edu/2026-spr/量子力学/mistakes.md</code> に「日付・トピック・誤答内容 → 正解パターン」で追記。</li>
+<li>証明系で落とした問題は「解答の骨格 (5〜8ステップ) だけを紙に書き出す」練習を1〜2回。</li>
+<li>計算系で落とした問題は「係数表を書く」ところから機械的に再演。</li>
+<li>試験前日は mistakes.md を読み直すだけでよい。</li>
+</ol>
+</div>
+
+<div class="key-point">
+<strong>目標得点:</strong> セットA・Bともに 80/100 以上。特にセットBの問1・問3(1) と、セットAの問1・問3 は満点。ここが取れれば合格ライン。
+</div>
+</section>
+
+</body>
+</html>

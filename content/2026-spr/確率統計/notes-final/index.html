@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>確率統計 期末対策 — 目次</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;max-width:820px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.7em;border-bottom:3px solid #1e88e5;padding-bottom:.3em;}
+h2{font-size:1.3em;margin-top:2em;border-left:5px solid #1e88e5;padding-left:.5em;}
+a{color:#1565c0;}
+.warn-big{background:#fff3e0;border:2px solid #f9a825;padding:1em 1.2em;margin:1.2em 0;border-radius:6px;}
+.cards{display:grid;grid-template-columns:1fr;gap:.8em;margin:1em 0;}
+.card{border:1px solid #ccc;border-radius:8px;padding:.9em 1.1em;background:#fafafa;transition:.15s;}
+.card:hover{background:#f0f7ff;border-color:#1e88e5;}
+.card a{font-weight:bold;font-size:1.08em;text-decoration:none;}
+.card .desc{color:#555;font-size:.93em;margin-top:.3em;}
+.tag{display:inline-block;font-size:.75em;padding:.1em .5em;border-radius:4px;margin-left:.5em;vertical-align:middle;}
+.tag.heavy{background:#ffcdd2;color:#b71c1c;}
+.tag.mid{background:#fff9c4;color:#795548;}
+.tag.light{background:#c8e6c9;color:#1b5e20;}
+.tag.star{background:#1e88e5;color:#fff;}
+.flow{background:#f3e5f5;border:2px solid #8e24aa;border-radius:8px;padding:1em 1.2em;margin:1.2em 0;font-size:.95em;}
+.flow code{background:#ede7f6;padding:.1em .3em;border-radius:3px;}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.93em;}
+th,td{border:1px solid #bbb;padding:.4em .7em;}
+th{background:#e3f2fd;}
+.ref{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;border-radius:4px;}
+</style>
+</head>
+<body>
+
+<h1>確率・統計 期末対策 — 学習ハブ</h1>
+
+<div class="warn-big">
+<strong>🎯 期末試験: 2026/07/21 (火) 第14回</strong>　担当: 村田 昇<br>
+<strong>範囲</strong>: 統計パート（推定・検定 / スライド07〜12）　<strong>配点</strong>: 試験80%のうち半分（第7回+第14回の合計）<br>
+<strong>持ち込み不可</strong>。ただし問題の「参考」欄に <em>特性関数・Taylor展開・Fisher情報量・漸近正規性の定義と正規分布数表</em> が印字される → これらは暗記不要、<strong>使い方</strong>を習得する。
+</div>
+
+<h2>進め方（おすすめ順）</h2>
+<p>解説 <strong>A → B → C → D</strong>（ここまでで大問1〜3の型を網羅）→ 演習で反復 → 保険で E → 直前に通し演習。</p>
+
+<div class="flow">
+<strong>全体ストーリー</strong><br>
+確率→統計への転回（データ=i.i.d.、狙いは母数θ）→ 推定量の良さ（不偏性・分散）→ <code>Fisher情報量</code>で限界 → <code>最尤推定</code> → <code>漸近正規性</code> √n(θ̂−θ₀)→N(0,1/I) → <code>信頼区間・Z検定</code>
+</div>
+
+<div class="ref">
+<strong>核の武器＝分布処理6ステップ</strong>：①規格化 → ②平均 → ③分散 → ④特性関数 → ⑤Fisher情報量 → ⑥最尤推定量。<br>
+<strong>主要臨界値</strong>：z<sub>0.95</sub>=1.64（片側5%）／ z<sub>0.975</sub>=1.96（両側5%・95%CI）／ z<sub>0.99</sub>=2.33（片側1%）／ z<sub>0.995</sub>=2.58（両側1%・99%CI）
+</div>
+
+<h2>📘 解説資料</h2>
+<div class="cards">
+  <div class="card"><a href="session-A-確率から統計へ.html">Session A — 確率から統計へ</a><span class="tag light">軽</span>
+    <div class="desc">確率と統計の向きの違い／推定量(確率変数) vs 推定値(定数)／不偏性・i.i.d.・加法的雑音モデル。用語の土台。</div></div>
+  <div class="card"><a href="session-B-分布処理-規格化から特性関数.html">Session B — 分布処理 ①〜④</a><span class="tag heavy">重</span>
+    <div class="desc">規格化・平均・分散・特性関数。等比級数／ガンマ積分／平方完成。6分布ぶんの導出付き。中間の特性関数がここで再利用。</div></div>
+  <div class="card"><a href="session-C-Fisherと最尤推定.html">Session C — Fisher情報量・最尤推定</a><span class="tag heavy">重</span>
+    <div class="desc">⑤Fisher情報量（2階微分版が楽）・⑥最尤推定量（対数尤度を微分して0）。分布別に I(θ) と θ̂ を導出。</div></div>
+  <div class="card"><a href="session-D-漸近正規性と検定.html">Session D — 漸近正規性→信頼区間・Z検定</a><span class="tag star">★本丸</span><span class="tag heavy">重</span>
+    <div class="desc">√n(θ̂−θ₀)→N(0,1/I)／漸近信頼区間／Z検定／2標本のプールMLE／数表の引き方。応用大問3の攻略。</div></div>
+  <div class="card"><a href="session-E-t-chi2-F検定.html">Session E — t/χ²/F検定（保険）</a><span class="tag mid">中</span>
+    <div class="desc">過去問3年で未出だが今年初出に備える。χ²・Fの非対称な棄却域だけ押さえる。深追いしない。</div></div>
+</div>
+
+<h2>✏️ 演習問題</h2>
+<div class="cards">
+  <div class="card"><a href="演習1-分布処理ドリル.html">演習1 — 分布処理6ステップ・ドリル</a><span class="tag heavy">大問1・2型</span>
+    <div class="desc">Poisson／ガンマ型／正規／ベルヌーイ／幾何／指数＋新作。各分布を①〜⑥通しで。過去問大問1・2の全解答を兼ねる。</div></div>
+  <div class="card"><a href="演習2-応用-信頼区間と検定.html">演習2 — 応用（信頼区間・検定）</a><span class="tag heavy">大問3型</span>
+    <div class="desc">熱中症搬送(2023)／知事選挙(2024)／カレー屋行列(2025)＋基礎新作。信頼区間→検定→数値判定の一連。</div></div>
+  <div class="card"><a href="演習3-概念と直前チェック.html">演習3 — 概念記述＋直前チェック</a><span class="tag mid">中</span>
+    <div class="desc">推定量/推定値、過誤、p値、片側/両側などの一問一答＋直前チェックリスト＋当日の心構え。</div></div>
+</div>
+
+<h2>🔗 関連ファイル</h2>
+<ul>
+  <li><a href="../study-plan-final.md">study-plan-final.md</a> — 期末対策の全体計画・過去問パターン分析</li>
+  <li><a href="_source-reference.md">_source-reference.md</a> — 全分布の6ステップ答案・過去問の検算済み解答（公式集としても使える）</li>
+  <li><a href="../past_exam/exam2023.pdf">過去問 2023</a> / <a href="../past_exam/exam2024.pdf">2024</a> / <a href="../past_exam/exam2025.pdf">2025</a>（各PDFの後半＝第2回＝期末）</li>
+</ul>
+
+<h2>過去問パターン（3年ほぼ固定）</h2>
+<table>
+  <tr><th></th><th>大問1（離散）</th><th>大問2（連続）</th><th>大問3(・4) 応用</th></tr>
+  <tr><td>型</td><td colspan="2" style="text-align:center">分布 × 6ステップ</td><td>信頼区間＋検定</td></tr>
+  <tr><td>2023</td><td>Poisson</td><td>ガンマ型</td><td>熱中症搬送</td></tr>
+  <tr><td>2024</td><td>正規 N(μ,1)</td><td>ベルヌーイ</td><td>幾何＋知事選挙</td></tr>
+  <tr><td>2025</td><td>幾何</td><td>指数</td><td>カレー屋行列</td></tr>
+</table>
+
+</body>
+</html>

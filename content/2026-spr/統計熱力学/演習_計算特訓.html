@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>基礎統計熱力学 — 計算特訓セット(型別・反復)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fafafa;
+}
+h1 {
+  font-size: 1.55em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.2em;
+  margin-top: 2.4em;
+  color: #0d3b66;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+.intro {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin-bottom: 2em;
+}
+.intro h2 { margin-top: 0.4em; font-size: 1.1em; border: none; padding-left: 0; color: #333; }
+.intro ul { padding-left: 1.4em; }
+.intro li { margin: 0.3em 0; font-size: 0.95em; }
+
+/* ミニ辞典 */
+.glossary {
+  background: #fff8e1;
+  border: 1px solid #f6c453;
+  border-left: 5px solid #f9a825;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin-bottom: 2em;
+}
+.glossary h2 {
+  margin-top: 0.2em;
+  font-size: 1.1em;
+  color: #7a5a00;
+  border: none;
+  padding-left: 0;
+}
+.glossary dl { margin: 0.4em 0; }
+.glossary dt {
+  font-weight: 700;
+  margin-top: 0.7em;
+  color: #5a3d00;
+}
+.glossary dd {
+  margin: 0.15em 0 0 0;
+  padding-left: 1em;
+  font-size: 0.95em;
+}
+
+/* 解法パターン(新) */
+.pattern {
+  background: #e7f0fb;
+  border: 1px solid #9ec1e8;
+  border-left: 5px solid #1565c0;
+  border-radius: 6px;
+  padding: 0.85em 1.25em;
+  margin: 0.9em 0 1.5em;
+}
+.pattern .plabel {
+  display: block;
+  font-weight: 700;
+  color: #0d3b66;
+  font-size: 0.95em;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.35em;
+}
+.pattern ol, .pattern ul { margin: 0.3em 0; padding-left: 1.4em; }
+.pattern li { margin: 0.28em 0; font-size: 0.95em; }
+.pattern p { margin: 0.4em 0; font-size: 0.95em; }
+
+/* 問題ブロック */
+.q {
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-left: 5px solid #1565c0;
+  border-radius: 6px;
+  margin: 1.6em 0;
+  padding: 1em 1.3em 0.6em;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.q-head {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #0d3b66;
+  margin-bottom: 0.4em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+.q-head .num { margin-right: 0.4em; }
+.q-body { margin: 0.5em 0 0.8em; }
+.q-body p { margin: 0.5em 0; }
+
+/* タグ */
+.tag {
+  display: inline-block;
+  font-size: 0.72em;
+  font-weight: 600;
+  padding: 0.12em 0.6em;
+  border-radius: 10px;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+.tag.type-def { background: #6a1b9a; }
+.tag.type-calc { background: #0288d1; }
+.tag.type-arg { background: #ef6c00; }
+.tag.lv.l1 { background: #66bb6a; }
+.tag.lv.l2 { background: #fb8c00; }
+.tag.lv.l3 { background: #c62828; }
+
+/* 解答トグル */
+details.ans {
+  margin-top: 0.6em;
+  border-top: 1px dashed #ccc;
+  padding-top: 0.4em;
+}
+details.ans > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.55em 0.9em;
+  background: #eef4fb;
+  border: 1px solid #b6cee6;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95em;
+  color: #0d3b66;
+  user-select: none;
+  transition: background 0.15s;
+}
+details.ans > summary:hover { background: #dcebf9; }
+details.ans > summary::-webkit-details-marker { display: none; }
+details.ans > summary::before {
+  content: "▶ ";
+  display: inline-block;
+  margin-right: 0.3em;
+  transition: transform 0.15s;
+}
+details.ans[open] > summary::before { content: "▼ "; }
+details.ans[open] > summary {
+  background: #d8e9f8;
+  border-color: #7fa9d0;
+}
+details.ans .ans-body {
+  padding: 0.8em 1em 0.4em;
+  background: #fbfcfe;
+  border: 1px solid #e3ecf5;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+}
+.ans-body h4 {
+  font-size: 0.98em;
+  margin: 1em 0 0.4em;
+  color: #0d3b66;
+  border-bottom: 1px solid #e0e6ed;
+  padding-bottom: 0.2em;
+}
+.ans-body h4:first-child { margin-top: 0; }
+.ans-body p { margin: 0.4em 0; }
+
+/* 高校生向け補足ボックス */
+.hs-note {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.6em 0.9em;
+  margin: 0.7em 0;
+  font-size: 0.93em;
+  border-radius: 0 4px 4px 0;
+}
+.hs-note .label {
+  display: inline-block;
+  font-weight: 700;
+  color: #1b5e20;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  margin-right: 0.4em;
+}
+.hs-note p { margin: 0.3em 0; }
+
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>計算特訓セット — 型別・反復(7/17 教場試験対策)</h1>
+
+<div class="intro">
+<h2>使い方</h2>
+<ul>
+<li>試験は <strong>計算問題が多め(教員談)</strong>。この特訓は計算だけを型別に並べ、<strong>手が止まらないように反復</strong> する構成。全22問、すべて計算(青タグ)。</li>
+<li>各型の先頭に <strong>【解法パターン】</strong>(青枠)がある。まずこれを暗記して、そのまま問題に当てる。本番でも同じ手順で書けば解ける。</li>
+<li>1つの型に基礎(★型は2問)を置き、<strong>基礎 → 数値替え/やや応用</strong> の順。難易度は L1(基礎)→ L2(標準)→ L3(本番)。</li>
+<li><strong>まず自分で解く</strong>。ノートに手を動かして書ききってから、トグル「解答・解説を見る」を開く。</li>
+<li>不正解や曖昧な答えは <code>mistakes.md</code> に追記し、直前見直しで再チェック。</li>
+<li>定数・公式:\(R = 8.31\,\mathrm{J/(mol\cdot K)}\)、\(k_B \approx 1.38\times10^{-23}\,\mathrm{J/K}\)、\(\hbar\)、\(h = 2\pi\hbar\)。単原子理想気体で \(c = 3/2\)、2原子で \(c=5/2\)。ガウス積分 \(\int_{-\infty}^{\infty}e^{-\alpha x^2}dx = \sqrt{\pi/\alpha}\)。自然対数 \(\log=\ln\)、\(\log 2 \approx 0.693\)、\(\log 3 \approx 1.099\)。</li>
+<li>符号の流儀:<strong>系が吸収した熱 \(Q\) を正、系が外界にする仕事 \(W\) を正</strong>。第一法則 \(\Delta U = Q - W\)。</li>
+</ul>
+</div>
+
+<!-- ================= ミニ辞典 ================= -->
+<div class="glossary">
+<h2>計算でつまずかないための記号・道具ミニ辞典(高校生向け・凝縮版)</h2>
+<p style="font-size:0.9em; color:#5a3d00; margin-top:0.2em;">大学範囲の記号を計算に必要な分だけ短くまとめる。詳しい説明は演習A/Bのミニ辞典を参照。各問でも初出時に短く補足する。</p>
+
+<dl>
+  <dt>逆温度 \(\beta = 1/(k_B T)\)</dt>
+  <dd>温度の逆数を \(k_B\) で割った量。「低温=\(\beta\) 大、高温=\(\beta\) 小」。統計力学の計算はほぼ \(\beta\) で進めて、最後に \(T\) へ戻す。</dd>
+
+  <dt>偏微分 \((\partial f/\partial x)_y\)</dt>
+  <dd>\(y\) を定数に固定して \(x\) だけで微分。計算は高校の微分と同じで、固定した変数を「ただの数」と見なすだけ。</dd>
+
+  <dt>温度微分への変換 \(\dfrac{\partial}{\partial T} = -k_B\beta^2\dfrac{\partial}{\partial \beta}\)</dt>
+  <dd>\(\beta = 1/(k_B T)\) より \(d\beta/dT = -1/(k_B T^2) = -k_B\beta^2\)。比熱を出すときの必需品。<strong>マイナスを落とすと \(C\lt 0\) になり必ず間違いと分かる</strong>。</dd>
+
+  <dt>分配関数 \(Z(\beta)=\sum_i e^{-\beta E_i}\) と読み出し公式</dt>
+  <dd>統計力学の親関数。ここから全部が微分で出る:<br>
+  エネルギー期待値 \(\langle\hat H\rangle = -\dfrac{\partial\log Z}{\partial\beta}\)、自由エネルギー \(F = -\dfrac{1}{\beta}\log Z\)、圧力 \(P = \dfrac{1}{\beta}\dfrac{\partial\log Z}{\partial V}\)。<strong>丸暗記でよい</strong>。</dd>
+
+  <dt>期待値 \(\langle A\rangle = \sum_i A_i\,p_i\)、\(p_i = e^{-\beta E_i}/Z\)</dt>
+  <dd>物理量 \(A\) の確率重み付き平均。実験で測る値に対応。</dd>
+
+  <dt>エントロピー \(S\)、自由エネルギー \(F=U-TS\)</dt>
+  <dd>可逆等温では \(dS = dQ_\mathrm{max}/T\)。\(S = -(\partial F/\partial T)_V\)、\(P = -(\partial F/\partial V)_T\)。統計版は \(S = (U-F)/T = U/T + k_B\log Z\)。</dd>
+
+  <dt>カルノー効率 \(\eta = 1 - T_\mathrm{L}/T_\mathrm{H}\)</dt>
+  <dd>2熱源の可逆熱機関の効率。<strong>必ず絶対温度(K)で代入</strong>。逆算問題は連立方程式にするだけ。</dd>
+
+  <dt>熱容量パラメータ \(c\)(ポアソン)</dt>
+  <dd>\(U = cNRT + \text{定数}\) の \(c\)(単原子 \(3/2\)、2原子 \(5/2\))。断熱準静で \(T^c V = \text{一定}\)。高校の比熱比 \(\gamma = (c+1)/c\) と混同しない。</dd>
+
+  <dt>双曲線関数 \(\cosh,\sinh,\tanh\)</dt>
+  <dd>\(\cosh x = \dfrac{e^x+e^{-x}}{2}\)、\(\sinh x=\dfrac{e^x-e^{-x}}{2}\)、\(\tanh x = \sinh x/\cosh x\)。微分は \((\tanh x)' = 1/\cosh^2 x\)、\((\log\cosh x)'=\tanh x\)。2準位系・磁化で頻出。</dd>
+
+  <dt>等分配則</dt>
+  <dd>古典系で、ハミルトニアンに2次形式(\(\propto p^2\) や \(\propto x^2\))で入る <strong>各自由度に平均 \(\tfrac12 k_B T\)</strong> が配分される。\(Z\) を計算しなくても高温の \(U\)・比熱が即座に読める強力な近道。</dd>
+
+  <dt>ガウス積分</dt>
+  <dd>\(\int_{-\infty}^{\infty}e^{-\alpha x^2}dx = \sqrt{\pi/\alpha}\)(\(\alpha\gt 0\))、片側 \(\int_0^{\infty}\) は半分。相空間積分の主役。</dd>
+</dl>
+</div>
+
+
+<!-- ################################################################ 型1 -->
+<h2>型1 ★ カルノー効率 \(\eta = 1 - T_\mathrm{L}/T_\mathrm{H}\) と逆算</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン】</span>
+  <ol>
+    <li><strong>温度は必ず K(絶対温度)</strong> に直す。摂氏のまま比を作らない。</li>
+    <li>効率は1本の式 \(\eta = 1 - T_\mathrm{L}/T_\mathrm{H}\)。仕事が絡めば \(W = \eta\,Q_\mathrm{H}\)、\(Q_\mathrm{L} = Q_\mathrm{H} - W\)。</li>
+    <li>可否の判定:主張する \(\eta\) がカルノー効率 \(\eta_0\) 以下なら可能、超えたら不可能(カルノーの定理)。</li>
+    <li>逆算問題は <strong>2つの状況を式にして連立</strong>。\(T_\mathrm{L}/T_\mathrm{H} = 1-\eta\) の形に直すと1次式になり、引き算で片方が消える。</li>
+  </ol>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問1</span><span class="tag type-calc">計算</span><span class="tag lv l1">L1</span> 効率と仕事(数値代入)</div>
+  <div class="q-body">
+    <p>高温熱源 \(T_\mathrm{H} = 500\,\mathrm{K}\)、低温熱源 \(T_\mathrm{L} = 400\,\mathrm{K}\) のカルノーサイクルがある。</p>
+    <p>(a) 効率 \(\eta_0\) を求めよ。</p>
+    <p>(b) 高温熱源から \(Q_\mathrm{H} = 1.0\times 10^3\,\mathrm{J}\) を吸ったとき、取り出せる仕事 \(W\) と低温熱源に捨てる熱 \(Q_\mathrm{L}\) を求めよ。</p>
+    <p>(c) 別の技術者が同じ2熱源で効率 \(\eta = 0.25\) の機関を作ったと主張している。可能か、理由とともに答えよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <h4>模範解答</h4>
+      <p>(a) \(\eta_0 = 1 - T_\mathrm{L}/T_\mathrm{H} = 1 - 400/500 = 0.20\)、すなわち \(20\%\)。</p>
+      <p>(b) \(W = \eta_0 Q_\mathrm{H} = 0.20\times 1.0\times10^3 = 2.0\times10^2\,\mathrm{J}\)。捨てる熱は \(Q_\mathrm{L} = Q_\mathrm{H} - W = 1000 - 200 = 8.0\times10^2\,\mathrm{J}\)。</p>
+      <p>(c) カルノーの定理より同じ2温度での効率の上限は \(\eta_0 = 0.20\)。主張の \(0.25 \gt 0.20\) は上限を超えるので不可能。</p>
+      <h4>なぜ</h4>
+      <p>効率は「吸った熱のうち仕事に化けた割合」\(W/Q_\mathrm{H}\)。カルノーは可逆で損がなく、この割合が \(1-T_\mathrm{L}/T_\mathrm{H}\) まで届く。どんな機関もこれを超えられないのが第二法則の帰結。</p>
+      <h4>つまずきポイント</h4>
+      <p>摂氏で比を作らない。ここは初めから K なので迷わないが、問題文が °C なら +273 する。</p>
+      <p>\(Q_\mathrm{L}\) は \(\eta_0 Q_\mathrm{H}\) ではなく \(Q_\mathrm{H}-W\)。捨てる熱と取り出す仕事を取り違えない。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問2</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 高熱源を上げて効率2倍(逆算)</div>
+  <div class="q-body">
+    <p>あるカルノーサイクルの効率は \(0.25\) である。低熱源の温度はそのままで、<strong>高熱源の温度を \(100\,\mathrm{K}\) だけ上げた</strong> ところ、効率が \(0.40\) になった。最初の高熱源 \(T_\mathrm{H}\) と低熱源 \(T_\mathrm{L}\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <h4>模範解答</h4>
+      <p>効率の式を2状況に当てる。低熱源 \(T_\mathrm{L}\) は共通。</p>
+      <p>初め、効率 \(0.25\):</p>
+      \[ 0.25 = 1 - \frac{T_\mathrm{L}}{T_\mathrm{H}} \ \Longrightarrow\ \frac{T_\mathrm{L}}{T_\mathrm{H}} = 0.75 \ \Longrightarrow\ T_\mathrm{L} = 0.75\,T_\mathrm{H}. \tag{1} \]
+      <p>高熱源を \(100\,\mathrm{K}\) 上げると効率 \(0.40\):</p>
+      \[ 0.40 = 1 - \frac{T_\mathrm{L}}{T_\mathrm{H} + 100} \ \Longrightarrow\ T_\mathrm{L} = 0.60\,(T_\mathrm{H} + 100). \tag{2} \]
+      <p>(1)(2) を等置して</p>
+      \[ 0.75\,T_\mathrm{H} = 0.60\,T_\mathrm{H} + 60 \ \Longrightarrow\ 0.15\,T_\mathrm{H} = 60 \ \Longrightarrow\ T_\mathrm{H} = 400\,\mathrm{K}. \]
+      <p>(1) に戻して \(T_\mathrm{L} = 0.75\times 400 = 300\,\mathrm{K}\)。</p>
+      \[ T_\mathrm{H} = 400\,\mathrm{K}, \qquad T_\mathrm{L} = 300\,\mathrm{K}. \]
+      <p>検算:\(1 - 300/400 = 0.25\)、上げた後 \(1 - 300/500 = 0.40\)。合う。</p>
+      <h4>なぜ</h4>
+      <p>高熱源を上げると分母 \(T_\mathrm{H}\) が大きくなり、\(T_\mathrm{L}/T_\mathrm{H}\) が小さくなって効率が上がる。効率の値を直接2つ書いて連立するのが最短。</p>
+      <h4>つまずきポイント</h4>
+      <p>「効率2倍」は \(0.25\to0.50\) ではなく問題文どおり \(0.40\)。値は問題文から読む。</p>
+      <p>今回は <strong>高熱源を上げる</strong> 設定。低熱源を下げる設定(演習R問5)と混同すると式(2)の \(+100\) を付ける場所を間違える。変化させた側の温度に手を入れる。</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ################################################################ 型2 -->
+<h2>型2 ★ 理想気体の等温準静膨張・圧縮(\(W\), \(Q\), \(\Delta S\))</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン】</span>
+  <ol>
+    <li>等温準静では毎瞬間 \(P = NRT/V\)。仕事は \(\displaystyle W_\mathrm{max} = \int_{V_0}^{V_1}P\,dV = NRT\log\frac{V_1}{V_0}\)。</li>
+    <li>等温は \(\Delta U = 0\)(理想気体の \(U\) は \(T\) だけの関数)。第一法則 \(\Delta U = Q - W\) から \(Q_\mathrm{max} = W_\mathrm{max}\)。</li>
+    <li>等温準静なので \(\displaystyle \Delta S = \frac{Q_\mathrm{max}}{T} = NR\log\frac{V_1}{V_0}\)。<strong>体積比だけが効く</strong>(絶対体積は不要、単位は L のままでよい)。</li>
+    <li>圧縮(\(V_1\lt V_0\))なら \(\log\lt 0\) で \(W,Q,\Delta S\) はすべて負。系の \(S\) は減るが、環境が同じだけ増えるので可逆。</li>
+  </ol>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問3</span><span class="tag type-calc">計算</span><span class="tag lv l1">L1</span> 等温膨張(基礎)</div>
+  <div class="q-body">
+    <p>理想気体 \(N = 1.0\,\mathrm{mol}\) を、温度 \(T = 300\,\mathrm{K}\) に保ったまま体積 \(V_0 = 2.0\,\mathrm{L}\) から \(V_1 = 4.0\,\mathrm{L}\) へ準静的に等温膨張させた。</p>
+    <p>(a) 系が外界にした仕事 \(W_\mathrm{max}\)、(b) 吸収した熱 \(Q_\mathrm{max}\)、(c) エントロピー変化 \(\Delta S\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校範囲との橋渡し</span>
+        <p>\(W = \int P\,dV\) は高校範囲。等温では \(P = NRT/V\) を入れて \(\int dV/V = \log(V_1/V_0)\) の対数積分になる。\(\log\) は自然対数(底 \(e\))。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>体積比 \(V_1/V_0 = 2\)。</p>
+      <p>(a) \(W_\mathrm{max} = NRT\log(V_1/V_0) = 1.0\times 8.31\times 300\times\log 2 = 2493\times 0.693 \approx 1.73\times10^3\,\mathrm{J}\)。</p>
+      <p>(b) 等温なので \(\Delta U = 0\)、\(Q_\mathrm{max} = W_\mathrm{max} \approx 1.73\times10^3\,\mathrm{J}\)。</p>
+      <p>(c) \(\Delta S = NR\log(V_1/V_0) = 1.0\times 8.31\times 0.693 \approx 5.76\,\mathrm{J/K}\)。</p>
+      <h4>なぜ</h4>
+      <p>\(\Delta S = Q_\mathrm{max}/T\) の分子は熱であって \(\Delta U\) ではない。だから \(\Delta U = 0\) でも \(\Delta S \ne 0\)。膨張して取れる状態が増えた分、乱雑さ(\(S\))が増える。</p>
+      <h4>つまずきポイント</h4>
+      <p>「\(\Delta U = 0\) だから \(\Delta S = 0\)」は誤り。この取り違えが一番多い。</p>
+      <p>体積は L のままでよい(比しか効かない)。SI に直す必要はない。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問4</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 等温圧縮(符号に注意)</div>
+  <div class="q-body">
+    <p>理想気体 \(N = 2.0\,\mathrm{mol}\) を、温度 \(T = 500\,\mathrm{K}\) に保ったまま体積 \(V_0 = 30\,\mathrm{L}\) から \(V_1 = 10\,\mathrm{L}\) へ準静的に等温圧縮した。</p>
+    <p>(a) 系が外界にした仕事 \(W_\mathrm{max}\)、(b) 系が吸収した熱 \(Q_\mathrm{max}\)、(c) 系のエントロピー変化 \(\Delta S\) を求め、それぞれ符号の意味を1文で述べよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <h4>模範解答</h4>
+      <p>体積比 \(V_1/V_0 = 10/30 = 1/3\)、\(\log(1/3) = -\log 3 = -1.099\)。</p>
+      <p>(a) \(W_\mathrm{max} = NRT\log(V_1/V_0) = 2.0\times 8.31\times 500\times(-1.099) = 8310\times(-1.099) \approx -9.1\times10^3\,\mathrm{J}\)。</p>
+      <p>負なので「系が外界にした仕事が負」= 外界が系に \(9.1\times10^3\,\mathrm{J}\) の仕事をした(圧縮するので当然)。</p>
+      <p>(b) 等温 \(\Delta U = 0\) より \(Q_\mathrm{max} = W_\mathrm{max} \approx -9.1\times10^3\,\mathrm{J}\)。負なので系は熱を放出した。</p>
+      <p>(c) \(\Delta S = NR\log(V_1/V_0) = 2.0\times 8.31\times(-1.099) \approx -18.3\,\mathrm{J/K}\)。系のエントロピーは減少した。</p>
+      <h4>なぜ</h4>
+      <p>圧縮では体積が減り、気体の取れる状態が狭まるので \(S\) が減る。ただし放出した熱 \(|Q_\mathrm{max}|\) が環境に入り、環境のエントロピーが \(|Q_\mathrm{max}|/T = 18.3\,\mathrm{J/K}\) 増える。準静なので全体では相殺し、可逆。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(\log(1/3)\) を \(+\log 3\) にしない。圧縮は必ず負。符号で物理(圧縮=仕事される・放熱・\(S\)減)を検算する。</p>
+      <p>系の \(S\) が減っても第二法則には反しない。「\(S\) が減らない」のは孤立系(断熱系)だけ。ここは熱浴と接している。</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ################################################################ 型3 -->
+<h2>型3 断熱準静・ポアソンの関係式(断熱後の温度)</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン】</span>
+  <ol>
+    <li>断熱準静では \(T^c V = \text{一定}\)(ポアソン)。単原子 \(c=3/2\)、2原子 \(c=5/2\)。</li>
+    <li>始・終で \(T_0^c V_0 = T_1^c V_1\)。求める温度は \(\displaystyle T_1 = T_0\left(\frac{V_0}{V_1}\right)^{1/c}\)。</li>
+    <li>指数 \(1/c\) を先に出す(単原子 \(2/3\)、2原子 \(2/5\))。累乗は \(V_0/V_1\) を素因数で処理すると暗算できる。</li>
+    <li>検算:<strong>膨張(\(V\uparrow\))→ 冷える(\(T\downarrow\))、圧縮(\(V\downarrow\))→ 温まる(\(T\uparrow\))</strong>。逆なら指数の上下を間違えている。</li>
+  </ol>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問5</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 単原子・断熱圧縮</div>
+  <div class="q-body">
+    <p>単原子理想気体(\(c = 3/2\))を初期状態 \(T_0 = 300\,\mathrm{K},\ V_0 = 8.0\,\mathrm{L}\) から断熱準静的に圧縮し、体積を \(V_1 = 1.0\,\mathrm{L}\) にした。圧縮後の温度 \(T_1\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">ポアソンの復習</span>
+        <p>断熱準静で成り立つ \(T\)–\(V\) の関係式が \(T^c V = \text{一定}\)。高校の \(PV^\gamma = \text{一定}\) を \(T,V\) で書き直したもの。\(c\) は \(U = cNRT\) の \(c\)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>\(T_0^c V_0 = T_1^c V_1\) より</p>
+      \[ T_1 = T_0\left(\frac{V_0}{V_1}\right)^{1/c} = 300\times\left(\frac{8}{1}\right)^{2/3}. \]
+      <p>\(8^{2/3} = (8^{1/3})^2 = 2^2 = 4\)。よって</p>
+      \[ T_1 = 300\times 4 = 1.2\times10^3\,\mathrm{K}. \]
+      <h4>なぜ</h4>
+      <p>断熱で圧縮すると外から仕事をされ、逃げ場(熱放出)がないので内部エネルギー=温度が上がる。ディーゼルエンジンの着火はこの原理。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(1/c = 2/3\)。指数を \(c = 3/2\) のまま使わない。圧縮なので \(V_0/V_1 = 8 \gt 1\)、温度は上がる。膨張と取り違えて \(T_1 = 75\,\mathrm{K}\) などにしない。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問6</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 2原子・断熱膨張(指数替え)</div>
+  <div class="q-body">
+    <p>2原子理想気体(\(c = 5/2\))を初期状態 \(T_0 = 800\,\mathrm{K},\ V_0 = 1.0\,\mathrm{L}\) から断熱準静的に膨張させ、体積を \(V_1 = 32\,\mathrm{L}\) にした。膨張後の温度 \(T_1\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <h4>模範解答</h4>
+      <p>2原子なので \(c = 5/2\)、\(1/c = 2/5\)。</p>
+      \[ T_1 = T_0\left(\frac{V_0}{V_1}\right)^{1/c} = 800\times\left(\frac{1}{32}\right)^{2/5}. \]
+      <p>\(32 = 2^5\) なので \(32^{2/5} = (2^5)^{2/5} = 2^2 = 4\)、したがって \((1/32)^{2/5} = 1/4\)。</p>
+      \[ T_1 = 800\times\frac{1}{4} = 2.0\times10^2\,\mathrm{K}. \]
+      <h4>なぜ</h4>
+      <p>膨張で気体が外に仕事をし、断熱でエネルギーの補給がないので冷える。断熱膨張による冷却は冷凍機やロケット排気の温度低下の原理。</p>
+      <h4>つまずきポイント</h4>
+      <p>2原子で \(c\) が \(3/2\) ではなく \(5/2\) になる点だけが単原子との違い。指数 \(1/c = 2/5\) に替える。\(V_0/V_1 = 1/32 \lt 1\) なので温度は下がる(膨張=冷却の検算と合う)。</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ################################################################ 型4 -->
+<h2>型4 エントロピー変化(熱接触・自由膨張・不可逆判定)</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン】</span>
+  <ol>
+    <li>\(S\) は状態量。実際の(暴れた)経路ではなく <strong>都合のよい可逆経路</strong> で \(\Delta S\) を計算してよい。</li>
+    <li>熱容量一定の物体:\(dS = C\,dT/T\) を積分して \(S = C\log T + \text{定数}\)。温度が \(T_a\to T_b\) なら \(\Delta S = C\log(T_b/T_a)\)。</li>
+    <li>理想気体の等温体積変化:\(\Delta S = NR\log(V_1/V_0)\)(温度不変なら自由膨張でもこれで計算できる)。</li>
+    <li><strong>不可逆判定</strong>:孤立系(断熱系)全体で \(\Delta S \gt 0\) なら不可逆、\(=0\) なら可逆。「\(\Delta U=0\) だから \(\Delta S=0\)」は誤り。</li>
+  </ol>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問7</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 2固体の熱接触(数値)</div>
+  <div class="q-body">
+    <p>熱容量がともに \(C_0 = 50\,\mathrm{J/K}\)(定数)の同じ固体が2つある。断熱容器の中で温度 \(T_1 = 300\,\mathrm{K}\) と \(T_2 = 400\,\mathrm{K}\) の状態から接触させ、熱平衡に達した。体積変化(仕事)は無視できる。</p>
+    <p>(a) 最終温度 \(T_3\)、(b) 全体のエントロピー変化 \(\Delta S\) を求め、可逆か不可逆か判定せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <h4>模範解答</h4>
+      <p>(a) 仕事なし・断熱なのでエネルギー保存。熱容量が等しいので中点温度で釣り合う。</p>
+      \[ C_0(T_3 - T_1) + C_0(T_3 - T_2) = 0 \ \Longrightarrow\ T_3 = \frac{T_1 + T_2}{2} = 350\,\mathrm{K}. \]
+      <p>(b) 各固体 \(S = C_0\log T + \text{定数}\)。定数は前後で相殺する。</p>
+      \[ \Delta S = C_0\log\frac{T_3}{T_1} + C_0\log\frac{T_3}{T_2} = C_0\log\frac{T_3^2}{T_1 T_2} = 50\times\log\frac{350^2}{300\times400}. \]
+      <p>真数は \(122500/120000 = 1.0208\)、\(\log 1.0208 = 0.0206\)。したがって</p>
+      \[ \Delta S = 50\times 0.0206 \approx 1.0\,\mathrm{J/K} \ \gt\ 0. \]
+      <p>孤立系で \(S\) が真に増えたので <strong>不可逆</strong>。</p>
+      <h4>なぜ</h4>
+      <p>高温側から低温側へ熱が流れて温度差が消える向きは自然に進む(\(S\) 増)。逆に「同温の2物体が勝手に温度差を作る」のは \(S\) を減らすので起きない。だから熱接触は一方通行=不可逆。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(T_3\) が中点になるのは <strong>熱容量が等しく仕事がない</strong> から。片方が可変体積の気体なら中点にならない。</p>
+      <p>\(\log(T_3^2/(T_1T_2))\gt0\) は相加相乗平均 \((T_1+T_2)^2 \ge 4T_1T_2\)(等号は \(T_1=T_2\))からも言える。\(T_1\ne T_2\) だから狭義に \(\gt 0\)。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問8</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 断熱自由膨張(数値)</div>
+  <div class="q-body">
+    <p>断熱容器を仕切り、片側に理想気体 \(N = 1.0\,\mathrm{mol}\)(温度 \(T\))を入れ、もう片側を真空にしておく。仕切りを外すと気体は全体に広がり、体積が \(V_0\) から \(2V_0\) になった。</p>
+    <p>(a) この過程の仕事 \(W\)、熱 \(Q\)、内部エネルギー変化 \(\Delta U\)、終温を答えよ。</p>
+    <p>(b) 気体のエントロピー変化 \(\Delta S\) を求め、可逆か不可逆か判定せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">自由膨張の要点</span>
+        <p>真空に向かって広がるので気体は外に仕事をしない(\(W=0\))。断熱で \(Q=0\)。第一法則 \(\Delta U = Q - W = 0\)。理想気体は \(U\) が \(T\) だけの関数なので、\(\Delta U=0\) なら <strong>温度も不変</strong>。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(W = 0\)(真空へ膨張)、\(Q = 0\)(断熱)、\(\Delta U = Q - W = 0\)。理想気体だから終温は始温と同じ \(T\)(不変)。</p>
+      <p>(b) \(S\) は状態量。始・終は同じ \(T\)・体積 \(V_0\to2V_0\) なので、同じ2状態を結ぶ <strong>可逆等温膨張</strong> を経路に選んで計算してよい。</p>
+      \[ \Delta S = NR\log\frac{2V_0}{V_0} = 1.0\times 8.31\times\log 2 = 8.31\times0.693 \approx 5.8\,\mathrm{J/K}\ \gt\ 0. \]
+      <p>断熱(孤立系)なのに \(S\) が真に増えたので <strong>不可逆</strong>。</p>
+      <h4>なぜ</h4>
+      <p>\(\Delta U=0\) でも \(\Delta S\gt0\) になるのがこの問題の肝。エントロピーは熱ではなく「取れる状態の広がり」で決まり、体積が倍になれば広がる。可逆等温膨張なら同じ \(\Delta S\) を熱 \(Q_\mathrm{max}=T\Delta S\) で取り込むが、自由膨張は熱も仕事もゼロのまま \(S\) だけ増える。</p>
+      <h4>つまずきポイント</h4>
+      <p>「\(Q=0\) だから \(\Delta S = Q/T = 0\)」は誤り。\(\Delta S = dQ/T\) の等号は <strong>可逆経路</strong> でのみ。実際の自由膨張は不可逆で \(\Delta S \gt dQ/T = 0\)。</p>
+      <p>実際の激しい膨張経路では \(\Delta S\) を積分できない。状態量である性質を使い、可逆経路に乗せ換えて計算する。</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ################################################################ 型5 -->
+<h2>型5 自由エネルギーからの復元(\(S=-\partial F/\partial T\), \(P=-\partial F/\partial V\), \(U\))</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン】</span>
+  <ol>
+    <li>圧力は \(V\) 微分:\(P = -(\partial F/\partial V)_T\)(\(T\) を定数扱い)。\(V\) を含む項だけ効く。</li>
+    <li>エントロピーは \(T\) 微分:\(S = -(\partial F/\partial T)_V\)(\(V\) を定数扱い)。\(T\log T\) の微分は \(\log T + 1\)、\(-RT\log V\) の \(T\) 微分は \(-R\log V\) が残る(積の微分)。</li>
+    <li>内部エネルギーは \(U = F + TS\)。\(F\) と \(TS\) を並べると \(\log\) 項・定数がきれいに消える(検算のカギ)。</li>
+    <li>統計版なら \(F = -\dfrac1\beta\log Z\)、\(U = -\partial_\beta\log Z\)、\(S = (U-F)/T = U/T + k_B\log Z\)。</li>
+  </ol>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問9</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 2原子理想気体の \(F\) から \(P,S,U\)</div>
+  <div class="q-body">
+    <p>1モルの2原子理想気体(\(c = 5/2\))のヘルムホルツ自由エネルギーが</p>
+    \[ F(T,V) = -RT\left(\tfrac{5}{2}\log T + \log V\right) + a\,T + b \]
+    <p>と与えられている(\(a,b\) は定数)。</p>
+    <p>(a) \(P = -(\partial F/\partial V)_T\) を計算し、状態方程式と一致することを示せ。</p>
+    <p>(b) \(S = -(\partial F/\partial T)_V\) を計算せよ。</p>
+    <p>(c) \(F = U - TS\) から \(U\) を求め、\(U = \tfrac52 RT + \text{定数}\) となることを確認せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">偏微分の読み方</span>
+        <p>\((\partial F/\partial V)_T\) は「\(T\) を定数に固定して \(V\) だけで微分」。\(F\) さえ分かれば \(P\) も \(S\) も微分で全部取り出せる(\(F\) が親関数)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(V\) を含むのは \(-RT\log V\) だけ。</p>
+      \[ P = -\left(\frac{\partial F}{\partial V}\right)_T = -\left(-\frac{RT}{V}\right) = \frac{RT}{V}. \]
+      <p>1モルなので \(PV = RT\)、状態方程式に一致。</p>
+      <p>(b) \(T\) 微分は3項に効く。\(-RT\cdot\tfrac52\log T\) は積の微分で \(-\tfrac52 R\log T - \tfrac52 R\)、\(-RT\log V\) は \(-R\log V\)、\(aT\) は \(a\)。</p>
+      \[ \frac{\partial F}{\partial T} = -R\!\left(\tfrac52\log T + \log V\right) - \tfrac52 R + a. \]
+      <p>符号反転して</p>
+      \[ S = -\frac{\partial F}{\partial T} = R\!\left(\tfrac52\log T + \log V\right) + \tfrac52 R - a. \]
+      <p>(c) \(U = F + TS\)。</p>
+      \[ TS = RT\!\left(\tfrac52\log T + \log V\right) + \tfrac52 RT - aT. \]
+      \[ U = F + TS = \bigl[-RT(\cdots) + aT + b\bigr] + \bigl[RT(\cdots) + \tfrac52 RT - aT\bigr] = \tfrac52 RT + b. \]
+      <p>よって \(U = \tfrac52 RT + b\)。2原子理想気体 \(U = cRT + \text{定数}\)(\(c=5/2\))と一致。</p>
+      <h4>なぜ</h4>
+      <p>\(F\) の \(\log\) 項は \(TS\) の同じ \(\log\) 項と相殺し、定数 \(a\) も消える。残るのは温度に比例するエネルギー \(cRT\) だけ。これが「\(F\) には \(U\) と \(S\) の情報が両方畳み込まれている」ことの現れ。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(-RT\log V\) の \(T\) 微分で \(-R\log V\) を落とさない。\(T\log T\) の微分 \(\log T + 1\) の \(+1\) も落とさない(いずれも積の微分)。</p>
+      <p>単原子(\(c=3/2\))と2原子(\(c=5/2\))の違いは係数だけ。手順は同じ。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問10</span><span class="tag type-calc">計算</span><span class="tag lv l3">L3</span> 統計版:スピン1個の \(Z\) から \(F,U,S\)</div>
+  <div class="q-body">
+    <p>磁気モーメント \(\mu_0\) のスピン1個(\(\sigma=\pm1\)、\(E_\sigma = -\mu_0 H\sigma\))が磁場 \(H\) 中にある。分配関数は \(Z_1 = 2\cosh(\beta\mu_0 H)\)。</p>
+    <p>(a) 自由エネルギー \(F\)、(b) エネルギー期待値 \(U = \langle\hat H\rangle\)、(c) エントロピー \(S\) を求めよ。</p>
+    <p>(d) \(S\) の高温極限(\(T\to\infty\))と低温極限(\(T\to0\))を評価し、物理的意味を述べよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">統計版の \(F,U,S\)</span>
+        <p>\(Z\) から \(F = -\frac1\beta\log Z\)、\(U = -\partial_\beta\log Z\)、\(S = (U-F)/T = U/T + k_B\log Z\)。ミクロ(\(Z\))から熱力学量が全部出る。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(F = -\dfrac1\beta\log Z_1 = -k_B T\log\bigl(2\cosh(\beta\mu_0 H)\bigr)\)。</p>
+      <p>(b) \(\log Z_1 = \log 2 + \log\cosh(\beta\mu_0 H)\)。\(\beta\) 微分は \((\log\cosh y)' = \tanh y\) より</p>
+      \[ U = -\frac{\partial\log Z_1}{\partial\beta} = -\mu_0 H\tanh(\beta\mu_0 H). \]
+      <p>(c) \(S = \dfrac{U - F}{T} = \dfrac{U}{T} + k_B\log Z_1\)。</p>
+      \[ S = -\frac{\mu_0 H}{T}\tanh(\beta\mu_0 H) + k_B\log\bigl(2\cosh(\beta\mu_0 H)\bigr). \]
+      <p>(d) 極限:</p>
+      <ul>
+        <li><strong>高温 \(T\to\infty\)(\(\beta\to0\))</strong>:\(\tanh\to0\)、\(\cosh\to1\) なので \(S\to k_B\log 2\)。上下2状態が等確率になり、乱雑さが最大(\(\log 2\) は2状態分)。</li>
+        <li><strong>低温 \(T\to0\)(\(\beta\to\infty\))</strong>:\(\tanh\to1\)、\(\cosh\approx e^{\beta\mu_0 H}/2\) で \(\log(2\cosh)\approx\beta\mu_0 H = \mu_0 H/(k_B T)\)。第1項は \(-\mu_0 H/T\)、第2項は \(k_B\cdot\mu_0 H/(k_B T)=\mu_0 H/T\) で打ち消し \(S\to0\)。基底状態に凍結し、乱れがゼロ(第三法則と整合)。</li>
+      </ul>
+      <h4>なぜ</h4>
+      <p>高温では熱ゆらぎがスピンをかき乱して上下ランダム、状態が2つに散るので \(S = k_B\log2\)。低温では全スピンが磁場方向に揃い、取れる状態が1つに定まるので \(S=0\)。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(S = k_B\log Z\) だけでは不足。正しくは \(S = U/T + k_B\log Z\)。\(U/T\) の項を落とすと低温で \(S\to0\) にならない。</p>
+      <p>低温展開で \(\log(2\cosh y)\approx y\)(\(y\gg1\))を使う。第1項と正確に打ち消すことを確認する。</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ################################################################ 型6 -->
+<h2>型6 ★ 分配関数:2準位系(\(Z_1\), \(\langle E\rangle\), ショットキー比熱)</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン】</span>
+  <ol>
+    <li>状態は2つだけ。\(Z = \sum e^{-\beta E_i}\) は2項で終わり。エネルギーを 0 と \(\varepsilon\) にとると \(Z = 1 + e^{-\beta\varepsilon}\)。</li>
+    <li>エネルギー期待値は \(\langle E\rangle = -\partial_\beta\log Z\)。または \(\langle E\rangle = \sum E_i p_i\) を直接。</li>
+    <li>比熱は \(C = d\langle E\rangle/dT = -k_B\beta^2\,\partial_\beta\langle E\rangle\)。結果は \(C = k_B(\beta\varepsilon)^2\dfrac{e^{\beta\varepsilon}}{(e^{\beta\varepsilon}+1)^2}\)(ショットキー型)。</li>
+    <li>極限:低温 \(C\propto(\beta\varepsilon)^2 e^{-\beta\varepsilon}\to0\)(凍結)、高温 \(C\propto1/T^2\to0\)(飽和)。<strong>両端で0のこぶ型</strong> が2準位系の特徴。</li>
+  </ol>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問11</span><span class="tag type-calc">計算</span><span class="tag lv l1">L1</span> 基底0・励起\(\varepsilon\)の2準位系</div>
+  <div class="q-body">
+    <p>エネルギーが \(0\)(基底)と \(\varepsilon\gt0\)(励起)の2準位系が温度 \(T\) の熱浴に接している。</p>
+    <p>(a) 分配関数 \(Z\)、(b) 励起状態の占有確率 \(p_1\)、(c) エネルギー期待値 \(\langle E\rangle\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">カノニカルの基本</span>
+        <p>温度 \(T\) の熱浴に接した系の状態 \(i\) の確率は \(p_i = e^{-\beta E_i}/Z\)、\(\beta = 1/(k_B T)\)。低エネルギーほど出やすい。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(Z = e^{-\beta\cdot0} + e^{-\beta\varepsilon} = 1 + e^{-\beta\varepsilon}\)。</p>
+      <p>(b) \(p_1 = \dfrac{e^{-\beta\varepsilon}}{1 + e^{-\beta\varepsilon}} = \dfrac{1}{e^{\beta\varepsilon} + 1}\)。</p>
+      <p>(c) \(\langle E\rangle = 0\cdot p_0 + \varepsilon\cdot p_1 = \dfrac{\varepsilon}{e^{\beta\varepsilon} + 1}\)。<br>
+      (\(\langle E\rangle = -\partial_\beta\log Z = -\dfrac{-\varepsilon e^{-\beta\varepsilon}}{1+e^{-\beta\varepsilon}} = \dfrac{\varepsilon}{e^{\beta\varepsilon}+1}\) と一致。)</p>
+      <h4>なぜ</h4>
+      <p>低温(\(\beta\varepsilon\gg1\))では \(e^{\beta\varepsilon}\) が巨大で \(p_1\to0\)、ほぼ基底状態。高温(\(\beta\varepsilon\ll1\))では \(e^{\beta\varepsilon}\to1\) で \(p_1\to1/2\)、上下が等確率になり \(\langle E\rangle\to\varepsilon/2\)。</p>
+      <h4>つまずきポイント</h4>
+      <p>基底を \(0\) に取ると計算が軽い。演習Bのスピン(\(E=\mp\mu_0H\))とはエネルギーの原点が違うだけで、\(\Delta E=\varepsilon\) の物理は同じ。</p>
+      <p>\(p_1 = e^{-\beta\varepsilon}/(1+e^{-\beta\varepsilon})\) を分子分母に \(e^{\beta\varepsilon}\) を掛けて \(1/(e^{\beta\varepsilon}+1)\) と整理すると後が楽。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問12</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> ショットキー比熱と極限</div>
+  <div class="q-body">
+    <p>問11の2準位系(準位 \(0,\ \varepsilon\))について、</p>
+    <p>(a) 比熱 \(C(T) = d\langle E\rangle/dT\) を求めよ。</p>
+    <p>(b) 低温 \((k_B T\ll\varepsilon)\) と高温 \((k_B T\gg\varepsilon)\) の極限を評価し、比熱が両端で0になる「こぶ型」(ショットキー比熱)になることを説明せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">温度微分の道具</span>
+        <p>\(\partial/\partial T = -k_B\beta^2\,\partial/\partial\beta\)。\(\beta\) で微分してから前に \(-k_B\beta^2\) を掛ける。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(\langle E\rangle = \dfrac{\varepsilon}{e^{\beta\varepsilon}+1}\) を \(\beta\) で微分:</p>
+      \[ \frac{\partial\langle E\rangle}{\partial\beta} = \varepsilon\cdot\frac{-\varepsilon e^{\beta\varepsilon}}{(e^{\beta\varepsilon}+1)^2} = -\frac{\varepsilon^2 e^{\beta\varepsilon}}{(e^{\beta\varepsilon}+1)^2}. \]
+      <p>比熱は</p>
+      \[ C(T) = -k_B\beta^2\frac{\partial\langle E\rangle}{\partial\beta} = k_B(\beta\varepsilon)^2\frac{e^{\beta\varepsilon}}{(e^{\beta\varepsilon}+1)^2} = k_B\left(\frac{\varepsilon}{k_B T}\right)^2\frac{e^{\varepsilon/k_BT}}{\bigl(e^{\varepsilon/k_BT}+1\bigr)^2}. \]
+      <p>(b) 極限:</p>
+      <ul>
+        <li><strong>低温 \((\beta\varepsilon\gg1)\)</strong>:分母 \((e^{\beta\varepsilon}+1)^2\approx e^{2\beta\varepsilon}\)、\(e^{\beta\varepsilon}/(e^{\beta\varepsilon}+1)^2\approx e^{-\beta\varepsilon}\)。よって \(C\approx k_B(\beta\varepsilon)^2 e^{-\beta\varepsilon}\to0\)(指数的)。ギャップ \(\varepsilon\) を熱ゆらぎ \(k_BT\) が越えられず励起できない(凍結)。</li>
+        <li><strong>高温 \((\beta\varepsilon\ll1)\)</strong>:\(e^{\beta\varepsilon}\approx1\)、分母 \(\approx4\)。\(C\approx k_B(\beta\varepsilon)^2/4\to0\)(\(1/T^2\))。2状態がほぼ等確率になり、温度を上げてもエネルギーが上がらない(準位が有限個で飽和)。</li>
+      </ul>
+      <p>低温0・高温0で、中間の \(k_B T\sim\varepsilon\) 付近(\(k_BT/\varepsilon\approx0.42\))にピークを持つ <strong>こぶ型</strong>。これがショットキー比熱。</p>
+      <h4>なぜ</h4>
+      <p>比熱は「温度を上げたときエネルギーがどれだけ増えるか」。低温は上れる準位がなく、高温はもう上下均等で上げようがない。中間だけ励起が活発でエネルギーがよく増える=比熱のピーク。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(-k_B\beta^2\) のマイナスを落とすと \(C\lt0\)。物理的にあり得ないので符号チェックに使える。</p>
+      <p>「高温でも0」は準位が有限個の2準位系だけの特徴。無限個ある調和振動子(型7)は高温で \(k_B\) に飽和しこぶにならない。</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ################################################################ 型7 -->
+<h2>型7 ★ 分配関数:調和振動子(量子 \(Z\)・\(\langle H\rangle\)・古典との一致)</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン(量子)】</span>
+  <ol>
+    <li>準位 \(E_n=(n+\tfrac12)\hbar\omega\) を代入。<strong>零点因子 \(e^{-\beta\hbar\omega/2}\)</strong> を出し、残りを等比級数 \(\sum r^n = 1/(1-r)\)(\(r=e^{-\beta\hbar\omega}\))で足す。\(Z = \dfrac{e^{-\beta\hbar\omega/2}}{1-e^{-\beta\hbar\omega}}\)。</li>
+    <li>\(\log Z = -\tfrac{\beta\hbar\omega}{2} - \log(1-e^{-\beta\hbar\omega})\)、\(\langle H\rangle = -\partial_\beta\log Z = \dfrac{\hbar\omega}{2} + \dfrac{\hbar\omega}{e^{\beta\hbar\omega}-1}\)。</li>
+    <li>高温 \((\beta\hbar\omega\ll1)\):\(\langle H\rangle\to k_B T\)(古典)。低温 \((\beta\hbar\omega\gg1)\):\(\langle H\rangle\to\hbar\omega/2\)(零点のみ)。</li>
+  </ol>
+  <span class="plabel" style="margin-top:0.6em;">【解法パターン(古典・相空間)】</span>
+  <p>\(Z = \dfrac1h\int e^{-\beta H}dx\,dp\)。\(H = p^2/2m + \tfrac12 m\omega^2 x^2\) は \(x^2,p^2\) の和なので指数が積に分離、ガウス積分2回。1次元で \(Z=1/(\hbar\beta\omega)\)、\(\langle H\rangle = k_B T\)。次元 \(d\) なら \(Z=(\hbar\beta\omega)^{-d}\)、\(\langle H\rangle = d\,k_B T\)。</p>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問13</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 量子調和振動子 \(Z\)・\(\langle H\rangle\)・極限</div>
+  <div class="q-body">
+    <p>角振動数 \(\omega\) の1次元量子調和振動子(\(E_n = (n+\tfrac12)\hbar\omega\)、\(n=0,1,2,\dots\))について、</p>
+    <p>(a) 分配関数 \(Z(\beta)\)、(b) エネルギー期待値 \(\langle\hat H\rangle\) を求めよ。</p>
+    <p>(c) 高温 \((k_BT\gg\hbar\omega)\) と低温 \((k_BT\ll\hbar\omega)\) の \(\langle\hat H\rangle\) を評価せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">道具は等比級数</span>
+        <p>\(\sum_{n=0}^{\infty}r^n = 1/(1-r)\)(\(|r|\lt1\))。ここで \(r = e^{-\beta\hbar\omega}\) は \(\beta\gt0\) で必ず \(0\lt r\lt1\)。\(\hbar\omega/2\) は零点エネルギー(絶対零度でも残る量子的な振動)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(E_n\) を代入し零点因子をくくり出す。</p>
+      \[ Z(\beta) = \sum_{n=0}^{\infty}e^{-\beta(n+1/2)\hbar\omega} = e^{-\beta\hbar\omega/2}\sum_{n=0}^{\infty}\bigl(e^{-\beta\hbar\omega}\bigr)^n = \frac{e^{-\beta\hbar\omega/2}}{1 - e^{-\beta\hbar\omega}}. \]
+      <p>(b) \(\log Z = -\dfrac{\beta\hbar\omega}{2} - \log(1 - e^{-\beta\hbar\omega})\)。\(\beta\) 微分して</p>
+      \[ \langle\hat H\rangle = -\frac{\partial\log Z}{\partial\beta} = \frac{\hbar\omega}{2} + \frac{\hbar\omega}{e^{\beta\hbar\omega} - 1}. \]
+      <p>(c) 極限:</p>
+      <ul>
+        <li><strong>高温 \((\beta\hbar\omega\ll1)\)</strong>:\(e^{\beta\hbar\omega}-1\approx\beta\hbar\omega\)、\(\dfrac{\hbar\omega}{e^{\beta\hbar\omega}-1}\approx\dfrac1\beta = k_B T\)。零点は無視できて \(\langle\hat H\rangle\approx k_B T\)(古典等分配)。</li>
+        <li><strong>低温 \((\beta\hbar\omega\gg1)\)</strong>:\(\dfrac{\hbar\omega}{e^{\beta\hbar\omega}-1}\approx\hbar\omega\,e^{-\beta\hbar\omega}\to0\)。\(\langle\hat H\rangle\approx\dfrac{\hbar\omega}{2}\)(零点のみ、基底状態に凍結)。</li>
+      </ul>
+      <h4>なぜ</h4>
+      <p>高温では準位間隔 \(\hbar\omega\) が熱ゆらぎ \(k_BT\) より小さく、離散性が見えず連続(古典)に振る舞う。低温では基底に張り付き、量子効果(零点エネルギー)だけが残る。</p>
+      <h4>つまずきポイント</h4>
+      <p>零点因子 \(e^{-\beta\hbar\omega/2}\)(初項、\(n=0\))と公比 \(e^{-\beta\hbar\omega}\) を混同しない。零点 \(\hbar\omega/2\) を落とさない。</p>
+      <p>低温と高温で \(e^{\beta\hbar\omega}-1\) の近似が逆:低温は \(e^{\beta\hbar\omega}\)(\(-1\)無視)、高温は \(\beta\hbar\omega\)(1次項を残す)。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問14</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 古典調和振動子(1次元→3次元)</div>
+  <div class="q-body">
+    <p>(a) ハミルトニアン \(H(x,p) = \dfrac{p^2}{2m} + \dfrac12 m\omega^2 x^2\) の1次元古典調和振動子について、\(Z = \dfrac1h\displaystyle\int_{-\infty}^{\infty}\!dx\int_{-\infty}^{\infty}\!dp\,e^{-\beta H}\) を計算し、\(Z = 1/(\hbar\beta\omega)\) を示せ。さらに \(\langle H\rangle = k_B T\) を導け。</p>
+    <p>(b) 等方な3次元古典調和振動子 \(H = \dfrac{\boldsymbol p^2}{2m} + \dfrac12 m\omega^2\boldsymbol r^2\) の分配関数 \(Z_\mathrm{3D}\) と \(\langle H\rangle\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">積の分離とガウス積分</span>
+        <p>\(H\) が \(x^2\) と \(p^2\) の和なので \(e^{-\beta H} = e^{-\beta p^2/2m}\cdot e^{-\beta m\omega^2 x^2/2}\) と積に割れ、2重積分が1次元積分2つの積になる。各々ガウス積分。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 指数を分離してガウス積分(\(\int e^{-\alpha u^2}du = \sqrt{\pi/\alpha}\))。</p>
+      \[ \int_{-\infty}^{\infty}e^{-\beta p^2/2m}dp = \sqrt{\frac{2\pi m}{\beta}}, \qquad \int_{-\infty}^{\infty}e^{-\beta m\omega^2 x^2/2}dx = \sqrt{\frac{2\pi}{\beta m\omega^2}}. \]
+      <p>掛けて \(h = 2\pi\hbar\) を使う。</p>
+      \[ Z = \frac1h\sqrt{\frac{2\pi m}{\beta}}\sqrt{\frac{2\pi}{\beta m\omega^2}} = \frac1h\cdot\frac{2\pi}{\beta\omega} = \frac{1}{\hbar\beta\omega}. \]
+      <p>\(\log Z = -\log(\hbar\omega) - \log\beta\) より</p>
+      \[ \langle H\rangle = -\frac{\partial\log Z}{\partial\beta} = \frac1\beta = k_B T. \]
+      <p>(b) 3方向は独立で \(Z_\mathrm{3D} = (Z_\mathrm{1D})^3 = \dfrac{1}{(\hbar\beta\omega)^3}\)。\(\log Z_\mathrm{3D} = -3\log(\hbar\omega) - 3\log\beta\)。</p>
+      \[ \langle H\rangle = -\frac{\partial\log Z_\mathrm{3D}}{\partial\beta} = \frac{3}{\beta} = 3k_B T. \]
+      <h4>なぜ</h4>
+      <p>等分配則で即答もできる。1次元振動子は2次形式が2つ(運動 \(p^2\)・位置 \(x^2\))で \(2\times\tfrac12 k_BT = k_BT\)。3次元なら2次形式が6つで \(6\times\tfrac12 k_BT = 3k_BT\)。</p>
+      <h4>つまずきポイント</h4>
+      <p>ガウス積分の \(\alpha\) の抜き出し:\(e^{-\beta p^2/2m}\) の指数は \(-(\beta/2m)p^2\) なので \(\alpha = \beta/2m\)、\(\sqrt{\pi/\alpha} = \sqrt{2\pi m/\beta}\)。</p>
+      <p>分配関数の頭は \(1/h\)、最後に \(h=2\pi\hbar\) を代入して \(1/(\hbar\beta\omega)\) に整える。古典では零点エネルギーが出ない(型7量子の \(\hbar\omega/2\) が消える)。</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ################################################################ 型8 -->
+<h2>型8 ★ 分配関数:箱の中の理想気体(\(PV=Nk_BT\), \(\langle H\rangle\))</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン】</span>
+  <ol>
+    <li>与えられた \(Z_{V,N}\) の <strong>\(\log\)</strong> を取る。積が和になり、\(V\) 依存項・\(\beta\) 依存項を切り分けられる。</li>
+    <li>圧力:\(V\) 依存は \(N\log V\) だけ。\(P = \dfrac1\beta\dfrac{\partial\log Z}{\partial V} = \dfrac1\beta\dfrac{N}{V} = \dfrac{Nk_BT}{V}\) → \(PV = Nk_BT\)。</li>
+    <li>エネルギー:\(\beta\) 依存は \(\log\beta\) の項だけ。\(\langle H\rangle = -\partial_\beta\log Z\)。空間次元 \(d\)、粒子 \(N\) なら \(\langle H\rangle = \tfrac{d}{2}Nk_BT\)、\(C_V = \tfrac{d}{2}Nk_B\)。</li>
+  </ol>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問15</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 3次元理想気体 → \(PV=Nk_BT\), \(C_V\)</div>
+  <div class="q-body">
+    <p>体積 \(V\) の箱の中の質量 \(m\) の同種粒子 \(N\) 個(相互作用なし)の分配関数が</p>
+    \[ Z_{V,N}(\beta) = \frac{V^N}{N!}\left(\frac{m}{2\pi\hbar^2\beta}\right)^{3N/2} \]
+    <p>と与えられている。(a) 状態方程式 \(PV = Nk_BT\)、(b) エネルギー期待値 \(\langle\hat H\rangle\)、(c) 定積熱容量 \(C_V\) を導け。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">読み出し公式</span>
+        <p>圧力 \(P = \dfrac1\beta\dfrac{\partial\log Z}{\partial V}\)、エネルギー \(\langle\hat H\rangle = -\dfrac{\partial\log Z}{\partial\beta}\)。\(\log\) を取れば \(V\) と \(\beta\) が別々の項になり、片方の微分では他方が消える。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>対数を取る。</p>
+      \[ \log Z_{V,N} = N\log V - \log N! + \frac{3N}{2}\log\!\left(\frac{m}{2\pi\hbar^2\beta}\right). \]
+      <p>(a) \(V\) 依存は \(N\log V\) だけ。\(\partial\log Z/\partial V = N/V\)。</p>
+      \[ P = \frac1\beta\cdot\frac{N}{V} = \frac{Nk_BT}{V} \ \Longrightarrow\ PV = Nk_BT. \]
+      <p>(b) \(\beta\) 依存は \(-\dfrac{3N}{2}\log\beta\) だけ。</p>
+      \[ \langle\hat H\rangle = -\frac{\partial\log Z}{\partial\beta} = -\left(-\frac{3N}{2}\cdot\frac1\beta\right) = \frac{3N}{2\beta} = \frac32 Nk_BT. \]
+      <p>(c) \(C_V = \dfrac{\partial\langle\hat H\rangle}{\partial T} = \dfrac32 Nk_B\)。</p>
+      <h4>なぜ</h4>
+      <p>ミクロなエネルギー準位(箱の中の波動関数の境界条件で決まる)から、\(m\) も \(\hbar\) も残らずマクロな \(PV=Nk_BT\) が出る。運動エネルギーが3方向の2次形式で、各 \(\tfrac12 k_BT\)、合計 \(\tfrac32 k_BT\)(等分配と一致)。</p>
+      <h4>つまずきポイント</h4>
+      <p>状態方程式は粒子数 \(N\)(個数)で \(k_B\) を使う形。モル数で書くなら \(N\to nN_A\)、\(R = N_A k_B\) で \(PV=nRT\)。</p>
+      <p>\(1/N!\) は \(V,\beta\) に依らないので \(P,\langle H\rangle\) には効かない(効くのはエントロピーの示量性)。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問16</span><span class="tag type-calc">計算</span><span class="tag lv l3">L3</span> 2次元理想気体(次元替え)</div>
+  <div class="q-body">
+    <p>面積 \(A\) の平面に閉じ込められた質量 \(m\) の同種粒子 \(N\) 個(相互作用なし)の分配関数は</p>
+    \[ Z_{A,N}(\beta) = \frac{A^N}{N!}\left(\frac{m}{2\pi\hbar^2\beta}\right)^{N} \]
+    <p>となる(2次元なので運動量自由度は2個/粒子)。</p>
+    <p>(a) 2次元の「圧力」(単位長さあたりの力)\(\Pi\) を \(\Pi = \dfrac1\beta\dfrac{\partial\log Z}{\partial A}\) で求め、\(\Pi A = Nk_BT\) を示せ。</p>
+    <p>(b) \(\langle\hat H\rangle\) と定積熱容量 \(C\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <h4>模範解答</h4>
+      <p>対数を取る。指数は \(3N/2\) でなく \(N\)(=2次元で \(2N/2\))になる。</p>
+      \[ \log Z_{A,N} = N\log A - \log N! + N\log\!\left(\frac{m}{2\pi\hbar^2\beta}\right). \]
+      <p>(a) \(A\) 依存は \(N\log A\) だけ。\(\partial\log Z/\partial A = N/A\)。</p>
+      \[ \Pi = \frac1\beta\cdot\frac{N}{A} = \frac{Nk_BT}{A} \ \Longrightarrow\ \Pi A = Nk_BT. \]
+      <p>(b) \(\beta\) 依存は \(-N\log\beta\) だけ。</p>
+      \[ \langle\hat H\rangle = -\frac{\partial\log Z}{\partial\beta} = \frac{N}{\beta} = Nk_BT, \qquad C = \frac{\partial\langle\hat H\rangle}{\partial T} = Nk_B. \]
+      <h4>なぜ</h4>
+      <p>3次元の \(PV = Nk_BT\)・\(\langle H\rangle = \tfrac32 Nk_BT\) と全く同じ手順。違いは <strong>運動自由度が3→2</strong> になり、指数が \(3N/2\to N\) に変わる点だけ。エネルギーは2方向の2次形式で \(2\times\tfrac12 k_BT = k_BT\)(等分配)。</p>
+      <h4>つまずきポイント</h4>
+      <p>2次元の指数は \(N\)(\(=2N/2\))。\(3N/2\) のまま使わない。空間次元 \(d\) を変えると \(\langle H\rangle = \tfrac{d}{2}Nk_BT\) に一般化できる。</p>
+      <p>2次元の「圧力」\(\Pi\) は単位長さあたりの力(表面圧)。\(PV\) の役を \(\Pi A\) が担う。</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ################################################################ 型9 -->
+<h2>型9 キュリー則・磁化(\(\langle m\rangle = \mu_0\tanh(\beta\mu_0 H)\), \(\chi = \mu_0^2/k_BT\))</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン】</span>
+  <ol>
+    <li>スピン1個の磁化 \(\langle m\rangle = \mu_0\langle\hat\sigma\rangle = \mu_0\tanh(\beta\mu_0 H)\)。\(N\) 個なら \(M = N\mu_0\tanh(\beta\mu_0 H)\)。</li>
+    <li>磁化率は \(H=0\) での傾き:\(\chi = \left.\dfrac{\partial\langle m\rangle}{\partial H}\right|_{H=0}\)。\((\tanh)' = 1/\cosh^2\)、\(\cosh0 = 1\) を使う。</li>
+    <li>結果はキュリー則 \(\chi = \mu_0^2/(k_B T)\)(1個)、\(N\) 個なら \(\chi = N\mu_0^2/(k_B T)\)。<strong>\(\chi\propto1/T\)</strong>。</li>
+    <li>混同注意:\(\chi\) は \(H\) 微分、比熱 \(C\) は \(T\) 微分。何で微分するかを取り違えない。</li>
+  </ol>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問17</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> キュリー則の導出</div>
+  <div class="q-body">
+    <p>磁気モーメント \(\mu_0\) のスピン1個(\(E_\sigma = -\mu_0 H\sigma\)、\(\sigma=\pm1\))の磁化を \(\langle m\rangle = \mu_0\tanh(\beta\mu_0 H)\) とする。</p>
+    <p>(a) 磁化率 \(\chi(T) = \left.\partial\langle m\rangle/\partial H\right|_{H=0}\) を計算し、キュリー則 \(\chi = \mu_0^2/(k_B T)\) を導け。</p>
+    <p>(b) \(\chi\propto1/T\) の物理的意味を1〜2文で述べよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">磁化率とは</span>
+        <p>弱い磁場をかけたときの磁化の応答係数。\(H\) が小さいとき \(\langle m\rangle\approx\chi H\)。数式では \(H=0\) での \(\langle m\rangle\) の傾き。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(\langle m\rangle = \mu_0\tanh(\beta\mu_0 H)\) を \(H\) で微分。\((\tanh y)' = 1/\cosh^2 y\)、\(y = \beta\mu_0 H\) の \(H\) 微分は \(\beta\mu_0\)。</p>
+      \[ \frac{\partial\langle m\rangle}{\partial H} = \mu_0\cdot\beta\mu_0\cdot\frac{1}{\cosh^2(\beta\mu_0 H)} = \frac{\mu_0^2\beta}{\cosh^2(\beta\mu_0 H)}. \]
+      <p>\(H=0\) で \(\cosh0 = 1\) だから</p>
+      \[ \chi(T) = \mu_0^2\beta = \frac{\mu_0^2}{k_B T}. \]
+      <p>(b) 低温ほど熱ゆらぎ \(k_BT\) が小さく、同じ磁場でもスピンが揃いやすい(応答大)。だから \(\chi\) は温度の逆数に比例して大きくなる。高温ではゆらぎがスピンをかき乱し応答が小さい。</p>
+      <h4>なぜ</h4>
+      <p>キュリー則は「熱ゆらぎと整列の綱引き」の結果。\(k_BT\)(乱す力)が分母に来るので、温度が下がると磁化しやすくなる。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(\chi\) の定義は <strong>\(H=0\) での傾き</strong>。\(H\ne0\) では飽和が始まり \(\cosh\gt1\) で傾きが落ちる。</p>
+      <p>相互作用のない常磁性体だけの結果。強磁性体では \(\chi = C/(T-T_C)\)(キュリー–ワイス則)に修正され \(T=T_C\) で発散する。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問18</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> \(N\) 個スピン系と温度比較</div>
+  <div class="q-body">
+    <p>相互作用のないスピン \(N\) 個の常磁性体を考える。全磁化は \(M = N\mu_0\tanh(\beta\mu_0 H)\)。</p>
+    <p>(a) 磁化率 \(\chi(T) = \left.\partial M/\partial H\right|_{H=0}\) を求め、キュリー定数 \(C_\mathrm{Curie}\)(\(\chi = C_\mathrm{Curie}/T\) の \(C_\mathrm{Curie}\))を書け。</p>
+    <p>(b) 温度を \(300\,\mathrm{K}\) から \(100\,\mathrm{K}\) に下げると \(\chi\) は何倍になるか。</p>
+    <p>(c) 強い磁場 \((\beta\mu_0 H\gg1)\) では \(M\) はどうなるか。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <h4>模範解答</h4>
+      <p>(a) 問17と同様に \(H\) で微分し \(H=0\) を代入。</p>
+      \[ \chi(T) = \frac{N\mu_0^2}{k_B T} = \frac{C_\mathrm{Curie}}{T}, \qquad C_\mathrm{Curie} = \frac{N\mu_0^2}{k_B}. \]
+      <p>(b) \(\chi\propto1/T\) なので比は温度の逆比。</p>
+      \[ \frac{\chi(100)}{\chi(300)} = \frac{1/100}{1/300} = \frac{300}{100} = 3. \]
+      <p>\(\chi\) は <strong>3倍</strong> になる。</p>
+      <p>(c) \(\tanh(\beta\mu_0 H)\to1\) なので \(M\to N\mu_0\)。全スピンが磁場方向に揃った <strong>飽和磁化</strong>。</p>
+      <h4>なぜ</h4>
+      <p>\(N\) 個でも1個の結果を \(N\) 倍するだけ(相互作用がないので独立)。温度依存は \(1/T\) のまま。低温で応答が大きく、強磁場で頭打ち(全部揃ったらそれ以上増えない)。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(\chi\propto1/T\) なので「温度を1/3にすると \(\chi\) は3倍」。逆数を取り違えない。</p>
+      <p>キュリー定数は \(N\mu_0^2/k_B\)。1個の \(\mu_0^2/k_B\) を \(N\) 倍した示量的な量。</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ################################################################ 型10 -->
+<h2>型10 等分配則・古典近似(各自由度に \(\tfrac12 k_BT\))</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン】</span>
+  <ol>
+    <li>古典系でハミルトニアンに <strong>2次形式</strong>(\(\propto p^2\) や \(\propto x^2\))で入る自由度を数える。</li>
+    <li>各2次形式の平均は \(\tfrac12 k_BT\)。\(\langle H\rangle = (\text{2次形式の個数})\times\tfrac12 k_BT\)。</li>
+    <li>1粒子あたりの数え方:並進(運動)3、回転(運動)2(直線分子)or 3、振動は運動+位置で2次形式2個。</li>
+    <li>熱容量は \(C_V = \partial\langle H\rangle/\partial T\)。分配関数を計算せずに高温の比熱が即座に出る。</li>
+  </ol>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問19</span><span class="tag type-calc">計算</span><span class="tag lv l1">L1</span> 単原子気体と固体(デュロン–プティ)</div>
+  <div class="q-body">
+    <p>等分配則を使って、次の定積熱容量を求めよ。</p>
+    <p>(a) 単原子理想気体 \(N\) 個(並進運動のみ)の \(\langle H\rangle\) と \(C_V\)。</p>
+    <p>(b) 固体の各原子が3次元の調和振動子として振る舞うとき(\(N\) 原子)、\(\langle H\rangle\) と \(C_V\)。1モルなら \(C_V\) は数値でいくらか(デュロン–プティの法則)。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">等分配則の中身</span>
+        <p>古典カノニカルで、\(a\xi^2\) の形の2次形式1個の平均は係数によらず必ず \(\tfrac12 k_BT\)。運動エネルギー \(p^2/2m\) も弾性エネルギー \(\tfrac12 m\omega^2 x^2\) も同じ2次形式。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 単原子は並進の運動エネルギー \((p_x^2+p_y^2+p_z^2)/2m\)、2次形式3個。</p>
+      \[ \langle H\rangle = N\cdot3\cdot\tfrac12 k_BT = \tfrac32 Nk_BT, \qquad C_V = \tfrac32 Nk_B. \]
+      <p>(b) 各原子は3次元調和振動子で、運動3 + 位置3 = 2次形式6個。</p>
+      \[ \langle H\rangle = N\cdot6\cdot\tfrac12 k_BT = 3Nk_BT, \qquad C_V = 3Nk_B. \]
+      <p>1モルなら \(N = N_A\)、\(C_V = 3N_A k_B = 3R = 3\times8.31 \approx 24.9\,\mathrm{J/(mol\cdot K)}\)。これがデュロン–プティの法則。</p>
+      <h4>なぜ</h4>
+      <p>固体では原子がばねでつながれて振動し、運動と位置の両方が2次形式。だから気体(運動だけ)より自由度が倍増え、\(\tfrac32\to3\) になる。多くの金属の室温比熱が \(3R\) に近いのはこのため。</p>
+      <h4>つまずきポイント</h4>
+      <p>振動は「運動+位置」で2次形式2個ぶん。運動だけの1個と数えない。</p>
+      <p>等分配は古典(高温)の結果。低温では準位が凍結して \(C_V\) は \(3R\) より小さくなる(量子効果)。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問20</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 古典2原子分子の \(C_V\)</div>
+  <div class="q-body">
+    <p>2原子分子の理想気体 \(N\) 個を <strong>完全に古典的</strong> に扱う。1分子の自由度は並進3・回転2・振動1(振動は運動と位置で2次形式2個)である。等分配則を用いて \(\langle H\rangle\) と定積熱容量 \(C_V\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <h4>模範解答</h4>
+      <p>2次形式の個数を数える。並進:運動3個。回転:運動2個。振動:運動1個+位置1個=2個。1分子で合計 \(3 + 2 + 2 = 7\) 個。</p>
+      \[ \langle H\rangle = N\cdot7\cdot\tfrac12 k_BT = \tfrac72 Nk_BT, \qquad C_V = \frac{\partial\langle H\rangle}{\partial T} = \tfrac72 Nk_B. \]
+      <h4>なぜ</h4>
+      <p>回転は角度2つ(直線分子は分子軸まわりの回転がないので2)、振動は原子間距離の伸縮で運動と弾性の2次形式が2個。すべて足して7個、各 \(\tfrac12 k_BT\) で \(\tfrac72\)。</p>
+      <h4>つまずきポイント</h4>
+      <p>直線(2原子)分子の回転自由度は <strong>2</strong>(3ではない)。分子軸まわりの回転は慣性モーメントがほぼ0で寄与しない。</p>
+      <p>振動を「1自由度=2次形式1個」と数えない。振動は運動+位置で2個。この差が古典 \(\tfrac72\) と室温 \(\tfrac52\)(型11)の分かれ目。</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ################################################################ 型11 -->
+<h2>型11(発展)2原子分子の定積熱容量・温度依存ばね</h2>
+<div class="pattern">
+  <span class="plabel">【解法パターン】</span>
+  <ul>
+    <li><strong>2原子分子の室温 \(C_V\)</strong>:特性温度で「動く/凍る」を判定。\(\Theta_\mathrm{rot} = \hbar^2/(2ma^2 k_B)\)、\(\Theta_\mathrm{vib} = \hbar\omega/k_B\)。\(T\gg\Theta\) なら励起(その自由度は等分配)、\(T\ll\Theta\) なら凍結(寄与0)。室温は \(\Theta_\mathrm{rot}\ll T\ll\Theta_\mathrm{vib}\) → 並進 \(\tfrac32\)+回転 \(1\)+振動 \(0 = \tfrac52\)。</li>
+    <li><strong>温度依存ばね</strong>:仕事は \(\delta W_\mathrm{on} = k(T)L\,dL\)。\(dF = -S\,dT + k(T)L\,dL\) から \(F = \tfrac12 k(T)L^2 + l(T)\)、\(S = -(\partial F/\partial T)_L\)。断熱準静は \(S\) 一定として \(T\)–\(L\) 関係を出す。</li>
+  </ul>
+</div>
+
+<section class="q">
+  <div class="q-head"><span class="num">問21</span><span class="tag type-calc">計算</span><span class="tag lv l3">L3</span> 2原子分子気体の室温 \(C_V\)</div>
+  <div class="q-body">
+    <p>2原子分子の理想気体 \(N\) 個。相対運動の量子準位は振動 \((n+\tfrac12)\hbar\omega\) と回転 \(\dfrac{\hbar^2 l(l+1)}{2ma^2}\)(\(m\) は換算質量、\(a\) は結合距離)からなる。回転の特性温度 \(\Theta_\mathrm{rot} = \dfrac{\hbar^2}{2ma^2 k_B}\)、振動の特性温度 \(\Theta_\mathrm{vib} = \dfrac{\hbar\omega}{k_B}\) について、室温 \(T\) で \(\Theta_\mathrm{rot}\ll T\ll\Theta_\mathrm{vib}\) が成り立つ。このときの定積熱容量 \(C_V\) を求め、完全古典の \(\tfrac72 Nk_B\)(型10・問20)との違いを説明せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">特性温度の読み方</span>
+        <p>特性温度 \(\Theta\) は「その自由度が動き出す温度の目安」。\(T\gg\Theta\) なら準位間隔が熱ゆらぎより小さく古典的に励起(等分配が効く)、\(T\ll\Theta\) なら間隔が大きすぎて励起できず凍結(比熱に寄与しない)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>各運動の寄与を特性温度で判定する。</p>
+      <ul>
+        <li><strong>並進</strong>:常に古典的。運動2次形式3個で \(U_\mathrm{trans} = \tfrac32 Nk_BT\)、\(C_\mathrm{trans} = \tfrac32 Nk_B\)。</li>
+        <li><strong>回転</strong>(\(T\gg\Theta_\mathrm{rot}\)):励起して古典的。2次形式2個で \(U_\mathrm{rot} = Nk_BT\)、\(C_\mathrm{rot} = Nk_B\)。</li>
+        <li><strong>振動</strong>(\(T\ll\Theta_\mathrm{vib}\)):凍結。エネルギーは零点 \(\hbar\omega/2\)(定数)のみで温度に依らず \(C_\mathrm{vib}\approx0\)。</li>
+      </ul>
+      <p>合計すると</p>
+      \[ C_V = \frac32 Nk_B + Nk_B + 0 = \frac52 Nk_B. \]
+      <p>完全古典 \(\tfrac72 Nk_B\)(型10問20)から <strong>振動分の \(Nk_B\) が抜けた</strong> 形。室温では振動が凍っているため。</p>
+      <h4>なぜ</h4>
+      <p>振動の準位間隔 \(\hbar\omega\) は回転より桁違いに大きい。室温の熱ゆらぎ \(k_BT\) は回転を励起できるが振動は上げられない。だから「回転は動くが振動は凍る」中間状態になり \(\tfrac52\)。温度を \(\Theta_\mathrm{vib}\) 以上に上げると振動も効いて \(\tfrac72\) に近づく。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(\Theta_\mathrm{rot}\ll T\ll\Theta_\mathrm{vib}\) を「回転=高温側(励起)・振動=低温側(凍結)」と正しく読む。不等号の向きで判定が逆になる。</p>
+      <p>2原子分子気体の \(C_V\) は温度で \(\tfrac32\to\tfrac52\to\tfrac72\) と階段状に上がる。室温はその中段 \(\tfrac52\)。</p>
+    </div>
+  </details>
+</section>
+
+<section class="q">
+  <div class="q-head"><span class="num">問22</span><span class="tag type-calc">計算</span><span class="tag lv l3">L3</span> 温度依存ばねのエントロピーと断熱昇温</div>
+  <div class="q-body">
+    <p>自然長からの変位 \(L\) のとき復元力が \(-k(T)L\) のばねを考える。ばね定数は温度依存し \(k(T) = k_0 + k_1 T\)(\(k_0,k_1\gt0\))、熱容量は定数 \(C_0\)。伸びを \(dL\) 増やすとき外から系にする仕事は \(\delta W_\mathrm{on} = k(T)L\,dL\)。</p>
+    <p>(a) ヘルムホルツ自由エネルギー \(F(T;L)\) を求めよ(\(L=0\) での値を \(l(T)\) とする)。</p>
+    <p>(b) エントロピー \(S(T;L)\) を求めよ(基準 \(S(T(0);0) = S_0\))。</p>
+    <p>(c) 断熱準静で \((T(0);0)\to(T;L)\) と伸ばすときの \(T\)–\(L\) 関係を導け。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">気体を「ばね語」に翻訳</span>
+        <p>気体の体積 \(V\)・圧力 \(-P\) の役を、ばねの伸び \(L\)・張力 \(f=k(T)L\) が担う。全微分 \(dF = -S\,dT + k(T)L\,dL\) から \(f = (\partial F/\partial L)_T\)、\(S = -(\partial F/\partial T)_L\)。熱容量は \(C_0 = T(\partial S/\partial T)_L\)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \((\partial F/\partial L)_T = k(T)L\) を \(L\) で(\(T\) 固定)積分。</p>
+      \[ F(T;L) = \int_0^L k(T)L'\,dL' + l(T) = \tfrac12(k_0 + k_1 T)L^2 + l(T). \]
+      <p>(b) \(S = -(\partial F/\partial T)_L = -\tfrac12 k_1 L^2 - l'(T)\)。\(L=0\) での \(S(T;0) = -l'(T)\) の温度変化が熱容量:\(C_0 = T(\partial S/\partial T)_L = -T\,l''(T)\)。積分して \(-l'(T) = C_0\log T + \text{定数}\)。基準 \(S(T(0);0)=S_0\) で定数を決めると</p>
+      \[ -l'(T) = S_0 + C_0\log\frac{T}{T(0)}. \]
+      <p>したがって</p>
+      \[ S(T;L) = S_0 + C_0\log\frac{T}{T(0)} - \tfrac12 k_1 L^2. \]
+      <p>(c) 断熱準静はエントロピー一定。\(S(T;L) = S(T(0);0) = S_0\) を代入すると第1・4項が消え</p>
+      \[ C_0\log\frac{T}{T(0)} - \tfrac12 k_1 L^2 = 0 \ \Longrightarrow\ \log\frac{T}{T(0)} = \frac{k_1 L^2}{2C_0}, \]
+      <p>すなわち</p>
+      \[ T = T(0)\,\exp\!\left(\frac{k_1 L^2}{2C_0}\right). \]
+      <p>断熱でばねを伸ばすと温度が上がる(輪ゴムを急に引くと温かくなる現象)。</p>
+      <h4>なぜ</h4>
+      <p>伸ばすと \(-\tfrac12 k_1 L^2\) の項で系のエントロピーが下がる(分子鎖が整列して乱雑さが減るゴムの描像)。断熱で \(S\) を一定に保つには、その分だけ温度側の \(C_0\log(T/T(0))\) が増えねばならない。だから昇温する。</p>
+      <h4>つまずきポイント</h4>
+      <p>仕事の符号:復元力は \(-k(T)L\) だが、系に <strong>する</strong> 仕事は外力 \(+k(T)L\) による \(+k(T)L\,dL\)。復元力をそのまま掛けて符号を落とさない。</p>
+      <p>\(k_1 T\) の項(温度依存部)がエントロピーに、\(k_0\) の項が主に内部エネルギーに効く、という役割分担。断熱昇温は \(k_1\)(温度依存性)から来る。</p>
+    </div>
+  </details>
+</section>
+
+</body>
+</html>

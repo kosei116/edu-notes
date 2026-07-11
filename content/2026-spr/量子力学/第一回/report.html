@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>第1回演習問題レポート</title>
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <style>
+    @page { size: A4; margin: 25mm 25mm 25mm 25mm; }
+    body {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 11pt;
+      line-height: 1.8;
+      color: #000;
+      max-width: 170mm;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    #cover {
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 270mm;
+      text-align: center;
+    }
+    #cover h1 { font-size: 28pt; font-weight: bold; margin-bottom: 0.5em; }
+    #cover h2 { font-size: 16pt; font-weight: normal; margin: 0.3em 0; border: none; }
+    #cover table { margin-top: 3em; font-size: 14pt; border-collapse: collapse; }
+    #cover table td { padding: 0.6em 1.5em; }
+    #cover table td:first-child { text-align: right; }
+    #cover table td:last-child  { text-align: left; }
+    h2 {
+      font-size: 13pt;
+      border-bottom: 2px solid #000;
+      padding-bottom: 4px;
+      margin-top: 2em;
+    }
+    .qed { text-align: right; }
+    ul { margin: 0.5em 0 0.5em 1.5em; }
+    li { margin: 0.3em 0; }
+    @media print {
+      body { max-width: none; padding: 0; }
+      #cover { height: 245mm; min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 表紙 -->
+<div id="cover">
+  <h1>第1回演習問題レポート</h1>
+  <h2>量子力学基礎</h2>
+  <table>
+    <tr><td>学籍番号</td><td>1Y25F098</td></tr>
+    <tr><td>氏名</td><td>土井　康生</td></tr>
+  </table>
+</div>
+
+<!-- 問1 -->
+<h2>問1</h2>
+
+<p>弦の微小部分 $[x,\, x+\Delta x]$ に対して運動方程式 $ma = F$ を立てる。弦の両端に働く張力 $T$ の鉛直成分の合計は、変位が小さいとき</p>
+$$F \approx T\left(\frac{\partial A}{\partial x}\right)_{x+\Delta x} - T\left(\frac{\partial A}{\partial x}\right)_x \approx T\frac{\partial^2 A}{\partial x^2}\Delta x$$
+<p>微小部分の質量は $m = \rho\,\Delta x$、加速度は $\frac{\partial^2 A}{\partial t^2}$ なので、</p>
+$$\rho\,\Delta x\,\frac{\partial^2 A}{\partial t^2} = T\frac{\partial^2 A}{\partial x^2}\Delta x$$
+<p>両辺を $\rho\,\Delta x$ で割り、$v^2 = T/\rho$ とおくと、</p>
+$$\frac{\partial^2 A(x,t)}{\partial t^2} = v^2 \frac{\partial^2 A(x,t)}{\partial x^2}$$
+
+<!-- 問2 -->
+<h2>問2</h2>
+
+<p>$\phi(x,t) = e^{i(kx \pm \omega t)}$ を波動方程式の左辺・右辺にそれぞれ代入する。</p>
+<p>左辺：</p>
+$$\frac{\partial^2 \phi}{\partial t^2} = (\pm i\omega)^2 e^{i(kx\pm\omega t)} = -\omega^2\phi$$
+<p>右辺：</p>
+$$v^2\frac{\partial^2 \phi}{\partial x^2} = v^2(ik)^2 e^{i(kx\pm\omega t)} = -v^2k^2\phi$$
+<p>左辺＝右辺となるには $\omega^2 = v^2k^2$ が必要で、$\omega,\,k>0$ のとき $\omega = vk$ となる。これは与えられた分散関係(1.5)に他ならないから、式(1.5)が成り立つとき式(1.9)は波動方程式(1.3)の解である。</p>
+<div class="qed">□</div>
+
+<!-- 問3 -->
+<h2>問3</h2>
+
+<p>波の空間的な変化は $e^{ikx}$ で表される。波長 $\lambda$ は波形が1周期で元に戻る最小の長さなので、$e^{ik(x+\lambda)} = e^{ikx}$ が成り立つ必要がある。これは $e^{ik\lambda} = 1$ を意味する。オイラーの公式より $e^{ik\lambda} = \cos(k\lambda) + i\sin(k\lambda)$ であるから、これが1になる最小の正の $k\lambda$ は $k\lambda = 2\pi$ である。よって</p>
+$$k = \frac{2\pi}{\lambda}$$
+<div class="qed">□</div>
+
+<!-- 問4 -->
+<h2>問4</h2>
+
+<p>問3と同様に、波の時間変化 $e^{-i\omega t}$ について考える。周期 $\tau$ は波形が1サイクルで元に戻る最小の時間なので、$e^{-i\omega(t+\tau)} = e^{-i\omega t}$、すなわち $e^{-i\omega\tau} = 1$ が必要である。オイラーの公式よりこれを満たす最小の $\omega\tau$ は $\omega\tau = 2\pi$ だから、</p>
+$$\omega = \frac{2\pi}{\tau}$$
+<div class="qed">□</div>
+
+<!-- 問5 -->
+<h2>問5</h2>
+
+<p>定在波 $A(x,t) = 2A\sin(kx)\cos(\omega t)$ に境界条件 $A(0,t) = A(L,t) = 0$ を適用する。$x=0$ では $\sin 0 = 0$ より自動的に満たされる。$x=L$ では</p>
+$$A(L,t) = 2A\sin(kL)\cos(\omega t) = 0$$
+<p>これが任意の $t$ で成り立つには $\sin(kL) = 0$ が必要で、$kL = n\pi$（$n = 1,2,3,\ldots$）となる。両辺を $L$ で割ると</p>
+$$k_n = \frac{n\pi}{L}$$
+<p>各モードの概形を以下に示す。</p>
+<ul>
+  <li>$n=1$：腹1つ（基本振動）</li>
+  <li>$n=2$：中央に節ができ、腹2つ</li>
+  <li>$n=3$：腹3つ、節2つ</li>
+  <li>$n=4$：腹4つ、節3つ</li>
+</ul>
+
+<!-- 問6 -->
+<h2>問6</h2>
+
+<p><b>(1.19) の確認：</b><br>
+積和の公式 $\cos\alpha\cos\beta = \frac{1}{2}[\cos(\alpha+\beta)+\cos(\alpha-\beta)]$ を使う。</p>
+$$\int_{-L}^{L}\cos\frac{n\pi x}{L}\cos\frac{m\pi x}{L}\,dx = \frac{1}{2}\int_{-L}^{L}\left[\cos\frac{(n+m)\pi x}{L}+\cos\frac{(n-m)\pi x}{L}\right]dx$$
+<p>$n\neq m$ のとき：どちらの項も積分すると $\sin$ になり、$\pm L$ を代入すると $\sin(\text{整数}\times\pi)=0$ となるので積分値は $0$。<br>
+$n=m$ のとき：第2項が $\cos 0 = 1$ になるので、</p>
+$$\frac{1}{2}\int_{-L}^{L}\left[\cos\frac{2n\pi x}{L}+1\right]dx = \frac{1}{2}\cdot 2L = L$$
+<p>よって $\int_{-L}^{L}\cos\frac{n\pi x}{L}\cos\frac{m\pi x}{L}\,dx = L\delta_{m,n}$。</p>
+
+<p><b>(1.20) の確認：</b><br>
+積和の公式 $\sin\alpha\sin\beta = \frac{1}{2}[\cos(\alpha-\beta)-\cos(\alpha+\beta)]$ を使えば (1.19) と全く同様に $L\delta_{m,n}$ が得られる。</p>
+
+<p><b>(1.21) の確認：</b><br>
+$\cos\frac{n\pi x}{L}$ は偶関数、$\sin\frac{m\pi x}{L}$ は奇関数なので、その積は奇関数である。奇関数を対称区間 $[-L,L]$ で積分すると $0$ になる。</p>
+<div class="qed">□</div>
+
+<!-- 問7 -->
+<h2>問7</h2>
+
+<p>フーリエ展開</p>
+$$f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left[a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\right]$$
+<p>の両辺に $\cos\frac{m\pi x}{L}$ を掛けて $[-L,L]$ で積分する。問6の直交性より、右辺で $0$ にならないのは $n=m$ の $\cos\times\cos$ の項だけ（積分値は $L$）で、</p>
+$$\int_{-L}^{L}f(x)\cos\frac{n\pi x}{L}\,dx = a_n \cdot L$$
+<p>両辺を $L$ で割ると式(1.22)が得られる。同様に $\sin\frac{m\pi x}{L}$ を掛けて積分すれば式(1.23)が得られる。</p>
+<div class="qed">□</div>
+
+<!-- 問8 -->
+<h2>問8</h2>
+
+<p>$\theta = Kx/N$ とおくと、</p>
+$$\sum_{n=-N}^{N}\cos(n\theta) = 1 + 2\sum_{n=1}^{N}\cos(n\theta)$$
+<p>両辺に $\sin(\theta/2)$ を掛け、積和の公式 $2\cos A\sin B = \sin(A+B)-\sin(A-B)$ を使うと、</p>
+$$2\cos(n\theta)\sin\frac{\theta}{2} = \sin\!\left(\!\left(n+\frac{1}{2}\right)\theta\right)-\sin\!\left(\!\left(n-\frac{1}{2}\right)\theta\right)$$
+<p>$n=1$ から $N$ まで足すと隣り合う項が消えていき（望遠鏡和）、</p>
+$$\sum_{n=1}^{N}2\cos(n\theta)\sin\frac{\theta}{2} = \sin\!\left(\!\left(N+\frac{1}{2}\right)\theta\right)-\sin\frac{\theta}{2}$$
+<p>$\sin(\theta/2)$ で割って整理すると、</p>
+$$\sum_{n=-N}^{N}\cos(n\theta) = 1 + \frac{\sin\!\left((N+\frac{1}{2})\theta\right)-\sin\!\left(\frac{\theta}{2}\right)}{\sin\!\left(\frac{\theta}{2}\right)}$$
+<p>分子に $\sin A - \sin B = 2\cos\frac{A+B}{2}\sin\frac{A-B}{2}$ を適用すると、</p>
+$$= 1 + \frac{2\cos\!\left(\frac{(N+1)\theta}{2}\right)\sin\!\left(\frac{N\theta}{2}\right)}{\sin(\theta/2)}$$
+<p>$\theta = Kx/N$ に戻して $\frac{1}{N}$ を掛けると式(1.25)と一致する。</p>
+<div class="qed">□</div>
+
+<!-- 問9 -->
+<h2>問9</h2>
+
+<p>問8の結果を整理すると、</p>
+$$\Psi_N(x) = \frac{1}{N}\cdot\frac{\sin\!\left(\left(N+\frac{1}{2}\right)\frac{Kx}{N}\right)}{\sin\!\left(\frac{Kx}{2N}\right)}$$
+<p>$N\to\infty$ の極限では、分母について $\frac{Kx}{2N}\to 0$ なので $\sin\frac{Kx}{2N}\approx\frac{Kx}{2N}$、分子については $\left(N+\frac{1}{2}\right)\frac{Kx}{N}\to Kx$ なので $\sin\!\left(\left(N+\frac{1}{2}\right)\frac{Kx}{N}\right)\to\sin(Kx)$。代入すると、</p>
+$$\lim_{N\to\infty}\Psi_N(x) = \lim_{N\to\infty}\frac{1}{N}\cdot\frac{\sin(Kx)}{\frac{Kx}{2N}} = \frac{2\sin(Kx)}{Kx}$$
+<div class="qed">□</div>
+
+<!-- 問10 -->
+<h2>問10</h2>
+
+<p>$p = \gamma mv$ より $(pc)^2 = \gamma^2 m^2 v^2 c^2$ なので、</p>
+$$(pc)^2+(mc^2)^2 = \gamma^2 m^2 v^2 c^2 + m^2 c^4 = m^2 c^4\left(\gamma^2\frac{v^2}{c^2}+1\right)$$
+<p>$\gamma^2 = \left(1-\frac{v^2}{c^2}\right)^{-1}$ を変形すると $\frac{v^2}{c^2} = 1-\frac{1}{\gamma^2}$ なので、カッコの中は</p>
+$$\gamma^2\!\left(1-\frac{1}{\gamma^2}\right)+1 = \gamma^2-1+1 = \gamma^2$$
+<p>よって、</p>
+$$(pc)^2+(mc^2)^2 = m^2c^4\gamma^2 = (\gamma mc^2)^2 = E^2$$
+<div class="qed">□</div>
+
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>クラス2：正弦波関数の複素数表示</title>
+<script>
+MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  body { font-family: "游明朝","Yu Mincho",serif; font-size: 11pt; line-height: 1.75;
+         max-width: 760px; margin: 2em auto; padding: 0 1em; color: #000; }
+  h1, h2, h3, h4 { font-family: "游ゴシック","Yu Gothic",sans-serif; }
+  h1 { font-size: 15pt; }
+  h2 { font-size: 13pt; margin-top: 1.5em; border-left: 4px solid #888; padding-left: 0.6em; }
+  h3 { font-size: 12pt; margin-top: 1.2em; }
+  h4 { font-size: 11pt; margin: 0.8em 0 0.2em; color: #333; }
+  .q { margin: 1em 0; }
+  .sol { background: #fafafa; padding: 0.8em 1em; border-left: 3px solid #bbb; margin: 0.6em 0; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 1.5em 0; }
+  ul { padding-left: 1.5em; }
+  figure { text-align: center; margin: 1em auto; }
+  figcaption { font-size: 10pt; margin-top: 0.4em; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>クラス2：正弦波関数の複素数表示</h1>
+
+<h2>基本問題</h2>
+
+<div class="q"><strong>B1.</strong> $v(t) = 200\sqrt{2}\cos(100\pi t - \pi/3)\,\mathrm{V}$ のフェーザ $\boldsymbol{V}$ を求めよ（実効値・$\sin$基準）。</div>
+
+<div class="q"><strong>B2.</strong> $\boldsymbol{I} = 3 + j3\sqrt{3}\,\mathrm{A}$ の瞬時値 $i(t)$ を求めよ。$\omega = 200\,\mathrm{rad/s}$。</div>
+
+<div class="q"><strong>B3.</strong> $\boldsymbol{I} = 3\angle 30°\,\mathrm{A}$ が $L = 4\,\mathrm{H}$ のコイルを流れる。$\omega = 2\,\mathrm{rad/s}$ のとき $\boldsymbol{V}$ と $v(t)$ を求めよ。</div>
+
+<div class="q"><strong>B4.</strong> $\boldsymbol{V}_1 = 50\angle 0°$、$\boldsymbol{V}_2 = 50\angle 90°\,\mathrm{V}$ のフェーザ和を $Ve^{j\theta}$ で求め、図示せよ。</div>
+
+<div class="q"><strong>B5.</strong> 50 Hz で電流が電圧より 2.5 ms 遅れている。位相差は？ $\boldsymbol{V} = 100\angle 0°$、電流実効値 5 A のとき $\boldsymbol{I}$ を求めよ。</div>
+
+<hr>
+
+<h2>応用問題</h2>
+
+<div class="q"><strong>A1.</strong> RL 直列（$R = 4\,\Omega$、$L = 40\,\mathrm{mH}$）に $i(t) = 5\sqrt{2}\sin(100 t)\,\mathrm{A}$。回路両端の $v(t)$ を求めよ。</div>
+
+<div class="q"><strong>A2.</strong> $\boldsymbol{V}_1 = 100\angle 0°$、$\boldsymbol{V}_2 = 100\angle 120°$、$\boldsymbol{V}_3 = 100\angle{-120°}\,\mathrm{V}$ の和を求めよ。</div>
+
+<hr>
+
+<h2>解答（基本）</h2>
+
+<h3>B1：$\cos$ → $\sin$ フェーザ変換</h3>
+<div class="sol">
+<h4>方針</h4>
+講義のフェーザは $\sin$ 基準で定義されている。$\cos$ で書かれた波形をまず $\sin$ に直してから、振幅（実効値）と位相を読み取って $\boldsymbol{V} = V_\mathrm{rms}\,e^{j\theta}$ にする。
+
+<h4>立式</h4>
+公式：$\cos\theta = \sin(\theta + \pi/2)$。最大値 $V_m = 200\sqrt{2}\,\mathrm{V}$ なので実効値は $V_m/\sqrt{2} = 200\,\mathrm{V}$。
+
+<h4>計算</h4>
+$v(t) = 200\sqrt{2}\cos(100\pi t - \pi/3) = 200\sqrt{2}\sin(100\pi t - \pi/3 + \pi/2) = 200\sqrt{2}\sin(100\pi t + \pi/6)$<br>
+よって位相 $\theta = \pi/6$、実効値 $200\,\mathrm{V}$。
+$$\boldsymbol{V} = 200\,e^{j\pi/6} = 200(\cos\pi/6 + j\sin\pi/6) = 100\sqrt{3} + j100\,\mathrm{V}$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$\cos\theta = \sin(\theta + \pi/2)$。$\cos$ は $\sin$ より $\pi/2$ 進んでいる（先行）。</li>
+<li>位相を $-\pi/3$ のまま書くのは $\cos$ 基準のフェーザになる。教科書の流儀に合わせる。</li>
+<li>$\sqrt{2}$ を除いて実効値にするのを忘れない（フェーザ＝実効値表示が標準）。</li>
+</ul>
+</div>
+
+<h3>B2：直交形式 → 瞬時値</h3>
+<div class="sol">
+<h4>方針</h4>
+直交形式 $a + jb$ を極形式 $|I|e^{j\arg}$ に変換 → 振幅を $\sqrt{2}$ 倍して最大値に戻す → $\sin$ 基準で瞬時値を書く。
+
+<h4>立式</h4>
+$|\boldsymbol{I}| = \sqrt{a^2 + b^2}$、$\arg \boldsymbol{I} = \tan^{-1}(b/a)$（象限に注意）。
+瞬時値：$i(t) = \sqrt{2}\,|\boldsymbol{I}|\sin(\omega t + \arg\boldsymbol{I})$。
+
+<h4>計算</h4>
+$|\boldsymbol{I}| = \sqrt{3^2 + (3\sqrt{3})^2} = \sqrt{9 + 27} = \sqrt{36} = 6\,\mathrm{A}$<br>
+$\arg \boldsymbol{I} = \tan^{-1}(3\sqrt{3}/3) = \tan^{-1}(\sqrt{3}) = \pi/3$（第1象限）<br>
+$$i(t) = 6\sqrt{2}\sin(200 t + \pi/3)\,\mathrm{A}$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>偏角は<strong>象限で符号が違う</strong>。$\tan^{-1}$ の主値だけ取ると $-\pi/2 \sim \pi/2$ しか出ないので、実部・虚部の符号で第何象限か判定する。</li>
+<li>$\sqrt{2}$ を掛け忘れると最大値が実効値のままになる。</li>
+</ul>
+</div>
+
+<h3>B3：コイルの両端電圧</h3>
+<div class="sol">
+<h4>方針</h4>
+コイル単体は $\boldsymbol{V} = \boldsymbol{Z}_L \boldsymbol{I}$、$\boldsymbol{Z}_L = j\omega L$。フェーザの掛け算は振幅は積、位相は和。
+
+<h4>立式</h4>
+$\boldsymbol{Z}_L = j\omega L = j\cdot 2 \cdot 4 = j8 = 8\,e^{j\pi/2}$<br>
+$\boldsymbol{I} = 3\,e^{j\pi/6}$<br>
+$\boldsymbol{V} = \boldsymbol{Z}_L \boldsymbol{I}$
+
+<h4>計算</h4>
+$\boldsymbol{V} = 8 \cdot 3 \cdot e^{j(\pi/2 + \pi/6)} = 24\,e^{j2\pi/3}\,\mathrm{V}$<br>
+直交形式：$24(\cos 2\pi/3 + j\sin 2\pi/3) = 24(-1/2 + j\sqrt{3}/2) = -12 + j12\sqrt{3}\,\mathrm{V}$<br>
+瞬時値：$v(t) = 24\sqrt{2}\sin(2 t + 2\pi/3)\,\mathrm{V}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>コイル両端の電圧は電流より<strong>常に $\pi/2$ 進む</strong>（$j$ 倍 = 90° 回転）。これは物理（$v = L\,di/dt$ で $\sin$ → $\cos$）に対応。</li>
+<li>$\boldsymbol{Z}_L = j\omega L$ の $\omega$ を忘れない。$j L$ だけ書くミスが多い。</li>
+</ul>
+</div>
+
+<h3>B4：フェーザ和（直交形式で足す）</h3>
+<div class="sol">
+<h4>方針</h4>
+フェーザの和は<strong>直交形式</strong>で足すと簡単。和の結果を再度極形式に戻して図示。
+
+<h4>立式</h4>
+$\boldsymbol{V}_1 = 50 + j0$、$\boldsymbol{V}_2 = 50e^{j\pi/2} = j50$<br>
+$\boldsymbol{V} = \boldsymbol{V}_1 + \boldsymbol{V}_2 = 50 + j50$
+
+<h4>計算</h4>
+$|\boldsymbol{V}| = \sqrt{50^2 + 50^2} = 50\sqrt{2}$<br>
+$\arg = \tan^{-1}(50/50) = \pi/4$<br>
+$$\boldsymbol{V} = 50\sqrt{2}\,e^{j\pi/4}\,\mathrm{V}$$
+複素平面では平行四辺形の対角線。
+
+<figure>
+<svg viewBox="0 0 280 240" width="280" height="240" xmlns="http://www.w3.org/2000/svg" stroke="black" fill="none" stroke-width="1.3" font-family="serif" font-size="11">
+  <line x1="30" y1="180" x2="260" y2="180"/><line x1="60" y1="20" x2="60" y2="220"/>
+  <text x="255" y="195">Re</text><text x="70" y="25">Im</text>
+  <line x1="60" y1="180" x2="180" y2="180" stroke="red" stroke-width="2"/>
+  <polygon points="180,180 174,177 174,183" fill="red"/><text x="110" y="195" fill="red">V₁=50</text>
+  <line x1="60" y1="180" x2="60" y2="60" stroke="green" stroke-width="2"/>
+  <polygon points="60,60 57,66 63,66" fill="green"/><text x="18" y="125" fill="green">V₂=j50</text>
+  <line x1="60" y1="180" x2="180" y2="60" stroke="blue" stroke-width="2.5"/>
+  <polygon points="180,60 177,67 172,63" fill="blue"/><text x="160" y="50" fill="blue">V=50√2∠π/4</text>
+  <line x1="180" y1="180" x2="180" y2="60" stroke-dasharray="3,3"/>
+  <line x1="60" y1="60" x2="180" y2="60" stroke-dasharray="3,3"/>
+</svg>
+</figure>
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>極形式どうしは<strong>足し算できない</strong>（角度が違うと無理）。直交形式に直してから足す。</li>
+<li>掛け算・割り算は逆に極形式が便利。式変形で使い分ける。</li>
+</ul>
+</div>
+
+<h3>B5：時間差から位相差</h3>
+<div class="sol">
+<h4>方針</h4>
+時間軸上の遅れ $\Delta t$ を角度に変換：$\Delta\phi = \omega \Delta t$。$\omega = 2\pi f$。
+電圧基準で電流が遅れている → 電流フェーザの偏角は<strong>負</strong>。
+
+<h4>計算</h4>
+$\omega = 2\pi \cdot 50 = 100\pi\,\mathrm{rad/s}$<br>
+$\Delta\phi = \omega \Delta t = 100\pi \cdot 2.5\times 10^{-3} = 0.25\pi = \pi/4\,\mathrm{rad}$<br>
+$$\boldsymbol{I} = 5\,e^{-j\pi/4}\,\mathrm{A}$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>「遅れ」＝位相が小さい（時間軸で右にズレている）＝偏角が負。誘導性負荷の典型。</li>
+<li>「進み」＝偏角が正。容量性負荷。</li>
+<li>$\Delta t$ を周期 $T = 1/f$ と比べると感覚が掴める：$\Delta t / T = $ 何分の 1 周期か。$2.5\,\mathrm{ms}/20\,\mathrm{ms} = 1/8$、位相にすると $2\pi/8 = \pi/4$。</li>
+</ul>
+</div>
+
+<h2>解答（応用）</h2>
+
+<h3>A1：瞬時値→瞬時値（フェーザ経由）</h3>
+<div class="sol">
+<h4>方針</h4>
+微分方程式（$v = Ri + L\,di/dt$）を直接解くより、<strong>フェーザに変換</strong> → 掛けて → 戻す方が圧倒的に早い。これがフェーザ法の威力。
+
+<h4>立式</h4>
+電流フェーザ（実効値）：$|\boldsymbol{I}| = 5\,\mathrm{A}$、位相 0 → $\boldsymbol{I} = 5\,e^{j0}$<br>
+$\omega L = 100 \cdot 0.04 = 4\,\Omega$、$R = 4\,\Omega$<br>
+$\boldsymbol{Z} = R + j\omega L = 4 + j4 = 4\sqrt{2}\,e^{j\pi/4}\,\Omega$
+
+<h4>計算</h4>
+$\boldsymbol{V} = \boldsymbol{Z}\boldsymbol{I} = 4\sqrt{2}\,e^{j\pi/4} \cdot 5 = 20\sqrt{2}\,e^{j\pi/4}\,\mathrm{V}$<br>
+瞬時値：$v(t) = \sqrt{2} \cdot 20\sqrt{2}\sin(100 t + \pi/4) = 40\sin(100 t + \pi/4)\,\mathrm{V}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>RL 直列で $R = \omega L$ なら位相差は<strong>$\pi/4$ ぴったり</strong>。3-4-5 や 1-1-√2 の三角比は試験で頻出。</li>
+<li>瞬時値に戻すとき、フェーザの実効値振幅を $\sqrt{2}$ 倍して最大値にする。</li>
+<li>$i(t)$ の位相が 0 でない場合は、$\boldsymbol{I}$ の偏角に組み込んでから計算 → 戻す。</li>
+</ul>
+</div>
+
+<h3>A2：三相平衡の和（対称性で見抜く）</h3>
+<div class="sol">
+<h4>方針</h4>
+$120°$ 等間隔・等振幅の 3 フェーザは「三相平衡」。これは<strong>和が必ず 0</strong> になる対称構造。計算するまでもなく結論。
+
+<h4>立式（あえて式変形）</h4>
+$\boldsymbol{V}_1 + \boldsymbol{V}_2 + \boldsymbol{V}_3 = 100\bigl[e^{j0} + e^{j2\pi/3} + e^{-j2\pi/3}\bigr]$<br>
+共通因子の括り出しで対称形がはっきりする。
+
+<h4>計算</h4>
+$e^{j2\pi/3} + e^{-j2\pi/3} = 2\cos(2\pi/3) = 2 \cdot (-1/2) = -1$<br>
+$e^{j0} = 1$<br>
+$\therefore$ 和 $= 100(1 - 1) = 0$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>これは三相交流の<strong>中性線電流が 0</strong> という結果に対応（実用上は中性線が要らない）。</li>
+<li>1 の<strong>3 乗根</strong>の和が 0 という代数的事実：$1 + \omega + \omega^2 = 0$（$\omega = e^{j2\pi/3}$）。</li>
+<li>対称性が崩れた瞬間（振幅違いや位相ズレ）、和は 0 にならない → 中性線に電流が流れる。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>追加問題（弱点補強）</h2>
+
+<div class="q"><strong>追B6.</strong> 三角波（周期 $T$、頂点振幅 $V_m$、$0$ から $T/4$ で線形に $0 \to V_m$、対称に振動）の実効値を定義式から計算せよ。</div>
+
+<div class="q"><strong>追B7.</strong> 矩形波（前半 $+V_m$、後半 $-V_m$）の実効値を求めよ。</div>
+
+<div class="q"><strong>追B8.</strong> $v(t) = 3\sin\omega t + 4\sin 3\omega t$ の実効値を、三角関数の直交性 $\int_0^T \sin n\omega t\sin m\omega t\,dt = 0\,(n\neq m)$ を使って求めよ。</div>
+
+<div class="q"><strong>追B9.</strong> $v(t) = 6\sin\omega t + 8\cos\omega t$ を単一の $A\sin(\omega t + \alpha)$ にフェーザ法で合成せよ。</div>
+
+<div class="q"><strong>追B10.</strong> $i(t) = 4\sin\omega t\,\mathrm{A}$ が $C = 100\,\mu\mathrm{F}$、$\omega = 1000\,\mathrm{rad/s}$ に流れる。$v_C(t)$ を (a) 直接積分、(b) フェーザの 2 通りで求めよ。</div>
+
+<h3>追B6：三角波の実効値</h3>
+<div class="sol">
+<h4>方針</h4>
+対称性を使い、$0 \leq t \leq T/4$ の区間で $v(t) = (4V_m/T)t$ と書き、$v^2$ の平均を取る。
+
+<h4>立式</h4>
+$$V_\mathrm{rms}^2 = \dfrac{4}{T}\int_0^{T/4}\left(\dfrac{4V_m}{T}t\right)^2\,dt$$
+
+<h4>計算</h4>
+$\int_0^{T/4} t^2 dt = T^3/192$<br>
+$V_\mathrm{rms}^2 = (4/T) \cdot (16V_m^2/T^2) \cdot T^3/192 = 64V_m^2/192 = V_m^2/3$<br>
+$$\boxed{\,V_\mathrm{rms} = V_m/\sqrt{3}\,}$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>正弦波 → $V_m/\sqrt{2}$、三角波 → $V_m/\sqrt{3}$、矩形波 → $V_m$。波形ごとの形状係数を覚えておく。</li>
+<li>実効値は <strong>RMS</strong>。$v^2$ で正に揃うので負電圧は打ち消されない。</li>
+<li>対称性で $0 \to T/4$ の積分 × 4 にするのが計算を楽にするコツ。</li>
+</ul>
+</div>
+
+<h3>追B7：矩形波の実効値</h3>
+<div class="sol">
+<h4>方針</h4>
+$v^2 = V_m^2$（常時）なので、平均も $V_m^2$。
+
+<h4>計算</h4>
+$V_\mathrm{rms}^2 = (1/T)\int_0^T V_m^2\,dt = V_m^2 \Rightarrow V_\mathrm{rms} = V_m$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>矩形波の実効値は振幅そのもの。$\sqrt{2}$ で割らないように。</li>
+<li>これが矩形波が「効率よく電力を運ぶ」と言われる理由。</li>
+</ul>
+</div>
+
+<h3>追B8：異周波数の和の実効値</h3>
+<div class="sol">
+<h4>方針</h4>
+$v^2$ の交差項 $\sin\omega t \cdot \sin 3\omega t$ は<strong>直交性で消える</strong>。残るのは各成分の二乗の平均だけ：
+$$V_\mathrm{rms}^2 = V_{1,\mathrm{rms}}^2 + V_{3,\mathrm{rms}}^2$$
+
+<h4>計算</h4>
+$V_{1,\mathrm{rms}} = 3/\sqrt{2}$、$V_{3,\mathrm{rms}} = 4/\sqrt{2}$<br>
+$V_\mathrm{rms}^2 = 9/2 + 16/2 = 25/2$<br>
+$V_\mathrm{rms} = 5/\sqrt{2}\,\mathrm{V}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>同周波数 → フェーザで合成してから実効値（干渉する）。</li>
+<li>異周波数 → 実効値の二乗和の平方根。区別を間違えない。</li>
+<li>高調波（フーリエ級数）を含む波形で頻出。</li>
+</ul>
+</div>
+
+<h3>追B9：$\sin + \cos$ の合成</h3>
+<div class="sol">
+<h4>方針</h4>
+$\cos\omega t = \sin(\omega t + \pi/2)$ なので、$\sin$ 基準フェーザで $\boldsymbol{V} = 6 + j8$（最大値ベース）。
+
+<h4>計算</h4>
+$|\boldsymbol{V}| = \sqrt{36 + 64} = 10$<br>
+$\alpha = \tan^{-1}(8/6) = \tan^{-1}(4/3) \approx 53.13°$<br>
+$$v(t) = 10\sin(\omega t + \tan^{-1}(4/3))$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$\sin$ と $\cos$ は同周波数。フェーザで一つにまとめられる。</li>
+<li>基準を $\sin$ と決めたら最後まで一貫させる（$\cos$ 基準にすると虚軸の符号が反転）。</li>
+<li>3-4-5 直角三角形は試験頻出。</li>
+</ul>
+</div>
+
+<h3>追B10：積分のフェーザ化</h3>
+<div class="sol">
+<h4>方針</h4>
+(a) 直接：$v_C = (1/C)\int i\,dt$<br>
+(b) フェーザ：$\boldsymbol{V} = \boldsymbol{I}/(j\omega C)$（積分 $\to \times 1/(j\omega)$）
+
+<h4>計算</h4>
+$\omega C = 1000 \cdot 10^{-4} = 0.1$、$1/(\omega C) = 10$<br>
+(a) $v_C(t) = (1/C)\int 4\sin(1000 t)\,dt = -(4/(\omega C))\cos(1000 t) = -40\cos(1000 t)$<br>
+$\quad = 40\sin(1000 t - \pi/2)\,\mathrm{V}$<br>
+(b) $\boldsymbol{V}/\boldsymbol{I} = 1/(j\omega C) = -j10$ → 振幅 $40$、位相 $-\pi/2$ → 同じ答え ✓
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$\int dt$ → $\times 1/(j\omega)$（$\pi/2$ 遅らせる、$\omega$ で割る）。</li>
+<li>$d/dt$ → $\times j\omega$（$\pi/2$ 進ませる、$\omega$ 倍する）。</li>
+<li>フェーザ法は微積分が代数になるので、慣れると圧倒的に速い。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>要点</h2>
+<ul>
+  <li>$\cos\theta = \sin(\theta + \pi/2)$（$\sin$ 基準のフェーザに変換）</li>
+  <li>フェーザは<strong>実効値表示</strong>（最大値の $1/\sqrt{2}$）</li>
+  <li>$\boldsymbol{Z}_R = R$、$\boldsymbol{Z}_L = j\omega L$、$\boldsymbol{Z}_C = -j/(\omega C)$。$j$ は $\pi/2$ 進み</li>
+  <li>$\boldsymbol{V} = \boldsymbol{Z}\boldsymbol{I}$ — 振幅は積、位相は和</li>
+  <li>和は直交形式で、積・商は極形式で計算</li>
+  <li>位相差 = $\omega \Delta t$（時間遅れ → 角度遅れ）</li>
+  <li>対称性のあるフェーザは計算より「形」で見抜く</li>
+</ul>
+
+</body>
+</html>

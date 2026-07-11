@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 期末 カンペ原稿（B4×裏表・56行×4ブロック・網羅版）</title>
+<style>
+  @page { size: 257mm 364mm; margin: 6mm; }   /* JIS B4 縦 */
+  * { box-sizing: border-box; }
+  body { font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif; color:#000; margin:0; background:#bbb; }
+  .face { width:257mm; min-height:364mm; background:#fff; margin:8px auto; padding:5mm; display:flex; gap:4mm; }
+  .col { flex:1; border:1px solid #000; border-radius:3px; padding:2.5mm 2mm; font-size:8.4px; line-height:1.3; }
+  .col-label { font-weight:700; font-size:9.3px; border:1.4px solid #000; background:#e0e0e0; padding:2px 4px; margin:-1px -1px 3px; }
+  h3 { margin:4px 0 1px; font-size:9px; font-weight:700; border-bottom:1.1px solid #000; background:#eee; padding:1px 3px; }
+  h3.first { margin-top:0; }
+  h4 { margin:2px 0 0; font-size:8.4px; font-weight:700; text-decoration:underline; }
+  table { border-collapse:collapse; width:100%; font-size:7.4px; margin:1px 0; }
+  th,td { border:1px solid #000; padding:0.5px 2px; vertical-align:top; }
+  th { background:#eee; }
+  .arrow { font-size:7.9px; margin:1px 0; line-height:1.36; }
+  b { font-weight:700; } .u { text-decoration:underline; }
+  .qbox { border:1.1px solid #000; padding:1.5px 4px; margin:2px 0; font-size:8.2px; line-height:1.38; }
+  .qbox .qn { font-size:8.8px; font-weight:700; }
+  .tech { border:1.5px solid #000; padding:2px 4px; margin-top:2px; font-size:7.9px; font-weight:700; line-height:1.36; }
+  .note { font-size:7.6px; color:#333; margin-top:1px; }
+  @media print { body{background:#fff;} .face{margin:0;} }
+</style>
+</head>
+<body>
+
+<!-- ============================ 表面（B4） ============================ -->
+<div class="face">
+
+  <!-- ===== 表① 感覚 ===== -->
+  <div class="col">
+    <div class="col-label">表① 感覚（第10・11）｜選択・穴埋め・正誤の主戦場｜56行</div>
+
+    <h3 class="first">受容器 × 刺激 × 変換分子 × 電気信号</h3>
+    <table>
+      <tr><th>感覚</th><th>受容器/細胞</th><th>刺激</th><th>変換分子・チャネル</th><th>信号</th></tr>
+      <tr><td>触・圧</td><td>皮膚機械受容器(マイスナー/パチニ/メルケル/ルフィニ/自由神経終末/毛包)</td><td>圧・変形・振動</td><td><b>Piezo1/2</b>(38回貫通3量体)</td><td>Na⁺Ca²⁺→<b>脱分極</b></td></tr>
+      <tr><td>筋感覚</td><td><b>筋紡錘</b>(Ia=速度/II=長さ)</td><td>伸張</td><td><b>Piezo2</b></td><td>脱分極</td></tr>
+      <tr><td>聴覚</td><td>蝸牛<b>コルチ器官の有毛細胞</b>/不動毛(ステレオシリア)+動毛(キノシリア)</td><td>空気振動→リンパ振動→基底膜</td><td><b>機械電気変換ch</b>(TMC1/2)・<b>チップリンク</b>が引く</td><td>動毛側傾→<b>脱分極</b>/逆=過分極</td></tr>
+      <tr><td>平衡</td><td>三半規管(回転)/前庭(加速度重力)の有毛細胞・<b>耳石=CaCO₃</b></td><td>回転・加速度</td><td>聴覚と同じ機械ch</td><td>脱/過分極</td></tr>
+      <tr><td><b>嗅覚</b></td><td>嗅細胞(<b>神経・活動電位○</b>)</td><td>揮発性化学物質</td><td>におい受容体<b>7回膜貫通GPCR約390種→Gs→AC→cAMP増→CNG開</b>(4量体)</td><td>陽イオン→<b>脱分極</b></td></tr>
+      <tr><td>味(甘うま苦)</td><td>味蕾の<b>味細胞</b>(二次・活動電位×)→ATP放出→味神経</td><td>水溶性</td><td>甘<b>T1R2+3</b>/うまT1R1+3/苦T2R(約25) <b>GPCRヘテロ2量体→Gq→PLCβ2→IP3→Ca</b></td><td>味神経で発火</td></tr>
+      <tr><td>味(塩/酸)</td><td>味細胞</td><td>Na⁺/H⁺</td><td>塩=<b>ENaC</b>/酸=<b>OTOP1</b>(H⁺ch)+K⁺阻害</td><td>脱分極</td></tr>
+      <tr><td><b>視覚</b></td><td><b>桿体rod</b>=暗高感度・色なし(周辺1億)/<b>錐体cone</b>=明・3色(中心窩600万)</td><td>光380-780nm</td><td><b>ロドプシン(GPCR)+レチナール</b>→光でall-trans→<b>トランスデューシン(Gi)→PDE→cGMP減→CNG閉</b></td><td>Na⁺停止→<b>過分極</b>(暗=脱分極)</td></tr>
+    </table>
+
+    <h4>穴埋め用語</h4>
+    <div class="arrow">受容器電位→活動電位(<b>頻度コード</b>)・Piezo1/2・筋紡錘・<b>グループIa/II</b>・α運動ニューロン・<b>伸張反射</b>・相反神経支配</div>
+    <div class="arrow">有毛細胞・不動毛・動毛・<b>チップリンク</b>・コルチ器官・蝸牛・三半規管・耳石・<b>トノトピー</b>(入口=高音/奥=低音)・耳小骨(ツチ→キヌタ→アブミ=インピーダンス整合)</div>
+    <div class="arrow">嗅細胞・におい受容体GPCR約390種・Gs・AC・<b>cAMP</b>・<b>CNG</b>・Ca²⁺脱感作</div>
+    <div class="arrow">味蕾・<b>T1R2+3(甘)</b>・T1R1+3(うま)・T2R(苦)・<b>ENaC(塩)</b>・<b>OTOP1(酸)</b>・孤束核→視床→味覚野／舌前2/3=顔面VII・後1/3=舌咽IX・咽頭=迷走X</div>
+    <div class="arrow"><b>ロドプシン・レチナール・トランスデューシン(Gi)・PDE</b>・cGMP・CNG閉・桿体/錐体・中心窩・<b>ON/OFF双極細胞</b>・神経節細胞(活動電位)</div>
+
+    <h4>数値</h4>
+    <table>
+      <tr><td>可視光<b>380-780nm</b></td><td>におい受容体<b>約390種</b></td></tr>
+      <tr><td>DR:触嗅味10²-³/聴視10⁸-¹²</td><td>明暗10⁻³-10⁵lux(<b>1億倍</b>)</td></tr>
+      <tr><td>耳の面積比≈<b>17倍</b>(鼓膜50/卵円窓3)</td><td>桿体1億:錐体600万</td></tr>
+    </table>
+
+    <h4>順応・皮膚受容器</h4>
+    <div class="arrow">パチニ=多重鞘=<b>ハイパスフィルタ(微分)</b>速い順応/鞘無=積分・明暗順応=<b>トランスデューシン移動</b>+rod/cone切替=AGC・嗅脱感作=Ca負FB</div>
+    <table>
+      <tr><th>器官</th><th>刺激</th><th>順応</th></tr>
+      <tr><td>メルケル(浅)</td><td>変形</td><td>遅(触圧)</td></tr>
+      <tr><td>マイスナー(浅)</td><td>振動</td><td>速</td></tr>
+      <tr><td>ルフィニ(深)</td><td>変形</td><td>遅</td></tr>
+      <tr><td>パチニ(深)</td><td>振動</td><td>非常に速(高周波)</td></tr>
+      <tr><td>毛包/自由神経終末</td><td>毛動き/痛温</td><td>速/なし</td></tr>
+    </table>
+
+    <h4>追加（監査で判明した穴）</h4>
+    <div class="arrow"><b>温度・痛覚</b>＝自由神経終末→<b>TRPV1</b>(カプサイシン受容体)→脱分極／<b>体性感覚経路</b>：皮膚→脊髄→視床→<b>一次体性感覚野(中心後回)</b>（味覚経路と並列）</div>
+    <div class="arrow"><b>視覚追加</b>：光→視細胞<b>過分極</b>→グルタミン酸放出↓。<b>ON双極細胞</b>=mGluR6・光で脱分極／<b>OFF双極細胞</b>=イオン型・光で過分極／中心窩=錐体のみ・周辺=桿体・<b>盲点=視神経乳頭</b>／暗順応=数十分(ロドプシン再合成)・明順応=数分</div>
+  </div>
+
+  <!-- ===== 表② ホメオ前半（自律神経＋受容体） ===== -->
+  <div class="col">
+    <div class="col-label">表② ホメオ（第12）自律神経＋ホルモン受容体｜56行</div>
+
+    <h3 class="first">交感 vs 副交感</h3>
+    <table>
+      <tr><th>項目</th><th>交感(アクセル/fight)</th><th>副交感(ブレーキ/rest)</th></tr>
+      <tr><td><b>起始</b></td><td><b>胸腰髄</b></td><td><b>脳幹(III/VII/IX/X)+仙髄</b></td></tr>
+      <tr><td>節前</td><td>ACh(<b>ニコチン性</b>)</td><td>ACh(ニコチン性)</td></tr>
+      <tr><td>節後</td><td><b>ノルアドレナリン</b>(受容体GPCR)</td><td><b>ACh(ムスカリン性=GPCR)</b></td></tr>
+      <tr><td>節前/後長さ</td><td>前=短/後=長</td><td>前=長/<b>後=短</b></td></tr>
+      <tr><td>瞳孔</td><td>散大</td><td>縮小</td></tr>
+      <tr><td>唾液</td><td>減(口渇)</td><td>分泌促進</td></tr>
+      <tr><td>気管支</td><td>拡張</td><td>収縮</td></tr>
+      <tr><td>心拍</td><td>増</td><td>減</td></tr>
+      <tr><td>消化管</td><td>抑制</td><td>促進(蠕動)</td></tr>
+      <tr><td>肝</td><td>グリコーゲン分解</td><td>合成</td></tr>
+      <tr><td>膀胱</td><td>弛緩(蓄尿)</td><td>収縮(排尿)</td></tr>
+      <tr><td>副腎髄質</td><td><b>アドレナリン血中放出</b></td><td>—</td></tr>
+    </table>
+    <div class="arrow">腸管神経系：<b>マイスナー叢</b>(分泌血流)+<b>アウエルバッハ叢</b>(運動)＝中枢介さず反射(第二の脳)</div>
+    <div class="arrow"><b>迷走神経(X)</b>＝遠心性(副交感指令)＋<b>求心性(内臓感覚→孤束核NTS)</b>の二面性。「遠心性のみ」は誤り</div>
+    <div class="arrow">NA vs アドレナリン：差＝<b>メチル基1個</b>。チロシン→ドーパミン→NA→A。作用先α1/α2/β1/β2(全GPCR)</div>
+
+    <h3>ホルモン受容体 3型（中間第4回の再登場）</h3>
+    <table>
+      <tr><th>型</th><th>速さ・機序</th><th>代表</th></tr>
+      <tr><td><b>核内</b></td><td>脂溶性・遅・<b>転写</b>(Zn²⁺・2量体)</td><td><b>ステロイド</b>(コルチゾール/エストロゲン等)・<b>甲状腺T3/T4</b>(例外)</td></tr>
+      <tr><td><b>RTK</b></td><td>2量体化→<b>自己リン酸化</b>→Ras</td><td><b>インスリン</b>・成長ホルモン</td></tr>
+      <tr><td><b>GPCR</b></td><td>αβγ→<b>2ndメッセ</b>・速</td><td><b>アドレナリン・グルカゴン</b>・ムスカリンACh・ソマトスタチン</td></tr>
+    </table>
+    <table>
+      <tr><td>Gs→AC↑</td><td><b>cAMP増</b>→PKA</td></tr>
+      <tr><td>Gi→AC↓</td><td>cAMP減</td></tr>
+      <tr><td>Gq→PLC</td><td><b>DAG+IP3</b>→Ca²⁺放出</td></tr>
+    </table>
+    <div class="arrow">ひっかけ：<b>インスリン=RTK/グルカゴン=GPCR/ステロイド・甲状腺=核内/アドレナリン=GPCR</b>(カテコールアミンでも核内でない)</div>
+    <div class="arrow">アドレナリン受容体→G：<b>α1=Gq</b>(血管収縮)／<b>α2=Gi</b>／<b>β1=Gs</b>(心臓)／<b>β2=Gs</b>(気管支拡張)</div>
+  </div>
+
+</div>
+
+<!-- ============================ 裏面（B4） ============================ -->
+<div class="face">
+
+  <!-- ===== 裏① ホメオ後半（FB・免疫）＋総合 ===== -->
+  <div class="col">
+    <div class="col-label">裏① ホメオ（FB・免疫）＋総合｜選択・穴埋め・正誤｜56行</div>
+
+    <h3 class="first">フィードバック閉ループ（基本「負」）</h3>
+    <div class="arrow"><b>視床下部＝自律も内分泌も統括する最高中枢</b>。→下垂体<b>前葉</b>(自前で刺激ホルモン産生)／視床下部の軸索→<b>後葉</b>(<span class="u">預り放出のみ・自ら作らない</span>)</div>
+    <div class="arrow"><b>甲状腺</b>：TRH→TSH→<b>T4/T3</b>→↑でTSH/TRH抑制(負FB)。T4=サイロキシン(ヨウ素4)</div>
+    <div class="arrow"><b>血糖</b>：高(食後)→<b>β細胞インスリン(RTK)</b>→筋脂肪肝GLUT4取込→↓／低(空腹)→<b>α細胞グルカゴン(GPCR)</b>→肝グリコーゲン分解→↑／D細胞→ソマトスタチン(両抑制)</div>
+    <div class="arrow"><b>女性ホルモン</b>：通常=負(エストロゲン→下垂体抑制)。<b>排卵直前だけ正</b>(濃度維持→GnRH↑→<b>LHサージ</b>→排卵)</div>
+    <div class="arrow"><b>ストレス</b>：扁桃体→視床下部→交感N(速)+副腎髄質<b>アドレナリン</b>／視床下部→<b>CRH→ACTH→コルチゾール</b>(遅・免疫抑制)</div>
+
+    <h3>免疫：自然 vs 獲得</h3>
+    <table>
+      <tr><th>項目</th><th>自然免疫</th><th>獲得免疫</th></tr>
+      <tr><td>速さ</td><td>速(分〜時間・生得)</td><td>初回1-2週/再速い</td></tr>
+      <tr><td>特異性</td><td>低(<b>Toll様</b>でパターン認識)</td><td>高(抗原ごと)</td></tr>
+      <tr><td>記憶</td><td>×</td><td><b>○</b>(記憶B/T)</td></tr>
+      <tr><td>主役</td><td>Mφ・樹状細胞・好中球・<b>NK</b></td><td><b>B</b>(液性)/<b>T</b>(細胞性)</td></tr>
+    </table>
+    <div class="arrow">液性：Mφが<b>ヘルパーT</b>に抗原提示→B細胞に指示→B(<b>形質細胞</b>)が<b>抗体</b>→抗原結合→Mφが<b>オプソニン化</b>で貪食</div>
+    <div class="arrow">細胞性：ヘルパーT→<b>キラーT</b>→感染細胞・がんを破壊。<b>制御性T細胞</b>(サプレッサー/坂口・2025ノーベル賞)＝暴走のブレーキ・自己免疫防止</div>
+
+    <h3>総合：3系統の統合</h3>
+    <table>
+      <tr><th></th><th>神経(自律)</th><th>内分泌</th><th>免疫</th></tr>
+      <tr><td>速さ</td><td>ms〜秒</td><td>分〜時間持続</td><td>自然速/獲得遅</td></tr>
+      <tr><td>信号</td><td>ACh/NA</td><td>ホルモン(血流)</td><td>抗体・サイトカイン</td></tr>
+      <tr><td>制御</td><td>交感vs副交感</td><td>負FB(例外正)</td><td>自然→獲得2段</td></tr>
+      <tr><td>中枢</td><td>視床下部</td><td>視床下部→下垂体</td><td>骨髄・胸腺</td></tr>
+    </table>
+    <div class="arrow">相互作用：ストレス→交感(速)+コルチゾール(遅)→<b>免疫抑制</b>／背骨＝刺激→受容器電位(アナログ)→活動電位(頻度)→中枢統合→効果器→<b>FB</b>／視床下部＝神経・内分泌の両ハブ</div>
+  </div>
+
+  <!-- ===== 裏② 脳（記述） ===== -->
+  <div class="col">
+    <div class="col-label">裏② 脳（第8・9）＝記述｜本命4本そのまま写す｜56行</div>
+
+    <h3 class="first">脳部位ミニ辞書＋記述の型</h3>
+    <div class="arrow"><b>海馬</b>=記憶(パペッツ)／<b>扁桃体</b>=情動(ヤコブレフ)／<b>側坐核</b>=報酬(VTA→ドーパミン・辺縁系ループ)／<b>基底核</b>=運動選択(直接/間接路・黒質)／<b>視床下部</b>=自律内分泌(前頭葉と直接非接続)／<b>小脳</b>=予測(プルキンエ・登上線維・LTD)／<b>視床</b>=感覚中継(嗅覚以外)</div>
+    <div class="arrow"><b>パペッツ</b>:歯状回→海馬→海馬台→脳弓→乳頭体→視床前核→帯状回→海馬傍回→内嗅→歯状回／<b>ヤコブレフ</b>:扁桃体→視床MD→前頭葉眼窩→鈎状束→側頭極→扁桃体</div>
+    <div class="arrow"><b>型</b>：①疑問→②講義の脳部位・回路名を1つ以上正確に→③工学アナロジー1語→④短い結び</div>
+
+    <h3>★本命4本（全文）</h3>
+    <div class="qbox"><span class="qn">Q1.なぜ人は忘れるのか？</span><br>講義で海馬とパペッツ回路(歯状回→海馬→…→内嗅皮質)を学び、記憶はニューロン間のつながりのパターンとして保たれると知った。ここで疑問を持った。なぜ思い出さないと忘れるのか。パターンは使わなければ次第に崩れる。パペッツ回路はこの情報を繰り返し循環させ、つながりを保つ仕組みだと理解した。<b>DRAMが放っておくと電荷が抜けるので一定周期で再書き込みするのと同じ</b>で、脳も回路を回して記憶を保持する。回路が回らなくなった情報が、忘却なのだろう。</div>
+    <div class="qbox"><span class="qn">Q2.「怖い」とは脳で何が起きているのか？</span><br>講義で扁桃体が情動の中枢だと学んだ。恐怖では感覚情報が視床から扁桃体(基底外側核)に届き、中心核から視床下部・脳幹へ出力されて、心拍や発汗、筋緊張といった体の反応が先に立ち上がる。ヤコブレフ回路で前頭葉へ伝わり、そこで初めて「怖い」と意識される。体が先、意識が後という順序に驚いた。<b>工学でいう外部割り込みに近い</b>。危険信号が通常の処理に割り込み、緊急ルーチンを先に走らせてから主処理に通知が返る。だから体が勝手に反応する。</div>
+    <div class="qbox"><span class="qn">Q3.なぜ甘いもの・報酬をやめられないのか？</span><br>講義で報酬系を学んだ。側坐核(腹側線条体)にVTAから内側前脳束を通ってドーパミンが投射され、「もっと欲しい」という欲求が生まれる。ここで疑問がわいた。なぜ満足しても欲求が消えないのか。ドーパミンは満足そのものより、予測より良い結果が出たときの誤差信号として働くと理解した。<b>強化学習の報酬予測誤差と同じ</b>で、予測を上回るたびに価値が更新され、行動が強化される。だから報酬が繰り返されるほどやめにくくなる。</div>
+    <div class="qbox"><span class="qn">Q6.なぜ小脳は運動を滑らかにできるのか？</span><br>講義で小脳のプルキンエ細胞が学習で応答を変えると学んだ。運動指令のコピーが苔状線維から顆粒細胞・平行線維を通ってプルキンエ細胞に入り、実際の運動の誤差が下オリーブ核から登上線維で伝わる。両者が同時に来るとその平行線維の入力が弱まる(LTD)。この繰り返しで小脳は次の運動を予測して補正する。<b>フィードフォワード制御に教師あり学習を足した形</b>で、登上線維が教師信号、LTDが重みの更新にあたる。だから反復するほど動きが滑らかになる。</div>
+
+    <h3>予備4本（骨子）</h3>
+    <div class="arrow"><b>Q4</b>パーキンソン：黒質ドーパミン減→直接路弱→ブレーキ外れず動作乏＝FBゲイン低下／<b>Q5</b>自律神経：最高中枢=視床下部・前頭葉と直接非接続→意識制御不可／<b>Q7</b>パペッツ循環：パターン放置で崩れる→閉ループ保持(RNN)／<b>Q8</b>好きvs欲しい：欲しい=ドーパミン,好き=側坐核オピオイド</div>
+
+    <div class="tech">テク：①「〜のみ/絶対/必ず」→誤答疑う ②視細胞は<b>光で過分極</b>(他は脱分極) ③嗅=cAMP↑vs視=cGMP↓ ④FB基本負(例外=排卵・分娩・凝固) ⑤<b>インスリン=RTK・グルカゴン=GPCR・後葉は作らない</b> ⑥海馬=記憶/扁桃体=情動/側坐核=報酬/基底核=運動を混同禁止</div>
+  </div>
+
+</div>
+
+</body>
+</html>

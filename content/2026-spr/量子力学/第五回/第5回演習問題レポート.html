@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第5回演習問題レポート</title>
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  @page { size: A4; margin: 25mm; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "游明朝", "Yu Mincho", "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", serif;
+    font-size: 11pt;
+    line-height: 1.8;
+    color: #000;
+    max-width: 160mm;
+    margin: 0 auto;
+  }
+  .cover {
+    width: 160mm;
+    height: 247mm;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+  }
+  .course { font-size: 14pt; margin-bottom: 1.5em; }
+  .title  { font-size: 22pt; font-weight: bold; margin: 1em 0 3em; letter-spacing: 0.1em; }
+  .info   { font-size: 14pt; line-height: 2.4; }
+  h1, h2 {
+    font-family: "游ゴシック", "Yu Gothic", "ＭＳ ゴシック", sans-serif;
+    font-weight: bold;
+  }
+  h1 { font-size: 14pt; text-align: center; margin: 1em 0 1.5em; }
+  h2 { font-size: 12pt; margin: 1.2em 0 0.3em; }
+  p  { text-indent: 0; margin: 0 0 0.4em; }
+  mjx-container { margin: 0.4em 0; }
+  @media print {
+    h1, h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="course">量子力学</p>
+  <p class="title">第5回演習問題レポート</p>
+  <div class="info">
+    <p>提出日:2026年5月20日</p>
+    <p>学籍番号:1Y25F098</p>
+    <p>氏名:土井 康生</p>
+  </div>
+</div>
+
+<h1>第五回演習問題 解答</h1>
+
+<h2>1.</h2>
+<p>$\langle x\rangle_t = \int \psi^{*}\,x\,\psi\,dx$ を $t$ で微分する。$x$ は $t$ に依らないので、</p>
+\[ \frac{d}{dt}\langle x\rangle_t = \int\!\left(\frac{\partial \psi^{*}}{\partial t}\,x\,\psi + \psi^{*}\,x\,\frac{\partial \psi}{\partial t}\right)dx \]
+<p>ポテンシャル $V$ が実数のとき、Schrödinger 方程式から</p>
+\[ \frac{\partial \psi}{\partial t} = \frac{i\hbar}{2m}\frac{\partial^{2}\psi}{\partial x^{2}} - \frac{i}{\hbar}V\psi,\qquad \frac{\partial \psi^{*}}{\partial t} = -\frac{i\hbar}{2m}\frac{\partial^{2}\psi^{*}}{\partial x^{2}} + \frac{i}{\hbar}V\psi^{*} \]
+<p>これを代入すると $V$ の項は $\frac{i}{\hbar}V\psi^{*}x\psi - \frac{i}{\hbar}\psi^{*}xV\psi = 0$ で消える。残るのは</p>
+\[ \frac{d}{dt}\langle x\rangle_t = \frac{i\hbar}{2m}\int\!\left(-\frac{\partial^{2}\psi^{*}}{\partial x^{2}}x\psi + \psi^{*}x\frac{\partial^{2}\psi}{\partial x^{2}}\right)dx \]
+<p>$i\hbar/(2m) = -\hbar/(2mi)$ を使って符号を整理すると</p>
+\[ \frac{d}{dt}\langle x\rangle_t = \frac{\hbar}{2mi}\int\!\left(\frac{\partial^{2}\psi^{*}}{\partial x^{2}}x\psi - \psi^{*}x\frac{\partial^{2}\psi}{\partial x^{2}}\right)dx \]
+<p>これが (2.59)。</p>
+
+<h2>2.</h2>
+<p>(2.59) の被積分関数を部分積分する。$|x|\to\infty$ で $\psi^{(n)}\to 0$ より境界項はすべて落ちる。</p>
+<p>第1項を2回部分積分:</p>
+\[ \int \frac{\partial^{2}\psi^{*}}{\partial x^{2}}\,x\psi\,dx = -\int \frac{\partial \psi^{*}}{\partial x}\,\frac{\partial}{\partial x}(x\psi)\,dx = -\int \frac{\partial \psi^{*}}{\partial x}\!\left(\psi + x\frac{\partial \psi}{\partial x}\right)dx \]
+\[ = -\int \frac{\partial \psi^{*}}{\partial x}\psi\,dx - \int \frac{\partial \psi^{*}}{\partial x}\,x\frac{\partial \psi}{\partial x}\,dx \]
+<p>最初の積分はさらに部分積分して $\int (\partial_x\psi^{*})\psi\,dx = -\int \psi^{*}(\partial_x\psi)\,dx$。よって</p>
+\[ \int \frac{\partial^{2}\psi^{*}}{\partial x^{2}}\,x\psi\,dx = \int \psi^{*}\frac{\partial \psi}{\partial x}\,dx - \int \frac{\partial \psi^{*}}{\partial x}\,x\frac{\partial \psi}{\partial x}\,dx \]
+<p>第2項も同様に1回部分積分すると</p>
+\[ \int \psi^{*}x\frac{\partial^{2}\psi}{\partial x^{2}}\,dx = -\int \frac{\partial}{\partial x}(\psi^{*}x)\frac{\partial \psi}{\partial x}\,dx = -\int \frac{\partial \psi^{*}}{\partial x}\,x\frac{\partial \psi}{\partial x}\,dx - \int \psi^{*}\frac{\partial \psi}{\partial x}\,dx \]
+<p>差を取ると交差項は打ち消し合って</p>
+\[ \int \frac{\partial^{2}\psi^{*}}{\partial x^{2}}\,x\psi\,dx - \int \psi^{*}x\frac{\partial^{2}\psi}{\partial x^{2}}\,dx = 2\int \psi^{*}\frac{\partial \psi}{\partial x}\,dx \]
+<p>(2.59) に戻すと</p>
+\[ \frac{d}{dt}\langle x\rangle_t = \frac{\hbar}{2mi}\cdot 2\int \psi^{*}\frac{\partial \psi}{\partial x}\,dx = \frac{1}{m}\int \psi^{*}\!\left(\frac{\hbar}{i}\frac{\partial}{\partial x}\right)\psi\,dx = \frac{\langle \hat{p}\rangle_t}{m} \]
+
+<h2>3.</h2>
+<p>$\hat{T} = \hat{p}^{2}/(2m)$ なので、</p>
+\[ \langle \hat{p}^{2}\rangle_t = \int \psi^{*}\!\left(\frac{\hbar}{i}\frac{\partial}{\partial x}\right)^{\!2}\!\psi\,dx = -\hbar^{2}\int \psi^{*}\frac{\partial^{2}\psi}{\partial x^{2}}\,dx \]
+<p>$x$ で部分積分する。境界項は消えて</p>
+\[ \int \psi^{*}\frac{\partial^{2}\psi}{\partial x^{2}}\,dx = -\int \frac{\partial \psi^{*}}{\partial x}\frac{\partial \psi}{\partial x}\,dx = -\int \left|\frac{\partial \psi}{\partial x}\right|^{2}dx \]
+<p>したがって</p>
+\[ \langle \hat{T}\rangle_t = \frac{1}{2m}\langle \hat{p}^{2}\rangle_t = \frac{\hbar^{2}}{2m}\int\!\left|\frac{\partial \psi(x,t)}{\partial x}\right|^{2}dx \]
+
+<h2>4.</h2>
+<p>ヒントの波束を $\xi = x - p_0 t/m$ と置いて整理する。$|\psi|^{2}$ を作るとき指数の和が必要で</p>
+\[ \frac{1}{2\alpha^{2}\hbar^{2}F} + \frac{1}{2\alpha^{2}\hbar^{2}\bar{F}} = \frac{1}{2\alpha^{2}\hbar^{2}}\cdot\frac{F+\bar{F}}{|F|^{2}} = \frac{1}{\alpha^{2}\hbar^{2}|F|^{2}} = \frac{1}{\beta_t^{2}} \]
+<p>ここで $\beta_t = \alpha\hbar|F| = \alpha\hbar\sqrt{1+t^{2}/t_0^{2}}$。前因子も $|\,1/\sqrt{\alpha\hbar F\sqrt{\pi}}\,|^{2} = 1/(\alpha\hbar|F|\sqrt{\pi}) = 1/(\beta_t\sqrt{\pi})$ となるから</p>
+\[ |\psi(x,t)|^{2} = \frac{1}{\beta_t\sqrt{\pi}}\,e^{-\xi^{2}/\beta_t^{2}} \]
+<p>これは平均 $p_0 t/m$、分散 $\beta_t^{2}/2$ の Gauss 分布。$dx = d\xi$ で積分すれば</p>
+\[ \langle x\rangle_t = \int (\xi + p_0 t/m)\,|\psi|^{2}\,d\xi = \frac{p_0 t}{m} \]
+<p>($\xi$ の項は奇関数で消える)。同様に</p>
+\[ \langle x^{2}\rangle_t = \int (\xi+p_0 t/m)^{2}|\psi|^{2}d\xi = \int \xi^{2}|\psi|^{2}d\xi + \left(\frac{p_0 t}{m}\right)^{2} = \frac{\beta_t^{2}}{2} + \left(\frac{p_0 t}{m}\right)^{2} \]
+
+<h2>5.</h2>
+<p>問4の結果から</p>
+\[ (\Delta x)^{2} = \langle x^{2}\rangle_t - \langle x\rangle_t^{2} = \frac{\beta_t^{2}}{2} \]
+\[ \Delta x = \frac{\beta_t}{\sqrt{2}} = \frac{\alpha\hbar}{\sqrt{2}}\sqrt{1+t^{2}/t_0^{2}} \]
+
+<h2>6.</h2>
+<p>$\psi$ を $x$ で微分すると</p>
+\[ \frac{\partial \psi}{\partial x} = \psi\cdot A,\qquad A \equiv \frac{ip_0}{\hbar} - \frac{\xi}{\alpha^{2}\hbar^{2}F} \]
+<p>従って</p>
+\[ \hat{p}\psi = \frac{\hbar}{i}\frac{\partial \psi}{\partial x} = \psi\!\left(p_0 + \frac{i\xi}{\alpha^{2}\hbar F}\right) \]
+<p>$|\psi|^{2}$ は $\xi$ の偶関数なので $\int \xi|\psi|^{2}d\xi = 0$。よって</p>
+\[ \langle \hat{p}\rangle_t = p_0\int|\psi|^{2}d\xi + \frac{i}{\alpha^{2}\hbar F}\int \xi|\psi|^{2}d\xi = p_0 \]
+<p>2階微分は</p>
+\[ \frac{\partial^{2}\psi}{\partial x^{2}} = \psi\!\left(A^{2} + \frac{\partial A}{\partial x}\right) = \psi\!\left(A^{2} - \frac{1}{\alpha^{2}\hbar^{2}F}\right) \]
+\[ \hat{p}^{2}\psi = -\hbar^{2}\,\psi\!\left(A^{2} - \frac{1}{\alpha^{2}\hbar^{2}F}\right) \]
+<p>$A^{2}$ を展開して $|\psi|^{2}$ で平均をとる。$\xi$ の奇数次は消え、$\int \xi^{2}|\psi|^{2}d\xi = \beta_t^{2}/2 = \alpha^{2}\hbar^{2}|F|^{2}/2$ なので</p>
+\[ \langle A^{2}\rangle = -\frac{p_0^{2}}{\hbar^{2}} + \frac{1}{\alpha^{4}\hbar^{4}F^{2}}\cdot\frac{\alpha^{2}\hbar^{2}|F|^{2}}{2} = -\frac{p_0^{2}}{\hbar^{2}} + \frac{\bar{F}}{2\alpha^{2}\hbar^{2}F} \]
+<p>($|F|^{2}/F^{2} = \bar{F}/F$ を使った)。したがって</p>
+\[ \left\langle A^{2} - \frac{1}{\alpha^{2}\hbar^{2}F}\right\rangle = -\frac{p_0^{2}}{\hbar^{2}} + \frac{\bar{F}-2}{2\alpha^{2}\hbar^{2}F} = -\frac{p_0^{2}}{\hbar^{2}} - \frac{F}{2\alpha^{2}\hbar^{2}F} = -\frac{p_0^{2}}{\hbar^{2}} - \frac{1}{2\alpha^{2}\hbar^{2}} \]
+<p>($\bar{F} - 2 = -1 - it/t_0 = -F$ を使った)。両辺に $-\hbar^{2}$ を掛けて</p>
+\[ \langle \hat{p}^{2}\rangle_t = p_0^{2} + \frac{1}{2\alpha^{2}} \]
+
+<h2>7.</h2>
+<p>問6から</p>
+\[ (\Delta p)^{2} = \langle \hat{p}^{2}\rangle_t - \langle \hat{p}\rangle_t^{2} = \frac{1}{2\alpha^{2}},\qquad \Delta p = \frac{1}{\sqrt{2}\,\alpha} \]
+<p>$t$ に依らない。問5の結果と組み合わせると $\Delta x\Delta p = (\hbar/2)\sqrt{1+t^{2}/t_0^{2}}\geq \hbar/2$ で、$t=0$ で等号が成り立つ。</p>
+
+<h2>8.</h2>
+<p>(2.78) は $\langle\hat p\rangle = \langle\hat p\rangle^{*}$。左辺の複素共役をとる:</p>
+\[ \langle\hat p\rangle^{*} = \left[\int \psi^{*}\frac{\hbar}{i}\frac{\partial \psi}{\partial x}dx\right]^{*} = -\frac{\hbar}{i}\int \psi\,\frac{\partial \psi^{*}}{\partial x}\,dx \]
+<p>右辺を $x$ で部分積分する。$|x|\to\infty$ で $\psi\to 0$ より境界項は消えて</p>
+\[ \int \psi\,\frac{\partial \psi^{*}}{\partial x}\,dx = -\int \psi^{*}\frac{\partial \psi}{\partial x}\,dx \]
+<p>したがって</p>
+\[ \langle\hat p\rangle^{*} = -\frac{\hbar}{i}\!\left(-\int \psi^{*}\frac{\partial \psi}{\partial x}dx\right) = \int \psi^{*}\frac{\hbar}{i}\frac{\partial \psi}{\partial x}\,dx = \langle\hat p\rangle \]
+
+<h2>9.</h2>
+<p>(2.79) は $\langle\hat E\rangle = \langle\hat E\rangle^{*}$。$\hat E = i\hbar\,\partial_t$ を Schrödinger 方程式で書き換える:</p>
+\[ \langle\hat E\rangle = \int \psi^{*}\!\left(i\hbar\frac{\partial}{\partial t}\right)\!\psi\,dx = \int \psi^{*}\!\left(-\frac{\hbar^{2}}{2m}\frac{\partial^{2}}{\partial x^{2}} + V\right)\!\psi\,dx \]
+<p>複素共役は、$V$ が実数だから</p>
+\[ \langle\hat E\rangle^{*} = \int \psi\!\left(-\frac{\hbar^{2}}{2m}\frac{\partial^{2}}{\partial x^{2}} + V\right)\!\psi^{*}\,dx \]
+<p>差をとって運動エネルギー部分のみ残る:</p>
+\[ \langle\hat E\rangle - \langle\hat E\rangle^{*} = -\frac{\hbar^{2}}{2m}\int\!\left(\psi^{*}\frac{\partial^{2}\psi}{\partial x^{2}} - \psi\frac{\partial^{2}\psi^{*}}{\partial x^{2}}\right)dx \]
+<p>各項を2回部分積分すると、両端で波動関数とその微分がゼロに減衰する仮定(全確率が時間に無関係に一定になる条件)から境界項が消え、いずれも $-\int|\partial_x\psi|^{2}dx$ になる。よって括弧の中はゼロで</p>
+\[ \langle\hat E\rangle = \langle\hat E\rangle^{*} \]
+
+<h2>10.</h2>
+<p>運動量空間では $\hat p = p$ で、自由粒子の波束は (2.22) より $|\phi(p,t)|^{2} = |\phi(p)|^{2}$ で時間に依存しない。(2.26) を使って</p>
+\[ \langle p\rangle_t = \int p\,|\phi(p)|^{2}dp = \int p\,\frac{\alpha}{\sqrt{\pi}}e^{-\alpha^{2}(p-p_0)^{2}}dp \]
+<p>$q = p - p_0$ と置くと、奇関数の項は消え、$\int (\alpha/\sqrt{\pi})e^{-\alpha^{2}q^{2}}dq = 1$ より</p>
+\[ \langle p\rangle_t = p_0 \]
+<p>同様に</p>
+\[ \langle p^{2}\rangle_t = \int (q+p_0)^{2}\frac{\alpha}{\sqrt{\pi}}e^{-\alpha^{2}q^{2}}dq = \int q^{2}\frac{\alpha}{\sqrt{\pi}}e^{-\alpha^{2}q^{2}}dq + p_0^{2} \]
+<p>Gauss 積分 $\int q^{2}e^{-\alpha^{2}q^{2}}dq = \sqrt{\pi}/(2\alpha^{3})$ から第1項は $1/(2\alpha^{2})$。よって</p>
+\[ \langle p^{2}\rangle_t = p_0^{2} + \frac{1}{2\alpha^{2}} \]
+<p>座標表示での結果(問6)と一致する。</p>
+
+</body>
+</html>

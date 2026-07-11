@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 §6 角運動量の量子化 — 期末対策</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 780px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.7em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.35em;
+  margin-top: 2.5em;
+  color: #333;
+  border-left: 6px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.6em;
+  color: #444;
+}
+h4 {
+  font-size: 1.0em;
+  margin-top: 1.2em;
+  color: #555;
+}
+ol, ul { padding-left: 1.6em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.derivation {
+  background: #f3f8ff;
+  border-left: 4px solid #1976d2;
+  padding: 0.8em 1.1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; font-size: 0.95em; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.badge {
+  display: inline-block;
+  background: #1976d2;
+  color: #fff;
+  font-size: 0.75em;
+  padding: 0.1em 0.5em;
+  border-radius: 3px;
+  margin-left: 0.3em;
+  vertical-align: middle;
+}
+.badge.star3 { background: #e53935; }
+.badge.star2 { background: #fb8c00; }
+.badge.star1 { background: #757575; }
+.spine {
+  background: linear-gradient(90deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%);
+  border: 2px solid #f57c00;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin: 1.5em 0;
+}
+.spine h4 { margin-top: 0; color: #e65100; }
+svg { display: block; margin: 1em auto; }
+.problem {
+  background: #fafafa;
+  border: 1px dashed #999;
+  padding: 0.8em 1.1em;
+  margin: 1em 0;
+}
+.problem strong { color: #1565c0; }
+.solstep { margin: 0.6em 0; padding-left: 0.6em; border-left: 3px solid #90caf9; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>量子力学 §6 角運動量の量子化 — 期末試験対策</h1>
+
+<p>担当: 宗田／電生2年。第10〜11回のメイン。過去問での配点は非常に高く <strong>「\(\hat L_\pm\) 関係式の証明」＋「剛体回転子」</strong> の2本柱で毎年8〜10割ヒットする。</p>
+
+<div class="spine">
+<h4>暗記を捨てるための「一本道」</h4>
+<p>本ノート全体を貫く核心。<strong>交換関係 \([\hat L_x,\hat L_y]=i\hbar\hat L_z\)（と巡回）だけ</strong>を出発点にすれば、以下が全部導ける:</p>
+<ol>
+<li>\([\hat L^2,\hat L_i]=0\) → \(\hat L^2\) と \(\hat L_z\) の同時固有関数が取れる</li>
+<li>\(\hat L_\pm=\hat L_x\pm i\hat L_y\) が \(m\) を \(\pm 1\) だけずらす</li>
+<li>ノルム \(\ge 0\) から \(l(l+1)\ge m(m\pm 1)\) → \(-l\le m\le l\)</li>
+<li>係数 \(\hat L_\pm Y_{l,m}=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,Y_{l,m\pm 1}\)</li>
+</ol>
+<p>試験で最悪ど忘れしても、この4ステップを紙の上で追えば必ず復元できる。「\(\sqrt{l(l+1)-m(m\pm1)}\)」を丸暗記しないこと。</p>
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;">学習ロードマップ</h2>
+  <p>下の順に進む。<strong>前提依存 → 試験ウェイト</strong> の順で並べた。星3つ (★★★) は過去問で毎年出題される最重要。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>3次元Schrödinger方程式と変数分離</strong><span class="badge star1">★</span><br>
+      \(\psi(r,\theta,\phi)=R(r)Y(\theta,\phi)\) に分離。中心力 \(V(r)\) がキー。<br>
+      <span class="why">なぜ最初: 角運動量演算子が「なぜ登場するのか」がここで確定する</span>
+    </li>
+    <li>
+      <strong>球座標と角運動量演算子</strong><span class="badge star2">★★</span><br>
+      \(\hat{\mathbf L}=\hat{\mathbf r}\times\hat{\mathbf p}\)、成分表示、球座標での \(\hat L_z=(\hbar/i)\partial_\phi\)。<br>
+      <span class="why">なぜここ: 変数分離の結果 \(\hat L^2\) が現れる。定義を押さえる</span>
+    </li>
+    <li>
+      <strong>交換関係</strong><span class="badge star2">★★</span><br>
+      \([\hat L_x,\hat L_y]=i\hbar\hat L_z\)（巡回）、\([\hat L^2,\hat L_i]=0\)。<br>
+      <span class="why">なぜここ: 以降のすべての議論の出発点。同時固有関数の存在の根拠</span>
+    </li>
+    <li>
+      <strong>\(\hat L_z\) 固有関数と \(m\) の量子化</strong><span class="badge star2">★★</span><br>
+      \(\Phi_m(\phi)=e^{im\phi}/\sqrt{2\pi}\)、周期性から \(m\in\mathbb Z\)。<br>
+      <span class="why">なぜここ: 「量子化」がここで初めて出る。最も単純な例</span>
+    </li>
+    <li>
+      <strong>昇降演算子と \(\hat L_\pm Y_{l,m}\) の完全証明</strong><span class="badge star3">★★★</span><br>
+      過去問2007/2008/2010/2015/2018救済で毎年出題。<br>
+      <span class="why">なぜここ: 期末で最頻出。導出が試験の得点源</span>
+    </li>
+    <li>
+      <strong>固有値 \(\hat L^2Y=l(l+1)\hbar^2Y\)、\(\hat L_zY=m\hbar Y\)</strong><span class="badge star3">★★★</span><br>
+      量子化の帰結。<br>
+      <span class="why">なぜここ: 5の結論。ここまでで理論が完成</span>
+    </li>
+    <li>
+      <strong>球面調和関数の具体形と軌道の可視化</strong><span class="badge star1">★</span><br>
+      \(Y_{0,0},Y_{1,0},Y_{1,\pm 1}\)、s/p軌道の形。<br>
+      <span class="why">なぜここ: 剛体回転子計算で使う。パリティも絡む</span>
+    </li>
+    <li>
+      <strong>完備性・直交性・パリティ・電子構造</strong><span class="badge star2">★★</span><br>
+      \(\langle Y_{l',m'}|Y_{l,m}\rangle=\delta_{ll'}\delta_{mm'}\)、\(\hat P Y_{l,m}=(-1)^l Y_{l,m}\)、n,l,mと1s,2s,2p…<br>
+      <span class="why">なぜここ: 剛体回転子の規格化と確率計算の根拠</span>
+    </li>
+    <li>
+      <strong>剛体回転子の応用（過去問問4/問6）</strong><span class="badge star3">★★★</span><br>
+      規格化・確率・エネルギー期待値・パリティ期待値・時間発展。<br>
+      <span class="why">なぜ最後: 全部の道具を統合して使う応用問題。試験ではこれが本命</span>
+    </li>
+  </ol>
+  <h3>出題予測（宗田・電生）</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当要点</th><th>年度</th></tr>
+    <tr><td>証明問題（最頻出）</td><td>要点5: \(\hat L_\pm Y_{l,m}\) の関係式</td><td>2007, 2008, 2010, 2015, 2018救済</td></tr>
+    <tr><td>計算問題（最頻出）</td><td>要点9: 剛体回転子（規格化・確率・期待値）</td><td>2006, 2015, 2018救済, 第11回演習6</td></tr>
+    <tr><td>論証問題</td><td>要点5→6: \(m\) の制約と原子中の電子配置</td><td>2015 問4(2)(3)</td></tr>
+    <tr><td>時間発展・パリティ</td><td>要点9の応用</td><td>第11回演習6(3)(5)</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2>1. 3次元Schrödinger方程式と変数分離</h2>
+
+  <div class="key-point">
+    <strong>結論:</strong> 中心力 \(V(\mathbf r)=V(r)\) では波動関数は必ず<br>
+    \[ \psi(r,\theta,\phi)=R(r)\,Y(\theta,\phi) \]
+    に分離できる。角度部分 \(Y\) は \(\hat L^2\) の固有関数、動径部分 \(R\) は「実効ポテンシャル \(V(r)+\hbar^2 l(l+1)/(2mr^2)\)」中の1次元問題になる。
+  </div>
+
+  <h3>具体的な流れ</h3>
+
+  <p>水素原子のような二体系 \((\text{電子}+\text{核})\) では</p>
+  \[ \hat H=\frac{\hat p_1^2}{2m_1}+\frac{\hat p_2^2}{2m_2}+V(\mathbf r_1-\mathbf r_2) \]
+  <p>を相対座標 \(\mathbf r=\mathbf r_1-\mathbf r_2\) と重心 \(\mathbf R\) に分けると、相対座標系の1粒子問題</p>
+  \[ \Bigl(\frac{\hat{\mathbf p}^2}{2\mu}+V(\mathbf r)\Bigr)\psi(\mathbf r)=E\psi(\mathbf r),\quad \mu\approx m_1 \ (m_1\ll m_2) \]
+  <p>に還元される。運動エネルギー演算子を球座標で展開すると、動径部分と角度部分に自動的に切れる:</p>
+  \[ \hat T=-\frac{\hbar^2}{2m}\Bigl(\frac{\partial^2}{\partial r^2}+\frac{2}{r}\frac{\partial}{\partial r}\Bigr)+\frac{\hat L^2}{2mr^2}\equiv \hat T_r+\hat T_{\rm rot} \]
+  <p>ここで \(\hat L^2\) は角度 \((\theta,\phi)\) にしか作用しない。だから \(V\) が \(r\) のみに依存するなら変数分離が成り立つ。</p>
+
+  <div class="example">
+    <strong>電気系アナロジー:</strong> 円形導波管の伝搬モード解析と同じ発想。方位方向（角度）と半径方向を独立に扱えるから、それぞれ別のモード方程式に分解できる。角度方向のモードが「\(l,m\)」に対応する。
+  </div>
+
+  <div class="derivation">
+    <strong>分離のロジック:</strong> \(\psi=R(r)Y(\theta,\phi)\) を代入して両辺を \(RY\) で割ると、
+    \[ \underbrace{\text{\(r\)だけの式}}_{\text{左辺}} = \underbrace{\text{\((\theta,\phi)\)だけの式}}_{\text{右辺}} \]
+    左辺は \(r\) の関数、右辺は角度の関数。両者が任意の \(r,\theta,\phi\) で等しくなるには <strong>両辺が定数</strong> でなければならない。この定数を \(l(l+1)\) と置くと角度側は
+    \[ \hat L^2 Y(\theta,\phi)=l(l+1)\hbar^2 Y(\theta,\phi) \]
+    となる。「\(l(l+1)\) と置く」のは天下りに見えるが、後で \(l\) が非負整数だと分かるので後付けで正当化される。
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 分離できるのは \(V=V(r)\) のときのみ。\(V(x,y,z)=x^2+y^2\) のようなポテンシャルは球対称ではなく円筒対称なので、球座標では分離しない（円筒座標なら別）。
+  </div>
+
+  <p class="bridge">→ 次: 角度部分に登場した \(\hat L^2\) の正体を、演算子として書き下す。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2>2. 球座標と角運動量演算子</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> ベクトル角運動量演算子は古典と同じ形<br>
+    \[ \hat{\mathbf L}=\hat{\mathbf r}\times\hat{\mathbf p} \]
+    <p>成分は \(\hat L_x=\hat y\hat p_z-\hat z\hat p_y\)、\(\hat L_y=\hat z\hat p_x-\hat x\hat p_z\)、\(\hat L_z=\hat x\hat p_y-\hat y\hat p_x\)。球座標では</p>
+    \[ \hat L_z=\frac{\hbar}{i}\frac{\partial}{\partial \phi} \]
+    が特に単純（\(\phi\) だけの1階微分）。
+  </div>
+
+  <h3>球座標表示（覚えるのは \(\hat L_z\) だけでよい）</h3>
+
+  \[ \hat L_x=\frac{\hbar}{i}\Bigl(-\sin\phi\,\partial_\theta-\cot\theta\cos\phi\,\partial_\phi\Bigr) \]
+  \[ \hat L_y=\frac{\hbar}{i}\Bigl(\cos\phi\,\partial_\theta-\cot\theta\sin\phi\,\partial_\phi\Bigr) \]
+  \[ \hat L_z=\frac{\hbar}{i}\partial_\phi \]
+  \[ \hat L^2=-\hbar^2\Bigl(\partial_\theta^2+\cot\theta\,\partial_\theta+\frac{1}{\sin^2\theta}\partial_\phi^2\Bigr) \]
+
+  <div class="example">
+    <strong>なぜ \(\hat L_z\) だけ単純なのか:</strong> \(z\) 軸まわりの回転は \(\phi\) を増やすだけ（\(\theta\) や \(r\) は変わらない）。だから「\(z\) 軸まわりの回転」を発生させる演算子は \(\phi\) についての微分だけで書ける。<br>
+    <strong>アナロジー:</strong> DCモータの回転角センサ。回転軸方向を「\(z\)」に選べば、角度エンコーダは1変数（\(\phi\)）だけで足りる。傾いた軸を選ぶと \(\theta,\phi\) 両方が絡んで式が汚くなる。<br>
+    <strong>示唆:</strong> だから量子化軸は普通 \(z\) 軸に取る。
+  </div>
+
+  <div class="caution">
+    <strong>ど忘れ対策:</strong> \(\hat L_x, \hat L_y\) の球座標表示は覚えなくてよい。<strong>デカルト成分 \(\hat L_x=\hat y\hat p_z-\hat z\hat p_y\) と \(\hat p=(\hbar/i)\nabla\)</strong> から必要なら復元可能。試験では \(\hat L_z=(\hbar/i)\partial_\phi\) と昇降演算子 \(\hat L_\pm\) が使えれば足りる。
+  </div>
+
+  <p class="bridge">→ 次: 3成分の演算子同士の交換関係が量子力学のすべての鍵になる。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2>3. 交換関係 — 全部の出発点 <span class="badge star2">★★</span></h2>
+
+  <div class="key-point">
+    <strong>核心の関係式（全暗記の対象）</strong>
+    \[ [\hat L_x,\hat L_y]=i\hbar\hat L_z,\quad [\hat L_y,\hat L_z]=i\hbar\hat L_x,\quad [\hat L_z,\hat L_x]=i\hbar\hat L_y \]
+    <p>まとめて \([\hat L_i,\hat L_j]=i\hbar\varepsilon_{ijk}\hat L_k\)（\(\varepsilon_{ijk}\) はレヴィ・チヴィタ記号）。一方</p>
+    \[ [\hat L^2,\hat L_x]=[\hat L^2,\hat L_y]=[\hat L^2,\hat L_z]=0 \]
+  </div>
+
+  <h3>導出（\([\hat L_x,\hat L_y]=i\hbar\hat L_z\) だけ示す）</h3>
+
+  <div class="derivation">
+    正準交換関係 \([\hat x_i,\hat p_j]=i\hbar\delta_{ij}\)（他はゼロ）を使う。
+    \[ \begin{aligned}
+    [\hat L_x,\hat L_y]&=[\hat y\hat p_z-\hat z\hat p_y,\ \hat z\hat p_x-\hat x\hat p_z]\\
+    &=[\hat y\hat p_z,\hat z\hat p_x]-[\hat y\hat p_z,\hat x\hat p_z]-[\hat z\hat p_y,\hat z\hat p_x]+[\hat z\hat p_y,\hat x\hat p_z]
+    \end{aligned} \]
+    <p>各項を計算。\([\hat y\hat p_z,\hat z\hat p_x]=\hat y[\hat p_z,\hat z]\hat p_x=\hat y(-i\hbar)\hat p_x=-i\hbar\hat y\hat p_x\)、\([\hat z\hat p_y,\hat x\hat p_z]=\hat p_y[\hat z,\hat p_z]\hat x=i\hbar\hat x\hat p_y\)。中2項は消える（可換な成分同士）。よって</p>
+    \[ [\hat L_x,\hat L_y]=-i\hbar\hat y\hat p_x+i\hbar\hat x\hat p_y=i\hbar(\hat x\hat p_y-\hat y\hat p_x)=i\hbar\hat L_z \ \Box \]
+  </div>
+
+  <h3>\([\hat L^2,\hat L_z]=0\) の意味</h3>
+
+  <p>\(\hat L^2=\hat L_x^2+\hat L_y^2+\hat L_z^2\) と \(\hat L_z\) は可換。よって<strong>同時固有関数</strong> \(Y_{l,m}\) が存在する。この \(Y_{l,m}\) が球面調和関数。</p>
+
+  <div class="example">
+    <strong>可換 = 同時に確定値を持てる:</strong> 量子力学では2つの物理量 \(A,B\) を同時に確定値で観測できるための必要十分条件は \([\hat A,\hat B]=0\)。\([\hat L_x,\hat L_y]\ne 0\) なので \(L_x\) と \(L_y\) は同時に確定できない（不確定性）。<br>
+    しかし \(\hat L^2\) と \(\hat L_z\) は可換なので、「全角運動量の大きさ」と「z成分」だけは同時に確定できる。
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 「角運動量の3成分が同時に確定しない」のはボーアモデルとの決定的な違い。古典的なベクトル図（矢印）で描くとき、\(L_z\) は決まっても \(L_x,L_y\) は円錐の周を回っているようなイメージになる（第10回スライドの矢印図）。
+  </div>
+
+  <p class="bridge">→ 次: 一番単純な \(\hat L_z\) の固有関数を求めて、量子化の意味を掴む。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4. \(\hat L_z\) の固有関数と \(m\) の量子化</h2>
+
+  <div class="key-point">
+    <strong>結果:</strong> \(\hat L_z\Phi_m=m\hbar\Phi_m\) の解は
+    \[ \Phi_m(\phi)=\frac{1}{\sqrt{2\pi}}e^{im\phi},\quad m=0,\pm 1,\pm 2,\dots \]
+    <p>整数条件は「\(\phi\) と \(\phi+2\pi\) が同じ点」という<strong>周期境界条件</strong>から出る。</p>
+  </div>
+
+  <h3>導出</h3>
+
+  <div class="derivation">
+    \[ \hat L_z\Phi_m=\frac{\hbar}{i}\frac{d\Phi_m}{d\phi}=m\hbar\Phi_m \]
+    は1階線形ODE。解は \(\Phi_m=Ce^{im\phi}\)。規格化 \(\int_0^{2\pi}|\Phi_m|^2 d\phi=1\) から \(C=1/\sqrt{2\pi}\)。<br>
+    一価性 \(\Phi_m(\phi+2\pi)=\Phi_m(\phi)\) より \(e^{i2\pi m}=1\)、これから <strong>\(m\in\mathbb Z\)</strong>。
+  </div>
+
+  <div class="example">
+    <strong>電気系アナロジー:</strong> 円環に閉じ込めた電子（1次元リングの井戸型ポテンシャル）と同じ。定在波の条件から波長は \(2\pi r/n\) しか許されない → 波数が整数倍に量子化。ここでは「一価性」がその整数化の代わりを担う。<br>
+    情報系なら「離散フーリエ級数の基底 \(e^{in\phi}\)」と同じ話。
+  </div>
+
+  <div class="caution">
+    <strong>球面調和関数の \(m\) が非整数にならない理由</strong>: 波動関数は3次元空間上の1価関数でなければならない（Bornの解釈の要請）。整数以外の \(m\) を許すと \(\phi=0\) と \(\phi=2\pi\)（同じ点）で波動関数が2つの値を持ち矛盾する。
+  </div>
+
+  <p class="bridge">→ 次: \(\hat L^2\) 側の固有値問題を解く方法。ここが期末の本丸。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2>5. 昇降演算子と \(\hat L_\pm Y_{l,m}\) の完全証明 <span class="badge star3">★★★ 期末最頻出</span></h2>
+
+  <div class="key-point">
+    <strong>証明する式:</strong>
+    \[ \hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,|Y_{l,m\pm 1}\rangle \]
+    <p>ここで \(\hat L_\pm\equiv \hat L_x\pm i\hat L_y\)（<strong>昇降演算子</strong>）。この式には副産物として</p>
+    <ul>
+      <li>\(-l\le m\le l\)（\(m\) の制約）</li>
+      <li>\(\hat L^2Y_{l,m}=l(l+1)\hbar^2 Y_{l,m}\)、\(\hat L_zY_{l,m}=m\hbar Y_{l,m}\)（固有値そのもの）</li>
+    </ul>
+    <p>が全部含まれる。<strong>この1問で§6の理論部分が完結する。</strong></p>
+  </div>
+
+  <div class="spine">
+    <h4>証明のロードマップ（4ステップ）</h4>
+    <ol>
+      <li><strong>準備:</strong> 交換関係 \([\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm\)、\([\hat L^2,\hat L_\pm]=0\) を示す</li>
+      <li><strong>ずらし作用:</strong> \(\hat L_\pm Y_{l,m}\) が \(\hat L_z\) の固有値 \((m\pm 1)\hbar\) の固有関数と分かる → \(\hat L_\pm Y_{l,m}\propto Y_{l,m\pm 1}\)</li>
+      <li><strong>ノルム計算:</strong> \(\|\hat L_\pm Y_{l,m}\|^2=\langle Y_{l,m}|\hat L_\mp\hat L_\pm|Y_{l,m}\rangle\) を \(\hat L^2\) と \(\hat L_z\) で書き換え、比例係数を \(\hbar\sqrt{l(l+1)-m(m\pm 1)}\) と決定</li>
+      <li><strong>制約:</strong> ノルムが非負である条件から \(-l\le m\le l\) を導出</li>
+    </ol>
+  </div>
+
+  <h3>ステップ1: 補助的な交換関係の証明</h3>
+
+  <div class="derivation">
+    <p><strong>(a) \([\hat L^2,\hat L_\pm]=0\)</strong>: \(\hat L^2\) は \(\hat L_x,\hat L_y,\hat L_z\) すべてと可換だったから、その線形結合 \(\hat L_\pm=\hat L_x\pm i\hat L_y\) とも可換。</p>
+    <p><strong>(b) \([\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm\)</strong>:</p>
+    \[ [\hat L_z,\hat L_\pm]=[\hat L_z,\hat L_x]\pm i[\hat L_z,\hat L_y]=i\hbar\hat L_y\pm i(-i\hbar\hat L_x)=\pm\hbar(\hat L_x\pm i\hat L_y)=\pm\hbar\hat L_\pm \]
+    <p>ここで \([\hat L_z,\hat L_x]=i\hbar\hat L_y\)、\([\hat L_z,\hat L_y]=-i\hbar\hat L_x\)（\([\hat L_y,\hat L_z]=i\hbar\hat L_x\) の左右入替） を用いた。</p>
+    <p><strong>(c) 便利な等式</strong> \(\hat L_\mp\hat L_\pm=\hat L^2-\hat L_z^2\mp\hbar\hat L_z\):</p>
+    \[ \hat L_\mp\hat L_\pm=(\hat L_x\mp i\hat L_y)(\hat L_x\pm i\hat L_y)=\hat L_x^2+\hat L_y^2\pm i[\hat L_x,\hat L_y]=\hat L^2-\hat L_z^2\mp\hbar\hat L_z \]
+    <p>符号: \(+\) の場合 \(\pm i(i\hbar\hat L_z)=-\hbar\hat L_z\)、\(-\) の場合 \(-i(i\hbar\hat L_z)=+\hbar\hat L_z\)。まとめて右辺の最後の項の符号は \(\mp\)。</p>
+  </div>
+
+  <h3>ステップ2: \(\hat L_\pm\) が \(m\) を1だけずらすことを示す</h3>
+
+  <div class="derivation">
+    <p>\(\hat L_z(\hat L_\pm|Y_{l,m}\rangle)\) を評価する。交換関係 \(\hat L_z\hat L_\pm=\hat L_\pm\hat L_z\pm\hbar\hat L_\pm\) を使って:</p>
+    \[ \hat L_z(\hat L_\pm|Y_{l,m}\rangle)=(\hat L_\pm\hat L_z\pm\hbar\hat L_\pm)|Y_{l,m}\rangle=\hat L_\pm(m\hbar\pm\hbar)|Y_{l,m}\rangle=(m\pm 1)\hbar(\hat L_\pm|Y_{l,m}\rangle) \]
+    <p>つまり \(\hat L_\pm|Y_{l,m}\rangle\) は<strong>\(\hat L_z\) の固有関数で固有値 \((m\pm 1)\hbar\) を持つ</strong>。</p>
+    <p>同様に \([\hat L^2,\hat L_\pm]=0\) から \(\hat L_\pm|Y_{l,m}\rangle\) は \(\hat L^2\) の同じ固有値 \(l(l+1)\hbar^2\) を保つ。<br>
+    したがって（規格化因子を除いて）</p>
+    \[ \hat L_\pm|Y_{l,m}\rangle=c_\pm(l,m)\,|Y_{l,m\pm 1}\rangle \]
+    <p>と書ける。あとは係数 \(c_\pm\) を決めるだけ。</p>
+  </div>
+
+  <h3>ステップ3: ノルムから係数を決定</h3>
+
+  <div class="derivation">
+    <p>\(\hat L_+^\dagger=\hat L_-\)（\(\hat L_x,\hat L_y\) はエルミートだから \((\hat L_x+i\hat L_y)^\dagger=\hat L_x-i\hat L_y\)）を使うと、</p>
+    \[ \|\hat L_\pm Y_{l,m}\|^2=\langle Y_{l,m}|\hat L_\mp\hat L_\pm|Y_{l,m}\rangle \]
+    <p>ステップ1(c) の恒等式で書き換え:</p>
+    \[ =\langle Y_{l,m}|\hat L^2-\hat L_z^2\mp\hbar\hat L_z|Y_{l,m}\rangle=\bigl[l(l+1)-m^2\mp m\bigr]\hbar^2 \]
+    <p>ここで \(\hat L^2Y_{l,m}=l(l+1)\hbar^2 Y_{l,m}\)、\(\hat L_zY_{l,m}=m\hbar Y_{l,m}\) を用いた（これも証明の副産物として同時に確立している）。整理すると</p>
+    \[ \|\hat L_\pm Y_{l,m}\|^2=\bigl[l(l+1)-m(m\pm 1)\bigr]\hbar^2 \]
+    <p>一方 \(\|\hat L_\pm Y_{l,m}\|^2=|c_\pm|^2\|Y_{l,m\pm 1}\|^2=|c_\pm|^2\)（\(Y\) は規格化済）。位相を実正に取れば</p>
+    \[ \boxed{\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,|Y_{l,m\pm 1}\rangle} \ \Box \]
+  </div>
+
+  <h3>ステップ4: \(-l\le m\le l\) の導出</h3>
+
+  <div class="derivation">
+    <p>ノルムの2乗は非負なので</p>
+    \[ l(l+1)-m(m+1)\ge 0,\quad l(l+1)-m(m-1)\ge 0 \]
+    <p>両方同時に成立する条件を \(m\) について解く。2次不等式 \(m(m+1)\le l(l+1)\) は \(-l-1\le m\le l\)、\(m(m-1)\le l(l+1)\) は \(-l\le m\le l+1\)。共通部分は</p>
+    \[ -l\le m\le l \]
+    <p>さらに \(m\) は前ステップ4より整数だから、\(m=-l,-l+1,\dots,l-1,l\)（合計 \(2l+1\) 個）。<br>
+    <strong>\(l\) が非負整数である理由:</strong> 最大値 \(m_+=l\) のとき \(\hat L_+|Y_{l,l}\rangle=0\)（もう上げられない）が要請から出て、これと整数条件から \(l=0,1,2,\dots\) となる。</p>
+  </div>
+
+  <div class="caution">
+    <strong>試験でよくあるミス:</strong>
+    <ul>
+      <li>係数を \(\sqrt{l(l+1)-m^2}\) と書く → 正しくは \(\sqrt{l(l+1)-m(m\pm 1)}\)。<strong>\(m^2\) ではなく \(m(m\pm 1)\)</strong>。</li>
+      <li>\(\hat L_+ Y_{l,l}\ne 0\) と書く → 最大値では消える。同様に \(\hat L_-Y_{l,-l}=0\)。</li>
+      <li>ノルム計算で \(\hat L_-\hat L_+\) と \(\hat L_+\hat L_-\) の符号を取り違える。上の (c) の恒等式で慎重に符号を追う。</li>
+    </ul>
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+
+  <div class="problem">
+    <strong>過去問（2007, 2008, 2010, 2015, 2018救済 でほぼ同一）:</strong> 関係式
+    \(\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,|Y_{l,m\pm 1}\rangle\) が成立することを示せ。
+  </div>
+
+  <div class="solstep"><strong>解答骨子（時間節約のため頭出しだけ暗記）:</strong>
+    <ol>
+      <li>\(\hat L_\pm\) の定義、\([\hat L^2,\hat L_i]=0\) と \([\hat L_x,\hat L_y]=i\hbar\hat L_z\) 系を前提として述べる</li>
+      <li>\([\hat L^2,\hat L_\pm]=0\) と \([\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm\) を示す</li>
+      <li>\(\hat L_z(\hat L_\pm Y_{l,m})=(m\pm 1)\hbar(\hat L_\pm Y_{l,m})\) から比例関係を導く</li>
+      <li>\(\hat L_\mp\hat L_\pm=\hat L^2-\hat L_z^2\mp\hbar\hat L_z\) でノルムを計算</li>
+      <li>比例係数を \(\hbar\sqrt{l(l+1)-m(m\pm 1)}\) と決定</li>
+    </ol>
+    2015年版のみ「② \(m\) の制約を導け」「③ 原子中の電子配置の規則」まで続くが、本ノートの内容で対応可能。
+  </div>
+
+  <p class="bridge">→ 次: 導かれた固有値 \(l(l+1)\hbar^2\) と \(m\hbar\) の意味と、\(Y_{l,m}\) の具体形。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <h2>6. 固有値と量子数 \((l,m)\)</h2>
+
+  <div class="key-point">
+    <strong>結論（覚える）:</strong>
+    \[ \hat L^2\,Y_{l,m}=l(l+1)\hbar^2\,Y_{l,m},\quad \hat L_z\,Y_{l,m}=m\hbar\,Y_{l,m} \]
+    <p>\(l=0,1,2,\dots\)（方位量子数）、\(m=-l,-l+1,\dots,l-1,l\)（磁気量子数、\(2l+1\) 個）。</p>
+  </div>
+
+  <h3>物理的な意味の確認</h3>
+
+  <ul>
+    <li><strong>角運動量の大きさ</strong>: \(|\mathbf L|=\sqrt{l(l+1)}\hbar\)。<strong>\(l\hbar\) ではない</strong>ことに注意（古典との違い）。</li>
+    <li><strong>z成分</strong>: \(L_z=m\hbar\)。飛び飛びの値。</li>
+    <li><strong>x,y成分</strong>: 個別には確定しない。ただし \(L_x^2+L_y^2=L^2-L_z^2=[l(l+1)-m^2]\hbar^2\) は確定。</li>
+    <li>\(m=l\) の状態でも \(L_z=l\hbar<\sqrt{l(l+1)}\hbar=|\mathbf L|\)。「Lベクトルが完全にz軸を向く状態」は無い（不確定性）。</li>
+  </ul>
+
+  <div class="example">
+    <strong>\(l=3\) の例（スライドp10のベクトル図）:</strong> \(|\mathbf L|=\sqrt{12}\hbar\approx 3.46\hbar\)、\(m=-3,-2,-1,0,1,2,3\) の7状態。z成分は \(-3\hbar\) から \(+3\hbar\) まで飛び飛び。ベクトル全体は「z軸を中心とする7段階の円錐上を回っている」ように可視化される（実際には位相は決まっていないが、\(L_x,L_y\) は不確定）。
+  </div>
+
+  <div class="caution">
+    <strong>ど忘れ復元:</strong> 「\(l\hbar\) だっけ \(\sqrt{l(l+1)}\hbar\) だっけ？」となったら要点5の証明を思い出す。ノルム計算で \([l(l+1)-m(m\pm 1)]\hbar^2\ge 0\) を導いた際、\(\hat L^2\) の固有値を \(l(l+1)\hbar^2\) と置いた。もし \((l\hbar)^2\) と置くと \(m_{\max}=l\) の境界条件から矛盾が出る。
+  </div>
+
+  <p class="bridge">→ 次: \(Y_{l,m}\) の具体形（試験の剛体回転子で使う）と軌道の可視化。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+  <h2>7. 球面調和関数 \(Y_{l,m}\) の具体形と軌道の形</h2>
+
+  <div class="key-point">
+    <strong>形:</strong> 変数分離 \(Y_{l,m}(\theta,\phi)=\Theta_{l,m}(\theta)\Phi_m(\phi)\) で
+    \[ Y_{l,m}(\theta,\phi)=(-1)^m\Bigl[\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}\Bigr]^{1/2}P_l^m(\cos\theta)e^{im\phi}\ (m\ge 0) \]
+    <p>負の \(m\) は \(Y_{l,-m}=(-1)^m Y_{l,m}^*\)。\(P_l^m\) はルジャンドル陪関数。</p>
+  </div>
+
+  <h3>覚えるのは \(l=0,1\) の3つだけ</h3>
+
+  <div class="derivation">
+    <p>試験で数値計算に使うのはこの3つ:</p>
+    \[ Y_{0,0}=\frac{1}{\sqrt{4\pi}} \quad (\text{s軌道、球対称}) \]
+    \[ Y_{1,0}=\sqrt{\frac{3}{4\pi}}\cos\theta \quad (p_z\text{軌道、z軸方向}) \]
+    \[ Y_{1,\pm 1}=\mp\sqrt{\frac{3}{8\pi}}\sin\theta\,e^{\pm i\phi} \quad (p_\pm\text{軌道}) \]
+  </div>
+
+  <h3>昇降演算子で導く方法（暗記しないでいい導出）</h3>
+
+  <div class="derivation">
+    <p><strong>最高状態 \(Y_{l,l}\) から出発する:</strong> \(\hat L_+Y_{l,l}=0\) と \(\hat L_+=\hbar e^{i\phi}(\partial_\theta+i\cot\theta\,\partial_\phi)\) を使うと、</p>
+    \[ Y_{l,l}(\theta,\phi)\propto \sin^l\theta\, e^{il\phi} \]
+    <p>が直ちに出る（分離型 \(Y_{l,l}=\Theta(\theta)e^{il\phi}\) と仮定して代入、\(d\Theta/d\theta=l\cot\theta\cdot\Theta\) を解く）。</p>
+    <p><strong>あとは \(\hat L_-\) を繰り返し作用させる:</strong> \(Y_{l,l-1}\propto\hat L_-Y_{l,l}\)、\(Y_{l,l-2}\propto\hat L_-Y_{l,l-1}\)、…。規格化因子は要点5の係数 \(\hbar\sqrt{l(l+1)-m(m-1)}\) で決まる。</p>
+    <p><strong>結論:</strong> 球面調和関数の具体形は「暗記」ではなく「\(Y_{l,l}\) と \(\hat L_-\) で全部作れる」。</p>
+  </div>
+
+  <h3>軌道の可視化 \(|Y_{l,m}|^2\)</h3>
+
+  <table>
+    <tr><th>状態</th><th>\(|Y_{l,m}|^2\)</th><th>形</th></tr>
+    <tr><td>\(Y_{0,0}\) (1s)</td><td>\(1/(4\pi)\)</td><td>球対称（角度に依存しない）</td></tr>
+    <tr><td>\(Y_{1,0}\) (\(p_z\))</td><td>\(\propto\cos^2\theta\)</td><td>z軸方向に伸びた2つのローブ</td></tr>
+    <tr><td>\(Y_{1,\pm 1}\)</td><td>\(\propto\sin^2\theta\)</td><td>xy平面上のドーナツ（実際の \(p_x,p_y\) は実部・虚部の組み合わせ）</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>生命/化学系アナロジー:</strong> 分子軌道法の s, p, d 軌道の形はこの \(|Y_{l,m}|^2\) がそのまま。無機化学で見る「p軌道の8字」「d軌道の4葉クローバー」の起源。
+  </div>
+
+  <div class="caution">
+    <strong>\(P_l^m\) の一般公式（式6.108）は暗記不要:</strong> 試験では \(l=0,1,2\) までしか具体形は要求されない（剛体回転子問題でも \(Y_{0,0},Y_{1,-1},Y_{2,-1},Y_{2,0}\) が現れるが「値を求める」のではなく「係数」として扱う）。
+  </div>
+
+  <p class="bridge">→ 次: \(Y_{l,m}\) の直交性・完備性・パリティ。これが剛体回転子の計算原理そのもの。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+  <h2>8. 直交性・完備性・パリティ・電子構造</h2>
+
+  <div class="key-point">
+    <strong>3つの重要性質:</strong>
+    <ol>
+      <li><strong>直交規格性:</strong> \(\langle Y_{l',m'}|Y_{l,m}\rangle=\int d\Omega\,Y_{l',m'}^*Y_{l,m}=\delta_{l'l}\delta_{m'm}\)</li>
+      <li><strong>完備性:</strong> 角度空間の任意の関数 \(f(\theta,\phi)\) は \(f=\sum_{l,m}a_{l,m}Y_{l,m}\) と展開でき、\(|a_{l,m}|^2\) は「\(\hat L^2,\hat L_z\) の固有値 \(l(l+1)\hbar^2, m\hbar\) を観測する確率」</li>
+      <li><strong>パリティ:</strong> \(\hat PY_{l,m}(\theta,\phi)=Y_{l,m}(\pi-\theta,\pi+\phi)=(-1)^l Y_{l,m}(\theta,\phi)\)</li>
+    </ol>
+  </div>
+
+  <h3>直交規格性の使い方（剛体回転子で必須）</h3>
+
+  <p>波動関数を \(\psi=\sum_{l,m} a_{l,m}Y_{l,m}\) と展開すると、規格化条件</p>
+  \[ \int d\Omega |\psi|^2=\sum_{l,m}\sum_{l',m'}a_{l,m}^*a_{l',m'}\underbrace{\langle Y_{l,m}|Y_{l',m'}\rangle}_{=\delta_{ll'}\delta_{mm'}}=\sum_{l,m}|a_{l,m}|^2=1 \]
+  <p>だから\(|a_{l,m}|^2\) の和が1で確率解釈が成立する。<strong>これが「係数の絶対値2乗の和」に規格化因子を掛けるだけで全部済む理由。</strong></p>
+
+  <h3>パリティ</h3>
+
+  <p>空間反転 \(\mathbf r\to -\mathbf r\) は球座標で \((\theta,\phi)\to(\pi-\theta,\pi+\phi)\)。<br>
+  \(\Phi_m(\phi+\pi)=e^{im(\phi+\pi)}=(-1)^m\Phi_m(\phi)\)、\(P_l^m(\cos(\pi-\theta))=P_l^m(-\cos\theta)=(-1)^{l-m}P_l^m(\cos\theta)\)。合わせて<br>
+  \(Y_{l,m}(\pi-\theta,\pi+\phi)=(-1)^{l-m}\cdot(-1)^m Y_{l,m}=(-1)^l Y_{l,m}\)。</p>
+  <p><strong>パリティ固有値は \(l\) だけで決まる</strong>。偶数 \(l\) は偶パリティ (+1)、奇数 \(l\) は奇パリティ (-1)。</p>
+
+  <h3>原子中の電子構造</h3>
+
+  <table>
+    <tr><th>n</th><th>l</th><th>m</th><th>軌道</th><th>電子数</th></tr>
+    <tr><td>1</td><td>0</td><td>0</td><td>1s</td><td>2</td></tr>
+    <tr><td>2</td><td>0</td><td>0</td><td>2s</td><td>2</td></tr>
+    <tr><td></td><td>1</td><td>-1, 0, 1</td><td>2p</td><td>6</td></tr>
+    <tr><td>3</td><td>0</td><td>0</td><td>3s</td><td>2</td></tr>
+    <tr><td></td><td>1</td><td>-1, 0, 1</td><td>3p</td><td>6</td></tr>
+    <tr><td></td><td>2</td><td>-2, -1, 0, 1, 2</td><td>3d</td><td>10</td></tr>
+  </table>
+
+  <p>各 \((n,l,m)\) にスピン up/down で最大2電子（Pauli原理）。\(l\) の許容範囲は \(0\le l\le n-1\)（水素原子の動径方程式から）。<strong>2015 問4(3) 「原子中の電子配置の規則」</strong> はここまで書けばOK。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「規格化されていない」波動関数から確率を出すときは、必ず<strong>絶対値2乗の和で割る</strong>: \(P(l=l_0)=\sum_{m}|a_{l_0,m}|^2 / \sum_{l,m}|a_{l,m}|^2\)</li>
+      <li>パリティは \(m\) に依存しない（\((-1)^{l-m}\cdot(-1)^m=(-1)^l\) で \(m\) がキャンセルする）</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 最後: すべての道具を使って剛体回転子問題を解く。試験の本命。</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section>
+  <h2>9. 剛体回転子の応用 <span class="badge star3">★★★ 期末本命</span></h2>
+
+  <div class="key-point">
+    <strong>系:</strong> ハミルトニアン \(\hat H=\hat L^2/(2I)\)（\(I\) は慣性モーメント）。<br>
+    <strong>エネルギー固有値:</strong> \(\hat H Y_{l,m}=\dfrac{l(l+1)\hbar^2}{2I}Y_{l,m}\)。\(l\) だけで決まり、\(m\) には依存しないので \((2l+1)\) 重縮退。<br>
+    <strong>波動関数:</strong> \(\psi=\sum a_{l,m}Y_{l,m}\) と展開すれば全部計算できる。
+  </div>
+
+  <div class="example">
+    <strong>生命/化学系アナロジー:</strong> 二原子分子（HCl、CO など）の回転運動そのもの。マイクロ波分光で観測される回転スペクトルの遷移エネルギー \(\Delta E=E_{l+1}-E_l=\hbar^2(l+1)/I\) は化学基礎で出てくる。
+  </div>
+
+  <h3>解法パターン（この5ステップで過去問全問カバー）</h3>
+
+  <div class="spine">
+    <h4>剛体回転子の解法テンプレ</h4>
+    <ol>
+      <li><strong>規格化:</strong> \(\psi=N\sum c_{l,m}Y_{l,m}\) の \(N\) を \(|N|^2\sum|c_{l,m}|^2=1\) から出す</li>
+      <li><strong>確率:</strong> 状態 \(X\) を観測する確率は「\(X\) を満たす項の \(|c_{l,m}|^2\) の和」÷「全体の \(\sum|c_{l,m}|^2\)」</li>
+      <li><strong>エネルギー期待値:</strong> \(\langle E\rangle=\dfrac{\sum |c_{l,m}|^2\cdot l(l+1)\hbar^2/(2I)}{\sum|c_{l,m}|^2}\)</li>
+      <li><strong>時間発展:</strong> 各成分に \(e^{-iE_l t/\hbar}\) を掛ける（\(E_l=l(l+1)\hbar^2/(2I)\)）</li>
+      <li><strong>パリティ期待値:</strong> \(\hat P Y_{l,m}=(-1)^l Y_{l,m}\) なので \(\langle \hat P\rangle=\dfrac{\sum|c_{l,m}|^2(-1)^l}{\sum|c_{l,m}|^2}\)</li>
+    </ol>
+  </div>
+
+  <h3>過去問（第11回演習問題6、2018救済問3 とほぼ同じ）を実際に解く</h3>
+
+  <div class="problem">
+    <strong>問題:</strong> ハミルトニアン \(\hat H=\hat L^2/(2I)\)、波動関数
+    \[ \psi(\theta,\phi)=N\bigl\{Y_{0,0}+(1+3i)Y_{1,-1}+2Y_{2,-1}+Y_{2,0}\bigr\} \]
+    に対して以下を求めよ。
+    <ol>
+      <li>規格化因子 \(N\)</li>
+      <li>確率 \({\rm Prob}(l=0)\)、\({\rm Prob}(m=0)\)、\({\rm Prob}(L_z=-\hbar)\)、\({\rm Prob}(L^2=6\hbar^2)\)</li>
+      <li>時刻 \(t\) での波動関数</li>
+      <li>エネルギー期待値 \(\langle E\rangle\)</li>
+      <li>パリティ期待値 \(\langle\hat P\rangle\)</li>
+    </ol>
+  </div>
+
+  <h4>準備: 係数の絶対値2乗を先に計算</h4>
+
+  <table>
+    <tr><th>項</th><th>\(c_{l,m}\)</th><th>\(|c_{l,m}|^2\)</th><th>\(l\)</th><th>\(m\)</th><th>\(E_l=l(l+1)\hbar^2/2I\)</th><th>パリティ \((-1)^l\)</th></tr>
+    <tr><td>\(Y_{0,0}\)</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>+1</td></tr>
+    <tr><td>\(Y_{1,-1}\)</td><td>\(1+3i\)</td><td>\(1^2+3^2=10\)</td><td>1</td><td>-1</td><td>\(\hbar^2/I\)</td><td>-1</td></tr>
+    <tr><td>\(Y_{2,-1}\)</td><td>2</td><td>4</td><td>2</td><td>-1</td><td>\(3\hbar^2/I\)</td><td>+1</td></tr>
+    <tr><td>\(Y_{2,0}\)</td><td>1</td><td>1</td><td>2</td><td>0</td><td>\(3\hbar^2/I\)</td><td>+1</td></tr>
+  </table>
+
+  <p>合計: \(\sum|c_{l,m}|^2=1+10+4+1=16\)。</p>
+
+  <h4>(1) 規格化因子</h4>
+
+  <div class="solstep">
+    直交性から \(|N|^2\sum|c_{l,m}|^2=|N|^2\cdot 16=1\) より
+    \[ \boxed{N=\frac{1}{4}} \]
+    （位相は任意なので実正に取る）。
+  </div>
+
+  <h4>(2) 各確率</h4>
+
+  <div class="solstep">
+    <ul>
+      <li>\({\rm Prob}(l=0)\): \(l=0\) の項は \(Y_{0,0}\) のみ。\(|N|^2\cdot 1=1/16\)。<br>
+      \[ \boxed{{\rm Prob}(l=0)=\tfrac{1}{16}} \]
+      </li>
+      <li>\({\rm Prob}(m=0)\): \(m=0\) の項は \(Y_{0,0}\) と \(Y_{2,0}\)。合計 \(1+1=2\)。\(|N|^2\cdot 2=2/16=1/8\)。<br>
+      \[ \boxed{{\rm Prob}(m=0)=\tfrac{1}{8}} \]
+      </li>
+      <li>\({\rm Prob}(L_z=-\hbar)\): \(m=-1\) の項は \(Y_{1,-1}\) と \(Y_{2,-1}\)。合計 \(10+4=14\)。\(14/16=7/8\)。<br>
+      \[ \boxed{{\rm Prob}(L_z=-\hbar)=\tfrac{7}{8}} \]
+      </li>
+      <li>\({\rm Prob}(L^2=6\hbar^2)\): \(L^2=l(l+1)\hbar^2=6\hbar^2\) は \(l=2\)。\(Y_{2,-1}\) と \(Y_{2,0}\)。合計 \(4+1=5\)。\(5/16\)。<br>
+      \[ \boxed{{\rm Prob}(L^2=6\hbar^2)=\tfrac{5}{16}} \]
+      </li>
+    </ul>
+  </div>
+
+  <h4>(3) 時刻 \(t\) の波動関数</h4>
+
+  <div class="solstep">
+    各エネルギー固有状態に時間位相 \(e^{-iE_l t/\hbar}\) を掛ける:
+    \[ \psi(\theta,\phi,t)=\tfrac{1}{4}\Bigl\{Y_{0,0}e^{0}+(1+3i)Y_{1,-1}e^{-i\hbar t/I}+2Y_{2,-1}e^{-3i\hbar t/I}+Y_{2,0}e^{-3i\hbar t/I}\Bigr\} \]
+    (簡略化)
+    \[ \boxed{\psi(\theta,\phi,t)=\tfrac{1}{4}\Bigl[Y_{0,0}+(1+3i)Y_{1,-1}e^{-i\hbar t/I}+(2Y_{2,-1}+Y_{2,0})e^{-3i\hbar t/I}\Bigr]} \]
+  </div>
+
+  <h4>(4) エネルギー期待値</h4>
+
+  <div class="solstep">
+    \[ \langle E\rangle=|N|^2\sum|c_{l,m}|^2 E_l=\tfrac{1}{16}\bigl[1\cdot 0+10\cdot\tfrac{\hbar^2}{I}+4\cdot\tfrac{3\hbar^2}{I}+1\cdot\tfrac{3\hbar^2}{I}\bigr] \]
+    \[ =\tfrac{1}{16}\Bigl(0+10+12+3\Bigr)\tfrac{\hbar^2}{I}=\tfrac{25}{16}\tfrac{\hbar^2}{I}=\boxed{\frac{25\hbar^2}{16I}} \]
+    <p><strong>時間依存性なし</strong>（\(\hat H\) の期待値は保存量なので当然）。</p>
+  </div>
+
+  <h4>(5) パリティ期待値</h4>
+
+  <div class="solstep">
+    \(\hat P Y_{l,m}=(-1)^l Y_{l,m}\) だから \(Y_{l,m}\) は \(\hat P\) の固有関数でもある。直交性から交差項は消える:
+    \[ \langle\hat P\rangle=|N|^2\sum|c_{l,m}|^2(-1)^l=\tfrac{1}{16}\bigl[1(+1)+10(-1)+4(+1)+1(+1)\bigr]=\tfrac{1+(-10)+4+1}{16}=\boxed{-\tfrac{4}{16}=-\tfrac{1}{4}} \]
+    <p><strong>時間依存性なし</strong>: \(\hat P\) は \(\hat L^2\) と可換なので \([\hat H,\hat P]=0\)、保存量。</p>
+  </div>
+
+  <h3>他の過去問バリエーション（2006, 2015, 2018本試の類題）</h3>
+
+  <p>波動関数は年度で少し違うが、係数 \(c_{l,m}\) を表にする → 上の5ステップで機械的に解けば全部同じ。<br>
+  例（2006）: \(\psi=N\{Y_{0,0}+(1+3i)Y_{1,-1}+2Y_{2,-1}+Y_{2,0}\}\) → 上と全く同じ。<br>
+  例（2015）: \(\psi=N\{Y_{0,0}+(1-3i)Y_{1,0}+2Y_{2,-1}+Y_{2,0}\}\) → 表を書き直すだけ。\({\rm Prob}(E=3\hbar^2/I)\) のように「\(E=\)値」で問われることもあるが、\(E_l=l(l+1)\hbar^2/(2I)=3\hbar^2/I\) となる \(l\) を逆算（\(l(l+1)=6\) → \(l=2\)）してから該当項を集める。</p>
+
+  <div class="caution">
+    <strong>試験で落としやすい点:</strong>
+    <ul>
+      <li>複素係数の絶対値2乗を \((1+3i)^2\) と書いてしまう → 正しくは \(|1+3i|^2=1^2+3^2=10\)</li>
+      <li>「\({\rm Prob}(E=E_0)\)」で \(l\) 値が複数の \(m\) を持つときの合算を忘れる</li>
+      <li>エネルギー期待値の分母（\(\sum|c|^2\)）を落として \(|N|^2\) 掛け忘れる</li>
+      <li>時間発展で \(m\) 依存の位相を書いてしまう → \(E_l\) は \(m\) 非依存だから \(l\) だけで決まる</li>
+      <li>\({\rm Prob}(L_z=-\hbar)\) と書かれたら \(m=-1\) の項を全部集める（\(l\) は問わない）</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ まとめ ============ -->
+<section>
+  <h2>まとめ: 試験当日の思考順序</h2>
+
+  <div class="spine">
+    <h4>証明問題（\(\hat L_\pm\)）が出たら</h4>
+    <ol>
+      <li>「定義: \(\hat L_\pm=\hat L_x\pm i\hat L_y\)」と書く</li>
+      <li>「補助等式1: \([\hat L^2,\hat L_\pm]=0\)」（\([\hat L^2,\hat L_i]=0\) から）</li>
+      <li>「補助等式2: \([\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm\)」（\([\hat L_z,\hat L_x]\), \([\hat L_z,\hat L_y]\) を組む）</li>
+      <li>「ずらし作用: \(\hat L_z(\hat L_\pm Y_{l,m})=(m\pm 1)\hbar(\hat L_\pm Y_{l,m})\)」→ \(\hat L_\pm Y_{l,m}\propto Y_{l,m\pm 1}\)</li>
+      <li>「ノルム: \(\|\hat L_\pm Y_{l,m}\|^2=\langle Y_{l,m}|\hat L_\mp\hat L_\pm|Y_{l,m}\rangle\)」</li>
+      <li>「恒等式: \(\hat L_\mp\hat L_\pm=\hat L^2-\hat L_z^2\mp\hbar\hat L_z\)」で代入</li>
+      <li>「結果: \(\hbar\sqrt{l(l+1)-m(m\pm 1)}\)」</li>
+      <li>（余裕あれば）ノルム \(\ge 0\) から \(-l\le m\le l\) も付ける</li>
+    </ol>
+  </div>
+
+  <div class="spine">
+    <h4>剛体回転子が出たら</h4>
+    <ol>
+      <li>係数の表を書く: 各 \(Y_{l,m}\) 項について \(|c_{l,m}|^2, l, m, E_l, (-1)^l\)</li>
+      <li>\(|c|^2\) の合計 \(S\) を出す</li>
+      <li>規格化: \(N=1/\sqrt{S}\)</li>
+      <li>確率: 該当条件の \(|c|^2\) を集めて \(S\) で割る</li>
+      <li>期待値: \(\langle O\rangle=\sum|c|^2 O_{l,m} / S\)</li>
+      <li>時間発展: 各項に \(e^{-iE_l t/\hbar}\)</li>
+    </ol>
+    <strong>係数表さえ書ければ機械作業。</strong>
+  </div>
+
+  <h3>暗記の最小セット（これ以外は導出で復元）</h3>
+
+  <div class="key-point">
+    <ol>
+      <li>\([\hat L_x,\hat L_y]=i\hbar\hat L_z\)（巡回）</li>
+      <li>\(\hat L_\pm\equiv\hat L_x\pm i\hat L_y\)、\(\hat L_+^\dagger=\hat L_-\)</li>
+      <li>\(Y_{0,0}=1/\sqrt{4\pi}\)、\(Y_{1,0}=\sqrt{3/(4\pi)}\cos\theta\)</li>
+      <li>\(\hat H_{\rm rot}=\hat L^2/(2I)\)、\(E_l=l(l+1)\hbar^2/(2I)\)</li>
+      <li>\(\hat P Y_{l,m}=(-1)^l Y_{l,m}\)</li>
+    </ol>
+    これだけ覚えれば、あとは全部その場で導ける。
+  </div>
+</section>
+
+</body>
+</html>

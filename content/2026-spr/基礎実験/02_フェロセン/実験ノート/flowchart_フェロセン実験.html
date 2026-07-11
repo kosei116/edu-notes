@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フローチャート：フェロセンの合成と電気化学測定</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #fff;
+      padding: 32px 40px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: bold;
+      border-bottom: 2px solid #333;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: bold;
+      margin-top: 36px;
+      margin-bottom: 16px;
+      border-left: 4px solid #555;
+      padding-left: 10px;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: bold;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ccc;
+      margin: 28px 0;
+    }
+
+    .mermaid {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+
+    /* Mermaid が生成する SVG の余分な空白を除去 */
+    .mermaid svg {
+      display: block;
+      max-width: 100%;
+      height: auto !important;
+    }
+
+    @media print {
+      body {
+        padding: 16px 24px;
+        max-width: 100%;
+      }
+
+      .mermaid {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        overflow: visible;
+      }
+
+      .mermaid svg {
+        max-width: 100%;
+        height: auto !important;
+        /* 印刷時に SVG が固定 height を持っていても上書き */
+        max-height: none !important;
+      }
+
+      h2, h3 {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>フローチャート：フェロセンの合成と電気化学測定</h1>
+
+  <hr>
+
+  <h2>8.3.1 フェロセンの合成と昇華精製</h2>
+
+  <h3>操作方法</h3>
+  <div class="mermaid">
+flowchart TD
+    A[乳鉢に KOH 約1.0 g] --> B[パウダー状になるまですりつぶす]
+    B --> C[50 mL 共栓付き三角フラスコに\n粉砕した KOH + 攪拌子を入れる]
+    C --> D[1,2-ジメトキシエタン 5 mL 加える]
+    D --> E["N₂ガスで約2分間バブリング\n（溶存O₂を追い出す）"]
+    E --> F[直ちにフタを閉める]
+
+    F --> G["シクロペンタジエン 約0.4 mL\n（添加量を正確に量る, 有効数字3桁）\nをシリンジですばやく加える"]
+    G --> H[直ちにフタを閉める]
+    H --> I["室温で約20分間 激しく攪拌\n（この間に⑤⑥を行う）"]
+
+    subgraph 並行作業
+        J[50 mL サンプル管に\nジメチルスルホキシド 約5 mL] --> K["N₂ガスで約2分間バブリング"]
+        K --> L[直ちにフタを閉める]
+        L --> M["FeCl₂·4H₂O 約0.36 g\n（正確に量る, 有効数字3桁）\nを⑤の容器に入れる"]
+        M --> N[直ちにフタを閉め\n完全に溶解させる\n※溶け残りは手で温めて溶かす]
+    end
+
+    I --> O["④の反応液に⑥の溶液を加える"]
+    N --> O
+    O --> P[直ちにフタをして\n空気が入らないようにする]
+    P --> Q[室温で約20分間 攪拌]
+
+    Q --> R[50 mL ビーカーに\n6 mol/L 塩酸 約20 mL + 純水 20 mL\n→ 約3 mol/L 塩酸 約40 mL 調製]
+
+    Q --> S[⑦の反応終了後\n容器を氷水に入れて冷却]
+    R --> T["⑧の 3 mol/L 塩酸 40 mL のうち\n30 mL を加え 氷冷しながら約10分間攪拌"]
+    S --> T
+
+    T --> U[吸引ろ過]
+    U --> V["残った 3 mol/L 塩酸 10 mL で\n50 mL 三角フラスコを洗浄し\nその洗液もろ過する"]
+    V --> W[ろ過された固体を\n純水で洗浄]
+    W --> X{洗液が中性になった?}
+    X -- NO --> W
+    X -- YES --> Y[固体を大きめのろ紙に移し\n押さえて水分を吸収させる]
+    Y --> Z[風乾する]
+  </div>
+
+  <hr>
+
+  <h3>昇華精製</h3>
+  <div class="mermaid">
+flowchart TD
+    A[蓋側のシャーレの風袋を量る] --> B[風乾後の固体を\nシャーレの中央部に\n均等に薄くのばす]
+    B --> C[ホットプレート上に置く]
+    C --> D[蓋としてもう1つのシャーレを載せる]
+    D --> E[ホットプレートをゆっくりと加温]
+    E --> F["初めに水蒸気が蓋に付いたら\nキムワイプで拭き取る"]
+    F --> G[加温を続ける]
+    G --> H{"フェロセンが蓋に大量に付着した?"}
+    H -- NO --> G
+    H -- YES --> I[加熱を止める]
+    I --> J[シャーレを実験台に移動し放冷]
+    J --> K["フェロセンが付着している側（蓋側）の\nシャーレの重さを量る"]
+    K --> L[収量を求める]
+  </div>
+
+  <hr>
+
+  <h2>8.3.2 サイクリックボルタンメトリー</h2>
+
+  <h3>測定用試料溶液の調製</h3>
+  <div class="mermaid">
+flowchart TD
+    A["0.1 mol/L TBAP/アセトニトリル溶液 100 mL を調製\nTBAPの必要量を計算し\n100 mL メスフラスコにアセトニトリルで溶解"]
+
+    A --> B["3本の 20 mL メスフラスコを用意"]
+    B --> C["フェロセン（合成品）\n2 mmol/L × 20 mL 分を秤量\n→ 20 mL メスフラスコへ"]
+    B --> D["アセチルフェロセン（市販）\n2 mmol/L × 20 mL 分を秤量\n→ 20 mL メスフラスコへ"]
+    B --> E["1,1'-ジメチルフェロセン（市販）\n2 mmol/L × 20 mL 分を秤量\n→ 20 mL メスフラスコへ"]
+
+    C --> F["①のTBAP溶液を溶媒として\n50 mL ビーカーと 1 mL 駒込ピペットで\n標線まで加え溶解"]
+    D --> F
+    E --> F
+    F --> G[測定用試料溶液 3種 完成]
+  </div>
+
+  <hr>
+
+  <h3>サイクリックボルタンメトリー測定の準備</h3>
+  <div class="mermaid">
+flowchart TD
+    A[電極研磨用マットに\nアルミナ分散液を5滴程度滴下] --> B["グラッシーカーボン電極を垂直に立てて\n「8の字」を描くように磨く"]
+    B --> C[ガラス製測定用容器に\n試料溶液を5割程度加える]
+    C --> D["テフロン製キャップ（白金電極付き）を\n取り付け 転倒防止用固定台に置く"]
+    D --> E[テフロン製キャップに\nグラッシーカーボン電極と\n参照電極を取り付ける]
+    E --> F["参照電極: 保存液から取り出し\nアセトンで軽く洗浄\nキムワイプで拭き取ってからキャップに装着"]
+    F --> G["ワニクリップ接続:\n作用電極（グラッシーカーボン）→ 緑\n参照電極 → 白\n対極（白金電極） → 赤"]
+    G --> H["3種の溶液について CV 測定\nボルタモグラムから酸化電位を求める"]
+  </div>
+
+  <hr>
+
+  <h2>8.3.3 1,4-ベンゾキノンとの反応</h2>
+
+  <h3>操作方法</h3>
+  <div class="mermaid">
+flowchart TD
+    A["8.3.2 で調製した3種の溶液の残りを\nそれぞれ 20 mL ビーカーに約10 mL 加える"]
+    A --> B["各溶液に 1,4-ベンゾキノンを\nスパチュラで1杯加える"]
+    B --> C[6 mol/L 塩酸を1滴加える]
+    C --> D[各溶液の色の変化を調べる]
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      flowchart: {
+        htmlLabels: true,
+        curve: 'basis',
+        nodeSpacing: 40,
+        rankSpacing: 50,
+      },
+      fontSize: 13,
+    });
+
+    // 描画完了後、SVG の固定 height を viewBox ベースの値に置き換えて余白を除去
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new MutationObserver(() => {
+        document.querySelectorAll('.mermaid svg').forEach(svg => {
+          const viewBox = svg.getAttribute('viewBox');
+          if (viewBox) {
+            const [, , , h] = viewBox.split(' ').map(Number);
+            if (h && h > 0) {
+              svg.style.height = 'auto';
+              svg.removeAttribute('height');
+            }
+          }
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+    });
+  </script>
+
+</body>
+</html>

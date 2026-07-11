@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 中間試験 — コア演習 17問</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.75;max-width:780px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.55em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.15em;margin-top:2.5em;color:#fff;background:#1565c0;padding:.4em .7em;border-radius:4px;}
+h3{font-size:1em;margin-top:1.3em;color:#1565c0;}
+ol,ul{padding-left:1.5em;}li{margin:.3em 0;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.7em 1em;margin:.9em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.7em 1em;margin:.9em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.7em 1em;margin:.9em 0;}
+.problem{background:#e3f2fd;border:2px solid #1565c0;padding:.9em 1.1em;margin:1.1em 0;border-radius:6px;}
+.meta{font-size:.88em;color:#0d47a1;margin-bottom:.4em;}
+.answer{background:#fafafa;border-left:4px solid #555;padding:.9em 1.1em;margin:.9em 0;}
+.pts{display:inline-block;background:#0d47a1;color:#fff;padding:.05em .55em;border-radius:3px;font-size:.85em;margin-right:.4em;}
+.star{color:#e65100;font-weight:bold;font-size:.95em;}
+.point-box{background:#fff3e0;border:1px dashed #f57c00;padding:.5em .9em;margin:.7em 0;font-size:.95em;border-radius:4px;}
+.point-box strong{color:#e65100;}
+.trap{background:#fce4ec;border-left:3px solid #c2185b;padding:.5em .9em;margin:.5em 0;font-size:.92em;}
+.trap strong{color:#880e4f;}
+.nav{display:flex;justify-content:space-between;margin:0 0 1.5em;padding:.5em 0;border-bottom:1px solid #ddd;}
+.nav a{color:#1565c0;text-decoration:none;padding:.3em .6em;border-radius:3px;background:#f5f5f5;}
+hr{border:none;border-top:1px dashed #ccc;margin:1.5em 0;}
+@media print{h2{color:#000;background:#eee;}.problem,.answer{page-break-inside:avoid;}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+<a href="演習_01_白紙再現ドリル.html">← 白紙再現ドリル</a>
+<a href="演習_03_模擬試験A.html">次: 模擬試験A →</a>
+</nav>
+
+<h1>コア演習 17問</h1>
+
+<div class="key-point">
+<strong>使い方:</strong> Q1〜Q17 まで通しで解く。★★★ (Q1-Q9) と ★★ (Q10-Q17) はすべて実用問題で重要度差は小さい。今回は ★ (おまけ枠) は無く、全問が試験で点になる構成。各問の末尾に「要点」と「つまずき」を付けてある。
+</div>
+
+<!-- ====================== Q1 ====================== -->
+<h2>Q1 — Born解釈とその制約 (論述)</h2>
+<div class="problem">
+<div class="meta"><span class="pts">15点</span> <span class="star">★★★</span> 過去問問1パターン</div>
+波動関数 \(\psi(x,t)\) に対する Born の解釈を述べ、それが \(\psi(x,t)\) に課す3つの制約を、それぞれの理由とともに簡潔に説明せよ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p>Born の解釈とは、\(|\psi(x,t)|^2 = \psi^*\psi\) を時刻 \(t\) における位置 \(x\) のまわりの確率密度と読む解釈である。区間 \([a,b]\) に粒子が見出される確率は</p>
+\[ \mathrm{Prob}(a\le x\le b) = \int_a^b |\psi(x,t)|^2\, dx \]
+で与えられる (式 (2.36))。これが \(\psi\) に課す制約は以下の3つ。</p>
+<ol>
+<li><strong>規格化可能性:</strong> 全空間で粒子は必ず存在するので \(\int_{-\infty}^{\infty}|\psi|^2 dx = 1\)。これを満たすには \(\psi\) が二乗可積分でなければならない。</li>
+<li><strong>遠方での消失:</strong> 規格化可能なら必然的に \(\lim_{|x|\to\infty}\psi(x,t)=0\)。平面波 \(e^{ipx/\hbar}\) はこれを満たさないので単独では物理状態でなく、波束に組む必要がある。</li>
+<li><strong>連続性:</strong> 確率密度 \(|\psi|^2\) と確率流 \(j = \frac{\hbar}{2mi}(\psi^*\partial_x\psi-\partial_x\psi^*\psi)\) が物理量として一意に定まるよう、\(\psi\) と \(\partial_x\psi\) はともに連続でなければならない。</li>
+</ol>
+<p>これらの制約は Schrödinger 方程式ではなく確率解釈 (可積分性) が課す点に注意。</p>
+<div class="point-box"><strong>要点:</strong> 「確率密度=$|\psi|^2$」を最初に書き、規格化条件→遠方消失→連続性の順で3つ書く。「SEではなく確率解釈が課す」と一言入れると満点に近い。</div>
+<div class="trap"><strong>つまずき:</strong> 「連続性」を「$\psi$ のみ」と書いて $\partial_x\psi$ を落とすミスが多い。両方必要。</div>
+</div>
+
+<!-- ====================== Q2 ====================== -->
+<h2>Q2 — 確率の連続の式の完全導出</h2>
+<div class="problem">
+<div class="meta"><span class="pts">25点</span> <span class="star">★★★</span></div>
+Schrödinger 方程式 \(i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\partial_x^2\psi + V\psi\) と \(V^*=V\) を仮定して、確率の連続の式 \(\partial_t P + \partial_x j = 0\) を導出し、\(j\) の式を書け。
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p>\(P=\psi^*\psi\) を時間微分し SE を代入:</p>
+\[ \partial_t P = (\partial_t\psi^*)\psi + \psi^*(\partial_t\psi). \]
+SE と複素共役から
+\[ \partial_t\psi = \frac{i\hbar}{2m}\partial_x^2\psi - \frac{i}{\hbar}V\psi, \quad \partial_t\psi^* = -\frac{i\hbar}{2m}\partial_x^2\psi^* + \frac{i}{\hbar}V\psi^*. \]
+代入して整理 (\(V^*=V\) より\(V\)項相殺):
+\[ \partial_t P = \frac{i\hbar}{2m}(\psi^*\partial_x^2\psi - \partial_x^2\psi^*\psi). \]
+恒等式 \(\partial_x(\psi^*\partial_x\psi - \partial_x\psi^*\psi) = \psi^*\partial_x^2\psi - \partial_x^2\psi^*\psi\) (交差項相殺) より
+\[ \partial_t P = \frac{i\hbar}{2m}\partial_x(\psi^*\partial_x\psi - \partial_x\psi^*\psi) = -\partial_x\!\left[\frac{\hbar}{2mi}(\psi^*\partial_x\psi - \partial_x\psi^*\psi)\right]. \]
+よって確率流を
+\[ \boxed{\,j = \frac{\hbar}{2mi}(\psi^*\partial_x\psi - \partial_x\psi^*\psi)\,} \]
+と定義すれば
+\[ \boxed{\,\partial_t P + \partial_x j = 0.\,} \]
+<div class="point-box"><strong>要点:</strong> $V^*=V$ を明示してV項消去 → 交差項相殺の恒等式 → $j$ の定義を box → 連続の式。</div>
+<div class="trap"><strong>つまずき:</strong> $i\hbar/2m$ と $\hbar/(2mi)$ の符号変換でつまずく。$i\hbar/2m = -\hbar/(2mi)$。$\partial_x$ の前にマイナスが出る。</div>
+</div>
+
+<!-- ====================== Q3 ====================== -->
+<h2>Q3 — 平面波の確率流</h2>
+<div class="problem">
+<div class="meta"><span class="pts">10点</span> <span class="star">★★★</span></div>
+平面波 \(\psi(x,t) = A\exp[i(px - Et)/\hbar]\) (\(A\) は定数、\(p, E\) は実数) に対する確率流 \(j\) を計算し、\(j = (p/m)|A|^2\) となることを示せ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+\(\psi^* = A^*\exp[-i(px-Et)/\hbar]\)、\(\partial_x\psi = (ip/\hbar)\psi\)、\(\partial_x\psi^* = -(ip/\hbar)\psi^*\)。よって
+\[ \psi^*\partial_x\psi - \partial_x\psi^*\psi = \psi^*\!\left(\frac{ip}{\hbar}\right)\!\psi - \!\left(-\frac{ip}{\hbar}\right)\!\psi^*\psi = \frac{2ip}{\hbar}|\psi|^2 = \frac{2ip}{\hbar}|A|^2. \]
+よって
+\[ j = \frac{\hbar}{2mi}\cdot\frac{2ip}{\hbar}|A|^2 = \boxed{\,\frac{p}{m}|A|^2.\,} \]
+<div class="point-box"><strong>要点:</strong> $j = $ (確率密度) × (速度 $p/m$) の形になることを確認。古典の「流量=密度×速度」と同じ構造。</div>
+<div class="trap"><strong>つまずき:</strong> $\partial_x\psi^*$ の符号 (マイナス) を忘れて $j=0$ にしてしまうミスが頻発。</div>
+</div>
+
+<!-- ====================== Q4 ====================== -->
+<h2>Q4 — 虚数ポテンシャルでの確率非保存 + 吸収係数</h2>
+<div class="problem">
+<div class="meta"><span class="pts">15点</span> <span class="star">★★★</span> 第4回演習Q8相当</div>
+<p>(1) ポテンシャルが複素数 (\(V^* \ne V\)) の場合、全確率 \(P_\mathrm{total}(t) = \int|\psi|^2 dx\) はどう時間変化するか? 虚部 \(\mathrm{Im}\, V = V_I\) を使って \(dP_\mathrm{total}/dt\) を表せ。</p>
+<p>(2) 平面波 \(\psi(x,t) = A e^{i(kx-\omega t)}\) を \(V = -iV_I\) (\(V_I > 0\)) の Schrödinger 方程式に代入し、\(k = k_R + i k_I\) と置いて \(k_I\) の符号を決定し、\(|\psi|^2 = |A|^2 e^{-2 k_I x}\) を示せ (吸収係数の指数減衰)。</p>
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p><strong>(1)</strong> Q2 の (2.43) 段階で \(V\) 項を残すと</p>
+\[ \partial_t P = \frac{i\hbar}{2m}(\psi^*\partial_x^2\psi - \partial_x^2\psi^*\psi) + \frac{i}{\hbar}(V^* - V)|\psi|^2. \]
+\(V = V_R + iV_I\) (実部・虚部) と書くと \(V^* - V = -2iV_I\)。よって
+\[ \partial_t P = -\partial_x j + \frac{2 V_I}{\hbar}|\psi|^2. \]
+全空間で積分 (境界項 \(j(\pm\infty)=0\)):
+\[ \boxed{\,\frac{dP_\mathrm{total}}{dt} = \frac{2}{\hbar}\int V_I\,|\psi|^2 dx.\,} \]
+<p>\(V_I < 0\) なら確率減少 (吸収体)、\(V_I > 0\) なら増加 (粒子源)。確率保存にはポテンシャルが実数 (\(V_I=0\)) であることが必要。</p>
+<p><strong>(2)</strong> 平面波を \(V = -iV_I\) の SE \(i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\partial_x^2\psi + V\psi\) に代入。\(\partial_t\psi = -i\omega\psi\)、\(\partial_x^2\psi = -k^2\psi\) なので</p>
+\[ \hbar\omega\,\psi = \frac{\hbar^2 k^2}{2m}\psi - iV_I\,\psi \quad\Longrightarrow\quad k^2 = \frac{2m}{\hbar^2}(\hbar\omega + iV_I). \]
+右辺が複素数なので \(k\) も複素数。\(k = k_R + i k_I\) と置くと
+\[ k^2 = (k_R^2 - k_I^2) + 2i k_R k_I,\qquad k_R^2 - k_I^2 = \frac{2m\omega}{\hbar},\quad 2 k_R k_I = \frac{2m V_I}{\hbar^2}. \]
+\(+x\) 向きに進む波として \(k_R > 0\) を取ると、\(V_I > 0\) より \(2 k_R k_I > 0\)、よって \(\boxed{k_I > 0}\)。波動関数は
+\[ \psi = A\,e^{i k x}e^{-i\omega t} = A\,e^{-k_I x}\,e^{i(k_R x - \omega t)}. \]
+絶対値の2乗:
+\[ \boxed{\,|\psi(x,t)|^2 = |A|^2 e^{-2 k_I x}.\,} \]
+進む向き (\(+x\)) に振幅が指数的に減衰する。これが吸収係数 \(2 k_I\) を持つ媒質の量子版描像。
+<div class="point-box"><strong>要点:</strong> (1) は $V^*-V=-2iV_I$ の符号がカギ。(2) は SE 代入 → $k^2$ が複素 → $k_R k_I$ の符号で進行向きの $k_I$ 符号が決まる、の3段で書く。$|\psi|^2 = e^{-2 k_I x}$ の指数2が「振幅が $e^{-k_I x}$ → 確率は2乗」から来る。</div>
+<div class="trap"><strong>つまずき:</strong> $V^*-V$ の符号を $+2iV_I$ と書いてしまう。$V^*=V_R - iV_I$ なので $V^*-V = -2iV_I$。また $k_I < 0$ にすると右進行波の振幅が無限大に発散する非物理解になる。</div>
+</div>
+
+<!-- ====================== Q5 ====================== -->
+<h2>Q5 — Ehrenfest型 \(d\langle x\rangle/dt = \langle\hat p\rangle/m\)</h2>
+<div class="problem">
+<div class="meta"><span class="pts">15点</span> <span class="star">★★</span></div>
+SE に従う規格化された波動関数 \(\psi(x,t)\) に対し
+\[ \frac{d\langle x\rangle}{dt} = \frac{1}{m}\int\psi^*\hat p\,\psi\,dx = \frac{\langle\hat p\rangle}{m} \]
+を示せ。境界項がゼロになる理由を明記すること。
+</div>
+<div class="answer">
+<h3>解答</h3>
+\(\langle x\rangle = \int\psi^* x\psi\, dx\) を時間微分:
+\[ \frac{d\langle x\rangle}{dt} = \int[(\partial_t\psi^*)x\psi + \psi^* x(\partial_t\psi)]\,dx. \]
+SE と共役 SE を代入。\(V\) は実数なので \(V\) と \(x\) はかけ算で交換し、\(V\) 項は相殺。残るのは運動エネルギー項:
+\[ \frac{d\langle x\rangle}{dt} = \frac{i\hbar}{2m}\int(\psi^* x\partial_x^2\psi - \partial_x^2\psi^* x\psi)\,dx. \]
+各項を部分積分 (規格化可能なので \(\psi(\pm\infty)=0\)、境界項ゼロ):
+\[ \int\psi^* x\partial_x^2\psi\,dx = -\int\partial_x(\psi^* x)\partial_x\psi\,dx = -\int(\partial_x\psi^*\cdot x + \psi^*)\partial_x\psi\,dx, \]
+\[ \int\partial_x^2\psi^* x\psi\,dx = -\int\partial_x\psi^*\partial_x(x\psi)\,dx = -\int\partial_x\psi^*(\psi+x\partial_x\psi)\,dx. \]
+差を取ると \(-\int x\partial_x\psi^*\partial_x\psi\) が引き算で消え:
+\[ \frac{d\langle x\rangle}{dt} = \frac{i\hbar}{2m}\!\left(-\int\psi^*\partial_x\psi\,dx + \int\partial_x\psi^*\,\psi\,dx\right). \]
+\(\int\partial_x\psi^*\,\psi\, dx = -\int\psi^*\partial_x\psi\, dx\) (もう1回部分積分、境界項ゼロ) なので
+\[ \frac{d\langle x\rangle}{dt} = \frac{i\hbar}{2m}\!\left(-2\int\psi^*\partial_x\psi\,dx\right) = -\frac{i\hbar}{m}\int\psi^*\partial_x\psi\,dx = \frac{1}{m}\int\psi^*\!\left(\frac{\hbar}{i}\partial_x\right)\!\psi\,dx = \boxed{\,\frac{\langle\hat p\rangle}{m}.\,} \]
+<div class="point-box"><strong>要点:</strong> ①$V$項相殺、②部分積分の境界項=0 ($\psi(\pm\infty)=0$ 由来)、③$\hat p = (\hbar/i)\partial_x$ の置き換え、を順に明示。</div>
+<div class="trap"><strong>つまずき:</strong> 部分積分が2回必要。1回で止めて係数 $i\hbar/m$ と $i\hbar/(2m)$ を混同するミスがある。</div>
+</div>
+
+<!-- ====================== Q6 ====================== -->
+<h2>Q6 — 標準無限井戸 [0, a] の完全解</h2>
+<div class="problem">
+<div class="meta"><span class="pts">20点</span> <span class="star">★★★</span></div>
+無限障壁井戸 \(V(x)=0\ (0<x<a),\ V=\infty\ (\text{他})\) について、時間に依存しない SE から固有エネルギー \(E_n\) と規格化固有関数 \(u_n(x)\) を導出せよ。境界条件の根拠、規格化定数の計算も含めること。
+</div>
+<div class="answer">
+<h3>解答</h3>
+内部で \(V=0\)、時間に依存しない SE:
+\[ -\frac{\hbar^2}{2m}\psi'' = E\psi \;\Longleftrightarrow\; \psi'' = -k^2\psi, \quad k = \sqrt{2mE}/\hbar. \]
+一般解 \(\psi = A\sin kx + B\cos kx\)。壁の外で \(\psi=0\) かつ連続性から境界条件 \(\psi(0) = \psi(a) = 0\)。
+<p>\(\psi(0) = B = 0\)、\(\psi(a) = A\sin ka = 0\)。自明解を除き \(\sin ka = 0\) より</p>
+\[ k_n = n\pi/a \;\;(n=1,2,3,\dots). \]
+固有エネルギー:
+\[ \boxed{\,E_n = \frac{\hbar^2 n^2 \pi^2}{2ma^2}.\,} \]
+規格化: \(\int_0^a |A|^2\sin^2(n\pi x/a)\, dx = |A|^2\cdot(a/2) = 1\) より \(A = \sqrt{2/a}\)。
+\[ \boxed{\,u_n(x) = \sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a}.\,} \]
+<div class="point-box"><strong>要点:</strong> 「壁の外で $\psi=0$ なので連続性から$\psi(0)=\psi(a)=0$」を明示。$n=0$は$\psi\equiv 0$なので除外。</div>
+<div class="trap"><strong>つまずき:</strong> $\int_0^a \sin^2 dx = a/2$ の計算で1/2を忘れる。倍角公式で計算する。</div>
+</div>
+
+<!-- ====================== Q7 ====================== -->
+<h2>Q7 — 対称無限井戸 [-a, a] の偶奇分け</h2>
+<div class="problem">
+<div class="meta"><span class="pts">25点</span> <span class="star">★★★</span></div>
+対称無限障壁井戸 \(V(x)=0\ (-a<x<a),\ V=\infty\ (\text{他})\) について、偶パリティと奇パリティの2系列の固有エネルギー \(E_n^{(\pm)}\) と規格化固有関数 \(u_n^{(\pm)}(x)\) を導出せよ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+内部で \(\psi'' = -k^2\psi\)、一般解 \(\psi = A\sin kx + B\cos kx\)。境界条件:
+\[ \psi(+a) = A\sin ka + B\cos ka = 0, \;\;\; \psi(-a) = -A\sin ka + B\cos ka = 0. \]
+和と差:
+\[ B\cos ka = 0, \;\;\; A\sin ka = 0. \]
+排反な2ケース。
+<p><strong>偶パリティ (\(A=0, \cos ka=0\)):</strong>\(ka = (n-\tfrac12)\pi\;(n=1,2,\dots)\)、よって \(k_n^{(+)} = (2n-1)\pi/(2a)\)、</p>
+\[ \boxed{\,E_n^{(+)} = \frac{\hbar^2(2n-1)^2\pi^2}{8ma^2},\;\; u_n^{(+)}(x) = \frac{1}{\sqrt a}\cos\!\frac{(2n-1)\pi x}{2a}.\,} \]
+規格化: \(\int_{-a}^{a}\cos^2 dx = a\)。
+<p><strong>奇パリティ (\(B=0, \sin ka=0\)):</strong> \(ka = n\pi\;(n=1,2,\dots)\)、\(k_n^{(-)}=n\pi/a\)、</p>
+\[ \boxed{\,E_n^{(-)} = \frac{\hbar^2 n^2\pi^2}{2ma^2},\;\; u_n^{(-)}(x) = \frac{1}{\sqrt a}\sin\!\frac{n\pi x}{a}.\,} \]
+<div class="point-box"><strong>要点:</strong> 「2式を足し引き」が決め手。$V(-x)=V(x)$ の対称性からパリティ固有値±1で分類される。</div>
+<div class="trap"><strong>つまずき:</strong> 規格化定数 $1/\sqrt a$ (対称) と $\sqrt{2/a}$ (標準) を混同。区間幅が$a$か$2a$かで違う。</div>
+</div>
+
+<!-- ====================== Q8 ====================== -->
+<h2>Q8 — 標準井戸 n=1 の \(\Delta x, \Delta p\)</h2>
+<div class="problem">
+<div class="meta"><span class="pts">20点</span> <span class="star">★★★</span></div>
+標準無限井戸 [0, a] の基底状態 \(u_1(x) = \sqrt{2/a}\sin(\pi x/a)\) について、\(\langle x\rangle, \langle x^2\rangle, \langle\hat p\rangle, \langle\hat p^2\rangle\) を計算し \(\Delta x\Delta p\) を求めて \(\hbar/2\) と比較せよ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p><strong>\(\langle x\rangle\):</strong> 対称性 (\(|u_1|^2\) は \(x=a/2\) に対称) から</p>
+\[ \langle x\rangle = \frac{a}{2}. \]
+直接計算: \(\langle x\rangle = (2/a)\int_0^a x\sin^2(\pi x/a) dx = a/2\)。
+<p><strong>\(\langle x^2\rangle\):</strong></p>
+\[ \langle x^2\rangle = \frac{2}{a}\int_0^a x^2 \sin^2\!\frac{\pi x}{a}\,dx. \]
+\(\sin^2\theta = (1-\cos 2\theta)/2\):
+\[ = \frac{1}{a}\int_0^a x^2 dx - \frac{1}{a}\int_0^a x^2 \cos\!\frac{2\pi x}{a}\,dx = \frac{a^2}{3} - \frac{a^2}{2\pi^2}. \]
+<span style="font-size:.9em;color:#666;">(2項目は部分積分2回で \((a^3/(2\pi^2))\cdot(1/a) = a^2/(2\pi^2)\)。)</span>
+よって
+\[ (\Delta x)^2 = \langle x^2\rangle - \langle x\rangle^2 = \frac{a^2}{3} - \frac{a^2}{2\pi^2} - \frac{a^2}{4} = \frac{a^2}{12} - \frac{a^2}{2\pi^2} = a^2\!\left(\frac{\pi^2 - 6}{12\pi^2}\right). \]
+\[ \Delta x = a\sqrt{\frac{\pi^2 - 6}{12\pi^2}} = \frac{a}{2\pi}\sqrt{\frac{\pi^2-6}{3}}. \]
+<p><strong>\(\langle\hat p\rangle\):</strong> \(u_1\) は実関数なので</p>
+\[ \langle\hat p\rangle = \int u_1\,\frac{\hbar}{i}\partial_x u_1\,dx = \frac{\hbar}{i}\int u_1 u_1'\,dx = \frac{\hbar}{2i}\Big[u_1^2\Big]_0^a = 0. \]
+(規格化条件 \(u_1(0)=u_1(a)=0\) より境界寄与ゼロ。)
+<p><strong>\(\langle\hat p^2\rangle\):</strong> \(\hat p^2 u_1 = -\hbar^2\partial_x^2 u_1 = \hbar^2 k_1^2 u_1\) (固有方程式から)。よって</p>
+\[ \langle\hat p^2\rangle = \hbar^2 k_1^2 = \frac{\hbar^2\pi^2}{a^2} = 2m E_1. \]
+\(\Delta p = \sqrt{\langle\hat p^2\rangle - \langle\hat p\rangle^2} = \hbar\pi/a\)。
+<p><strong>\(\Delta x\Delta p\):</strong></p>
+\[ \Delta x\,\Delta p = \frac{a}{2\pi}\sqrt{\frac{\pi^2-6}{3}}\cdot\frac{\hbar\pi}{a} = \frac{\hbar}{2}\sqrt{\frac{\pi^2-6}{3}}. \]
+数値: \(\sqrt{(\pi^2-6)/3} \approx \sqrt{1.290} \approx 1.136\)。よって
+\[ \Delta x\Delta p \approx 0.568\,\hbar \;>\; \hbar/2 = 0.5\,\hbar. \]
+不確定性原理を満たす。
+<div class="point-box"><strong>要点:</strong> $\langle\hat p\rangle$は実関数では自動的に0。$\langle\hat p^2\rangle = 2mE_n = \hbar^2 k_n^2/m\cdot m$ で固有方程式を使うと早い。</div>
+<div class="trap"><strong>つまずき:</strong> $\langle x^2\rangle$ の積分で部分積分の符号ミス。$\int x^2 \cos$ は2回部分積分。</div>
+</div>
+
+<!-- ====================== Q9 ====================== -->
+<h2>Q9 — ゼロ点エネルギーが非ゼロな理由</h2>
+<div class="problem">
+<div class="meta"><span class="pts">10点</span> <span class="star">★★★</span></div>
+無限井戸の基底状態 \(E_1 = \hbar^2\pi^2/(2ma^2)\) はゼロにならない (ゼロ点エネルギー)。この事実を不確定性原理から説明せよ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p>仮に \(E_1 = 0\) なら \(\langle\hat p^2\rangle = 2mE_1 = 0\)、したがって \(\Delta p = 0\) (\(\langle\hat p\rangle=0\) から)。一方、粒子は井戸内 \([0,a]\) に局在しているので \(\Delta x \le a\) は有限。\(\Delta x\cdot\Delta p = 0\) となり不確定性原理 \(\Delta x\Delta p \ge \hbar/2\) に反する。</p>
+<p>言い換えると、粒子を有限の箱に閉じ込めると \(\Delta x\) が有限になるので \(\Delta p \ge \hbar/(2\Delta x) > 0\) が要求され、運動エネルギー \(\langle\hat p^2\rangle/(2m) > 0\) が必然的に生じる。これがゼロ点エネルギーの正体。</p>
+<div class="point-box"><strong>要点:</strong> ①$E=0\Rightarrow\Delta p=0$、②閉じ込めで$\Delta x$有限、③$\Delta x\Delta p=0$は不確定性に反する、の3段論法。</div>
+<div class="trap"><strong>つまずき:</strong> 「波動関数が消えないから」と現象論的に答えると論証が浅い。$\Delta x \Delta p \ge \hbar/2$ を明示すること。</div>
+</div>
+
+<!-- ====================== Q10 ====================== -->
+<h2>Q10 — 2状態重ね合わせの干渉項</h2>
+<div class="problem">
+<div class="meta"><span class="pts">15点</span> <span class="star">★★</span></div>
+2つのエネルギー固有状態 \(\psi_{E_1}(x), \psi_{E_2}(x)\) (実関数で規格化済み) の等重み重ね合わせ
+\[ \psi(x,t) = \frac{1}{\sqrt 2}\!\left[\psi_{E_1}(x)e^{-iE_1t/\hbar} + \psi_{E_2}(x)e^{-iE_2t/\hbar}\right] \]
+の確率密度 \(|\psi|^2\) を求めて、時間依存の干渉項を明示せよ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+\(|\psi|^2 = \psi^*\psi\) を直接計算:
+\[ |\psi|^2 = \frac{1}{2}\!\left[|\psi_{E_1}|^2 + |\psi_{E_2}|^2 + \psi_{E_1}\psi_{E_2}\!\left(e^{i(E_1-E_2)t/\hbar} + e^{-i(E_1-E_2)t/\hbar}\right)\right]. \]
+\(e^{i\theta}+e^{-i\theta} = 2\cos\theta\) より (式 (2.102)):
+\[ \boxed{\,|\psi(x,t)|^2 = \frac{1}{2}\!\left[\psi_{E_1}^2 + \psi_{E_2}^2\right] + \psi_{E_1}\psi_{E_2}\cos\!\frac{(E_1-E_2)t}{\hbar}.\,} \]
+最後の項が時間で振動する干渉項。振動数 \(\omega = |E_1-E_2|/\hbar\)。
+<div class="point-box"><strong>要点:</strong> 各固有状態の確率密度は時間不変だが、重ね合わせると干渉項が周期 $T=2\pi\hbar/|E_1-E_2|$ で振動。これが「定常状態でない=$\Delta E\ne 0$」のサイン。</div>
+<div class="trap"><strong>つまずき:</strong> 時間因子 $e^{-iE_n t/\hbar}$ の符号 (マイナス) を逆にすると干渉項の位相を間違える。</div>
+</div>
+
+<!-- ====================== Q11 ====================== -->
+<h2>Q11 — 変数分離と定常状態の \(\Delta E = 0\)</h2>
+<div class="problem">
+<div class="meta"><span class="pts">15点</span> <span class="star">★★</span></div>
+\(V(x,t)=V(x)\) の場合に、Schrödinger 方程式から変数分離法で時間に依存しないSE \(\hat H\psi_E = E\psi_E\) を導出せよ。また、エネルギー固有状態 \(\psi(x,t)=\psi_E(x)e^{-iEt/\hbar}\) に対して \(\Delta E = 0\) であることを示せ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p><strong>変数分離:</strong> \(\psi(x,t) = \varphi(x)T(t)\) と置いて SE \(i\hbar\partial_t\psi = \hat H\psi\) に代入:</p>
+\[ i\hbar\varphi(x)\dot T(t) = T(t)\hat H\varphi(x). \]
+両辺を \(\varphi T\) で割って:
+\[ \frac{i\hbar\dot T(t)}{T(t)} = \frac{\hat H\varphi(x)}{\varphi(x)}. \]
+左辺は \(t\) のみ、右辺は \(x\) のみの関数。両辺が独立変数の関数として等しいには、ともに定数 (\(=E\) と置く) に等しくなくてはならない。よって
+\[ i\hbar\frac{dT}{dt} = ET, \quad \hat H\varphi = E\varphi. \]
+1本目を解いて \(T(t) = e^{-iEt/\hbar}\) (初期値 \(T(0)=1\) と取る)。2本目が時間に依存しない SE (式 (2.90)):
+\[ \boxed{\,\hat H\psi_E(x) = E\psi_E(x).\,} \]
+<p><strong>\(\Delta E = 0\):</strong> 定常状態 \(\psi(x,t) = \psi_E(x)e^{-iEt/\hbar}\) で</p>
+\[ \langle\hat E\rangle = \int\psi^*(i\hbar\partial_t)\psi\,dx = \int|\psi_E|^2 E\,dx = E. \]
+\[ \langle\hat E^2\rangle = \int\psi^*(i\hbar\partial_t)^2\psi\,dx = \int|\psi_E|^2 E^2\,dx = E^2. \]
+よって
+\[ \Delta E = \sqrt{\langle\hat E^2\rangle - \langle\hat E\rangle^2} = \sqrt{E^2 - E^2} = 0. \]
+<div class="point-box"><strong>要点:</strong> 「両辺が独立変数の関数として等しい→ともに定数」が変数分離の核心。$\Delta E=0$は$\hat E\psi=E\psi$固有方程式の直接帰結。</div>
+<div class="trap"><strong>つまずき:</strong> 「分離定数になる理由」を説明し損ねる。$f(t)=g(x)$ で両辺が独立変数の関数 → 共通定数の必然性を一言。</div>
+</div>
+
+<!-- ====================== Q12 ====================== -->
+<h2>Q12 — 交換子 \([x,\hat p], [x,\hat p^2], [\hat E,t], [\hat E,x]\)</h2>
+<div class="problem">
+<div class="meta"><span class="pts">20点</span> <span class="star">★★</span> 第6回演習Q6,Q8相当</div>
+テスト関数 \(\psi\) を用いて次の交換子を示せ。<br>
+(1) \([x,\hat p]\psi = i\hbar\psi\)、(2) \([x,\hat p^2]\psi = 2i\hbar\hat p\psi\)、(3) \([\hat E, t]\psi = i\hbar\psi\)、(4) \([\hat E, x]\psi = 0\)。
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p><strong>(1)</strong> \(\hat p = (\hbar/i)\partial_x\)。</p>
+\[ \hat p(x\psi) = \frac{\hbar}{i}\partial_x(x\psi) = \frac{\hbar}{i}(\psi + x\psi') = \frac{\hbar}{i}\psi + x\hat p\psi. \]
+\[ [x,\hat p]\psi = x\hat p\psi - \hat p(x\psi) = -\frac{\hbar}{i}\psi = i\hbar\psi. \]
+よって
+\[ \boxed{\,[x,\hat p] = i\hbar.\,} \]
+<p><strong>(2)</strong> 積の交換規則 \([A,BC] = [A,B]C + B[A,C]\) を使って:</p>
+\[ [x,\hat p^2] = [x,\hat p]\hat p + \hat p[x,\hat p] = i\hbar\,\hat p + \hat p\,i\hbar = \boxed{\,2i\hbar\,\hat p.\,} \]
+直接導出: \(\hat p^2(x\psi) = -\hbar^2\partial_x^2(x\psi) = -\hbar^2(2\psi' + x\psi'')\)、\(x\hat p^2\psi = -\hbar^2 x\psi''\)、差は \(-2\hbar^2\psi' \cdot(-1) = 2\hbar^2\psi'\)。\(\hat p\psi = (\hbar/i)\psi'\) より \(\psi' = (i/\hbar)\hat p\psi\) なので \(2\hbar^2\psi' = 2i\hbar\,\hat p\psi\)。
+<p><strong>(3)</strong> \(\hat E = i\hbar\partial_t\)、\(t\) は掛け算演算子。</p>
+\[ \hat E(t\psi) = i\hbar\partial_t(t\psi) = i\hbar(\psi + t\partial_t\psi) = i\hbar\psi + t\hat E\psi. \]
+\[ [\hat E,t]\psi = \hat E(t\psi) - t\hat E\psi = i\hbar\psi. \]
+よって
+\[ \boxed{\,[\hat E,t] = i\hbar.\,} \]
+<p><strong>(4)</strong> \(x\) は \(t\) に依存しない掛け算演算子なので、\(\partial_t\) と作用が交換:</p>
+\[ [\hat E,x]\psi = i\hbar\partial_t(x\psi) - x\cdot i\hbar\partial_t\psi = i\hbar x\partial_t\psi - i\hbar x\partial_t\psi = 0. \]
+よって
+\[ \boxed{\,[\hat E,x] = 0.\,} \]
+<p>時間とエネルギーは交換せず ($t$ と $\hat E$ は共役な変数)、空間座標とエネルギーは交換する。</p>
+<div class="point-box"><strong>要点:</strong> 4本セットで「位置 ↔ 運動量」「時間 ↔ エネルギー」の対応がきれい。$[x,\hat p]=[\hat E,t]=i\hbar$、$[x,\hat E]=[t,\hat p]=0$。$x$ と $\hat p$ は同じ$x$座標で共役、$t$ と $\hat E$ は時間軸で共役。</div>
+<div class="trap"><strong>つまずき:</strong> $\hbar/i = -i\hbar$ の符号で迷う。$1/i = -i$ なので $\hbar/i = -i\hbar$、よって $-\hbar/i = i\hbar$。$\hat E = +i\hbar\partial_t$ (符号プラス) を$\hat p = (\hbar/i)\partial_x = -i\hbar\partial_x$ (符号マイナス) と混同しない。</div>
+</div>
+
+<!-- ====================== Q13 ====================== -->
+<h2>Q13 — \(\hat p\) のエルミート性</h2>
+<div class="problem">
+<div class="meta"><span class="pts">10点</span> <span class="star">★★</span></div>
+規格化可能な \(\psi, \phi\) に対し、運動量演算子 \(\hat p = (\hbar/i)\partial_x\) がエルミート、すなわち
+\[ \int\phi^*(\hat p\psi)\,dx = \int(\hat p\phi)^*\psi\,dx \]
+を満たすことを示せ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+\[ \int\phi^*\hat p\psi\,dx = \frac{\hbar}{i}\int\phi^*\partial_x\psi\,dx. \]
+部分積分 (\(\phi, \psi\) は \(|x|\to\infty\) で 0、境界項ゼロ):
+\[ = -\frac{\hbar}{i}\int(\partial_x\phi^*)\psi\,dx. \]
+ここで \(-\hbar/i = i\hbar\)、また \((\hat p\phi)^* = ((\hbar/i)\partial_x\phi)^* = -(\hbar/i)\partial_x\phi^* = i\hbar\partial_x\phi^*\) なので
+\[ -\frac{\hbar}{i}\partial_x\phi^* = i\hbar\partial_x\phi^* = (\hat p\phi)^*. \]
+よって
+\[ \boxed{\,\int\phi^*\hat p\psi\,dx = \int(\hat p\phi)^*\psi\,dx.\,} \]
+特に \(\phi=\psi\) と取ると \(\langle\hat p\rangle\) は実数。
+<div class="point-box"><strong>要点:</strong> 部分積分1回で符号反転 (−) + 複素共役 $(\hbar/i)^* = -\hbar/i$ で帳尻が合う。$i$ がついているのでマイナスが付いてもエルミート性が保たれる。</div>
+<div class="trap"><strong>つまずき:</strong> 部分積分の符号 (−) と複素共役による符号 (−) を両方処理する。片方だけだと反エルミートになる。</div>
+</div>
+
+<!-- ====================== Q14 ====================== -->
+<h2>Q14 — Gauss波束で \(\Delta x\Delta p = \hbar/2\) (t=0)</h2>
+<div class="problem">
+<div class="meta"><span class="pts">20点</span> <span class="star">★★</span></div>
+Gauss型波束
+\[ \psi(x,0) = N\,e^{-\alpha x^2/2} \quad (\alpha > 0) \]
+の規格化定数 \(N\) を決め、\(\langle x\rangle, \langle x^2\rangle, \langle\hat p\rangle, \langle\hat p^2\rangle\) を計算し \(\Delta x\Delta p = \hbar/2\) を示せ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p><strong>規格化:</strong> \(\int_{-\infty}^{\infty}|N|^2 e^{-\alpha x^2} dx = |N|^2\sqrt{\pi/\alpha} = 1\) より \(N = (\alpha/\pi)^{1/4}\) (実数を取る)。</p>
+<p><strong>\(\langle x\rangle = 0\):</strong> \(|\psi|^2 = N^2 e^{-\alpha x^2}\) は偶関数、\(x\)は奇関数。よって積分=0。</p>
+<p><strong>\(\langle x^2\rangle\):</strong> ガウス積分の公式 \(\int_{-\infty}^{\infty}x^2 e^{-\alpha x^2} dx = \frac{1}{2\alpha}\sqrt{\pi/\alpha}\) より</p>
+\[ \langle x^2\rangle = N^2\cdot\frac{1}{2\alpha}\sqrt{\pi/\alpha} = \frac{1}{2\alpha}. \]
+\((\Delta x)^2 = \langle x^2\rangle - \langle x\rangle^2 = 1/(2\alpha)\)、よって \(\Delta x = 1/\sqrt{2\alpha}\)。
+<p><strong>\(\langle\hat p\rangle\):</strong> \(\psi\) は実関数なので Q8 と同じ理由で 0。</p>
+<p><strong>\(\langle\hat p^2\rangle\):</strong></p>
+\[ \langle\hat p^2\rangle = \int\psi(-\hbar^2\partial_x^2\psi)\,dx = \hbar^2\int|\partial_x\psi|^2 dx. \]
+\(\partial_x\psi = -\alpha x\psi\) より \(|\partial_x\psi|^2 = \alpha^2 x^2|\psi|^2\)。よって
+\[ \langle\hat p^2\rangle = \hbar^2\alpha^2\langle x^2\rangle = \hbar^2\alpha^2\cdot\frac{1}{2\alpha} = \frac{\hbar^2\alpha}{2}. \]
+\(\Delta p = \sqrt{\hbar^2\alpha/2} = \hbar\sqrt{\alpha/2}\)。
+<p><strong>\(\Delta x\Delta p\):</strong></p>
+\[ \Delta x\,\Delta p = \frac{1}{\sqrt{2\alpha}}\cdot\hbar\sqrt{\alpha/2} = \frac{\hbar}{2}. \]
+最小不確定 (式 (2.72) で \(t=0\) のケース)。
+<div class="point-box"><strong>要点:</strong> Gauss波束は$t=0$で最小不確定性$\hbar/2$を達成。時刻が経つと拡散して$\Delta x\Delta p > \hbar/2$になる。</div>
+<div class="trap"><strong>つまずき:</strong> $\int x^2 e^{-\alpha x^2}$ の公式を $\int e^{-\alpha x^2}=\sqrt{\pi/\alpha}$ から $\alpha$ で微分して導く方法を覚えておくと安心。</div>
+</div>
+
+<!-- ====================== Q15 ====================== -->
+<h2>Q15 — 古典井戸の確率分布 \(P_{CL}(x)\)</h2>
+<div class="problem">
+<div class="meta"><span class="pts">20点</span> <span class="star">★★</span> 第7回演習Q1-6相当</div>
+古典力学的な粒子について以下に答えよ。<br>
+(1) 対称無限井戸 \([-a, a]\) で速度 \(v_0\) で振動する粒子の周期 \(\tau\) を、エネルギー \(E\) を使って \(v_0=\sqrt{2E/m}\) と表せ。<br>
+(2) 一般のポテンシャル \(V(x)\) で振動する粒子について、滞在時間 \(dt = dx/v\) (\(v\) は局所速度) から、ある区間 \([x, x+dx]\) に粒子が見出される時間比率として確率分布 \(P_{CL}(x) = 2/(\tau v(x))\) を導出せよ。さらに無限井戸 (\(V=0\)) では \(v(x)=v_0\) (一定) から \(P_{CL}(x) = 1/(2a)\) になることを示せ。<br>
+(3) 1次元調和振動子 \(V(x) = Kx^2/2\) で振幅 \(A\) (折り返し点) の場合、\(P_{CL}(x) = \dfrac{1}{\pi\sqrt{A^2 - x^2}}\) になることを示せ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p><strong>(1)</strong> 対称井戸内では \(V=0\) なのでエネルギー保存から \((1/2)m v_0^2 = E\)、すなわち \(v_0 = \sqrt{2E/m}\)。粒子は \([-a,a]\) を行って戻ってくるので1周期の距離は \(4a\) (右往復2回分)。よって</p>
+\[ \boxed{\,\tau = \frac{4a}{v_0} = 4a\sqrt{\frac{m}{2E}}.\,} \]
+<p><strong>(2)</strong> 粒子が区間 \([x, x+dx]\) を通過するのに要する時間は \(dt = dx/v(x)\)。1周期 \(\tau\) のうち、左右方向で2回通るので滞在時間は \(2\,dt = 2dx/v(x)\)。確率分布は (滞在時間)/(周期):</p>
+\[ P_{CL}(x)\,dx = \frac{2\,dt}{\tau} = \frac{2\,dx}{\tau\,v(x)} \;\Longrightarrow\; \boxed{\,P_{CL}(x) = \frac{2}{\tau\,v(x)}.\,} \]
+<p>これは式 (3.13)(3.14) に対応。エネルギー保存 \(E = (1/2)mv^2 + V(x)\) から \(v(x) = \sqrt{2(E-V(x))/m}\) と書けるので、一般には</p>
+\[ P_{CL}(x) = \frac{2}{\tau}\sqrt{\frac{m}{2(E-V(x))}}. \]
+<p>無限井戸では \(V=0\) で \(v(x) = v_0\) は一定、\(\tau = 4a/v_0\) を代入:</p>
+\[ P_{CL}(x) = \frac{2}{\tau v_0} = \frac{2}{(4a/v_0)\cdot v_0} = \frac{2}{4a} = \boxed{\,\frac{1}{2a}.\,} \]
+井戸の幅 \(2a\) に均等に分布する (一様分布)、これは古典の直感通り。
+<p><strong>(3)</strong> 1次元調和振動子 \(V = Kx^2/2\) では、周期は質量と「ばね定数」だけで決まる:</p>
+\[ \tau = 2\pi\sqrt{m/K}. \]
+エネルギー保存から、折り返し点 \(x = \pm A\) で \(v=0\) なので \(E = KA^2/2\)。任意の \(x\) での速度:
+\[ v(x) = \sqrt{\frac{2(E - Kx^2/2)}{m}} = \sqrt{\frac{K}{m}(A^2 - x^2)}. \]
+これを \(P_{CL} = 2/(\tau v(x))\) に代入:
+\[ P_{CL}(x) = \frac{2}{2\pi\sqrt{m/K}\cdot\sqrt{(K/m)(A^2-x^2)}} = \frac{2}{2\pi\sqrt{A^2 - x^2}} = \boxed{\,\frac{1}{\pi\sqrt{A^2 - x^2}}.\,} \]
+<p>これは折り返し点 \(x=\pm A\) で発散する分布で、古典粒子は折り返し付近にゆっくり居る (速度ゼロ) という直感と一致する。</p>
+<div class="point-box"><strong>要点:</strong> 「滞在時間 = $dx/v$、1周期で2回通る」が出発点。$P_{CL} = 2/(\tau v(x))$ という公式形を覚えてしまい、$\tau$ と $v(x)$ を個別に求める。井戸では一様、調和振動子では折り返しで発散。</div>
+<div class="trap"><strong>つまずき:</strong> 滞在時間の係数2 (1周期で同じ点を2回通過) を忘れて $P_{CL} = 1/(\tau v)$ にしてしまう。また周期 $\tau$ をエネルギー依存だと考えて1次元井戸で間違える ($\tau = 4a/v_0$ は$E$依存だが、調和振動子の$\tau = 2\pi\sqrt{m/K}$は$E$非依存)。</div>
+</div>
+
+<!-- ====================== Q16 ====================== -->
+<h2>Q16 — δ恒等式 \(\delta(ax), \delta(x^2-a^2)\)</h2>
+<div class="problem">
+<div class="meta"><span class="pts">15点</span> <span class="star">★★</span> 第7回演習Q11-12相当</div>
+δ関数について次の恒等式を示せ。<br>
+(1) \(\delta(ax) = \delta(x)/|a|\) (\(a \ne 0\) は実数) を、変数変換と \(\int_{-\infty}^{\infty}\delta(x)dx = 1\) から示せ。<br>
+(2) \(\delta(x^2 - a^2)\) (\(a > 0\)) を、\(\delta(x-a)\) と \(\delta(x+a)\) で書け。
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p><strong>(1)</strong> 任意のテスト関数 \(f(x)\) との積を積分する。\(a > 0\) なら \(y = ax\) と置くと \(dy = a\,dx\)、\(x:-\infty\to\infty\) で \(y:-\infty\to\infty\):</p>
+\[ \int_{-\infty}^{\infty} f(x)\,\delta(ax)\,dx = \int_{-\infty}^{\infty} f(y/a)\,\delta(y)\,\frac{dy}{a} = \frac{1}{a}f(0). \]
+\(a < 0\) なら積分限界が逆転するので追加でマイナスが付き、\(|a|\) で割る形に統一される:
+\[ \int f(x)\delta(ax)dx = \frac{1}{|a|}f(0) = \int f(x)\cdot\frac{\delta(x)}{|a|}dx. \]
+\(f\) は任意なので δ関数 (超関数) として
+\[ \boxed{\,\delta(ax) = \frac{\delta(x)}{|a|}.\,} \]
+<p>特に \(a = -1\) で \(\delta(-x) = \delta(x)\) (偶関数性)。</p>
+<p><strong>(2)</strong> \(g(x) = x^2 - a^2 = (x-a)(x+a)\) はゼロ点を \(x=\pm a\) に持つ。δ関数の一般公式</p>
+\[ \delta(g(x)) = \sum_{x_i:\,g(x_i)=0}\frac{\delta(x-x_i)}{|g'(x_i)|} \]
+を使う。\(g'(x) = 2x\) より \(g'(a) = 2a > 0\)、\(g'(-a) = -2a < 0\)、いずれも \(|g'(\pm a)| = 2a\)。よって
+\[ \boxed{\,\delta(x^2 - a^2) = \frac{1}{2a}\!\left[\delta(x-a) + \delta(x+a)\right].\,} \]
+<p>導出: \(x = a\) の近傍で \(g(x) \approx 2a(x-a)\)、(1) より \(\delta(2a(x-a)) = \delta(x-a)/(2a)\)。同様に \(x=-a\) 近傍で \(g(x) \approx -2a(x+a)\)、\(\delta(-2a(x+a)) = \delta(x+a)/(2a)\)。2つを足して上式。</p>
+<div class="point-box"><strong>要点:</strong> (1) は「変数変換+ヤコビアン+絶対値で符号吸収」のテンプレ。(2) は「ゼロ点ごとに $1/|g'(x_i)|$ をかけて δ を立てる」。$x^2-a^2$ なら $g'(\pm a)=\pm 2a$ で絶対値 $2a$。</div>
+<div class="trap"><strong>つまずき:</strong> (1) で \(a<0\) を分けて議論しないと \(|a|\) でなく \(a\) で割ってしまう。(2) で \(g'(\pm a)\) の符号を片方だけ採ると 1/2 の係数を取り違える。</div>
+</div>
+
+<!-- ====================== Q17 ====================== -->
+<h2>Q17 — \(\hat E\) のエルミート性</h2>
+<div class="problem">
+<div class="meta"><span class="pts">15点</span> <span class="star">★★</span> 第5回演習Q9相当</div>
+Schrödinger 方程式 \(i\hbar\partial_t\psi = (-\frac{\hbar^2}{2m}\partial_x^2 + V)\psi\) を使い、\(V\) が実数なら \(\hat E = i\hbar\partial_t\) がエルミート (\(\langle\hat E\rangle = \langle\hat E\rangle^*\)) であることを示せ。
+</div>
+<div class="answer">
+<h3>解答</h3>
+<p>方針: \(\hat E\) は時間微分なので、そのまま部分積分すると時間積分になり \(x\) で論じている境界条件が使えない。そこで SE を使って \(\hat E\psi\) を \(x\) 微分の演算子 (\(\hat H = -\frac{\hbar^2}{2m}\partial_x^2 + V\)) で置き換えてから、空間部分積分で示す。</p>
+<p>SE より \(i\hbar\partial_t\psi = \hat H\psi\)、つまり \(\hat E\psi = \hat H\psi\)。期待値:</p>
+\[ \langle\hat E\rangle = \int\psi^*(\hat E\psi)\,dx = \int\psi^*\hat H\psi\,dx = \int\psi^*\!\left(-\frac{\hbar^2}{2m}\partial_x^2 + V\right)\!\psi\,dx. \]
+複素共役を取る (\(V\) は実数なので \(V^* = V\)):
+\[ \langle\hat E\rangle^* = \int\psi\,(\hat H\psi)^*\,dx = \int\psi\!\left(-\frac{\hbar^2}{2m}\partial_x^2 + V\right)\!\psi^*\,dx. \]
+差を取ると \(V\) 項は消えて運動エネルギー項のみ残る:
+\[ \langle\hat E\rangle - \langle\hat E\rangle^* = -\frac{\hbar^2}{2m}\int\!\left(\psi^*\partial_x^2\psi - \psi\,\partial_x^2\psi^*\right)dx. \]
+被積分関数は完全微分にできる:
+\[ \psi^*\partial_x^2\psi - \psi\,\partial_x^2\psi^* = \partial_x(\psi^*\partial_x\psi - \psi\,\partial_x\psi^*) \]
+(交差項 \(\partial_x\psi^*\partial_x\psi\) が打ち消し合う)。よって
+\[ \langle\hat E\rangle - \langle\hat E\rangle^* = -\frac{\hbar^2}{2m}\!\left[\psi^*\partial_x\psi - \psi\,\partial_x\psi^*\right]_{-\infty}^{\infty}. \]
+規格化可能な \(\psi\) は \(|x|\to\infty\) で \(\psi, \partial_x\psi \to 0\) なので境界項はゼロ:
+\[ \boxed{\,\langle\hat E\rangle = \langle\hat E\rangle^*.\,} \]
+すなわち \(\hat E\) はエルミート、\(\langle\hat E\rangle \in \mathbb R\)。
+<div class="point-box"><strong>要点:</strong> $\hat E$ は時間微分なので、SEで $\hat H$ (空間微分) に置き換えるのが定石。あとは $\hat H$ の運動エネルギー項を2回部分積分 (実質、完全微分の積分=境界値) で処理。$V$ 実数は前提に明示。</div>
+<div class="trap"><strong>つまずき:</strong> $\hat E$ を時間で部分積分しようとすると行き詰まる。SEで置換するのが必須。また「$\hat H$ が$\hat p^2$と$V$の和でそれぞれエルミート → $\hat H$ もエルミート」という遠回りもありだが、上の直接計算が一番素直。</div>
+</div>
+
+<nav class="nav" style="margin:3em 0 0;border-top:1px solid #ddd;border-bottom:none;padding-top:.8em;">
+<a href="演習_01_白紙再現ドリル.html">← 白紙再現ドリル</a>
+<a href="演習_03_模擬試験A.html">次: 模擬試験A →</a>
+</nav>
+
+</body>
+</html>

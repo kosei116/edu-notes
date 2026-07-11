@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session 2: 密度から特性関数を作る一般手順</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.step {
+  background: #f3e5f5;
+  border-left: 4px solid #8e24aa;
+  padding: 0.6em 1em;
+  margin: 0.6em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.problem {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session 2: 密度から特性関数を作る一般手順</h1>
+
+<div class="banner">
+<strong>このセッションの問い</strong>: 試験で <strong>見たことない密度関数</strong> が出てきたとき、何をすればいいか?<br>
+答え: 3ステップ手順 (正規化 → 分散 → 特性関数) を順番に適用するだけ。
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>「手順全体を俯瞰 → 各ステップの定石 → 必要な技 → 過去問演習」の順。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. 3ステップ手順の全体像</strong> [★★★]<br>
+      <span class="why">過去問の (c)(d)(e) はこの3ステップで全部解ける</span>
+    </li>
+    <li>
+      <strong>2. Step 1: 正規化定数の決め方</strong> [★★★]<br>
+      <span class="why">「\(\int f dx = 1\) を解く」だけ。未知のパラメータが必ず1つ消える</span>
+    </li>
+    <li>
+      <strong>3. Step 2: 分散の計算 (\(E[X^2] - (E[X])^2\))</strong> [★★]<br>
+      <span class="why">中心モーメントよりも \(m_2 - m_1^2\) のほうが計算が楽</span>
+    </li>
+    <li>
+      <strong>4. Step 3: 特性関数の計算</strong> [★★★]<br>
+      <span class="why">定義通り \(\int e^{isx} f(x) dx\) を実行する</span>
+    </li>
+    <li>
+      <strong>5. 必須テクニック: 部分積分・区分関数・変数変換</strong> [★★]<br>
+      <span class="why">過去問で頻出する3つのパターン</span>
+    </li>
+    <li>
+      <strong>6. 演習: 過去問 (c)(d)(e) を3年分</strong> [★★★]<br>
+      <span class="why">手順を体に染み込ませる</span>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2>1. 3ステップ手順の全体像</h2>
+
+  <p>過去問の大問1 (c)(d)(e) のパターン:</p>
+
+  <ul>
+    <li>(c) 「関数 \(f\) が確率密度関数となるように \(\alpha\) を定めよ」 → <strong>正規化</strong></li>
+    <li>(d) 「確率変数 \(X\) の分散を求めよ」 → <strong>分散</strong></li>
+    <li>(e) 「\(X\) の特性関数 \(\phi(s)\) を求めよ」 → <strong>特性関数</strong></li>
+  </ul>
+
+  <div class="key-point">
+    <strong>3ステップ手順</strong>:
+    <ol>
+      <li><strong>Step 1: 正規化</strong> — \(\int f(x)\,dx = 1\) を解いて未知パラメータを決める</li>
+      <li><strong>Step 2: 平均と分散</strong> — \(E[X] = \int x f dx\)、\(\mathrm{Var}(X) = E[X^2] - (E[X])^2\)</li>
+      <li><strong>Step 3: 特性関数</strong> — \(\phi(s) = \int e^{isx} f(x) dx\) を計算</li>
+    </ol>
+  </div>
+
+  <p>必要な技は基本的に <strong>積分計算</strong> だけ。難しい数学はない。試験では「単純な指数関数 × 多項式」が出てくるので、部分積分が最大の武器になる。</p>
+
+  <p class="bridge">→ 各ステップを順に深掘りしていく。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2>2. Step 1: 正規化定数の決め方</h2>
+
+  <p>確率密度関数は <strong>「全積分が1」</strong> を満たさなければならない:</p>
+
+  \[
+  \int_{-\infty}^\infty f(x)\,dx = 1
+  \]
+
+  <p>密度関数に未知のパラメータ \(\alpha\) や \(\beta\) が含まれているとき、この等式を解いて値を決める。</p>
+
+  <h3>例: 指数型 \(f(x) = \beta e^{-\alpha x}\) (\(x > 0\))</h3>
+
+  <p>(2025 大問1 (c) で出てくる形)</p>
+
+  <div class="derivation">
+  \[
+  \int_0^\infty \beta e^{-\alpha x}\,dx = \beta \cdot \left[-\frac{1}{\alpha} e^{-\alpha x}\right]_0^\infty = \beta \cdot \frac{1}{\alpha} = 1
+  \]
+  よって \(\beta = \alpha\)。
+  </div>
+
+  <h3>例: 三角分布 (2023 大問1 (c))</h3>
+
+  <p>密度関数:</p>
+
+  \[
+  f(x) = \begin{cases}
+  0 & (x < -\alpha) \\
+  x + \alpha & (-\alpha \leq x < 0) \\
+  -x + \alpha & (0 \leq x \leq \alpha) \\
+  0 & (\alpha < x)
+  \end{cases}
+  \]
+
+  <p>三角形の面積 = 底辺 × 高さ / 2 で直感的に解けるが、積分で書いてみる:</p>
+
+  <div class="derivation">
+  \[
+  \int_{-\alpha}^0 (x + \alpha)\,dx + \int_0^\alpha (-x + \alpha)\,dx
+  \]
+  \[
+  = \left[\frac{x^2}{2} + \alpha x\right]_{-\alpha}^0 + \left[-\frac{x^2}{2} + \alpha x\right]_0^\alpha
+  \]
+  \[
+  = \left(0 - \frac{\alpha^2}{2} + \alpha^2\right) + \left(-\frac{\alpha^2}{2} + \alpha^2\right) = \frac{\alpha^2}{2} + \frac{\alpha^2}{2} = \alpha^2
+  \]
+  \[
+  \alpha^2 = 1 \Rightarrow \alpha = 1\ (\alpha > 0)
+  \]
+  </div>
+
+  <p>三角形は底辺 \(2\alpha\)、高さ \(\alpha\) なので、面積は \(2\alpha \cdot \alpha / 2 = \alpha^2\)。これが1になればよい → \(\alpha = 1\)。</p>
+
+  <div class="caution">
+    <strong>区分関数の積分は「区間ごとに切って足す」</strong>。区切れ目で関数が変わるところで積分を分割するのを忘れない。
+  </div>
+
+  <p class="bridge">→ パラメータが決まったら、次は分散。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2>3. Step 2: 分散の計算</h2>
+
+  <p>分散は2通りの計算方法があるが、<strong>\(\mathrm{Var}(X) = E[X^2] - (E[X])^2\)</strong> のほうが計算が楽。</p>
+
+  <div class="key-point">
+    <strong>分散の公式</strong>:
+\[
+\mathrm{Var}(X) = E[X^2] - (E[X])^2
+\]
+    具体的には:
+\[
+E[X] = \int x f(x)\,dx, \quad E[X^2] = \int x^2 f(x)\,dx
+\]
+  </div>
+
+  <p>(なぜ \(\int (x - \mu)^2 f dx\) より楽か: 後者は展開すると結局 \(E[X^2] - \mu^2\) になるが、最初から後者の形で計算すれば <strong>2乗を展開する手間がない</strong>)</p>
+
+  <h3>例: 対称な分布なら \(E[X] = 0\) で楽</h3>
+
+  <p>2023 の三角分布は \(x = 0\) について対称なので、対称性から即座に \(E[X] = 0\)。</p>
+
+  <p>あとは \(E[X^2]\) だけ計算すればよい:</p>
+
+  <div class="derivation">
+  対称性から \(\int_{-\alpha}^0 x^2 (x + \alpha) dx = \int_0^\alpha x^2 (-x + \alpha) dx\) なので2倍:
+  \[
+  E[X^2] = 2 \int_0^\alpha x^2 (-x + \alpha)\,dx = 2 \int_0^\alpha (-x^3 + \alpha x^2)\,dx
+  \]
+  \[
+  = 2 \left[-\frac{x^4}{4} + \frac{\alpha x^3}{3}\right]_0^\alpha = 2\left(-\frac{\alpha^4}{4} + \frac{\alpha^4}{3}\right) = 2 \cdot \frac{\alpha^4}{12} = \frac{\alpha^4}{6}
+  \]
+  \(\alpha = 1\) を代入: \(E[X^2] = 1/6\)、よって \(\mathrm{Var}(X) = 1/6\)。
+  </div>
+
+  <h3>例: 指数型 \(f(x) = \alpha e^{-\alpha x}\) の分散</h3>
+
+  <p>\(\beta = \alpha\) を入れた指数分布。<strong>部分積分</strong> が要る:</p>
+
+  <div class="derivation">
+  \[
+  E[X] = \int_0^\infty x \cdot \alpha e^{-\alpha x}\,dx
+  \]
+  部分積分: \(u = x\), \(dv = \alpha e^{-\alpha x} dx\) として \(du = dx\), \(v = -e^{-\alpha x}\)。
+  \[
+  E[X] = \left[-x e^{-\alpha x}\right]_0^\infty + \int_0^\infty e^{-\alpha x}\,dx = 0 + \frac{1}{\alpha} = \frac{1}{\alpha}
+  \]
+  同様に:
+  \[
+  E[X^2] = \int_0^\infty x^2 \cdot \alpha e^{-\alpha x}\,dx
+  \]
+  もう一度部分積分: \(u = x^2\), \(dv = \alpha e^{-\alpha x} dx\)。
+  \[
+  E[X^2] = \left[-x^2 e^{-\alpha x}\right]_0^\infty + \int_0^\infty 2x e^{-\alpha x}\,dx = 0 + \frac{2}{\alpha} \int_0^\infty \alpha x e^{-\alpha x}\,dx = \frac{2}{\alpha} \cdot \frac{1}{\alpha} = \frac{2}{\alpha^2}
+  \]
+  \[
+  \mathrm{Var}(X) = E[X^2] - (E[X])^2 = \frac{2}{\alpha^2} - \frac{1}{\alpha^2} = \frac{1}{\alpha^2}
+  \]
+  </div>
+
+  <div class="banner">
+    <strong>指数分布の覚えどころ</strong>: 平均 \(1/\alpha\)、分散 \(1/\alpha^2\)。あるいは平均 \(\lambda\) (=1/α) と書けば分散 \(\lambda^2\)。
+  </div>
+
+  <p class="bridge">→ 次が本丸の特性関数。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4. Step 3: 特性関数の計算</h2>
+
+  <p>定義通り計算する:</p>
+
+  \[
+  \phi(s) = \int e^{isx} f(x)\,dx
+  \]
+
+  <p>パターンは大きく2つ:</p>
+
+  <ol>
+    <li><strong>指数関数 × 指数関数</strong> → 指数の中をまとめて積分 (一様分布・指数分布のタイプ)</li>
+    <li><strong>指数関数 × 多項式</strong> → 部分積分 (三角分布のタイプ)</li>
+  </ol>
+
+  <h3>例: 指数型 \(f(x) = \alpha e^{-\alpha x}\) の特性関数</h3>
+
+  <div class="derivation">
+  \[
+  \phi(s) = \int_0^\infty e^{isx} \cdot \alpha e^{-\alpha x}\,dx = \alpha \int_0^\infty e^{(is - \alpha)x}\,dx
+  \]
+  \[
+  = \alpha \cdot \left[\frac{e^{(is-\alpha)x}}{is - \alpha}\right]_0^\infty = \alpha \cdot \frac{0 - 1}{is - \alpha} = \frac{\alpha}{\alpha - is} = \frac{1}{1 - is/\alpha}
+  \]
+  </div>
+
+  <p>(指数の実部 \(-\alpha\) が負なので、\(x \to \infty\) で 0 に収束)</p>
+
+  <h3>例: 三角分布の特性関数 — 部分積分が要る</h3>
+
+  <p>区間ごとに積分を分け、各区間で部分積分:</p>
+
+  <div class="derivation">
+  \[
+  \phi(s) = \int_{-1}^0 e^{isx}(x + 1)\,dx + \int_0^1 e^{isx}(-x + 1)\,dx
+  \]
+  <p>面倒な計算だが、対称性を使うと楽になる。実は <strong>2つの独立な \(U(-1/2, 1/2)\) (または \(U(-1,1)\) のスケール調整) の和の分布</strong> が三角分布になることを使うと、Session 3 で見るように特性関数は \(\phi_U(s)^2\) で求まる:</p>
+  \[
+  \phi(s) = \left(\frac{\sin(s/2)}{s/2}\right)^2 \cdot \text{(スケール調整)}
+  \]
+  </div>
+
+  <div class="banner">
+    <strong>Session 3 の予告</strong>: 独立和 \(U_1 + U_2\) の特性関数は \(\phi_U(s)^2\) になる (積の性質)。そこから三角分布の特性関数が「\(\sin\)を2乗した形」で出る。直接積分するより圧倒的に楽。
+  </div>
+
+  <p class="bridge">→ 次は計算で頻出する3つの技を整理しておく。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2>5. 必須テクニック</h2>
+
+  <h3>技1: 部分積分のパターン</h3>
+
+  <p>\(\int x^n e^{ax}\,dx\) の形が出たら部分積分。\(u = x^n\) (多項式側を微分)、\(dv = e^{ax} dx\) (指数側を積分) で進める:</p>
+
+  <div class="key-point">
+\[
+\int u\,dv = uv - \int v\,du
+\]
+    多項式を微分するたびに次数が下がり、最終的に消える。
+  </div>
+
+  <h3>技2: 区分関数の積分は区間ごとに分けて足す</h3>
+
+  <div class="example">
+    三角分布のように \(f\) の式が区間で違うときは、<strong>各区間ごとに別々の積分</strong> を立てて最後に足す:
+\[
+\int_{-\infty}^\infty f(x)\,dx = \int_{-\alpha}^0 (x+\alpha)\,dx + \int_0^\alpha (-x+\alpha)\,dx
+\]
+  </div>
+
+  <h3>技3: 変数変換による特性関数</h3>
+
+  <p>新しい確率変数 \(Y\) が \(X\) や \(U\) の関数で書けるなら、定義から特性関数を計算する。</p>
+
+  <div class="key-point">
+    <strong>線形変換</strong> \(Y = aX + b\) なら:
+\[
+\phi_Y(s) = e^{ibs} \phi_X(as)
+\]
+    <strong>非線形変換</strong> \(Y = g(X)\) なら定義通り:
+\[
+\phi_Y(s) = E[e^{is\,g(X)}] = \int e^{is\,g(x)} f_X(x)\,dx
+\]
+  </div>
+
+  <h3>例: \(Y = \log(1/U)\) の特性関数 (2025 大問1 (e))</h3>
+
+  <p>\(U \sim U(0, 1)\)、\(Y = \log(1/U) = -\log U\)。\(U\) の密度は \(1\) (\(0 < u \leq 1\))。</p>
+
+  <div class="derivation">
+  \[
+  \phi_Y(s) = E[e^{isY}] = E[e^{-is \log U}] = E[U^{-is}]
+  \]
+  ((\(e^{a \log b} = b^a\) を使った))
+  \[
+  = \int_0^1 u^{-is} \cdot 1\,du = \left[\frac{u^{1 - is}}{1 - is}\right]_0^1 = \frac{1}{1 - is}
+  \]
+  </div>
+
+  <div class="banner">
+    実は <strong>\(Y = \log(1/U)\) は指数分布 (\(\alpha = 1\)) と同じ分布</strong>。だから特性関数も指数分布のそれと一致する (\(1/(1-is)\))。一様分布の逆変換で指数分布が作れる、というのは乱数生成の基本テクニック。
+  </div>
+
+  <p class="bridge">→ ここまでで道具は揃った。過去問で実践する。</p>
+</section>
+
+<!-- ============ 演習 ============ -->
+<section>
+  <h2>6. 演習: 過去問 (c)(d)(e) を3年分</h2>
+
+  <p><strong>まず自力で解いてから</strong>、下の「解答・解説を見る」を開いて確認する。</p>
+
+  <h3>2023 大問1 (c) — 三角分布の正規化</h3>
+  <div class="problem">
+    密度関数
+    \[
+    f(x) = \begin{cases}
+    x + \alpha & (-\alpha \leq x < 0) \\
+    -x + \alpha & (0 \leq x \leq \alpha) \\
+    0 & (それ以外)
+    \end{cases}
+    \]
+    が確率密度関数となるように \(\alpha\) を定めよ。
+  </div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 確率密度関数は <strong>全積分が 1</strong> でなくてはならない。\(\int f(x)\,dx = 1\) を \(\alpha\) について解く。</p>
+
+    <p><strong>方法1: 図形的に</strong></p>
+    <p>密度関数のグラフを描くと、\((-\alpha, 0)\) を頂点に \((0, \alpha)\) で最大値 \(\alpha\) を取り、\((\alpha, 0)\) に戻る <strong>二等辺三角形</strong>。底辺 \(2\alpha\)、高さ \(\alpha\)。</p>
+    <p>三角形の面積 = (底辺 × 高さ) / 2:</p>
+    \[
+    \int f(x)\,dx = \frac{2\alpha \cdot \alpha}{2} = \alpha^2
+    \]
+
+    <p><strong>方法2: 積分で計算</strong> (区分関数なので区間ごとに分ける)</p>
+    \[
+    \int_{-\infty}^\infty f(x)\,dx = \int_{-\alpha}^0 (x + \alpha)\,dx + \int_0^\alpha (-x + \alpha)\,dx
+    \]
+
+    <p>第1項:</p>
+    \[
+    \int_{-\alpha}^0 (x + \alpha)\,dx = \left[\frac{x^2}{2} + \alpha x\right]_{-\alpha}^0 = 0 - \left(\frac{\alpha^2}{2} - \alpha^2\right) = -\left(-\frac{\alpha^2}{2}\right) = \frac{\alpha^2}{2}
+    \]
+
+    <p>第2項:</p>
+    \[
+    \int_0^\alpha (-x + \alpha)\,dx = \left[-\frac{x^2}{2} + \alpha x\right]_0^\alpha = -\frac{\alpha^2}{2} + \alpha^2 = \frac{\alpha^2}{2}
+    \]
+
+    <p>合計: \(\alpha^2/2 + \alpha^2/2 = \alpha^2\) (方法1 と一致)</p>
+
+    <p><strong>正規化の条件</strong>: \(\alpha^2 = 1\)。\(\alpha > 0\) (じゃないと三角形にならない) なので</p>
+    \[
+    \boxed{\alpha = 1}
+    \]
+  </details>
+
+  <h3>2023 大問1 (d) — 三角分布の分散</h3>
+  <div class="problem">確率変数 \(X\) (上の三角分布、\(\alpha = 1\)) の分散を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 分散の計算は \(\mathrm{Var}(X) = E[X^2] - (E[X])^2\) を使う。\(E[X]\) と \(E[X^2]\) を別々に積分する。</p>
+
+    <p><strong>ステップ1: \(E[X]\) を求める</strong></p>
+    <p>密度関数が \(x = 0\) について <strong>左右対称</strong> なので、対称性から \(E[X] = 0\)。</p>
+    <p>(積分で確認するなら \(\int_{-1}^0 x(x+1)dx + \int_0^1 x(-x+1)dx\) を計算しても 0 になる)</p>
+
+    <p><strong>ステップ2: \(E[X^2]\) を求める</strong></p>
+    <p>\(x^2\) も対称関数なので、2倍計算で楽になる:</p>
+    \[
+    E[X^2] = \int_{-1}^1 x^2 f(x)\,dx = 2 \int_0^1 x^2 (-x + 1)\,dx
+    \]
+    <p>(対称性: \(\int_{-1}^0 x^2(x+1)dx = \int_0^1 x^2(-x+1)dx\))</p>
+
+    <p>展開して積分:</p>
+    \[
+    \int_0^1 x^2(-x + 1)\,dx = \int_0^1 (-x^3 + x^2)\,dx = \left[-\frac{x^4}{4} + \frac{x^3}{3}\right]_0^1 = -\frac{1}{4} + \frac{1}{3}
+    \]
+
+    <p>通分: \(-3/12 + 4/12 = 1/12\)。2倍して</p>
+    \[
+    E[X^2] = 2 \cdot \frac{1}{12} = \frac{1}{6}
+    \]
+
+    <p><strong>ステップ3: 分散</strong></p>
+    \[
+    \mathrm{Var}(X) = E[X^2] - (E[X])^2 = \frac{1}{6} - 0 = \boxed{\frac{1}{6}}
+    \]
+
+    <div class="caution">
+      <strong>対称分布の利用</strong>: 対称な分布では \(E[X] =\) 対称中心、\(E[X^{奇数}] = 0\)、\(E[X^{偶数}]\) は半分の領域での積分の2倍で計算。これでだいぶ計算が楽になる。
+    </div>
+  </details>
+
+  <h3>2023 大問1 (e) — 三角分布の特性関数</h3>
+  <div class="problem">確率変数 \(X\) の特性関数 \(\phi_X(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 区分関数なので区間ごとに積分。各区間で <strong>部分積分</strong> を使う。最後に整理する。</p>
+
+    <p><strong>ステップ1: 定義に代入して2つの積分に分ける</strong></p>
+    \[
+    \phi_X(s) = \int_{-1}^0 e^{isx}(x + 1)\,dx + \int_0^1 e^{isx}(-x + 1)\,dx
+    \]
+
+    <p><strong>ステップ2: 第1項を部分積分</strong></p>
+    <p>\(u = x + 1\), \(dv = e^{isx}\,dx\) と置く: \(du = dx\), \(v = e^{isx}/(is)\)。</p>
+    \[
+    I_1 = \int_{-1}^0 e^{isx}(x+1)\,dx = \left[(x+1)\frac{e^{isx}}{is}\right]_{-1}^0 - \int_{-1}^0 \frac{e^{isx}}{is}\,dx
+    \]
+    <p>第1項の \([\cdots]_{-1}^0\) の計算: \(x = 0\) で \((0+1) \cdot 1/(is) = 1/(is)\)、\(x = -1\) で \((-1+1) \cdot e^{-is}/(is) = 0\)。差は \(1/(is)\)。</p>
+    <p>第2項: \(\int_{-1}^0 e^{isx}/(is)\,dx = (1/(is)) \cdot [e^{isx}/(is)]_{-1}^0 = (1 - e^{-is})/(is)^2\)。</p>
+    \[
+    I_1 = \frac{1}{is} - \frac{1 - e^{-is}}{(is)^2} = \frac{1}{is} - \frac{1 - e^{-is}}{-s^2} = \frac{1}{is} + \frac{1 - e^{-is}}{s^2}
+    \]
+
+    <p><strong>ステップ3: 第2項を部分積分</strong></p>
+    <p>\(u = -x + 1\), \(dv = e^{isx}\,dx\)。同様に展開すると:</p>
+    \[
+    I_2 = \int_0^1 e^{isx}(-x+1)\,dx = -\frac{1}{is} + \frac{1 - e^{is}}{s^2}
+    \]
+    <p>(計算は同様、(-1) の符号に注意)</p>
+
+    <p><strong>ステップ4: 足してまとめる</strong></p>
+    \[
+    \phi_X(s) = I_1 + I_2 = \left(\frac{1}{is} - \frac{1}{is}\right) + \frac{(1 - e^{-is}) + (1 - e^{is})}{s^2}
+    \]
+    \[
+    = \frac{2 - e^{is} - e^{-is}}{s^2}
+    \]
+    <p>Euler の公式 \(e^{is} + e^{-is} = 2\cos s\) を使う:</p>
+    \[
+    \phi_X(s) = \frac{2 - 2\cos s}{s^2}
+    \]
+
+    <p><strong>ステップ5: より見やすい形に整理</strong></p>
+    <p>半角の公式 \(1 - \cos s = 2\sin^2(s/2)\) を使うと:</p>
+    \[
+    \phi_X(s) = \frac{2 \cdot 2\sin^2(s/2)}{s^2} = \frac{4\sin^2(s/2)}{s^2} = \left(\frac{2\sin(s/2)}{s}\right)^2 = \left(\frac{\sin(s/2)}{s/2}\right)^2
+    \]
+
+    <p><strong>別解 (簡単): Session 3 の独立和を使う</strong></p>
+    <p>(f) で出てくる \(Y = U_1 + U_2\) (独立な \(U \sim U(-1, 1)\) の和) の密度関数が、ちょうどこの三角分布になる。すると独立性から \(\phi_Y(s) = \phi_U(s)^2 = (\sin s / s)^2\)。</p>
+    <p>ただし、(f) で扱う三角分布は \([-2, 2]\) 上、本問題は \([-1, 1]\) 上で <strong>スケールが半分</strong>。スケール調整すると同じ式に。</p>
+  </details>
+
+  <h3>2025 大問1 (c) — 指数型の分散</h3>
+  <div class="problem">
+    密度関数 \(f(x) = \beta e^{-\alpha x}\) (\(x > 0\)、\(\alpha, \beta > 0\)) について、\(\beta\) を \(\alpha\) で表し、確率変数 \(X\) の分散を \(\alpha\) で表せ。
+  </div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 正規化条件から \(\beta\) を決める</strong></p>
+    \[
+    \int_0^\infty \beta e^{-\alpha x}\,dx = \beta \left[-\frac{1}{\alpha} e^{-\alpha x}\right]_0^\infty = \beta \left(0 - \left(-\frac{1}{\alpha}\right)\right) = \frac{\beta}{\alpha}
+    \]
+    <p>(\(x \to \infty\) で \(e^{-\alpha x} \to 0\)、\(x = 0\) で \(e^0 = 1\))</p>
+    <p>これが 1 に等しい:</p>
+    \[
+    \frac{\beta}{\alpha} = 1 \Rightarrow \boxed{\beta = \alpha}
+    \]
+    <p>つまり密度は \(f(x) = \alpha e^{-\alpha x}\) — これは <strong>指数分布</strong> \(\mathrm{Exp}(\alpha)\) の形。</p>
+
+    <p><strong>ステップ2: 平均 \(E[X]\) を部分積分で求める</strong></p>
+    \[
+    E[X] = \int_0^\infty x \cdot \alpha e^{-\alpha x}\,dx
+    \]
+    <p>\(u = x\), \(dv = \alpha e^{-\alpha x}\,dx\) と置く: \(du = dx\), \(v = -e^{-\alpha x}\)。</p>
+    \[
+    E[X] = \left[-x e^{-\alpha x}\right]_0^\infty + \int_0^\infty e^{-\alpha x}\,dx
+    \]
+    <p>第1項: \(x \to \infty\) で \(x e^{-\alpha x} \to 0\) (指数が多項式に勝つ)、\(x = 0\) で 0。差は 0。</p>
+    <p>第2項: \([-e^{-\alpha x}/\alpha]_0^\infty = 1/\alpha\)。</p>
+    \[
+    E[X] = 0 + \frac{1}{\alpha} = \frac{1}{\alpha}
+    \]
+
+    <p><strong>ステップ3: \(E[X^2]\) をもう一度部分積分</strong></p>
+    \[
+    E[X^2] = \int_0^\infty x^2 \cdot \alpha e^{-\alpha x}\,dx
+    \]
+    <p>\(u = x^2\), \(dv = \alpha e^{-\alpha x}\,dx\): \(du = 2x\,dx\), \(v = -e^{-\alpha x}\)。</p>
+    \[
+    E[X^2] = \left[-x^2 e^{-\alpha x}\right]_0^\infty + \int_0^\infty 2x e^{-\alpha x}\,dx
+    \]
+    <p>第1項は同じく 0。第2項は ステップ2 の \(E[X]\) の積分を 2 倍して \(1/\alpha\) で割ったもの:</p>
+    \[
+    \int_0^\infty 2x e^{-\alpha x}\,dx = \frac{2}{\alpha} \cdot \int_0^\infty \alpha x e^{-\alpha x}\,dx = \frac{2}{\alpha} \cdot E[X] = \frac{2}{\alpha} \cdot \frac{1}{\alpha} = \frac{2}{\alpha^2}
+    \]
+    <p>よって \(E[X^2] = 2/\alpha^2\)。</p>
+
+    <p><strong>ステップ4: 分散</strong></p>
+    \[
+    \mathrm{Var}(X) = E[X^2] - (E[X])^2 = \frac{2}{\alpha^2} - \frac{1}{\alpha^2} = \boxed{\frac{1}{\alpha^2}}
+    \]
+
+    <div class="caution">
+      <strong>指数分布の (平均, 分散) は覚えると便利</strong>:
+      <ul>
+        <li>rate パラメータ \(\alpha\) (密度 \(\alpha e^{-\alpha x}\)) → 平均 \(1/\alpha\)、分散 \(1/\alpha^2\)</li>
+        <li>平均パラメータ \(\lambda = 1/\alpha\) (密度 \((1/\lambda) e^{-x/\lambda}\)) → 平均 \(\lambda\)、分散 \(\lambda^2\)</li>
+      </ul>
+    </div>
+  </details>
+
+  <h3>2025 大問1 (d) — 指数型の特性関数</h3>
+  <div class="problem">確率変数 \(X\) の特性関数 \(\phi_X(s)\) を \(\alpha\) で表せ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 定義に代入</strong></p>
+    <p>(c) で求めた \(\beta = \alpha\) を使う:</p>
+    \[
+    \phi_X(s) = \int_0^\infty e^{isx} \cdot \alpha e^{-\alpha x}\,dx
+    \]
+
+    <p><strong>ステップ2: 指数を一つにまとめる</strong></p>
+    \[
+    \phi_X(s) = \alpha \int_0^\infty e^{(is - \alpha)x}\,dx
+    \]
+    <p>(指数の積は指数の和: \(e^{isx} \cdot e^{-\alpha x} = e^{(is - \alpha)x}\))</p>
+
+    <p><strong>ステップ3: 指数関数の積分</strong></p>
+    \[
+    \int_0^\infty e^{(is - \alpha)x}\,dx = \left[\frac{e^{(is - \alpha)x}}{is - \alpha}\right]_0^\infty
+    \]
+    <p>ここで <strong>収束を確認</strong>: \(x \to \infty\) で \(e^{(is - \alpha)x}\) の絶対値は \(e^{-\alpha x} \to 0\) (実部 \(-\alpha < 0\))。よって上端は 0。\(x = 0\) で \(e^0 = 1\)。</p>
+    \[
+    \int_0^\infty e^{(is - \alpha)x}\,dx = \frac{0 - 1}{is - \alpha} = \frac{-1}{is - \alpha} = \frac{1}{\alpha - is}
+    \]
+
+    <p><strong>ステップ4: \(\alpha\) を掛けて整理</strong></p>
+    \[
+    \phi_X(s) = \alpha \cdot \frac{1}{\alpha - is} = \frac{\alpha}{\alpha - is}
+    \]
+    <p>分子分母を \(\alpha\) で割ると別表現:</p>
+    \[
+    \phi_X(s) = \frac{1}{1 - is/\alpha}
+    \]
+    <p>どちらでも正解。</p>
+
+    <div class="caution">
+      <strong>指数関数の積分で実部 \(-\alpha < 0\) を確認する</strong>のは収束の根拠。これを書かないと厳密性に欠ける。
+    </div>
+  </details>
+
+  <h3>2025 大問1 (e) — 変数変換 \(Y = \log(1/U)\)</h3>
+  <div class="problem">\(U \sim U(0, 1)\) について \(Y = \log(1/U)\) の特性関数 \(\phi_Y(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(Y\) の密度関数を求めずに、<strong>定義通り直接計算</strong>する。\(Y = g(U)\) なら \(\phi_Y(s) = E[e^{is\,g(U)}] = \int e^{is\,g(u)} f_U(u)\,du\)。</p>
+
+    <p><strong>ステップ1: \(Y = \log(1/U) = -\log U\)</strong></p>
+    \[
+    \phi_Y(s) = E[e^{isY}] = E[e^{-is\,\log U}]
+    \]
+
+    <p><strong>ステップ2: 指数と対数の関係を使う</strong></p>
+    <p>\(e^{a \log b} = b^a\) (一般に \(a\) が実数でなくても複素数でも成り立つ):</p>
+    \[
+    e^{-is\,\log U} = U^{-is}
+    \]
+    <p>よって:</p>
+    \[
+    \phi_Y(s) = E[U^{-is}]
+    \]
+
+    <p><strong>ステップ3: 期待値を積分で書く</strong></p>
+    <p>\(U \sim U(0, 1)\) なので密度は \(f_U(u) = 1\) (\(0 < u \leq 1\)):</p>
+    \[
+    \phi_Y(s) = \int_0^1 u^{-is} \cdot 1\,du = \int_0^1 u^{-is}\,du
+    \]
+
+    <p><strong>ステップ4: 冪関数の積分</strong></p>
+    \[
+    \int u^a\,du = \frac{u^{a+1}}{a+1} \quad (a \neq -1)
+    \]
+    <p>今回 \(a = -is\) なので \(a + 1 = 1 - is \neq 0\)。よって:</p>
+    \[
+    \phi_Y(s) = \left[\frac{u^{1-is}}{1 - is}\right]_0^1 = \frac{1 - 0}{1 - is} = \frac{1}{1 - is}
+    \]
+    <p>(\(u = 0\) で \(u^{1-is} = 0\)、\(u = 1\) で \(u^{1-is} = 1\))</p>
+
+    <p><strong>ステップ5: 答えの解釈</strong></p>
+    <p>これは <strong>\(\alpha = 1\) の指数分布 \(\mathrm{Exp}(1)\) の特性関数</strong>と同じ形 ((d) で \(\alpha = 1\) の場合)。</p>
+    <p>特性関数の1対1対応 (Session 1 のご利益その2) から、<strong>\(Y \sim \mathrm{Exp}(1)\)</strong> と結論できる。</p>
+
+    <div class="banner">
+      <strong>豆知識</strong>: 一様乱数から指数分布の乱数を作る古典的なテクニックを「逆関数法」と呼ぶ。\(Y = -\log U\) は乱数生成プログラムでよく使われる変換。
+    </div>
+  </details>
+
+  <div class="banner">
+    過去問の (c)(d)(e) は <strong>毎年「正規化 → 分散 → 特性関数」の3ステップ</strong>。手順を体に染み込ませれば、密度関数の形が変わっても対応できる。
+  </div>
+</section>
+
+<!-- ============ セルフチェック ============ -->
+<section>
+  <h2>セルフチェック</h2>
+
+  <ol>
+    <li>未知パラメータを含む密度関数があるとき、どうやって値を決める?
+      <div class="example">→ \(\int f(x) dx = 1\) を解く</div>
+    </li>
+    <li>分散の計算で楽な公式は?
+      <div class="example">→ \(\mathrm{Var}(X) = E[X^2] - (E[X])^2\)。\(E[X]\) と \(E[X^2]\) を別々に積分してから差を取る</div>
+    </li>
+    <li>区分関数の積分はどう処理する?
+      <div class="example">→ 区間ごとに別々の積分を立てて足す</div>
+    </li>
+    <li>\(\int x^n e^{ax} dx\) はどう計算する?
+      <div class="example">→ 部分積分。多項式側を微分、指数側を積分</div>
+    </li>
+    <li>線形変換 \(Y = aX + b\) の特性関数は?
+      <div class="example">→ \(\phi_Y(s) = e^{ibs} \phi_X(as)\)。定義から3行で導出</div>
+    </li>
+    <li>非線形変換 \(Y = g(X)\) の特性関数は?
+      <div class="example">→ 定義通り \(\int e^{is g(x)} f_X(x) dx\) を計算</div>
+    </li>
+    <li>指数分布の (平均, 分散, 特性関数) は?
+      <div class="example">→ 平均 \(1/\alpha\)、分散 \(1/\alpha^2\)、特性関数 \(\alpha/(\alpha - is)\)</div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>次のセッション</h2>
+  <p><strong>Session 3: 独立性が特性関数を「積」に変える威力</strong></p>
+  <p>独立な確率変数の和 \(X + Y\) や差 \(X - Y\) の特性関数は、なぜ <strong>掛け算</strong> で済むのか? 一様分布の和や正規分布の和を実際に計算して、Session 2 で見た三角分布が \(U_1 + U_2\) として自然に出てくることも確認する。</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - 2023年度 第1回 理解度確認 (問題と解答)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 0.2em;
+}
+h3 {
+  font-size: 1.05em;
+  margin-top: 1.2em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.ref {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.9em;
+}
+.setup {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+.problem {
+  background: #f5f5f5;
+  border-left: 4px solid #424242;
+  padding: 0.6em 1em;
+  margin: 0.6em 0;
+  border-radius: 4px;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.6em 0 1.5em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  font-size: 0.95em;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  font-size: 0.95em;
+}
+a { color: #1565c0; text-decoration: none; border-bottom: 1px dotted #1565c0; }
+a:hover { color: #0d47a1; border-bottom-style: solid; background: #e3f2fd; }
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>2023年度 確率・統計 第1回 理解度確認</h1>
+<p>電気・情報生命工学科 (担当: 村田) / 試験日: 2023年5月30日</p>
+
+<!-- ============ 参考 ============ -->
+<section>
+  <h2>参考 (試験で配布される公式)</h2>
+  <div class="ref">
+    <ul>
+      <li>一様分布 \(U(a, b)\) の密度: \(f(x) = 1/(b-a)\) (\(a \leq x \leq b\))</li>
+      <li>正規分布 \(N(\mu, \sigma^2)\) の密度: \(f(x) = \dfrac{1}{\sqrt{2\pi\sigma^2}} e^{-(x-\mu)^2/(2\sigma^2)}\)</li>
+      <li>共分散: \(\mathrm{Cov}(X, Y) = E[(X - E[X])(Y - E[Y])] = E[XY] - E[X]E[Y]\)</li>
+      <li>特性関数: \(\phi_X(s) = E[e^{isX}]\) (\(i\) は虚数単位)
+        \[ \phi_X(s) = \int e^{isx} f(x)\,dx \quad (連続), \quad \phi_X(s) = \sum_x e^{isx} P(x) \quad (離散) \]
+      </li>
+      <li>Taylor 展開: \(e^x = 1 + x + x^2/2! + x^3/3! + \cdots\)</li>
+      <li>極限: \(\lim_{n\to\infty} \left(1 + \dfrac{r(x) + s_n(x)}{n}\right)^n = e^{r(x)}\) (\(s_n \to 0\))</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 大問1 ============ -->
+<section>
+  <h2>大問1: 確率変数と中心極限定理</h2>
+
+  <div class="setup">
+    確率変数 \(U\) は区間 \((-1, 1)\) 上の一様分布、確率変数 \(N\) は平均 0, 分散 1 の正規分布に従う。
+    また確率変数 \(X\) の確率密度関数は
+    \[
+    f(x) = \begin{cases}
+    0 & (x < -\alpha) \\
+    x + \alpha & (-\alpha \leq x < 0) \\
+    -x + \alpha & (0 \leq x \leq \alpha) \\
+    0 & (\alpha < x)
+    \end{cases}
+    \]
+    で表されるとする。
+  </div>
+
+  <h3 id="p1-a">(a) \(\phi^U(s) = E[e^{isU}]\) を求めよ</h3>
+  <div class="problem">確率変数 \(U\) の特性関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 特性関数の定義 \(\phi(s) = \int e^{isx} f(x)\,dx\) に密度関数を代入し、指数関数の積分を計算する。</p>
+
+    <p><strong>ステップ1: 密度関数を確認</strong></p>
+    <p>区間 \((-1, 1)\) の長さは 2 なので、密度は</p>
+    \[
+    f(u) = \frac{1}{2} \quad (-1 \leq u \leq 1)
+    \]
+
+    <p><strong>ステップ2: 定義に代入</strong></p>
+    \[
+    \phi^U(s) = \int_{-1}^1 e^{isu} \cdot \frac{1}{2}\,du = \frac{1}{2}\int_{-1}^1 e^{isu}\,du
+    \]
+
+    <p><strong>ステップ3: 指数関数の積分</strong></p>
+    <p>\(\int e^{isu}\,du = e^{isu}/(is)\) (微分すると \(e^{isu}\) に戻ることを確認):</p>
+    \[
+    \phi^U(s) = \frac{1}{2} \cdot \left[\frac{e^{isu}}{is}\right]_{-1}^1 = \frac{e^{is} - e^{-is}}{2is}
+    \]
+
+    <p><strong>ステップ4: Euler の公式で sin に変換</strong></p>
+    <p>\(e^{i\theta} = \cos\theta + i\sin\theta\) の差から \(e^{is} - e^{-is} = 2i\sin s\):</p>
+    \[
+    \phi^U(s) = \frac{2i \sin s}{2is} = \boxed{\frac{\sin s}{s}}
+    \]
+
+    <p><strong>確認</strong>: 原点対称な分布の特性関数は実数値関数になる。\(\sin s / s\) は実数値なので OK。</p>
+  </details>
+
+  <h3 id="p1-b">(b) \(\phi^N(s) = E[e^{isN}]\) を求めよ</h3>
+  <div class="problem">確率変数 \(N\) の特性関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 指数 \(isx - x^2/2\) を平方完成して、ガウス積分に帰着させる。<a href="session1-特性関数.html">Session 1</a> で詳しい導出。</p>
+
+    <p><strong>ステップ1: 密度を確認して定義に代入</strong></p>
+    <p>\(f(x) = (1/\sqrt{2\pi}) e^{-x^2/2}\) なので:</p>
+    \[
+    \phi^N(s) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty e^{isx} \cdot e^{-x^2/2}\,dx = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty e^{isx - x^2/2}\,dx
+    \]
+    <p>(指数関数の積は指数の和: \(e^A \cdot e^B = e^{A+B}\))</p>
+
+    <p><strong>ステップ2: 指数の中を平方完成</strong></p>
+    <p>これがこの問題の核心。\(-1/2\) を括り出して \((x - 何か)^2\) の形に整える:</p>
+    \[
+    isx - \frac{x^2}{2} = -\frac{1}{2}(x^2 - 2isx)
+    \]
+    <p>\(x^2 - 2isx\) の平方完成 (完全平方には \((is)^2 = -s^2\) を補う):</p>
+    \[
+    x^2 - 2isx = (x - is)^2 - (is)^2 = (x - is)^2 + s^2
+    \]
+    <p>戻すと:</p>
+    \[
+    isx - \frac{x^2}{2} = -\frac{(x - is)^2}{2} - \frac{s^2}{2}
+    \]
+
+    <p><strong>ステップ3: \(e^{-s^2/2}\) を外に出す</strong></p>
+    \[
+    \phi^N(s) = e^{-s^2/2} \cdot \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-(x - is)^2/2}\,dx
+    \]
+
+    <p><strong>ステップ4: 残った積分は 1</strong></p>
+    <p>これは「中心 \(is\) 分散 1 の正規分布」の密度関数の全領域積分。中心が複素数だが、複素積分の理論から全積分は 1:</p>
+    \[
+    \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-(x-is)^2/2}\,dx = 1
+    \]
+
+    <p><strong>ステップ5: まとめ</strong></p>
+    \[
+    \boxed{\phi^N(s) = e^{-s^2/2}}
+    \]
+
+    <div class="banner">
+      <strong>これが CLT のゴール</strong>: 後の <a href="#p1-j">(j)</a> で \(T_n\) の特性関数の極限がこの \(e^{-s^2/2}\) になることを示し、\(T_n \to N(0, 1)\) を結論する。
+    </div>
+  </details>
+
+  <h3 id="p1-c">(c) 関数 \(f\) が確率密度関数となるように \(\alpha\) を定めよ</h3>
+  <div class="problem">三角分布の正規化定数 \(\alpha\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(\int f(x)\,dx = 1\) を解く。図形的にも積分でも計算できる。</p>
+
+    <p><strong>方法1: 図形的に</strong></p>
+    <p>\(f(x)\) のグラフを描くと、\(x = -\alpha\) から始まり \(x = 0\) で最大値 \(\alpha\)、\(x = \alpha\) で 0 に戻る <strong>二等辺三角形</strong>。</p>
+    <ul>
+      <li>底辺: \(2\alpha\) (\(-\alpha\) から \(\alpha\) まで)</li>
+      <li>高さ: \(\alpha\) (\(f(0) = 0 + \alpha = \alpha\))</li>
+    </ul>
+    <p>三角形の面積 = (底辺 × 高さ) / 2 = \(2\alpha \cdot \alpha / 2 = \alpha^2\)。</p>
+
+    <p><strong>方法2: 積分で計算</strong></p>
+    <p>区間ごとに分けて足す:</p>
+    \[
+    \int_{-\alpha}^0 (x + \alpha)\,dx = \left[\frac{x^2}{2} + \alpha x\right]_{-\alpha}^0 = 0 - \left(\frac{\alpha^2}{2} - \alpha^2\right) = \frac{\alpha^2}{2}
+    \]
+    \[
+    \int_0^\alpha (-x + \alpha)\,dx = \left[-\frac{x^2}{2} + \alpha x\right]_0^\alpha = -\frac{\alpha^2}{2} + \alpha^2 = \frac{\alpha^2}{2}
+    \]
+    <p>合計: \(\alpha^2/2 + \alpha^2/2 = \alpha^2\) (方法1と一致)</p>
+
+    <p><strong>ステップ3: 正規化の条件</strong></p>
+    \[
+    \alpha^2 = 1 \Rightarrow \boxed{\alpha = 1}
+    \]
+    <p>(\(\alpha > 0\) の制約から正の解を選ぶ)</p>
+  </details>
+
+  <h3 id="p1-d">(d) 確率変数 \(X\) の分散を求めよ</h3>
+  <div class="problem">三角分布の分散を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(\mathrm{Var}(X) = E[X^2] - (E[X])^2\) を使う。対称性から \(E[X] = 0\) なので \(\mathrm{Var}(X) = E[X^2]\) だけ計算すれば OK。</p>
+
+    <p><strong>ステップ1: \(E[X] = 0\) (対称性)</strong></p>
+    <p>密度関数 \(f(x)\) は \(x = 0\) について左右対称 (\(f(x) = f(-x)\))。対称分布の平均は対称中心 = 0。</p>
+
+    <p><strong>ステップ2: \(E[X^2]\) を対称性で 2 倍計算</strong></p>
+    <p>\(x^2 f(x)\) も対称関数なので、\([0, 1]\) での積分の 2 倍:</p>
+    \[
+    E[X^2] = \int_{-1}^1 x^2 f(x)\,dx = 2\int_0^1 x^2 (-x + 1)\,dx
+    \]
+
+    <p><strong>ステップ3: 積分計算</strong></p>
+    \[
+    \int_0^1 x^2 (-x + 1)\,dx = \int_0^1 (-x^3 + x^2)\,dx = \left[-\frac{x^4}{4} + \frac{x^3}{3}\right]_0^1 = -\frac{1}{4} + \frac{1}{3}
+    \]
+    <p>通分: \(-3/12 + 4/12 = 1/12\)。2 倍:</p>
+    \[
+    E[X^2] = 2 \cdot \frac{1}{12} = \frac{1}{6}
+    \]
+
+    <p><strong>ステップ4: 分散</strong></p>
+    \[
+    \boxed{\mathrm{Var}(X) = E[X^2] - 0^2 = \frac{1}{6}}
+    \]
+  </details>
+
+  <h3 id="p1-e">(e) \(\phi^X(s) = E[e^{isX}]\) を求めよ</h3>
+  <div class="problem">三角分布の特性関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 区分関数なので区間ごとに分けて部分積分。最後に Euler 公式で \(\cos\) に整理する。</p>
+
+    <p><strong>ステップ1: 定義に代入して2つの積分に分ける</strong></p>
+    \[
+    \phi^X(s) = \int_{-1}^0 e^{isx}(x + 1)\,dx + \int_0^1 e^{isx}(-x + 1)\,dx
+    \]
+
+    <p><strong>ステップ2: 第1項を部分積分</strong></p>
+    <p>\(u = x + 1\), \(dv = e^{isx}\,dx\) と置く: \(du = dx\), \(v = e^{isx}/(is)\):</p>
+    \[
+    I_1 = \left[(x+1)\frac{e^{isx}}{is}\right]_{-1}^0 - \int_{-1}^0 \frac{e^{isx}}{is}\,dx
+    \]
+    <p>第1項: \(x=0\) で \(1/(is)\)、\(x=-1\) で \(0\) (\((x+1) = 0\))。差は \(1/(is)\)。</p>
+    <p>第2項: \(\int_{-1}^0 e^{isx}/(is)\,dx = (1/(is))\,[e^{isx}/(is)]_{-1}^0 = (1 - e^{-is})/(is)^2 = -(1 - e^{-is})/s^2\)</p>
+    \[
+    I_1 = \frac{1}{is} + \frac{1 - e^{-is}}{s^2}
+    \]
+
+    <p><strong>ステップ3: 第2項を部分積分</strong></p>
+    <p>\(u = -x + 1\) (\(du = -dx\)) として同様に展開:</p>
+    \[
+    I_2 = -\frac{1}{is} + \frac{1 - e^{is}}{s^2}
+    \]
+
+    <p><strong>ステップ4: 足してまとめる</strong></p>
+    \[
+    \phi^X(s) = I_1 + I_2 = \frac{(1 - e^{-is}) + (1 - e^{is})}{s^2} = \frac{2 - e^{is} - e^{-is}}{s^2}
+    \]
+    <p>Euler の公式 \(e^{is} + e^{-is} = 2\cos s\):</p>
+    \[
+    \boxed{\phi^X(s) = \frac{2 - 2\cos s}{s^2} = \frac{2(1 - \cos s)}{s^2}}
+    \]
+
+    <p>半角公式 \(1 - \cos s = 2\sin^2(s/2)\) で書き直すと \(\phi^X(s) = \left(\dfrac{\sin(s/2)}{s/2}\right)^2\)。</p>
+
+    <div class="banner">
+      <strong>確認</strong>: Taylor 展開して 2 次の係数を取ると \(-1/12 = -E[X^2]/2\)、\(E[X^2] = 1/6\)。<a href="#p1-d">(d)</a> と一致 ✓
+    </div>
+  </details>
+
+  <h3 id="p1-f">(f) \(Y = U_1 + U_2\) の分散を求めよ</h3>
+  <div class="problem">独立な \(U_1, U_2 \sim U(-1,1)\)、\(Y = U_1 + U_2\)。分散を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: \(U(-1, 1)\) の分散</strong></p>
+    <p>一様分布 \(U(a, b)\) の分散は \((b - a)^2 / 12\):</p>
+    \[
+    \mathrm{Var}(U) = \frac{(1 - (-1))^2}{12} = \frac{4}{12} = \frac{1}{3}
+    \]
+
+    <p><strong>ステップ2: 分散の加法性 (独立和)</strong></p>
+    <p>一般に \(\mathrm{Var}(U_1 + U_2) = \mathrm{Var}(U_1) + 2\,\mathrm{Cov}(U_1, U_2) + \mathrm{Var}(U_2)\)。独立 \(\Rightarrow\) Cov = 0:</p>
+    \[
+    \boxed{\mathrm{Var}(Y) = \mathrm{Var}(U_1) + \mathrm{Var}(U_2) = \frac{1}{3} + \frac{1}{3} = \frac{2}{3}}
+    \]
+  </details>
+
+  <h3 id="p1-g">(g) \(\phi^Y(s)\) を求めよ</h3>
+  <div class="problem">\(Y = U_1 + U_2\) の特性関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 独立和 ⇒ 特性関数は積</strong> (詳しくは <a href="session3-独立性と積.html">Session 3</a>)</p>
+    \[
+    \phi^Y(s) = E[e^{isY}] = E[e^{is(U_1 + U_2)}] = E[e^{isU_1} \cdot e^{isU_2}] \overset{\text{独立}}{=} \phi^U(s) \cdot \phi^U(s)
+    \]
+
+    <p><strong>ステップ2: <a href="#p1-a">(a)</a> の結果を代入</strong></p>
+    \[
+    \boxed{\phi^Y(s) = \phi^U(s)^2 = \left(\frac{\sin s}{s}\right)^2 = \frac{\sin^2 s}{s^2}}
+    \]
+  </details>
+
+  <h3 id="p1-h">(h) \(Y\) の確率密度関数を求めよ</h3>
+  <div class="problem">\(Y = U_1 + U_2\) の密度関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 畳み込み積分で計算するか、図形的に三角分布になることから求める。</p>
+
+    <p><strong>ステップ1: 値域の確認</strong></p>
+    <p>\(U_1, U_2 \in [-1, 1]\) なので \(Y = U_1 + U_2 \in [-2, 2]\)。</p>
+
+    <p><strong>ステップ2: 畳み込みの図形的考察</strong></p>
+    <p>\(f_Y(z) = \int f_U(x) f_U(z - x)\,dx\) は、2 つの長方形の重なり面積に比例。\(z = 0\) で重なり最大、\(z = \pm 2\) で 0 になる二等辺三角形。</p>
+
+    <p><strong>ステップ3: 正規化から高さを決める</strong></p>
+    <p>三角形の底辺 \(4\)、高さ \(h\) として面積 = \(4h/2 = 1 \Rightarrow h = 1/2\)。頂点 \((0, 1/2)\)、両端 \((\pm 2, 0)\)。</p>
+
+    <p><strong>ステップ4: 区分関数で書く</strong></p>
+    \[
+    f_Y(z) = \begin{cases}
+    (2 + z)/4 & (-2 \leq z < 0) \\
+    (2 - z)/4 & (0 \leq z \leq 2) \\
+    0 & (\text{それ以外})
+    \end{cases}
+    \]
+
+    <p>絶対値でまとめると:</p>
+    \[
+    \boxed{f_Y(z) = \frac{2 - |z|}{4} \quad (|z| \leq 2)}
+    \]
+
+    <p>(確認: \(f_Y(0) = 1/2\), \(f_Y(\pm 2) = 0\) ✓)</p>
+  </details>
+
+  <h3 id="p1-i">(i) \(T_n = (Y_1 + \cdots + Y_n)/\sqrt{n}\) の特性関数 \(\phi^{T_n}(s)\) を求めよ</h3>
+  <div class="problem">独立な \(Y_1, \ldots, Y_n\) (\(Y \sim\) 三角分布) について \(T_n\) の特性関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(T_n\) を「n 個の独立な変数 \(Y_k/\sqrt{n}\) の和」と見て、独立和の積公式を使う (詳しくは <a href="session4-CLT.html">Session 4</a>)。</p>
+
+    <p><strong>ステップ1: \(T_n\) を 1/√n 倍された変数の和として書き直す</strong></p>
+    \[
+    T_n = \frac{Y_1 + Y_2 + \cdots + Y_n}{\sqrt{n}} = \frac{Y_1}{\sqrt{n}} + \frac{Y_2}{\sqrt{n}} + \cdots + \frac{Y_n}{\sqrt{n}}
+    \]
+
+    <p><strong>ステップ2: 独立同分布の特性関数の積</strong></p>
+    \[
+    \phi^{T_n}(s) = E[e^{isT_n}] = E\!\left[\prod_{k=1}^n e^{i(s/\sqrt{n}) Y_k}\right] \overset{\text{独立}}{=} \prod_{k=1}^n \phi^{Y_k}(s/\sqrt{n})
+    \]
+    <p>各 \(Y_k\) は同分布なので:</p>
+    \[
+    \phi^{T_n}(s) = \phi^Y(s/\sqrt{n})^n
+    \]
+
+    <p><strong>ステップ3: <a href="#p1-g">(g)</a> の結果を代入</strong></p>
+    \[
+    \phi^Y(s/\sqrt{n}) = \left(\frac{\sin(s/\sqrt{n})}{s/\sqrt{n}}\right)^2
+    \]
+    \[
+    \boxed{\phi^{T_n}(s) = \left(\frac{\sin(s/\sqrt{n})}{s/\sqrt{n}}\right)^{2n}}
+    \]
+  </details>
+
+  <h3 id="p1-j">(j) \(\lim_{n\to\infty} \phi^{T_n}(s)\) を求めよ</h3>
+  <div class="problem">\(\phi^{T_n}(s)\) の \(n \to \infty\) 極限を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(\sin x / x\) を Taylor 展開して 2 次まで取り、n 乗の極限公式 \(\lim(1 + a/n)^n = e^a\) を適用。</p>
+
+    <p><strong>ステップ1: \(\sin x / x\) の Taylor 展開</strong></p>
+    \[
+    \sin x = x - \frac{x^3}{6} + O(x^5) \Rightarrow \frac{\sin x}{x} = 1 - \frac{x^2}{6} + O(x^4)
+    \]
+
+    <p><strong>ステップ2: \(x = s/\sqrt{n}\) を代入</strong></p>
+    \[
+    \frac{\sin(s/\sqrt{n})}{s/\sqrt{n}} = 1 - \frac{(s/\sqrt{n})^2}{6} + O(1/n^2) = 1 - \frac{s^2}{6n} + O(1/n^2)
+    \]
+
+    <p><strong>ステップ3: 2 乗する (\(\phi^Y\) のため)</strong></p>
+    <p>\((1 + a)^2 = 1 + 2a + a^2\) で \(a = -s^2/(6n) + O(1/n^2)\)、\(a^2 = O(1/n^2)\) は余り項に吸収:</p>
+    \[
+    \phi^Y(s/\sqrt{n}) = 1 - \frac{2s^2}{6n} + O(1/n^2) = 1 - \frac{s^2}{3n} + O(1/n^2)
+    \]
+
+    <p><strong>ステップ4: n 乗の極限</strong></p>
+    \[
+    \phi^{T_n}(s) = \phi^Y(s/\sqrt{n})^n = \left(1 - \frac{s^2}{3n} + O(1/n^2)\right)^n
+    \]
+    <p>公式 \(\lim_n (1 + a/n + r_n/n)^n = e^a\) で \(a = -s^2/3\):</p>
+    \[
+    \boxed{\lim_{n\to\infty} \phi^{T_n}(s) = e^{-s^2/3}}
+    \]
+
+    <p><strong>ステップ5: 結果の解釈</strong></p>
+    <p>\(e^{-s^2/3}\) を \(N(0, \sigma^2)\) の特性関数 \(\exp(-\sigma^2 s^2/2)\) と比較: \(\sigma^2 s^2/2 = s^2/3\) より \(\sigma^2 = 2/3\)。</p>
+    <p>これは \(T_n \to N(0, 2/3)\) を意味する。<a href="#p1-f">(f)</a> で求めた \(\mathrm{Var}(Y) = 2/3\) と整合 ✓ (CLT)</p>
+  </details>
+</section>
+
+<!-- ============ 大問2 ============ -->
+<section>
+  <h2>大問2: 癌検診</h2>
+
+  <div class="setup">
+    癌検診について以下の情報が与えられている:
+    <ul>
+      <li>検査 A: 癌でない人を陽性と判断する確率 = \(P(A|K^c) = 0.2\)</li>
+      <li>検査 A: 癌の人を陰性と判断する確率 = \(P(A^c|K) = 0.15\)</li>
+      <li>検査 B 陽性の人が癌である確率 = \(P(K|B) = 0.25\)</li>
+      <li>検査 A 陽性の確率 = \(P(A) = 0.265\)、検査 B 陽性の確率 = \(P(B) = 0.36\)</li>
+      <li>癌の人で A, B 両方陽性の確率 = \(P(A \cap B|K) = 0.8\)</li>
+      <li><strong>癌でない人に対して、検査 A, B での判断結果は独立</strong> (\(K^c\) の下で A, B 独立)</li>
+    </ul>
+    <p><strong>事象記号</strong>: \(K\) = 癌、\(A\) = 検査A陽性、\(B\) = 検査B陽性</p>
+  </div>
+
+  <h3 id="p2-a">(a) この集団で癌である人の割合 \(P(K)\)</h3>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(P(K)\) は直接与えられていないが、\(P(A) = 0.265\) を \(K\) と \(K^c\) で分割して方程式を立てる (詳しくは <a href="session5-Bayes.html">Session 5</a>)。</p>
+
+    <p><strong>ステップ1: \(P(A|K)\) を余事象から</strong></p>
+    <p>「癌の人を陰性」の余事象が「癌の人を陽性」:</p>
+    \[
+    P(A|K) = 1 - P(A^c|K) = 1 - 0.15 = 0.85
+    \]
+
+    <p><strong>ステップ2: 全確率の公式</strong></p>
+    <p>\(\Omega = K + K^c\) (癌か癌でないか) と分割:</p>
+    \[
+    P(A) = P(A|K) P(K) + P(A|K^c) P(K^c)
+    \]
+    <p>\(P(K) = p\) と置く (\(P(K^c) = 1 - p\)):</p>
+    \[
+    0.265 = 0.85 p + 0.2 (1 - p)
+    \]
+
+    <p><strong>ステップ3: 方程式を解く</strong></p>
+    \[
+    0.265 = 0.85 p + 0.2 - 0.2 p = 0.65 p + 0.2
+    \]
+    \[
+    0.65 p = 0.065 \Rightarrow \boxed{P(K) = 0.1}
+    \]
+    <p>(集団の 10% が癌)</p>
+  </details>
+
+  <h3 id="p2-b">(b) \(P(B|K)\) — 検査B で癌の人を陽性と判断する確率</h3>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 既知の \(P(K|B) = 0.25\) と求めたい \(P(B|K)\) は条件の向きが逆 → Bayes で結ぶ。</p>
+
+    <p><strong>ステップ1: Bayes の定理 (基本形)</strong></p>
+    \[
+    P(K|B) = \frac{P(K) P(B|K)}{P(B)}
+    \]
+
+    <p><strong>ステップ2: \(P(B|K)\) について解く</strong></p>
+    \[
+    P(B|K) = \frac{P(K|B) \cdot P(B)}{P(K)}
+    \]
+
+    <p><strong>ステップ3: 既知の値を代入</strong></p>
+    <p>\(P(K|B) = 0.25\), \(P(B) = 0.36\), \(P(K) = 0.1\) (<a href="#p2-a">(a)</a> で求めた):</p>
+    \[
+    P(B|K) = \frac{0.25 \cdot 0.36}{0.1} = \frac{0.09}{0.1} = \boxed{0.9}
+    \]
+    <p>(癌の人の 90% が B で陽性 → 真陽性率が高い)</p>
+  </details>
+
+  <h3 id="p2-c">(c) \(P(B|K^c)\) — 検査B で癌でない人を陽性と判断する確率</h3>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(P(B) = 0.36\) を \(K\) と \(K^c\) で分割。\(P(B|K^c)\) を未知数として方程式を解く。</p>
+
+    <p><strong>ステップ1: 全確率の公式</strong></p>
+    \[
+    P(B) = P(B|K) P(K) + P(B|K^c) P(K^c)
+    \]
+
+    <p><strong>ステップ2: 既知の値を代入</strong></p>
+    <p>\(P(B|K) = 0.9\) (<a href="#p2-b">(b)</a>), \(P(K) = 0.1\), \(P(K^c) = 0.9\):</p>
+    \[
+    0.36 = 0.9 \cdot 0.1 + P(B|K^c) \cdot 0.9 = 0.09 + 0.9 P(B|K^c)
+    \]
+
+    <p><strong>ステップ3: 解く</strong></p>
+    \[
+    0.9 P(B|K^c) = 0.27 \Rightarrow \boxed{P(B|K^c) = 0.3}
+    \]
+    <p>(癌でない人でも 30% が B で陽性 → 偽陽性率)</p>
+  </details>
+
+  <h3 id="p2-d">(d) \(P(A^c \cap B^c | K)\) — 癌なのに両方陰性</h3>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 「両方陰性」は積事象。ド・モルガンで「少なくとも片方陽性」の余事象に変換 → 包除原理が使える。</p>
+
+    <p><strong>ステップ1: ド・モルガン</strong></p>
+    \[
+    A^c \cap B^c = (A \cup B)^c \Rightarrow P(A^c \cap B^c | K) = 1 - P(A \cup B | K)
+    \]
+
+    <p><strong>ステップ2: 包除原理で \(P(A \cup B | K)\)</strong></p>
+    \[
+    P(A \cup B | K) = P(A|K) + P(B|K) - P(A \cap B|K)
+    \]
+    <p>既知の値: \(P(A|K) = 0.85\) (<a href="#p2-a">(a)</a> で計算), \(P(B|K) = 0.9\) (<a href="#p2-b">(b)</a>), \(P(A \cap B|K) = 0.8\) (問題文):</p>
+    \[
+    P(A \cup B | K) = 0.85 + 0.9 - 0.8 = 0.95
+    \]
+
+    <p><strong>ステップ3: 余事象</strong></p>
+    \[
+    \boxed{P(A^c \cap B^c | K) = 1 - 0.95 = 0.05}
+    \]
+    <p>(癌でも両方の検査で見逃される確率は 5%)</p>
+  </details>
+
+  <h3 id="p2-e">(e) \(P(K | A \cap B)\) — A,B 両陽性の人が癌である確率</h3>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 条件の向きを逆転 → Bayes 一般形。分母 \(P(A \cap B)\) は全確率で展開し、\(K^c\) の下で A, B 独立 を使う。</p>
+
+    <p><strong>ステップ1: Bayes 基本形</strong></p>
+    \[
+    P(K | A \cap B) = \frac{P(K) P(A \cap B | K)}{P(A \cap B)}
+    \]
+    <p>分子: \(P(K) \cdot P(A \cap B|K) = 0.1 \cdot 0.8 = 0.08\)</p>
+
+    <p><strong>ステップ2: 分母を全確率で展開</strong></p>
+    \[
+    P(A \cap B) = P(A \cap B|K) P(K) + P(A \cap B|K^c) P(K^c)
+    \]
+
+    <p><strong>ステップ3: \(P(A \cap B|K^c)\) を条件付独立で計算</strong></p>
+    <p>問題文「癌でない人に対して、A, B での判断結果は独立」= \(K^c\) の下で A, B 条件付独立:</p>
+    \[
+    P(A \cap B | K^c) = P(A|K^c) \cdot P(B|K^c) = 0.2 \cdot 0.3 = 0.06
+    \]
+
+    <p><strong>ステップ4: 分母を計算</strong></p>
+    \[
+    P(A \cap B) = 0.8 \cdot 0.1 + 0.06 \cdot 0.9 = 0.08 + 0.054 = 0.134
+    \]
+
+    <p><strong>ステップ5: Bayes に代入</strong></p>
+    \[
+    \boxed{P(K | A \cap B) = \frac{0.08}{0.134} \approx 0.597}
+    \]
+
+    <div class="banner">
+      <strong>Bayes の威力</strong>: 事前確率 10% が、両方陽性という観測で 60% に更新される。6 倍の確率増加。
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>他の年へ</h2>
+  <p><a href="exam2024-問題と解答.html">2024年度</a> | <a href="exam2025-問題と解答.html">2025年度</a></p>
+</section>
+
+</body>
+</html>

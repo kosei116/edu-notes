@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 §6.3-6.4 スピンと角運動量の合成 — 演習ドリル</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 820px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.7em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.35em;
+  margin-top: 2.5em;
+  color: #333;
+  border-left: 6px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.1em; margin-top: 1.6em; color: #444; }
+h4 { font-size: 1.0em; margin-top: 1.2em; color: #555; }
+ol, ul { padding-left: 1.6em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+table { border-collapse: collapse; margin: 1em 0; font-size: 0.95em; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.badge {
+  display: inline-block;
+  background: #1976d2;
+  color: #fff;
+  font-size: 0.75em;
+  padding: 0.1em 0.5em;
+  border-radius: 3px;
+  margin-left: 0.3em;
+  vertical-align: middle;
+}
+.badge.hatten { background: #e53935; }
+.badge.hyojun { background: #fb8c00; }
+.badge.kiso { background: #43a047; }
+.problem {
+  background: #fafafa;
+  border: 1px dashed #999;
+  padding: 0.9em 1.2em;
+  margin: 1.2em 0;
+}
+.problem strong { color: #1565c0; }
+details.solution {
+  background: #f3f8ff;
+  border-left: 4px solid #1976d2;
+  padding: 0.6em 1.1em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+details.solution summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #1565c0;
+  padding: 0.2em 0;
+}
+details.solution[open] summary { margin-bottom: 0.5em; border-bottom: 1px dashed #90caf9; }
+.grading {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.grading h4 { margin-top: 0; color: #2e7d32; }
+.mistakes {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.mistakes h4 { margin-top: 0; color: #c62828; }
+.qwrap { margin: 2.5em 0; padding-bottom: 1em; border-bottom: 1px solid #eee; }
+.spine {
+  background: linear-gradient(90deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%);
+  border: 2px solid #f57c00;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin: 1.5em 0;
+}
+.spine h4 { margin-top: 0; color: #e65100; }
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>量子力学 §6.3-6.4 スピンと角運動量の合成 — 演習ドリル</h1>
+
+<!-- ============ 使い方 ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;">1. このドリルの使い方</h2>
+  <ol>
+    <li><strong>まず解答を隠したまま自力で解く。</strong> 各問の解答は <code>▶ 解答を開く</code> の折りたたみになっている。開く前に紙に書ききること。</li>
+    <li><strong>解いたら「採点ポイント」で自己採点。</strong> 配点つきなので、部分点も含めて厳しめに数える。</li>
+    <li><strong>「よくある誤答」で罠を確認。</strong> 自分がハマった箇所は mistakes.md に追記して直前に見直す。</li>
+    <li>難易度は <span class="badge kiso">基礎</span> → <span class="badge hyojun">標準</span> → <span class="badge hatten">発展</span> の順に並べた。上から順に解くと土台から積み上がる。</li>
+  </ol>
+  <p style="font-size:0.9em;color:#666;">記号・基底の順序は問題ごとに明記してある。行列を書くときは<strong>必ず基底の順序を宣言</strong>してから成分を並べること（採点者との食い違いを防ぐ最重要ポイント）。</p>
+</section>
+
+<!-- ============ 位置づけ ============ -->
+<section>
+  <h2>2. この範囲の位置づけ（試験でどこまで問われるか）</h2>
+
+  <div class="key-point">
+    <strong>結論:</strong> §6.3-6.4 は<strong>第12回</strong>で範囲入りした新出単元。「角運動量を<strong>行列</strong>で表す」→「2つの角運動量を<strong>足す</strong>」の2段構え。このドリルは第12回の守備範囲（<strong>一般論と 2×2・3×3 の実演</strong>）に絞ってある。
+  </div>
+
+  <div class="spine">
+    <h4>第12回の守備範囲（このドリルの対象）</h4>
+    <ul>
+      <li>角運動量の行列表現（$l=1$ の $3\times3$）: $\hat L_x,\hat L_y,\hat L_z,\hat L^2$、交換関係、$\hat L_\pm$</li>
+      <li>スピン $1/2$ とパウリ行列: $\hat{\mathbf S}=\tfrac{\hbar}{2}\boldsymbol\sigma$、$\chi^{(\pm)}$、$\hat S^2,\hat S_z$、$[\hat S_x,\hat S_y]=i\hbar\hat S_z$</li>
+      <li>エルミート行列の対角化・永年方程式（$\det[M-\lambda I]=0$）</li>
+      <li>角運動量の加算: $\hat{\mathbf J}=\hat{\mathbf L}_1+\hat{\mathbf L}_2$、$\hat J^2,\hat J_z$、交差項の分解</li>
+      <li>Clebsch-Gordan 級数・許容 $J$・数え上げ $\sum(2J+1)=(2l_1+1)(2l_2+1)$</li>
+      <li>最大 $J_z$ からの $\hat J_-$ 系統的生成（三重項／一重項の $2\times2$ 実演）</li>
+    </ul>
+  </div>
+
+  <div class="caution">
+    <strong>現時点で範囲外（第13回の進み方次第）:</strong>
+    <ul>
+      <li><strong>2電子スピンの 4×4 具体形</strong>、および $J=L+S$（$l=1,\,s=\tfrac12$, 6次元）の<strong>具体行列</strong>。一般論と数え上げまでは第12回で解けるが、全成分を書く具体計算は第13回の内容。</li>
+      <li><strong>縮退摂動論の詳細</strong>（Pauli 原理と絡めた 4×4 摂動、詳しい $J=L+S$ のスペクトル）。永年方程式という<strong>道具</strong>は第12回で扱ったが、摂動論の枠組み自体は第13回次第。</li>
+    </ul>
+    このドリルは範囲外の具体形には踏み込まない。ただし「手順が見える」状態にはしておく（本命の $2\times2$・$3\times3$ 対角化はすべて演習に含めた）。
+  </div>
+</section>
+
+<!-- ############################################################ -->
+<!-- 基礎 -->
+<!-- ############################################################ -->
+
+<div class="qwrap">
+<h2>問1. パウリ行列とスピン1/2 <span class="badge kiso">基礎</span></h2>
+
+<div class="problem">
+<p><strong>問題.</strong> スピン $1/2$ の粒子（$s=1/2$）を考える。スピン角運動量演算子は $\hat{\mathbf S}=\dfrac{\hbar}{2}\boldsymbol\sigma$ で与えられ、パウリ行列は
+$$\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad \sigma_y=\begin{pmatrix}0&-i\\ i&0\end{pmatrix},\qquad \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$$
+である。基底は $\hat S_z$ の固有ベクトル $\{\chi^{(+)},\chi^{(-)}\}$（$m_s=+\tfrac12,-\tfrac12$ の順）にとる。以下の各問に、行列の成分をすべて明示して答えよ。</p>
+<p>(1) $\hat S_z$ の行列表現を書き、固有値方程式 $\hat S_z\chi^{(\pm)}=\pm\dfrac{\hbar}{2}\chi^{(\pm)}$ を満たす、規格化された固有ベクトル $\chi^{(+)},\chi^{(-)}$ を求めよ。</p>
+<p>(2) $\hat S^2=\hat S_x^2+\hat S_y^2+\hat S_z^2$ を成分計算し、$\hat S^2=\dfrac34\hbar^2 I$ となることを示せ。さらにこの固有値が $s(s+1)\hbar^2$ と一致することを確認せよ。</p>
+<p>(3) 交換関係 $[\hat S_x,\hat S_y]=i\hbar\hat S_z$ が成り立つことを、行列の積を用いて直接確認せよ。</p>
+<p>(4) 昇降演算子 $\hat S_\pm=\hat S_x\pm i\hat S_y$ の行列表現を求めよ。また $\hat S_+\chi^{(-)}$、$\hat S_-\chi^{(+)}$、$\hat S_+\chi^{(+)}$、$\hat S_-\chi^{(-)}$ をそれぞれ計算せよ。</p>
+</div>
+
+<details class="solution">
+<summary>▶ 解答を開く</summary>
+<p>まず3成分の行列を用意する。$\hat{\mathbf S}=\dfrac{\hbar}{2}\boldsymbol\sigma$ より
+$$\hat S_x=\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad \hat S_y=\frac{\hbar}{2}\begin{pmatrix}0&-i\\ i&0\end{pmatrix},\quad \hat S_z=\frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$</p>
+
+<p><strong>(1) $\hat S_z$ の固有ベクトル</strong></p>
+<p>$\hat S_z=\dfrac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ は対角行列なので、対角成分がそのまま固有値 $\pm\dfrac{\hbar}{2}$ になる。</p>
+<p>固有値 $+\dfrac{\hbar}{2}$：$\left(\hat S_z-\dfrac{\hbar}{2}I\right)\chi=0$ すなわち
+$$\frac{\hbar}{2}\begin{pmatrix}0&0\\0&-2\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}0\\-\hbar b\end{pmatrix}=0.$$
+よって $b=0$、規格化 $|a|^2=1$ より $\chi^{(+)}=\begin{pmatrix}1\\0\end{pmatrix}$。</p>
+<p>固有値 $-\dfrac{\hbar}{2}$：$\left(\hat S_z+\dfrac{\hbar}{2}I\right)\chi=0$ すなわち $\begin{pmatrix}\hbar a\\0\end{pmatrix}=0$。よって $a=0$、$\chi^{(-)}=\begin{pmatrix}0\\1\end{pmatrix}$。</p>
+<p>検算：$\hat S_z\chi^{(+)}=+\dfrac{\hbar}{2}\chi^{(+)}$、$\hat S_z\chi^{(-)}=-\dfrac{\hbar}{2}\chi^{(-)}$。固有値方程式を満たす。</p>
+
+<p><strong>(2) $\hat S^2=\dfrac34\hbar^2 I$</strong></p>
+<p>$\hat S_i=\dfrac{\hbar}{2}\sigma_i$ なので $\hat S_i^2=\dfrac{\hbar^2}{4}\sigma_i^2$。各 $\sigma_i^2$ は
+$$\sigma_x^2=\begin{pmatrix}0&1\\1&0\end{pmatrix}^2=I,\quad
+\sigma_y^2=\begin{pmatrix}0&-i\\ i&0\end{pmatrix}^2=\begin{pmatrix}(-i)(i)&0\\0&(i)(-i)\end{pmatrix}=I,\quad
+\sigma_z^2=\begin{pmatrix}1&0\\0&-1\end{pmatrix}^2=I.$$
+したがって $\hat S_x^2=\hat S_y^2=\hat S_z^2=\dfrac{\hbar^2}{4}I$。和をとると
+$$\hat S^2=3\cdot\frac{\hbar^2}{4}I=\frac34\hbar^2 I.$$
+一方 $s=\dfrac12$ で $s(s+1)\hbar^2=\dfrac12\cdot\dfrac32\hbar^2=\dfrac34\hbar^2$。両者は一致する。</p>
+
+<p><strong>(3) 交換関係 $[\hat S_x,\hat S_y]=i\hbar\hat S_z$</strong></p>
+<p>$[\hat S_x,\hat S_y]=\dfrac{\hbar^2}{4}(\sigma_x\sigma_y-\sigma_y\sigma_x)$。積を成分で計算する。
+$$\sigma_x\sigma_y=\begin{pmatrix}i&0\\0&-i\end{pmatrix}=i\sigma_z,\qquad
+\sigma_y\sigma_x=\begin{pmatrix}-i&0\\0&i\end{pmatrix}=-i\sigma_z.$$
+よって $[\sigma_x,\sigma_y]=2i\sigma_z$。したがって
+$$[\hat S_x,\hat S_y]=\frac{\hbar^2}{4}\cdot 2i\sigma_z=i\hbar\cdot\frac{\hbar}{2}\sigma_z=i\hbar\hat S_z.$$</p>
+
+<p><strong>(4) 昇降演算子とその作用</strong></p>
+<p>$\hat S_\pm=\dfrac{\hbar}{2}(\sigma_x\pm i\sigma_y)$。
+$$\sigma_x+i\sigma_y=\begin{pmatrix}0&2\\0&0\end{pmatrix},\qquad
+\sigma_x-i\sigma_y=\begin{pmatrix}0&0\\2&0\end{pmatrix}.$$
+したがって
+$$\hat S_+=\hbar\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad \hat S_-=\hbar\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
+作用は
+$$\hat S_+\chi^{(-)}=\hbar\chi^{(+)},\quad \hat S_-\chi^{(+)}=\hbar\chi^{(-)},\quad \hat S_+\chi^{(+)}=0,\quad \hat S_-\chi^{(-)}=0.$$
+$\hat S_+$ は下段を上段へ引き上げ、最上段 $\chi^{(+)}$ で消える。係数 $\hbar$ は $\hbar\sqrt{s(s+1)-m_s(m_s\pm1)}=\hbar$ と一致。</p>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) $\hat S_z=\frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ を書ける（+1点）</li>
+<li>(1) 固有値問題を解いて $\chi^{(+)}=(1,0)^T,\ \chi^{(-)}=(0,1)^T$ を規格化つきで導出（対角だから自明と書くだけでも可、+2点）</li>
+<li>(2) $\sigma_i^2=I$（あるいは $\hat S_i^2=\frac{\hbar^2}{4}I$）を3成分とも成分計算で示す（+2点）</li>
+<li>(2) 和をとって $\hat S^2=\frac34\hbar^2 I$ を導く（+1点）</li>
+<li>(2) $s(s+1)\hbar^2=\frac12\cdot\frac32\hbar^2=\frac34\hbar^2$ と一致確認（+1点）</li>
+<li>(3) $\sigma_x\sigma_y=i\sigma_z$ と $\sigma_y\sigma_x=-i\sigma_z$ を成分計算で正しく求める（+2点）</li>
+<li>(3) 差をとり $\frac{\hbar^2}{4}\cdot2i\sigma_z=i\hbar\hat S_z$ に整理して等号を示す（+1点）</li>
+<li>(4) $\hat S_+=\hbar\begin{pmatrix}0&1\\0&0\end{pmatrix},\ \hat S_-=\hbar\begin{pmatrix}0&0\\1&0\end{pmatrix}$ を導出（+2点）</li>
+<li>(4) 4つの作用 $\hat S_+\chi^{(-)}=\hbar\chi^{(+)},\ \hat S_-\chi^{(+)}=\hbar\chi^{(-)},\ \hat S_+\chi^{(+)}=0,\ \hat S_-\chi^{(-)}=0$ をすべて正しく計算（+2点）</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>$\hat S^2$ の固有値を $(\hbar/2)^2=\frac14\hbar^2$ としてしまう。正しくは $s(s+1)\hbar^2=\frac34\hbar^2$。$s^2$ ではなく $s(s+1)$。</li>
+<li>$\sigma_y^2$ の計算で $(-i)(i)=-1$ などと符号を誤る。正しくは $(-i)(i)=-i^2=+1$。</li>
+<li>交換子を $\det[\hat S_x,\hat S_y]$ と勘違いする。交換子は行列 $\hat S_x\hat S_y-\hat S_y\hat S_x$ そのもの。</li>
+<li>行列の積の順序を逆にして $\sigma_x\sigma_y$ と $\sigma_y\sigma_x$ を取り違え、符号を落とす。非可換なので順序厳守。</li>
+<li>パウリ行列に $\hbar$ が入っていると思い込む。$\boldsymbol\sigma$ は無次元で、$\hat{\mathbf S}=\frac{\hbar}{2}\boldsymbol\sigma$ の係数 $\hbar/2$ を掛け忘れる。</li>
+<li>$\hat S_\pm$ の係数を落とす。$\sigma_x\pm i\sigma_y$ の非零成分は $2$ なので $\hat S_\pm=\hbar\begin{pmatrix}\cdots\end{pmatrix}$。$\frac{\hbar}{2}$ のまま書くと誤り。</li>
+<li>$\hat S_+\chi^{(+)}=0$（最上段は上げられない）を書き忘れる。</li>
+<li>基底の順序（$m_s=+\frac12,-\frac12$）を明記せず、$\hat S_z$ の対角を $(-1,1)$ の順に書いて食い違う。</li>
+</ul>
+</div>
+</div>
+
+<!-- ############################################################ -->
+<!-- 標準 -->
+<!-- ############################################################ -->
+
+<div class="qwrap">
+<h2>問2. 角運動量の行列表現（$l=1$, 3×3） <span class="badge hyojun">標準</span></h2>
+
+<div class="problem">
+<p><strong>問題.</strong> 軌道角運動量量子数 $l=1$ の状態を考える。$\hat{\mathbf L}^2$ と $\hat L_z$ の同時固有状態 $\{|Y_{1,1}\rangle,\,|Y_{1,0}\rangle,\,|Y_{1,-1}\rangle\}$ を、この順（$m=+1,0,-1$）に基底として並べ、$3\times3$ 行列表現をつくる。昇降演算子は次を満たす。
+$$\hat L_\pm\,|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\;|Y_{l,m\pm1}\rangle,\qquad \hat L_\pm=\hat L_x\pm i\hat L_y$$
+行列は成分をすべて明示すること。</p>
+<p>(1) $\hat L_z$ の $3\times3$ 行列表現を求め、対角行列になる理由を一言で述べよ。</p>
+<p>(2) 昇降演算子 $\hat L_+,\hat L_-$ の行列表現を求め、そこから $\hat L_x,\hat L_y$ を導け（$\hat L_x=\tfrac12(\hat L_++\hat L_-)$, $\hat L_y=\tfrac1{2i}(\hat L_+-\hat L_-)$）。</p>
+<p>(3) 行列の積を実際に計算して交換関係 $[\hat L_x,\hat L_y]=i\hbar\hat L_z$ が成り立つことを確認せよ。</p>
+<p>(4) $\hat{\mathbf L}^2=\hat L_x^2+\hat L_y^2+\hat L_z^2$ の行列表現を計算し、$\hat{\mathbf L}^2=2\hbar^2 I$ となる（$=l(l+1)\hbar^2 I$）ことを示せ。</p>
+</div>
+
+<details class="solution">
+<summary>▶ 解答を開く</summary>
+<p>基底を $|1\rangle\equiv|Y_{1,1}\rangle,\ |2\rangle\equiv|Y_{1,0}\rangle,\ |3\rangle\equiv|Y_{1,-1}\rangle$（$m=+1,0,-1$ の順）とし、$(O)_{ij}=\langle i|\hat O|j\rangle$。以下すべて $l=1$（$l(l+1)=2$）。</p>
+
+<p><strong>(1) $\hat L_z$</strong></p>
+<p>基底が $\hat L_z$ の固有状態 $\hat L_z|Y_{1,m}\rangle=m\hbar|Y_{1,m}\rangle$ なので対角。対角成分に $m\hbar=(+1,0,-1)\hbar$ が並ぶ:
+$$L_z=\hbar\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}.$$
+対角になる理由: 基底として選んだ $\{|Y_{1,m}\rangle\}$ 自身が $\hat L_z$ の固有ベクトルだから。</p>
+
+<p><strong>(2) $\hat L_\pm$ と $\hat L_x,\hat L_y$</strong></p>
+<p>$\hat L_+$（係数 $\hbar\sqrt{2-m(m+1)}$）:
+$$\hat L_+|Y_{1,-1}\rangle=\sqrt2\,\hbar\,|Y_{1,0}\rangle,\quad \hat L_+|Y_{1,0}\rangle=\sqrt2\,\hbar\,|Y_{1,1}\rangle,\quad \hat L_+|Y_{1,1}\rangle=0.$$
+$$L_+=\sqrt2\,\hbar\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}\quad(\text{対角のすぐ上}).$$
+$\hat L_-$（係数 $\hbar\sqrt{2-m(m-1)}$）:
+$$L_-=\sqrt2\,\hbar\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix}\quad(\text{対角のすぐ下},\ L_-=L_+^{\dagger}).$$
+これらから
+$$L_x=\tfrac12(L_++L_-)=\frac{\hbar}{2}\begin{pmatrix}0&\sqrt2&0\\ \sqrt2&0&\sqrt2\\ 0&\sqrt2&0\end{pmatrix},\qquad
+L_y=\tfrac1{2i}(L_+-L_-)=\frac{\hbar}{2i}\begin{pmatrix}0&\sqrt2&0\\ -\sqrt2&0&\sqrt2\\ 0&-\sqrt2&0\end{pmatrix}.$$</p>
+
+<p><strong>(3) 交換関係の確認</strong></p>
+<p>$L_x=\dfrac{\hbar}{\sqrt2}A,\ L_y=\dfrac{\hbar}{\sqrt2\,i}B$ とおく:
+$$A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\qquad B=\begin{pmatrix}0&1&0\\-1&0&1\\0&-1&0\end{pmatrix}.$$
+$$[L_x,L_y]=\frac{\hbar^2}{2i}(AB-BA).$$
+$$AB=\begin{pmatrix}-1&0&1\\0&0&0\\-1&0&1\end{pmatrix},\qquad
+BA=\begin{pmatrix}1&0&1\\0&0&0\\-1&0&-1\end{pmatrix},$$
+$$AB-BA=\begin{pmatrix}-2&0&0\\0&0&0\\0&0&2\end{pmatrix}=-2\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}.$$
+よって
+$$[L_x,L_y]=\frac{\hbar^2}{2i}\cdot(-2)\,\mathrm{diag}(1,0,-1)=\frac{-\hbar^2}{i}\,\mathrm{diag}(1,0,-1).$$
+$-\dfrac1i=i$ だから
+$$[L_x,L_y]=i\hbar^2\,\mathrm{diag}(1,0,-1)=i\hbar L_z.\qquad\blacksquare$$</p>
+
+<p><strong>(4) $\hat{\mathbf L}^2$</strong></p>
+<p>$L_x^2=\dfrac{\hbar^2}{2}A^2$, $L_y^2=-\dfrac{\hbar^2}{2}B^2$。
+$$A^2=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix},\qquad B^2=\begin{pmatrix}-1&0&1\\0&-2&0\\1&0&-1\end{pmatrix}.$$
+$$L_x^2=\frac{\hbar^2}{2}\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix},\qquad
+L_y^2=\frac{\hbar^2}{2}\begin{pmatrix}1&0&-1\\0&2&0\\-1&0&1\end{pmatrix}.$$
+和をとると非対角が相殺:
+$$L_x^2+L_y^2=\begin{pmatrix}\hbar^2&0&0\\0&2\hbar^2&0\\0&0&\hbar^2\end{pmatrix}.$$
+$L_z^2=\hbar^2\,\mathrm{diag}(1,0,1)$ を足すと
+$$\hat{\mathbf L}^2=\begin{pmatrix}2\hbar^2&0&0\\0&2\hbar^2&0\\0&0&2\hbar^2\end{pmatrix}=2\hbar^2 I.$$
+$l=1$ で $l(l+1)\hbar^2=2\hbar^2$ だから確かに $\hat{\mathbf L}^2=l(l+1)\hbar^2 I$。$\blacksquare$</p>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) $L_z=\hbar\,\mathrm{diag}(1,0,-1)$ を正しく書ける [2点]。対角成分が $m\hbar$、基底が $L_z$ の固有ベクトルだから対角、に言及 [1点]</li>
+<li>(2) 昇降関係式に $l=1$ を代入し係数がすべて $\sqrt2\,\hbar$ になる [2点]。$L_+$ が対角の1つ上、$L_-$ が1つ下の形を得る [2点]</li>
+<li>(2) $L_x,L_y$ を成分明示で導出 [2点]。$L_y$ の $1/(2i)$ 因子・符号を正しく処理 [1点]</li>
+<li>(3) $L_xL_y,\ L_yL_x$ の行列積を実際に計算（過程を書く）[3点]。$AB-BA=-2\,\mathrm{diag}(1,0,-1)$ [1点]</li>
+<li>(3) $-1/i=i$ の処理で $[L_x,L_y]=i\hbar L_z$ に到達 [2点]</li>
+<li>(4) $L_x^2+L_y^2$ で非対角が相殺し $\mathrm{diag}(\hbar^2,2\hbar^2,\hbar^2)$ [3点]</li>
+<li>(4) $L_z^2$ を足し $2\hbar^2 I$、$l(l+1)\hbar^2=2\hbar^2$ と一致明示 [2点]</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>基底の順序を明記せず $L_z$ の対角を $(-1,0,1)$ の逆順で書き、以降の符号がずれる。</li>
+<li>昇降係数の $l(l+1)$ を $l^2$ と誤る。あるいは $m(m\pm1)$ の符号・引数を取り違える。</li>
+<li>$L_+$ と $L_-$ の非対角位置を逆にする。$L_+$ は上げる＝対角の上、$L_-$ は下。</li>
+<li>$L_y$ の因子 $1/(2i)$ を $1/2$ と混同、または $i$ の位置を誤り符号を落とす。</li>
+<li>交換関係を「成り立つはず」で済ませ、行列積を実際に計算しない（本問は行列で確認せよと要求）。</li>
+<li>$-1/i$ の処理ミス。$1/i=-i$ を使わず $[L_x,L_y]=-i\hbar L_z$ としてしまう。</li>
+<li>$\hat L^2$ の固有値を $(l\hbar)^2=\hbar^2$ と誤る。正しくは $l(l+1)\hbar^2=2\hbar^2$。</li>
+<li>$L_y^2=(\hbar/2i)^2 B^2=-(\hbar^2/2)B^2$ の $i^2=-1$ による符号反転を忘れる。</li>
+</ul>
+</div>
+</div>
+
+<div class="qwrap">
+<h2>問3. 昇降演算子 $\hat L_\pm$ の行列表現と固有ベクトルへの作用 <span class="badge hyojun">標準</span></h2>
+
+<div class="problem">
+<p><strong>問題.</strong> $l=1$ の系で、同時固有状態を列ベクトル
+$$|1,1\rangle=\begin{pmatrix}1\\0\\0\end{pmatrix},\quad |1,0\rangle=\begin{pmatrix}0\\1\\0\end{pmatrix},\quad |1,-1\rangle=\begin{pmatrix}0\\0\\1\end{pmatrix}$$
+と表す。昇降演算子は $\hat L_\pm=\hat L_x\pm i\hat L_y$、$\hat L_\pm|l,m\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\,|l,m\pm1\rangle$。</p>
+<p>(1) $l=1$ で $\hat L_+$ が各基底に作用したときの係数をすべて計算し、$\hat L_+,\hat L_-$ の $3\times3$ 行列を成分明示で書け。</p>
+<p>(2) $\hat L_+$ を各基底に作用させた結果（0 も含む）を示し、上端で 0 になる理由を一言で述べよ。</p>
+<p>(3) 交換子 $[\hat L_+,\hat L_-]$ を行列の積で直接計算し、$2\hbar\hat L_z$ に等しいことを確認せよ（$\hat L_z=\hbar\,\mathrm{diag}(1,0,-1)$ を用いてよい）。</p>
+<p>(4) 規格化状態 $\chi=\dfrac{1}{\sqrt6}\bigl(|1,1\rangle+2|1,0\rangle+|1,-1\rangle\bigr)$ に $\hat L_-$ を作用させた $\hat L_-\chi$ を基底で表し、それを規格化した状態を求めよ。</p>
+</div>
+
+<details class="solution">
+<summary>▶ 解答を開く</summary>
+<p>$l=1$（$l(l+1)=2$）。行・列とも $m=+1,0,-1$ の順。</p>
+
+<p><strong>(1) $\hat L_+,\hat L_-$ の行列表現</strong></p>
+<p>$\hat L_+$ の係数（$\hbar\sqrt{2-m(m+1)}$）: $m=+1$ で $\sqrt{2-2}=0$、$m=0$ で $\sqrt2$、$m=-1$ で $\sqrt2$。$\hat L_+$ は $m$ を1上げるので超対角:
+$$\hat L_+=\sqrt2\,\hbar\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}.$$
+$\hat L_-$ の係数（$\hbar\sqrt{2-m(m-1)}$）: $m=+1$ で $\sqrt2$、$m=0$ で $\sqrt2$、$m=-1$ で $0$。下超対角:
+$$\hat L_-=\sqrt2\,\hbar\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix}\quad(=\hat L_+^{\dagger}).$$</p>
+
+<p><strong>(2) 各基底への作用</strong></p>
+$$\hat L_+|1,-1\rangle=\sqrt2\,\hbar\,|1,0\rangle,\qquad \hat L_+|1,0\rangle=\sqrt2\,\hbar\,|1,1\rangle,\qquad \hat L_+|1,1\rangle=0.$$
+<p>上端 $|1,1\rangle$（$m=l$）で 0 になる理由: $m=l$ はハシゴの最上段で、これ以上上げると許される範囲 $-l\le m\le l$ を超える。係数 $\sqrt{l(l+1)-m(m+1)}$ が $m=l$ でちょうど 0 になる。</p>
+
+<p><strong>(3) 交換子 $[\hat L_+,\hat L_-]$</strong></p>
+$$\hat L_+\hat L_-=2\hbar^2\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix},\qquad
+\hat L_-\hat L_+=2\hbar^2\begin{pmatrix}0&0&0\\0&1&0\\0&0&1\end{pmatrix}.$$
+$$[\hat L_+,\hat L_-]=2\hbar^2\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}=2\hbar\hat L_z.\quad\checkmark$$
+
+<p><strong>(4) $\hat L_-\chi$ とその規格化</strong></p>
+<p>$\chi=\dfrac{1}{\sqrt6}\begin{pmatrix}1\\2\\1\end{pmatrix}$（規格化確認: $(1+4+1)/6=1$）。
+$$\hat L_-\chi=\sqrt2\,\hbar\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix}\frac{1}{\sqrt6}\begin{pmatrix}1\\2\\1\end{pmatrix}=\frac{\sqrt2\,\hbar}{\sqrt6}\begin{pmatrix}0\\1\\2\end{pmatrix}=\frac{\hbar}{\sqrt3}\bigl(|1,0\rangle+2|1,-1\rangle\bigr).$$
+ノルムの2乗は $\dfrac{\hbar^2}{3}(1+4)=\dfrac{5\hbar^2}{3}$ なので、規格化した状態は
+$$\frac{1}{\sqrt5}\bigl(|1,0\rangle+2|1,-1\rangle\bigr).$$</p>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) $\hat L_+$ の3係数を正しく計算: $m=+1$ で0、$m=0,-1$ で $\sqrt2\hbar$（計3点）</li>
+<li>(1) $\hat L_+=\sqrt2\hbar[[0,1,0],[0,0,1],[0,0,0]]$（超対角）を成分明示（2点）</li>
+<li>(1) $\hat L_-=\sqrt2\hbar[[0,0,0],[1,0,0],[0,1,0]]$（下超対角、$\hat L_+^\dagger$）（2点）</li>
+<li>(2) 各基底への作用を3つとも正しく（$|1,1\rangle$ で0を含む）（2点）</li>
+<li>(2) 上端で0になる理由（$m=l$ が最上段／係数が0）（2点）</li>
+<li>(3) $\hat L_+\hat L_-$ と $\hat L_-\hat L_+$ の行列積を正しく計算（各2点、計4点）</li>
+<li>(3) 差が $2\hbar^2\,\mathrm{diag}(1,0,-1)=2\hbar\hat L_z$（2点）</li>
+<li>(4) $\hat L_-\chi=(\hbar/\sqrt3)(|1,0\rangle+2|1,-1\rangle)$ を導出（3点）</li>
+<li>(4) 規格化状態 $(1/\sqrt5)(|1,0\rangle+2|1,-1\rangle)$（2点）</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>係数を $\sqrt{l(l+1)-m(m\pm1)}$ でなく $l$ や $m$ だけで作る（全部 $\hbar$ など）。$l=1$ では $l(l+1)=2$、係数は $\sqrt2\hbar$。</li>
+<li>$\hat L_+$ と $\hat L_-$ を取り違える。$\hat L_+$ は超対角、$\hat L_-$ は下超対角。</li>
+<li>$\hat L^2$ の固有値と混同し係数に $\sqrt{l^2}=1$ を使う。使うのは $l(l+1)=2$。</li>
+<li>基底の順序を明記せず $(-1,0,+1)$ 順の行列と混ぜる。</li>
+<li>端の作用 $\hat L_+|1,1\rangle=0,\ \hat L_-|1,-1\rangle=0$ を忘れる。</li>
+<li>(3) を $[\hat L_+,\hat L_-]=i\hbar\hat L_z$ と誤記（正しくは $2\hbar\hat L_z$）。$[\hat L_x,\hat L_y]=i\hbar\hat L_z$ と混同。</li>
+<li>(4) で規格化を忘れる。$\hat L_-\chi$ 自体はノルム1でない（ノルム$^2=5\hbar^2/3$）。</li>
+<li>(4) で $\sqrt2/\sqrt6$ を約分せず放置、または係数 2 を落とす。</li>
+</ul>
+</div>
+</div>
+
+<div class="qwrap">
+<h2>問4. エルミート行列の対角化と永年方程式 <span class="badge hyojun">標準</span></h2>
+
+<div class="problem">
+<p><strong>問題.</strong> $l=1$ の系を基底 $\{|1,1\rangle,|1,0\rangle,|1,-1\rangle\}$（$m=+1,0,-1$）にとる。この基底で
+$$L_x=\frac{\hbar}{2}\begin{pmatrix}0&\sqrt2&0\\\sqrt2&0&\sqrt2\\0&\sqrt2&0\end{pmatrix}.$$</p>
+<p>(1) $L_x$ がエルミート行列であることを確認せよ。</p>
+<p>(2) 永年方程式 $\det[L_x-\lambda I]=0$ を書き下し、$\hat L_x$ の固有値をすべて求めよ。</p>
+<p>(3) 各固有値に対応する規格化された固有ベクトルを求めよ。</p>
+<p>(4) 固有ベクトルを列に並べた変換行列 $U$ を書き、$U^\dagger L_x U$ が対角行列になることを示せ。またこの新基底が物理的に何を表すか一言で述べよ。</p>
+</div>
+
+<details class="solution">
+<summary>▶ 解答を開く</summary>
+<p><strong>(1) エルミート性</strong></p>
+<p>$L_x^\dagger=(L_x^{*})^{\mathsf T}$。$L_x$ は成分がすべて実数なので $L_x^{*}=L_x$、かつ対称行列なので $L_x^{\mathsf T}=L_x$。したがって $L_x^\dagger=L_x$。物理量の演算子はエルミートで固有値が実数になる。</p>
+
+<p><strong>(2) 永年方程式と固有値</strong></p>
+<p>$a\equiv\hbar/\sqrt2$ とおく。第1行で余因子展開すると
+$$\det[L_x-\lambda I]=-\lambda\Big(\lambda^2-\tfrac{\hbar^2}{2}\Big)+\frac{\hbar^2}{2}\lambda=-\lambda^3+\hbar^2\lambda=-\lambda(\lambda^2-\hbar^2)=0.$$
+よって
+$$\lambda=+\hbar,\;0,\;-\hbar.$$
+（$\hat L_z$ と同じ $0,\pm\hbar$。検算: $\mathrm{tr}\,L_x=0=\sum\lambda$。）</p>
+
+<p><strong>(3) 規格化固有ベクトル</strong></p>
+<p>$(L_x-\lambda I)\mathbf v=0$ を解く。</p>
+<ul>
+<li>$\lambda=+\hbar$: 第1行 $-\hbar v_1+a v_2=0\Rightarrow v_2=\sqrt2\,v_1$、第3行 $\Rightarrow v_3=v_1$。$\mathbf v\propto(1,\sqrt2,1)$、ノルム$^2=4$。 $\mathbf v_{+}=\tfrac12(1,\sqrt2,1)^{\mathsf T}$。</li>
+<li>$\lambda=-\hbar$: $v_2=-\sqrt2\,v_1,\ v_3=v_1$。 $\mathbf v_{-}=\tfrac12(1,-\sqrt2,1)^{\mathsf T}$。</li>
+<li>$\lambda=0$: $v_2=0,\ v_3=-v_1$。 $\mathbf v_{0}=\tfrac1{\sqrt2}(1,0,-1)^{\mathsf T}$。</li>
+</ul>
+<p>（3本は互いに直交。エルミート行列の異なる固有値の固有ベクトルなので当然。）</p>
+
+<p><strong>(4) 対角化と物理的意味</strong></p>
+<p>$\lambda=+\hbar,0,-\hbar$ の順に列へ並べる:
+$$U=\begin{pmatrix}\tfrac12&\tfrac{1}{\sqrt2}&\tfrac12\\ \tfrac{1}{\sqrt2}&0&-\tfrac{1}{\sqrt2}\\ \tfrac12&-\tfrac{1}{\sqrt2}&\tfrac12\end{pmatrix}.$$
+列が正規直交なので $U$ はユニタリー（実なので $U^\dagger=U^{\mathsf T}=U^{-1}$）。$L_x U=U\,\mathrm{diag}(\hbar,0,-\hbar)$ より
+$$U^\dagger L_x U=\begin{pmatrix}\hbar&0&0\\ 0&0&0\\ 0&0&-\hbar\end{pmatrix}.$$
+新基底 $\{\mathbf v_+,\mathbf v_0,\mathbf v_-\}$ は、角運動量の $x$ 成分 $\hat L_x$ が確定値 $+\hbar,0,-\hbar$ をとる状態（$\hat L_x$ の固有状態）。</p>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) $L_x^\dagger=(L_x^{*})^{\mathsf T}=L_x$（実対称）として示す：2点</li>
+<li>(2) 永年方程式を展開し $-\lambda(\lambda^2-\hbar^2)=0$ を導く：3点</li>
+<li>(2) 固有値 $\lambda=+\hbar,0,-\hbar$ をすべて得る（落ち・符号落ちは減点）：2点</li>
+<li>(3) $\mathbf v_+\propto(1,\sqrt2,1),\ \mathbf v_0\propto(1,0,-1),\ \mathbf v_-\propto(1,-\sqrt2,1)$：3点</li>
+<li>(3) 規格化因子（$\mathbf v_\pm$ は $1/2$、$\mathbf v_0$ は $1/\sqrt2$）を正しく：2点</li>
+<li>(4) 固有ベクトルを列に並べた $U$ で $U^\dagger L_x U=\mathrm{diag}(\hbar,0,-\hbar)$：2点</li>
+<li>(4) 新基底を「$\hat L_x$ が確定値をとる状態」と述べる：1点</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>$\det[L_x-\lambda I]=0$ を $\det L_x-\lambda=0$ と書く（$\lambda$ は対角成分すべてから引く）。</li>
+<li>固有値を $(l\hbar)^2$ や $\pm\hbar/2$ と混同。$L_x$ の固有値は $L_z$ と同じ $0,\pm\hbar$。$\mathrm{tr}\,L_x=0=\sum\lambda$ で検算。</li>
+<li>固有ベクトルの規格化を忘れる。$\mathbf v_\pm$ のノルム$^2$ は $4$ で因子 $1/2$、$\mathbf v_0$ は $1/\sqrt2$。</li>
+<li>$\lambda=+\hbar$ で $-\hbar v_1+(\hbar/\sqrt2)v_2=0$ から $v_2=v_1$ としてしまう。正しくは $v_2=\sqrt2\,v_1$。</li>
+<li>固有ベクトルを $U$ の「行」に並べる。列に並べないと $U^\dagger L_x U$ が対角にならない。</li>
+<li>基底順（$m=+1,0,-1$）を明記せず対角成分の並びが食い違う。</li>
+</ul>
+</div>
+</div>
+
+<div class="qwrap">
+<h2>問5. 角運動量の加算: $\hat J^2,\hat J_z$ と交差項の分解 <span class="badge hyojun">標準</span></h2>
+
+<div class="problem">
+<p><strong>問題.</strong> 相互作用しない2つの角運動量 $\hat{\mathbf L}_1,\hat{\mathbf L}_2$ を合成し $\hat{\mathbf J}=\hat{\mathbf L}_1+\hat{\mathbf L}_2$ を考える。単純積を $Y_{l_1,m_1}Y_{l_2,m_2}$ と書く。必要なら
+$$\hat L_\pm Y_{l,m}=\hbar\sqrt{l(l+1)-m(m\pm1)}\,Y_{l,m\pm1},\quad \hat L_x=\tfrac12(\hat L_++\hat L_-),\ \hat L_y=\tfrac1{2i}(\hat L_+-\hat L_-)$$
+を用いてよい。</p>
+<p>(1) $\hat J^2$ を展開し、交差項を昇降演算子で書き直して $\hat J^2=\hat L_1^2+\hat L_2^2+2\hat L_{1z}\hat L_{2z}+\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}$ となることを、途中式を省略せず示せ。</p>
+<p>(2) 単純積 $Y_{l_1,m_1}Y_{l_2,m_2}$ が $\hat J_z$ の固有状態であることを示し、固有値を答えよ。</p>
+<p>(3) 単純積が一般に $\hat J^2$ の固有状態でない理由を、$\hat L_{1+}\hat L_{2-}$ を作用させた結果（移り先と係数）を用いて説明せよ。また $J_z=m_1+m_2$ は変化しないことも述べよ。</p>
+<p>(4) $l_1=l_2=\tfrac12$（$\hat{\mathbf S}=\hat{\mathbf S}_1+\hat{\mathbf S}_2$）で、$S_z=0$ の2状態 $\{|{\uparrow\downarrow}\rangle,|{\downarrow\uparrow}\rangle\}$ を基底として $\hat S^2$ の行列表現を成分明示で求め、対角化して固有値・規格化固有ベクトル・量子数 $S$・状態名（三重項／一重項）を答えよ。</p>
+</div>
+
+<details class="solution">
+<summary>▶ 解答を開く</summary>
+<p><strong>(1) $\hat J^2$ の展開と交差項の分解</strong></p>
+<p>$\hat{\mathbf L}_1,\hat{\mathbf L}_2$ は別の自由度に作用し交換する（$[\hat L_{1i},\hat L_{2j}]=0$）。よって
+$$\hat J^2=\hat L_1^2+\hat L_2^2+2\,\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2,\qquad
+\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2=\hat L_{1x}\hat L_{2x}+\hat L_{1y}\hat L_{2y}+\hat L_{1z}\hat L_{2z}.$$
+$\hat L_x=\tfrac12(\hat L_++\hat L_-),\ \hat L_y=\tfrac1{2i}(\hat L_+-\hat L_-)$ を代入:
+$$\hat L_{1x}\hat L_{2x}=\tfrac14(\hat L_{1+}+\hat L_{1-})(\hat L_{2+}+\hat L_{2-}),$$
+$$\hat L_{1y}\hat L_{2y}=-\tfrac14(\hat L_{1+}-\hat L_{1-})(\hat L_{2+}-\hat L_{2-})\quad\big((2i)^{-2}=-\tfrac14\big).$$
+両者を足すと $\hat L_{1+}\hat L_{2+}$ と $\hat L_{1-}\hat L_{2-}$ が相殺し
+$$\hat L_{1x}\hat L_{2x}+\hat L_{1y}\hat L_{2y}=\tfrac14\big(2\hat L_{1+}\hat L_{2-}+2\hat L_{1-}\hat L_{2+}\big)=\tfrac12\big(\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}\big).$$
+ゆえに $\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2=\hat L_{1z}\hat L_{2z}+\tfrac12(\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+})$。係数 $2$ と $\tfrac12$ が打ち消し合い
+$$\hat J^2=\hat L_1^2+\hat L_2^2+2\hat L_{1z}\hat L_{2z}+\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}.$$</p>
+
+<p><strong>(2) 単純積は $\hat J_z$ の固有状態</strong></p>
+$$\hat J_z\,Y_{l_1,m_1}Y_{l_2,m_2}=(\hat L_{1z}+\hat L_{2z})Y_{l_1,m_1}Y_{l_2,m_2}=(m_1+m_2)\hbar\;Y_{l_1,m_1}Y_{l_2,m_2}.$$
+<p>固有値は $(m_1+m_2)\hbar$。</p>
+
+<p><strong>(3) $\hat J^2$ の固有状態でない理由</strong></p>
+<p>$\hat L_1^2,\hat L_2^2,\hat L_{1z}\hat L_{2z}$ は単純積を自分自身に戻す（対角）。しかし
+$$\hat L_{1+}\hat L_{2-}\,Y_{l_1,m_1}Y_{l_2,m_2}=\hbar^2\sqrt{[l_1(l_1+1)-m_1(m_1+1)][l_2(l_2+1)-m_2(m_2-1)]}\;Y_{l_1,m_1+1}Y_{l_2,m_2-1}$$
+と<strong>別の積へ移す</strong>。よって $\hat J^2$ をかけると元の状態の定数倍に戻らず、単純積は $\hat J^2$ の固有状態でない（固有状態は同じ $J_z$ の単純積の線形結合＝Clebsch-Gordan 展開で作る）。</p>
+<p>$J_z$: この項は $m_1\to m_1+1,\ m_2\to m_2-1$ とするので和は $(m_1+1)+(m_2-1)=m_1+m_2$ で不変。すなわち $\hat L_{1+}\hat L_{2-}$（および $\hat L_{1-}\hat L_{2+}$）は $J_z$ を保ったまま内訳だけ交換する。混ざるのは同じ $J_z$ の単純積どうしに限られる。</p>
+
+<p><strong>(4) スピン $\tfrac12$ 同士（$S_z=0$ ブロック）</strong></p>
+<p>$\hat S^2=\hat S_1^2+\hat S_2^2+2\hat S_{1z}\hat S_{2z}+\hat S_{1+}\hat S_{2-}+\hat S_{1-}\hat S_{2+}$。部品: $\hat S_i^2=\tfrac34\hbar^2$、$\hat S_{iz}=\pm\tfrac\hbar2$、$\hat S_+|{\downarrow}\rangle=\hbar|{\uparrow}\rangle,\ \hat S_-|{\uparrow}\rangle=\hbar|{\downarrow}\rangle$、端で消える。</p>
+$$(\hat S_1^2+\hat S_2^2)|{\uparrow\downarrow}\rangle=\tfrac32\hbar^2|{\uparrow\downarrow}\rangle,\quad
+2\hat S_{1z}\hat S_{2z}|{\uparrow\downarrow}\rangle=-\tfrac{\hbar^2}2|{\uparrow\downarrow}\rangle,$$
+$$\hat S_{1+}\hat S_{2-}|{\uparrow\downarrow}\rangle=0,\quad \hat S_{1-}\hat S_{2+}|{\uparrow\downarrow}\rangle=\hbar^2|{\downarrow\uparrow}\rangle.$$
+<p>合計 $\hat S^2|{\uparrow\downarrow}\rangle=\hbar^2|{\uparrow\downarrow}\rangle+\hbar^2|{\downarrow\uparrow}\rangle$。対称的に $\hat S^2|{\downarrow\uparrow}\rangle=\hbar^2|{\downarrow\uparrow}\rangle+\hbar^2|{\uparrow\downarrow}\rangle$。基底 $\{|{\uparrow\downarrow}\rangle,|{\downarrow\uparrow}\rangle\}$ での行列（単位 $\hbar^2$）は
+$$\hat S^2=\hbar^2\begin{pmatrix}1&1\\1&1\end{pmatrix}.$$
+永年方程式 $(1-\lambda)^2-1=0\Rightarrow\lambda=2,0$。</p>
+<ul>
+<li>$\lambda=2$（$2\hbar^2$）: $v_1=v_2$、$\psi=\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle)$。$S(S+1)=2\Rightarrow S=1$（三重項の $S_z=0$ 成分、対称）。</li>
+<li>$\lambda=0$: $v_1=-v_2$、$\psi=\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)$。$S=0$（一重項、反対称）。</li>
+</ul>
+<p>（検算: トレース $=2=\lambda_++\lambda_-$、行列式 $=0=\lambda_+\lambda_-$。端の $|{\uparrow\uparrow}\rangle,|{\downarrow\downarrow}\rangle$ は混ざらず $S=1$ の $S_z=\pm1$ 成分。三重項3＋一重項1＝4状態で数え上げも合う。）</p>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) $\hat J^2=\hat L_1^2+\hat L_2^2+2\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2$ と展開（係数2を正しく）</li>
+<li>(1) $(1/2i)^2=-1/4$ の符号を正しく扱い、$\hat L_{1+}\hat L_{2+}$・$\hat L_{1-}\hat L_{2-}$ が相殺、$\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}$ が残ることを示す</li>
+<li>(1) $\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2=\hat L_{1z}\hat L_{2z}+\tfrac12(\cdots)$ を経て最終形に到達</li>
+<li>(2) $\hat J_z$ が固有値 $(m_1+m_2)\hbar$ を返すことを示す</li>
+<li>(3) $\hat L_{1+}\hat L_{2-}$ が $Y_{l_1,m_1+1}Y_{l_2,m_2-1}$ へ移すことを係数（下降側は $m_2(m_2-1)$）まで明示</li>
+<li>(3) 別の積へ移るため $\hat J^2$ 固有でない、線形結合が必要と結論</li>
+<li>(3) $J_z=(m_1+1)+(m_2-1)=m_1+m_2$ で不変＝同じ $J_z$ だけ混ざる、と述べる</li>
+<li>(4) 各項を作用させ $\hat S^2=\hbar^2[[1,1],[1,1]]$ を成分明示で導出</li>
+<li>(4) 永年方程式から固有値 $2\hbar^2,0$</li>
+<li>(4) 規格化固有ベクトル $\tfrac1{\sqrt2}(1,\pm1)$、$S=1$（三重項, 対称）・$S=0$（一重項, 反対称）を同定</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>交差項の係数2を落とす、または $2\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2$ と $\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2$ を混同して非対角項の係数がずれる。</li>
+<li>$\hat L_y^2$ の $(1/2i)^2=-1/4$ の符号を落とし、相殺すべき項が残る（または交差項が消える）。</li>
+<li>$\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2$ の $\tfrac12$ を忘れ、最終係数が合わない。</li>
+<li>(3) で下降演算子の係数を $m_2(m_2+1)$ と誤る（下降は $m_2(m_2-1)$）。</li>
+<li>単純積は $J_z$ 固有でもある点を見落とし「$\hat J^2$ も $\hat J_z$ もどちらも固有でない」と誤断。</li>
+<li>混ざるのが同じ $J_z$ に限られること（$J_z$ 保存）を説明せず、2次元ブロックで済む理由を示せない。</li>
+<li>$\hat S^2$ の固有値を $(\hbar/2)^2$ や $S^2\hbar^2$ として $S=1,0$ を誤る。</li>
+<li>固有ベクトルの規格化 $1/\sqrt2$ を落とす、三重項(+)と一重項(−)の符号を取り違える。</li>
+<li>端の $|{\uparrow\uparrow}\rangle,|{\downarrow\downarrow}\rangle$ を数え忘れ、全体4状態の検算を怠る。</li>
+</ul>
+</div>
+</div>
+
+<div class="qwrap">
+<h2>問6. Clebsch-Gordan 級数・許容 $J$・数え上げ <span class="badge hyojun">標準</span></h2>
+
+<div class="problem">
+<p><strong>問題.</strong> $l_1=1$ と $l_2=1$ の合成を考える（$\hat{\mathbf J}=\hat{\mathbf L}_1+\hat{\mathbf L}_2$）。各粒子は $|Y_{1,m_i}\rangle$（$m_i=+1,0,-1$）で指定し、単純積を $|m_1,m_2\rangle$ と書く。</p>
+<p>(1) 全角運動量量子数 $J$ のとり得る値をすべて求めよ。三角条件 $|l_1-l_2|\le J\le l_1+l_2$ の根拠をベクトル模型で説明せよ。</p>
+<p>(2) 数え上げ $\sum_{J=|l_1-l_2|}^{l_1+l_2}(2J+1)=(2l_1+1)(2l_2+1)$ が成り立つことを両辺計算して確認せよ。</p>
+<p>(3) 各 $J_z$ の値について、その $J_z$ をもつ単純積の個数 $N(J_z)$ を表にまとめよ。さらにこの表だけから許容 $J$ がどう読み取れるかを説明せよ。</p>
+<p>(4) 最大の $J_z$ をもつ状態を単純積で書け。その状態が $\hat J^2$ の固有状態で $J=2$ に属することを示せ（「なぜ他の単純積と混ざらないか」に触れ、$\hat J^2=\hat L_1^2+\hat L_2^2+2\hat L_{1z}\hat L_{2z}+\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}$、$\hat L_{i\pm}|Y_{1,m}\rangle=\hbar\sqrt{2-m(m\pm1)}\,|Y_{1,m\pm1}\rangle$ を用いてよい）。</p>
+</div>
+
+<details class="solution">
+<summary>▶ 解答を開く</summary>
+<p><strong>(1) 許容される $J$</strong></p>
+<p>三角条件より $J=|l_1-l_2|,\dots,l_1+l_2$。$l_1=l_2=1$ なので $|l_1-l_2|=0$、$l_1+l_2=2$。1刻みで
+$$J=0,\ 1,\ 2.$$
+ベクトル模型: 長さ $l_1,l_2$ の2本を足すと、合成 $\hat{\mathbf J}$ の長さは相対角度で変わる。平行のとき最長 $J=l_1+l_2=2$、反平行のとき最短 $J=|l_1-l_2|=0$。量子論では向きが飛び飛びなので $J$ も両端の間を1刻みで $0,1,2$ をとる。</p>
+
+<p><strong>(2) 数え上げ</strong></p>
+$$\sum_{J=0}^{2}(2J+1)=1+3+5=9,\qquad (2l_1+1)(2l_2+1)=3\times3=9.$$
+<p>両辺 $9$ で一致。合成の前後で状態の総数（Hilbert 空間の次元）が保存する。</p>
+
+<p><strong>(3) $J_z$ 多重度の表</strong></p>
+<table>
+<tr><th>$J_z/\hbar$</th><th>単純積 $(m_1,m_2)$</th><th>$N(J_z)$</th></tr>
+<tr><td>$+2$</td><td>$(+1,+1)$</td><td>1</td></tr>
+<tr><td>$+1$</td><td>$(+1,0),(0,+1)$</td><td>2</td></tr>
+<tr><td>$0$</td><td>$(+1,-1),(0,0),(-1,+1)$</td><td>3</td></tr>
+<tr><td>$-1$</td><td>$(0,-1),(-1,0)$</td><td>2</td></tr>
+<tr><td>$-2$</td><td>$(-1,-1)$</td><td>1</td></tr>
+</table>
+<p>（合計 $1+2+3+2+1=9$ で (2) と整合。）</p>
+<p>読み取りの論理: $J$ の多重項は $J_z=-J,\dots,+J$ を1状態ずつ供給するので $N(J_z)=\sum_{J\ge|J_z|}n_J$、よって多重項の個数 $n_J=N(J_z{=}J)-N(J_z{=}J{+}1)$。上から順に:</p>
+<ul>
+<li>$J=2$: $n_2=N(2)-N(3)=1-0=1$</li>
+<li>$J=1$: $n_1=N(1)-N(2)=2-1=1$</li>
+<li>$J=0$: $n_0=N(0)-N(1)=3-2=1$</li>
+</ul>
+<p>こうして表だけから許容 $J=0,1,2$（各1つ）が一意に決まる。</p>
+
+<p><strong>(4) 最大 $J_z$ 状態と $J=2$ への帰属</strong></p>
+<p>最大 $J_z=+2\hbar$ をもつ単純積は $(+1,+1)$ ただ1つ:
+$$\psi_{(2,2)}=|{+1},{+1}\rangle=|Y_{1,1}\rangle|Y_{1,1}\rangle.$$
+（混ざらない理由）$\hat J^2$ の非対角項 $\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}$ は $J_z$ を保ったまま混ぜるが、$J_z=+2$ をもつ単純積はこれ1つで相手がいない。よって自身が $\hat J^2$ の固有状態。</p>
+<p>作用させると（$\hat L_i^2=l(l+1)\hbar^2=2\hbar^2$）:
+$$\hat L_1^2|{+1},{+1}\rangle=\hat L_2^2|{+1},{+1}\rangle=2\hbar^2|{+1},{+1}\rangle,$$
+$$2\hat L_{1z}\hat L_{2z}|{+1},{+1}\rangle=2(+\hbar)(+\hbar)|{+1},{+1}\rangle=2\hbar^2|{+1},{+1}\rangle,$$
+$$\hat L_{1+}\hat L_{2-}|{+1},{+1}\rangle=0,\quad \hat L_{1-}\hat L_{2+}|{+1},{+1}\rangle=0\quad(\hat L_{i+}|Y_{1,1}\rangle=0).$$
+合計 $\hat J^2|{+1},{+1}\rangle=6\hbar^2|{+1},{+1}\rangle$。$\hat J^2\psi=J(J+1)\hbar^2\psi$ と比べ $J(J+1)=6\Rightarrow J=2$。また $\hat J_z|{+1},{+1}\rangle=2\hbar|{+1},{+1}\rangle$ で頂点（stretched state）と整合。$\blacksquare$</p>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) 三角条件から $J=0,1,2$ を全て挙げる（欠落・余分は減点）[2点]</li>
+<li>(1) ベクトル模型（平行→$J$最大、反平行→$J$最小、間は1刻み）[1点]</li>
+<li>(2) 左辺 $1+3+5=9$ を各J代入で示す [1点]</li>
+<li>(2) 右辺 $3\times3=9$、両辺一致・次元保存に言及 [1点]</li>
+<li>(3) 多重度 $N=1,2,3,2,1$ の表が正しい、合計9の整合 [2点]</li>
+<li>(3) $n_J=N(J)-N(J+1)$ で上から $J=2,1,0$ が各1つと導く論理 [2点]</li>
+<li>(4) 最大 $J_z$ 状態 $|{+1},{+1}\rangle=|Y_{1,1}\rangle|Y_{1,1}\rangle$ [1点]</li>
+<li>(4) 「$J_z=+2$ の単純積が唯一＝混ざる相手なし」の論拠 [1点]</li>
+<li>(4) $\hat J^2$ を作用させ $6\hbar^2=J(J+1)\hbar^2\Rightarrow J=2$ を導く [2点]</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>許容 $J$ の下限を $0$ と早合点。正しくは $|l_1-l_2|$（今回はたまたま $l_1=l_2$ で $0$）。他の $l_1,l_2$ で落としやすい。</li>
+<li>数え上げで左辺を多重項の個数（3個）だけ数え、$2J+1$ の重みを掛け忘れる。</li>
+<li>$J_z=0$ の $(0,0)$ を数え落として $N(0)=2$ とする。正しくは3つ。</li>
+<li>表を書くだけで $n_J=N(J)-N(J+1)$ の差の論理を書かない（説明が採点対象）。</li>
+<li>$\hat L_i^2$ の固有値を $(l\hbar)^2=\hbar^2$ とする。正しくは $l(l+1)\hbar^2=2\hbar^2$。</li>
+<li>昇降項を「$J_z$ を変えるから0」と誤説明。実際は $J_z$ 保存で、$m=+1$ が上端で $\hat L_+$ が消える（$\sqrt{2-m(m+1)}=0$）から0。</li>
+<li>$J(J+1)=6$ から $J=6$ や $J=3$ と早合点。$J=2$。</li>
+</ul>
+</div>
+</div>
+
+<!-- ############################################################ -->
+<!-- 発展 -->
+<!-- ############################################################ -->
+
+<div class="qwrap">
+<h2>問7. 最大 $J_z$ 状態からの $\hat J_-$ 系統的生成（三重項／一重項） <span class="badge hatten">発展</span></h2>
+
+<div class="problem">
+<p><strong>問題.</strong> 2つのスピン $1/2$（$s=1/2$、固有関数 $\chi^{(\pm)}$）の合成 $\hat{\mathbf S}=\hat{\mathbf s}_1+\hat{\mathbf s}_2$ を考える。$|{\uparrow\uparrow}\rangle\equiv\chi_1^{(+)}\chi_2^{(+)}$ などと略記し、合成状態を $\psi_{(S,S_z)}$ と書く。</p>
+<p>(1) 合成スピン量子数 $S$ のとり得る値をすべて求め、数え上げ $\sum(2S+1)=(2s_1+1)(2s_2+1)$ で検算せよ。</p>
+<p>(2) $S$ の最大値に対し最大 $S_z$ の状態 $\psi_{(S,S)}$ を単純積で表し、他の項が混ざらない理由を述べよ。</p>
+<p>(3) (2) の状態に $\hat S_-=\hat s_{1-}+\hat s_{2-}$ を順次作用させ、$S$ が最大値の残りの状態をすべて求めよ。規格化係数がどこから出るかを $\hat S_-\psi_{(S,S_z)}=\hbar\sqrt{S(S+1)-S_z(S_z-1)}\,\psi_{(S,S_z-1)}$ と突き合わせて示せ。</p>
+<p>(4) $\psi_{(1,0)}$ に直交する $S_z=0$ の規格化状態 $\psi_{(0,0)}$ を求め、$\hat S^2$ を作用させて $S=0$ の固有状態であることを確認せよ（$\hat S^2=\hat s_1^2+\hat s_2^2+2\hat s_{1z}\hat s_{2z}+\hat s_{1+}\hat s_{2-}+\hat s_{1-}\hat s_{2+}$ を用いてよい）。</p>
+<p>(5) $S_z=0$ の基底 $\{|{\uparrow\downarrow}\rangle,|{\downarrow\uparrow}\rangle\}$ で $\hat S^2$ を $2\times2$ 行列 $M$ で表し（全成分明示）、永年方程式を解いて固有値・規格化固有ベクトルを求め、(3)(4) の結果と一致することを確認せよ。</p>
+</div>
+
+<details class="solution">
+<summary>▶ 解答を開く</summary>
+<p><strong>(1) 許容 $S$ と数え上げ</strong></p>
+<p>三角条件 $|s_1-s_2|\le S\le s_1+s_2$、$s_1=s_2=\tfrac12$ より $S=0,1$。
+$$\sum_{S=0}^{1}(2S+1)=3+1=4=(2\cdot\tfrac12+1)^2=2\times2.$$
+$S=1$ が三重項（3状態）、$S=0$ が一重項（1状態）。</p>
+
+<p><strong>(2) 最大 $S_z$ 状態</strong></p>
+<p>$S=1$、$S_z=+1$ を実現する単純積は $|{\uparrow\uparrow}\rangle$ ただ一つ:
+$$\psi_{(1,1)}=|{\uparrow\uparrow}\rangle.$$
+理由: $\hat S^2$ の交差項 $\hat s_{1+}\hat s_{2-}+\hat s_{1-}\hat s_{2+}$ は $S_z$ を保って混ぜるが、$S_z=+1$ の単純積はこれ1つで相手がいない。よって自身が $\hat S^2$ の固有状態で $S=1$ の最大 $S_z$ 状態。</p>
+
+<p><strong>(3) $\hat S_-$ による系統的生成</strong></p>
+<p>各スピンに $\hat s_-\chi^{(+)}=\hbar\chi^{(-)},\ \hat s_-\chi^{(-)}=0$。$\hat S_-=\hat s_{1-}+\hat s_{2-}$ は両粒子に足し算で作用。</p>
+<p>$S_z=+1\to 0$:
+$$\hat S_-\psi_{(1,1)}=\hbar|{\downarrow\uparrow}\rangle+\hbar|{\uparrow\downarrow}\rangle=\hbar\big(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle\big).$$
+関係式より $\hat S_-\psi_{(1,1)}=\hbar\sqrt{2}\,\psi_{(1,0)}$。等置して
+$$\psi_{(1,0)}=\tfrac1{\sqrt2}\big(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle\big).$$
+規格化係数 $1/\sqrt2$ は関係式の係数 $\sqrt2$ の逆数として自動的に出る。</p>
+<p>$S_z=0\to-1$:
+$$\hat S_-\psi_{(1,0)}=\tfrac1{\sqrt2}\big(\hbar|{\downarrow\downarrow}\rangle+\hbar|{\downarrow\downarrow}\rangle\big)=\sqrt2\,\hbar\,|{\downarrow\downarrow}\rangle=\sqrt2\,\hbar\,\psi_{(1,-1)}.$$
+よって $\psi_{(1,-1)}=|{\downarrow\downarrow}\rangle$。$\hat S_-\psi_{(1,-1)}=0$ で下端が閉じる。三重項は
+$$\psi_{(1,1)}=|{\uparrow\uparrow}\rangle,\ \psi_{(1,0)}=\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle),\ \psi_{(1,-1)}=|{\downarrow\downarrow}\rangle.$$</p>
+
+<p><strong>(4) 直交状態＝一重項 $\psi_{(0,0)}$</strong></p>
+<p>$S_z=0$ の単純積は2つ。$\psi_{(1,0)}$ に直交する規格化状態は
+$$\psi_{(0,0)}=\tfrac1{\sqrt2}\big(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle\big)\qquad(\langle\psi_{(1,0)}|\psi_{(0,0)}\rangle=\tfrac12(1-1)=0).$$
+$\hat S^2$ を作用させる。$\hat S^2|{\uparrow\downarrow}\rangle=\hbar^2|{\uparrow\downarrow}\rangle+\hbar^2|{\downarrow\uparrow}\rangle$、$\hat S^2|{\downarrow\uparrow}\rangle=\hbar^2|{\downarrow\uparrow}\rangle+\hbar^2|{\uparrow\downarrow}\rangle$（問5(4)と同じ計算）。よって
+$$\hat S^2\psi_{(0,0)}=\tfrac1{\sqrt2}\big[(\hbar^2|{\uparrow\downarrow}\rangle+\hbar^2|{\downarrow\uparrow}\rangle)-(\hbar^2|{\downarrow\uparrow}\rangle+\hbar^2|{\uparrow\downarrow}\rangle)\big]=0.$$
+$\hat S^2\psi_{(0,0)}=0=0\cdot(0+1)\hbar^2\psi_{(0,0)}$ より $S=0$。一重項である。（参考: $\hat S^2\psi_{(1,0)}=2\hbar^2\psi_{(1,0)}$ で $S=1$。）</p>
+
+<p><strong>(5) $2\times2$ 対角化</strong></p>
+<p>(4) の計算から（単位 $\hbar^2$）
+$$M=\hbar^2\begin{pmatrix}1&1\\ 1&1\end{pmatrix}.$$
+永年方程式 $\det[M-\lambda\hbar^2 I]=\hbar^4[(1-\lambda)^2-1]=0\Rightarrow\lambda=2,0$。検算: $\mathrm{tr}\,M=2\hbar^2$、$\det M=0$。</p>
+<ul>
+<li>$\lambda=2$: $v_1=v_2$、$\mathbf v_+=\tfrac1{\sqrt2}(1,1)^{\mathsf T}$。$S(S+1)=2\Rightarrow S=1$。状態 $\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle)=\psi_{(1,0)}$。</li>
+<li>$\lambda=0$: $v_1=-v_2$、$\mathbf v_-=\tfrac1{\sqrt2}(1,-1)^{\mathsf T}$。$S=0$。状態 $\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)=\psi_{(0,0)}$。</li>
+</ul>
+<p>これらは (3) の $\hat S_-$ ルート、(4) の直交状態と完全に一致する。まとめ:
+$$\underbrace{\{|{\uparrow\uparrow}\rangle,\ \tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle),\ |{\downarrow\downarrow}\rangle\}}_{S=1\ \text{三重項(対称)}},\qquad
+\underbrace{\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)}_{S=0\ \text{一重項(反対称)}}.$$</p>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) 三角条件から $S=0,1$（2点）。数え上げ $3+1=4=2\times2$ で検算（2点）</li>
+<li>(2) $\psi_{(1,1)}=|{\uparrow\uparrow}\rangle$（2点）。「$S_z=+1$ の単純積は1つで混ざる相手なし」の理由（2点、なければ半減）</li>
+<li>(3) $\hat S_-=\hat s_{1-}+\hat s_{2-}$ を両粒子に足し算で作用（2点）。$\hat S_-|{\uparrow\uparrow}\rangle=\hbar(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle)$（2点）。係数 $\sqrt2$ と突き合わせ $\psi_{(1,0)}$ の規格化（2点）。$\psi_{(1,-1)}=|{\downarrow\downarrow}\rangle$（2点）</li>
+<li>(4) 直交条件から $\psi_{(0,0)}=\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)$ を規格化つきで（3点）。$\hat S^2\psi_{(0,0)}=0$ を交差項込みで計算し $S=0$（3点）</li>
+<li>(5) $M=\hbar^2[[1,1],[1,1]]$ を全成分明示（3点）。固有値 $2\hbar^2,0$（2点）。固有ベクトル $\tfrac1{\sqrt2}(1,\pm1)$、$S=1,0$ 対応（3点）。(3)(4)との一致を明言（1点）</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>許容 $S$ の下限を「最小は0」と書く（一般には $|s_1-s_2|$。三角条件から導く）。</li>
+<li>数え上げ検算を省く。合成問題では必須。</li>
+<li>$\hat S_-$ を片方のスピンだけに作用させる。$\hat S_-=\hat s_{1-}+\hat s_{2-}$ で必ず両方に足す。</li>
+<li>規格化係数 $1/\sqrt2$ を落とす／根拠なく付ける。関係式の係数の逆数として出ることを示す。</li>
+<li>$\hat S^2$ の交差項を $\hat s_{1x}\hat s_{2x}+\hat s_{1y}\hat s_{2y}$ のまま扱って詰まる。昇降形に直すと機械的。</li>
+<li>$\hat S^2$ の固有値を $S^2\hbar^2$ と誤る。正しくは $S(S+1)\hbar^2$（$S=1$ なら $2\hbar^2$）。</li>
+<li>永年方程式を $\det M-\lambda=0$ と書く（$\lambda$ は対角全部から引く）。</li>
+<li>端の $|{\uparrow\uparrow}\rangle,|{\downarrow\downarrow}\rangle$ を数え忘れる／対角化に含めようとする。$S_z=\pm1$ は単一積で $2\times2$ の対象外。</li>
+<li>三重項(対称)と一重項(反対称)の相対符号を取り違える。$\psi_{(0,0)}$ は $-$ 符号。</li>
+</ul>
+</div>
+</div>
+
+</body>
+</html>

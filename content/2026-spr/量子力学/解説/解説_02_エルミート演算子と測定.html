@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 §4: エルミート演算子と測定理論 (期末対策)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.55em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.25em;
+  margin-top: 2.4em;
+  color: #222;
+  border-left: 6px solid #1e6091;
+  padding-left: 0.6em;
+}
+h3 {
+  font-size: 1.05em;
+  margin-top: 1.6em;
+  color: #333;
+}
+h4 { font-size: 0.98em; margin-top: 1.2em; color: #444; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.spine {
+  background: #e3f2fd;
+  border-left: 4px solid #1565c0;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.answer-template {
+  background: #f3e5f5;
+  border: 2px dashed #8e24aa;
+  padding: 0.9em 1.1em;
+  margin: 1em 0;
+  font-size: 0.96em;
+}
+.answer-template h4 { margin-top: 0; color: #6a1b9a; }
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #aaa; padding: 0.4em 0.7em; vertical-align: top; }
+th { background: #f0f0f0; }
+.chain-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 1em;
+  border-radius: 5px;
+  margin: 1em 0;
+}
+.chain-diagram .step {
+  padding: 0.5em 0.9em;
+  background: #fff;
+  border-left: 4px solid #1976d2;
+  border-radius: 3px;
+}
+.chain-diagram .arrow {
+  text-align: center;
+  color: #1976d2;
+  font-weight: bold;
+}
+.pill {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border-radius: 10px;
+  font-size: 0.85em;
+  background: #eee;
+  margin: 0 0.2em;
+}
+.pill.high { background: #ffcdd2; color: #b71c1c; }
+.pill.mid { background: #ffe0b2; color: #e65100; }
+.pill.low { background: #e0e0e0; color: #424242; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>量子力学 §4: エルミート演算子と測定理論 (期末対策)</h1>
+
+<p><strong>この資料の柱:</strong> 「物理量はエルミート演算子で表される」というただ一つの要請から、測定・確率・期待値・展開・直交性が芋づる式に出てくる。この一本道を見えるようにする。公式を丸暗記せず、なぜそうなるかの導出を再現できることを最優先にする。</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>この順序で進める (前提依存 → 試験ウェイト → 具体→抽象 の順)。</p>
+
+  <ol class="roadmap">
+    <li>
+      <strong>1. Born解釈と波動関数への制約</strong> <span class="pill high">★★★</span><br>
+      <span class="why">なぜ最初: 期末問1の鉄板 (毎年出題)。あらゆる測定議論の土台。答案の定型文を最初に固める</span>
+    </li>
+    <li>
+      <strong>2. Dirac bra-ket と内積・ノルム</strong> <span class="pill mid">★★</span><br>
+      <span class="why">なぜ次: 以下の全計算で使う記法。定義がわからないと後の証明が読めない</span>
+    </li>
+    <li>
+      <strong>3. エルミート演算子の定義</strong> <span class="pill high">★★★</span><br>
+      <span class="why">なぜここ: 「物理量 = エルミート演算子」という要請。以下の柱すべての起点</span>
+    </li>
+    <li>
+      <strong>4. エルミート演算子の固有値は実数 (証明)</strong> <span class="pill high">★★★</span><br>
+      <span class="why">なぜここ: 「測定値が実数である」という物理要求を保証する定理。導出が試験でよく出る</span>
+    </li>
+    <li>
+      <strong>5. 異なる固有値の固有関数は直交 (証明)</strong> <span class="pill high">★★★</span><br>
+      <span class="why">なぜここ: 展開係数を取り出す仕組みの根拠。演習問題3の題材</span>
+    </li>
+    <li>
+      <strong>6. 完備性と展開公理</strong> <span class="pill high">★★★</span><br>
+      <span class="why">なぜここ: 任意の状態を固有関数で分解できる保証。射影の意味を掴む</span>
+    </li>
+    <li>
+      <strong>7. 展開係数と測定確率・期待値</strong> <span class="pill high">★★★</span><br>
+      <span class="why">なぜここ: ここが「量子測定」そのもの。演習4 (期待値の導出) 頻出</span>
+    </li>
+    <li>
+      <strong>8. パリティ演算子</strong> <span class="pill mid">★★</span><br>
+      <span class="why">なぜここ: 具体的なエルミート演算子の例。対称井戸で使う</span>
+    </li>
+    <li>
+      <strong>9. 交換子と同時固有関数</strong> <span class="pill mid">★★</span><br>
+      <span class="why">なぜ最後: 不確定性原理につながる。より抽象なので最後に</span>
+    </li>
+  </ol>
+
+  <h3>出題予測</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当要点</th></tr>
+    <tr><td>語句説明・記述 (問1の定型)</td><td>1 (Born解釈と制約)</td></tr>
+    <tr><td>証明問題</td><td>4 (固有値実数), 5 (直交性), 7 (期待値の導出)</td></tr>
+    <tr><td>計算問題 (規格化・確率・期待値)</td><td>7 (演習5型)</td></tr>
+    <tr><td>論証・空欄補充</td><td>3, 6, 9 (可換なら同時固有関数)</td></tr>
+  </table>
+
+  <div class="spine">
+    <strong>本資料の芯:</strong>
+    <p style="margin:0.4em 0">「物理量はエルミート演算子」というたった一つの要請から、以下がドミノで導かれる:</p>
+    <ol style="margin:0.4em 0">
+      <li>エルミート → <strong>固有値が実数</strong> (測定値は実数だから当然)</li>
+      <li>エルミート → <strong>異なる固有値の固有関数は直交</strong></li>
+      <li>直交 + 完備 → <strong>任意の \(\psi\) を \(\sum a_n u_n\) と展開できる</strong></li>
+      <li>規格化から \(\sum|a_n|^2 = 1\) → \(|a_n|^2\) が確率</li>
+      <li>期待値 \(\langle\hat O\rangle = \sum |a_n|^2 o_n\) が自動で出る</li>
+    </ol>
+    <p style="margin:0.4em 0">この5段のドミノを書ければ、量子測定の理論は全て手中にある。</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     深掘り 1: Born解釈と制約 (最重要・毎年問1)
+============================================================ -->
+<section>
+  <h2>1. Born解釈と波動関数への制約</h2>
+
+  <div class="key-point">
+    <strong>Born解釈 (一行):</strong> 波動関数 \(\psi(x,t)\) 自身は物理的観測量ではなく、その絶対値の2乗 \(|\psi(x,t)|^2\) が「時刻 \(t\) に位置 \(x\) で粒子を見つける <em>確率密度</em>」を与える。
+  </div>
+
+  \[
+  P(x,t)\,dx = |\psi(x,t)|^2\, dx
+  \]
+
+  <h3>なぜこの解釈が「制約」を生むか</h3>
+  <p>「確率」として意味を持たせるためには \(|\psi|^2\) が確率密度として振る舞えないといけない。これがそのまま \(\psi\) に対する制約になる。<strong>Schrödinger方程式が課す条件ではなく、確率解釈が課す条件</strong>である点が重要。</p>
+
+  <h3>\(\psi\) が満たすべき4つの制約</h3>
+
+  <table>
+    <tr><th>制約</th><th>数式</th><th>理由</th></tr>
+    <tr>
+      <td>(a) 規格化可能 (2乗可積分)</td>
+      <td>\(\displaystyle\int_{-\infty}^{\infty}|\psi|^2 dx = 1\)</td>
+      <td>全空間で見つかる確率は 1。積分が発散するなら確率解釈できない</td>
+    </tr>
+    <tr>
+      <td>(b) 遠方でゼロ</td>
+      <td>\(|x|\to\infty\) で \(\psi \to 0\)</td>
+      <td>(a) の可積分から必要 (無限遠に留まる確率が有限ではダメ)</td>
+    </tr>
+    <tr>
+      <td>(c) \(\psi\) と \(\psi'\) の連続性</td>
+      <td>\(\psi(x),\ \psi'(x)\) が \(x\) について連続</td>
+      <td>確率密度が飛ぶと物理的におかしい。\(\psi'\) の連続は運動量演算子 \(\hat p = -i\hbar\partial_x\) の期待値が有限であるために必要</td>
+    </tr>
+    <tr>
+      <td>(d) 一価性</td>
+      <td>\(\psi(x)\) は \(x\) の1価関数</td>
+      <td>ある点で確率密度が2つ値を取ることはあり得ない</td>
+    </tr>
+  </table>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「\(\psi\) が観測される」わけではない。観測されるのは \(|\psi|^2\) (確率)。\(\psi\) は複素数であり、それ自体には物理的意味を持たせない</li>
+      <li>制約はSchrödinger方程式から出るのではなく <strong>Born解釈から出る</strong>。この違いを答案で書き分けると点数に効く (宗田採点)</li>
+      <li>ポテンシャルに \(\delta\) 関数がある場所では \(\psi'\) は連続でない。連続性は「無限に急な障壁がない場所で」の話</li>
+    </ul>
+  </div>
+
+  <h3>典型問題: 過去問の問1 (2006, 2007, 2008, 2015, 2018救済 ほぼ全年度)</h3>
+  <p>「\(\psi(x,t)\) に対するBorn解釈を述べ、それがもたらす \(\psi\) への制約について記しなさい」</p>
+
+  <div class="answer-template">
+    <h4>答案の定型 (これをそのまま書けるようにする)</h4>
+    <p>波動関数 \(\psi(x,t)\) は複素数値関数であり、それ自体は物理的観測量ではない。Bornの解釈によれば、その絶対値の2乗 \(|\psi(x,t)|^2\) が、時刻 \(t\) に位置 \(x\) 近傍で粒子を見出す<strong>確率密度</strong>を表す。すなわち、粒子を微小区間 \([x, x+dx]\) に見出す確率は \(|\psi(x,t)|^2 dx\) で与えられる。</p>
+    <p>この確率解釈が意味を持つためには、\(\psi\) は以下の制約を満たさなければならない。</p>
+    <ol>
+      <li><strong>規格化可能性 (2乗可積分)</strong>: 全空間で粒子を見出す確率が 1 でなければならないから、\(\displaystyle\int_{-\infty}^{\infty}|\psi(x,t)|^2 dx = 1\) を満たす必要がある。</li>
+      <li><strong>遠方での減衰</strong>: 積分の収束のため、\(|x|\to\infty\) で \(\psi\to 0\) でなければならない。</li>
+      <li><strong>\(\psi\) および \(\psi'\) の連続性</strong>: 確率密度が空間的に飛ばないこと、および運動量の期待値が有限に定まることが要求される。</li>
+      <li><strong>一価性</strong>: 各点で確率密度が一意に定まるため、\(\psi\) は \(x\) の一価関数でなければならない。</li>
+    </ol>
+    <p>これらの制約は Schrödinger 方程式そのものから導かれるのではなく、確率解釈を成立させるために波動関数に課される要請である。</p>
+  </div>
+
+  <p class="bridge">→ 次: この \(|\psi|^2\) を「確率」として扱うには、波動関数どうしの内積・ノルムをきちんと定義する必要がある。それがDirac bra-ket。</p>
+</section>
+
+<!-- ============================================================
+     深掘り 2: Dirac bra-ket
+============================================================ -->
+<section>
+  <h2>2. Dirac bra-ket 記法と内積・ノルム</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> 波動関数 \(\psi, \phi\) の <em>内積 (重なり積分)</em> を
+    \[
+    \langle\psi|\phi\rangle \equiv \int_{-\infty}^{\infty}\!\!dx\ \psi^*(x,t)\,\phi(x,t)
+    \]
+    と定義する。<strong>ケット \(|\psi\rangle\)</strong> = 状態ベクトル (縦ベクトル的)、<strong>ブラ \(\langle\psi|\)</strong> = その双対 (横ベクトルで複素共役)。
+  </div>
+
+  <h3>アナロジー: 3次元ベクトルの内積との対応</h3>
+  <p>ベクトル \(\vec a = (a_1, a_2, a_3)^T\)、\(\vec b = (b_1, b_2, b_3)^T\) の内積が \(\vec a\cdot\vec b = \sum_i a_i b_i\) だったのを、無限次元 (=関数) に拡張したものが bra-ket。「離散和 \(\sum_i\)」が「積分 \(\int dx\)」に、「実数の掛け算 \(a_i b_i\)」が「複素共役を取っての掛け算 \(\psi^*\phi\)」に置き換わっただけ。</p>
+
+  <div class="example">
+    <p><strong>対応表 (ここが掴めれば量子力学の記法は9割理解できる):</strong></p>
+    <table>
+      <tr><th>ベクトル空間</th><th>波動関数空間</th></tr>
+      <tr><td>縦ベクトル \(\vec a\)</td><td>ケット \(|\psi\rangle\)</td></tr>
+      <tr><td>横ベクトル (転置) \(\vec a^T\)</td><td>ブラ \(\langle\psi|\) (複素共役+転置)</td></tr>
+      <tr><td>内積 \(\vec a^T\vec b = \sum_i a_i b_i\)</td><td>\(\langle\psi|\phi\rangle = \int\psi^*\phi\,dx\)</td></tr>
+      <tr><td>ノルム2乗 \(|\vec a|^2 = \vec a^T\vec a\)</td><td>\(\langle\psi|\psi\rangle = \int|\psi|^2 dx\)</td></tr>
+      <tr><td>基底 \(\hat e_i\cdot\hat e_j = \delta_{ij}\)</td><td>\(\langle u_n|u_m\rangle = \delta_{nm}\)</td></tr>
+      <tr><td>完備性 \(\sum_i \hat e_i\hat e_i^T = \mathbf 1\)</td><td>\(\sum_n |u_n\rangle\langle u_n| = \hat 1\)</td></tr>
+    </table>
+  </div>
+
+  <h3>重要な性質</h3>
+  <ul>
+    <li><strong>複素共役の入れ替え</strong>: \(\langle\psi|\phi\rangle^* = \langle\phi|\psi\rangle\) — 一般に内積は複素数、共役を取ると引数が入れ替わる</li>
+    <li><strong>ノルムは実の非負</strong>: \(\langle\psi|\psi\rangle = \int|\psi|^2 dx \geq 0\) — Born解釈の規格化はこれ =1</li>
+    <li><strong>規格化条件</strong>: \(\langle\psi|\psi\rangle = 1\)</li>
+    <li><strong>運動量空間でも同型</strong>: \(\langle\phi_1|\phi_2\rangle = \int\phi_1^*(p,t)\phi_2(p,t)\,dp\)。Parseval定理により座標表示と運動量表示で同じ値 \(\langle\psi_1|\psi_2\rangle = \langle\phi_1|\phi_2\rangle\)</li>
+  </ul>
+
+  <h3>演算子の期待値</h3>
+  <p>演算子 \(\hat O\) の期待値は「ブラで挟む」形で書く:</p>
+  \[
+  \langle\hat O\rangle = \langle\psi|\hat O|\psi\rangle = \int_{-\infty}^{\infty}\!\!dx\ \psi^*(x,t)\,\hat O\,\psi(x,t)
+  \]
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>\(\langle\psi|\phi\rangle\) は数値 (スカラー、一般に複素数)。ベクトルではない</li>
+      <li>\(\psi^*\) と書くとき、実数関数なら \(\psi^* = \psi\) なので単なる \(\int\psi\phi\,dx\) になる (演習4・A.2の証明で使うテクニック)</li>
+      <li>\(\langle\psi|\hat O|\psi\rangle\) の中で \(\hat O\) はケット側 (右側) の \(\psi\) に作用する</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次: 物理量に対応する演算子は「エルミート」でなければならない。それがどういう条件か。</p>
+</section>
+
+<!-- ============================================================
+     深掘り 3: エルミート演算子の定義
+============================================================ -->
+<section>
+  <h2>3. エルミート演算子の定義</h2>
+
+  <div class="key-point">
+    <strong>定義 (要請):</strong> 物理的オブザーバブル (観測可能量) に対応する演算子 \(\hat O\) は <em>エルミート</em> でなければならない。数式では:
+    \[
+    \langle\psi|\hat O|\phi\rangle^* = \langle\phi|\hat O|\psi\rangle
+    \qquad (\text{任意の } \psi, \phi)
+    \]
+    特に \(\psi = \phi\) の場合、\(\langle\hat O\rangle^* = \langle\hat O\rangle\)、すなわち期待値が実数。
+  </div>
+
+  <h3>2つの同値な書き方</h3>
+  <p>教科書 (4.9) の形と、伝統的な「移す」定義は等価:</p>
+  \[
+  \langle\psi|\hat O\phi\rangle = \langle\hat O\psi|\phi\rangle
+  \]
+  <p>意味: 演算子 \(\hat O\) を「右の \(\phi\) に作用させても」「左の \(\psi\) に作用させても」内積の値は同じ。</p>
+
+  <div class="example">
+    <p><strong>アナロジー (対称行列):</strong> 有限次元でエルミート演算子は「エルミート行列」に対応。実対称行列 \(A = A^T\) を思い出せばよい。\(\vec a^T A\vec b = (A\vec a)^T\vec b\) が成り立つ。複素数版だと \(A^\dagger = A\) (共役転置が自身に等しい)。</p>
+    <p>ベクトルの世界で「対称行列の固有値は実数、固有ベクトルは直交」を線形代数で習ったのと全く同じことが、無限次元の波動関数の世界でも起こる。</p>
+  </div>
+
+  <h3>物理量の例 (すべてエルミート)</h3>
+  <ul>
+    <li>位置 \(\hat x\) — 実数を掛けるだけなので明らかにエルミート</li>
+    <li>運動量 \(\hat p = -i\hbar\,\partial_x\) — \(i\) の因子が \(*\) で符号反転するのを、部分積分で打ち消して成立 (境界項がゼロ、Born制約 (b) から)</li>
+    <li>ハミルトニアン \(\hat H = \hat p^2/2m + V(\hat x)\) — 上記2つから</li>
+    <li>パリティ \(\hat P\) — 後述 (§8)</li>
+    <li>角運動量 \(\hat L_z\) など</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「演算子ならエルミート」ではない。例: \(\hat p^2\) はエルミートだが \(\hat x\hat p\) はエルミートでない (対称化した \((\hat x\hat p + \hat p\hat x)/2\) にすればエルミート)</li>
+      <li>エルミートは <strong>要請</strong> であって「証明する事実」ではない。物理量にはエルミートな演算子を対応させると<strong>決める</strong>。理由は「測定値 (=固有値、=期待値) が実数でなければ物理的に意味がないから」</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次: 「エルミート」を要請したことから最初に出る帰結が「固有値が実数」。ここから測定理論のドミノが始まる。</p>
+</section>
+
+<!-- ============================================================
+     深掘り 4: 固有値が実数であることの証明
+============================================================ -->
+<section>
+  <h2>4. エルミート演算子の固有値は実数 (証明)</h2>
+
+  <div class="key-point">
+    <strong>定理:</strong> \(\hat A\) がエルミート、\(\hat A\psi_a = a\psi_a\) ならば \(a\) は実数。
+  </div>
+
+  <h3>証明 (これは書けるようにする)</h3>
+
+  <p>\(\hat A\psi_a(x) = a\psi_a(x)\) の両辺に左から \(\psi_a^*(x)\) を掛けて全空間で積分する:</p>
+
+  \[
+  \begin{aligned}
+  \langle\psi_a|\hat A|\psi_a\rangle
+  &= \int_{-\infty}^{\infty}\!\!dx\ \psi_a^*(x)\,\hat A\,\psi_a(x) \\
+  &= \int_{-\infty}^{\infty}\!\!dx\ \psi_a^*(x)\,(a\,\psi_a(x)) \\
+  &= a\int_{-\infty}^{\infty}\!\!dx\ \psi_a^*(x)\psi_a(x) \\
+  &= a\,\langle\psi_a|\psi_a\rangle
+  \end{aligned}
+  \]
+
+  <p>したがって</p>
+  \[
+  a = \frac{\langle\psi_a|\hat A|\psi_a\rangle}{\langle\psi_a|\psi_a\rangle}
+  \]
+
+  <p>ここで \(\hat A\) がエルミートだから \(\langle\psi_a|\hat A|\psi_a\rangle\) は実数 (エルミートの定義 \(\langle\hat A\rangle^* = \langle\hat A\rangle\))。分母 \(\langle\psi_a|\psi_a\rangle = \int|\psi_a|^2 dx\) も明らかに実数の正の値。よって \(a\) は<strong>実数</strong>。■</p>
+
+  <div class="example">
+    <p><strong>物理的意味:</strong> 測定して得られる値 (=固有値) が実数であることは、「物理的な観測量は実数値である」という当たり前の要求と矛盾しない。これがエルミート性を要請する動機そのもの。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>証明のポイントは「\(\hat A\psi_a\) に対して \(\psi_a^*\) を左から掛ける」というワンパターン。この操作を「ブラで挟む」と読み替えられればbra-ket記法にすぐ乗る</li>
+      <li>「複素共役して固有値方程式を書き直す」というやり方もある: \((\hat A\psi_a)^* = a^*\psi_a^*\) の両辺に \(\psi_a\) を掛けて積分し、エルミート性 (4.9) で入れ替えて \(a\langle\psi_a|\psi_a\rangle = a^*\langle\psi_a|\psi_a\rangle\) → \(a = a^*\)。こっちの方が短い</li>
+    </ul>
+  </div>
+
+  <h4>別バージョンの証明 (こちらも書けるように)</h4>
+  <p>\(\hat A\psi_a = a\psi_a\) の複素共役を取り \((\hat A\psi_a)^* = a^*\psi_a^*\)。両者から:</p>
+  \[
+  \langle\psi_a|\hat A|\psi_a\rangle = a\langle\psi_a|\psi_a\rangle, \quad
+  \langle\psi_a|\hat A|\psi_a\rangle^* = a^*\langle\psi_a|\psi_a\rangle
+  \]
+  <p>エルミート性より \(\langle\psi_a|\hat A|\psi_a\rangle^* = \langle\psi_a|\hat A|\psi_a\rangle\)、両辺を引くと \((a-a^*)\langle\psi_a|\psi_a\rangle = 0\)、\(\langle\psi_a|\psi_a\rangle\neq 0\) だから \(a = a^*\)、すなわち \(a\) は実数。■</p>
+
+  <p class="bridge">→ 次: エルミート性は「固有値が実数」だけでなく「異なる固有値の固有関数が直交する」ことまで保証する。これが展開の基盤。</p>
+</section>
+
+<!-- ============================================================
+     深掘り 5: 異なる固有値の固有関数は直交
+============================================================ -->
+<section>
+  <h2>5. 異なる固有値の固有関数は直交 (証明)</h2>
+
+  <div class="key-point">
+    <strong>定理:</strong> \(\hat A\) がエルミート、\(\hat A\psi_a = a\psi_a\), \(\hat A\psi_b = b\psi_b\)、\(a \neq b\) ならば \(\langle\psi_a|\psi_b\rangle = 0\)。
+  </div>
+
+  <h3>証明 (演習3、教科書 (4.22)〜(4.24))</h3>
+
+  <p>エルミート性 (4.22): \(\langle\psi|\hat A|\phi\rangle^* = \langle\phi|\hat A|\psi\rangle\) を \(\psi = \psi_b,\ \phi = \psi_a\) に適用する。</p>
+
+  <p>まず2つの量を計算:</p>
+  \[
+  \langle\psi_a|\hat A|\psi_b\rangle = \langle\psi_a|b\psi_b\rangle = b\langle\psi_a|\psi_b\rangle
+  \]
+  \[
+  \langle\psi_b|\hat A|\psi_a\rangle = \langle\psi_b|a\psi_a\rangle = a\langle\psi_b|\psi_a\rangle
+  \]
+
+  <p>2番目の共役を取ると:</p>
+  \[
+  \langle\psi_b|\hat A|\psi_a\rangle^* = a^*\langle\psi_b|\psi_a\rangle^* = a\langle\psi_a|\psi_b\rangle
+  \]
+  <p>(ここで \(a\) は実数 (要点4)、\(\langle\psi_b|\psi_a\rangle^* = \langle\psi_a|\psi_b\rangle\) を使った)</p>
+
+  <p>エルミート性から \(\langle\psi_a|\hat A|\psi_b\rangle = \langle\psi_b|\hat A|\psi_a\rangle^*\)、したがって:</p>
+  \[
+  b\langle\psi_a|\psi_b\rangle = a\langle\psi_a|\psi_b\rangle
+  \]
+  \[
+  (b - a)\langle\psi_a|\psi_b\rangle = 0
+  \]
+  <p>仮定より \(a \neq b\) だから \(\langle\psi_a|\psi_b\rangle = 0\)。■</p>
+
+  <div class="example">
+    <p><strong>具体例 (無限井戸):</strong> 標準無限障壁井戸 \([0, a]\) の固有関数 \(u_n(x) = \sqrt{2/a}\sin(n\pi x/a)\) に対して:</p>
+    \[
+    \langle u_n|u_m\rangle = \frac{2}{a}\int_0^a \sin\!\left(\frac{n\pi x}{a}\right)\sin\!\left(\frac{m\pi x}{a}\right)dx = \delta_{nm}
+    \]
+    <p>三角関数の直交性という数学的事実として知っていた式が、じつは「\(\hat H\) がエルミートだから」という物理原理から出ている、というのが要点。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「異なる固有値なら」直交する、が保証される。<strong>同じ固有値 (縮退) の場合</strong>は自動では直交しないが、Gram-Schmidt で直交化できる (それ以降は直交基底として扱える)</li>
+      <li>「規格化」は別問題。定理は「重なりがゼロ」までしか言わない。ノルム =1 にするには規格化因子を掛ける必要がある (演習1・2)</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次: 直交する固有関数がある。これを基底として使えば任意の状態を展開できる。それが「完備性」と「展開公理」。</p>
+</section>
+
+<!-- ============================================================
+     深掘り 6: 完備性と展開公理
+============================================================ -->
+<section>
+  <h2>6. 完備性と展開公理</h2>
+
+  <div class="key-point">
+    <strong>展開公理:</strong> エルミート演算子 \(\hat A\) の固有関数の集合 \(\{u_n\}\) は <em>完備系</em> をなす。すなわち任意の (許される) 波動関数 \(\psi(x)\) を、それらの線形結合として書ける:
+    \[
+    \psi(x) = \sum_n a_n\, u_n(x)
+    \]
+    完備性の数式的表現:
+    \[
+    \sum_n |u_n\rangle\langle u_n| = \hat 1 \quad (\text{恒等演算子})
+    \]
+  </div>
+
+  <h3>展開係数の取り出し方</h3>
+  <p>直交性 \(\langle u_m|u_n\rangle = \delta_{mn}\) を使えば、係数 \(a_n\) は簡単に取り出せる。\(\psi = \sum_n a_n u_n\) の両辺に左から \(\langle u_m|\) を掛ける:</p>
+  \[
+  \langle u_m|\psi\rangle = \sum_n a_n\underbrace{\langle u_m|u_n\rangle}_{=\delta_{mn}} = a_m
+  \]
+  \[
+  \boxed{\ a_n = \langle u_n|\psi\rangle = \int u_n^*(x)\psi(x)\,dx\ }
+  \]
+
+  <div class="example">
+    <p><strong>アナロジー (3次元ベクトルの分解):</strong> 3次元ベクトル \(\vec A\) を基底 \(\hat e_1, \hat e_2, \hat e_3\) で展開すると \(\vec A = \sum_i A_i \hat e_i\)、係数は \(A_i = \hat e_i\cdot\vec A\)。これと全く同じ構造。</p>
+    <table>
+      <tr><th>ベクトル</th><th>波動関数</th></tr>
+      <tr><td>\(\vec A = \sum_i A_i \hat e_i\)</td><td>\(\psi = \sum_n a_n u_n\)</td></tr>
+      <tr><td>\(A_i = \hat e_i\cdot\vec A\)</td><td>\(a_n = \langle u_n|\psi\rangle\)</td></tr>
+      <tr><td>\(\sum_i\hat e_i\hat e_i^T = \mathbf 1\)</td><td>\(\sum_n|u_n\rangle\langle u_n| = \hat 1\)</td></tr>
+    </table>
+    <p>基底が完備 (=空間を張り切っている) だから、任意のベクトルを分解できる。関数空間でも同じ。</p>
+  </div>
+
+  <h3>完備性 \(\sum_n |u_n\rangle\langle u_n| = \hat 1\) の意味</h3>
+  <p>\(|u_n\rangle\langle u_n|\) は「\(u_n\) 方向への射影演算子」。任意の \(|\psi\rangle\) にこれを作用させると:</p>
+  \[
+  |u_n\rangle\langle u_n|\psi\rangle = \langle u_n|\psi\rangle\,|u_n\rangle = a_n|u_n\rangle
+  \]
+  <p>= 「\(\psi\) のうち \(u_n\) 方向の成分」を取り出す。すべての方向で射影を足すと元の状態が完全に再構成される:</p>
+  \[
+  \Big(\sum_n|u_n\rangle\langle u_n|\Big)|\psi\rangle = \sum_n a_n|u_n\rangle = |\psi\rangle
+  \]
+  <p>これが「完備」= 「基底で空間全体をカバーしている」の意味。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「展開公理」は <strong>公理</strong>。厳密には数学的に自明ではないが、量子力学では認める前提。エルミート性から完備性が自動的に出るというより「物理的に許される波動関数の空間ではそう仮定する」もの</li>
+      <li>展開は「離散的」でも「連続的」でもよい。位置演算子 \(\hat x\) の固有関数は連続基底 \(|x\rangle\)、\(\hat H\) (井戸) の固有関数は離散基底 \(|u_n\rangle\)。どちらも完備</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次: 「展開できる」ことがわかった。この係数 \(a_n\) には物理的意味がある — 測定確率。</p>
+</section>
+
+<!-- ============================================================
+     深掘り 7: 展開係数と測定確率・期待値
+============================================================ -->
+<section>
+  <h2>7. 展開係数と測定確率・期待値 (量子測定の中核)</h2>
+
+  <div class="key-point">
+    <strong>測定の確率解釈:</strong> \(\psi = \sum_n a_n u_n\) と展開したとき、
+    <ul>
+      <li>物理量 \(\hat A\) を測ると、固有値 \(a_n\) (実数!) が確率 \(|a_n|^2\) で観測される</li>
+      <li>期待値は \(\displaystyle\langle\hat A\rangle = \sum_n |a_n|^2\, a_n\) (\(a_n\) はここでは固有値、係数と紛らわしければ \(o_n\) と書く)</li>
+    </ul>
+  </div>
+
+  <h3>規格化から \(\sum|a_n|^2 = 1\) が出る (演習4の前半)</h3>
+
+  <p>時間依存を含めた \(\psi(x,t) = \sum_n a_n u_n(x) e^{-iE_n t/\hbar}\) に対して規格化条件 \(\langle\psi|\psi\rangle = 1\) を課す:</p>
+
+  \[
+  \begin{aligned}
+  1 = \langle\psi|\psi\rangle
+  &= \int_0^a dx \Big(\sum_n a_n u_n e^{-iE_n t/\hbar}\Big)^* \Big(\sum_m a_m u_m e^{-iE_m t/\hbar}\Big) \\
+  &= \sum_{n,m} a_n^* a_m\, e^{i(E_n-E_m)t/\hbar}\underbrace{\int_0^a u_n^*u_m\,dx}_{=\delta_{nm}} \\
+  &= \sum_n |a_n|^2
+  \end{aligned}
+  \]
+
+  <p>したがって \(\sum_n |a_n|^2 = 1\)。これは「\(|a_n|^2\) を全ての \(n\) について足すと 1」= 確率の総和が 1、という条件で、\(|a_n|^2\) を確率と解釈するのに整合する。時間依存の指数因子はエルミート固有関数の直交性で消える点がポイント。</p>
+
+  <h3>エネルギー期待値 \(\langle\hat E\rangle = \sum_n |a_n|^2 E_n\) の導出 (演習4 = 期末最頻出)</h3>
+
+  <p>\(\hat E = \hat H\) が固有関数 \(u_n\) に作用すると \(\hat H u_n = E_n u_n\)。したがって:</p>
+
+  \[
+  \begin{aligned}
+  \langle\hat E\rangle &= \langle\psi|\hat H|\psi\rangle \\
+  &= \int dx\,\Big(\sum_n a_n u_n e^{-iE_n t/\hbar}\Big)^* \hat H \Big(\sum_m a_m u_m e^{-iE_m t/\hbar}\Big) \\
+  &= \int dx\,\Big(\sum_n a_n^* u_n^* e^{iE_n t/\hbar}\Big) \Big(\sum_m a_m E_m u_m e^{-iE_m t/\hbar}\Big) \\
+  &= \sum_{n,m} a_n^* a_m E_m\, e^{i(E_n-E_m)t/\hbar} \underbrace{\int u_n^* u_m\,dx}_{=\delta_{nm}} \\
+  &= \sum_n |a_n|^2 E_n
+  \end{aligned}
+  \]
+
+  <div class="spine">
+    <strong>導出のツボ:</strong>
+    <ol>
+      <li>\(\hat H\) を \(u_m\) に作用させて \(E_m\) を出す (固有値方程式)</li>
+      <li>\(u_n^* u_m\) の積分で直交性 \(\delta_{nm}\) が効く</li>
+      <li>\(n = m\) だけ残るので、時間依存の指数因子 \(e^{i(E_n - E_m)t/\hbar}\) は 1 になり消える → <strong>期待値は時間に依存しない</strong> (エネルギーが保存量である反映)</li>
+    </ol>
+  </div>
+
+  <h3>一般化: どんなオブザーバブルでも同じ形</h3>
+  <p>\(\hat A u_n = a_n u_n\) となる固有関数で \(\psi = \sum_n c_n u_n\) と展開すれば:</p>
+  <ul>
+    <li>\(|c_n|^2\) = 固有値 \(a_n\) を観測する確率</li>
+    <li>\(\langle\hat A\rangle = \sum_n |c_n|^2 a_n\)</li>
+    <li>ゆらぎ \(\Delta A = \sqrt{\langle\hat A^2\rangle - \langle\hat A\rangle^2}\)、ただし \(\langle\hat A^k\rangle = \sum_n a_n^k|c_n|^2\)</li>
+  </ul>
+
+  <div class="example">
+    <p><strong>典型問題 (演習5、頻出):</strong> 標準無限障壁井戸で</p>
+    \[
+    \psi(x,t) = N\{2u_1 e^{-iE_1 t/\hbar} + (1-2i)u_2 e^{-iE_2 t/\hbar} - 3i u_3 e^{-iE_3 t/\hbar}\}
+    \]
+    <ol>
+      <li><strong>規格化:</strong> \(\langle\psi|\psi\rangle = |N|^2(|2|^2 + |1-2i|^2 + |-3i|^2) = |N|^2(4 + 5 + 9) = 18|N|^2 = 1\)、よって \(N = 1/\sqrt{18}\)</li>
+      <li><strong>確率:</strong>
+        \(P(n=1) = |2N|^2 = 4/18 = 2/9\)、
+        \(P(n=2) = |(1-2i)N|^2 = 5/18\)、
+        \(P(n=3) = |-3i \cdot N|^2 = 9/18 = 1/2\)。合計 = 1 で整合</li>
+      <li><strong>エネルギー期待値:</strong>
+        \(\langle\hat E\rangle = \tfrac{2}{9}E_1 + \tfrac{5}{18}E_2 + \tfrac{1}{2}E_3\)。
+        ここで \(E_n = \hbar^2\pi^2 n^2/(2ma^2)\) を代入して整理する。</li>
+    </ol>
+    <p><strong>コツ:</strong> 複素係数はまず \(|c|^2 = c^*c\) で自乗絶対値を出す。\(|1-2i|^2 = 1^2 + 2^2 = 5\) のように実部・虚部を分けて計算する。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>展開係数 \(a_n\) は<strong>複素数</strong>。確率は必ず \(|a_n|^2\) (絶対値の2乗) で取る。\(a_n\) や \(\mathrm{Re}(a_n)\) ではない</li>
+      <li>「\(|a_n|^2\) が確率」というのは、\(u_n\) が<strong>規格直交基底</strong>のとき。規格化されていない基底では公式が異なる</li>
+      <li>期待値が時間に依存しないのは \(\hat H\) 自身の場合。\(\hat H\) と交換しない演算子 (例: \(\hat x\)) の期待値は時間依存する (Ehrenfest定理)</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次: エルミート演算子の具体例として、対称井戸で自然に出てくるパリティ演算子を見る。</p>
+</section>
+
+<!-- ============================================================
+     深掘り 8: パリティ演算子
+============================================================ -->
+<section>
+  <h2>8. パリティ演算子</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> パリティ演算子 \(\hat P\) は関数を原点に関して反転させる:
+    \[
+    \hat P f(x) = f(-x)
+    \]
+    エルミートであり、固有値は \(\pm 1\)、固有関数は<strong>偶関数と奇関数</strong>。
+  </div>
+
+  <h3>エルミート性の証明 (演習8、教科書 (A.2)〜(A.4))</h3>
+
+  <p>示すべきは \(\int\psi^*(x)\hat P\psi(x)\,dx\) が実数、すなわち \(\int\psi^*(x)\hat P\psi(x)\,dx - \left(\int\psi^*(x)\hat P\psi(x)\,dx\right)^* = 0\)。</p>
+
+  \[
+  \int_{-\infty}^{\infty}\!\!dx\,\psi^*(x)\hat P\psi(x) - \left(\int_{-\infty}^{\infty}\!\!dx\,\psi^*(x)\hat P\psi(x)\right)^*
+  \]
+  \[
+  = \int_{-\infty}^{\infty}\!\!dx\,\psi^*(x)\psi(-x) - \int_{-\infty}^{\infty}\!\!dx\,\psi^*(-x)\psi(x)
+  \]
+  <p>右側の積分で変数変換 \(y = -x\) (\(dy = -dx\)、積分範囲は反転):</p>
+  \[
+  \int_{-\infty}^{\infty}\!\!dx\,\psi^*(-x)\psi(x) = \int_{-\infty}^{\infty}\!\!dy\,\psi^*(y)\psi(-y)
+  \]
+  <p>これは左側の積分と同一。差 = 0。よってエルミート。■</p>
+
+  <h3>固有値が \(\pm 1\)</h3>
+  <p>\(\hat P f = \lambda_P f\) とする。\(\hat P\) を2回作用させると、\(x \to -x \to x\) で元に戻る:</p>
+  \[
+  \hat P^2 f(x) = \hat P f(-x) = f(x)
+  \]
+  <p>したがって \(\hat P^2 = \hat 1\)、固有値方程式から \(\lambda_P^2 = 1\)、\(\lambda_P = \pm 1\)。</p>
+
+  <h3>偶関数と奇関数への分解</h3>
+  <ul>
+    <li>\(\lambda_P = +1\): \(f_E(-x) = f_E(x)\) — 偶関数</li>
+    <li>\(\lambda_P = -1\): \(f_O(-x) = -f_O(x)\) — 奇関数</li>
+  </ul>
+  <p>任意の関数は偶関数部分と奇関数部分に一意分解できる:</p>
+  \[
+  f(x) = \underbrace{\frac{f(x) + f(-x)}{2}}_{f_E: \text{偶}} + \underbrace{\frac{f(x) - f(-x)}{2}}_{f_O: \text{奇}}
+  \]
+  <p>これがパリティ演算子に対する展開公理の具体形 (2次元の完備系)。</p>
+
+  <div class="example">
+    <p><strong>対称井戸との関係:</strong> ポテンシャル \(V(x) = V(-x)\) が偶対称なら \([\hat H, \hat P] = 0\) (次の要点で説明)、したがって \(\hat H\) と \(\hat P\) は同時固有関数を持つ。対称的無限障壁井戸の固有関数 \(u_n^\pm(x)\) が偶奇に分かれるのはこのため。</p>
+    <p>実際、対称井戸の低い固有関数は偶 (基底状態、\(n=1\))、奇 (第一励起、\(n=2\))、偶、奇… と交互に現れる。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「一般の関数」を1つのパリティで書けるわけではない。あくまで「偶と奇の和」に分解する。両方の固有値を含む線形結合が任意関数</li>
+      <li>ポテンシャルが対称でない (例: 標準井戸 \([0, a]\)) 場合、\(\hat H\) の固有関数はパリティ演算子の固有関数にはならない (対称軸がないので偶奇の概念が意味を持たない)</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次: 「\(\hat H\) と \(\hat P\) が同時固有関数を持つ」ための一般的な条件が、交換子。</p>
+</section>
+
+<!-- ============================================================
+     深掘り 9: 交換子と同時固有関数
+============================================================ -->
+<section>
+  <h2>9. 交換子と同時固有関数</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> 2つの演算子の交換子を
+    \[
+    [\hat A, \hat B] \equiv \hat A\hat B - \hat B\hat A
+    \]
+    と定義する。
+    <br><strong>定理:</strong> 2つのエルミート演算子 \(\hat A, \hat B\) が<strong>同時固有関数</strong>を持つ ⇔ 交換する: \([\hat A, \hat B] = 0\)。
+  </div>
+
+  <h3>交換子の基本性質 (演習9、教科書 (A.14))</h3>
+  <ul>
+    <li><strong>反対称性:</strong> \([\hat A, \hat B] = -[\hat B, \hat A]\)</li>
+    <li><strong>線形性:</strong> \([\alpha\hat A + \beta\hat B, \hat C] = \alpha[\hat A, \hat C] + \beta[\hat B, \hat C]\)</li>
+    <li><strong>積の展開:</strong> \([\hat A\hat B, \hat C] = \hat A[\hat B, \hat C] + [\hat A, \hat C]\hat B\)</li>
+    <li><strong>Jacobi恒等式:</strong> \([\hat A, [\hat B, \hat C]] + [\hat B, [\hat C, \hat A]] + [\hat C, [\hat A, \hat B]] = 0\)</li>
+  </ul>
+
+  <h3>同時固有関数の条件の証明</h3>
+
+  <h4>(→) \([\hat A, \hat B] = 0\) ⇒ 同時固有関数を持つ (教科書 A.15〜A.17)</h4>
+  <p>\(\hat A\psi_a = a\psi_a\) を仮定 (簡単のため非縮退)。両辺に \(\hat B\) を左から作用:</p>
+  \[
+  \hat B\hat A\psi_a = a\hat B\psi_a
+  \]
+  <p>\([\hat A, \hat B] = 0\) より \(\hat B\hat A = \hat A\hat B\)。したがって:</p>
+  \[
+  \hat A(\hat B\psi_a) = a(\hat B\psi_a)
+  \]
+  <p>これは \(\hat B\psi_a\) が \(\hat A\) の固有値 \(a\) に属する固有関数だと言っている。非縮退の仮定より、この固有関数は \(\psi_a\) しかない (定数倍を除いて)。よって:</p>
+  \[
+  \hat B\psi_a = b\psi_a
+  \]
+  <p>すなわち \(\psi_a\) は \(\hat B\) の固有関数でもある — 同時固有関数の存在。■</p>
+
+  <h4>(←) 同時固有関数を持つ ⇒ \([\hat A, \hat B] = 0\) (教科書 A.18〜A.19)</h4>
+  <p>共通の固有関数 \(\psi_a^b\) に対し \(\hat A\psi_a^b = a\psi_a^b,\ \hat B\psi_a^b = b\psi_a^b\)。</p>
+  \[
+  (\hat A\hat B - \hat B\hat A)\psi_a^b = (ab - ba)\psi_a^b = 0
+  \]
+  <p>\(\{\psi_a^b\}\) が完備系をなす (エルミート演算子の固有関数だから、要点6) ので、任意の \(\psi\) について \([\hat A, \hat B]\psi = 0\)、すなわち演算子として \([\hat A, \hat B] = 0\)。■</p>
+
+  <h3>典型例</h3>
+
+  <table>
+    <tr><th>ペア</th><th>交換子</th><th>同時固有関数</th></tr>
+    <tr><td>\(\hat H\) (対称井戸) と \(\hat P\)</td><td>\([\hat H, \hat P] = 0\)</td><td>存在 (偶奇の \(u_n^\pm\))</td></tr>
+    <tr><td>\(\hat H\) と \(\hat p\) (自由粒子)</td><td>\([\hat H, \hat p] = 0\)</td><td>存在 (平面波)</td></tr>
+    <tr><td>\(\hat L^2\) と \(\hat L_z\)</td><td>\([\hat L^2, \hat L_z] = 0\)</td><td>存在 (球面調和関数 \(Y_{l,m}\))</td></tr>
+    <tr><td>\(\hat x\) と \(\hat p\)</td><td>\([\hat x, \hat p] = i\hbar \neq 0\)</td><td><strong>存在しない</strong> (不確定性原理)</td></tr>
+  </table>
+
+  <div class="example">
+    <p><strong>\([\hat x, \hat p] = i\hbar\) の意味 (不確定性原理の起点):</strong></p>
+    <p>\(\hat p = -i\hbar\partial_x\) を任意関数 \(f(x)\) に作用させて計算:</p>
+    \[
+    \hat x\hat p f = -i\hbar\, x\,\frac{df}{dx}, \quad
+    \hat p\hat x f = -i\hbar\,\frac{d(xf)}{dx} = -i\hbar\left(f + x\frac{df}{dx}\right)
+    \]
+    \[
+    [\hat x, \hat p]f = \hat x\hat p f - \hat p\hat x f = i\hbar\, f
+    \]
+    <p>したがって \([\hat x, \hat p] = i\hbar \neq 0\)。同時固有関数が存在しない = 位置と運動量を同時に確定値で持つ状態はない = <strong>不確定性関係 \(\Delta x\,\Delta p \geq \hbar/2\)</strong>。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「可換なら同時固有関数」は<strong>非縮退</strong>の仮定を暗黙に使っている。縮退がある場合は、その縮退部分空間内で \(\hat B\) を対角化することで同時固有関数を作れる (Gram-Schmidt類似)</li>
+      <li>\([\hat A, \hat B] \neq 0\) は「絶対に同時固有関数が存在しない」ではなく「一般の状態では両方を確定値で測れない」ということ。特殊な状態 (例: 波動関数がゼロの点) では例外あり</li>
+      <li>交換子は<strong>演算子</strong>であって、数値ではない (ただし \([\hat x, \hat p] = i\hbar\) のように、単位演算子に比例する定数演算子になる場合はある)</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ ここで測定理論の柱が完成。冒頭のドミノ (エルミート → 実固有値 → 直交 → 完備 → 展開 → 確率解釈) が繋がった。試験前は「Born解釈+制約」の定型文と、要点4・5・7の証明を書けるように仕上げる。</p>
+</section>
+
+<!-- ============================================================
+     最終まとめ: 一本道の再確認
+============================================================ -->
+<section>
+  <h2>最終まとめ: エルミート性から測定理論へのドミノ</h2>
+
+  <div class="chain-diagram">
+    <div class="step"><strong>[要請]</strong> 物理量 → エルミート演算子 \(\hat O\) (\(\langle\hat O\rangle\) を実数にするため)</div>
+    <div class="arrow">↓</div>
+    <div class="step"><strong>[要点4]</strong> 固有値 \(o_n\) は実数 (測定値は実数)</div>
+    <div class="arrow">↓</div>
+    <div class="step"><strong>[要点5]</strong> 異なる固有値の固有関数は直交: \(\langle u_n|u_m\rangle = \delta_{nm}\)</div>
+    <div class="arrow">↓</div>
+    <div class="step"><strong>[要点6]</strong> 直交系は完備 (展開公理): \(\psi = \sum_n a_n u_n\)、\(a_n = \langle u_n|\psi\rangle\)</div>
+    <div class="arrow">↓</div>
+    <div class="step"><strong>[要点7]</strong> 規格化 \(\langle\psi|\psi\rangle = 1\) → \(\sum|a_n|^2 = 1\) → \(|a_n|^2\) は確率</div>
+    <div class="arrow">↓</div>
+    <div class="step"><strong>[要点7]</strong> 期待値 \(\langle\hat O\rangle = \sum_n |a_n|^2 o_n\) (直交性で単純化)</div>
+    <div class="arrow">↓</div>
+    <div class="step"><strong>[要点1]</strong> Born解釈: \(|\psi|^2\) = 位置測定の確率密度 (「位置」の場合の \(|a_n|^2\) 相当)</div>
+  </div>
+
+  <div class="spine">
+    <p><strong>この一本道さえ書ければ、量子測定の理論はすべて再構成できる。</strong>個々の公式を暗記するのではなく、この流れを毎回頭の中でなぞれるようにする。</p>
+    <p>試験の答案で「なぜ \(|a_n|^2\) が確率か」「なぜ \(\langle u_n|u_m\rangle = \delta_{nm}\) か」を問われた時は、この鎖のどこから引っ張るかを選んで書けばよい。</p>
+  </div>
+
+  <h3>試験直前チェックリスト</h3>
+  <ul>
+    <li>[ ] Born解釈と4つの制約を、Schrödinger方程式とは独立に説明できる (問1定型文)</li>
+    <li>[ ] \(\hat A\psi_a = a\psi_a\) から \(a\) が実数であることを2通りの証明で示せる</li>
+    <li>[ ] \((b-a)\langle\psi_a|\psi_b\rangle = 0\) の導出を空で書ける</li>
+    <li>[ ] 規格化条件から \(\sum|a_n|^2 = 1\) を導出できる (演習4前半)</li>
+    <li>[ ] \(\langle\hat E\rangle = \sum|a_n|^2 E_n\) を最初から書き出せる (演習4後半)</li>
+    <li>[ ] 演習5の型 (規格化+確率+期待値) を数値まで計算できる</li>
+    <li>[ ] \([\hat A, \hat B] = 0\) から同時固有関数の存在を示せる</li>
+    <li>[ ] \([\hat x, \hat p] = i\hbar\) を計算で確認できる</li>
+  </ul>
+</section>
+
+</body>
+</html>

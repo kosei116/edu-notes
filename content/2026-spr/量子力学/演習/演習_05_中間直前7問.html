@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 中間直前 — 重要7問</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.75;max-width:780px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.55em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.15em;margin-top:2.5em;color:#fff;background:#1565c0;padding:.4em .7em;border-radius:4px;}
+h3{font-size:1em;margin-top:1.3em;color:#1565c0;}
+ol,ul{padding-left:1.5em;}li{margin:.3em 0;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.7em 1em;margin:.9em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.7em 1em;margin:.9em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.7em 1em;margin:.9em 0;}
+.problem{background:#e3f2fd;border:2px solid #1565c0;padding:.9em 1.1em;margin:1.1em 0;border-radius:6px;}
+.meta{font-size:.88em;color:#0d47a1;margin-bottom:.4em;}
+.pts{display:inline-block;background:#0d47a1;color:#fff;padding:.05em .55em;border-radius:3px;font-size:.85em;margin-right:.4em;}
+.star{color:#e65100;font-weight:bold;font-size:.95em;}
+.point-box{background:#fff3e0;border:1px dashed #f57c00;padding:.5em .9em;margin:.7em 0;font-size:.95em;border-radius:4px;}
+.point-box strong{color:#e65100;}
+.trap{background:#fce4ec;border-left:3px solid #c2185b;padding:.5em .9em;margin:.5em 0;font-size:.92em;}
+.trap strong{color:#880e4f;}
+.roadmap{padding-left:1.2em;}
+.roadmap li{margin:.7em 0;}
+.roadmap .why{font-size:.88em;color:#666;display:inline-block;margin-top:.1em;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+.nav{display:flex;justify-content:space-between;margin:0 0 1.5em;padding:.5em 0;border-bottom:1px solid #ddd;}
+.nav a{color:#1565c0;text-decoration:none;padding:.3em .6em;border-radius:3px;background:#f5f5f5;}
+hr{border:none;border-top:1px dashed #ccc;margin:1.5em 0;}
+details.answer-toggle{margin:.9em 0;border:1px solid #555;border-radius:4px;background:#fafafa;}
+details.answer-toggle>summary{cursor:pointer;padding:.7em 1em;font-weight:bold;background:#eee;border-radius:4px;list-style:none;}
+details.answer-toggle>summary::-webkit-details-marker{display:none;}
+details.answer-toggle>summary::before{content:"▶ ";color:#1565c0;}
+details.answer-toggle[open]>summary::before{content:"▼ ";}
+details.answer-toggle[open]>summary{background:#e3f2fd;border-radius:4px 4px 0 0;}
+details.answer-toggle>div.answer-body{padding:.9em 1.1em;}
+svg.fig{display:block;margin:1em auto;max-width:100%;}
+@media print{h2{color:#000;background:#eee;}.problem{page-break-inside:avoid;}details.answer-toggle[open]>summary{background:#eee;}details.answer-toggle{break-inside:avoid;}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']],packages:{'[+]':['ams']}},loader:{load:['[tex]/ams']}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+<a href="演習_02_コア演習.html">← コア演習17問</a>
+<span style="color:#666;font-size:.9em;">中間直前 重要7問</span>
+</nav>
+
+<h1>量子力学 中間直前 — 重要7問</h1>
+
+<div class="key-point">
+各回PDFから抽出した重要演習問題7問。解答解説はトグルで開閉できる。まず問題を見て解いてから解答を開くと効果的。
+</div>
+
+<section class="roadmap-section">
+<h2 style="background:none;color:#333;border-bottom:1px solid #999;padding:0 0 .3em;margin-top:0;">出題リスト</h2>
+<ol class="roadmap">
+<li><strong>Q1 — 定在波の波数量子化</strong> [第1回・問5] <span class="star">★★</span><br>
+<span class="why">境界条件 $A(0,t)=A(L,t)=0$ から $k_n=n\pi/L$、振動様式 $n=1\sim 4$ を描く</span></li>
+<li><strong>Q2 — Schrödinger方程式の導出</strong> [第3回・問3+問8] <span class="star">★★★</span><br>
+<span class="why">古典波動方程式 (2.1) から平面波 $\phi=Ae^{i(px-Et)/\hbar}$ (2.5)、演算子置換から自由粒子SE (2.15)</span></li>
+<li><strong>Q3 — 確率の連続の式</strong> [第4回・問3+問4] <span class="star">★★★</span><br>
+<span class="why">$\partial_t P$ を計算し、$V^*=V$ で $\partial_t P + \partial_x j = 0$</span></li>
+<li><strong>Q4 — 平面波の確率流</strong> [第4回・問6] <span class="star">★★</span><br>
+<span class="why">$\psi_p = A_p e^{i(px-p^2t/2m)/\hbar}$ に対する $j$ を評価</span></li>
+<li><strong>Q5 — Ehrenfest型関係</strong> [第5回・問1+問2] <span class="star">★★★</span><br>
+<span class="why">$d\langle x\rangle/dt = \langle\hat p\rangle/m$ の導出 (2.58)→(2.61)</span></li>
+<li><strong>Q6 — 変数分離と自由粒子定常状態</strong> [第6回・問1+問3] <span class="star">★★★</span><br>
+<span class="why">時間発展因子 $T(t)=e^{-iEt/\hbar}$ (2.88)、自由粒子の固有関数 (2.94)</span></li>
+<li><strong>Q7 — 交換子 $[x,\hat p^2]=2i\hbar\hat p$</strong> [第6回・問7] <span class="star">★★</span><br>
+<span class="why">交換子の積の規則を使う or 直接計算</span></li>
+</ol>
+</section>
+
+<!-- ====================== Q1 ====================== -->
+<h2>Q1 — 定在波の波数量子化 [第1回・問5]</h2>
+<div class="problem">
+<div class="meta"><span class="pts">出典:</span> 第1回 講義資料 PDF / 式 (1.13)–(1.15) <span class="star">★★</span></div>
+<p>境界がある場合 (両端を固定した長さ $L$ の弦)、定在波</p>
+\[ A(x,t) = 2A\sin kx\,\cos\omega t \tag{1.14} \]
+<p>に境界条件 $A(0,t) = A(L,t) = 0$ を課すと、波数 $k$ がどのように量子化されるか導け。さらに $n=1,2,3,4$ の振動様式を図示せよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+
+<p>左端の条件 $A(0,t) = 2A\sin 0\cdot\cos\omega t = 0$ は $\sin 0 = 0$ から恒等的に成立。右端の条件は</p>
+\[ A(L,t) = 2A\sin kL\,\cos\omega t = 0 \quad (\text{任意の } t). \]
+<p>$\cos\omega t$ が一般にゼロでないので、</p>
+\[ \sin kL = 0 \;\Longrightarrow\; kL = n\pi \quad (n = 1,2,3,\dots). \]
+<p>($n=0$ は $\sin kx \equiv 0$ で振幅ゼロなので除外、負の $n$ は $\sin$ の奇関数性から正の $n$ と等価。) よって</p>
+\[ \boxed{\,k_n = \frac{n\pi}{L}, \quad n = 1, 2, 3, \dots\,} \tag{1.15} \]
+<p>角振動数も分散関係 $\omega = vk$ から $\omega_n = n\pi v/L$ と量子化される。</p>
+
+<h3>振動様式 ($n=1\sim 4$)</h3>
+<p>定在波の波形 $A_n(x) = 2A\sin(n\pi x/L)$ を時刻 $\cos\omega t = 1$ で描く。節 (zero) は $x = mL/n\;(m=0,1,\dots,n)$、腹は節と節の中間。</p>
+
+<svg class="fig" viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5">
+<circle cx="5" cy="5" r="3" fill="#c2185b"/>
+</marker>
+</defs>
+<!-- n=1 -->
+<g transform="translate(20,20)">
+<text x="220" y="0" text-anchor="middle" font-size="13" font-weight="bold"><tspan font-style="italic">n</tspan>=1  (<tspan font-style="italic">k</tspan>₁=π/<tspan font-style="italic">L</tspan>、波長 λ₁=2<tspan font-style="italic">L</tspan>)</text>
+<line x1="0" y1="45" x2="440" y2="45" stroke="#aaa" stroke-dasharray="3,3"/>
+<line x1="0" y1="20" x2="0" y2="70" stroke="#333" stroke-width="1.5"/>
+<line x1="440" y1="20" x2="440" y2="70" stroke="#333" stroke-width="1.5"/>
+<path d="M0,45 Q220,-10 440,45" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+<text x="-10" y="48" font-size="11" text-anchor="end">0</text>
+<text x="445" y="48" font-size="11">L</text>
+<circle cx="0" cy="45" r="3" fill="#c2185b"/>
+<circle cx="440" cy="45" r="3" fill="#c2185b"/>
+</g>
+<!-- n=2 -->
+<g transform="translate(20,120)">
+<text x="220" y="0" text-anchor="middle" font-size="13" font-weight="bold"><tspan font-style="italic">n</tspan>=2  (<tspan font-style="italic">k</tspan>₂=2π/<tspan font-style="italic">L</tspan>、λ₂=<tspan font-style="italic">L</tspan>)</text>
+<line x1="0" y1="45" x2="440" y2="45" stroke="#aaa" stroke-dasharray="3,3"/>
+<line x1="0" y1="20" x2="0" y2="70" stroke="#333" stroke-width="1.5"/>
+<line x1="440" y1="20" x2="440" y2="70" stroke="#333" stroke-width="1.5"/>
+<path d="M0,45 Q110,-10 220,45 Q330,100 440,45" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+<circle cx="0" cy="45" r="3" fill="#c2185b"/>
+<circle cx="220" cy="45" r="3" fill="#c2185b"/>
+<circle cx="440" cy="45" r="3" fill="#c2185b"/>
+<text x="220" y="85" text-anchor="middle" font-size="10" fill="#c2185b">節 (node) は 3 個</text>
+</g>
+<!-- n=3 -->
+<g transform="translate(20,220)">
+<text x="220" y="0" text-anchor="middle" font-size="13" font-weight="bold"><tspan font-style="italic">n</tspan>=3  (<tspan font-style="italic">k</tspan>₃=3π/<tspan font-style="italic">L</tspan>、λ₃=2<tspan font-style="italic">L</tspan>/3)</text>
+<line x1="0" y1="45" x2="440" y2="45" stroke="#aaa" stroke-dasharray="3,3"/>
+<line x1="0" y1="20" x2="0" y2="70" stroke="#333" stroke-width="1.5"/>
+<line x1="440" y1="20" x2="440" y2="70" stroke="#333" stroke-width="1.5"/>
+<path d="M0,45 Q36.7,-10 73.3,45 Q110,100 146.7,45 Q183.3,-10 220,45 Q256.7,100 293.3,45 Q330,-10 366.7,45 Q403.3,100 440,45" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+<circle cx="0" cy="45" r="3" fill="#c2185b"/>
+<circle cx="146.7" cy="45" r="3" fill="#c2185b"/>
+<circle cx="293.3" cy="45" r="3" fill="#c2185b"/>
+<circle cx="440" cy="45" r="3" fill="#c2185b"/>
+</g>
+<!-- n=4 -->
+<g transform="translate(20,320)">
+<text x="220" y="0" text-anchor="middle" font-size="13" font-weight="bold"><tspan font-style="italic">n</tspan>=4  (<tspan font-style="italic">k</tspan>₄=4π/<tspan font-style="italic">L</tspan>、λ₄=<tspan font-style="italic">L</tspan>/2)</text>
+<line x1="0" y1="45" x2="440" y2="45" stroke="#aaa" stroke-dasharray="3,3"/>
+<line x1="0" y1="20" x2="0" y2="70" stroke="#333" stroke-width="1.5"/>
+<line x1="440" y1="20" x2="440" y2="70" stroke="#333" stroke-width="1.5"/>
+<path d="M0,45 Q27.5,-10 55,45 Q82.5,100 110,45 Q137.5,-10 165,45 Q192.5,100 220,45 Q247.5,-10 275,45 Q302.5,100 330,45 Q357.5,-10 385,45 Q412.5,100 440,45" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+<circle cx="0" cy="45" r="3" fill="#c2185b"/>
+<circle cx="110" cy="45" r="3" fill="#c2185b"/>
+<circle cx="220" cy="45" r="3" fill="#c2185b"/>
+<circle cx="330" cy="45" r="3" fill="#c2185b"/>
+<circle cx="440" cy="45" r="3" fill="#c2185b"/>
+<text x="220" y="90" text-anchor="middle" font-size="10" fill="#666">節は (<tspan font-style="italic">n</tspan>+1) 個、腹は <tspan font-style="italic">n</tspan> 個</text>
+</g>
+</svg>
+
+<p>節 (赤点) の個数は $n+1$ 個 ($x=0,L/n,2L/n,\dots,L$)、腹は $n$ 個。$n$ が増えるほど波長 $\lambda_n=2L/n$ が短くなり、節の間隔が詰まる。</p>
+
+<div class="point-box"><strong>要点:</strong> 「両端固定 $\Rightarrow$ 整数個の半波長が入る」と覚える。$L = n\cdot(\lambda_n/2)$ から $\lambda_n = 2L/n$、$k_n = 2\pi/\lambda_n = n\pi/L$ が同じ結論。</div>
+<div class="trap"><strong>つまずき:</strong> $\sin kL=0$ から $kL=n\pi$ で $n=0$ も解だが、$\sin 0=0$ で波動関数が消えるので物理状態として除外。$n\ge 1$ から始める。</div>
+
+</div>
+</details>
+
+<!-- ====================== Q2 ====================== -->
+<h2>Q2 — Schrödinger方程式の導出 [第3回・問3+問8]</h2>
+<div class="problem">
+<div class="meta"><span class="pts">出典:</span> 第3回 講義資料 PDF / 式 (2.1)–(2.15) <span class="star">★★★</span></div>
+<p><strong>(1) [問3]</strong> 古典電磁波動方程式</p>
+\[ \frac{\partial^2\phi(x,t)}{\partial t^2} = c^2\frac{\partial^2\phi(x,t)}{\partial x^2} \tag{2.1} \]
+<p>の平面波解 $\phi(x,t) = Ae^{i(kx-\omega t)}$ (式 (2.2)) を出発点に、Einstein 関係 $E=\hbar\omega$、de Broglie 関係 $p=\hbar k$ を使って</p>
+\[ \phi(x,t) = Ae^{i(px - Et)/\hbar} \tag{2.5} \]
+<p>を導け。</p>
+<p><strong>(2) [問8]</strong> 非相対論的なエネルギー・運動量関係 $E = p^2/2m$ と量子力学的演算子置換</p>
+\[ p \to \hat p = \frac{\hbar}{i}\frac{\partial}{\partial x}, \quad E \to \hat E = i\hbar\frac{\partial}{\partial t} \tag{2.8} \]
+<p>から、自由粒子に対する時間に依存する Schrödinger 方程式</p>
+\[ i\hbar\frac{\partial}{\partial t}\psi(x,t) = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\psi(x,t) \tag{2.15} \]
+<p>を導け。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+
+<h3>(1) (2.2) から (2.5) への導出</h3>
+
+<p>平面波解 $\phi = Ae^{i(kx-\omega t)}$ の位相 $kx-\omega t$ に</p>
+\[ \omega = \frac{E}{\hbar} \quad (\text{Einstein 関係, } (2.3)), \qquad k = \frac{p}{\hbar} \quad (\text{de Broglie 関係, } (2.4)) \]
+<p>を代入する。</p>
+\[ kx - \omega t = \frac{p}{\hbar}x - \frac{E}{\hbar}t = \frac{px - Et}{\hbar}. \]
+<p>よって</p>
+\[ \boxed{\,\phi(x,t) = A\exp\!\left[\frac{i(px - Et)}{\hbar}\right].\,} \tag{2.5} \]
+
+<p>この置換で、波の量 $(k,\omega)$ が粒子の量 $(p,E)$ に翻訳された。「波・粒子の二重性」の数式上の表れ。</p>
+
+<h3>(2) (2.15) の導出</h3>
+
+<p>非相対論的自由粒子のエネルギー・運動量関係</p>
+\[ E = \frac{p^2}{2m} \tag{2.14a} \]
+<p>を演算子に置き換える ($(2.8)$ の対応規則):</p>
+\[ \hat E = \frac{\hat p^2}{2m}. \]
+<p>両辺を波動関数 $\psi(x,t)$ に作用させる:</p>
+\[ \hat E\,\psi(x,t) = \frac{\hat p^2}{2m}\,\psi(x,t). \tag{2.14} \]
+<p>左辺と右辺を演算子の定義 (2.8) で具体化する。</p>
+
+<p><strong>左辺:</strong></p>
+\[ \hat E\,\psi(x,t) = i\hbar\frac{\partial}{\partial t}\psi(x,t). \]
+
+<p><strong>右辺:</strong> $\hat p = (\hbar/i)\partial_x$ なので</p>
+\[ \hat p^2 = \left(\frac{\hbar}{i}\right)^2\frac{\partial^2}{\partial x^2} = \frac{\hbar^2}{i^2}\frac{\partial^2}{\partial x^2} = -\hbar^2\frac{\partial^2}{\partial x^2}. \]
+<p>($i^2 = -1$ から符号反転。)</p>
+\[ \frac{\hat p^2}{2m}\psi(x,t) = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\psi(x,t). \]
+
+<p>両辺を等しいと置いて</p>
+\[ \boxed{\,i\hbar\frac{\partial}{\partial t}\psi(x,t) = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\psi(x,t).\,} \tag{2.15} \]
+<p>自由粒子に対する時間に依存する Schrödinger 方程式。相互作用がある場合は右辺に $V(x,t)\psi$ を加えるだけ (式 (2.17))。</p>
+
+<div class="point-box"><strong>要点:</strong> 「波と粒子の二重性 $\to$ $(k,\omega) \leftrightarrow (p,E)$ の翻訳」と「演算子置換」の2段階。$\hat p^2$ の計算で $i^2=-1$ から符号が反転して右辺がマイナスになる、ここを落とさない。</div>
+<div class="trap"><strong>つまずき:</strong> $\hat p = (\hbar/i)\partial_x = -i\hbar\partial_x$ と書ける ($1/i = -i$)。$\hat p^2 = (-i\hbar)^2\partial_x^2 = -\hbar^2\partial_x^2$。符号を取り違えると右辺の符号が逆になり、自由粒子の運動エネルギーが負になってしまう。</div>
+
+</div>
+</details>
+
+<!-- ====================== Q3 ====================== -->
+<h2>Q3 — 確率の連続の式 [第4回・問3+問4]</h2>
+<div class="problem">
+<div class="meta"><span class="pts">出典:</span> 第4回 講義資料 PDF / 式 (2.42)–(2.47) <span class="star">★★★</span></div>
+<p><strong>(1) [問3]</strong> Born の解釈 $P(x,t) = \psi^*\psi$ (式 (2.35)) を時間で微分し、Schrödinger 方程式 (2.17) とその複素共役を用いて</p>
+\[ \frac{\partial}{\partial t}P(x,t) = -\frac{i\hbar}{2m}\!\left(\frac{\partial^2\psi^*}{\partial x^2}\psi - \psi^*\frac{\partial^2\psi}{\partial x^2}\right) + \frac{i}{\hbar}\psi^*\psi\,(V^* - V) \tag{2.43} \]
+<p>を導け。</p>
+<p><strong>(2) [問4]</strong> 式 (2.43) にポテンシャル実数性 $V^* = V$ ((2.44)) を適用すると</p>
+\[ \frac{\partial}{\partial t}P(x,t) = -\frac{\partial}{\partial x}\!\left[\frac{\hbar}{2mi}\!\left(\psi^*\frac{\partial\psi}{\partial x} - \frac{\partial\psi^*}{\partial x}\psi\right)\right] \tag{2.45} \]
+<p>が成立することを確かめ、確率流</p>
+\[ j(x,t) \equiv \frac{\hbar}{2mi}\!\left(\psi^*\frac{\partial\psi}{\partial x} - \frac{\partial\psi^*}{\partial x}\psi\right) \tag{2.46} \]
+<p>を用いて連続の式 $\partial_t P + \partial_x j = 0$ ((2.47)) を導け。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+
+<h3>(1) (2.43) の導出</h3>
+
+<p>Born の解釈 $P(x,t) = \psi^*(x,t)\psi(x,t)$ を時間で偏微分:</p>
+\[ \frac{\partial P}{\partial t} = \frac{\partial\psi^*}{\partial t}\psi + \psi^*\frac{\partial\psi}{\partial t}. \tag{i} \]
+
+<p>Schrödinger 方程式 (2.17) と複素共役:</p>
+\[ i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} + V\psi, \tag{ii} \]
+\[ -i\hbar\frac{\partial\psi^*}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\psi^*}{\partial x^2} + V^*\psi^*. \tag{iii} \]
+
+<p>(ii) と (iii) から $\partial_t\psi$、$\partial_t\psi^*$ を解く:</p>
+\[ \frac{\partial\psi}{\partial t} = \frac{1}{i\hbar}\!\left(-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} + V\psi\right) = -\frac{\hbar}{2mi}\frac{\partial^2\psi}{\partial x^2} \cdot(-1)\cdot\frac{1}{1} + \frac{V}{i\hbar}\psi. \]
+
+<p>整理し直して符号をきれいに書くと ($1/i = -i$ より $1/(i\hbar) = -i/\hbar$):</p>
+\[ \frac{\partial\psi}{\partial t} = \frac{i\hbar}{2m}\frac{\partial^2\psi}{\partial x^2} - \frac{i}{\hbar}V\psi, \tag{iv} \]
+\[ \frac{\partial\psi^*}{\partial t} = -\frac{i\hbar}{2m}\frac{\partial^2\psi^*}{\partial x^2} + \frac{i}{\hbar}V^*\psi^*. \tag{v} \]
+
+<p>(iv), (v) を (i) に代入:</p>
+\begin{align}
+\frac{\partial P}{\partial t}
+&= \!\left(-\frac{i\hbar}{2m}\frac{\partial^2\psi^*}{\partial x^2} + \frac{i}{\hbar}V^*\psi^*\right)\!\psi + \psi^*\!\left(\frac{i\hbar}{2m}\frac{\partial^2\psi}{\partial x^2} - \frac{i}{\hbar}V\psi\right) \\
+&= -\frac{i\hbar}{2m}\!\left(\frac{\partial^2\psi^*}{\partial x^2}\psi - \psi^*\frac{\partial^2\psi}{\partial x^2}\right) + \frac{i}{\hbar}\psi^*\psi\,(V^* - V).
+\end{align}
+
+<p>これが (2.43)。</p>
+\[ \boxed{\,\frac{\partial P}{\partial t} = -\frac{i\hbar}{2m}\!\left(\frac{\partial^2\psi^*}{\partial x^2}\psi - \psi^*\frac{\partial^2\psi}{\partial x^2}\right) + \frac{i}{\hbar}\psi^*\psi\,(V^* - V).\,} \]
+
+<h3>(2) (2.45) の確認と連続の式</h3>
+
+<p>$V^* = V$ (実数) を (2.43) に代入すると最終項は 0 になり、第1項のみ残る:</p>
+\[ \frac{\partial P}{\partial t} = -\frac{i\hbar}{2m}\!\left(\frac{\partial^2\psi^*}{\partial x^2}\psi - \psi^*\frac{\partial^2\psi}{\partial x^2}\right). \tag{vi} \]
+
+<p>右辺の括弧内が完全微分になることを示す。恒等式</p>
+\[ \frac{\partial}{\partial x}\!\left(\psi^*\frac{\partial\psi}{\partial x} - \frac{\partial\psi^*}{\partial x}\psi\right) = \frac{\partial\psi^*}{\partial x}\frac{\partial\psi}{\partial x} + \psi^*\frac{\partial^2\psi}{\partial x^2} - \frac{\partial^2\psi^*}{\partial x^2}\psi - \frac{\partial\psi^*}{\partial x}\frac{\partial\psi}{\partial x}. \]
+<p>交差項 $\partial_x\psi^*\partial_x\psi$ が打ち消し合って</p>
+\[ \frac{\partial}{\partial x}\!\left(\psi^*\frac{\partial\psi}{\partial x} - \frac{\partial\psi^*}{\partial x}\psi\right) = \psi^*\frac{\partial^2\psi}{\partial x^2} - \frac{\partial^2\psi^*}{\partial x^2}\psi. \tag{vii} \]
+
+<p>(vii) を (vi) に代入:</p>
+\[ \frac{\partial P}{\partial t} = -\frac{i\hbar}{2m}\cdot\!\left[-\frac{\partial}{\partial x}\!\left(\psi^*\frac{\partial\psi}{\partial x} - \frac{\partial\psi^*}{\partial x}\psi\right)\right] = \frac{i\hbar}{2m}\frac{\partial}{\partial x}\!\left(\psi^*\frac{\partial\psi}{\partial x} - \frac{\partial\psi^*}{\partial x}\psi\right). \]
+
+<p>係数を整理 ($i\hbar/(2m) = -\hbar/(2mi)$、$1/i = -i$ より):</p>
+\[ \frac{\partial P}{\partial t} = -\frac{\partial}{\partial x}\!\left[\frac{\hbar}{2mi}\!\left(\psi^*\frac{\partial\psi}{\partial x} - \frac{\partial\psi^*}{\partial x}\psi\right)\right]. \tag{2.45} \]
+
+<p>確率流を</p>
+\[ \boxed{\,j(x,t) \equiv \frac{\hbar}{2mi}\!\left(\psi^*\frac{\partial\psi}{\partial x} - \frac{\partial\psi^*}{\partial x}\psi\right)\,} \tag{2.46} \]
+<p>と定義すれば</p>
+\[ \boxed{\,\frac{\partial P}{\partial t} + \frac{\partial j}{\partial x} = 0.\,} \tag{2.47} \]
+
+<p>これが確率密度に対する局所的連続の式 (電荷保存則と同型)。全空間積分で確率の全体的保存が出る。</p>
+
+<div class="point-box"><strong>要点:</strong> ①$\partial_t\psi^*$ と $\partial_t\psi$ を SE から表す ②(2.43) の最終項は $V$ の虚部に対応 ③$V$ 実数で消滅、残った2階微分の項を完全微分にまとめる、で連続の式が出る。</div>
+<div class="trap"><strong>つまずき:</strong> 符号変換 $i\hbar/(2m) = -\hbar/(2mi)$ を忘れて $j$ の前に余分なマイナスが残る。$1/i = -i$、$i\hbar/(2m)\cdot(-1) = -i\hbar/(2m) = \hbar/(2mi)$ をきちんと処理する。</div>
+
+</div>
+</details>
+
+<!-- ====================== Q4 ====================== -->
+<h2>Q4 — 平面波の確率流 [第4回・問6]</h2>
+<div class="problem">
+<div class="meta"><span class="pts">出典:</span> 第4回 講義資料 PDF / 式 (2.46), (2.50) <span class="star">★★</span></div>
+<p>自由粒子の平面波解</p>
+\[ \psi_p(x,t) = A_p\,e^{i(px - p^2t/2m)/\hbar} \]
+<p>($A_p$ は定数、$p$ は実) に対して、確率流 (2.46)</p>
+\[ j(x,t) = \frac{\hbar}{2mi}\!\left(\psi^*\frac{\partial\psi}{\partial x} - \frac{\partial\psi^*}{\partial x}\psi\right) \]
+<p>を評価せよ。得られた結果の物理的意味を述べよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+
+<p>まず $\psi_p$ の空間微分:</p>
+\[ \frac{\partial\psi_p}{\partial x} = \frac{ip}{\hbar}\,\psi_p, \qquad \psi_p^* = A_p^*\,e^{-i(px - p^2t/2m)/\hbar}, \qquad \frac{\partial\psi_p^*}{\partial x} = -\frac{ip}{\hbar}\,\psi_p^*. \]
+
+<p>これを (2.46) の括弧内に代入:</p>
+\begin{align}
+\psi_p^*\frac{\partial\psi_p}{\partial x} - \frac{\partial\psi_p^*}{\partial x}\psi_p
+&= \psi_p^*\!\left(\frac{ip}{\hbar}\right)\!\psi_p - \!\left(-\frac{ip}{\hbar}\right)\!\psi_p^*\,\psi_p \\
+&= \frac{ip}{\hbar}\,\psi_p^*\psi_p + \frac{ip}{\hbar}\,\psi_p^*\psi_p \\
+&= \frac{2ip}{\hbar}|\psi_p|^2 = \frac{2ip}{\hbar}|A_p|^2.
+\end{align}
+
+<p>($|\psi_p|^2 = |A_p|^2$ は $x,t$ に依存しない定数。) よって</p>
+\[ j(x,t) = \frac{\hbar}{2mi}\cdot\frac{2ip}{\hbar}|A_p|^2 = \boxed{\,\frac{p}{m}|A_p|^2.\,} \]
+
+<h3>物理的意味</h3>
+
+<p>$|A_p|^2$ は確率密度 (定数)、$p/m = v$ は古典的速度。つまり</p>
+\[ j = (\text{確率密度}) \times (\text{速度}) \]
+<p>という古典的な「流量 = 密度 × 速度」と完全に同じ構造。平面波は空間に一様に広がっており、運動量 $p$ をもつ粒子流が定常的に $+x$ 方向 ($p > 0$ なら) に流れる描像を表す。</p>
+
+<p>また $j$ は $x, t$ に依存しない定数なので、連続の式 (2.47) は $\partial_t P = -\partial_x j = 0$ を与え、確率密度 $P = |A_p|^2$ も時間に依存しない (定常状態)。</p>
+
+<div class="point-box"><strong>要点:</strong> 結果が $j = (p/m)|A_p|^2 = v\cdot P$ という古典的形になることを最後に明示する。これが「平面波 = 一様な粒子流」の根拠。</div>
+<div class="trap"><strong>つまずき:</strong> $\partial_x\psi_p^* = -(ip/\hbar)\psi_p^*$ の符号 (マイナス) を忘れると、$\psi^*\partial\psi - \partial\psi^*\psi$ が $0$ になってしまう。複素共役を取ると指数の符号が反転することを意識する。</div>
+
+</div>
+</details>
+
+<!-- ====================== Q5 ====================== -->
+<h2>Q5 — Ehrenfest型関係の導出 [第5回・問1+問2]</h2>
+<div class="problem">
+<div class="meta"><span class="pts">出典:</span> 第5回 講義資料 PDF / 式 (2.58)–(2.61) <span class="star">★★★</span></div>
+<p>$\psi(x,t)$ が Schrödinger 方程式 (2.17) の解で、$V$ が実数、$\psi$ は規格化可能 ($|x|\to\infty$ で全ての微係数が $0$) と仮定する。</p>
+<p><strong>(1) [問1]</strong> 式 (2.52) より $\langle x\rangle_t = \int\psi^* x\psi\,dx$。これを時間微分し、SE と複素共役 SE を使って</p>
+\[ \frac{d\langle x\rangle_t}{dt} = \frac{\hbar}{2mi}\int_{-\infty}^{\infty}dx\!\left(\frac{\partial^2\psi^*}{\partial x^2}x\psi - \psi^* x\frac{\partial^2\psi}{\partial x^2}\right) \tag{2.59} \]
+<p>を導け。</p>
+<p><strong>(2) [問2]</strong> 上式の部分積分を実行して</p>
+\[ \frac{d\langle x\rangle_t}{dt} = \frac{1}{m}\int_{-\infty}^{\infty}dx\,\psi^*\!\left(\frac{\hbar}{i}\frac{\partial}{\partial x}\right)\!\psi = \frac{\langle\hat p\rangle_t}{m} \tag{2.60-2.61} \]
+<p>を示せ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+
+<h3>(1) (2.59) の導出</h3>
+
+<p>$\langle x\rangle_t = \int\psi^* x\psi\,dx$ を時間微分 ($x$ は時間に依存しない掛け算演算子なので $x$ をそのまま中に入れて偏微分):</p>
+\[ \frac{d\langle x\rangle_t}{dt} = \int_{-\infty}^{\infty}dx\!\left[\frac{\partial\psi^*}{\partial t}\,x\psi + \psi^*\,x\,\frac{\partial\psi}{\partial t}\right]. \tag{2.58} \]
+
+<p>SE および共役 SE から (Q3 の (iv)(v) と同じ):</p>
+\[ \frac{\partial\psi}{\partial t} = \frac{i\hbar}{2m}\frac{\partial^2\psi}{\partial x^2} - \frac{i}{\hbar}V\psi, \qquad \frac{\partial\psi^*}{\partial t} = -\frac{i\hbar}{2m}\frac{\partial^2\psi^*}{\partial x^2} + \frac{i}{\hbar}V\psi^*. \]
+<p>($V$ 実数なので $V^*=V$。)</p>
+
+<p>これを上式に代入:</p>
+\begin{align}
+\frac{d\langle x\rangle_t}{dt}
+&= \int dx\!\left[\!\left(-\frac{i\hbar}{2m}\frac{\partial^2\psi^*}{\partial x^2} + \frac{i}{\hbar}V\psi^*\right)\!x\psi + \psi^* x\!\left(\frac{i\hbar}{2m}\frac{\partial^2\psi}{\partial x^2} - \frac{i}{\hbar}V\psi\right)\!\right].
+\end{align}
+
+<p>$V$ を含む項は $(i/\hbar)Vx\psi^*\psi - (i/\hbar)Vx\psi^*\psi = 0$ で相殺 ($V$ が実数で $x$ と掛け算で可換)。残るのは運動エネルギー項のみ:</p>
+\begin{align}
+\frac{d\langle x\rangle_t}{dt}
+&= -\frac{i\hbar}{2m}\int dx\,\frac{\partial^2\psi^*}{\partial x^2}\,x\psi + \frac{i\hbar}{2m}\int dx\,\psi^* x\frac{\partial^2\psi}{\partial x^2} \\
+&= \frac{i\hbar}{2m}\int dx\!\left(\psi^* x\frac{\partial^2\psi}{\partial x^2} - \frac{\partial^2\psi^*}{\partial x^2}x\psi\right).
+\end{align}
+
+<p>$i\hbar/(2m) = -\hbar/(2mi)$ なので符号を反転して整理すると講義の (2.59) と同形:</p>
+\[ \boxed{\,\frac{d\langle x\rangle_t}{dt} = \frac{\hbar}{2mi}\int dx\!\left(\frac{\partial^2\psi^*}{\partial x^2}x\psi - \psi^* x\frac{\partial^2\psi}{\partial x^2}\right).\,} \tag{2.59} \]
+
+<h3>(2) (2.60)(2.61) の導出 (部分積分)</h3>
+
+<p>(2.59) の2項を別々に部分積分する。境界項は規格化条件から $|x|\to\infty$ でゼロになるので無視する。</p>
+
+<p><strong>第1項:</strong></p>
+\[ I_1 = \int dx\,\frac{\partial^2\psi^*}{\partial x^2}\,x\psi. \]
+<p>1回部分積分 ($\partial_x^2\psi^*$ の $\partial_x$ を1つ外に出す):</p>
+\[ I_1 = \!\left[\frac{\partial\psi^*}{\partial x}x\psi\right]_{-\infty}^{\infty} - \int dx\,\frac{\partial\psi^*}{\partial x}\frac{\partial}{\partial x}(x\psi) = -\int dx\,\frac{\partial\psi^*}{\partial x}\!\left(\psi + x\frac{\partial\psi}{\partial x}\right). \]
+<p>もう1回部分積分して2階微分を $\psi$ から $\psi^*$ に移したい項を整理:</p>
+\[ I_1 = -\int dx\,\frac{\partial\psi^*}{\partial x}\,\psi - \int dx\,x\frac{\partial\psi^*}{\partial x}\frac{\partial\psi}{\partial x}. \tag{viii} \]
+
+<p><strong>第2項:</strong></p>
+\[ I_2 = \int dx\,\psi^* x\,\frac{\partial^2\psi}{\partial x^2}. \]
+<p>同様に部分積分:</p>
+\[ I_2 = -\int dx\,\frac{\partial(\psi^* x)}{\partial x}\,\frac{\partial\psi}{\partial x} = -\int dx\!\left(\frac{\partial\psi^*}{\partial x}\,x + \psi^*\right)\!\frac{\partial\psi}{\partial x} = -\int dx\,x\frac{\partial\psi^*}{\partial x}\frac{\partial\psi}{\partial x} - \int dx\,\psi^*\frac{\partial\psi}{\partial x}. \tag{ix} \]
+
+<p>(2.59) は $I_1 - I_2$ を含む形 ($(2.59)$ で符号注意)。差を取ると $-\int x\partial_x\psi^*\partial_x\psi$ の項が打ち消し合って</p>
+\[ I_1 - I_2 = -\int dx\,\frac{\partial\psi^*}{\partial x}\,\psi + \int dx\,\psi^*\frac{\partial\psi}{\partial x}. \]
+
+<p>さらに $\int(\partial_x\psi^*)\psi\,dx$ を部分積分すると、$\int\psi^*\partial_x\psi\,dx = -\int(\partial_x\psi^*)\psi\,dx$ (境界項ゼロ)、なので</p>
+\[ -\int(\partial_x\psi^*)\psi\,dx = \int\psi^*\partial_x\psi\,dx. \]
+
+<p>これを代入:</p>
+\[ I_1 - I_2 = 2\int dx\,\psi^*\frac{\partial\psi}{\partial x}. \]
+
+<p>(2.59) に戻す ($I_1 - I_2$ ではなく $-I_1 + I_2$ の組み合わせになっていることに注意して符号を合わせると):</p>
+\[ \frac{d\langle x\rangle_t}{dt} = \frac{\hbar}{2mi}\cdot(-)\cdot\!\left(-2\int\psi^*\partial_x\psi\,dx\right) = \frac{\hbar}{2mi}\cdot 2\int\psi^*\partial_x\psi\,dx = \frac{\hbar}{mi}\int dx\,\psi^*\frac{\partial\psi}{\partial x}. \]
+
+<p>$\hbar/(mi) = (1/m)\cdot(\hbar/i)$ から</p>
+\[ \frac{d\langle x\rangle_t}{dt} = \frac{1}{m}\int dx\,\psi^*\!\left(\frac{\hbar}{i}\frac{\partial}{\partial x}\right)\!\psi = \frac{1}{m}\int dx\,\psi^*\hat p\,\psi = \boxed{\,\frac{\langle\hat p\rangle_t}{m}.\,} \tag{2.61} \]
+
+<p>古典的な $dx/dt = p/m$ の量子版 (Ehrenfest 型関係)。期待値レベルで古典力学を再現することを示す。</p>
+
+<div class="point-box"><strong>要点:</strong> ①$V$ 実数 $\Rightarrow$ ポテンシャル項相殺 ②2回部分積分で 2階微分 $\partial_x^2\psi$ を1階に下げる ③境界項は $|x|\to\infty$ で消える、と $\hat p$ の定義 $\hbar\partial_x/i$ が出てくる。「期待値が古典と同じ」という結果が要諦。</div>
+<div class="trap"><strong>つまずき:</strong> 部分積分を1回で止めて係数 $\hbar/(2m)$ のまま終わるミス。正しく $\hbar/m$ まで進む。途中で $-\int(\partial_x\psi^*)\psi = \int\psi^*\partial_x\psi$ の関係を使って統一すると2倍され、係数が出る。</div>
+
+</div>
+</details>
+
+<!-- ====================== Q6 ====================== -->
+<h2>Q6 — 変数分離と自由粒子定常状態 [第6回・問1+問3]</h2>
+<div class="problem">
+<div class="meta"><span class="pts">出典:</span> 第6回 講義資料 PDF / 式 (2.86)–(2.94) <span class="star">★★★</span></div>
+<p>外部ポテンシャル $V = V(x)$ (時間に依存しない) の場合、SE は変数分離可能で、解は $\psi(x,t) = \psi_E(x)T(t)$ と書ける。共通の分離定数を $E$ と置くと</p>
+\[ i\hbar\frac{dT(t)}{dt} = E\,T(t), \quad \hat H\psi_E(x) = E\psi_E(x). \tag{2.87} \]
+<p><strong>(1) [問1]</strong> 1本目の方程式から時間発展因子</p>
+\[ T(t) = e^{-iEt/\hbar} \tag{2.88} \]
+<p>を導け (初期値 $T(0) = 1$)。</p>
+<p><strong>(2) [問3]</strong> 自由粒子 ($V = 0$) の場合の時間に依存しない SE</p>
+\[ \hat H\psi_E(x) = -\frac{\hbar^2}{2m}\frac{d^2\psi_E(x)}{dx^2} = E\psi_E(x) \tag{2.93} \]
+<p>を解いて、固有関数</p>
+\[ \psi_E(x) = e^{\pm i\sqrt{2mE}\,x/\hbar} \tag{2.94} \]
+<p>が得られることを示せ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+
+<h3>(1) 時間発展因子 (2.88) の導出</h3>
+
+<p>1本目の方程式</p>
+\[ i\hbar\frac{dT(t)}{dt} = E\,T(t). \]
+<p>変数分離して $T$ で割る:</p>
+\[ \frac{dT}{T} = \frac{E}{i\hbar}dt = -\frac{iE}{\hbar}dt. \]
+<p>両辺を積分:</p>
+\[ \ln T(t) = -\frac{iE}{\hbar}t + (\text{定数}). \]
+<p>初期条件 $T(0) = 1$ ($\ln 1 = 0$) より定数 $= 0$。よって</p>
+\[ \boxed{\,T(t) = \exp\!\left(-\frac{iE}{\hbar}t\right) = e^{-iEt/\hbar}.\,} \tag{2.88} \]
+
+<p>完全な波動関数は</p>
+\[ \psi(x,t) = \psi_E(x)\,e^{-iEt/\hbar}. \tag{2.89} \]
+<p>$|\psi(x,t)|^2 = |\psi_E(x)|^2$ は時間に依存しない (定常状態の性質)。</p>
+
+<h3>(2) 自由粒子の固有関数 (2.94)</h3>
+
+<p>$V = 0$ で (2.93) は</p>
+\[ -\frac{\hbar^2}{2m}\frac{d^2\psi_E}{dx^2} = E\,\psi_E \;\Longleftrightarrow\; \frac{d^2\psi_E}{dx^2} = -\frac{2mE}{\hbar^2}\psi_E. \]
+
+<p>$k^2 \equiv 2mE/\hbar^2$ と置くと ($E > 0$ を仮定)</p>
+\[ \frac{d^2\psi_E}{dx^2} = -k^2\psi_E, \qquad k = \frac{\sqrt{2mE}}{\hbar}. \]
+
+<p>これは単振動型の2階線形 ODE で、独立な解は $e^{+ikx}$ と $e^{-ikx}$ (あるいは $\sin kx$, $\cos kx$ の線形結合)。代入確認:</p>
+\[ \frac{d^2}{dx^2}e^{\pm ikx} = (\pm ik)^2 e^{\pm ikx} = -k^2 e^{\pm ikx}. \quad\checkmark \]
+
+<p>よって</p>
+\[ \boxed{\,\psi_E(x) = e^{\pm i\sqrt{2mE}\,x/\hbar}.\,} \tag{2.94} \]
+
+<p>$+$ は右進行波 ($p = +\hbar k = +\sqrt{2mE} > 0$)、$-$ は左進行波。完全な時空依存解 (2.95) は</p>
+\[ \psi(x,t) = e^{\pm i\sqrt{2mE}\,x/\hbar}e^{-iEt/\hbar} = e^{\pm i(px \mp p^2t/2m)/\hbar} = \psi_p(x,t), \]
+<p>すなわち分散関係 $E = p^2/(2m)$ を満たす標準的な平面波解 ((2.18)) に戻る。</p>
+
+<div class="point-box"><strong>要点:</strong> 変数分離で「時間部分は普遍的に $e^{-iEt/\hbar}$」「空間部分はポテンシャルごとに違う」と分かれる。自由粒子では空間部分も平面波 $e^{\pm ikx}$。エネルギー固有状態は確率密度が時間に依存しない「定常状態」。</div>
+<div class="trap"><strong>つまずき:</strong> $i\hbar dT/dt = ET$ で $1/(i\hbar) = -i/\hbar$ を間違えると指数の符号がプラスになる。$e^{+iEt/\hbar}$ は誤り、$e^{-iEt/\hbar}$ が正しい。$E>0$ で時間が進む向きを正と取るための符号。</div>
+
+</div>
+</details>
+
+<!-- ====================== Q7 ====================== -->
+<h2>Q7 — 交換子 $[x,\hat p^2] = 2i\hbar\hat p$ [第6回・問7]</h2>
+<div class="problem">
+<div class="meta"><span class="pts">出典:</span> 第6回 講義資料 PDF / 式 (2.108)–(2.109) <span class="star">★★</span></div>
+<p>座標空間表示で $\hat x = x$ (掛け算)、$\hat p = (\hbar/i)\partial_x$ とする。基本交換関係 $[x,\hat p] = i\hbar$ (式 (2.108)) を認めて、</p>
+\[ [x,\hat p^2] = 2i\hbar\,\hat p \]
+<p>が成立することを示せ。テスト関数 $f(x)$ を両辺の右側にかけてから計算してもよい (ヒント)。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+
+<h3>方針1: 交換子の積の規則を使う</h3>
+
+<p>一般公式 (Leibniz 規則):</p>
+\[ [A, BC] = [A,B]C + B[A,C]. \tag{*} \]
+<p>これは定義 $[A,BC] = ABC - BCA$ に $\pm BAC$ を加減して</p>
+\[ ABC - BCA = (AB-BA)C + B(AC-CA) = [A,B]C + B[A,C] \]
+<p>と分解すれば直ちに出る。</p>
+
+<p>$A = x$, $B = \hat p$, $C = \hat p$ を代入:</p>
+\[ [x,\hat p^2] = [x,\hat p]\hat p + \hat p[x,\hat p]. \]
+<p>$[x,\hat p] = i\hbar$ (定数) なので $\hat p$ と可換、両項とも $i\hbar\,\hat p$:</p>
+\[ [x,\hat p^2] = i\hbar\,\hat p + \hat p\,(i\hbar) = i\hbar\hat p + i\hbar\hat p = \boxed{\,2i\hbar\,\hat p.\,} \]
+
+<h3>方針2: テスト関数 $f(x)$ で直接計算</h3>
+
+<p>$\hat p^2 = -\hbar^2\partial_x^2$、$\hat p = (\hbar/i)\partial_x$。$x\hat p^2 - \hat p^2 x$ を $f(x)$ にかける。</p>
+
+<p><strong>$\hat p^2(xf)$ の計算:</strong></p>
+\[ \hat p^2(xf) = -\hbar^2\partial_x^2(xf) = -\hbar^2\partial_x(f + xf') = -\hbar^2(f' + f' + xf'') = -\hbar^2(2f' + xf''). \]
+
+<p><strong>$x\hat p^2 f$:</strong></p>
+\[ x\hat p^2 f = -\hbar^2\,x f''. \]
+
+<p><strong>差を取る:</strong></p>
+\[ (x\hat p^2 - \hat p^2 x)f = -\hbar^2 xf'' - (-\hbar^2)(2f' + xf'') = -\hbar^2 xf'' + \hbar^2(2f' + xf'') = 2\hbar^2 f'. \]
+
+<p>$\hat p f = (\hbar/i)f' = -i\hbar f'$ なので $f' = (i/\hbar)\hat p f$、これを代入:</p>
+\[ [x,\hat p^2]f = 2\hbar^2 \cdot \frac{i}{\hbar}\hat p f = 2i\hbar\,\hat p f. \]
+
+<p>$f$ は任意なので演算子等式</p>
+\[ \boxed{\,[x,\hat p^2] = 2i\hbar\,\hat p.\,} \]
+
+<div class="point-box"><strong>要点:</strong> 方針1は瞬殺できるので試験ではこれが第一選択。公式 $[A,BC] = [A,B]C + B[A,C]$ を覚えておく。$[x,\hat p] = i\hbar$ が定数で $\hat p$ と可換だから両項が単純に足される。</div>
+<div class="trap"><strong>つまずき:</strong> 方針2で $\partial_x(xf) = f + xf'$ の最初の $f$ (積の微分から) を忘れて結果が 0 になるミス。$x$ で割って $\partial_x$ を作用させるとき積の規則を必ず使う。また $\hat p^2 = -\hbar^2\partial_x^2$ のマイナスを処理し忘れない。</div>
+
+</div>
+</details>
+
+<nav class="nav" style="margin:3em 0 0;border-top:1px solid #ddd;border-bottom:none;padding-top:.8em;">
+<a href="演習_02_コア演習.html">← コア演習17問</a>
+<span style="color:#666;font-size:.9em;">中間試験 頑張れ</span>
+</nav>
+
+</body>
+</html>

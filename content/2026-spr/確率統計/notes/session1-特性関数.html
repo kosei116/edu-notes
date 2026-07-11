@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session 1: 特性関数とは何か・なぜ便利か</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.problem {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session 1: 特性関数とは何か・なぜ便利か</h1>
+
+<div class="banner">
+<strong>このセッションの問い</strong>: なぜわざわざ \(E[e^{isX}]\) なんて複素数を平均する操作を考えるのか?<br>
+答えを導いてから、一様分布と正規分布で実際に導出して体に染み込ませる。
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>「分布を要約する道具を見直す → 特性関数を導入 → 具体例で導出体験」の順で進む。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. 分布を要約する道具のおさらい</strong> [前提]<br>
+      <span class="why">平均・分散・密度関数・特性関数。各々が何をどこまで捉えるか</span>
+    </li>
+    <li>
+      <strong>2. 特性関数の定義と「3つのご利益」</strong> [★★★]<br>
+      <span class="why">何のために導入されたか。これが分かれば後の計算に意味が宿る</span>
+    </li>
+    <li>
+      <strong>3. 一様分布の特性関数を導出</strong> [★★★]<br>
+      <span class="why">最も単純な例。ただの指数積分で出る</span>
+    </li>
+    <li>
+      <strong>4. 標準正規分布の特性関数を導出 (平方完成)</strong> [★★★]<br>
+      <span class="why">CLT のゴールである \(\exp(-s^2/2)\) がここで初登場</span>
+    </li>
+    <li>
+      <strong>5. \(N(\mu, \sigma^2)\) への一般化</strong> [★★]<br>
+      <span class="why">標準正規 + 変数変換で一般正規が出る</span>
+    </li>
+    <li>
+      <strong>6. 主要分布の特性関数まとめ</strong> [★★]<br>
+      <span class="why">指数分布もここで触れる</span>
+    </li>
+  </ol>
+  <h3>このセッションのゴール</h3>
+  <ul>
+    <li>「特性関数って何が嬉しいの?」を 30 秒で説明できる</li>
+    <li>一様分布・標準正規分布の特性関数を、白紙から導出できる</li>
+    <li>過去問 大問1 (a)(b) を見ただけで方針が立つ</li>
+  </ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2>1. 分布を要約する道具のおさらい</h2>
+
+  <p>確率変数 \(X\) (Ω→ℝ の写像) があるとき、その「分布の情報」を表現する道具はいくつかある:</p>
+
+  <table>
+    <tr><th>道具</th><th>表記</th><th>捉えるもの</th><th>不足</th></tr>
+    <tr><td>平均</td><td>\(E[X]\)</td><td>中心の位置だけ</td><td>ばらつきは分からない</td></tr>
+    <tr><td>分散</td><td>\(\mathrm{Var}(X)\)</td><td>ばらつきだけ</td><td>形は分からない</td></tr>
+    <tr><td>モーメント全部</td><td>\(\{m_k\}_{k=1,2,...}\)</td><td>分布の形まで決まる</td><td>無限個の値が必要</td></tr>
+    <tr><td>確率密度</td><td>\(f(x)\)</td><td>分布の全情報</td><td>独立和の計算が大変 (畳み込み)</td></tr>
+    <tr><td><strong>特性関数</strong></td><td>\(\phi(s) = E[e^{isX}]\)</td><td>分布の全情報</td><td>(後述の3つのご利益で解決)</td></tr>
+  </table>
+
+  <p>確率密度 \(f(x)\) は完全な情報を持っているが、<strong>独立な \(X+Y\) の密度を求めるには畳み込み積分</strong> が必要で計算が大変。これを楽にしたいのが特性関数の動機。</p>
+
+  <p class="bridge">→ 次は特性関数の定義と、なぜそれが「楽」につながるかを見る。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2>2. 特性関数の定義と「3つのご利益」</h2>
+
+  <div class="key-point">
+    <strong>定義 (特性関数 / characteristic function)</strong>:
+\[
+\phi(s) = E[e^{isX}]
+\]
+    ただし \(i\) は虚数単位、\(s\) は実数のパラメータ。\(\phi\) は <strong>複素数値</strong> をとる関数。
+  </div>
+
+  <p>具体的に書き下すと:</p>
+
+  \[
+  \phi(s) = \begin{cases}
+  \displaystyle \int_{-\infty}^\infty e^{isx} f(x)\,dx & (連続分布、f は確率密度) \\[0.5em]
+  \displaystyle \sum_x e^{isx} P(x) & (離散分布、P(x) は確率)
+  \end{cases}
+  \]
+
+  <p>連続分布の場合、これは <strong>確率密度 \(f(x)\) の Fourier 変換 (に近いもの)</strong>。</p>
+
+  <h3>ご利益その1: 独立和が積に変わる</h3>
+
+  <div class="key-point">
+    \(X\) と \(Y\) が独立 \(\Rightarrow\) \(\phi_{X+Y}(s) = \phi_X(s) \cdot \phi_Y(s)\)
+  </div>
+
+  <p><strong>なぜ成り立つか</strong>:</p>
+
+  <div class="derivation">
+  \[
+  \phi_{X+Y}(s) = E[e^{is(X+Y)}] = E[e^{isX} \cdot e^{isY}]
+  \overset{\text{独立}}{=} E[e^{isX}] \cdot E[e^{isY}] = \phi_X(s) \cdot \phi_Y(s)
+  \]
+  </div>
+
+  <p>独立 ⇒ \(E[g(X)h(Y)] = E[g(X)] E[h(Y)]\) を使っただけ。<strong>畳み込みではなく単なる積</strong> になるのが特性関数の大きな威力。</p>
+
+  <h3>ご利益その2: 分布と1対1対応 (Levy-Haviland の反転公式)</h3>
+
+  <div class="key-point">
+    特性関数 \(\phi(s)\) から元の確率密度 \(f(x)\) を一意に復元できる。<br>
+    つまり <strong>「特性関数が等しい ⇔ 分布が等しい」</strong>。
+  </div>
+
+  <p>これがあるおかげで、「特性関数を計算 → それが \(N(0,1)\) の特性関数 \(\exp(-s^2/2)\) と等しい → 元の分布は \(N(0,1)\)」という議論ができる。Session 4 で CLT を証明するときの最終ステップで使う。</p>
+
+  <h3>ご利益その3: Taylor 展開でモーメントが取り出せる</h3>
+
+  <p>Session 0 で見た通り、特性関数を \(s=0\) のまわりで Taylor 展開すると:</p>
+
+  \[
+  \phi(s) = 1 + is\,E[X] - \frac{s^2}{2}E[X^2] - i\frac{s^3}{6}E[X^3] + \cdots
+  \]
+
+  <p>係数を見るだけでモーメントが取り出せる。<strong>1次まで取れば平均、2次まで取れば分散の情報が得られる</strong>。これが CLT の証明 (Session 4) で核心になる。</p>
+
+  <h3>3つのご利益のまとめ</h3>
+
+  <div class="key-point">
+    <ol>
+      <li><strong>独立和が積</strong> → 多変数の和の分布が計算しやすい</li>
+      <li><strong>1対1対応</strong> → 特性関数を比較するだけで分布の同一性が言える</li>
+      <li><strong>Taylor 係数 = モーメント</strong> → 分布の特徴量が機械的に出る</li>
+    </ol>
+  </div>
+
+  <p class="bridge">→ 次は実際に具体例で特性関数を計算してみる。最初は最も単純な一様分布。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2>3. 一様分布の特性関数を導出</h2>
+
+  <p>区間 \([a, b]\) 上の一様分布 \(U(a,b)\) の確率密度関数:</p>
+
+  \[
+  f(x) = \frac{1}{b - a} \quad (a \leq x \leq b), \quad それ以外で 0
+  \]
+
+  <p>特性関数を定義通り計算する:</p>
+
+  <div class="derivation">
+  \[
+  \begin{aligned}
+  \phi_U(s) &= E[e^{isU}] = \int_a^b e^{isx} \cdot \frac{1}{b-a}\,dx \\
+  &= \frac{1}{b-a} \cdot \left[\frac{e^{isx}}{is}\right]_a^b \\
+  &= \frac{e^{isb} - e^{isa}}{is(b-a)}
+  \end{aligned}
+  \]
+  </div>
+
+  <div class="key-point">
+    <strong>一様分布 \(U(a,b)\) の特性関数</strong>:
+\[
+\phi_U(s) = \frac{e^{isb} - e^{isa}}{is(b-a)}
+\]
+  </div>
+
+  <h3>覚えなくていい — 導出は単純な指数関数の積分だけ</h3>
+
+  <p>覚えるとしたら「\(e^{isx}\) を区間で積分して全長で割る」という<strong>導出のレシピ</strong>だけ。\(U(-1, 1)\) や \(U(0, 1)\) が出てきたら同じ計算をやり直せばよい。</p>
+
+  <h3>例: 過去問パターンの代表ケース</h3>
+
+  <div class="example">
+    <p><strong>2023 大問1 (a): \(U(-1, 1)\) の特性関数</strong></p>
+    \[
+    \phi_U(s) = \frac{e^{is} - e^{-is}}{is \cdot 2} = \frac{2i \sin s}{2is} = \frac{\sin s}{s}
+    \]
+    <p>(\(e^{is} - e^{-is} = 2i \sin s\) を使った)</p>
+
+    <p><strong>2024 大問1 (e), 2025 大問1 (a): \(U(0, 1)\) の特性関数</strong></p>
+    \[
+    \phi_U(s) = \frac{e^{is} - 1}{is}
+    \]
+  </div>
+
+  <div class="caution">
+    <strong>計算ミス対策:</strong> \(\int e^{isx} dx = e^{isx} / (is)\) で、分母の \(is\) を忘れがち。\(s\) を変数として扱う Fourier 変換の感覚に近い。
+  </div>
+
+  <p class="bridge">→ 次は試験で必ず出る標準正規分布。ここで「平方完成」のテクニックが要る。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4. 標準正規分布の特性関数を導出 (平方完成)</h2>
+
+  <p>標準正規分布 \(N(0, 1)\) の確率密度関数:</p>
+
+  \[
+  f(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}
+  \]
+
+  <p>特性関数を定義通りに書くと:</p>
+
+  \[
+  \phi_N(s) = \int_{-\infty}^\infty e^{isx} \cdot \frac{1}{\sqrt{2\pi}} e^{-x^2/2}\,dx
+  = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty e^{isx - x^2/2}\,dx
+  \]
+
+  <p>指数の中を <strong>平方完成</strong> する。</p>
+
+  <h3>平方完成のステップ</h3>
+
+  <div class="derivation">
+  指数部分 \(isx - x^2/2\) を変形:
+  \[
+  isx - \frac{x^2}{2} = -\frac{1}{2}(x^2 - 2isx) = -\frac{1}{2}\bigl((x - is)^2 - (is)^2\bigr) = -\frac{(x-is)^2}{2} + \frac{(is)^2}{2}
+  \]
+  \[
+  = -\frac{(x-is)^2}{2} - \frac{s^2}{2}
+  \]
+  ((\(is\))² = -s² であることに注意)
+  </div>
+
+  <p>これを特性関数に戻すと:</p>
+
+  <div class="derivation">
+  \[
+  \phi_N(s) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty \exp\!\left(-\frac{(x-is)^2}{2} - \frac{s^2}{2}\right) dx
+  \]
+  \[
+  = e^{-s^2/2} \cdot \underbrace{\frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty e^{-(x-is)^2/2}\,dx}_{= 1\ (中心 is\ にずらした正規分布の全積分)}
+  \]
+  \[
+  = e^{-s^2/2}
+  \]
+  </div>
+
+  <div class="key-point">
+    <strong>標準正規分布の特性関数</strong>:
+\[
+\phi_N(s) = e^{-s^2/2}
+\]
+  </div>
+
+  <div class="banner">
+    <strong>これが CLT のゴール</strong>: Session 4 で「サンプル平均の標準化された和」の特性関数を計算すると、最終的に \(\exp(-s^2/2)\) に収束する。「ご利益その2 (1対1対応)」を使うと、元の分布は \(N(0,1)\) と結論できる。
+  </div>
+
+  <h3>平方完成が肝</h3>
+
+  <p>標準正規の特性関数の導出は <strong>「指数の中身を \(- \frac{(x-定数)^2}{2}\) の形に整える」</strong> ことができれば終わる。本当の中心が \(is\) (複素数) になるが、ガウス積分の値 \(1\) は変わらない (複素積分の理論で正当化される)。</p>
+
+  <p>試験で出たらこの流れをそのまま書く:</p>
+
+  <div class="example">
+    <ol>
+      <li>定義を書く: \(\phi(s) = \int e^{isx} f(x) dx\)</li>
+      <li>指数を1つにまとめる: \(isx - x^2/2\)</li>
+      <li>平方完成: \(-\frac{(x-is)^2}{2} - \frac{s^2}{2}\)</li>
+      <li>\(e^{-s^2/2}\) を外に出す</li>
+      <li>残りの積分 (中心ずれた正規分布) は 1 になる</li>
+      <li>答え: \(\phi(s) = e^{-s^2/2}\)</li>
+    </ol>
+  </div>
+
+  <p class="bridge">→ 次は一般の正規分布 \(N(\mu, \sigma^2)\)。標準正規 + 線形変換で一気に出る。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2>5. \(N(\mu, \sigma^2)\) への一般化</h2>
+
+  <p>標準正規 \(Z \sim N(0,1)\) があれば、一般の正規分布 \(X \sim N(\mu, \sigma^2)\) は <strong>線形変換</strong> で書ける:</p>
+
+  \[
+  X = \mu + \sigma Z
+  \]
+
+  <p>特性関数の<strong>線形変換則</strong> を使う:</p>
+
+  <div class="key-point">
+    \(Y = aX + b\) のとき、
+\[
+\phi_Y(s) = E[e^{is(aX+b)}] = e^{isb} \cdot E[e^{i(as)X}] = e^{isb} \cdot \phi_X(as)
+\]
+  </div>
+
+  <p>これを \(X = \mu + \sigma Z\) に当てはめると (\(a = \sigma\), \(b = \mu\)):</p>
+
+  <div class="derivation">
+  \[
+  \phi_X(s) = e^{i\mu s} \cdot \phi_Z(\sigma s) = e^{i\mu s} \cdot e^{-(\sigma s)^2/2} = \exp\!\left(i\mu s - \frac{\sigma^2 s^2}{2}\right)
+  \]
+  </div>
+
+  <div class="key-point">
+    <strong>一般正規分布 \(N(\mu, \sigma^2)\) の特性関数</strong>:
+\[
+\phi(s) = \exp\!\left(i\mu s - \frac{\sigma^2 s^2}{2}\right)
+\]
+  </div>
+
+  <h3>線形変換則は他でも頻出</h3>
+
+  <p>変数変換 \(Y = aX + b\) で \(\phi_Y(s) = e^{ibs} \phi_X(as)\) は、Session 2 で <strong>変数変換系の問題</strong> でも繰り返し使う。覚えなくても、定義から3行で導ける:</p>
+
+  <div class="derivation">
+  \[
+  \phi_Y(s) = E[e^{is(aX+b)}] = E[e^{isb} e^{i(as)X}] = e^{isb} \phi_X(as)
+  \]
+  </div>
+
+  <p class="bridge">→ 最後に、ここまでの結果を表にまとめておく。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <h2>6. 主要分布の特性関数まとめ</h2>
+
+  <table>
+    <tr><th>分布</th><th>密度 \(f(x)\)</th><th>特性関数 \(\phi(s)\)</th><th>導出の決め手</th></tr>
+    <tr>
+      <td>一様 \(U(a,b)\)</td>
+      <td>\(\dfrac{1}{b-a}\) (\(a \leq x \leq b\))</td>
+      <td>\(\dfrac{e^{isb} - e^{isa}}{is(b-a)}\)</td>
+      <td>指数関数の単純な積分</td>
+    </tr>
+    <tr>
+      <td>標準正規 \(N(0,1)\)</td>
+      <td>\(\dfrac{1}{\sqrt{2\pi}} e^{-x^2/2}\)</td>
+      <td>\(e^{-s^2/2}\)</td>
+      <td><strong>平方完成</strong></td>
+    </tr>
+    <tr>
+      <td>一般正規 \(N(\mu, \sigma^2)\)</td>
+      <td>\(\dfrac{1}{\sqrt{2\pi\sigma^2}} e^{-(x-\mu)^2/(2\sigma^2)}\)</td>
+      <td>\(\exp(i\mu s - \sigma^2 s^2 / 2)\)</td>
+      <td>標準正規 + 線形変換</td>
+    </tr>
+    <tr>
+      <td>指数 (平均 \(\lambda\))</td>
+      <td>\(\dfrac{1}{\lambda} e^{-x/\lambda}\) (\(x \geq 0\))</td>
+      <td>\(\dfrac{1}{1 - i\lambda s}\)</td>
+      <td>指数関数の積分 + 等比</td>
+    </tr>
+  </table>
+
+  <h3>指数分布の特性関数 (おまけで導出)</h3>
+
+  <p>過去問 2025 (c)(d) で出てくる「指数型」のために、指数分布の特性関数も一度導いておく:</p>
+
+  <div class="derivation">
+  \[
+  \phi(s) = \int_0^\infty e^{isx} \cdot \frac{1}{\lambda} e^{-x/\lambda}\,dx
+  = \frac{1}{\lambda} \int_0^\infty e^{(is - 1/\lambda)x}\,dx
+  \]
+  \[
+  = \frac{1}{\lambda} \cdot \frac{1}{1/\lambda - is}
+  = \frac{1}{1 - i\lambda s}
+  \]
+  </div>
+
+  <p>(\(\int e^{ax} dx = e^{ax}/a\) を使った。\(a = is - 1/\lambda\) は実部が負なので \(\infty\) で 0、\(0\) で 1 になる)</p>
+</section>
+
+<!-- ============ セルフチェック ============ -->
+<section>
+  <h2>セルフチェック</h2>
+
+  <p>口頭で答えられるか確認:</p>
+
+  <ol>
+    <li>特性関数の定義は?
+      <div class="example">→ \(\phi(s) = E[e^{isX}]\)。複素数値関数</div>
+    </li>
+    <li>「特性関数って何が嬉しいの?」を30秒で
+      <div class="example">→ (1) 独立和が積になる (畳み込み回避) (2) 分布と1対1対応 (3) Taylor 展開でモーメントが取れる</div>
+    </li>
+    <li>独立 ⇒ \(\phi_{X+Y} = \phi_X \phi_Y\) はなぜ?
+      <div class="example">→ \(E[e^{is(X+Y)}] = E[e^{isX} e^{isY}]\) を独立性で分離</div>
+    </li>
+    <li>\(U(0,1)\) の特性関数を導出
+      <div class="example">→ \(\phi(s) = \int_0^1 e^{isx} dx = (e^{is} - 1)/(is)\)</div>
+    </li>
+    <li>\(N(0,1)\) の特性関数を導出 (大筋)
+      <div class="example">→ 指数を平方完成 → \(-(x-is)^2/2 - s^2/2\) → \(e^{-s^2/2}\) が外に出る、残りは中心ずれた正規分布の全積分で 1</div>
+    </li>
+    <li>\(Y = aX + b\) のとき \(\phi_Y\) は?
+      <div class="example">→ \(\phi_Y(s) = e^{ibs} \phi_X(as)\)。定義から3行で導出可能</div>
+    </li>
+    <li>\(N(\mu, \sigma^2)\) の特性関数は?
+      <div class="example">→ \(\exp(i\mu s - \sigma^2 s^2 / 2)\)。標準正規 + 線形変換から</div>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 演習 ============ -->
+<section>
+  <h2>演習: 大問1 (a)(b) を3年分解く</h2>
+
+  <p>学習したことをそのまま当てはめる。各問は5分以内で解けるはず。<strong>まず自力で解いてから</strong>、下の「解答・解説を見る」を開いて確認する。</p>
+
+  <h3>2023 (a) — \(U(-1,1)\) の特性関数を求めよ</h3>
+  <div class="problem">確率変数 \(U\) は区間 \((-1, 1)\) 上の一様分布に従う。\(\phi_U(s) = E[e^{isU}]\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 密度関数を確認</strong></p>
+    <p>一様分布の密度は「区間の長さの逆数」: 区間 \((-1, 1)\) の長さは \(2\) なので</p>
+    \[
+    f(u) = \frac{1}{1 - (-1)} = \frac{1}{2} \quad (-1 \leq u \leq 1), \quad それ以外で 0
+    \]
+
+    <p><strong>ステップ2: 特性関数の定義に当てはめる</strong></p>
+    <p>連続分布の特性関数の定義は \(\phi(s) = \int e^{isx} f(x)\,dx\)。\(f(u)\) が 0 でない区間 \([-1, 1]\) だけで積分すればよい:</p>
+    \[
+    \phi_U(s) = \int_{-1}^1 e^{isu} \cdot \frac{1}{2}\,du = \frac{1}{2}\int_{-1}^1 e^{isu}\,du
+    \]
+
+    <p><strong>ステップ3: 指数関数の積分</strong></p>
+    <p>\(\int e^{isu}\,du = e^{isu} / (is)\) を使う (微分すると \(e^{isu}\) に戻ることを確認):</p>
+    \[
+    \phi_U(s) = \frac{1}{2} \cdot \left[\frac{e^{isu}}{is}\right]_{u=-1}^{u=1} = \frac{1}{2} \cdot \frac{e^{is \cdot 1} - e^{is \cdot (-1)}}{is} = \frac{e^{is} - e^{-is}}{2is}
+    \]
+
+    <p><strong>ステップ4: Euler の公式で sin に変換</strong></p>
+    <p>\(e^{i\theta} = \cos\theta + i\sin\theta\)、\(e^{-i\theta} = \cos\theta - i\sin\theta\) の差を取ると:</p>
+    \[
+    e^{is} - e^{-is} = (\cos s + i\sin s) - (\cos s - i\sin s) = 2i\sin s
+    \]
+    <p>これを分子に代入:</p>
+    \[
+    \phi_U(s) = \frac{2i\sin s}{2is} = \frac{\sin s}{s}
+    \]
+
+    <p><strong>確認</strong>: \(U(-1, 1)\) は原点対称な分布なので、特性関数は実数値になるはず。実際 \(\sin s / s\) は実数値関数 ✓</p>
+
+    <div class="caution">
+      <strong>計算ミス対策</strong>:
+      <ul>
+        <li>\(\int e^{isu} du\) の積分定数 \(is\) を忘れがち (s が変数なので慎重に)</li>
+        <li>\(e^{is} - e^{-is} = 2i\sin s\) (\(+\) ではなく \(2i\))。間違えると符号が反転する</li>
+      </ul>
+    </div>
+  </details>
+
+  <h3>2023 (b) — \(N(0,1)\) の特性関数を求めよ</h3>
+  <div class="problem">確率変数 \(N\) は平均 0、分散 1 の正規分布に従う。\(\phi_N(s) = E[e^{isN}]\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 密度関数を確認</strong></p>
+    <p>標準正規分布 \(N(0, 1)\) の密度関数:</p>
+    \[
+    f(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}
+    \]
+
+    <p><strong>ステップ2: 特性関数の定義に代入</strong></p>
+    \[
+    \phi_N(s) = \int_{-\infty}^\infty e^{isx} \cdot \frac{1}{\sqrt{2\pi}} e^{-x^2/2}\,dx = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{isx - x^2/2}\,dx
+    \]
+    <p>2つの指数関数の積は、指数を足し合わせれば1つにまとまる: \(e^A \cdot e^B = e^{A+B}\)</p>
+
+    <p><strong>ステップ3: 指数の中を平方完成</strong></p>
+    <p>これがこの問題の核心。指数 \(isx - x^2/2\) を「\(-\frac{1}{2}(x - 何か)^2 + 何か\)」の形に整える。</p>
+
+    <p>まず \(-1/2\) を括り出して \((x - 何か)^2\) の形を作りたい:</p>
+    \[
+    isx - \frac{x^2}{2} = -\frac{1}{2}(x^2 - 2isx)
+    \]
+    <p>(\(-1/2\) を括り出した結果、\(isx\) は \(-2 \cdot (1/2) \cdot isx = -isx\) ではなく、符号を合わせるために \(x^2 - 2isx\) になる)</p>
+
+    <p>\((x^2 - 2isx)\) を平方完成。完全平方には \((is)^2 = -s^2\) を補う:</p>
+    \[
+    x^2 - 2isx = (x - is)^2 - (is)^2 = (x - is)^2 - (-s^2) = (x - is)^2 + s^2
+    \]
+
+    <p>戻すと:</p>
+    \[
+    isx - \frac{x^2}{2} = -\frac{1}{2}\bigl((x - is)^2 + s^2\bigr) = -\frac{(x - is)^2}{2} - \frac{s^2}{2}
+    \]
+
+    <p><strong>ステップ4: 特性関数の式に戻す</strong></p>
+    \[
+    \phi_N(s) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty \exp\!\left(-\frac{(x - is)^2}{2} - \frac{s^2}{2}\right) dx
+    \]
+    <p>\(e^{-s^2/2}\) は \(x\) によらない定数なので、積分の外に出せる:</p>
+    \[
+    = e^{-s^2/2} \cdot \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-(x - is)^2/2}\,dx
+    \]
+
+    <p><strong>ステップ5: 残った積分は 1 になる</strong></p>
+    <p>残った積分は <strong>「中心が \(is\) (複素数) で分散 1 の正規分布」の密度関数を全領域で積分したもの</strong>。中心が複素数というのは奇妙だが、複素積分の理論から実数の中心の場合と同じく <strong>全積分は 1</strong> になる。</p>
+    <p>(直感的には、\(z = x - is\) と「複素数だけ平行移動した」だけで、積分路を実軸からずらしただけ。被積分関数 \(e^{-z^2/2}\) は十分良い性質を持つので積分値は変わらない)</p>
+
+    \[
+    \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-(x-is)^2/2}\,dx = 1
+    \]
+
+    <p><strong>ステップ6: まとめ</strong></p>
+    \[
+    \phi_N(s) = e^{-s^2/2} \cdot 1 = e^{-s^2/2}
+    \]
+
+    <div class="caution">
+      <strong>平方完成のコツ</strong>:
+      <ol>
+        <li>\(-1/2\) を括り出して \(x^2 + ax\) の形を作る</li>
+        <li>\((x + a/2)^2 - (a/2)^2\) の公式で平方完成</li>
+        <li>余分な定数項は積分の外へ</li>
+      </ol>
+      <strong>覚える価値があるのは「正規分布の特性関数 = exp(-s²/2)」だけでなく、導出のパターン</strong>。試験で別の指数型分布が出ても、同じ平方完成のテクニックで処理できる。
+    </div>
+  </details>
+
+  <h3>2024 (a) — \(N(0,1)\) の特性関数を求めよ</h3>
+  <div class="problem">2023 (b) と同じ問題。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p>答え: \(\phi_N(s) = e^{-s^2/2}\)。詳しい導出は 2023 (b) を参照。</p>
+    <p><strong>暗記しないで導出を辿る</strong>のがコツ: 定義 → 指数を1つにまとめる → 平方完成 (\((x-is)^2/2 + s^2/2\)) → \(e^{-s^2/2}\) を外に出す → 残りの正規分布の全積分 = 1 → 答え \(e^{-s^2/2}\)。</p>
+  </details>
+
+  <h3>2024 (e) — \(U(0,1)\) の特性関数を求めよ</h3>
+  <div class="problem">\(U \sim U(0, 1)\) について \(\phi_U(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 密度関数</strong></p>
+    <p>区間 \((0, 1)\) の長さは 1 なので、密度は</p>
+    \[
+    f(u) = \frac{1}{1 - 0} = 1 \quad (0 \leq u \leq 1)
+    \]
+
+    <p><strong>ステップ2: 定義に代入</strong></p>
+    \[
+    \phi_U(s) = \int_0^1 e^{isu} \cdot 1\,du = \int_0^1 e^{isu}\,du
+    \]
+
+    <p><strong>ステップ3: 指数関数の積分</strong></p>
+    \[
+    \phi_U(s) = \left[\frac{e^{isu}}{is}\right]_0^1 = \frac{e^{is \cdot 1} - e^{is \cdot 0}}{is} = \frac{e^{is} - 1}{is}
+    \]
+    <p>(\(e^0 = 1\))</p>
+
+    <p><strong>確認</strong>: 2023 (a) の \(U(-1,1)\) と違って原点対称ではないので、特性関数は複素数値 (実部と虚部を持つ)。実際 \((e^{is}-1)/is\) を実部・虚部に分けると複雑な形になる。</p>
+
+    <div class="caution">
+      <strong>\(U(-1,1)\) との違い</strong>: 区間が原点対称な \(U(-a, a)\) では特性関数が \(\sin\) を含む実数値関数になるが、\(U(0, 1)\) のように原点対称でない場合は複素数値のまま。
+    </div>
+  </details>
+
+  <h3>2025 (a) — \(U(0,1)\) の特性関数を求めよ</h3>
+  <div class="problem">2024 (e) と同じ問題。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p>答え: \(\phi_U(s) = \dfrac{e^{is} - 1}{is}\)。詳しい導出は 2024 (e) を参照。</p>
+  </details>
+
+  <h3>2025 (b) — \(N(0, \sigma^2)\) の特性関数を求めよ</h3>
+  <div class="problem">\(N \sim N(0, \sigma^2)\) について \(\phi_N(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p>2つの解き方がある。<strong>線形変換則を使う方が早い</strong>。</p>
+
+    <p><strong>解法1: 線形変換則 (推奨)</strong></p>
+    <p>標準正規 \(Z \sim N(0, 1)\) と \(N = \sigma Z\) は同じ分布 (\(Z\) を \(\sigma\) 倍した分布が \(N(0, \sigma^2)\))。</p>
+    <p>特性関数の線形変換則:</p>
+    \[
+    Y = aX + b \Rightarrow \phi_Y(s) = e^{ibs}\,\phi_X(as)
+    \]
+    <p>(導出: \(\phi_Y(s) = E[e^{is(aX+b)}] = e^{ibs} E[e^{i(as)X}] = e^{ibs} \phi_X(as)\))</p>
+
+    <p>今回は \(N = \sigma Z\) なので \(a = \sigma\), \(b = 0\):</p>
+    \[
+    \phi_N(s) = \phi_Z(\sigma s) = e^{-(\sigma s)^2 / 2} = \exp\!\left(-\frac{\sigma^2 s^2}{2}\right)
+    \]
+
+    <p><strong>解法2: 定義から直接計算 (平方完成)</strong></p>
+    <p>\(N(0, \sigma^2)\) の密度は \(f(x) = (1/\sqrt{2\pi\sigma^2}) e^{-x^2/(2\sigma^2)}\)。</p>
+    \[
+    \phi_N(s) = \frac{1}{\sqrt{2\pi\sigma^2}}\int e^{isx - x^2/(2\sigma^2)}\,dx
+    \]
+    <p>指数を平方完成 (\(-1/(2\sigma^2)\) を括り出す):</p>
+    \[
+    isx - \frac{x^2}{2\sigma^2} = -\frac{1}{2\sigma^2}(x - i\sigma^2 s)^2 - \frac{\sigma^2 s^2}{2}
+    \]
+    <p>\(e^{-\sigma^2 s^2/2}\) を外に出し、残りの正規分布 (中心 \(i\sigma^2 s\)) の全積分が 1 で:</p>
+    \[
+    \phi_N(s) = \exp\!\left(-\frac{\sigma^2 s^2}{2}\right)
+    \]
+
+    <div class="caution">
+      <strong>\(N(\mu, \sigma^2)\) (一般形)</strong>: \(N = \mu + \sigma Z\) とすれば \(a = \sigma\), \(b = \mu\) で
+      \[
+      \phi_N(s) = e^{i\mu s} \cdot e^{-\sigma^2 s^2/2} = \exp(i\mu s - \sigma^2 s^2/2)
+      \]
+      この問題では \(\mu = 0\) なので \(e^{i\mu s} = 1\) が消える。
+    </div>
+  </details>
+
+  <div class="banner">
+    3年連続で「大問1 (a)(b) = 一様分布と正規分布の特性関数」。<strong>確実に取れる得点源</strong>。導出を1度マスターすれば、試験では暗算でも書ける。
+  </div>
+</section>
+
+<section>
+  <h2>次のセッション</h2>
+  <p><strong>Session 2: 密度の正規化・分散・特性関数 (一般手順)</strong></p>
+  <p>試験では「見たことない密度関数」が出る。そのとき:</p>
+  <ol>
+    <li>\(\int f dx = 1\) から正規化定数を決める</li>
+    <li>分散を計算する</li>
+    <li>特性関数を計算する</li>
+  </ol>
+  <p>という3ステップを、過去問 2023 の三角分布・2025 の指数型で訓練する。</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>クラス5：直並列回路・共振・Q値</title>
+<script>
+MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  body { font-family: "游明朝","Yu Mincho",serif; font-size: 11pt; line-height: 1.75;
+         max-width: 760px; margin: 2em auto; padding: 0 1em; color: #000; }
+  h1, h2, h3, h4 { font-family: "游ゴシック","Yu Gothic",sans-serif; }
+  h1 { font-size: 15pt; }
+  h2 { font-size: 13pt; margin-top: 1.5em; border-left: 4px solid #888; padding-left: 0.6em; }
+  h3 { font-size: 12pt; margin-top: 1.2em; }
+  h4 { font-size: 11pt; margin: 0.8em 0 0.2em; color: #333; }
+  .q { margin: 1em 0; }
+  .sol { background: #fafafa; padding: 0.8em 1em; border-left: 3px solid #bbb; margin: 0.6em 0; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 1.5em 0; }
+  ul { padding-left: 1.5em; }
+</style>
+</head>
+<body>
+
+<h1>クラス5：直並列回路・共振・Q値</h1>
+
+<h2>基本問題</h2>
+
+<div class="q"><strong>B1.</strong> $\boldsymbol{Z}_1 = 3 - j5\,\Omega$ に $\boldsymbol{Z}_2 = 10\,\Omega$ と $\boldsymbol{Z}_3 = j10\,\Omega$ の並列を直列接続、$\boldsymbol{E} = 80\angle 0°\,\mathrm{V}$。$\boldsymbol{Z}_\mathrm{tot}$、$\boldsymbol{I}$、有効電力。</div>
+
+<div class="q"><strong>B2.</strong> $R = 10$、$L = 100\,\mathrm{mH}$、$C = 10\,\mu\mathrm{F}$ 直列、$E = 100\,\mathrm{V}$。共振 $\omega_0$、共振電流、$|V_L|, |V_C|$、Q値。</div>
+
+<div class="q"><strong>B3.</strong> $R = 100$、$L = 10\,\mathrm{mH}$、$C = 100\,\mu\mathrm{F}$ 並列、$E = 100\,\mathrm{V}$。共振 $\omega_0$、共振アドミタンス、電源電流。</div>
+
+<div class="q"><strong>B4.</strong> インダクタ $L = 10\,\mathrm{mH}$、$R_L = 2\,\Omega$、$\omega = 1000\,\mathrm{rad/s}$ の Q値を求めよ。</div>
+
+<div class="q"><strong>B5.</strong> $R = 10\,\Omega$ と $L = 10\,\mathrm{mH}$ の並列を、$\omega = 1000\,\mathrm{rad/s}$ で等価な直列回路に変換せよ。</div>
+
+<hr>
+
+<h2>応用問題</h2>
+
+<div class="q"><strong>A1.</strong> 実インダクタ：$L = 3\,\mathrm{mH}$、寄生抵抗 $R = 3\,\Omega$、$\omega = 1000\,\mathrm{rad/s}$。等価な「$R_p \parallel L_p$」のパラメータを求めよ。</div>
+
+<div class="q"><strong>A2.</strong> RLC 直列共振で $E = 10\,\mathrm{V}$、$|V_L| = 50\,\mathrm{V}$。Q値を求めよ。さらに $L = 10\,\mathrm{mH}$、$\omega_0 = 1000\,\mathrm{rad/s}$ なら $R$ は？</div>
+
+<div class="q"><strong>A3.</strong> マクスウェル・ブリッジ。$\boldsymbol{Z}_1 = R_1 \parallel C_1$、$\boldsymbol{Z}_2 = R_2$、$\boldsymbol{Z}_3 = R_3$、$\boldsymbol{Z}_4 = R_L + j\omega L$。平衡条件から $L, R_L$ を文字で表せ。</div>
+
+<hr>
+
+<h2>解答（基本）</h2>
+
+<h3>B1：直並列の合成と有効電力</h3>
+<div class="sol">
+<h4>方針</h4>
+並列部 → 直列合成 → 電源電流 → 有効電力。$\boldsymbol{Z}_1$ の容量性と並列部の誘導性が互いに打ち消すので、合成は<strong>純抵抗</strong>になる（試験で出題者が仕込むパターン）。
+
+<h4>立式</h4>
+$\boldsymbol{Z}_{23} = \boldsymbol{Z}_2 \boldsymbol{Z}_3 / (\boldsymbol{Z}_2 + \boldsymbol{Z}_3)$<br>
+$\boldsymbol{Z}_\mathrm{tot} = \boldsymbol{Z}_1 + \boldsymbol{Z}_{23}$<br>
+$\boldsymbol{I} = \boldsymbol{E}/\boldsymbol{Z}_\mathrm{tot}$<br>
+$P_a = |I|^2 \mathrm{Re}(\boldsymbol{Z}_\mathrm{tot})$
+
+<h4>計算</h4>
+$\boldsymbol{Z}_{23} = \dfrac{10 \cdot j10}{10 + j10} = \dfrac{j100(10 - j10)}{(10)^2 + (10)^2} = \dfrac{j100 \cdot 10 + 100 \cdot 10}{200} = 5 + j5\,\Omega$<br>
+$\boldsymbol{Z}_\mathrm{tot} = (3 - j5) + (5 + j5) = 8\,\Omega$<br>
+$\boldsymbol{I} = 80/8 = 10\,\mathrm{A}$<br>
+$P_a = 10^2 \cdot 8 = 800\,\mathrm{W}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>並列部の合成は<strong>積／和</strong>。極形式でも直交形式でもやれるが、共役を作って分母を実数化するのが安全。</li>
+<li>$\boldsymbol{Z}_\mathrm{tot}$ が純抵抗 → 力率 1.0、有効電力 = 皮相電力。電源は無効電力を供給していない（回路内部で循環）。</li>
+<li>各枝の電流は別途計算が必要（クラス3 A3 と同じ手順）。</li>
+</ul>
+</div>
+
+<h3>B2：直列 RLC 共振</h3>
+<div class="sol">
+<h4>方針</h4>
+共振 = $\omega L = 1/(\omega C)$ → $\boldsymbol{Z} = R$（純抵抗、最小）→ 電流最大。$|V_L|$ と $|V_C|$ は等しく、$Q \cdot E$ になる（電圧拡大）。
+
+<h4>立式</h4>
+$\omega_0 = 1/\sqrt{LC}$<br>
+共振時：$\boldsymbol{Z} = R$、$|I| = E/R$、$|V_L| = \omega_0 L \cdot |I|$、$|V_C| = |I|/(\omega_0 C)$<br>
+Q値：$Q = \omega_0 L/R = 1/(\omega_0 CR)$
+
+<h4>計算</h4>
+$LC = 0.1 \cdot 10^{-5} = 10^{-6}$<br>
+$\omega_0 = 1/\sqrt{10^{-6}} = 1000\,\mathrm{rad/s}$<br>
+$|I| = 100/10 = 10\,\mathrm{A}$<br>
+$\omega_0 L = 1000 \cdot 0.1 = 100\,\Omega$<br>
+$|V_L| = 100 \cdot 10 = 1000\,\mathrm{V}$<br>
+$|V_C| = 10/(1000 \cdot 10^{-5}) = 1000\,\mathrm{V}$<br>
+$Q = 100/10 = 10$<br>
+検算：$|V_L|/E = 1000/100 = 10 = Q$ ✓
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>共振時 $\boldsymbol{V}_L$ と $\boldsymbol{V}_C$ は<strong>大きさが等しく、向きが反対</strong>（位相 $\pi$ 違い）→ 互いに打ち消す。電源は $R$ にしか電力を供給しない。</li>
+<li>$|V_L|, |V_C|$ は電源電圧の Q倍まで増幅される（電圧拡大現象）。設計時は素子の耐圧に注意。</li>
+<li>Q の 3 つの表現（$\omega_0 L/R$、$1/(\omega_0 CR)$、$V_L/E$）はすべて同じ値。</li>
+</ul>
+</div>
+
+<h3>B3：並列 RLC 共振</h3>
+<div class="sol">
+<h4>方針</h4>
+並列共振：$\omega C = 1/(\omega L)$ → $\boldsymbol{Y} = 1/R$（最小）→ 電源電流最小。
+共振条件は直列と同じ $\omega_0 = 1/\sqrt{LC}$。
+
+<h4>立式</h4>
+$\boldsymbol{Y} = 1/R + j\omega C + 1/(j\omega L) = 1/R + j(\omega C - 1/(\omega L))$<br>
+共振：虚部 = 0 → $\omega_0 = 1/\sqrt{LC}$<br>
+共振時 $\boldsymbol{Y} = 1/R$、$|I| = E \cdot |\boldsymbol{Y}| = E/R$
+
+<h4>計算</h4>
+$\omega_0 = 1/\sqrt{10^{-2} \cdot 10^{-4}} = 1/\sqrt{10^{-6}} = 1000\,\mathrm{rad/s}$<br>
+共振時：$\omega_0 C = 0.1\,\mathrm{S}$、$1/(\omega_0 L) = 0.1\,\mathrm{S}$ → 相殺<br>
+$\boldsymbol{Y} = 1/100 = 0.01\,\mathrm{S}$<br>
+$|I| = 100 \cdot 0.01 = 1\,\mathrm{A}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>並列共振では <strong>$\boldsymbol{Y}$ が最小</strong>（= $1/R$）→ 電源電流が最小（= $E/R$）。$L$ と $C$ の各枝には<strong>大きな電流</strong>が流れて互いに打ち消す（電流拡大）。</li>
+<li>直列共振と並列共振の<strong>双対性</strong>：電圧拡大 ↔ 電流拡大、$\boldsymbol{Z}$ 最小 ↔ $\boldsymbol{Y}$ 最小。</li>
+<li>共振周波数の式は $\omega_0 = 1/\sqrt{LC}$ で同じ。</li>
+</ul>
+</div>
+
+<h3>B4：インダクタ単体の Q値</h3>
+<div class="sol">
+<h4>方針</h4>
+Q値は「リアクタンスと抵抗の比」。インダクタ単体なら $Q_L = \omega L/R_L$。
+
+<h4>計算</h4>
+$Q_L = \omega L/R_L = 1000 \cdot 0.01/2 = 10/2 = 5$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>Q値の意味：「理想的なリアクタンスからのズレ」。$R_L = 0$ なら $Q_L = \infty$（理想）。</li>
+<li>共振回路に組み込むと、回路 Q ＝ $\omega_0 L/R$ となり、$R$ には素子の寄生抵抗もすべて入る。</li>
+</ul>
+</div>
+
+<h3>B5：並列 → 直列の等価変換</h3>
+<div class="sol">
+<h4>方針</h4>
+並列回路はアドミタンスで書きやすい：$\boldsymbol{Y} = 1/R + 1/(j\omega L)$。
+これの逆数を取れば直列等価のインピーダンス $\boldsymbol{Z}$ になる。$\boldsymbol{Z}$ の実部・虚部を読めば $R_s, L_s$ が出る。
+
+<h4>立式</h4>
+$\boldsymbol{Y} = 1/R + 1/(j\omega L)$<br>
+$\boldsymbol{Z} = 1/\boldsymbol{Y}$<br>
+$\boldsymbol{Z} = R_s + j\omega L_s$ と比較
+
+<h4>計算</h4>
+$\boldsymbol{Y} = 1/10 + 1/(j10) = 0.1 - j0.1\,\mathrm{S}$<br>
+$\boldsymbol{Z} = 1/(0.1 - j0.1) = (0.1 + j0.1)/((0.1)^2 + (0.1)^2) = (0.1 + j0.1)/0.02 = 5 + j5\,\Omega$<br>
+$\therefore R_s = 5\,\Omega$、$\omega L_s = 5 \Rightarrow L_s = 5\,\mathrm{mH}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>等価変換は<strong>同じ周波数でのみ</strong>成立。$\omega$ を変えると $R_s, L_s$ も変わる。</li>
+<li>直列 $R_s$ ≠ 並列 $R$。並列の純抵抗より直列にすると<strong>小さく</strong>なる（電流が全部 $R$ を通るわけでなくなるため）。</li>
+<li>逆方向（直列 → 並列）も同じ手順：$\boldsymbol{Y} = 1/\boldsymbol{Z}$ の実部・虚部を読む。</li>
+</ul>
+</div>
+
+<h2>解答（応用）</h2>
+
+<h3>A1：実インダクタの並列等価</h3>
+<div class="sol">
+<h4>方針</h4>
+寄生抵抗ありインダクタ（直列モデル $R + j\omega L$）を、並列モデル $R_p \parallel L_p$ に変換。
+B5 と同じ手順だが、対象が抵抗付きインダクタになる。
+
+<h4>立式</h4>
+$\boldsymbol{Z} = R + j\omega L$<br>
+$\boldsymbol{Y} = 1/\boldsymbol{Z} = \dfrac{R - j\omega L}{R^2 + (\omega L)^2}$<br>
+並列モデル：$\boldsymbol{Y} = 1/R_p + 1/(j\omega L_p) = 1/R_p - j/(\omega L_p)$<br>
+実部・虚部の比較：<br>
+$1/R_p = R/(R^2 + (\omega L)^2)$、$1/(\omega L_p) = \omega L/(R^2 + (\omega L)^2)$
+
+<h4>計算</h4>
+$\omega L = 1000 \cdot 0.003 = 3\,\Omega$<br>
+$R^2 + (\omega L)^2 = 9 + 9 = 18$<br>
+$1/R_p = 3/18 = 1/6 \Rightarrow R_p = 6\,\Omega$<br>
+$1/(\omega L_p) = 3/18 = 1/6 \Rightarrow \omega L_p = 6 \Rightarrow L_p = 6\,\mathrm{mH}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>等価変換の公式：<br>
+$R_p = \dfrac{R^2 + (\omega L)^2}{R}$、$\omega L_p = \dfrac{R^2 + (\omega L)^2}{\omega L}$<br>
+両者は<strong>分母だけ違う</strong>形をしている。</li>
+<li>Q値が高い（$R \ll \omega L$）と $R_p \approx (\omega L)^2/R$、$L_p \approx L$ → 並列モデルの抵抗は大きく、インダクタンスはほぼ同じ。</li>
+<li>講義の「寄生抵抗付きインダクタ → 並列回路で実装する」例題と本質的に同じ計算。</li>
+</ul>
+</div>
+
+<h3>A2：Q値の逆算（電圧拡大から）</h3>
+<div class="sol">
+<h4>方針</h4>
+直列共振では $|V_L|/E = Q$。これを使えば Q は割り算一発。
+続いて Q の定義式 $Q = \omega_0 L/R$ を $R$ について解く。
+
+<h4>立式</h4>
+$Q = |V_L|/E$（共振時）<br>
+$Q = \omega_0 L/R \Rightarrow R = \omega_0 L/Q$
+
+<h4>計算</h4>
+$Q = 50/10 = 5$<br>
+$R = \omega_0 L/Q = 1000 \cdot 0.01/5 = 10/5 = 2\,\Omega$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$|V_L| = Q \cdot E$ は共振時の<strong>電圧拡大</strong>を表す。Q が大きいほどフィルタとして鋭く、選択性が高い。</li>
+<li>Q値 = 帯域幅の逆数（規格化）。$Q = \omega_0/\Delta\omega$ という別の解釈もある。</li>
+<li>計算より「比で見抜く」発想 — 物理量どうしの比は単純で、立式が早い。</li>
+</ul>
+</div>
+
+<h3>A3：マクスウェル・ブリッジ</h3>
+<div class="sol">
+<h4>方針</h4>
+$\boldsymbol{Z}_1$ が並列（$R_1 \parallel C_1$）なので、$\boldsymbol{Y}_1$ で扱うとアドミタンスの和になり簡単。
+平衡条件を $\boldsymbol{Z}_4 = \boldsymbol{Z}_2 \boldsymbol{Z}_3 / \boldsymbol{Z}_1 = \boldsymbol{Z}_2 \boldsymbol{Z}_3 \boldsymbol{Y}_1$ に変形して、実部・虚部を比較。
+
+<h4>立式</h4>
+$\boldsymbol{Y}_1 = 1/R_1 + j\omega C_1$<br>
+$\boldsymbol{Z}_4 = R_L + j\omega L$<br>
+平衡条件 $\boldsymbol{Z}_1 \boldsymbol{Z}_4 = \boldsymbol{Z}_2 \boldsymbol{Z}_3$ → $\boldsymbol{Z}_4 = \boldsymbol{Z}_2 \boldsymbol{Z}_3 \boldsymbol{Y}_1$
+
+<h4>計算</h4>
+$\boldsymbol{Z}_4 = R_2 R_3 (1/R_1 + j\omega C_1) = \dfrac{R_2 R_3}{R_1} + j\omega R_2 R_3 C_1$<br>
+$\boldsymbol{Z}_4 = R_L + j\omega L$ と比較：<br>
+$$R_L = \dfrac{R_2 R_3}{R_1},\qquad L = R_2 R_3 C_1$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$\boldsymbol{Z}_1$ が並列なら<strong>必ず $\boldsymbol{Y}_1$ にしてから式を立てる</strong>。$\boldsymbol{Z}_1$ を直接書くと分数が入って面倒。</li>
+<li>得られた $L$ は <strong>$\omega$ に依らない</strong> → このブリッジは周波数に依存せず平衡する。これがマクスウェル・ブリッジの実用上の利点（コイルのインダクタンス測定で周波数の影響を受けない）。</li>
+<li>未知 $L$ を「既知の $R_1, R_2, R_3, C_1$」で表すというのが測定回路の発想。コイルが現物にあって測定で値を決めたい状況。</li>
+<li>クラス1 のブリッジ平衡（$R_1 R_4 = R_2 R_3$）が AC に拡張されただけ、と気づくと見通しが良い。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>追加問題（弱点補強）</h2>
+
+<div class="q"><strong>追B6.</strong> RLC 直列で $R = 10$、$L = 10\,\mathrm{mH}$、$C = 10\,\mu\mathrm{F}$。(i) $\omega = 500\,\mathrm{rad/s}$、(ii) $\omega = 2000\,\mathrm{rad/s}$ の各場合について、誘導性か容量性かを判定し、電流フェーザの向き（電圧との進み・遅れ）を述べよ。共振周波数 $\omega_0$ も求めよ。</div>
+
+<div class="q"><strong>追B7.</strong> 直列共振時、$e(t) = 100\sqrt{2}\sin\omega_0 t$、$Q = 5$、$\omega_0 = 1000\,\mathrm{rad/s}$。$v_R(t), v_L(t), v_C(t)$ の瞬時値表式を書き、互いの位相関係を述べよ。</div>
+
+<div class="q"><strong>追B8.</strong> 寄生抵抗を持つ実インダクタの<strong>直列モデル</strong>のパラメータが $R = 4\,\Omega$、$L = 3\,\mathrm{mH}$、$\omega = 1000\,\mathrm{rad/s}$。これと等価な<strong>並列モデル</strong>の $R_p, L_p$ を、公式 $R_p = (R^2 + X^2)/R$、$X_p = (R^2 + X^2)/X$ から求めよ。続いて Q値 $\omega L/R$ を求め、$R_p \approx (\omega L)^2/R$ の近似が成立するか確認せよ。</div>
+
+<div class="q"><strong>追B9.</strong> RLC 直列共振回路で、共振周波数 $f_0 = 1000\,\mathrm{Hz}$、帯域幅 $\Delta f = 50\,\mathrm{Hz}$（半値幅）。Q値を求めよ。さらに $L = 10\,\mathrm{mH}$ なら $R$ は？</div>
+
+<div class="q"><strong>追B10.</strong> 同調曲線について、共振周波数 $\omega_0$ における $|\boldsymbol{Z}_s|$ を基準にして、$|\boldsymbol{Z}_s(\omega_0 \pm \Delta\omega)| = \sqrt{2}\,|\boldsymbol{Z}_s(\omega_0)|$ となる $\Delta\omega$（半値半幅）が $\omega_0/(2Q)$ になることを示せ。</div>
+
+<h3>追B6：$\omega$ 大小でフェーザ図が切り替わる</h3>
+<div class="sol">
+<h4>方針</h4>
+共振周波数 $\omega_0 = 1/\sqrt{LC}$ を境に、$\omega < \omega_0$ なら $1/(\omega C) > \omega L$ で<strong>容量性（電流進み）</strong>、$\omega > \omega_0$ なら<strong>誘導性（電流遅れ）</strong>。
+
+<h4>計算</h4>
+$\omega_0 = 1/\sqrt{LC} = 1/\sqrt{10^{-2} \cdot 10^{-5}} = 1/\sqrt{10^{-7}} = \sqrt{10^7} \approx 3162\,\mathrm{rad/s}$<br>
+（厳密値で議論せず、$\omega^2 LC$ と 1 の大小で判定する）<br>
+<br>
+(i) $\omega = 500$：$\omega L = 5$、$1/(\omega C) = 200$ → $X = 5 - 200 = -195\,\Omega < 0$ → <strong>容量性、電流は電圧より進む</strong><br>
+(ii) $\omega = 2000$：$\omega L = 20$、$1/(\omega C) = 50$ → $X = 20 - 50 = -30\,\Omega < 0$ → 依然<strong>容量性</strong><br>
+（$\omega_0 \approx 3162$ より低いので両方とも容量性。$\omega > 3162$ にして初めて誘導性に切り替わる）
+
+<svg width="380" height="160" viewBox="0 0 380 160" xmlns="http://www.w3.org/2000/svg">
+  <text x="40" y="20" font-size="11" font-weight="bold">ω &lt; ω₀（容量性）</text>
+  <line x1="60" y1="100" x2="60" y2="100" stroke="#000"/>
+  <line x1="60" y1="100" x2="150" y2="100" stroke="#000" stroke-width="1.5" marker-end="url(#a1)"/>
+  <text x="155" y="105" font-size="10">V_R (=E·cos)</text>
+  <line x1="60" y1="100" x2="60" y2="60" stroke="#36c" stroke-width="1.5" marker-end="url(#a1)"/>
+  <text x="40" y="55" font-size="10" fill="#36c">V_L</text>
+  <line x1="60" y1="100" x2="60" y2="150" stroke="#c33" stroke-width="1.5" marker-end="url(#a1)"/>
+  <text x="40" y="160" font-size="10" fill="#c33">V_C (大)</text>
+  <text x="230" y="20" font-size="11" font-weight="bold">ω &gt; ω₀（誘導性）</text>
+  <line x1="280" y1="100" x2="370" y2="100" stroke="#000" stroke-width="1.5"/>
+  <line x1="280" y1="100" x2="280" y2="40" stroke="#36c" stroke-width="1.5"/>
+  <text x="260" y="35" font-size="10" fill="#36c">V_L (大)</text>
+  <line x1="280" y1="100" x2="280" y2="130" stroke="#c33" stroke-width="1.5"/>
+  <text x="260" y="145" font-size="10" fill="#c33">V_C</text>
+  <defs><marker id="a1" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#000"/></marker></defs>
+</svg>
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li><strong>$\omega_0$ より低い周波数は容量性、高い周波数は誘導性</strong>。これは丸暗記でいい（直列 RLC）。</li>
+<li>並列 RLC は逆：$\omega < \omega_0$ で誘導性（$L$ の枝に大電流）、$\omega > \omega_0$ で容量性。</li>
+<li>$X$ の符号だけで判定できる。$X > 0$ → 誘導性（電流遅れ）、$X < 0$ → 容量性（電流進み）。</li>
+</ul>
+</div>
+
+<h3>追B7：直列共振時の各部瞬時値</h3>
+<div class="sol">
+<h4>方針</h4>
+共振時 $\boldsymbol{Z} = R$、$\boldsymbol{I} = \boldsymbol{E}/R$（電源電圧と同位相）。$v_R$ は $i$ と同位相、$v_L$ は $\pi/2$ 進み、$v_C$ は $\pi/2$ 遅れ。$|V_L| = |V_C| = QE$。
+
+<h4>計算</h4>
+電流：$i(t) = (100\sqrt{2}/R)\sin\omega_0 t$（$R$ は与えられず — $|V_L|$ で押す）<br>
+$|V_R| = E = 100\,\mathrm{V}$<br>
+$|V_L| = |V_C| = Q\cdot E = 500\,\mathrm{V}$<br>
+<br>
+$v_R(t) = 100\sqrt{2}\sin(1000 t)\,\mathrm{V}$（電源と完全同位相）<br>
+$v_L(t) = 500\sqrt{2}\sin(1000 t + \pi/2) = 500\sqrt{2}\cos(1000 t)\,\mathrm{V}$<br>
+$v_C(t) = 500\sqrt{2}\sin(1000 t - \pi/2) = -500\sqrt{2}\cos(1000 t)\,\mathrm{V}$<br>
+<br>
+位相関係：$v_L = -v_C$（完全打ち消し）、$v_R = e$（電源電圧そのもの）
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>共振時の KVL：$v_R + v_L + v_C = e$。$v_L + v_C = 0$ なので $v_R = e$。当然そうなる。</li>
+<li>$|V_L|, |V_C|$ が電源電圧より大きい（$QE$）のは AC の不思議。瞬時値どうしは打ち消すから矛盾しない。</li>
+<li>瞬時値表式では $\sqrt{2}$ を忘れない。実効値 → 最大値の換算。</li>
+</ul>
+</div>
+
+<h3>追B8：等価変換の公式と Q 近似</h3>
+<div class="sol">
+<h4>方針</h4>
+$\boldsymbol{Y} = 1/\boldsymbol{Z}$ から実部・虚部を読む手順を公式化したのが $R_p = (R^2 + X^2)/R$、$X_p = (R^2 + X^2)/X$。
+
+<h4>計算</h4>
+$X = \omega L = 3\,\Omega$<br>
+$R^2 + X^2 = 16 + 9 = 25$<br>
+$R_p = 25/4 = 6.25\,\Omega$<br>
+$X_p = 25/3\,\Omega \approx 8.33\,\Omega$ → $L_p = X_p/\omega = 25/3000\,\mathrm{H} \approx 8.33\,\mathrm{mH}$<br>
+<br>
+Q値：$Q = \omega L/R = 3/4 = 0.75$（小さい）<br>
+近似 $R_p \approx (\omega L)^2/R = 9/4 = 2.25\,\Omega$ — 厳密値 $6.25$ とかけ離れている。<strong>$Q \gg 1$ でないと近似は使えない</strong>。
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>近似 $R_p \approx X^2/R$ は $R^2 \ll X^2$ の条件で成り立つ。Q値が大きい（鋭いインダクタ）なら使える。</li>
+<li>$L_p \approx L$ も $Q \gg 1$ の近似。本問のように $Q < 1$ ではダメ。</li>
+<li>等価変換は同じ周波数のみ有効。$\omega$ を変えると $R_p, L_p$ も変わる。</li>
+</ul>
+</div>
+
+<h3>追B9：帯域幅から Q と R を逆算</h3>
+<div class="sol">
+<h4>方針</h4>
+$Q = f_0/\Delta f = \omega_0/\Delta\omega$。$\Delta f$ は半値全幅（電力が半分になる周波数間隔）。
+
+<h4>計算</h4>
+$Q = 1000/50 = 20$<br>
+$\omega_0 = 2\pi f_0 = 2000\pi\,\mathrm{rad/s}$<br>
+$\omega_0 L = 2000\pi \cdot 0.01 = 20\pi\,\Omega$<br>
+$R = \omega_0 L/Q = 20\pi/20 = \pi\,\Omega \approx 3.14\,\Omega$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>Q が大きい＝帯域が狭い＝選択性が高い（フィルタとして鋭い）。</li>
+<li>「電力半分」点 = $|\boldsymbol{Z}|$ が $\sqrt{2}R$ になる点 = 電流が $1/\sqrt{2}$ 倍になる点。すべて同じ「半値」点。</li>
+<li>$\Delta f$（全幅）と $\Delta\omega/2$（半幅）の区別。試験で混同しやすい。</li>
+</ul>
+</div>
+
+<h3>追B10：同調曲線の半値半幅と Q</h3>
+<div class="sol">
+<h4>方針</h4>
+共振付近で $|\boldsymbol{Z}_s|$ を展開し、$\sqrt{2}\,R$ になる $\Delta\omega$ を求める。
+
+<h4>立式</h4>
+$\boldsymbol{Z}_s = R + j(\omega L - 1/(\omega C))$<br>
+$\omega = \omega_0 + \Delta\omega$、$\Delta\omega \ll \omega_0$ とする。<br>
+リアクタンス分：$X(\omega) = \omega L - 1/(\omega C)$<br>
+$\omega_0$ で $X = 0$ なので、テイラー展開して $X(\omega) \approx X'(\omega_0)\Delta\omega$。<br>
+$X'(\omega) = L + 1/(\omega^2 C)$、$\omega_0^2 = 1/(LC)$ より $1/(\omega_0^2 C) = L$ → $X'(\omega_0) = 2L$。
+
+<h4>計算</h4>
+$|\boldsymbol{Z}_s| = \sqrt{R^2 + (2L\Delta\omega)^2} = \sqrt{2}\,R$<br>
+両辺二乗：$R^2 + 4L^2\Delta\omega^2 = 2R^2$ → $\Delta\omega = R/(2L)$<br>
+$Q = \omega_0 L/R$ を使うと：<br>
+$$\Delta\omega = \dfrac{R}{2L} = \dfrac{\omega_0}{2Q}$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>半値半幅 $\Delta\omega = \omega_0/(2Q)$、半値全幅 $2\Delta\omega = \omega_0/Q$。</li>
+<li>テイラー展開で $X'(\omega_0) = 2L$ になるのは <strong>$L$ と $C$ の寄与が同じ大きさだから二倍になる</strong>。共振の特性。</li>
+<li>Q が大きいほど $\Delta\omega$ が狭い → 鋭い同調 → 選択フィルタ。</li>
+<li>並列共振でも同様の式が成り立つ（$Y$ ベースで議論）。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>要点</h2>
+<ul>
+  <li>直並列：直列は $\boldsymbol{Z}$ の和、並列は $\boldsymbol{Y}$ の和</li>
+  <li>共振 $\omega_0 = 1/\sqrt{LC}$（直列・並列共通）
+    <ul>
+      <li>直列：$\boldsymbol{Z} = R$（最小）、電流最大、$|V_L| = |V_C| = QE$（電圧拡大）</li>
+      <li>並列：$\boldsymbol{Y} = 1/R$（最小）、電源電流最小、各枝の電流が拡大</li>
+    </ul>
+  </li>
+  <li>Q値：$Q = \omega_0 L/R = 1/(\omega_0 CR) = V_L/E$。3 通りの表現すべて同じ値</li>
+  <li>直列 ↔ 並列の等価変換は<strong>同じ周波数のみ</strong>成立。$\boldsymbol{Z} = 1/\boldsymbol{Y}$ の実部・虚部を取る</li>
+  <li>ブリッジ平衡：$\boldsymbol{Z}_1 \boldsymbol{Z}_4 = \boldsymbol{Z}_2 \boldsymbol{Z}_3$。並列成分があれば $\boldsymbol{Z}_4 = \boldsymbol{Z}_2 \boldsymbol{Z}_3 \boldsymbol{Y}_1$ に変形すると楽</li>
+  <li>マクスウェル・ブリッジ：$L = R_2 R_3 C_1$、$R_L = R_2 R_3/R_1$。周波数に依らず平衡</li>
+</ul>
+
+</body>
+</html>

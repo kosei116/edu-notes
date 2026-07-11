@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - 2025年度 第1回 理解度確認 (問題と解答)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 0.2em;
+}
+h3 {
+  font-size: 1.05em;
+  margin-top: 1.2em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.ref {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.9em;
+}
+.setup {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+.problem {
+  background: #f5f5f5;
+  border-left: 4px solid #424242;
+  padding: 0.6em 1em;
+  margin: 0.6em 0;
+  border-radius: 4px;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.6em 0 1.5em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  font-size: 0.95em;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  font-size: 0.95em;
+}
+a { color: #1565c0; text-decoration: none; border-bottom: 1px dotted #1565c0; }
+a:hover { color: #0d47a1; border-bottom-style: solid; background: #e3f2fd; }
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>2025年度 確率・統計 第1回 理解度確認</h1>
+<p>電気・情報生命工学科 (担当: 村田) / 試験日: 2025年6月3日</p>
+
+<!-- ============ 参考 ============ -->
+<section>
+  <h2>参考 (試験で配布される公式)</h2>
+  <div class="ref">
+    <ul>
+      <li>一様分布 \(U(a, b)\) の密度: \(f(x) = 1/(b-a)\)</li>
+      <li>正規分布 \(N(\mu, \sigma^2)\) の密度: \(f(x) = \dfrac{1}{\sqrt{2\pi\sigma^2}} e^{-(x-\mu)^2/(2\sigma^2)}\)</li>
+      <li>共分散: \(\mathrm{Cov}(X, Y) = E[XY] - E[X]E[Y]\)</li>
+      <li>特性関数: \(\phi^X(s) = E[e^{isX}]\)</li>
+      <li>Taylor 展開: \(e^x = \sum x^n/n!\)</li>
+      <li>極限: \(\lim_n (1 + (r + s_n)/n)^n = e^r\) (\(s_n \to 0\))</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 大問1 ============ -->
+<section>
+  <h2>大問1: 確率変数と中心極限定理</h2>
+
+  <div class="setup">
+    確率変数 \(U\) は区間 \((0, 1)\) 上の一様分布、確率変数 \(N\) は平均 0, 分散 \(\sigma^2\) の正規分布に従う。
+    また確率変数 \(X\) の確率密度関数は \(\alpha, \beta > 0\) として
+    \[
+    f(x) = \begin{cases}
+    0 & (x \leq 0) \\
+    \beta \exp(-\alpha x) & (x > 0)
+    \end{cases}
+    \]
+    で表される。
+  </div>
+
+  <h3 id="p1-a">(a) \(\phi^U(s)\) を求めよ</h3>
+  <div class="problem">\(U \sim U(0, 1)\) の特性関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p>詳しい導出は <a href="session1-特性関数.html">Session 1</a>。</p>
+    <p><strong>ステップ1: 密度を確認して定義に代入</strong></p>
+    <p>\(U(0,1)\) の密度は \(f(u) = 1\) (\(0 \leq u \leq 1\)):</p>
+    \[
+    \phi^U(s) = \int_0^1 e^{isu}\,du
+    \]
+
+    <p><strong>ステップ2: 指数関数の積分</strong></p>
+    \[
+    \phi^U(s) = \left[\frac{e^{isu}}{is}\right]_0^1 = \frac{e^{is} - 1}{is}
+    \]
+
+    \[
+    \boxed{\phi^U(s) = \frac{e^{is} - 1}{is}}
+    \]
+  </details>
+
+  <h3 id="p1-b">(b) \(\phi^N(s)\) を求めよ</h3>
+  <div class="problem">\(N \sim N(0, \sigma^2)\) の特性関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 標準正規との関係 \(N = \sigma Z\) と線形変換則を使う。</p>
+
+    <p><strong>ステップ1: 標準正規の特性関数</strong></p>
+    <p>\(Z \sim N(0, 1)\) なら平方完成で \(\phi^Z(s) = e^{-s^2/2}\) (<a href="session1-特性関数.html">Session 1</a> / <a href="exam2024-問題と解答.html#p1-a">2024(a)</a>)。</p>
+
+    <p><strong>ステップ2: 線形変換則</strong></p>
+    <p>\(N = \sigma Z\) と書ける (\(Z\) を \(\sigma\) 倍した分布が \(N(0, \sigma^2)\))。線形変換則 \(\phi_{aX}(s) = \phi_X(as)\):</p>
+    \[
+    \phi^N(s) = \phi^Z(\sigma s) = e^{-(\sigma s)^2/2}
+    \]
+    \[
+    \boxed{\phi^N(s) = \exp\!\left(-\frac{\sigma^2 s^2}{2}\right)}
+    \]
+
+    <p><strong>別解 (直接計算)</strong>: \(N(0, \sigma^2)\) の密度 \(f(x) = (1/\sqrt{2\pi\sigma^2}) e^{-x^2/(2\sigma^2)}\) を定義に代入し、指数を平方完成 (\(-1/(2\sigma^2)\) を括り出して \((x - i\sigma^2 s)^2\) の形) しても同じ結果。</p>
+  </details>
+
+  <h3 id="p1-c">(c) 確率変数 \(X\) の分散を \(\alpha\) で表せ</h3>
+  <div class="problem">指数型分布の分散を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: まず正規化条件で \(\beta\) を決め、次に部分積分で平均・2次モーメントを計算。</p>
+
+    <p><strong>ステップ1: 正規化条件から \(\beta\) を決める</strong></p>
+    \[
+    \int_0^\infty \beta e^{-\alpha x}\,dx = \beta \left[-\frac{1}{\alpha} e^{-\alpha x}\right]_0^\infty = \frac{\beta}{\alpha} = 1
+    \]
+    \[
+    \beta = \alpha
+    \]
+    <p>つまり密度 \(f(x) = \alpha e^{-\alpha x}\) — 指数分布 \(\mathrm{Exp}(\alpha)\)。</p>
+
+    <p><strong>ステップ2: 平均 \(E[X]\) を部分積分</strong></p>
+    <p>\(u = x\), \(dv = \alpha e^{-\alpha x}\,dx\) と置く: \(du = dx\), \(v = -e^{-\alpha x}\):</p>
+    \[
+    E[X] = \left[-x e^{-\alpha x}\right]_0^\infty + \int_0^\infty e^{-\alpha x}\,dx = 0 + \frac{1}{\alpha} = \frac{1}{\alpha}
+    \]
+    <p>(\(x \to \infty\) で \(x e^{-\alpha x} \to 0\)、\(x = 0\) で 0)</p>
+
+    <p><strong>ステップ3: \(E[X^2]\) をもう一度部分積分</strong></p>
+    <p>\(u = x^2\), \(dv = \alpha e^{-\alpha x}\,dx\):</p>
+    \[
+    E[X^2] = \left[-x^2 e^{-\alpha x}\right]_0^\infty + \int_0^\infty 2x e^{-\alpha x}\,dx = 0 + \frac{2}{\alpha} \cdot E[X] = \frac{2}{\alpha^2}
+    \]
+
+    <p><strong>ステップ4: 分散</strong></p>
+    \[
+    \boxed{\mathrm{Var}(X) = E[X^2] - (E[X])^2 = \frac{2}{\alpha^2} - \frac{1}{\alpha^2} = \frac{1}{\alpha^2}}
+    \]
+  </details>
+
+  <h3 id="p1-d">(d) \(\phi^X(s)\) を \(\alpha\) で表せ</h3>
+  <div class="problem">指数型分布の特性関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 定義に代入</strong> (<a href="#p1-c">(c)</a> で \(\beta = \alpha\) と決まっている)</p>
+    \[
+    \phi^X(s) = \int_0^\infty e^{isx} \cdot \alpha e^{-\alpha x}\,dx
+    \]
+
+    <p><strong>ステップ2: 指数を一つにまとめる</strong></p>
+    \[
+    \phi^X(s) = \alpha \int_0^\infty e^{(is - \alpha)x}\,dx
+    \]
+
+    <p><strong>ステップ3: 積分</strong></p>
+    <p>指数の実部 \(-\alpha < 0\) なので \(x \to \infty\) で 0 に収束:</p>
+    \[
+    \int_0^\infty e^{(is-\alpha)x}\,dx = \left[\frac{e^{(is-\alpha)x}}{is - \alpha}\right]_0^\infty = \frac{0 - 1}{is - \alpha} = \frac{1}{\alpha - is}
+    \]
+
+    <p><strong>ステップ4: \(\alpha\) を掛けて整理</strong></p>
+    \[
+    \boxed{\phi^X(s) = \frac{\alpha}{\alpha - is} = \frac{1}{1 - is/\alpha}}
+    \]
+  </details>
+
+  <h3 id="p1-e">(e) \(Y = \log(1/U)\) の特性関数</h3>
+  <div class="problem">\(U \sim U(0,1)\) について \(Y = \log(1/U)\) の特性関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(Y\) の密度関数を求めるのは大変なので、定義通り \(\phi^Y(s) = E[e^{isY}]\) を直接計算する (\(Y\) を \(U\) で表して期待値を取る)。変数変換の詳しい解説は <a href="session2-密度から特性関数.html">Session 2</a>。</p>
+
+    <p><strong>ステップ1: \(Y = \log(1/U) = -\log U\)</strong></p>
+    \[
+    \phi^Y(s) = E[e^{isY}] = E[e^{-is\log U}]
+    \]
+
+    <p><strong>ステップ2: 指数と対数の関係</strong></p>
+    <p>\(e^{a \log b} = b^a\) (一般に \(a\) が複素数でも成立):</p>
+    \[
+    e^{-is\log U} = U^{-is}
+    \]
+    \[
+    \phi^Y(s) = E[U^{-is}]
+    \]
+
+    <p><strong>ステップ3: \(U \sim U(0,1)\) の密度 1 で積分</strong></p>
+    \[
+    \phi^Y(s) = \int_0^1 u^{-is}\,du
+    \]
+
+    <p><strong>ステップ4: 冪関数の積分</strong></p>
+    <p>\(\int u^a\,du = u^{a+1}/(a+1)\) で \(a = -is\), \(a + 1 = 1 - is\):</p>
+    \[
+    \phi^Y(s) = \left[\frac{u^{1-is}}{1-is}\right]_0^1 = \frac{1 - 0}{1 - is}
+    \]
+    \[
+    \boxed{\phi^Y(s) = \frac{1}{1 - is}}
+    \]
+
+    <div class="banner">
+      <strong>解釈</strong>: これは \(\alpha = 1\) の指数分布 (<a href="#p1-d">(d)</a> の \(\alpha = 1\)) と同じ特性関数。<strong>\(Y \sim \mathrm{Exp}(1)\)</strong> と分かる (一様乱数の \(-\log\) で指数乱数を作る、乱数生成の典型テクニック)。
+    </div>
+  </details>
+
+  <h3 id="p1-f">(f) \(Z = Y_1 - Y_2\) の分散</h3>
+  <div class="problem">独立な \(Y_1, Y_2 \sim \mathrm{Exp}(1)\)、\(Z = Y_1 - Y_2\)。分散を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: \(Y\) の分散</strong></p>
+    <p><a href="#p1-c">(c)</a> で導いた指数分布の分散 \(1/\alpha^2\) で \(\alpha = 1\):</p>
+    \[
+    \mathrm{Var}(Y) = 1
+    \]
+
+    <p><strong>ステップ2: 差でも分散は加法的</strong></p>
+    \[
+    \mathrm{Var}(Y_1 - Y_2) = \mathrm{Var}(Y_1) + (-1)^2 \mathrm{Var}(Y_2) - 2\,\mathrm{Cov}(Y_1, Y_2)
+    \]
+    <p>独立 \(\Rightarrow\) Cov = 0、\((-1)^2 = 1\):</p>
+    \[
+    \boxed{\mathrm{Var}(Z) = 1 + 1 = 2}
+    \]
+  </details>
+
+  <h3 id="p1-g">(g) \(\phi^Z(s)\) を求めよ</h3>
+  <div class="problem">\(Z = Y_1 - Y_2\) の特性関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 独立和の積として書く</strong> (<a href="session3-独立性と積.html">Session 3</a>)</p>
+    \[
+    \phi^Z(s) = \phi^{Y_1}(s) \cdot \phi^{-Y_2}(s) = \phi^Y(s) \cdot \phi^Y(-s)
+    \]
+    <p>(線形変換則: \(\phi^{-Y_2}(s) = \phi^{Y_2}(-s)\))</p>
+
+    <p><strong>ステップ2: <a href="#p1-e">(e)</a> の結果を代入</strong></p>
+    \[
+    \phi^Y(s) = \frac{1}{1 - is}, \quad \phi^Y(-s) = \frac{1}{1 - i(-s)} = \frac{1}{1 + is}
+    \]
+
+    <p><strong>ステップ3: 積を整理</strong></p>
+    \[
+    \phi^Z(s) = \frac{1}{1 - is} \cdot \frac{1}{1 + is} = \frac{1}{(1 - is)(1 + is)}
+    \]
+    <p>分母を展開 (\((a-b)(a+b) = a^2 - b^2\) パターン):</p>
+    \[
+    (1 - is)(1 + is) = 1 - (is)^2 = 1 + s^2
+    \]
+    \[
+    \boxed{\phi^Z(s) = \frac{1}{1 + s^2}}
+    \]
+
+    <div class="banner">
+      <strong>豆知識</strong>: これは Laplace 分布 (両側指数分布) の特性関数。\(Y_1 - Y_2\) は密度 \(f_Z(z) = (1/2) e^{-|z|}\) という、原点で尖った形になる。
+    </div>
+  </details>
+
+  <h3 id="p1-h">(h) \(T_n\) の特性関数を \(\phi^Z\) で表せ</h3>
+  <div class="problem">\(T_n = (Z_1 + \cdots + Z_n)/\sqrt{n}\) の特性関数を表せ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p>\(T_n\) を独立変数の和に書き直して、独立同分布の特性関数の積で表す (<a href="session4-CLT.html">Session 4</a>):</p>
+    \[
+    T_n = \sum_{k=1}^n \frac{Z_k}{\sqrt{n}}
+    \]
+    \[
+    \phi^{T_n}(s) = \prod_{k=1}^n \phi^{Z_k}(s/\sqrt{n}) = \boxed{\phi^Z(s/\sqrt{n})^n}
+    \]
+  </details>
+
+  <h3 id="p1-i">(i) \(\phi^Z\) の \(s = 0\) まわりの Taylor 展開 (2 次まで)</h3>
+  <div class="problem">\(\phi^Z(s)\) の Taylor 展開を 2 次まで求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: <a href="#p1-g">(g)</a> の結果 \(\phi^Z(s) = 1/(1 + s^2)\) は等比級数で展開できる。</p>
+
+    <p><strong>ステップ1: 等比級数の展開公式</strong></p>
+    <p>\(1/(1 - r) = 1 + r + r^2 + \cdots\) (\(|r| < 1\)) で \(r = -s^2\):</p>
+    \[
+    \frac{1}{1 + s^2} = \frac{1}{1 - (-s^2)} = 1 + (-s^2) + (-s^2)^2 + \cdots = 1 - s^2 + s^4 - O(s^6)
+    \]
+
+    <p><strong>ステップ2: 2 次まで取り出す</strong></p>
+    \[
+    \boxed{\phi^Z(s) = 1 - s^2 + O(s^4)}
+    \]
+
+    <p><strong>確認</strong>: 2 次の係数 \(-1 = -E[Z^2]/2\) なので \(E[Z^2] = 2\)。<a href="#p1-f">(f)</a> の分散と一致 ✓</p>
+  </details>
+
+  <h3 id="p1-j">(j) \(\lim_{n\to\infty} \phi^{T_n}(s)\) を求めよ</h3>
+  <div class="problem">\(\phi^{T_n}(s)\) の \(n \to \infty\) 極限を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: <a href="#p1-i">(i)</a> の Taylor 展開で \(s \to s/\sqrt{n}\)</strong></p>
+    \[
+    \phi^Z(s/\sqrt{n}) = 1 - (s/\sqrt{n})^2 + O(1/n^2) = 1 - \frac{s^2}{n} + O(1/n^2)
+    \]
+
+    <p><strong>ステップ2: n 乗の極限</strong></p>
+    \[
+    \phi^{T_n}(s) = \left(1 - \frac{s^2}{n} + O(1/n^2)\right)^n
+    \]
+    <p>公式 \(\lim_n (1 + a/n + r_n/n)^n = e^a\) で \(a = -s^2\):</p>
+    \[
+    \boxed{\lim_{n \to \infty} \phi^{T_n}(s) = e^{-s^2}}
+    \]
+
+    <p><strong>ステップ3: 解釈</strong></p>
+    <p>\(\exp(-\sigma^2 s^2/2) = e^{-s^2}\) より \(\sigma^2 = 2\)。\(T_n \to N(0, 2)\)。<a href="#p1-f">(f)</a> の分散と整合 ✓ (CLT)</p>
+  </details>
+</section>
+
+<!-- ============ 大問2 ============ -->
+<section>
+  <h2>大問2: 会社の経営状態</h2>
+
+  <div class="setup">
+    ある業種の会社の経営状態は資金力と技術力に依存する。それぞれ良/悪の 2 通り。
+    <ul>
+      <li>経営状態が良い会社では、資金力と技術力は<strong>独立ではない</strong></li>
+      <li>経営状態が悪い会社では、資金力と技術力は<strong>独立</strong></li>
+      <li>\(P(M) = 0.2\) (経営良)</li>
+      <li>\(P(M \cap F \cap T) = 0.1\) (経営・資金・技術 全て良)</li>
+      <li>\(P(M \cap F^c \cap T^c) = 0.01\)</li>
+      <li>\(P(T|M) = 0.8\)</li>
+      <li>\(P(F \cap T \cap M^c) = 0.08\)</li>
+      <li>\(P(F \cap T^c \cap M^c) = 0.32\)</li>
+    </ul>
+    <p><strong>事象記号</strong>: \(M\) = 経営良、\(F\) = 資金力良、\(T\) = 技術力良</p>
+  </div>
+
+  <h3 id="p2-a">(a) \(P(F^c \cap T | M)\) — 経営良で資金悪・技術良</h3>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(M\) のもとでの 4 通りの同時確率を順に決めていく。既知の同時確率を \(P(M)\) で割ると条件付確率になる (詳しくは <a href="session5-Bayes.html">Session 5</a> / <a href="session6-大問2演習集中.html">Session 6</a>)。</p>
+
+    <p><strong>ステップ1: 条件付確率 = 同時確率 / 周辺確率</strong></p>
+    \[
+    P(F \cap T | M) = \frac{P(M \cap F \cap T)}{P(M)} = \frac{0.1}{0.2} = 0.5
+    \]
+    \[
+    P(F^c \cap T^c | M) = \frac{P(M \cap F^c \cap T^c)}{P(M)} = \frac{0.01}{0.2} = 0.05
+    \]
+
+    <p><strong>ステップ2: \(P(T|M)\) を場合分けで展開</strong></p>
+    <p>\(T\) が起こるケースは \(M\) のもとで「F も \(T\)」と「\(F^c\) で \(T\)」の 2 通り:</p>
+    \[
+    P(T | M) = P(F \cap T | M) + P(F^c \cap T | M)
+    \]
+
+    <p><strong>ステップ3: 解く</strong></p>
+    \[
+    0.8 = 0.5 + P(F^c \cap T | M)
+    \]
+    \[
+    \boxed{P(F^c \cap T | M) = 0.3}
+    \]
+  </details>
+
+  <h3 id="p2-b">(b) \(P(F \cap T^c | M)\) — 経営良で資金良・技術悪</h3>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(M\) のもとでの 4 通りの確率は合計 1。残り 1 つを引き算で求める。</p>
+
+    <p><strong>ステップ1: 4 通りの整理</strong></p>
+    <table>
+      <tr><th>\(M\) の下で</th><th>T 良</th><th>T 悪</th></tr>
+      <tr><th>F 良</th><td>0.5</td><td>?</td></tr>
+      <tr><th>F 悪</th><td>0.3</td><td>0.05</td></tr>
+    </table>
+
+    <p><strong>ステップ2: 合計 = 1</strong></p>
+    \[
+    0.5 + 0.3 + P(F \cap T^c | M) + 0.05 = 1
+    \]
+    \[
+    \boxed{P(F \cap T^c | M) = 0.15}
+    \]
+
+    <p><strong>確認</strong>: \(P(F|M) = 0.5 + 0.15 = 0.65\), \(P(T|M) = 0.8\) なので \(P(F \cap T|M) = 0.5 \neq 0.65 \cdot 0.8 = 0.52\)。<strong>\(M\) のもとで F, T は独立ではない</strong> ✓ (問題文通り)</p>
+  </details>
+
+  <h3 id="p2-c">(c) \(P(T^c | M^c)\) — 経営悪で技術悪</h3>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(M^c\) のもとで F, T 独立を使う。まず \(P(F|M^c)\) を求め、条件付独立から逆算で \(P(T|M^c)\) を出す。</p>
+
+    <p><strong>ステップ1: \(M^c\) のもとでの同時確率</strong></p>
+    \[
+    P(F \cap T | M^c) = \frac{0.08}{0.8} = 0.1, \quad P(F \cap T^c | M^c) = \frac{0.32}{0.8} = 0.4
+    \]
+
+    <p><strong>ステップ2: \(P(F|M^c)\) を場合分けで</strong></p>
+    \[
+    P(F | M^c) = P(F \cap T | M^c) + P(F \cap T^c | M^c) = 0.1 + 0.4 = 0.5
+    \]
+
+    <p><strong>ステップ3: 条件付独立で \(P(T|M^c)\) を逆算</strong></p>
+    <p>\(M^c\) のもとで F, T 独立:</p>
+    \[
+    P(F \cap T | M^c) = P(F|M^c) \cdot P(T|M^c)
+    \]
+    \[
+    0.1 = 0.5 \cdot P(T|M^c) \Rightarrow P(T|M^c) = 0.2
+    \]
+
+    <p><strong>ステップ4: 余事象</strong></p>
+    \[
+    \boxed{P(T^c | M^c) = 1 - 0.2 = 0.8}
+    \]
+  </details>
+
+  <h3 id="p2-d">(d) \(P(F^c \cap T^c | M^c)\) — 経営悪で資金悪・技術悪</h3>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(M^c\) のもとで F, T 独立を直接利用。</p>
+
+    <p><strong>ステップ1: 補集合の周辺確率</strong></p>
+    <p>\(P(F^c | M^c) = 1 - 0.5 = 0.5\)、\(P(T^c | M^c) = 0.8\) (<a href="#p2-c">(c)</a> で計算)</p>
+
+    <p><strong>ステップ2: 条件付独立で積に分解</strong></p>
+    <p>F, T 独立 ⇒ \(F^c\), \(T^c\) も独立 (独立性は補集合に伝播):</p>
+    \[
+    \boxed{P(F^c \cap T^c | M^c) = P(F^c|M^c) \cdot P(T^c|M^c) = 0.5 \cdot 0.8 = 0.4}
+    \]
+  </details>
+
+  <h3 id="p2-e">(e) \(P(M^c | F \cap T)\) — 資金良・技術良で経営悪</h3>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 条件の向きを逆転 → Bayes。分母 \(P(F \cap T)\) は全確率で展開。</p>
+
+    <p><strong>ステップ1: Bayes 基本形</strong></p>
+    \[
+    P(M^c | F \cap T) = \frac{P(M^c) \cdot P(F \cap T | M^c)}{P(F \cap T)}
+    \]
+    <p>分子: \(P(M^c) = 0.8\), \(P(F \cap T | M^c) = 0.1\) (<a href="#p2-c">(c)</a> のステップ1):</p>
+    \[
+    \text{分子} = 0.8 \cdot 0.1 = 0.08
+    \]
+
+    <p><strong>ステップ2: 分母を全確率で展開</strong></p>
+    \[
+    P(F \cap T) = P(F \cap T | M) P(M) + P(F \cap T | M^c) P(M^c)
+    \]
+    \[
+    = 0.5 \cdot 0.2 + 0.1 \cdot 0.8 = 0.1 + 0.08 = 0.18
+    \]
+
+    <p><strong>ステップ3: Bayes に代入</strong></p>
+    \[
+    P(M^c | F \cap T) = \frac{0.08}{0.18} = \frac{8}{18} = \boxed{\frac{4}{9} \approx 0.444}
+    \]
+
+    <div class="banner">
+      <strong>解釈</strong>: 業種全体の経営悪率は \(P(M^c) = 0.8\) (80%) と高い。「資金・技術両方良い」という観測で経営悪確率は \(0.8 \to 0.44\) に大幅低下。それでも 44% は経営悪 — 業種そのものが厳しい状況を反映。
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>他の年へ</h2>
+  <p><a href="exam2023-問題と解答.html">2023年度</a> | <a href="exam2024-問題と解答.html">2024年度</a></p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session 6: 大問2 演習集中 (2024 + 2025)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.setup {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.problem {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session 6: 大問2 演習集中 (2024 + 2025)</h1>
+
+<div class="banner">
+<strong>このセッションの目的</strong>: Session 5 で学んだ必殺技を、別題材の大問2 で <strong>2回</strong> 訓練する。<br>
+新しい概念はゼロ。<strong>手順を体に染み込ませる</strong> のがゴール。
+</div>
+
+<!-- ============ 解法のおさらい ============ -->
+<section>
+  <h2>解法のおさらい</h2>
+
+  <p>大問2 は <strong>3 事象が絡む文章題</strong>。Session 5 で確立した4ステップ手順を毎回適用する:</p>
+
+  <div class="key-point">
+    <ol>
+      <li><strong>事象を記号化</strong> (例: 経営良 = M)</li>
+      <li><strong>既知の確率を整理</strong> (周辺 / 条件付 / 同時 / 独立性の仮定 を分けて書く)</li>
+      <li><strong>求めたい確率を式で書く</strong></li>
+      <li><strong>連鎖則・全確率・Bayes・条件付独立 に当てはめる</strong></li>
+    </ol>
+  </div>
+
+  <h3>使い分けの目安</h3>
+
+  <table>
+    <tr><th>問題の形</th><th>使う道具</th></tr>
+    <tr><td>「\(B\) の確率は?」(周辺)</td><td>全確率の公式</td></tr>
+    <tr><td>「\(B\) のもとで \(A\) の確率は?」(条件付き)</td><td>Bayes (基本形 or 一般形)</td></tr>
+    <tr><td>「\(A \cap B\) の確率は?」(同時)</td><td>連鎖則 or 独立性で積に分解</td></tr>
+    <tr><td>「\(C\) のもとで \(A \cap B\)?」</td><td>条件付独立 (与えられていれば積に分解)</td></tr>
+    <tr><td>「両方陰性」「両方〜でない」</td><td>ド・モルガン + 包除原理</td></tr>
+  </table>
+
+  <p class="bridge">→ まず 2024 年の AI 問題から。</p>
+</section>
+
+<!-- ============ 2024 大問2 ============ -->
+<section>
+  <h2>演習1: 2024 大問2 (AI 3種)</h2>
+
+  <div class="setup">
+    <strong>問題設定</strong><br>
+    A, B, C 3 種の AI に問題を解かせる。各問題の解答は正解/不正解の2通り。
+    <ul>
+      <li>各 AI の正答率: \(P(A) = 0.8\), \(P(B) = 0.76\), \(P(C) = 0.62\)</li>
+      <li>\(A\) が不正解のとき、B と C の正否は独立 (= \(A^c\) の下で B, C 独立)</li>
+      <li>\(A\) が不正解のとき、B, C ともに正解: \(P(B \cap C | A^c) = 0.3\)</li>
+      <li>\(A\) が不正解のとき、B 不正解 C 正解: \(P(B^c \cap C | A^c) = 0.2\)</li>
+      <li>\(A\) が正解のとき、B 正解 C 不正解は B 不正解 C 正解の <strong>2倍</strong>: \(P(B \cap C^c | A) = 2 P(B^c \cap C | A)\)</li>
+    </ul>
+    <p><strong>事象記号</strong>: \(A\) = A が正解、\(B\) = B が正解、\(C\) = C が正解。余事象は \(A^c, B^c, C^c\)。</p>
+  </div>
+
+  <h3>(a) A が不正解のとき C が正解する確率</h3>
+  <div class="problem">\(P(C | A^c)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(A^c\) のもとで B, C 独立を使う。未知数を 2つ立てて連立方程式。</p>
+
+    <p><strong>ステップ1: 未知数を導入</strong></p>
+    <p>\(P(B | A^c) = p\), \(P(C | A^c) = q\) とおく。</p>
+
+    <p><strong>ステップ2: 条件付独立を使って既知の確率を表す</strong></p>
+    <p>\(A^c\) の下で B, C 独立なので:</p>
+    \[
+    P(B \cap C | A^c) = P(B|A^c) \cdot P(C|A^c) = p q = 0.3
+    \]
+    \[
+    P(B^c \cap C | A^c) = P(B^c|A^c) \cdot P(C|A^c) = (1 - p) q = 0.2
+    \]
+
+    <p><strong>ステップ3: 連立方程式を解く</strong></p>
+    <p>2式を足すと \(B^c\) と \(B\) で \(C\) を場合分けして潰れ:</p>
+    \[
+    pq + (1-p)q = q = 0.3 + 0.2 = 0.5
+    \]
+    <p>つまり \(P(C|A^c) = 0.5\)。</p>
+
+    <p>ついでに \(p\) も: \(pq = 0.3\), \(q = 0.5\) より \(p = 0.6\)。つまり \(P(B|A^c) = 0.6\)。</p>
+
+    <p><strong>答: \(\boxed{P(C|A^c) = 0.5}\)</strong></p>
+
+    <div class="caution">
+      <strong>テクニック</strong>: 2式を足すと \(P(B \cap C|A^c) + P(B^c \cap C|A^c) = P(C|A^c)\) (\(B\) と \(B^c\) で場合分けして合計 = 全確率の公式)。条件付独立を使わなくても出る。
+    </div>
+  </details>
+
+  <h3>(b) A が不正解のとき B, C の少なくとも片方が正解する確率</h3>
+  <div class="problem">\(P(B \cup C | A^c)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 「少なくとも片方」は和事象。包除原理を使う。</p>
+
+    <p><strong>ステップ1: 包除原理</strong></p>
+    \[
+    P(B \cup C | A^c) = P(B | A^c) + P(C | A^c) - P(B \cap C | A^c)
+    \]
+
+    <p><strong>ステップ2: 既知の値を代入</strong></p>
+    <ul>
+      <li>\(P(B|A^c) = 0.6\) ((a) のステップ3で計算)</li>
+      <li>\(P(C|A^c) = 0.5\) ((a) で求めた)</li>
+      <li>\(P(B \cap C|A^c) = 0.3\) (問題文)</li>
+    </ul>
+    \[
+    P(B \cup C | A^c) = 0.6 + 0.5 - 0.3 = \boxed{0.8}
+    \]
+
+    <p><strong>別解 (余事象から)</strong>: \(P(B \cup C | A^c) = 1 - P(B^c \cap C^c | A^c)\)。条件付独立で \(P(B^c \cap C^c | A^c) = (1-p)(1-q) = 0.4 \cdot 0.5 = 0.2\)。よって \(1 - 0.2 = 0.8\) ✓</p>
+  </details>
+
+  <h3>(c) A が正解のとき B 不正解 C 正解の確率</h3>
+  <div class="problem">\(P(B^c \cap C | A)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(A\) の下では B, C は独立ではない (問題文には独立性の仮定が \(A^c\) の下にしかない)。条件付確率の方程式を 3 つ立てて連立。</p>
+
+    <p><strong>ステップ1: \(P(C|A)\) を全確率の公式で計算</strong></p>
+    <p>全確率の公式で \(P(C)\) を \(A\) と \(A^c\) で分割:</p>
+    \[
+    P(C) = P(C|A) P(A) + P(C|A^c) P(A^c)
+    \]
+    <p>既知の値: \(P(C) = 0.62\), \(P(A) = 0.8\), \(P(C|A^c) = 0.5\), \(P(A^c) = 0.2\):</p>
+    \[
+    0.62 = P(C|A) \cdot 0.8 + 0.5 \cdot 0.2
+    \]
+    \[
+    0.62 = 0.8\, P(C|A) + 0.1
+    \]
+    \[
+    P(C|A) = \frac{0.52}{0.8} = 0.65
+    \]
+
+    <p><strong>ステップ2: \(P(B|A)\) も同様に</strong></p>
+    \[
+    P(B) = P(B|A) P(A) + P(B|A^c) P(A^c)
+    \]
+    \[
+    0.76 = P(B|A) \cdot 0.8 + 0.6 \cdot 0.2 = 0.8\, P(B|A) + 0.12
+    \]
+    \[
+    P(B|A) = \frac{0.64}{0.8} = 0.8
+    \]
+
+    <p><strong>ステップ3: A の下での同時確率を未知数で書く</strong></p>
+    <p>\(A\) の下で B, C の組み合わせは 4 通り。未知数を整理:</p>
+    <table>
+      <tr><th></th><th>C 正解</th><th>C 不正解</th><th>計</th></tr>
+      <tr><th>B 正解</th><td>\(y\)</td><td>\(2x\)</td><td>\(P(B|A) = 0.8\)</td></tr>
+      <tr><th>B 不正解</th><td>\(x\)</td><td>\(z\)</td><td>\(0.2\)</td></tr>
+      <tr><th>計</th><td>\(P(C|A) = 0.65\)</td><td>\(0.35\)</td><td>1</td></tr>
+    </table>
+    <p>(問題文の条件「\(P(B \cap C^c | A) = 2 P(B^c \cap C | A)\)」から \(P(B \cap C^c|A) = 2x\), \(P(B^c \cap C|A) = x\) とおく)</p>
+
+    <p><strong>ステップ4: 連立方程式を解く</strong></p>
+    <p>B 正解の行: \(y + 2x = 0.8\)</p>
+    <p>C 正解の列: \(y + x = 0.65\)</p>
+    <p>引き算: \(x = 0.15\)</p>
+
+    <p><strong>答: \(\boxed{P(B^c \cap C | A) = 0.15}\)</strong></p>
+
+    <p>(ついでに \(y = 0.5\), \(P(B \cap C^c|A) = 0.3\), \(z = 0.05\) も求まる)</p>
+  </details>
+
+  <h3>(d) A, B, C が同時に正解する確率</h3>
+  <div class="problem">\(P(A \cap B \cap C)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 連鎖則で \(P(A) \cdot P(B \cap C | A)\) に分解。(c) で \(P(B \cap C | A) = y = 0.5\) と求めた。</p>
+
+    <p><strong>ステップ1: 連鎖則</strong></p>
+    \[
+    P(A \cap B \cap C) = P(A) \cdot P(B \cap C | A) = 0.8 \cdot 0.5 = \boxed{0.4}
+    \]
+
+    <p><strong>答: \(P(A \cap B \cap C) = 0.4\)</strong></p>
+  </details>
+
+  <h3>(e) A, B, C のうち 2 つ以上が正解する確率</h3>
+  <div class="problem">「A, B, C のうち 2 つ以上が正解する」確率を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 「2つ以上正解」を、起こりうるケースを全て列挙して足す。</p>
+
+    <p><strong>ステップ1: 該当するケースを列挙</strong></p>
+    <p>「2つ以上正解」は次の4ケース:</p>
+    <ol>
+      <li>A,B,C 全て正解: \(A \cap B \cap C\)</li>
+      <li>A,B 正解、C 不正解: \(A \cap B \cap C^c\)</li>
+      <li>A,C 正解、B 不正解: \(A \cap B^c \cap C\)</li>
+      <li>B,C 正解、A 不正解: \(A^c \cap B \cap C\)</li>
+    </ol>
+
+    <p><strong>ステップ2: 各ケースを連鎖則で計算</strong></p>
+    <p>(1)〜(3) は \(A\) のもと: \(P(A \cap \cdots) = P(A) \cdot P(\cdots | A) = 0.8 \cdot P(\cdots|A)\)</p>
+    <p>(4) は \(A^c\) のもと: \(P(A^c \cap B \cap C) = P(A^c) \cdot P(B \cap C | A^c) = 0.2 \cdot 0.3\)</p>
+
+    <p>(c) で求めた値:</p>
+    <ul>
+      <li>\(P(B \cap C | A) = 0.5\) (= y)</li>
+      <li>\(P(B \cap C^c | A) = 0.3\) (= 2x)</li>
+      <li>\(P(B^c \cap C | A) = 0.15\) (= x)</li>
+    </ul>
+
+    <p><strong>ステップ3: 数値計算</strong></p>
+    \[
+    P(\text{2つ以上正解}) = 0.8 \cdot (0.5 + 0.3 + 0.15) + 0.2 \cdot 0.3
+    \]
+    \[
+    = 0.8 \cdot 0.95 + 0.06 = 0.76 + 0.06 = \boxed{0.82}
+    \]
+
+    <p><strong>答: 0.82</strong></p>
+
+    <div class="banner">
+      <strong>別の見方</strong>: 「2 つ以上正解」の余事象は「1 つ以下正解」 = 「全部不正解」+「ちょうど 1 つ正解」。これも計算して 1 から引けば 0.82 になるはず (検算用)。
+    </div>
+  </details>
+
+  <p class="bridge">→ 次は 2025 年。条件付独立がより明示的に使われる。</p>
+</section>
+
+<!-- ============ 2025 大問2 ============ -->
+<section>
+  <h2>演習2: 2025 大問2 (会社の経営状態)</h2>
+
+  <div class="setup">
+    <strong>問題設定</strong><br>
+    ある業種の多数の会社の経営状態を調べた。経営状態・資金力・技術力はそれぞれ良/悪の2通り。
+    <ul>
+      <li>経営状態の<strong>良い</strong>会社では、資金力と技術力は<strong>独立ではない</strong></li>
+      <li>経営状態の<strong>悪い</strong>会社では、資金力と技術力は<strong>独立</strong></li>
+      <li>\(P(M) = 0.2\) (経営良の確率)</li>
+      <li>\(P(M \cap F \cap T) = 0.1\) (経営・資金・技術 全て良)</li>
+      <li>\(P(M \cap F^c \cap T^c) = 0.01\) (経営良で資金・技術ともに悪)</li>
+      <li>\(P(T | M) = 0.8\) (経営良の中で技術が良い確率)</li>
+      <li>\(P(F \cap T \cap M^c) = 0.08\)</li>
+      <li>\(P(F \cap T^c \cap M^c) = 0.32\)</li>
+    </ul>
+    <p><strong>事象記号</strong>: \(M\) = 経営良、\(F\) = 資金力良、\(T\) = 技術力良。</p>
+  </div>
+
+  <h3>(a) 経営状態が良い会社で、資金力悪・技術力良の確率</h3>
+  <div class="problem">\(P(F^c \cap T | M)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(M\) のもとでの 4 通りの同時確率を順に決めていく。\(P(T|M)\) は \(P(F \cap T|M) + P(F^c \cap T|M)\) に分解できる。</p>
+
+    <p><strong>ステップ1: \(M\) のもとでの同時確率を準備</strong></p>
+    <p>条件付確率 = 同時確率 / 周辺確率:</p>
+    \[
+    P(F \cap T | M) = \frac{P(M \cap F \cap T)}{P(M)} = \frac{0.1}{0.2} = 0.5
+    \]
+    \[
+    P(F^c \cap T^c | M) = \frac{P(M \cap F^c \cap T^c)}{P(M)} = \frac{0.01}{0.2} = 0.05
+    \]
+
+    <p><strong>ステップ2: \(P(T|M)\) を場合分けで展開</strong></p>
+    <p>\(T\) が起こるケースは「\(F \cap T\)」と「\(F^c \cap T\)」の2通り (\(M\) のもとで):</p>
+    \[
+    P(T | M) = P(F \cap T | M) + P(F^c \cap T | M)
+    \]
+    \[
+    0.8 = 0.5 + P(F^c \cap T | M)
+    \]
+    \[
+    P(F^c \cap T | M) = \boxed{0.3}
+    \]
+
+    <p><strong>答: \(P(F^c \cap T | M) = 0.3\)</strong></p>
+  </details>
+
+  <h3>(b) 経営状態が良い会社で、資金力良・技術力悪の確率</h3>
+  <div class="problem">\(P(F \cap T^c | M)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(M\) のもとでの 4 通りの同時確率の合計は 1。残り1つを引いて求める。</p>
+
+    <p><strong>ステップ1: 既知の3つの確率</strong></p>
+    <table>
+      <tr><th>\(M\) の下で</th><th>T 良</th><th>T 悪</th></tr>
+      <tr><th>F 良</th><td>0.5</td><td>?</td></tr>
+      <tr><th>F 悪</th><td>0.3</td><td>0.05</td></tr>
+    </table>
+
+    <p><strong>ステップ2: 合計 = 1</strong></p>
+    \[
+    0.5 + 0.3 + P(F \cap T^c | M) + 0.05 = 1
+    \]
+    \[
+    P(F \cap T^c | M) = 1 - 0.85 = \boxed{0.15}
+    \]
+
+    <p><strong>答: \(P(F \cap T^c | M) = 0.15\)</strong></p>
+
+    <p>(ついでに \(P(F | M) = 0.5 + 0.15 = 0.65\), \(P(T | M) = 0.8\) を確認: \(0.5 \neq 0.65 \cdot 0.8 = 0.52\) なので、\(M\) のもとで F, T は <strong>独立ではない</strong> ✓ 問題文通り)</p>
+  </details>
+
+  <h3>(c) 経営状態が悪い会社で、技術力悪の確率</h3>
+  <div class="problem">\(P(T^c | M^c)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(M^c\) のもとで F, T が独立 ⇒ 同時確率を周辺確率の積に分解。まず \(P(F | M^c), P(T | M^c)\) を導く。</p>
+
+    <p><strong>ステップ1: \(M^c\) のもとでの同時確率</strong></p>
+    \[
+    P(F \cap T | M^c) = \frac{P(F \cap T \cap M^c)}{P(M^c)} = \frac{0.08}{0.8} = 0.1
+    \]
+    \[
+    P(F \cap T^c | M^c) = \frac{P(F \cap T^c \cap M^c)}{P(M^c)} = \frac{0.32}{0.8} = 0.4
+    \]
+
+    <p><strong>ステップ2: \(P(F | M^c)\) を計算</strong></p>
+    \[
+    P(F | M^c) = P(F \cap T | M^c) + P(F \cap T^c | M^c) = 0.1 + 0.4 = 0.5
+    \]
+
+    <p><strong>ステップ3: 条件付独立から \(P(T | M^c)\) を逆算</strong></p>
+    <p>\(M^c\) のもとで F, T 独立:</p>
+    \[
+    P(F \cap T | M^c) = P(F | M^c) \cdot P(T | M^c)
+    \]
+    \[
+    0.1 = 0.5 \cdot P(T | M^c)
+    \]
+    \[
+    P(T | M^c) = 0.2
+    \]
+
+    <p><strong>ステップ4: 余事象を取る</strong></p>
+    \[
+    P(T^c | M^c) = 1 - 0.2 = \boxed{0.8}
+    \]
+
+    <p><strong>答: \(P(T^c | M^c) = 0.8\) (経営悪の会社の 80% は技術力も悪い)</strong></p>
+  </details>
+
+  <h3>(d) 経営状態が悪い会社で、資金力も技術力も悪い確率</h3>
+  <div class="problem">\(P(F^c \cap T^c | M^c)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(M^c\) のもとで F, T 独立を利用。</p>
+
+    <p><strong>ステップ1: 補集合の周辺確率</strong></p>
+    <p>\(P(F^c | M^c) = 1 - P(F|M^c) = 1 - 0.5 = 0.5\)</p>
+    <p>\(P(T^c | M^c) = 0.8\) ((c) で求めた)</p>
+
+    <p><strong>ステップ2: 条件付独立で積に分解</strong></p>
+    \[
+    P(F^c \cap T^c | M^c) = P(F^c | M^c) \cdot P(T^c | M^c) = 0.5 \cdot 0.8 = \boxed{0.4}
+    \]
+
+    <p><strong>答: \(P(F^c \cap T^c | M^c) = 0.4\)</strong></p>
+
+    <div class="caution">
+      <strong>独立性の伝播</strong>: F, T が独立 ⇒ F, T^c も独立、F^c, T も独立、F^c, T^c も独立。一方が独立なら、補集合をとっても独立性は保たれる。
+    </div>
+  </details>
+
+  <h3>(e) 資金力も技術力も良い会社で、経営状態が悪い確率</h3>
+  <div class="problem">\(P(M^c | F \cap T)\) を求めよ (分数でよい)。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 条件の向きを逆転 (与えられているのは \(P(F \cap T | M)\) と \(P(F \cap T | M^c)\)、知りたいのは \(P(M^c | F \cap T)\)) → <strong>Bayes 一般形</strong>。</p>
+
+    <p><strong>ステップ1: Bayes</strong></p>
+    \[
+    P(M^c | F \cap T) = \frac{P(M^c) \cdot P(F \cap T | M^c)}{P(F \cap T)}
+    \]
+
+    <p>分子に必要な値:</p>
+    <ul>
+      <li>\(P(M^c) = 0.8\)</li>
+      <li>\(P(F \cap T | M^c) = 0.1\) ((c) のステップ1で計算)</li>
+    </ul>
+    <p>\(\Rightarrow\) 分子 = \(0.8 \cdot 0.1 = 0.08\)</p>
+
+    <p><strong>ステップ2: 分母 \(P(F \cap T)\) を全確率の公式で展開</strong></p>
+    \[
+    P(F \cap T) = P(F \cap T | M) P(M) + P(F \cap T | M^c) P(M^c)
+    \]
+    \[
+    = 0.5 \cdot 0.2 + 0.1 \cdot 0.8 = 0.1 + 0.08 = 0.18
+    \]
+
+    <p><strong>ステップ3: Bayes に代入</strong></p>
+    \[
+    P(M^c | F \cap T) = \frac{0.08}{0.18} = \frac{8}{18} = \boxed{\frac{4}{9}} \approx 0.444
+    \]
+
+    <p><strong>答: \(P(M^c | F \cap T) = 4/9 \approx 0.444\) (資金・技術が両方良くても、経営悪である確率は約 44%)</strong></p>
+
+    <div class="banner">
+      <strong>解釈</strong>: 業種全体の経営悪率は \(P(M^c) = 0.8\) (80%) と非常に高い。「資金・技術両方良い」という観測で経営悪確率は \(0.8 \to 0.44\) に <strong>大幅に低下</strong>。それでも依然として 44% が経営悪 — 業種そのものが厳しい状況であることを反映。
+    </div>
+  </details>
+
+  <p class="bridge">→ 大問2 の3年分パターン制覇。最後は通し演習で本番に備える。</p>
+</section>
+
+<!-- ============ パターンまとめ ============ -->
+<section>
+  <h2>3年分の大問2 パターンまとめ</h2>
+
+  <table>
+    <tr><th>年</th><th>題材</th><th>条件付独立の対象</th><th>典型的な小問</th></tr>
+    <tr><td>2023</td><td>癌検診 (検査A・検査B)</td><td>\(K^c\) の下で A, B 独立</td><td>(a) \(P(K)\), (e) \(P(K|A \cap B)\)</td></tr>
+    <tr><td>2024</td><td>AI 3種</td><td>\(A^c\) の下で B, C 独立</td><td>(c) \(P(B^c \cap C|A)\), (e) 2つ以上正解</td></tr>
+    <tr><td>2025</td><td>会社の経営状態</td><td>\(M^c\) の下で F, T 独立</td><td>(c) \(P(T^c|M^c)\), (e) \(P(M^c|F \cap T)\)</td></tr>
+  </table>
+
+  <h3>共通する出題タイプ</h3>
+
+  <ul>
+    <li><strong>周辺確率 + 条件付確率から逆算</strong> (全確率の公式を方程式として使う)</li>
+    <li><strong>条件付独立で同時確率を積に分解</strong></li>
+    <li><strong>Bayes で条件の向きを逆転</strong></li>
+    <li><strong>包除原理・ド・モルガン</strong> で「両方」「少なくとも片方」を処理</li>
+  </ul>
+
+  <div class="banner">
+    題材は毎年違うが、<strong>使う道具は完全に同じ</strong>。Session 5 の必殺技 4ステップを当てはめれば、どんな題材でも対応できる。
+  </div>
+</section>
+
+<!-- ============ セルフチェック ============ -->
+<section>
+  <h2>セルフチェック</h2>
+
+  <ol>
+    <li>「\(C\) のもとで A, B 独立」とは数式でどう書く?
+      <div class="example">→ \(P(A \cap B | C) = P(A|C) P(B|C)\)</div>
+    </li>
+    <li>「(条件付き) 周辺確率」を未知数として方程式を立てる場面は?
+      <div class="example">→ 既知の同時確率 \(P(B \cap C | A^c) = 0.3\) などから、\(P(B|A^c), P(C|A^c)\) を逆算する場面</div>
+    </li>
+    <li>独立性が成り立つ前提が「\(C\) のもとで」だけのとき、\(C^c\) のもとでは使えるか?
+      <div class="example">→ 使えない。あくまで「\(C\) のもとで」だけの条件付独立</div>
+    </li>
+    <li>「両方陰性」を計算するときの常套手段は?
+      <div class="example">→ ド・モルガンで \((A \cup B)^c\) に変換 → 1 - \(P(A \cup B)\) → 包除原理</div>
+    </li>
+    <li>\(P(A_i | B)\) で \(B\) を分割できるとき、何を使う?
+      <div class="example">→ Bayes 一般形 (分母を全確率の公式で展開)</div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>次のセッション</h2>
+  <p><strong>直前 Session: 通し演習で流れを再確認</strong></p>
+  <p>過去問1年分 (最も解きにくかった年) を本番形式で 90 分通しで解く。残った穴を確認し、暗記カードでまとめ、用語復習で保険をかける。</p>
+</section>
+
+</body>
+</html>

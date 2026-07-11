@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session C: 分布処理6ステップ ⑤⑥ (Fisher情報量・最尤推定量)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.flowcard {
+  background: #f3e5f5;
+  border: 2px solid #8e24aa;
+  padding: 1em 1.2em;
+  margin: 1.2em 0;
+  border-radius: 6px;
+}
+.flowcard h3 { margin-top: 0; color: #6a1b9a; }
+.checklist {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em 0.8em 1em;
+  margin: 1em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.warn-big {
+  background: #fff3e0;
+  border: 2px solid #f9a825;
+  padding: 1em 1.2em;
+  margin: 1.5em 0;
+  border-radius: 6px;
+  font-size: 1.05em;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session C: 分布処理6ステップ ⑤⑥ — Fisher情報量・最尤推定量</h1>
+
+<div class="warn-big">
+<strong>🎯 このセッションのゴール</strong><br>
+どの分布が来ても <strong>⑤ Fisher情報量 \(I(\theta)\)</strong> と <strong>⑥ 最尤推定量 \(\hat\theta\)</strong> を機械的に出せるようにする。<br>
+大問1・2でほぼ毎回問われる2項目。<a href="session-B-6ステップ前半.html">Session B (①〜④)</a> の続きで、6ステップの後半にあたる。
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section>
+  <h2>学習ロードマップ</h2>
+
+  <div class="banner">
+    ⑤と⑥は「\(\log f\) を作る」ところまで共通。先に⑤で \(\log f\) の微分に慣れてから、同じ \(\log f\) を使う⑥に進む。分布ドリルは <strong>2階微分が定数で終わる易しい分布 → 期待値が要る分布 → 幾何 (最難)</strong> の順。
+  </div>
+
+  <ol>
+    <li>
+      <strong>⑤ Fisher情報量の型 [★★★]</strong> — \(\log f\) を \(\theta\) で2回微分して \(-\)期待値。<br>
+      <span style="color:#666;font-size:0.9em">なぜ最初: 2式のうち「2階微分版」を型として体に入れる。⑥と共通の \(\log f\) を先に作る。</span>
+    </li>
+    <li>
+      <strong>⑥ 最尤推定量の型 [★★★]</strong> — 対数尤度 \(\ell(\theta)=\sum\log f\) を微分して \(=0\)。<br>
+      <span style="color:#666;font-size:0.9em">なぜここ: ⑤で作った \(\log f\) の1階微分をそのまま流用できる。多くが \(\hat\theta=\bar X\) か \(1/\bar X\) に落ちる。</span>
+    </li>
+    <li>
+      <strong>6分布ドリル [★★★]</strong> — 正規・ガンマ型・指数・Poisson・ベルヌーイ・幾何。<br>
+      <span style="color:#666;font-size:0.9em">なぜここ: 型を全て過去問分布で回す。1つ1つ導出+自己テスト。</span>
+    </li>
+    <li>
+      <strong>\(1/I\) = 漸近分散 = Cramér-Rao下界 [★★]</strong> — <a href="session-D-漸近正規性と検定.html">Session D</a> への橋渡し。<br>
+      <span style="color:#666;font-size:0.9em">なぜ最後: ⑤⑥の答えが、そのまま信頼区間・検定の分母になる。繋ぎだけ押さえる。</span>
+    </li>
+  </ol>
+
+  <h3>出題予測</h3>
+  <ul>
+    <li><strong>計算問題</strong>: ⑤ \(I(\theta)\)、⑥ \(\hat\theta\) を分布ごとに求めさせる (大問1・2でほぼ必出)</li>
+    <li><strong>定義問題</strong>: Fisher情報量の2つの表現を書け / 最尤推定量の定義</li>
+    <li><strong>論証・応用</strong>: \(I(\theta)\) から漸近分散を出し、信頼区間・検定へ (大問3、Session Dで扱う)</li>
+  </ul>
+</section>
+
+<!-- ============ 1. ⑤ Fisher情報量 ============ -->
+<section>
+  <h2>1. ⑤ Fisher情報量 — \(\log f\) を2回微分して \(-\)期待値</h2>
+
+  <div class="key-point">
+    <strong>定義 (1観測あたり):</strong>
+    \[
+    I(\theta) = E\!\left[\left(\frac{\partial}{\partial\theta}\log f_\theta(X)\right)^{2}\right]
+              = E\!\left[-\frac{\partial^{2}}{\partial\theta^{2}}\log f_\theta(X)\right]
+    \]
+    2つの表現は等しい。<strong>試験では右の「2階微分版」を使う</strong>。1階を2乗する左式より計算が短いことが多い。
+  </div>
+
+  <p>意味は「データ1個がパラメータ \(\theta\) についてどれだけ情報を持つか」。大きいほど \(\theta\) を精度よく当てられる。</p>
+
+  <div class="flowcard">
+    <h3>Fisher情報量の型 (これだけ)</h3>
+    <ol>
+      <li><strong>\(\log f\) を作る</strong> — 積・指数を \(\log\) でバラす (和と差になる)</li>
+      <li><strong>\(\theta\) で2回微分</strong> — \(\dfrac{\partial^2}{\partial\theta^2}\log f\)。\(x\) は定数扱い</li>
+      <li><strong>\(-\)期待値をとる</strong> — \(I(\theta)=E[-\partial^2_\theta\log f]\)。残った \(x\) を \(E[X]\) 等で置換</li>
+    </ol>
+    <p style="margin-bottom:0">2階微分が \(x\) を含まない定数なら、期待値すら不要 (正規・ガンマ型がこれ)。</p>
+  </div>
+
+  <h3>なぜ2階微分版が楽か — 具体例で2式一致を確認</h3>
+  <div class="example">
+    <p>ベルヌーイ \(g(y;\theta)=\theta^{y}(1-\theta)^{1-y}\ (y\in\{0,1\})\) で両方の式を計算して一致を見る。</p>
+    <p>\(\log g = y\log\theta+(1-y)\log(1-\theta)\)、1階微分は
+    \[
+    \frac{\partial}{\partial\theta}\log g=\frac{y}{\theta}-\frac{1-y}{1-\theta}.
+    \]</p>
+    <p><strong>左式 (1階を2乗):</strong> \(y^2=y,\ (1-y)^2=1-y,\ y(1-y)=0\) を使って
+    \[
+    E\!\left[\Big(\tfrac{y}{\theta}-\tfrac{1-y}{1-\theta}\Big)^2\right]
+    =\frac{E[y]}{\theta^2}+\frac{E[1-y]}{(1-\theta)^2}
+    =\frac{1}{\theta}+\frac{1}{1-\theta}.
+    \]</p>
+    <p><strong>右式 (2階微分):</strong> \(\dfrac{\partial^2}{\partial\theta^2}\log g=-\dfrac{y}{\theta^2}-\dfrac{1-y}{(1-\theta)^2}\) より
+    \[
+    E[-\partial^2_\theta\log g]=\frac{E[y]}{\theta^2}+\frac{E[1-y]}{(1-\theta)^2}=\frac{1}{\theta}+\frac{1}{1-\theta}.
+    \]</p>
+    <p>どちらも \(=\dfrac{1}{\theta(1-\theta)}\)。ただし左式は「2乗を展開して \(y^2=y\) を使う」手間があり、右式は微分するだけ。<strong>だから右式を使う。</strong></p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>期待値の中の <strong>\(x\) は確率変数</strong>。微分後に残った \(x\) を \(E[X]\)・\(E[X^2]\) 等で置き換える (数値ではない)。</li>
+      <li>符号ミス注意。\(I(\theta)\) は <strong>必ず正</strong>。マイナスが出たら \(-E[\partial^2]\) の符号か微分を疑う。</li>
+      <li>これは <strong>1観測あたり</strong>の量。\(n\) 個の標本では \(nI(\theta)\) になる (独立で足し算)。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 同じ \(\log f\) の1階微分を、次の⑥では標本ぶん足して \(=0\) と置く。</p>
+</section>
+
+<!-- ============ 2. ⑥ 最尤推定量 ============ -->
+<section>
+  <h2>2. ⑥ 最尤推定量 — 対数尤度を微分して \(0\)</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> 尤度 \(L(\theta)=\prod_{i=1}^{n} f_\theta(X_i)\) を最大化する \(\theta\) が最尤推定量 \(\hat\theta\)。<br>
+    積のままでは扱いにくいので <strong>対数尤度</strong>にする:
+    \[
+    \ell(\theta)=\log L(\theta)=\sum_{i=1}^{n}\log f_\theta(X_i),
+    \qquad \ell'(\theta)=0\ \text{を解く}.
+    \]
+    \(\log\) は単調増加なので、\(L\) の最大点と \(\ell\) の最大点は同じ。
+  </div>
+
+  <h3>最尤推定量の型 (これだけ)</h3>
+  <div class="flowcard">
+    <h3>手順</h3>
+    <ol>
+      <li><strong>\(\log f\) を作る</strong> — ⑤と全く同じ (1階微分も使い回す)</li>
+      <li><strong>標本ぶん足す</strong> — \(\ell(\theta)=\sum_i\log f_\theta(X_i)\)。\(\sum X_i=n\bar X\) にまとめる</li>
+      <li><strong>\(\ell'(\theta)=0\) を解く</strong> — \(\theta\) について解く。多くが \(\hat\theta=\bar X\) か \(1/\bar X\) 型</li>
+    </ol>
+  </div>
+
+  <h3>図: 対数尤度は上に凸、頂点で傾き0</h3>
+  <div class="example">
+    <p>\(\ell(\theta)\) は上に凸な山形。その頂点 (傾き \(=0\)) が \(\hat\theta\)。「微分して0」はこの頂点探しにすぎない。</p>
+    <svg width="360" height="200" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;border:1px solid #ccc;border-radius:4px;background:#fff">
+      <!-- axes -->
+      <line x1="40" y1="170" x2="340" y2="170" stroke="#333" stroke-width="1.5"/>
+      <line x1="40" y1="20"  x2="40"  y2="170" stroke="#333" stroke-width="1.5"/>
+      <text x="330" y="188" font-size="13" fill="#333">θ</text>
+      <text x="8"  y="30"  font-size="13" fill="#333">ℓ(θ)</text>
+      <!-- concave curve peak at x=190 -->
+      <path d="M 60 165 Q 190 -30 320 165" fill="none" stroke="#43a047" stroke-width="2.5"/>
+      <!-- peak marker -->
+      <line x1="190" y1="52" x2="190" y2="170" stroke="#e53935" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="150" y1="52" x2="230" y2="52" stroke="#e53935" stroke-width="1.4"/>
+      <circle cx="190" cy="52" r="4" fill="#e53935"/>
+      <text x="176" y="188" font-size="14" fill="#e53935">θ̂</text>
+      <text x="234" y="50"  font-size="12" fill="#e53935">傾き0</text>
+    </svg>
+    <p style="margin-bottom:0">上に凸なので \(\ell'(\hat\theta)=0\) が最大値を与える (\(\ell''<0\) を確かめれば厳密)。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li><strong>尤度と確率は別物</strong>。\(L(\theta)\) は「データを固定し \(\theta\) を動かす」関数。\(\theta\) について積分しても1にならない。</li>
+      <li>\(\hat\theta\) は <strong>データの関数=確率変数</strong> (推定量)。数値を入れて初めて推定値になる。</li>
+      <li>解いた \(\theta\) が最大か最小か。上に凸 (\(\ell''<0\)) が普通だが、境界や単調な場合は端点が答えのこともある。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ ⑤の \(\log f\) の1階微分を \(\sum\) して0と置くだけ。実際に6分布で回す。</p>
+</section>
+
+<!-- ============ 3. 6分布ドリル ============ -->
+<section>
+  <h2>3. 6分布ドリル — \(I(\theta)\) と \(\hat\theta\) を一気に</h2>
+
+  <p>標本 \(X_1,\dots,X_n\) は i.i.d.、\(\bar X=\frac1n\sum_i X_i\)。易しい順 (2階微分が定数 → 期待値が要る → 幾何) に並べる。</p>
+
+  <!-- 正規 -->
+  <h3>(1) 正規 \(N(\mu,1)\) — \(f(x;\mu)=\frac{1}{\sqrt{2\pi}}e^{-(x-\mu)^2/2}\)</h3>
+  <div class="derivation">
+    \[
+    \begin{aligned}
+    \log f &= -\tfrac12\log(2\pi)-\tfrac{(x-\mu)^2}{2},\\
+    \partial_\mu\log f &= (x-\mu),\qquad \partial_\mu^2\log f=-1,\\
+    I(\mu) &= E[-\partial_\mu^2\log f]=\boxed{1}\quad(\text{定数、期待値不要}).
+    \end{aligned}
+    \]
+    最尤推定量: \(\ell'(\mu)=\sum_i(X_i-\mu)=0\ \Rightarrow\ \hat\mu=\bar X\)。
+  </div>
+  <details class="answer">
+    <summary>自己テスト: \(N(\mu,1)\) の \(I(\mu)\) と \(\hat\mu\)</summary>
+    <p>\(I(\mu)=1\)、\(\hat\mu=\bar X\)。\(\partial_\mu^2\log f=-1\) で定数なので \(I=1\)。一番易しい分布。</p>
+  </details>
+
+  <!-- ガンマ型 -->
+  <h3>(2) ガンマ型 (Erlang 形状2) \(g(y;\theta)=\theta^{2}\,y\,e^{-\theta y}\ (y>0)\)</h3>
+  <div class="derivation">
+    \[
+    \begin{aligned}
+    \log g &= 2\log\theta+\log y-\theta y,\\
+    \partial_\theta\log g &= \frac{2}{\theta}-y,\qquad \partial_\theta^2\log g=-\frac{2}{\theta^2},\\
+    I(\theta) &= E[-\partial_\theta^2\log g]=\boxed{\dfrac{2}{\theta^2}}\quad(\text{定数、期待値不要}).
+    \end{aligned}
+    \]
+    最尤推定量: \(\ell'(\theta)=\dfrac{2n}{\theta}-\sum_i Y_i=0\ \Rightarrow\ \hat\theta=\dfrac{2n}{\sum_i Y_i}=\dfrac{2}{\bar Y}\)。
+  </div>
+  <details class="answer">
+    <summary>自己テスト: ガンマ型の \(I(\theta)\) と \(\hat\theta\)</summary>
+    <p>\(I(\theta)=2/\theta^2\)、\(\hat\theta=2/\bar Y\)。平均が \(E[Y]=2/\theta\) なので \(\hat\theta=2/\bar Y\) は「平均の逆っぽい形」で覚えると速い (\(\bar Y\to 2/\theta\) だから \(2/\bar Y\to\theta\))。</p>
+  </details>
+
+  <!-- 指数 -->
+  <h3>(3) 指数 (平均 \(\theta\)) \(g(y;\theta)=\frac{1}{\theta}e^{-y/\theta}\ (y>0)\)</h3>
+  <div class="derivation">
+    \[
+    \begin{aligned}
+    \log g &= -\log\theta-\frac{y}{\theta},\\
+    \partial_\theta\log g &= -\frac{1}{\theta}+\frac{y}{\theta^2},\qquad
+    \partial_\theta^2\log g=\frac{1}{\theta^2}-\frac{2y}{\theta^3},\\
+    I(\theta) &= E\!\left[-\frac{1}{\theta^2}+\frac{2y}{\theta^3}\right]
+    =-\frac{1}{\theta^2}+\frac{2\,E[Y]}{\theta^3}
+    =-\frac{1}{\theta^2}+\frac{2\theta}{\theta^3}=\boxed{\dfrac{1}{\theta^2}}.
+    \end{aligned}
+    \]
+    ここで \(E[Y]=\theta\) を代入した。最尤推定量: \(\ell'(\theta)=-\dfrac{n}{\theta}+\dfrac{\sum_i Y_i}{\theta^2}=0\ \Rightarrow\ \hat\theta=\bar Y\)。
+  </div>
+  <details class="answer">
+    <summary>自己テスト: 指数 (平均θ) の \(I(\theta)\) と \(\hat\theta\)</summary>
+    <p>\(I(\theta)=1/\theta^2\)、\(\hat\theta=\bar Y\)。2階微分に \(y\) が残るので \(E[Y]=\theta\) を代入するのがポイント。</p>
+  </details>
+
+  <!-- Poisson -->
+  <h3>(4) Poisson \(f(x;\lambda)=e^{-\lambda}\dfrac{\lambda^{x}}{x!}\ (x=0,1,2,\dots)\)</h3>
+  <div class="derivation">
+    \[
+    \begin{aligned}
+    \log f &= -\lambda+x\log\lambda-\log x!,\\
+    \partial_\lambda\log f &= -1+\frac{x}{\lambda},\qquad \partial_\lambda^2\log f=-\frac{x}{\lambda^2},\\
+    I(\lambda) &= E\!\left[\frac{x}{\lambda^2}\right]=\frac{E[X]}{\lambda^2}=\frac{\lambda}{\lambda^2}=\boxed{\dfrac{1}{\lambda}}.
+    \end{aligned}
+    \]
+    ここで \(E[X]=\lambda\)。最尤推定量: \(\ell'(\lambda)=-n+\dfrac{\sum_i X_i}{\lambda}=0\ \Rightarrow\ \hat\lambda=\bar X\)。
+  </div>
+  <details class="answer">
+    <summary>自己テスト: Poisson の \(I(\lambda)\) と \(\hat\lambda\)</summary>
+    <p>\(I(\lambda)=1/\lambda\)、\(\hat\lambda=\bar X\)。平均も分散も \(\lambda\) なので \(1/I=\lambda\)= 分散という綺麗な対応。</p>
+  </details>
+
+  <!-- ベルヌーイ -->
+  <h3>(5) ベルヌーイ \(g(y;\theta)=\theta^{y}(1-\theta)^{1-y}\ (y\in\{0,1\})\)</h3>
+  <div class="derivation">
+    \[
+    \begin{aligned}
+    \log g &= y\log\theta+(1-y)\log(1-\theta),\\
+    \partial_\theta^2\log g &= -\frac{y}{\theta^2}-\frac{1-y}{(1-\theta)^2},\\
+    I(\theta) &= \frac{E[Y]}{\theta^2}+\frac{E[1-Y]}{(1-\theta)^2}
+    =\frac{\theta}{\theta^2}+\frac{1-\theta}{(1-\theta)^2}
+    =\frac{1}{\theta}+\frac{1}{1-\theta}=\boxed{\dfrac{1}{\theta(1-\theta)}}.
+    \end{aligned}
+    \]
+    ここで \(E[Y]=\theta\)。最尤推定量: \(\ell'(\theta)=\dfrac{\sum_i Y_i}{\theta}-\dfrac{n-\sum_i Y_i}{1-\theta}=0\ \Rightarrow\ \hat\theta=\bar Y\)。
+  </div>
+  <details class="answer">
+    <summary>自己テスト: ベルヌーイの \(I(\theta)\) と \(\hat\theta\)</summary>
+    <p>\(I(\theta)=1/(\theta(1-\theta))\)、\(\hat\theta=\bar Y\)。分散 \(\theta(1-\theta)\) の逆数が \(I\)。\(\theta=1/2\) で \(I\) 最小 (=情報が最も少ない=推定しにくい)。</p>
+  </details>
+
+  <!-- 幾何 -->
+  <h3>(6) 幾何 \(h(z;\theta)=\theta(1-\theta)^{z}\ (z=0,1,2,\dots)\)</h3>
+  <div class="derivation">
+    \[
+    \begin{aligned}
+    \log h &= \log\theta+z\log(1-\theta),\\
+    \partial_\theta\log h &= \frac{1}{\theta}-\frac{z}{1-\theta},\qquad
+    \partial_\theta^2\log h=-\frac{1}{\theta^2}-\frac{z}{(1-\theta)^2},\\
+    I(\theta) &= \frac{1}{\theta^2}+\frac{E[Z]}{(1-\theta)^2}
+    =\frac{1}{\theta^2}+\frac{(1-\theta)/\theta}{(1-\theta)^2}
+    =\frac{1}{\theta^2}+\frac{1}{\theta(1-\theta)}=\boxed{\dfrac{1}{\theta^2(1-\theta)}}.
+    \end{aligned}
+    \]
+    ここで \(E[Z]=(1-\theta)/\theta\)。最後は通分: \(\dfrac{(1-\theta)+\theta}{\theta^2(1-\theta)}=\dfrac{1}{\theta^2(1-\theta)}\)。<br>
+    最尤推定量: \(\ell'(\theta)=\dfrac{n}{\theta}-\dfrac{\sum_i Z_i}{1-\theta}=0\ \Rightarrow\ n(1-\theta)=\theta\sum_i Z_i\ \Rightarrow\ \hat\theta=\dfrac{1}{1+\bar Z}\)。
+  </div>
+  <details class="answer">
+    <summary>自己テスト: 幾何の \(I(\theta)\) と \(\hat\theta\)</summary>
+    <p>\(I(\theta)=1/(\theta^2(1-\theta))\)、\(\hat\theta=1/(1+\bar Z)\)。6分布で唯一 \(E[Z]\) の代入と通分が要る。<br>
+    2025年形 \(f(x;\lambda)=\lambda(1-\lambda)^{x}\) は \(\theta\leftrightarrow\lambda\) の同型で、\(I(\lambda)=1/(\lambda^2(1-\lambda))\)、\(\hat\lambda=1/(1+\bar X)\) と全く同じ。</p>
+  </details>
+
+  <h3>まとめ表 — これを埋められれば大問1・2の⑤⑥は取れる</h3>
+  <table>
+    <tr><th>分布</th><th>\(\partial_\theta^2\log f\)</th><th>\(I(\theta)\)</th><th>\(\hat\theta\)</th></tr>
+    <tr><td>正規 \(N(\mu,1)\)</td><td>\(-1\)</td><td>\(1\)</td><td>\(\bar X\)</td></tr>
+    <tr><td>ガンマ型 \(\theta^2 y e^{-\theta y}\)</td><td>\(-2/\theta^2\)</td><td>\(2/\theta^2\)</td><td>\(2/\bar Y\)</td></tr>
+    <tr><td>指数 \(\frac1\theta e^{-y/\theta}\)</td><td>\(\frac1{\theta^2}-\frac{2y}{\theta^3}\)</td><td>\(1/\theta^2\)</td><td>\(\bar Y\)</td></tr>
+    <tr><td>Poisson \(e^{-\lambda}\lambda^x/x!\)</td><td>\(-x/\lambda^2\)</td><td>\(1/\lambda\)</td><td>\(\bar X\)</td></tr>
+    <tr><td>ベルヌーイ \(\theta^y(1-\theta)^{1-y}\)</td><td>\(-\frac{y}{\theta^2}-\frac{1-y}{(1-\theta)^2}\)</td><td>\(\frac{1}{\theta(1-\theta)}\)</td><td>\(\bar Y\)</td></tr>
+    <tr><td>幾何 \(\theta(1-\theta)^z\)</td><td>\(-\frac{1}{\theta^2}-\frac{z}{(1-\theta)^2}\)</td><td>\(\frac{1}{\theta^2(1-\theta)}\)</td><td>\(\frac{1}{1+\bar Z}\)</td></tr>
+  </table>
+
+  <div class="caution">
+    <strong>取りこぼし注意 (よく問われる4つ):</strong> 幾何 \(I=\dfrac{1}{\theta^2(1-\theta)}\)、ベルヌーイ \(I=\dfrac{1}{\theta(1-\theta)}\)、指数 \(I=\dfrac{1}{\theta^2}\)、ガンマ型 \(I=\dfrac{2}{\theta^2}\)。似ているので混同しやすい。分母の指数 (\(\theta\) の何乗か) と \((1-\theta)\) の有無で区別する。
+  </div>
+
+  <p class="bridge">→ この \(I(\theta)\) の逆数が、次に見る「推定の限界」の分母になる。</p>
+</section>
+
+<!-- ============ 4. 橋渡し ============ -->
+<section>
+  <h2>4. \(1/I(\theta)\) = 漸近分散 = Cramér-Rao下界</h2>
+
+  <div class="key-point">
+    <strong>3つは同じ量を別の顔で言っている:</strong>
+    \[
+    \underbrace{\operatorname{Var}(\hat\theta)\ \ge\ \frac{1}{nI(\theta)}}_{\text{Cramér-Rao 下界}}
+    ,\qquad
+    \underbrace{\sqrt{n}\,(\hat\theta-\theta_0)\ \to\ N\!\left(0,\ \tfrac{1}{I(\theta_0)}\right)}_{\text{MLE の漸近正規性}}.
+    \]
+    どんな不偏推定量も分散は \(1/(nI)\) より小さくできない。最尤推定量はこの下界に <strong>漸近的にちょうど一致</strong>する (漸近有効)。
+  </div>
+
+  <p>だから⑤で出した \(I(\theta)\) は、そのまま <strong>推定誤差の大きさ</strong>を与える。標準誤差は</p>
+  \[
+  \mathrm{SE}(\hat\theta)\approx\frac{1}{\sqrt{nI(\hat\theta)}}.
+  \]
+
+  <div class="example">
+    <p><strong>過去問との対応 (Session Dで使う):</strong></p>
+    <ul>
+      <li>指数 \(I=1/\theta^2\) → 漸近分散 \(\dfrac{1}{nI}=\dfrac{\theta^2}{n}\)。2025大問3(c) の \(\operatorname{Var}(\hat\theta)=\hat\theta^2/n\) はこれ。</li>
+      <li>Poisson \(I=1/\lambda\) → \(\dfrac{1}{nI}=\dfrac{\lambda}{n}\)。2023大問3(a) の \(\operatorname{Var}(\hat\lambda)=\hat\lambda/n=576/100\) はこれ。</li>
+      <li>ベルヌーイ \(I=\dfrac{1}{\theta(1-\theta)}\) → \(\dfrac{\theta(1-\theta)}{N}\)。2024大問4 の \(\hat\theta(1-\hat\theta)/N\) はこれ。</li>
+    </ul>
+    <p style="margin-bottom:0">この分散から <strong>信頼区間</strong> \(\hat\theta\pm z_{1-\alpha/2}\cdot\dfrac{1}{\sqrt{nI(\hat\theta)}}\) と <strong>Z検定</strong> \(Z=\sqrt{nI(\theta_0)}\,(\hat\theta-\theta_0)\) が組める。</p>
+  </div>
+
+  <div class="banner">
+    ⑤⑥はここで <a href="session-D-漸近正規性と検定.html">Session D (漸近正規性→信頼区間・検定)</a> に接続する。大問3の答案は「⑤で \(I\) を出す → \(1/(nI)\) を分散に → \(\pm z\cdot\)SE で区間、\((\hat\theta-\theta_0)/\)SE で検定」の一本道。
+  </div>
+</section>
+
+<!-- ============ 5. 総まとめ self-check ============ -->
+<section>
+  <h2>5. 総まとめ — 見ずに言えるか</h2>
+
+  <div class="checklist">
+    <ul>
+      <li>Fisher情報量の2つの式は? → \(I(\theta)=E[(\partial_\theta\log f)^2]=E[-\partial_\theta^2\log f]\)。試験では右 (2階版)。</li>
+      <li>⑤の手順は? → \(\log f\) を作る → \(\theta\) で2回微分 → \(-\)期待値 (残った \(x\) を \(E[X]\) で置換)。</li>
+      <li>⑥の手順は? → \(\ell(\theta)=\sum\log f_\theta(X_i)\) を微分して \(=0\) を解く。</li>
+      <li>\(1/I\) の意味は? → 1観測あたりの漸近分散。\(n\) 個で \(1/(nI)\) = Cramér-Rao下界。</li>
+    </ul>
+  </div>
+
+  <details class="answer">
+    <summary>ミニ想起テスト: 6分布の \((I,\hat\theta)\) を空で言えるか</summary>
+    <table>
+      <tr><th>分布</th><th>\(I(\theta)\)</th><th>\(\hat\theta\)</th></tr>
+      <tr><td>正規 \(N(\mu,1)\)</td><td>\(1\)</td><td>\(\bar X\)</td></tr>
+      <tr><td>ガンマ型</td><td>\(2/\theta^2\)</td><td>\(2/\bar Y\)</td></tr>
+      <tr><td>指数 (平均θ)</td><td>\(1/\theta^2\)</td><td>\(\bar Y\)</td></tr>
+      <tr><td>Poisson</td><td>\(1/\lambda\)</td><td>\(\bar X\)</td></tr>
+      <tr><td>ベルヌーイ</td><td>\(1/(\theta(1-\theta))\)</td><td>\(\bar Y\)</td></tr>
+      <tr><td>幾何</td><td>\(1/(\theta^2(1-\theta))\)</td><td>\(1/(1+\bar Z)\)</td></tr>
+    </table>
+    <p style="margin-bottom:0">\(\hat\theta\) は「\(\bar X\) そのもの」か「\(\bar X\) の逆数系」に落ちるのが基本。導出できれば暗記は不要。</p>
+  </details>
+
+  <p class="bridge">→ 次は <a href="session-D-漸近正規性と検定.html">Session D</a>。ここで出した \(I(\theta)\) を分母に使って信頼区間と検定を組む (大問3の本丸)。</p>
+</section>
+
+</body>
+</html>

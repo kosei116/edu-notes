@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>クラス4：交流電力</title>
+<script>
+MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  body { font-family: "游明朝","Yu Mincho",serif; font-size: 11pt; line-height: 1.75;
+         max-width: 760px; margin: 2em auto; padding: 0 1em; color: #000; }
+  h1, h2, h3, h4 { font-family: "游ゴシック","Yu Gothic",sans-serif; }
+  h1 { font-size: 15pt; }
+  h2 { font-size: 13pt; margin-top: 1.5em; border-left: 4px solid #888; padding-left: 0.6em; }
+  h3 { font-size: 12pt; margin-top: 1.2em; }
+  h4 { font-size: 11pt; margin: 0.8em 0 0.2em; color: #333; }
+  .q { margin: 1em 0; }
+  .sol { background: #fafafa; padding: 0.8em 1em; border-left: 3px solid #bbb; margin: 0.6em 0; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 1.5em 0; }
+  ul { padding-left: 1.5em; }
+</style>
+</head>
+<body>
+
+<h1>クラス4：交流電力</h1>
+
+<h2>基本問題</h2>
+
+<div class="q"><strong>B1.</strong> $E = 200\,\mathrm{V}$、$I = 5\,\mathrm{A}$、$\cos\phi = 0.6$（遅れ）。$P_0, P_a, P_r$、$\boldsymbol{Z}$ を求めよ（$\boldsymbol{V}$ 位相 = 0）。</div>
+
+<div class="q"><strong>B2.</strong> $P_a = 80\,\mathrm{W}$、$P_r = 60\,\mathrm{Var}$。皮相電力と力率を求めよ。</div>
+
+<div class="q"><strong>B3.</strong> $R = 10$、$L = 0.1\,\mathrm{H}$、$C = 500\,\mu\mathrm{F}$ 直列、$V = 100\,\mathrm{V}$、$\omega = 100\,\mathrm{rad/s}$。複素電力と各電力、力率を求めよ。</div>
+
+<div class="q"><strong>B4.</strong> 50 Hz、$V = 100\,\mathrm{V}$、$I = 10/\sqrt{2}\,\mathrm{A}$、電流が電圧より $\pi/4$ 遅れ。複素電力と各電力を求めよ。</div>
+
+<div class="q"><strong>B5.</strong> $\boldsymbol{V} = 100\angle 0°\,\mathrm{V}$、$\boldsymbol{I} = 3 - j4\,\mathrm{A}$（実効値）。$\boldsymbol{P} = \boldsymbol{V}\overline{\boldsymbol{I}}$ から各電力に分解。</div>
+
+<hr>
+
+<h2>応用問題</h2>
+
+<div class="q"><strong>A1.</strong> $V = 100\,\mathrm{V}$、$\omega = 100\,\mathrm{rad/s}$、消費電力 6 kW、$\cos\phi = 0.6$（遅れ）。力率 1.0 にする並列コンデンサ容量 $C$ を求めよ。</div>
+
+<div class="q"><strong>A2.</strong> 共通母線 100 V に負荷A（3 kW、0.6 遅れ）と負荷B（3 kW、0.6 進み）が並列。系全体の電力・力率・電流を求めよ。</div>
+
+<div class="q"><strong>A3.</strong> 電源 $\boldsymbol{Z}_s = 4 + j3\,\Omega$、$E = 10\,\mathrm{V}$。負荷で消費される有効電力が最大となる $\boldsymbol{Z}_L$ と $P_{a,\max}$ を求めよ。</div>
+
+<hr>
+
+<h2>解答（基本）</h2>
+
+<h3>B1：力率からの各電力</h3>
+<div class="sol">
+<h4>方針</h4>
+皮相電力 $P_0 = EI$、有効電力 $P_a = P_0 \cos\phi$、無効電力 $P_r = P_0 \sin\phi$。$\sin\phi$ は三平方から。
+$\boldsymbol{Z}$ は「電圧／電流」を極形式で計算（位相差 $\phi$ がそのまま $\boldsymbol{Z}$ の偏角）。
+
+<h4>立式</h4>
+$\sin\phi = \sqrt{1 - \cos^2\phi}$、遅れ負荷なら $\sin\phi > 0$。<br>
+$\boldsymbol{Z} = (E/I)\,e^{j\phi}$。
+
+<h4>計算</h4>
+$\sin\phi = \sqrt{1 - 0.36} = \sqrt{0.64} = 0.8$<br>
+$P_0 = 200 \cdot 5 = 1000\,\mathrm{VA}$<br>
+$P_a = 1000 \cdot 0.6 = 600\,\mathrm{W}$<br>
+$P_r = 1000 \cdot 0.8 = 800\,\mathrm{Var}$（遅れ）<br>
+$\boldsymbol{Z} = (200/5)\,e^{j\phi} = 40(\cos\phi + j\sin\phi) = 40(0.6 + j0.8) = 24 + j32\,\Omega$（誘導性）
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>「遅れ」＝電流が電圧より遅れる ＝ 負荷は誘導性 ＝ $\boldsymbol{Z}$ の虚部は正。</li>
+<li>力率角 $\phi$ は<strong>電圧位相から電流位相を引いた値</strong>。「遅れ」で $\phi > 0$。</li>
+<li>$P_0^2 = P_a^2 + P_r^2$ も使える（3-4-5 が見える）。</li>
+</ul>
+</div>
+
+<h3>B2：$P_a, P_r$ から皮相と力率</h3>
+<div class="sol">
+<h4>方針</h4>
+有効電力と無効電力は<strong>直交</strong>するベクトル（複素平面で実部・虚部）。皮相電力はその大きさ。
+
+<h4>立式</h4>
+$P_0 = \sqrt{P_a^2 + P_r^2}$、$\cos\phi = P_a/P_0$。
+
+<h4>計算</h4>
+$P_0 = \sqrt{80^2 + 60^2} = \sqrt{6400 + 3600} = \sqrt{10000} = 100\,\mathrm{VA}$<br>
+$\cos\phi = 80/100 = 0.8$<br>
+（80-60-100 は 4-3-5 の比）
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>皮相電力 = 「実際に流れる電圧×電流の積」、有効電力 = 「実際に仕事をする分」、無効電力 = 「往復するだけの分」。</li>
+<li>力率は<strong>有効と皮相の比</strong>。負荷の使いっぷりを表す。</li>
+</ul>
+</div>
+
+<h3>B3：RLC 直列の複素電力</h3>
+<div class="sol">
+<h4>方針</h4>
+$\boldsymbol{Z}$ を求め → $\boldsymbol{I} = \boldsymbol{V}/\boldsymbol{Z}$ → $\boldsymbol{P} = |I|^2 \boldsymbol{Z}$ で一発（または $\boldsymbol{P} = \boldsymbol{V}\overline{\boldsymbol{I}}$）。
+
+<h4>立式</h4>
+$\boldsymbol{Z} = R + j(\omega L - 1/(\omega C))$<br>
+$\boldsymbol{P} = |I|^2 \boldsymbol{Z}$ — 実部が $P_a$、虚部が $P_r$、絶対値が $P_0$。
+
+<h4>計算</h4>
+$\omega L = 10\,\Omega$、$1/(\omega C) = 20\,\Omega$<br>
+$\boldsymbol{Z} = 10 + j(10 - 20) = 10 - j10\,\Omega$<br>
+$|\boldsymbol{Z}| = 10\sqrt{2}$、$|I| = 100/(10\sqrt{2}) = 5\sqrt{2}\,\mathrm{A}$、$|I|^2 = 50$<br>
+$\boldsymbol{P} = 50 \cdot (10 - j10) = 500 - j500\,\mathrm{VA}$<br>
+有効電力 $500\,\mathrm{W}$、無効電力 $-500\,\mathrm{Var}$（進み）、皮相 $500\sqrt{2}\,\mathrm{VA}$、力率 $\cos\phi = 1/\sqrt{2} \approx 0.707$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$\boldsymbol{P} = |I|^2 \boldsymbol{Z}$ が一番速い：振幅の2乗とインピーダンスを掛けるだけ。</li>
+<li>$\mathrm{Im}(\boldsymbol{P}) < 0$ で<strong>進み</strong>（容量性負荷が無効電力を返している）、$> 0$ で<strong>遅れ</strong>。</li>
+<li>力率 = $\mathrm{Re}(\boldsymbol{Z})/|\boldsymbol{Z}|$ = $R/|\boldsymbol{Z}|$。直列の場合は便利。</li>
+</ul>
+</div>
+
+<h3>B4：波形図から複素電力</h3>
+<div class="sol">
+<h4>方針</h4>
+電流が電圧より $\phi$ 遅れているとき、$\boldsymbol{I} = |I|\,e^{-j\phi}$。複素電力 $\boldsymbol{P} = \boldsymbol{V}\overline{\boldsymbol{I}} = |V||I|\,e^{j\phi}$。
+
+<h4>計算</h4>
+$\boldsymbol{V} = 100\,e^{j0}$、$\boldsymbol{I} = (10/\sqrt{2})\,e^{-j\pi/4}$、$\overline{\boldsymbol{I}} = (10/\sqrt{2})\,e^{j\pi/4}$<br>
+$\boldsymbol{P} = 100 \cdot (10/\sqrt{2})\,e^{j\pi/4} = (1000/\sqrt{2})(\cos\pi/4 + j\sin\pi/4)$<br>
+$\quad = (1000/\sqrt{2})(1/\sqrt{2} + j/\sqrt{2}) = 500 + j500\,\mathrm{VA}$<br>
+有効 500 W、無効 500 Var（遅れ）、皮相 $500\sqrt{2}\,\mathrm{VA}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>「電流が遅れる」のとき、$\overline{\boldsymbol{I}}$ の偏角は $+\phi$（正）。複素電力の偏角も $+\phi$ → 虚部が正で「遅れ」。</li>
+<li>$\boldsymbol{P}$ の偏角 = 力率角 $\phi$。$\cos$ を取ると力率。</li>
+</ul>
+</div>
+
+<h3>B5：フェーザから複素電力</h3>
+<div class="sol">
+<h4>方針</h4>
+$\boldsymbol{P} = \boldsymbol{V}\overline{\boldsymbol{I}}$。共役を取って掛けるだけ。
+
+<h4>計算</h4>
+$\boldsymbol{I} = 3 - j4 = 5\,e^{-j53.13°}$、$\overline{\boldsymbol{I}} = 3 + j4$<br>
+$\boldsymbol{P} = 100 \cdot (3 + j4) = 300 + j400\,\mathrm{VA}$<br>
+有効 $300\,\mathrm{W}$、無効 $400\,\mathrm{Var}$（遅れ）、皮相 $|\boldsymbol{P}| = 500\,\mathrm{VA}$、力率 $300/500 = 0.6$<br>
+（3-4-5 の三角形）
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$\boldsymbol{I} = 3 - j4$ は電流が電圧より<strong>遅れている</strong>こと（虚部が負）。負荷は誘導性。</li>
+<li>共役を取らずに $\boldsymbol{V}\boldsymbol{I}$ を計算するミスに注意。共役を取ることで「位相差だけ」を取り出せる。</li>
+</ul>
+</div>
+
+<h2>解答（応用）</h2>
+
+<h3>A1：力率改善コンデンサ</h3>
+<div class="sol">
+<h4>方針</h4>
+負荷の遅れ無効電力 $P_r$ を、コンデンサの進み無効電力 $Q_C$ で相殺する。力率 1.0 ＝ 無効電力 0。
+$Q_C = V^2 \omega C$ なので、$Q_C = P_r$ から $C$ を解く。
+
+<h4>立式</h4>
+負荷：$P_a = 6000\,\mathrm{W}$、$\cos\phi = 0.6$、$\sin\phi = 0.8$<br>
+$P_r = P_a \tan\phi = P_a \cdot \sin\phi/\cos\phi = 6000 \cdot 0.8/0.6 = 8000\,\mathrm{Var}$（遅れ）<br>
+コンデンサ：$Q_C = V^2 \omega C$
+
+<h4>計算</h4>
+$C = \dfrac{P_r}{V^2 \omega} = \dfrac{8000}{100^2 \cdot 100} = \dfrac{8000}{10^6} = 8\times 10^{-3}\,\mathrm{F} = 8\,\mathrm{mF}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>コンデンサ単体の電力：$\boldsymbol{P}_C = |V|^2 \overline{\boldsymbol{Y}_C} = |V|^2(-j\omega C) \cdot \overline{\,} = -j|V|^2 \omega C$。虚部が負 → 進み無効電力 = $V^2 \omega C$ を「進み側に」供給。</li>
+<li>有効電力 $P_a$ は変わらない（コンデンサは抵抗成分なし）。皮相電力だけが下がる → 同じ仕事に必要な電流が減る。</li>
+<li>「コンデンサが無効電力を出す」イメージで、負荷の遅れ分とちょうど打ち消す。</li>
+</ul>
+</div>
+
+<h3>A2：並列負荷の合成（符号付き加算）</h3>
+<div class="sol">
+<h4>方針</h4>
+複数負荷が並列なら、有効電力・無効電力をそれぞれ<strong>符号付きで足す</strong>（遅れは $+$、進みは $-$）。
+合成皮相電力は $P_0 = \sqrt{P_a^2 + P_r^2}$、母線電流は $I = P_0/V$。
+
+<h4>立式</h4>
+負荷A（遅れ）：$P_{aA} = 3000$、$P_{rA} = +P_{aA} \tan\phi$<br>
+負荷B（進み）：$P_{aB} = 3000$、$P_{rB} = -P_{aB} \tan\phi$<br>
+合計：$P_a = P_{aA} + P_{aB}$、$P_r = P_{rA} + P_{rB}$
+
+<h4>計算</h4>
+$\tan\phi = 0.8/0.6$（両負荷とも力率 0.6）<br>
+$P_{rA} = 3000 \cdot (0.8/0.6) = 4000\,\mathrm{Var}$（遅れ、$+$）<br>
+$P_{rB} = -3000 \cdot (0.8/0.6) = -4000\,\mathrm{Var}$（進み、$-$）<br>
+合計：$P_a = 6000\,\mathrm{W}$、$P_r = 4000 - 4000 = 0\,\mathrm{Var}$<br>
+$P_0 = \sqrt{6000^2 + 0^2} = 6000\,\mathrm{VA}$<br>
+合成力率 $\cos\phi = P_a/P_0 = 1.0$<br>
+母線電流 $I = P_0/V = 6000/100 = 60\,\mathrm{A}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>遅れ負荷と進み負荷が並列にあると、互いに無効電力を融通し合う → 母線から見ると合成力率が改善する。</li>
+<li>これは A1 の力率改善と同じ原理。コンデンサも「進み負荷」とみなせる。</li>
+<li>$P_a$ は単純加算（負荷が消費する有効電力は常に正）、$P_r$ は<strong>方向で符号</strong>を変える。</li>
+</ul>
+</div>
+
+<h3>A3：交流の最大電力供給（共役整合）</h3>
+<div class="sol">
+<h4>方針</h4>
+直流の $R_L = r_0$ を AC に拡張すると、まずリアクタンス分を打ち消す（$X_L = -X_s$）必要がある。その上で抵抗分は $R_L = R_s$ → 結局 $\boldsymbol{Z}_L = \overline{\boldsymbol{Z}_s}$（共役整合）。
+
+<h4>立式</h4>
+$\boldsymbol{Z}_L = \overline{\boldsymbol{Z}_s}$<br>
+合成：$\boldsymbol{Z}_s + \boldsymbol{Z}_L = 2\,\mathrm{Re}(\boldsymbol{Z}_s)$（純抵抗）<br>
+$|I| = E / (2\,\mathrm{Re}(\boldsymbol{Z}_s))$<br>
+$P_{a,\max} = |I|^2 \mathrm{Re}(\boldsymbol{Z}_L) = \dfrac{E^2}{4\,\mathrm{Re}(\boldsymbol{Z}_s)}$
+
+<h4>計算</h4>
+$\boldsymbol{Z}_L = \overline{4 + j3} = 4 - j3\,\Omega$<br>
+$\boldsymbol{Z}_s + \boldsymbol{Z}_L = 8\,\Omega$、$|I| = 10/8 = 1.25\,\mathrm{A}$<br>
+$P_{a,\max} = 1.25^2 \cdot 4 = 1.5625 \cdot 4 = 6.25\,\mathrm{W}$<br>
+（または $E^2/(4 \mathrm{Re}(\boldsymbol{Z}_s)) = 100/16 = 6.25\,\mathrm{W}$）
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>共役にする理由：リアクタンス分が打ち消されると、残るのは純抵抗の最大電力問題に帰着。「複素数を 2 ステップで処理する」発想。</li>
+<li>$\boldsymbol{Z}_L = \boldsymbol{Z}_s$（同じインピーダンス）にしてしまうのは誤り。それだと虚部が残って効率が悪い。</li>
+<li>効率は 50%（電源側でも同量を消費）。最大電力 ≠ 最大効率。</li>
+<li>クラス1 B3（直流の最大電力供給）と完全に対応する公式。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>追加問題（弱点補強）</h2>
+
+<div class="q"><strong>追B6.</strong> $e(t) = 100\sqrt{2}\sin\omega t$、$i(t) = 5\sqrt{2}\sin(\omega t - \pi/3)$。瞬時電力 $p(t) = e(t)i(t)$ を $A - B\cos(2\omega t - \alpha)$ の形に整理せよ。直流項（平均値）と振動項の振幅を答えよ。</div>
+
+<div class="q"><strong>追B7.</strong> 力率角 $\phi = 0$、$\pi/3$、$\pi/2$ の各場合、$p(t) = EI[\cos\phi - \cos(2\omega t - \phi)]$ の概形を比較し、(a) 常に正か、(b) 平均値、(c) 負になる時間帯の有無、を述べよ。</div>
+
+<div class="q"><strong>追B8.</strong> 電源電圧 $E = 100\,\mathrm{V}$ を加える負荷の $\boldsymbol{Y} = 0.06 - j0.08\,\mathrm{S}$。$P_a = G|E|^2$、$P_r = -B|E|^2$ の公式を使って有効・無効電力を求めよ。負荷は誘導性か容量性か。</div>
+
+<div class="q"><strong>追B9.</strong> 次の各負荷について無効電力 $P_r$ の符号（＋＝遅れ／−＝進み）を判定せよ。(a) $\boldsymbol{Z} = 6 + j8$、(b) $\boldsymbol{Z} = 3 - j4$、(c) $\boldsymbol{Y} = 0.1 - j0.1$、(d) $\boldsymbol{Y} = 0.05 + j0.05$。</div>
+
+<h3>追B6：瞬時電力の時間関数</h3>
+<div class="sol">
+<h4>方針</h4>
+積和公式 $2\sin A \sin B = \cos(A-B) - \cos(A+B)$ を使う。一般式：
+$$p(t) = e(t)i(t) = |E||I|\cos\phi - |E||I|\cos(2\omega t - \phi)$$
+ここで $|E|, |I|$ は<strong>実効値</strong>、$\phi = $ 電圧の位相 $-$ 電流の位相。
+
+<h4>立式</h4>
+$|E| = 100$、$|I| = 5$、$\phi = 0 - (-\pi/3) = \pi/3$。
+
+<h4>計算</h4>
+$|E||I| = 500$<br>
+$|E||I|\cos\phi = 500 \cdot 1/2 = 250\,\mathrm{W}$（直流項＝平均値）<br>
+$|E||I|\cos(2\omega t - \pi/3) = 500\cos(2\omega t - \pi/3)$<br>
+$$\boxed{\,p(t) = 250 - 500\cos(2\omega t - \pi/3)\,[\mathrm{W}]\,}$$
+平均値 $\langle p \rangle = 250\,\mathrm{W}$ ＝ 有効電力。振動項の振幅 $500\,\mathrm{W}$ ＝ 皮相電力。
+
+<svg width="380" height="140" viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+  <line x1="10" y1="90" x2="370" y2="90" stroke="#888"/>
+  <line x1="20" y1="10" x2="20" y2="135" stroke="#888"/>
+  <line x1="10" y1="60" x2="370" y2="60" stroke="#888" stroke-dasharray="3,3"/>
+  <text x="0" y="64" font-size="9">P_a</text>
+  <text x="0" y="93" font-size="9">0</text>
+  <path d="M20,60 Q42,5 65,60 T110,60 T155,60 T200,60 T245,60 T290,60 T335,60 T380,60" fill="none" stroke="#c33" stroke-width="1.6"/>
+  <text x="340" y="20" font-size="10" fill="#c33">p(t)</text>
+  <text x="120" y="125" font-size="9">脈動成分は 2ω で振動</text>
+</svg>
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>瞬時電力は <strong>2倍周波数</strong> で脈動。直流分が平均電力 $= EI\cos\phi$。</li>
+<li>実効値で計算するときの式は $|E||I|\cos\phi - |E||I|\cos(2\omega t - \phi)$（係数に $1/2$ がない）。最大値で書くと $\frac{1}{2}|E_m||I_m|[\cos\phi - \cos(2\omega t - \phi)]$。</li>
+<li>振動項の振幅は皮相電力に等しい（$EI$）。</li>
+</ul>
+</div>
+
+<h3>追B7：力率角ごとの $p(t)$ の概形</h3>
+<div class="sol">
+<h4>方針</h4>
+一般式 $p(t) = EI[\cos\phi - \cos(2\omega t - \phi)]$。
+直流分 $EI\cos\phi$ と、振幅 $EI$ の振動。直流分と振動振幅の大小で「常に正」か「正負を取る」が決まる。
+
+<h4>計算</h4>
+$\phi = 0$（純抵抗）：$p = EI[1 - \cos 2\omega t] \geq 0$ ── 常に正、平均 $EI$、$p_\min = 0$、$p_\max = 2EI$。<br>
+$\phi = \pi/3$：$p = EI[0.5 - \cos(2\omega t - \pi/3)]$ ── 平均 $0.5 EI$、振幅 $EI$ なので<strong>負の時間帯あり</strong>（$p_\min = -0.5 EI$、$p_\max = 1.5 EI$）。<br>
+$\phi = \pi/2$（純リアクタンス）：$p = EI[0 - \cos(2\omega t - \pi/2)] = -EI\sin 2\omega t$ ── 平均 0、正負対称（電源 ↔ リアクタンスで往復するだけで消費なし）。
+
+<svg width="400" height="160" viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg">
+  <text x="20" y="14" font-size="10">φ=0</text>
+  <line x1="10" y1="45" x2="130" y2="45" stroke="#888"/>
+  <path d="M10,45 Q25,5 40,45 T70,45 T100,45 T130,45" fill="none" stroke="#c33" stroke-width="1.4"/>
+  <text x="20" y="60" font-size="9">常に正</text>
+  <text x="150" y="14" font-size="10">φ=π/3</text>
+  <line x1="140" y1="70" x2="260" y2="70" stroke="#888"/>
+  <line x1="140" y1="55" x2="260" y2="55" stroke="#888" stroke-dasharray="3,3"/>
+  <path d="M140,75 Q155,25 170,55 T200,75 T230,55 T260,75" fill="none" stroke="#c33" stroke-width="1.4"/>
+  <text x="150" y="100" font-size="9">負の領域あり</text>
+  <text x="280" y="14" font-size="10">φ=π/2</text>
+  <line x1="270" y1="100" x2="390" y2="100" stroke="#888"/>
+  <path d="M270,100 Q285,60 300,100 T330,100 T360,100 T390,100" fill="none" stroke="#c33" stroke-width="1.4"/>
+  <text x="280" y="135" font-size="9">平均 0、正負対称</text>
+</svg>
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>「負の電力」 ＝ 負荷から電源へエネルギーが戻る瞬間（リアクタンスに蓄えたエネルギーの放出）。</li>
+<li>$\phi = \pi/2$ で平均電力ゼロ — 純リアクタンスは消費しない（無効電力のみ）。</li>
+<li>$\phi$ が大きいほど振動振幅は変わらず、直流分だけが減る。</li>
+</ul>
+</div>
+
+<h3>追B8：アドミタンス経由の電力</h3>
+<div class="sol">
+<h4>方針</h4>
+電圧基準のときは $\boldsymbol{P}_c = |E|^2 \overline{\boldsymbol{Y}}$。実部・虚部を読むと：
+$$P_a = G|E|^2,\qquad P_r = -B|E|^2$$
+ここで $\boldsymbol{Y} = G + jB$。$B > 0$ で容量性（$P_r < 0$、進み）、$B < 0$ で誘導性（$P_r > 0$、遅れ）。
+
+<h4>計算</h4>
+$G = 0.06$、$B = -0.08$（誘導性）<br>
+$P_a = 0.06 \cdot 10000 = 600\,\mathrm{W}$<br>
+$P_r = -(-0.08) \cdot 10000 = 800\,\mathrm{Var}$（正 → 遅れ無効電力）<br>
+$\therefore$ 誘導性負荷
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>共役を取る場所に注意：$\boldsymbol{P}_c = \boldsymbol{E}\overline{\boldsymbol{I}}$、$\boldsymbol{I} = \boldsymbol{Y}\boldsymbol{E}$ なので $\overline{\boldsymbol{I}} = \overline{\boldsymbol{Y}}\boldsymbol{E}$（$\boldsymbol{E}$ は実数の場合）。$P_r = -B|E|^2$ の負号はここから来る。</li>
+<li>インピーダンス使用時は $\boldsymbol{P}_c = |I|^2 \boldsymbol{Z}$ → $P_a = R|I|^2$、$P_r = X|I|^2$（符号は $X$ のまま）。Y 経由のときだけ $B$ の符号が反転する点に注意。</li>
+<li>電源電圧固定の負荷では Y 経由、電源電流固定なら Z 経由が早い。</li>
+</ul>
+</div>
+
+<h3>追B9：無効電力の符号判定</h3>
+<div class="sol">
+<h4>方針</h4>
+$\boldsymbol{Z} = R + jX$ なら $P_r$ の符号は $X$ の符号（$X > 0$ → 遅れ＋）。
+$\boldsymbol{Y} = G + jB$ なら $P_r$ の符号は $B$ の<strong>逆</strong>（$B > 0$ → 進み−）。
+
+<h4>計算</h4>
+(a) $\boldsymbol{Z} = 6 + j8$：$X = +8 > 0$ → <strong>遅れ（＋）</strong>、誘導性<br>
+(b) $\boldsymbol{Z} = 3 - j4$：$X = -4 < 0$ → <strong>進み（−）</strong>、容量性<br>
+(c) $\boldsymbol{Y} = 0.1 - j0.1$：$B = -0.1 < 0$ → 符号反転して <strong>遅れ（＋）</strong>、誘導性<br>
+(d) $\boldsymbol{Y} = 0.05 + j0.05$：$B = +0.05 > 0$ → 符号反転して <strong>進み（−）</strong>、容量性
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>Z表示と Y表示で符号の流儀が逆になる。混乱したら一度<strong>電流の偏角</strong>を計算して、電圧（基準）より遅れているか進んでいるかで判定する。</li>
+<li>(c)(d) のような Y 表示で間違えやすい。「Y の虚部が正＝C」と暗記。$\boldsymbol{Y}_C = j\omega C$ から覚える。</li>
+<li>遅れ無効電力は「電源が負荷へ送る」、進み無効電力は「負荷が電源へ返す」イメージ（瞬時的に往復）。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>要点</h2>
+<ul>
+  <li>$P_0 = EI$、$P_a = EI\cos\phi$、$P_r = EI\sin\phi$、$P_0^2 = P_a^2 + P_r^2$</li>
+  <li>複素電力 $\boldsymbol{P} = \boldsymbol{V}\overline{\boldsymbol{I}} = P_a + jP_r$（$\mathrm{Im} > 0$ で遅れ、$< 0$ で進み）</li>
+  <li>計算便利式：$\boldsymbol{P} = |I|^2 \boldsymbol{Z} = |V|^2 \overline{\boldsymbol{Y}}$</li>
+  <li>力率改善：$Q_C = V^2 \omega C = P_r$（負荷の無効電力に合わせる）</li>
+  <li>並列負荷の合成：$P_a$ は単純加算、$P_r$ は符号付き加算</li>
+  <li>交流最大電力供給：共役整合 $\boldsymbol{Z}_L = \overline{\boldsymbol{Z}_s}$、$P_{a,\max} = E^2/(4\,\mathrm{Re}(\boldsymbol{Z}_s))$</li>
+</ul>
+
+</body>
+</html>

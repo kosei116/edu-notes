@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 中間 模試</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:15px;line-height:2;max-width:860px;margin:1.5em auto;padding:0 1.2em 4em;color:#222;background:#fff;}
+h1{font-size:1.5em;border-bottom:2px solid #1565c0;padding-bottom:.3em;margin-bottom:.8em;color:#0d47a1;}
+h2{font-size:1.2em;margin-top:2em;border-bottom:1px solid #1565c0;padding-bottom:.2em;color:#1565c0;}
+h3{font-size:1.02em;margin-top:1.6em;color:#1565c0;font-weight:600;border-left:3px solid #1565c0;padding-left:.5em;}
+p,div{margin:0;}
+.note{font-size:.9em;color:#555;margin:.8em 0;padding:.5em .7em;background:#fff8e1;border-left:3px solid #f9a825;}
+.theme{margin:.6em 0 1.8em;}
+.passage{line-height:2.1;margin:.5em 0;}
+.pool{position:sticky;top:0;z-index:100;background:#e3f2fd;border:1.5px solid #1565c0;padding:.5em .8em;margin:1em 0;border-radius:4px;}
+.pool .label{font-size:.8em;color:#0d47a1;margin-bottom:.3em;font-weight:600;}
+.chips{display:flex;flex-wrap:wrap;gap:3px;}
+.chip{display:inline-block;background:#fff;border:1px solid #1565c0;padding:1px 8px;font-size:13px;cursor:grab;user-select:none;color:#0d47a1;border-radius:3px;}
+.chip:hover{background:#bbdefb;}
+.chip:active{cursor:grabbing;}
+.chip.dragging{opacity:.4;}
+.blank{display:inline-block;min-width:5em;padding:0 6px;margin:0 1px;border-bottom:2px solid #1565c0;text-align:center;cursor:pointer;min-height:1.5em;vertical-align:baseline;font-size:14px;color:#0d47a1;background:#f5f9ff;}
+.blank.over{background:#bbdefb;}
+.blank.filled{background:#e3f2fd;font-weight:600;}
+.blank.ok{background:#c8e6c9;border-bottom-color:#2e7d32;color:#1b5e20;}
+.blank.ng{background:#ffcdd2;border-bottom-color:#c62828;color:#b71c1c;}
+.feedback{margin-top:.5em;font-size:.85em;display:none;padding:.4em .6em;border-left:3px solid #888;background:#f5f5f5;}
+.feedback.show{display:block;}
+.feedback.ok{border-left-color:#2e7d32;background:#e8f5e9;color:#1b5e20;}
+.feedback.ng{border-left-color:#c62828;background:#ffebee;color:#b71c1c;}
+.btn{display:inline-block;background:#1565c0;color:#fff;border:none;padding:.45em 1.1em;font-size:.9em;cursor:pointer;margin:.3em .2em 0 0;border-radius:3px;font-weight:600;}
+.btn:hover{background:#0d47a1;}
+.btn.reset{background:#757575;}
+.btn.reset:hover{background:#424242;}
+.btn.show{background:#2e7d32;}
+.btn.show:hover{background:#1b5e20;}
+.score{font-size:1.2em;font-weight:700;margin:.8em 0;display:none;padding:.6em .9em;border:1.5px solid #fb8c00;background:#fff3e0;color:#c62828;border-radius:4px;}
+.score.show{display:block;}
+textarea{width:100%;min-height:90px;font-family:inherit;font-size:14px;padding:.5em;border:1px solid #90caf9;box-sizing:border-box;border-radius:3px;}
+textarea:focus{outline:none;border-color:#1565c0;}
+.answer{display:none;border:1px solid #fdd835;border-left:4px solid #f9a825;padding:.6em 1em;margin-top:.4em;background:#fffde7;border-radius:3px;}
+.answer.show{display:block;}
+.answer h4{margin:0 0 .3em;font-size:.95em;font-weight:600;color:#e65100;}
+.draw-area{width:100%;min-height:140px;border:1.5px dashed #90caf9;background:#f5f9ff;display:flex;align-items:center;justify-content:center;color:#666;font-size:.85em;margin:.4em 0;border-radius:3px;}
+figure{margin:.5em 0;text-align:center;}
+figure svg{display:block;margin:.3em auto;border:1px solid #ccc;background:#fff;}
+.timer{position:fixed;top:10px;right:10px;background:#1565c0;color:#fff;padding:7px 13px;font-family:monospace;font-size:13px;cursor:pointer;border-radius:4px;font-weight:600;box-shadow:0 2px 5px rgba(0,0,0,.15);}
+ul{margin:.3em 0;padding-left:1.4em;}
+</style>
+</head>
+<body>
+
+<div class="timer" id="timer" onclick="toggleTimer()">00:00（クリックで開始）</div>
+
+<h1>生理学 中間 模試</h1>
+
+<p class="note">配点：穴埋め 40点／図示 20点／記述 40点＝<b>100点</b>。目安 50 分。<br>
+穴埋め：上のプールから語句をドラッグして空欄に入れる。空欄をクリックでクリア。終わったら「答え合わせ」。<br>
+図示・記述：紙／欄に書く → 「解答例」で照合。</p>
+
+<h2>大問 1　穴埋め</h2>
+
+<div class="pool">
+<div class="label">語句プール（同じ語を複数の空欄に使ってよい／余り語あり）</div>
+<div class="chips">
+<span class="chip" draggable="true">散逸構造</span><span class="chip" draggable="true">平衡</span><span class="chip" draggable="true">DNA</span><span class="chip" draggable="true">RNA</span><span class="chip" draggable="true">タンパク質</span><span class="chip" draggable="true">アミノ酸</span><span class="chip" draggable="true">RNAポリメラーゼ</span><span class="chip" draggable="true">リボソーム</span><span class="chip" draggable="true">セントラルドグマ</span><span class="chip" draggable="true">複製</span><span class="chip" draggable="true">転写</span><span class="chip" draggable="true">翻訳</span>
+<span class="chip" draggable="true">イオン</span><span class="chip" draggable="true">K⁺</span><span class="chip" draggable="true">Na⁺</span><span class="chip" draggable="true">Cl⁻</span><span class="chip" draggable="true">Ca²⁺</span><span class="chip" draggable="true">Mg²⁺</span><span class="chip" draggable="true">Zn²⁺</span><span class="chip" draggable="true">H⁺</span>
+<span class="chip" draggable="true">ATP</span><span class="chip" draggable="true">ADP</span><span class="chip" draggable="true">GTP</span><span class="chip" draggable="true">NADH</span><span class="chip" draggable="true">FADH₂</span><span class="chip" draggable="true">グルコース</span><span class="chip" draggable="true">ピルビン酸</span><span class="chip" draggable="true">アセチルCoA</span>
+<span class="chip" draggable="true">浸透</span><span class="chip" draggable="true">受動</span><span class="chip" draggable="true">能動</span><span class="chip" draggable="true">チャネル</span><span class="chip" draggable="true">トランスポーター</span><span class="chip" draggable="true">アクアポリン</span><span class="chip" draggable="true">ポンプ</span>
+<span class="chip" draggable="true">クリステ</span><span class="chip" draggable="true">マトリックス</span><span class="chip" draggable="true">膜間腔</span><span class="chip" draggable="true">リン酸化</span><span class="chip" draggable="true">小胞体</span><span class="chip" draggable="true">ゴルジ体</span><span class="chip" draggable="true">リソソーム</span>
+<span class="chip" draggable="true">アクチン</span><span class="chip" draggable="true">微小管</span><span class="chip" draggable="true">中間径</span><span class="chip" draggable="true">中心体</span><span class="chip" draggable="true">トロポニン</span><span class="chip" draggable="true">トロポミオシン</span><span class="chip" draggable="true">スペクトリン</span><span class="chip" draggable="true">ケラチン</span><span class="chip" draggable="true">トレッドミル</span><span class="chip" draggable="true">動的不安定性</span>
+<span class="chip" draggable="true">ミオシン</span><span class="chip" draggable="true">キネシン</span><span class="chip" draggable="true">ダイニン</span>
+<span class="chip" draggable="true">構造変化</span><span class="chip" draggable="true">内分泌</span><span class="chip" draggable="true">パラクリン</span><span class="chip" draggable="true">神経</span><span class="chip" draggable="true">接触</span>
+<span class="chip" draggable="true">細胞内受容体</span><span class="chip" draggable="true">GPCR</span><span class="chip" draggable="true">酵素共役型</span><span class="chip" draggable="true">NMDA</span><span class="chip" draggable="true">AMPA</span><span class="chip" draggable="true">カイニン酸</span><span class="chip" draggable="true">ニコチン性ACh</span><span class="chip" draggable="true">グリシン受容体</span>
+<span class="chip" draggable="true">グルタミン酸</span><span class="chip" draggable="true">アセチルコリン</span><span class="chip" draggable="true">GABA</span><span class="chip" draggable="true">ドーパミン</span><span class="chip" draggable="true">セロトニン</span>
+<span class="chip" draggable="true">cAMP</span><span class="chip" draggable="true">DAG</span><span class="chip" draggable="true">IP₃</span><span class="chip" draggable="true">アデニル酸シクラーゼ</span><span class="chip" draggable="true">ホスホリパーゼC</span>
+<span class="chip" draggable="true">コンデンサ</span><span class="chip" draggable="true">抵抗</span><span class="chip" draggable="true">電池</span><span class="chip" draggable="true">Nernst</span><span class="chip" draggable="true">GHK</span>
+<span class="chip" draggable="true">脱分極</span><span class="chip" draggable="true">過分極</span><span class="chip" draggable="true">再分極</span><span class="chip" draggable="true">閾値</span><span class="chip" draggable="true">一方向</span><span class="chip" draggable="true">双方向</span><span class="chip" draggable="true">全か無か</span><span class="chip" draggable="true">不応期</span><span class="chip" draggable="true">赤血球</span><span class="chip" draggable="true">有毛細胞</span><span class="chip" draggable="true">視細胞</span>
+<span class="chip" draggable="true">エキソサイトーシス</span><span class="chip" draggable="true">エンドサイトーシス</span><span class="chip" draggable="true">化学</span><span class="chip" draggable="true">電気</span><span class="chip" draggable="true">てんかん</span><span class="chip" draggable="true">可塑性</span><span class="chip" draggable="true">LTP</span><span class="chip" draggable="true">LTD</span><span class="chip" draggable="true">スパイン</span>
+<span class="chip" draggable="true">海馬</span><span class="chip" draggable="true">大脳皮質</span><span class="chip" draggable="true">小脳</span><span class="chip" draggable="true">大脳基底核</span><span class="chip" draggable="true">視床</span><span class="chip" draggable="true">扁桃体</span>
+<span class="chip" draggable="true">2</span><span class="chip" draggable="true">5</span><span class="chip" draggable="true">10</span><span class="chip" draggable="true">20</span><span class="chip" draggable="true">25</span><span class="chip" draggable="true">30</span><span class="chip" draggable="true">37</span><span class="chip" draggable="true">100</span><span class="chip" draggable="true">200</span><span class="chip" draggable="true">800</span><span class="chip" draggable="true">-65</span><span class="chip" draggable="true">-83</span><span class="chip" draggable="true">+40</span><span class="chip" draggable="true">+65</span>
+</div>
+</div>
+
+<!-- テーマ1 -->
+<div class="theme">
+<h3>テーマ 1　細胞という単位（Season 1）</h3>
+<p class="passage">細胞はすべての生物の基本単位であり、ヒトでは約 37 兆個の細胞があり約 <span class="blank" data-a="200"></span> 種類以上に分化しているとされる。生命の本質は「エネルギーの流れの中で形成・維持される秩序構造」であり、これを <span class="blank" data-a="散逸構造"></span> と呼ぶ。エネルギーの流入が止まれば、生命はエントロピーが最大になる <span class="blank" data-a="平衡"></span> 状態へと崩壊する。シュレディンガーは「生命は <span class="blank" data-a="平衡"></span> 状態になることを免れている」と表現した。生物は機械と違って、構造を保つために常にエネルギーを必要とし、また発熱は致命的（タンパク質が変性する）なので、燃焼ではなく小さな反応に小分けして省エネにエネルギーを取り出す。これが生命の「システムデザイン」の特徴である。</p>
+<p class="passage">遺伝情報は核内の二重らせん構造をもつ <span class="blank" data-a="DNA"></span> に保存されている。A は T と、G は C と相補的な対を作る。発現は次の一方向の流れに従う：DNA → <span class="blank" data-a="RNA"></span> → タンパク質（セントラルドグマ）。DNA から RNA への過程を「転写」といい、これを触媒する酵素は <span class="blank" data-a="RNAポリメラーゼ"></span> である。RNA からタンパク質への過程を「翻訳」といい、これは <span class="blank" data-a="リボソーム"></span> 上で、コドン（塩基3つ）が指定する <span class="blank" data-a="アミノ酸"></span> を tRNA が運んで連結することで行われる。タンパク質の機能はその折りたたまれた立体構造で決まり、構造変化によって働く。</p>
+<p class="passage">細胞は脂質二重膜（厚さ約 <span class="blank" data-a="5"></span> nm）に囲まれており、非極性の小分子（O₂、CO₂、ステロイドホルモンなど）は膜を通過できるが、電荷をもつ <span class="blank" data-a="イオン"></span> は通れない。そのため、膜を貫通する膜タンパクが「物質輸送・構造安定化・シグナル伝達」の3つの役割を担っている。</p>
+<div class="feedback" data-q="1"></div>
+</div>
+
+<!-- テーマ2 -->
+<div class="theme">
+<h3>テーマ 2　エネルギーと膜輸送（Season 2）</h3>
+<p class="passage">細胞内外でのイオン濃度には大きな差がある。一般に、細胞外には <span class="blank" data-a="Na⁺"></span>、Cl⁻、Ca²⁺ が多く、細胞内には <span class="blank" data-a="K⁺"></span> が多い。Mg²⁺ は内外でほぼ同じ濃度。Ca²⁺ は細胞内で特に低く保たれており、必要なときに小胞体から放出される。</p>
+<p class="passage">膜を横切る輸送は3種類に分けられる。水だけが移動するのが <span class="blank" data-a="浸透"></span> で、アクアポリンを通る（イオンは通さない）。物質が電気化学的勾配に従って動くのが受動輸送で、物質は <span class="blank" data-a="トランスポーター"></span> を、イオンは <span class="blank" data-a="チャネル"></span> を通る。これらはエネルギーを必要としない。一方、勾配に逆らって運ぶのが <span class="blank" data-a="能動"></span> 輸送で、ATP を消費するポンプによって行われる。</p>
+<p class="passage">エネルギーの主な担い手は2タイプある。<span class="blank" data-a="ATP"></span> や GTP のようなリン酸結合のエネルギーを貯蔵するタイプと、<span class="blank" data-a="NADH"></span>、FADH₂、NADPH のような電子・水素を運ぶタイプ。ATP は ADP に分解されるときに 11〜13 kJ/mol のエネルギーを放出する。</p>
+<p class="passage">ATP は主にミトコンドリアで作られる。ミトコンドリアは外膜と内膜からなる二重膜構造を持ち、内膜の折りたたまれたひだ状の構造を <span class="blank" data-a="クリステ"></span> と呼ぶ。ここに電子伝達系と ATP 合成酵素が並ぶ。電子伝達系では、NADH が運んできた電子がユビキノンやシトクロム c を経由して最終的に O₂ に渡され、その過程で H⁺ が外膜と内膜の間（<span class="blank" data-a="膜間腔"></span>）へ汲み上げられる。こうしてできた H⁺ の電気化学的勾配が、ATP 合成酵素を回転させ、ADP を <span class="blank" data-a="リン酸化"></span> して ATP を作る。</p>
+<p class="passage">グルコース 1 分子からは、解糖系だけでは ATP は 2 個しか取れないが、クエン酸回路と電子伝達系まで進むと合計で約 <span class="blank" data-a="30"></span> 個の ATP が得られる。</p>
+<div class="feedback" data-q="2"></div>
+</div>
+
+<!-- テーマ3 -->
+<div class="theme">
+<h3>テーマ 3　動く細胞（Season 3）</h3>
+<p class="passage">細胞の機械的な動きは「細胞骨格（レール）＋モータータンパク」の組み合わせで生まれる。動物の個体運動も、基本構造はこの分子レベルの装置にある。</p>
+<p class="passage">細胞骨格には3種類ある。細い柔軟な繊維である <span class="blank" data-a="アクチン"></span> フィラメント（直径 7〜9 nm）は ATP を使い、「+端で伸長／−端で縮小」する <span class="blank" data-a="トレッドミル"></span> 現象を示す。最も太い <span class="blank" data-a="微小管"></span>（直径 25 nm）はチューブリンの二量体から成る中空の管で、GTP を使って両端で重合・脱重合を繰り返す動的不安定性をもち、細胞内の <span class="blank" data-a="中心体"></span> から伸長する。3つ目の <span class="blank" data-a="中間径"></span> フィラメント（直径 10 nm）はロープ状で運動はせず、引張に強い構造支持を担う。</p>
+<p class="passage">モータータンパクはレールごとに役割分担している。アクチン上を動くのは <span class="blank" data-a="ミオシン"></span> で、II 型は筋収縮を担い、V 型は小胞輸送（−端から +端へ、約 1 µm/秒）に使われる。微小管上では、<span class="blank" data-a="キネシン"></span> が +端の方向へ（1 ATP で 16 nm 進む）、<span class="blank" data-a="ダイニン"></span> が −端の方向へ移動する。3 つともすべて ATP を使う。繊毛・鞭毛の屈曲運動も、9+2 構造の微小管をダイニンが滑らせることで起こる。</p>
+<p class="passage">筋収縮はアクチンとミオシンが「滑り合う」ことで起こり、フィラメント自体は縮まない（滑り説）。クロスブリッジサイクル：① ミオシン頭部がアクチンに強結合 → ② ATP が結合してアクチンから離れる → ③ ATP→ADP+Pi の加水分解でミオシン頭部が起き上がる → ④ ADP 放出で首振り運動が起こり、力が発生。サイクルの引き金は <span class="blank" data-a="Ca²⁺"></span> で、これがアクチンに巻きついている <span class="blank" data-a="トロポニン"></span> 複合体に結合 → トロポミオシンがずれ → ミオシン結合部位が露出して、収縮が始まる。</p>
+<div class="feedback" data-q="3"></div>
+</div>
+
+<!-- テーマ4 -->
+<div class="theme">
+<h3>テーマ 4　細胞内シグナル（Season 4）</h3>
+<p class="passage">細胞は「外シグナル分子 → 受容体 → 細胞内シグナル → 応答」という共通フレームで情報を処理する。情報伝達の本質は、受容体や酵素などのタンパク質の <span class="blank" data-a="構造変化"></span> である。</p>
+<p class="passage">シグナルの届く範囲によって4種類に分けられる：血流を介して全身に届く <span class="blank" data-a="内分泌"></span> 型（例：膵臓ホルモン）、近隣の細胞のみに局所的に作用する <span class="blank" data-a="パラクリン"></span> 型、シナプスを介して特定の細胞に届く <span class="blank" data-a="神経"></span> 型、隣の細胞と膜どうしが接触して伝える接触型（Notch-Delta シグナルなど）。</p>
+<p class="passage">シグナル分子は親水性／疎水性によって受容体の場所が違う。疎水性のシグナル分子（ステロイドホルモンや脂溶性ビタミンなど）は脂質二重膜を直接通過し、細胞内に存在する <span class="blank" data-a="細胞内受容体"></span> に結合する。複合体は核へ移行し DNA に結合して転写を調節する。この DNA 結合領域は <span class="blank" data-a="Zn²⁺"></span> イオンを配位したジンクフィンガー構造を持つ。応答は遺伝子発現を伴うので遅いが、長期的な変化をもたらす。</p>
+<p class="passage">一方、親水性のシグナル分子は膜を通れないので、細胞表面の膜受容体に結合する。膜表面受容体は応答速度によって 3 種類に分かれる：秒〜分で応答する <span class="blank" data-a="GPCR"></span>（7 回膜貫通、ヒトで約 800 種、薬の標的の 30% を占める）、最速で応答するイオンチャネル型（ミリ秒オーダー）、分〜時間で応答する <span class="blank" data-a="酵素共役型"></span>（受容体チロシンキナーゼ RTK など）。</p>
+<p class="passage">GPCR にリガンドが結合すると、構造変化を介して G タンパク質（α・β・γ の 3 量体）が結合する。α サブユニットは結合する分子が GDP から <span class="blank" data-a="GTP"></span> に切り替わることで活性化する。経路は主に 3 種：Gs はアデニル酸シクラーゼを活性化して <span class="blank" data-a="cAMP"></span> を増やし、PKA を活性化する。Gi は逆に cAMP を減らす。Gq はホスホリパーゼ C を活性化し、<span class="blank" data-a="DAG"></span> と IP₃ を作る。このうち IP₃ は小胞体の Ca²⁺ チャネルを開いて <span class="blank" data-a="Ca²⁺"></span> を細胞質に放出させる。この Ca²⁺ は Season 3 の筋収縮トリガーや Season 6 の LTP でも主役になる「共通言語」である。</p>
+<div class="feedback" data-q="4"></div>
+</div>
+
+<!-- テーマ5 -->
+<div class="theme">
+<h3>テーマ 5　電位の旅（Season 5）</h3>
+<p class="passage">神経細胞は、刺激に応じて膜電位を変化させ活動電位を発生・伝達できる「興奮性細胞」である。同じ性質を持つのは骨格筋細胞、内耳の有毛細胞、視細胞など。一方、<span class="blank" data-a="赤血球"></span> は興奮性細胞ではない。ニューロンの構造は、入力を受ける樹状突起、信号を統合する細胞体、出力を運ぶ軸索からなり、軸索はミエリン鞘で覆われて伝導速度が速められている。</p>
+<p class="passage">神経細胞膜は電気回路として捉えると非常に分かりやすい。脂質二重膜は電荷を貯めるので <span class="blank" data-a="コンデンサ"></span> として、イオンチャネルはイオン（電流）を流すので <span class="blank" data-a="抵抗"></span> として、そしてイオンの濃度勾配は起電力＝<span class="blank" data-a="電池"></span> として働く。これら 3 要素を並列に繋いだ等価回路では、電流注入時の受動応答が V(t)=V_max(1−e^(−t/RC)) という RC 回路の充電そのものになる。これはキルヒホッフの第二法則と微分方程式から導出される。</p>
+<p class="passage">静止状態の神経細胞では K⁺ 漏洩チャネルだけが開いており、K⁺ の濃度勾配（外向き）と電位勾配（内向き）が釣り合う電位が静止膜電位として実現する。K⁺ 単独で <span class="blank" data-a="Nernst"></span> 式 V = 62·log(C_o/C_i) を使って計算すると約 −83 mV、実際の測定値は約 <span class="blank" data-a="-65"></span> mV（Na⁺ も少し漏れるため Nernst 値より少し正側）。膜電位が静止より正方向へ動くことを <span class="blank" data-a="脱分極"></span>、さらに負方向へ動くことを過分極、ピーク後に元に戻ることを再分極と呼ぶ。</p>
+<p class="passage">刺激が一定の境界（<span class="blank" data-a="閾値"></span>）を超えると、電位依存性 <span class="blank" data-a="Na⁺"></span> チャネルが急激に開いて流入し、膜電位が +40 mV まで上昇する（活動電位の発生）。これは正のフィードバックで一気に進む。続いて、不活性化した Na⁺ チャネルが閉じ、遅れて電位依存性 <span class="blank" data-a="K⁺"></span> チャネルが開いて K⁺ が外へ流出することで再分極が起こる。「Na 先・K 後」が合言葉。Na⁺ チャネルはしばらく開けない不応期があるため、活動電位は <span class="blank" data-a="一方向"></span> に伝わる。また、その大きさは刺激強度に依らず一定（全か無かの法則）で、軸索上を減衰せず伝導する。</p>
+<div class="feedback" data-q="5"></div>
+</div>
+
+<!-- テーマ6 -->
+<div class="theme">
+<h3>テーマ 6　シナプス伝達と記憶（Season 6）</h3>
+<p class="passage">軸索上を伝わってきた活動電位が軸索終末に到達すると、まず電位依存性 <span class="blank" data-a="Ca²⁺"></span> チャネルが開いて細胞内に流入する。これが引き金となって、神経伝達物質を含んだシナプス小胞が膜と融合し、内部の伝達物質がシナプス間隙（幅約 200〜300 nm）に放出される。この小胞と膜の融合のメカニズムを <span class="blank" data-a="エキソサイトーシス"></span> と呼び、Rab タンパクと SNARE タンパクが関与する。</p>
+<p class="passage">放出された伝達物質は間隙を渡って、シナプス後膜のリガンド依存イオンチャネル型受容体に結合する。受容体が開口すると特定のイオンが流れ込み、膜電位が変化する。つまりシナプスは「電気信号 → <span class="blank" data-a="化学"></span> 信号 → 電気信号」と変換する装置であり、入出力を分離して「強さ」を変えられる接合構造である。シナプス後膜には受容体と結合タンパクが集まる「シナプス後肥厚（PSD）」があり、受容体を高密度に集積させる。</p>
+<p class="passage">伝達は興奮性と抑制性の2種類に大別される。興奮性シナプスでは、伝達物質が <span class="blank" data-a="グルタミン酸"></span> の場合は AMPA・カイニン酸・<span class="blank" data-a="NMDA"></span> 受容体に結合し、Na⁺（NMDA では Ca²⁺ も）が流入して脱分極する。アセチルコリンの場合は神経筋接合部のニコチン性 ACh 受容体（5 サブユニット）に結合し陽イオンを通す。抑制性シナプスでは、伝達物質が <span class="blank" data-a="GABA"></span> の場合は GABA_A 受容体（<span class="blank" data-a="Cl⁻"></span> チャネル型）または GABA_B 受容体（GPCR 型）に結合する。グリシンの場合はグリシン受容体に結合し、いずれも Cl⁻ が流入して過分極する。GABA_A 受容体の異常は <span class="blank" data-a="てんかん"></span>・自閉症と関連することが知られている。</p>
+<p class="passage">1 つのニューロンには数百〜数千のシナプスがあり、その入力電流を時間的・空間的に「足し算」（加算）して、膜電位が閾値を超えれば活動電位を発する。シナプスの伝達効率は経験によって長期間変化する性質を持っており、これを「シナプス <span class="blank" data-a="可塑性"></span>」と呼ぶ。よく使われたシナプスでは伝達効率が長期間（1 時間以上）増強される。この現象を長期増強（LTP）と呼び、シナプス後膜の <span class="blank" data-a="AMPA"></span> 受容体が増加し、樹状突起の <span class="blank" data-a="スパイン"></span> が拡大することで伝達が強くなる。LTP は陳述的記憶を担う <span class="blank" data-a="海馬"></span> でよく観察され、長期記憶は最終的に大脳皮質に蓄えられる。一方、小脳では伝達効率の長期抑圧（LTD）が起こり、手続き記憶の基盤となる。神経細胞間の結合強度がこのように変わることが、記憶・学習の分子的な基盤と考えられている。</p>
+<div class="feedback" data-q="6"></div>
+</div>
+
+<button class="btn" onclick="grade()">答え合わせ</button>
+<button class="btn reset" onclick="resetAll()">リセット</button>
+<div class="score" id="score"></div>
+
+<h2>大問 2　図示</h2>
+<p class="note">配点 20 点。シナプスの構造を模式図で描きなさい。要素：① 軸索終末　② シナプス小胞　③ シナプス間隙　④ 神経伝達物質　⑤ 神経伝達物質受容体　⑥ シナプス後膜。図の脇にシナプス伝達の4ステップを矢印で書くこと。</p>
+<div class="draw-area">紙に描いてから下のボタンで照合</div>
+<button class="btn show" onclick="toggle('ans-q2')">解答例</button>
+<div class="answer" id="ans-q2">
+<h4>解答例</h4>
+<figure>
+<svg width="280" height="160" viewBox="0 0 280 160">
+<path d="M44,12 Q140,8 240,12 L240,52 Q140,60 44,52 Z" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="90" y="28" font-size="11">① 軸索終末</text>
+<circle cx="100" cy="42" r="6" fill="none" stroke="#000"/><circle cx="140" cy="46" r="6" fill="none" stroke="#000"/><circle cx="180" cy="42" r="6" fill="none" stroke="#000"/>
+<text x="190" y="42" font-size="10">② 小胞</text>
+<text x="2" y="76" font-size="10">③ 間隙</text>
+<line x1="44" y1="70" x2="240" y2="70" stroke="#999" stroke-dasharray="3,3"/>
+<circle cx="138" cy="60" r="3" fill="#000"/><circle cx="146" cy="64" r="3" fill="#000"/><circle cx="130" cy="64" r="3" fill="#000"/>
+<text x="156" y="62" font-size="10">④ 伝達物質</text>
+<rect x="44" y="78" width="196" height="16" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M130,78 L126,94 M154,78 L158,94" stroke="#000" stroke-width="2.5" fill="none"/>
+<text x="164" y="89" font-size="10">⑤ 受容体</text>
+<text x="46" y="108" font-size="10">⑥ シナプス後膜</text>
+<text x="6" y="132" font-size="10">4ステップ：① Ca²⁺ch開 → ② 伝達物質放出 → ③ 受容体結合 → ④ イオン流入</text>
+</svg>
+</figure>
+<ul>
+<li>6 要素すべてラベル付きで描けたか</li>
+<li>軸索終末（上）と後膜（下）の位置関係が正しいか</li>
+<li>4 ステップを矢印で順序立てて書いたか</li>
+<li>「電気→化学→電気」変換であることを言及したか</li>
+</ul>
+</div>
+
+<h2>大問 3　記述</h2>
+<p class="note">配点 12 点 × 3 問 = 40 点（部分点あり）</p>
+
+<div class="theme">
+<p><b>記述 1.</b>「散逸構造」とは何か、生命との関係を踏まえて 40 字以内で説明しなさい。</p>
+<textarea id="r1"></textarea>
+<button class="btn show" onclick="toggle('ans-r1')">解答例</button>
+<div class="answer" id="ans-r1">
+<h4>解答例</h4>
+<p>「エネルギーの流れの中で形成・維持される秩序構造のこと。生命はこの流れが続く限り平衡（崩壊）を免れる。」（39 字）</p>
+<p>キーワード：エネルギーの流れ／秩序／平衡を免れる／生命との関連</p>
+</div>
+</div>
+
+<div class="theme">
+<p><b>記述 2.</b> 筋収縮のクロスブリッジサイクル（ミオシン頭部の動き）を 4 段階で順序立てて説明しなさい。また、サイクル開始の引き金についても触れること。</p>
+<textarea id="r2" style="min-height:120px"></textarea>
+<button class="btn show" onclick="toggle('ans-r2')">解答例</button>
+<div class="answer" id="ans-r2">
+<h4>解答例</h4>
+<p>① ミオシン頭部がアクチンに強結合（ヌクレオチド無）。② ATP が結合してアクチンから離れる。③ ATP→ADP+Pi の加水分解でミオシン頭部が起き上がり、アクチンの次の部位に弱く結合する。④ ADP が放出されると首振り運動が起こり力が発生する。サイクルの引き金は Ca²⁺ で、これがトロポニンに結合 → トロポミオシンがずれ → アクチン上のミオシン結合部位が露出し、サイクルが開始される。</p>
+<p>キーワード：強結合／ATP結合で離れる／加水分解で頭部起き上がる／ADP放出で力発生／Ca²⁺→トロポニン→結合部位露出</p>
+</div>
+</div>
+
+<div class="theme">
+<p><b>記述 3.</b> LTP（長期増強）とは何か。それが「記憶・学習の基盤」と考えられる理由と、関与する受容体・シナプスの変化を含めて 100 字程度で説明しなさい。</p>
+<textarea id="r3" style="min-height:130px"></textarea>
+<button class="btn show" onclick="toggle('ans-r3')">解答例</button>
+<div class="answer" id="ans-r3">
+<h4>解答例</h4>
+<p>「LTP はシナプス伝達効率が長期間（1 時間以上）増強される現象。シナプス後膜の AMPA 受容体が増加し、樹状突起のスパインが拡大する。神経細胞間の結合強度が経験で変化する『シナプス可塑性』が記憶・学習の基盤と考えられている。」（約 105 字）</p>
+<p>キーワード：長期間／伝達効率の増強／AMPA受容体増加／スパイン拡大／結合強度の変化／シナプス可塑性／記憶・学習の基盤</p>
+</div>
+</div>
+
+<p class="note" style="margin-top:2em">合計 100 点満点。80 点以上なら本番でも合格圏。間違えた所は Season HTML で復習。</p>
+
+<script>
+let dragText=null;
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('dragstart',e=>{dragText=c.textContent;e.dataTransfer.setData('text/plain',c.textContent);e.dataTransfer.effectAllowed='copy';c.classList.add('dragging');});
+  c.addEventListener('dragend',e=>c.classList.remove('dragging'));
+  // ダブルクリック：一番上の空き空欄に自動投入
+  c.addEventListener('dblclick',e=>{
+    const empty=Array.from(document.querySelectorAll('.blank')).find(b=>!b.textContent.trim());
+    if(empty){
+      empty.textContent=c.textContent;
+      empty.classList.add('filled');
+      empty.classList.remove('ok','ng');
+      empty.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
+});
+document.querySelectorAll('.blank').forEach(b=>{
+  b.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';b.classList.add('over');});
+  b.addEventListener('dragleave',e=>b.classList.remove('over'));
+  b.addEventListener('drop',e=>{
+    e.preventDefault();b.classList.remove('over');
+    const t=e.dataTransfer.getData('text/plain')||dragText;
+    if(t){b.textContent=t;b.classList.add('filled');b.classList.remove('ok','ng');}
+  });
+  b.addEventListener('click',e=>{if(b.textContent){b.textContent='';b.classList.remove('filled','ok','ng');}});
+});
+
+let timerInt=null,sec=0,running=false;
+function fmt(s){const m=String(Math.floor(s/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');return m+':'+x;}
+function toggleTimer(){
+  if(running){clearInterval(timerInt);running=false;document.getElementById('timer').textContent=fmt(sec)+'（停止中）';}
+  else{running=true;timerInt=setInterval(()=>{sec++;document.getElementById('timer').textContent=fmt(sec)+'（クリックで停止）';},1000);}
+}
+
+function grade(){
+  const blanks=document.querySelectorAll('.blank');
+  let correct=0,total=blanks.length;
+  const byQ={};
+  blanks.forEach(b=>{
+    const fb=b.closest('.theme').querySelector('.feedback');
+    const q=fb?fb.dataset.q:'';
+    if(!byQ[q])byQ[q]={ok:0,total:0,details:[]};
+    byQ[q].total++;
+    const a=b.textContent.trim();
+    if(a===b.dataset.a){b.classList.add('ok');b.classList.remove('ng');correct++;byQ[q].ok++;byQ[q].details.push('✓ '+b.dataset.a);}
+    else{b.classList.add('ng');b.classList.remove('ok');byQ[q].details.push('✗「'+(a||'未回答')+'」/正解：'+b.dataset.a);}
+  });
+  document.querySelectorAll('.feedback').forEach(fb=>{
+    const q=fb.dataset.q;
+    if(byQ[q]){
+      const allOk=byQ[q].ok===byQ[q].total;
+      fb.className='feedback show '+(allOk?'ok':'ng');
+      fb.innerHTML='テーマ'+q+'：'+byQ[q].ok+'/'+byQ[q].total+'<br>'+byQ[q].details.join(' ／ ');
+    }
+  });
+  const pts=Math.round((correct/total)*40);
+  const sc=document.getElementById('score');
+  sc.className='score show';
+  sc.textContent='穴埋め：'+correct+'/'+total+' 正解（'+Math.round(correct/total*100)+'%）→ '+pts+'/40 点';
+  window.scrollTo({top:sc.offsetTop-60,behavior:'smooth'});
+}
+function resetAll(){
+  document.querySelectorAll('.blank').forEach(b=>{b.textContent='';b.classList.remove('filled','ok','ng');});
+  document.querySelectorAll('.feedback').forEach(f=>{f.className='feedback';f.innerHTML='';});
+  document.getElementById('score').className='score';
+}
+function toggle(id){document.getElementById(id).classList.toggle('show');}
+</script>
+
+</body>
+</html>

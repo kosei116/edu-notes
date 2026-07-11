@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>回路理論A 確認試験3 直前演習 — 12問</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.75;max-width:780px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.55em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.2em;margin-top:2.5em;color:#fff;background:#1565c0;padding:.4em .7em;border-radius:4px;}
+h3{font-size:1em;margin-top:1.3em;color:#1565c0;}
+ol,ul{padding-left:1.5em;}li{margin:.3em 0;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.7em 1em;margin:.9em 0;}
+.point-box{background:#fff3e0;border:1px dashed #f57c00;padding:.5em .9em;margin:.7em 0;font-size:.95em;border-radius:4px;}
+.point-box strong{color:#e65100;}
+.trap{background:#fce4ec;border-left:3px solid #c2185b;padding:.5em .9em;margin:.5em 0;font-size:.92em;}
+.trap strong{color:#880e4f;}
+.problem{background:#e3f2fd;border:2px solid #1565c0;padding:.9em 1.1em;margin:1.1em 0;border-radius:6px;}
+.meta{font-size:.88em;color:#0d47a1;margin-bottom:.4em;font-weight:bold;}
+.star{color:#e65100;font-weight:bold;font-size:.95em;}
+.roadmap{padding-left:1.2em;}
+.roadmap li{margin:.7em 0;}
+.roadmap .why{font-size:.88em;color:#666;display:inline-block;margin-top:.1em;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+table{border-collapse:collapse;margin:1em 0;width:100%;}
+th,td{border:1px solid #999;padding:.4em .8em;text-align:left;}
+th{background:#f0f0f0;}
+hr{border:none;border-top:1px dashed #ccc;margin:1.5em 0;}
+details.answer-toggle{margin:.9em 0;border:1px solid #555;border-radius:4px;background:#fafafa;}
+details.answer-toggle>summary{cursor:pointer;padding:.7em 1em;font-weight:bold;background:#eee;border-radius:4px;list-style:none;}
+details.answer-toggle>summary::-webkit-details-marker{display:none;}
+details.answer-toggle>summary::before{content:"▶ ";color:#1565c0;}
+details.answer-toggle[open]>summary::before{content:"▼ ";}
+details.answer-toggle[open]>summary{background:#e3f2fd;border-radius:4px 4px 0 0;}
+details.answer-toggle>div.answer-body{padding:.9em 1.1em;}
+@media print{h2{color:#000;background:#eee;}.problem{page-break-inside:avoid;}details.answer-toggle[open]>summary{background:#eee;}details.answer-toggle{break-inside:avoid;}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>回路理論A: 確認試験3 直前演習 — 12問</h1>
+
+<div class="key-point">
+<strong>使い方:</strong> 教科書の例題とは別の数値・回路で作った新規問題12問。まず問題を見て自分で解いてから「解答・解説を見る」を開くこと(答えを先に見ると想起テストの効果が落ちる)。全問、実際に計算して検算済み。範囲・出題予測・単元別の解説は <a href="../notes/試験3_出題予測と学習ロードマップ.html">学習ロードマップHTML</a> を参照。誤答は <a href="../mistakes.md">mistakes.md</a> に追記していく。
+</div>
+
+<section class="roadmap-section">
+<h2 style="background:none;color:#333;border-bottom:1px solid #999;padding:0 0 .3em;margin-top:0;">出題リスト(12問)</h2>
+<ol class="roadmap">
+<li><strong>Q1 — T型抵抗回路のZ/Y行列</strong> [第19講] <span class="star">★★★</span><br>
+<span class="why">演習未経験の単元。開放法・短絡法の基本、Y=Z⁻¹の相互検算</span></li>
+<li><strong>Q2 — L・Cを含む縦続接続のK行列</strong> [第19講] <span class="star">★★☆</span><br>
+<span class="why">複素数でのK行列合成、極形式変換、|K|=1の検算</span></li>
+<li><strong>Q3 — RL直列のZ→Y軌跡(基礎)</strong> [第21講] <span class="star">★★</span><br>
+<span class="why">最優先の弱点(演習未経験)。平方完成の全過程を自分の手で再現する</span></li>
+<li><strong>Q4 — RLC直列の共振点とY軌跡</strong> [第21講] <span class="star">★★★</span><br>
+<span class="why">共振点が円のどこに対応するか、原点との位置関係まで含めて理解する</span></li>
+<li><strong>Q5 — RLC並列のY→Z軌跡(弱点強化)</strong> [第21講] <span class="star">★★★</span><br>
+<span class="why">直列と並列で「固定される実部」の役割が反転することを確認する最重要パターン</span></li>
+<li><strong>Q6 — 梯子形回路のF行列と入力インピーダンス</strong> [第22講] <span class="star">★★★</span><br>
+<span class="why">「(a)の結果を利用して」型の設問。分解過程を答案に明示する練習</span></li>
+<li><strong>Q7 — 並列RLC回路のY・Z軌跡の相互検算</strong> [第22講] <span class="star">★★★</span><br>
+<span class="why">求めた値を軌跡の方程式に代入して検算する習慣づけ</span></li>
+<li><strong>Q8 — Δ結線: 相電流→線電流と対称性の証明</strong> [第23講] <span class="star">★★★</span><br>
+<span class="why">符号順序(Ia=Iab-Ica)と、紛らわしい象限判定を狙った設問</span></li>
+<li><strong>Q9 — 対称三相電圧からΔ負荷の線電流</strong> [第23講] <span class="star">★★☆</span><br>
+<span class="why">120°ずつ角度をずらす操作と極形式のままのオームの法則</span></li>
+<li><strong>Q10 — 対称Y結線の相電流(一般式) 【最重要】</strong> [第24講] <span class="star">★★★</span><br>
+<span class="why">本人が実際に間違えた「Icだけ符号反転」を直接検証する設問</span></li>
+<li><strong>Q11 — 不平衡Y結線+中性線の電力</strong> [第24講] <span class="star">★★</span><br>
+<span class="why">不平衡では√3公式が使えないことの確認</span></li>
+<li><strong>Q12 — Δ結線平衡負荷とY-Δ等価変換の検証</strong> [第24講] <span class="star">★★★</span><br>
+<span class="why">Δ・Yどちらで計算しても同じ電力になることを数値で確認</span></li>
+</ol>
+</section>
+
+<!-- ====================== 第19講 ====================== -->
+<h2>第19講: 二端子対網(Z行列・Y行列・縦続行列)</h2>
+
+<h3>Q1 — T型抵抗回路の二端子対網解析(Z行列・Y行列・端子インピーダンス) <span class="star">★★★</span></h3>
+<div class="problem">
+<div class="meta">第19講: 二端子対網</div>
+<p>図のようなT型回路(すべて抵抗)を二端子対網として考える。入力端子(ポート1)から出力端子(ポート2)へ向かう上側の線上に、入力側寄りの直列インピーダンス \( Z_a=4\,\Omega \)、出力側寄りの直列インピーダンス \( Z_b=6\,\Omega \) が挿入されている。その中間の接続点(節点A)から、ポート1・ポート2に共通の下側基準線へ向けて分岐インピーダンス \( Z_c=3\,\Omega \) が接続されている。ポート1の電圧・電流を \(V_1,I_1\)、ポート2を \(V_2,I_2\) とし、両電流とも二端子対網に流れ込む方向を正とする。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg" style="max-width:380px;width:100%;">
+  <defs><marker id="arrowQ1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#000"/></marker></defs>
+  <line x1="30" y1="60" x2="400" y2="60" stroke="#000" stroke-width="1.5"/>
+  <line x1="30" y1="180" x2="400" y2="180" stroke="#000" stroke-width="1.5"/>
+  <line x1="215" y1="60" x2="215" y2="180" stroke="#000" stroke-width="1.5"/>
+  <rect x="70" y="52" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/>
+  <text x="85" y="44" font-size="14" text-anchor="middle">Za</text>
+  <rect x="330" y="52" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/>
+  <text x="345" y="44" font-size="14" text-anchor="middle">Zb</text>
+  <rect x="207" y="105" width="16" height="30" fill="white" stroke="#000" stroke-width="1.5"/>
+  <text x="234" y="124" font-size="14" text-anchor="middle">Zc</text>
+  <circle cx="215" cy="60" r="2.5" fill="#000"/>
+  <text x="203" y="46" font-size="13" text-anchor="middle">A</text>
+  <circle cx="215" cy="180" r="2.5" fill="#000"/>
+  <circle cx="30" cy="60" r="3" fill="#000"/>
+  <circle cx="30" cy="180" r="3" fill="#000"/>
+  <circle cx="400" cy="60" r="3" fill="#000"/>
+  <circle cx="400" cy="180" r="3" fill="#000"/>
+  <text x="30" y="48" font-size="13" text-anchor="middle">1</text>
+  <text x="30" y="196" font-size="13" text-anchor="middle">1'</text>
+  <text x="400" y="48" font-size="13" text-anchor="middle">2</text>
+  <text x="400" y="196" font-size="13" text-anchor="middle">2'</text>
+  <line x1="38" y1="60" x2="62" y2="60" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ1)"/>
+  <text x="50" y="48" font-size="13" text-anchor="middle">I1</text>
+  <line x1="368" y1="60" x2="392" y2="60" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ1)"/>
+  <text x="380" y="48" font-size="13" text-anchor="middle">I2</text>
+  <text x="12" y="55" font-size="14" text-anchor="middle">+</text>
+  <text x="9" y="124" font-size="13" text-anchor="middle">V1</text>
+  <text x="12" y="192" font-size="14" text-anchor="middle">-</text>
+  <text x="418" y="55" font-size="14" text-anchor="middle">+</text>
+  <text x="415" y="124" font-size="13" text-anchor="middle">V2</text>
+  <text x="418" y="192" font-size="14" text-anchor="middle">-</text>
+</svg>
+</div>
+<p>(a) 開放法(ポート2開放 \(I_2=0\) でポート1を励振、ポート1開放 \(I_1=0\) でポート2を励振)により、Z行列の4成分 \(z_{11},z_{21},z_{12},z_{22}\) をすべて求めよ。また \(z_{12}=z_{21}\) となることを確認せよ。</p>
+<p>(b) 短絡法(\(V_1=0\) または \(V_2=0\))を用いて、Y行列の4成分 \(y_{11},y_{21},y_{12},y_{22}\) をすべて求めよ。さらに(a)で求めたZ行列から \(Y=Z^{-1}\) を計算し、両者が一致することを確認せよ。</p>
+<p>(c) ポート2に負荷抵抗 \(R_L=9\,\Omega\) を接続したとき、ポート1から見た入力インピーダンス \(Z_{in}\) をZパラメータを用いて求めよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a)</b> <u>手順1: ポート2開放(\(I_2=0\))、ポート1に \(V_1\) を印加。</u><br>ポート2が開放されているため \(Z_b\) の先に電流の行き場がなく \(Z_b\) には電流が流れない。よって \(I_1\) はすべて \(Z_a\to Z_c\) の経路を通る。<br>\( I_1=\dfrac{V_1}{Z_a+Z_c}=\dfrac{V_1}{4+3}=\dfrac{V_1}{7} \)&nbsp;&nbsp;→&nbsp;&nbsp;\( z_{11}=\dfrac{V_1}{I_1}=7\,\Omega \)<br>節点Aの電位 \( V_A=I_1Z_c=\dfrac{V_1}{7}\times3=\dfrac{3V_1}{7} \)。\(Z_b\)に電流が流れないので \(V_2=V_A=\dfrac{3V_1}{7}\)。<br>\( z_{21}=\dfrac{V_2}{I_1}=\dfrac{3V_1/7}{V_1/7}=3\,\Omega \)</p>
+<p><u>手順2: ポート1開放(\(I_1=0\))、ポート2に \(V_2\) を印加(対称に計算)。</u><br>\( I_2=\dfrac{V_2}{Z_b+Z_c}=\dfrac{V_2}{9} \)&nbsp;&nbsp;→&nbsp;&nbsp;\( z_{22}=9\,\Omega \)<br>\( V_A=I_2Z_c=\dfrac{V_2}{9}\times3=\dfrac{V_2}{3}=V_1 \)&nbsp;&nbsp;→&nbsp;&nbsp;\( z_{12}=\dfrac{V_1}{I_2}=\dfrac{V_2/3}{V_2/9}=3\,\Omega \)<br>\(z_{12}=z_{21}=3\,\Omega\) で一致(相反定理と整合)。</p>
+<p>\[ Z=\begin{bmatrix}7 & 3\\ 3 & 9\end{bmatrix}\Omega \]</p>
+<p><b>(b)</b> <u>\(y_{11},y_{21}\): ポート2短絡(\(V_2=0\))、ポート1に \(V_1\) を印加。</u><br>短絡により節点2は接地と同電位。よって \(Z_b\) は節点Aと接地の間に直接つながり \(Z_c\) と並列になる。<br>\( Z_b\parallel Z_c=\dfrac{6\times3}{6+3}=2\,\Omega \)<br>\( I_1=\dfrac{V_1}{Z_a+2}=\dfrac{V_1}{6} \)&nbsp;&nbsp;→&nbsp;&nbsp;\( y_{11}=\dfrac{1}{6}\,\text{S} \)<br>\( V_A=I_1\times2=\dfrac{V_1}{3} \)。\(Z_b\)を通り節点2(=0V)へ流れる電流 \( I_{Z_b}=\dfrac{V_A}{Z_b}=\dfrac{V_1/3}{6}=\dfrac{V_1}{18} \) はネットワークから外部の短絡線へ流出する向きなので、二端子対網へ流れ込む向きの \(I_2\) は負: \(I_2=-\dfrac{V_1}{18}\)。<br>\( y_{21}=\dfrac{I_2}{V_1}=-\dfrac{1}{18}\,\text{S} \)</p>
+<p><u>\(y_{22},y_{12}\): ポート1短絡(\(V_1=0\))、ポート2に \(V_2\) を印加(対称に計算)。</u><br>\( Z_a\parallel Z_c=\dfrac{4\times3}{7}=\dfrac{12}{7}\,\Omega \)<br>\( I_2=\dfrac{V_2}{6+12/7}=\dfrac{7V_2}{54} \)&nbsp;&nbsp;→&nbsp;&nbsp;\( y_{22}=\dfrac{7}{54}\,\text{S} \)<br>\( V_A=\dfrac{7V_2}{54}\times\dfrac{12}{7}=\dfrac{2V_2}{9} \)、\(I_{Z_a}=\dfrac{V_A}{Z_a}=\dfrac{V_2}{18}\) は外部へ流出、よって \(I_1=-\dfrac{V_2}{18}\)。<br>\( y_{12}=\dfrac{I_1}{V_2}=-\dfrac{1}{18}\,\text{S}=y_{21} \)(相反定理と整合)</p>
+<p>\[ Y=\begin{bmatrix}\dfrac16 & -\dfrac1{18}\\[4pt] -\dfrac1{18} & \dfrac7{54}\end{bmatrix}\text{S} \]</p>
+<p><u>検算(\(Y=Z^{-1}\)):</u> \(\Delta_Z=z_{11}z_{22}-z_{12}z_{21}=63-9=54\)。<br>\(y_{11}=z_{22}/\Delta_Z=9/54=1/6\)✓、\(y_{22}=z_{11}/\Delta_Z=7/54\)✓、\(y_{12}=y_{21}=-z_{12}/\Delta_Z=-3/54=-1/18\)✓。すべて一致。</p>
+<p><b>(c)</b>\[ Z_{in}=z_{11}-\dfrac{z_{12}z_{21}}{z_{22}+R_L}=7-\dfrac{3\times3}{9+9}=7-0.5=6.5\,\Omega \]<br>検算(直接回路計算): 節点Aから見て \(Z_b+R_L=15\,\Omega\) が \(Z_c=3\,\Omega\) と並列で \(15\parallel3=2.5\,\Omega\)、\(Z_{in}=Z_a+2.5=4+2.5=6.5\,\Omega\)。一致。<br>\[ \boxed{Z_{in}=6.5\,\Omega} \]</p>
+<div class="point-box"><strong>要点:</strong> Z行列は開放条件(\(I=0\))、Y行列は短絡条件(\(V=0\))で回路そのものから導出する。短絡・開放をどの端子に適用するかを回路図上で確認してから式を立てること。\(Y=Z^{-1}\)の関係で相互検算できる。相反定理は\(z_{12}=z_{21}\), \(y_{12}=y_{21}\)という符号まで含めた等しさであり、Z行列で正だった相互項がY行列では負になることもある(この回路がその例)。</div>
+<div class="trap"><strong>つまずき:</strong> この単元は演習未経験のため、Y行列を求める際に誤って開放条件を使ってしまう、または短絡時の電流の向き(二端子対網に流れ込む方向)を取り違えて\(y_{12},y_{21}\)の符号を間違えるミスが起きやすい。短絡した端子は「その2点の電位が等しい(=0V)」という条件として回路に書き込み、電流の矢印の定義を都度確認すること。</div>
+</div>
+</details>
+
+<h3>Q2 — L・Cを含む縦続接続二端子対網のK行列(複素数演算) <span class="star">★★☆</span></h3>
+<div class="problem">
+<div class="meta">第19講: 二端子対網</div>
+<p>二端子対網が2つの基本ブロックの縦続接続で構成されている。入力端子(ポート1)側から順に、</p>
+<p>・ブロック1: 直列インピーダンス \( Z_1=4+j4\,\Omega \)(抵抗+誘導性リアクタンス)<br>・ブロック2: 並列アドミタンス \( Y_2=j0.125\,\text{S} \)(キャパシタ、上下の共通線間に挿入)</p>
+<p>を経て出力端子(ポート2)に至る。K行列は \( \begin{bmatrix}V_1\\I_1\end{bmatrix}=K\begin{bmatrix}V_2\\-I_2\end{bmatrix} \) の定義で、直列インピーダンス \(Z\) の基本ブロックは \( \begin{bmatrix}1&Z\\0&1\end{bmatrix} \)、並列アドミタンス \(Y\) の基本ブロックは \( \begin{bmatrix}1&0\\Y&1\end{bmatrix} \) である。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg" style="max-width:380px;width:100%;">
+  <defs><marker id="arrowQ2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6 Z" fill="#000"/></marker></defs>
+  <line x1="40" y1="70" x2="75" y2="70" stroke="#000" stroke-width="1.5"/>
+  <rect x="75" y="62" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/>
+  <line x1="105" y1="70" x2="400" y2="70" stroke="#000" stroke-width="1.5"/>
+  <line x1="40" y1="190" x2="400" y2="190" stroke="#000" stroke-width="1.5"/>
+  <line x1="230" y1="70" x2="230" y2="124" stroke="#000" stroke-width="1.5"/>
+  <line x1="220" y1="124" x2="240" y2="124" stroke="#000" stroke-width="1.5"/>
+  <line x1="220" y1="136" x2="240" y2="136" stroke="#000" stroke-width="1.5"/>
+  <line x1="230" y1="136" x2="230" y2="190" stroke="#000" stroke-width="1.5"/>
+  <circle cx="40" cy="70" r="3" fill="white" stroke="#000" stroke-width="1.5"/>
+  <circle cx="40" cy="190" r="3" fill="white" stroke="#000" stroke-width="1.5"/>
+  <circle cx="400" cy="70" r="3" fill="white" stroke="#000" stroke-width="1.5"/>
+  <circle cx="400" cy="190" r="3" fill="white" stroke="#000" stroke-width="1.5"/>
+  <line x1="45" y1="55" x2="68" y2="55" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ2)"/>
+  <line x1="392" y1="55" x2="370" y2="55" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ2)"/>
+  <line x1="57" y1="183" x2="57" y2="77" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ2)"/>
+  <line x1="340" y1="183" x2="340" y2="77" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ2)"/>
+  <text x="90" y="50" font-size="14" text-anchor="middle">Z1</text>
+  <text x="252" y="134" font-size="14" text-anchor="start">Y2</text>
+  <text x="56" y="45" font-size="13" text-anchor="middle">I1</text>
+  <text x="381" y="45" font-size="13" text-anchor="middle">I2</text>
+  <text x="66" y="133" font-size="13" text-anchor="start">V1</text>
+  <text x="348" y="133" font-size="13" text-anchor="start">V2</text>
+</svg>
+</div>
+<p>(a) ブロック1単体のK行列 \(K_1\)、ブロック2単体のK行列 \(K_2\) をそれぞれ書き、合成K行列 \(K=K_1K_2\) の4成分 \(A,B,C,D\) を求めよ。</p>
+<p>(b) (a)で得た \(A\) を極形式(大きさと位相角)で表せ。さらに \(AD-BC\) を計算し、この回路が可逆であること(\(AD-BC=1\))を確認せよ。</p>
+<p>(c) さらに出力側(ポート2側)に直列インピーダンス \(Z_3=2\,\Omega\)(ブロック3、\(K_3=\begin{bmatrix}1&2\\0&1\end{bmatrix}\))を追加で縦続接続したとき、全体のK行列 \(K_{total}=K_1K_2K_3\) を求め、\(AD-BC=1\) が保たれることを確認せよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a)</b>\[ K_1=\begin{bmatrix}1&4+j4\\0&1\end{bmatrix},\qquad K_2=\begin{bmatrix}1&0\\j0.125&1\end{bmatrix} \]\[ K=K_1K_2=\begin{bmatrix}1+( 4+j4)(j0.125) & 4+j4\\ j0.125 & 1\end{bmatrix} \]<br>\(A\)の計算: \((4+j4)(j0.125)=j0.5+j^2\times0.5=j0.5-0.5=-0.5+j0.5\)<br>\(A=1+(-0.5+j0.5)=0.5+j0.5\)、\(B=4+j4\)、\(C=j0.125\)、\(D=1\)<br>\[ K=\begin{bmatrix}0.5+j0.5 & 4+j4\\ j0.125 & 1\end{bmatrix} \]</p>
+<p><b>(b)</b> \(A=0.5+j0.5\) の極形式:<br>大きさ \( |A|=\sqrt{0.5^2+0.5^2}=\sqrt{0.5}=\dfrac{1}{\sqrt2}\approx0.707 \)<br>位相角 \( \theta=\tan^{-1}\!\left(\dfrac{0.5}{0.5}\right)=45^\circ \)<br>\[ \boxed{A=\dfrac{1}{\sqrt2}\angle45^\circ\ (\approx0.707\angle45^\circ)} \]<br><u>検算(\(AD-BC\)):</u><br>\(AD=(0.5+j0.5)\times1=0.5+j0.5\)<br>\(BC=(4+j4)(j0.125)=-0.5+j0.5\)(上で計算済み)<br>\(AD-BC=(0.5+j0.5)-(-0.5+j0.5)=1.0\)<br>\[ \boxed{AD-BC=1} \](可逆回路と整合)</p>
+<p><b>(c)</b>\[ K_{total}=K\cdot K_3=\begin{bmatrix}0.5+j0.5&4+j4\\j0.125&1\end{bmatrix}\begin{bmatrix}1&2\\0&1\end{bmatrix} \]<br>1行1列: \((0.5+j0.5)\times1+(4+j4)\times0=0.5+j0.5\)<br>1行2列: \((0.5+j0.5)\times2+(4+j4)\times1=(1+j1)+(4+j4)=5+j5\)<br>2行1列: \(j0.125\times1+1\times0=j0.125\)<br>2行2列: \(j0.125\times2+1\times1=j0.25+1=1+j0.25\)<br>\[ \boxed{K_{total}=\begin{bmatrix}0.5+j0.5 & 5+j5\\ j0.125 & 1+j0.25\end{bmatrix}} \]<br><u>検算(\(A_tD_t-B_tC_t=1\)か):</u><br>\(A_tD_t=(0.5+j0.5)(1+j0.25)=0.5+j0.125+j0.5+j^2\times0.125=0.5+j0.625-0.125=0.375+j0.625\)<br>\(B_tC_t=(5+j5)(j0.125)=j0.625+j^2\times0.625=-0.625+j0.625\)<br>\(A_tD_t-B_tC_t=(0.375+j0.625)-(-0.625+j0.625)=1.0\)<br>\[ \boxed{AD-BC=1\ (成立、可逆回路のまま)} \]</p>
+<div class="point-box"><strong>要点:</strong> 縦続行列の合成は回路の並び順(入力側→出力側)のまま \(K=K_1K_2K_3\) と左から順に行列を掛け算する。基本ブロック \(\begin{bmatrix}1&Z\\0&1\end{bmatrix}\)(直列)、\(\begin{bmatrix}1&0\\Y&1\end{bmatrix}\)(並列)を正しく当てはめれば複雑な回路も機械的に合成できる。複素数の積は直交形式で計算し、必要に応じて極形式(大きさ・位相)に変換すると物理的な意味が見える。可逆回路なら必ず\(AD-BC=1\)となるため有効な検算手段になる。</div>
+<div class="trap"><strong>つまずき:</strong> 初めて扱う行列の積の合成では、(1) \(K_1K_2\)と\(K_2K_1\)を逆にする(行列の積は非可換、回路の並び順と一致させる)、(2) 複素数の掛け算で\(j\times j=-1\)を忘れる、(3) 極形式変換で\(\tan^{-1}\)の分母・分子を取り違える、といったミスに注意。</div>
+</div>
+</details>
+
+<!-- ====================== 第21講 ====================== -->
+<h2>第21講: ベクトル軌跡(Z→直線、Y=1/Z→円)</h2>
+
+<h3>Q3 — RL直列回路のインピーダンス→アドミタンス軌跡(基礎) <span class="star">★★</span></h3>
+<div class="problem">
+<div class="meta">第21講: ベクトル軌跡</div>
+<p>抵抗 \(R=5\,\Omega\) とインダクタ \(L=25\,\mathrm{mH}\) を直列に接続した回路がある。角周波数 \(\omega\) を \(0\) から \(\infty\) まで変化させるとき、インピーダンスは</p>
+<p>\(Z(j\omega)=R+j\omega L=5+j(0.025\,\omega)\)</p>
+<p>である。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;">
+  <line x1="70" y1="105" x2="70" y2="60" stroke="#000" stroke-width="1.5"/>
+  <line x1="70" y1="60" x2="140" y2="60" stroke="#000" stroke-width="1.5"/>
+  <line x1="85" y1="60" x2="113" y2="60" stroke="#000" stroke-width="1.5"/>
+  <polygon points="113,55 122,60 113,65" fill="#000"/>
+  <text x="104" y="44" font-size="14" text-anchor="middle">I</text>
+  <circle cx="140" cy="60" r="3" fill="#000"/>
+  <rect x="140" y="52" width="30" height="16" fill="white" stroke="black" stroke-width="1.5"/>
+  <circle cx="170" cy="60" r="3" fill="#000"/>
+  <text x="155" y="46" font-size="14" text-anchor="middle">R</text>
+  <line x1="170" y1="60" x2="230" y2="60" stroke="#000" stroke-width="1.5"/>
+  <circle cx="230" cy="60" r="3" fill="#000"/>
+  <path d="M230,60 q5,-10 10,0 q5,-10 10,0 q5,-10 10,0 q5,-10 10,0" fill="none" stroke="black" stroke-width="1.5"/>
+  <circle cx="270" cy="60" r="3" fill="#000"/>
+  <text x="250" y="46" font-size="14" text-anchor="middle">L</text>
+  <line x1="270" y1="60" x2="350" y2="60" stroke="#000" stroke-width="1.5"/>
+  <line x1="350" y1="60" x2="350" y2="155" stroke="#000" stroke-width="1.5"/>
+  <line x1="350" y1="155" x2="70" y2="155" stroke="#000" stroke-width="1.5"/>
+  <circle cx="70" cy="105" r="3" fill="#000"/>
+  <circle cx="70" cy="130" r="25" fill="white" stroke="black" stroke-width="1.5"/>
+  <path d="M55,130 Q62,110 70,130 Q78,150 85,130" fill="none" stroke="black" stroke-width="1.5"/>
+  <circle cx="70" cy="155" r="3" fill="#000"/>
+  <text x="70" y="182" font-size="14" text-anchor="middle">V, &#969;</text>
+</svg>
+</div>
+<p>(a) \(Z\) の軌跡はどのような図形か述べよ。また \(\omega=100\,\mathrm{rad/s}\) のときの \(Z\) を直交形式・極形式の両方で求めよ。</p>
+<p>(b) \(Y=1/Z\) の軌跡を、分母の有理化から平方完成までの過程を一切省略せずに導出し、円の中心と半径を求めよ。さらに \(\omega=100\,\mathrm{rad/s}\) のときの \(Y\) を直交形式・極形式で求め、それが(b)で導いた円周上に乗ることを検算で確認せよ。</p>
+<p>(c) この円軌跡上で虚部 \(b\) が最小値(絶対値が最も大きい負の値)をとる点を求めよ。そのときの \(\omega\) を求め、さらにその点が円のどの位置に対応するか幾何学的に説明せよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a)</b> \(r=R=5\)は一定、\(x=0.025\,\omega\)は\(\omega\ge0\)で\(0\)から\(\infty\)まで単調増加する。よって\(Z\)の軌跡は点\((5,0)\)を通り実軸に垂直な半直線(\(x\ge0\)の部分)である。</p>
+<p>\(\omega=100\)のとき \(x=0.025\times100=2.5\)。よって\(Z=5+j2.5\,\Omega\)。</p>
+<p>\(|Z|=\sqrt{5^2+2.5^2}=\sqrt{31.25}\approx5.590\,\Omega\)、\(\theta=\arctan(2.5/5)=\arctan0.5\approx26.57^\circ\)</p>
+<p>\(Z\approx5.59\angle26.57^\circ\,\Omega\)</p>
+<p><b>(b)</b> \(r=5\)を固定として一般的に導出する。</p>
+<p>\(Y=\dfrac{1}{Z}=\dfrac{1}{r+jx}=\dfrac{r-jx}{(r+jx)(r-jx)}=\dfrac{r-jx}{r^2+x^2}=\dfrac{r}{r^2+x^2}+j\left(\dfrac{-x}{r^2+x^2}\right)=g+jb\)</p>
+<p>ここで \(g=\dfrac{r}{r^2+x^2}\)、\(b=-\dfrac{x}{r^2+x^2}\)。</p>
+<p>\(g^2+b^2=\dfrac{r^2+x^2}{(r^2+x^2)^2}=\dfrac{1}{r^2+x^2}\)。一方 \(g=\dfrac{r}{r^2+x^2}\) より \(\dfrac{1}{r^2+x^2}=\dfrac{g}{r}\)。よって</p>
+<p>\(g^2+b^2=\dfrac{g}{r}\ \Rightarrow\ g^2-\dfrac{1}{r}g+b^2=0\ \Rightarrow\ \left(g-\dfrac{1}{2r}\right)^2+b^2=\left(\dfrac{1}{2r}\right)^2\)</p>
+<p>\(r=5\)を代入すると中心\((0.1,0)\)、半径\(0.1\,\mathrm{S}\)の円。</p>
+<p>\(\omega=100\)のとき \(Z=5+j2.5\)、\(|Z|^2=31.25\)。</p>
+<p>\(Y=\dfrac{5-j2.5}{31.25}=0.16-j0.08\,\mathrm{S}\)、\(|Y|=1/5.590=0.1789\,\mathrm{S}\)、角度\(=-26.57^\circ\)</p>
+<p>\(Y\approx0.179\angle{-26.57^\circ}\,\mathrm{S}\)</p>
+<p>検算: \((0.16-0.1)^2+(-0.08)^2=0.06^2+0.08^2=0.0036+0.0064=0.01=0.1^2\) ✓ 円周上にある。</p>
+<p><b>(c)</b> \(b=-\dfrac{x}{r^2+x^2}\)を\(x\)で微分すると \(\dfrac{db}{dx}=-\dfrac{r^2-x^2}{(r^2+x^2)^2}\)。これが\(0\)となるのは\(x=r\)(\(x\ge0\)より正根)。</p>
+<p>\(x=r=5\)、すなわち\(\omega L=5\)より\(\omega=5/0.025=200\,\mathrm{rad/s}\)。</p>
+<p>このとき \(g=\dfrac{5}{25+25}=0.1\)、\(b=-\dfrac{5}{50}=-0.1\)。</p>
+<p>\(|b_{\min}|=0.1=\)半径 なので、この点\((0.1,-0.1)\)は中心\((0.1,0)\)から真下に半径分だけ離れた円の最下点(いわば"南極点")である。この点で軌跡の接線は実軸(\(g\)軸)に平行になる。</p>
+<div class="point-box"><strong>要点:</strong> \(Z=r+jx\)(\(r\)は固定)の逆数\(Y=1/Z\)は「分母の有理化 → \(g^2+b^2=g/r\)の関係式 → 平方完成」という同じ3ステップで必ず円軌跡(中心\((1/2r,0)\)、半径\(1/2r\))になる。この手順を毎回同じ型で書けるようにしておく。</div>
+<div class="trap"><strong>つまずき:</strong> 有理化の際に\(r^2+x^2\)の符号を誤る、\(b=-x/(r^2+x^2)\)の負号を落とす、円が原点を通ることを見落とす、などが典型ミス。またRL単体では\(\omega\ge0\)より\(x\ge0\)なので、実際に描かれるのは円の下半分(\(b\le0\)、点\((1/r,0)\)から原点まで)だけであることにも注意。</div>
+</div>
+</details>
+
+<h3>Q4 — RLC直列回路の共振点とアドミタンス軌跡 <span class="star">★★★</span></h3>
+<div class="problem">
+<div class="meta">第21講: ベクトル軌跡</div>
+<p>抵抗 \(R=4\,\Omega\)、インダクタ \(L=10\,\mathrm{mH}\)、コンデンサ \(C=100\,\mu\mathrm{F}\) を直列に接続したRLC直列回路がある。</p>
+<p>\(Z(j\omega)=R+j\left(\omega L-\dfrac{1}{\omega C}\right)\)</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;">
+  <line x1="60" y1="105" x2="60" y2="40" stroke="#000" stroke-width="1.5"/>
+  <line x1="60" y1="40" x2="90" y2="40" stroke="#000" stroke-width="1.5"/>
+  <polygon points="72,35 86,40 72,45" fill="#000"/>
+  <text x="79" y="25" font-size="14" text-anchor="middle">I</text>
+  <rect x="90" y="32" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/>
+  <text x="105" y="20" font-size="14" text-anchor="middle">R</text>
+  <line x1="120" y1="40" x2="150" y2="40" stroke="#000" stroke-width="1.5"/>
+  <path d="M150,40 q5,-10 10,0 q5,-10 10,0 q5,-10 10,0 q5,-10 10,0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="170" y="20" font-size="14" text-anchor="middle">L</text>
+  <line x1="190" y1="40" x2="220" y2="40" stroke="#000" stroke-width="1.5"/>
+  <line x1="220" y1="30" x2="220" y2="50" stroke="#000" stroke-width="1.5"/>
+  <line x1="226" y1="30" x2="226" y2="50" stroke="#000" stroke-width="1.5"/>
+  <text x="223" y="20" font-size="14" text-anchor="middle">C</text>
+  <line x1="226" y1="40" x2="360" y2="40" stroke="#000" stroke-width="1.5"/>
+  <line x1="360" y1="40" x2="360" y2="220" stroke="#000" stroke-width="1.5"/>
+  <line x1="360" y1="220" x2="60" y2="220" stroke="#000" stroke-width="1.5"/>
+  <line x1="60" y1="220" x2="60" y2="155" stroke="#000" stroke-width="1.5"/>
+  <circle cx="60" cy="105" r="3" fill="#000"/>
+  <circle cx="60" cy="155" r="3" fill="#000"/>
+  <circle cx="60" cy="130" r="25" fill="white" stroke="#000" stroke-width="1.5"/>
+  <path d="M40,130 C45,118 55,118 60,130 C65,142 75,142 80,130" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="15" y="118" font-size="14" text-anchor="middle">V</text>
+  <text x="15" y="150" font-size="14" text-anchor="middle">&#969;</text>
+</svg>
+</div>
+<p>(a) \(\omega=1250\,\mathrm{rad/s}\) のときの \(Z\) を直交形式・極形式の両方で求めよ。</p>
+<p>(b) 共振角周波数 \(\omega_0\) を求めよ。また \(\omega=\omega_0\) のときの \(Z\) と \(Y=1/Z\) を求めよ(直交形式・極形式)。</p>
+<p>(c) \(Y=1/Z\) の軌跡(円)を、\(Y=g+jb\)の形から出発して平方完成の過程を省略せずに導出せよ。円の中心・半径を求め、(b)で求めた共振点における\(Y\)がこの円上のどの位置に対応するか、原点との関係を含めて幾何学的に説明せよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a)</b> \(x=\omega L-\dfrac{1}{\omega C}=1250\times0.01-\dfrac{1}{1250\times0.0001}=12.5-\dfrac{1}{0.125}=12.5-8=4.5\)</p>
+<p>\(Z=4+j4.5\,\Omega\)</p>
+<p>\(|Z|=\sqrt{4^2+4.5^2}=\sqrt{36.25}\approx6.02\,\Omega\)、\(\theta=\arctan(4.5/4)=\arctan1.125\approx48.4^\circ\)</p>
+<p>\(Z\approx6.02\angle48.4^\circ\,\Omega\)</p>
+<p><b>(b)</b> \(\omega_0=\dfrac{1}{\sqrt{LC}}=\dfrac{1}{\sqrt{0.01\times0.0001}}=\dfrac{1}{\sqrt{1\times10^{-6}}}=\dfrac{1}{0.001}=1000\,\mathrm{rad/s}\)</p>
+<p>確認: \(x(1000)=0.01\times1000-\dfrac{1}{1000\times0.0001}=10-10=0\) ✓</p>
+<p>\(Z(\omega_0)=4+j0=4\,\Omega=4\angle0^\circ\,\Omega\)(純抵抗、インピーダンス最小)</p>
+<p>\(Y(\omega_0)=\dfrac{1}{4}=0.25\,\mathrm{S}=0.25\angle0^\circ\,\mathrm{S}\)</p>
+<p><b>(c)</b> \(r=R=4\)を固定として(問題1と同じ手順で)導出する。</p>
+<p>\(Y=\dfrac{1}{Z}=\dfrac{r-jx}{r^2+x^2}=g+jb\)、\(g=\dfrac{r}{r^2+x^2}\)、\(b=-\dfrac{x}{r^2+x^2}\)</p>
+<p>\(g^2+b^2=\dfrac{1}{r^2+x^2}=\dfrac{g}{r}\ \Rightarrow\ g^2-\dfrac{1}{r}g+b^2=0\ \Rightarrow\ \left(g-\dfrac{1}{2r}\right)^2+b^2=\left(\dfrac{1}{2r}\right)^2\)</p>
+<p>\(r=4\)を代入: 中心\((0.125,0)\)、半径\(0.125\,\mathrm{S}\)の円。</p>
+<p>共振点\(Y=0.25\)について、中心からの距離は\(|0.25-0.125|=0.125=\)半径 ✓ なのでこの点は円の最も右側(実軸上、原点から最も遠い点)にある。</p>
+<p>また原点\((0,0)\)も中心からの距離が\(0.125=\)半径のため円周上にあり(\(\omega\to0\)または\(\omega\to\infty\)で漸近する点)、共振点\((0.25,0)\)とは中心を挟んでちょうど正反対、すなわち直径の両端の関係にある。</p>
+<p>物理的意味: 直列共振では\(Z\)が最小(\(=R\))になるため\(Y=1/Z\)は最大になり、これが円上で「原点から最も遠い点」に対応している。</p>
+<div class="point-box"><strong>要点:</strong> RLC直列回路では\(\omega\)が\(0\to\infty\)と動く間に\(x=\omega L-1/(\omega C)\)は\(-\infty\to0\to+\infty\)と全実数値を取るため、\(Y\)の軌跡は半円ではなく円を1周する。共振点(\(x=0\))は、円が実軸と交わる2点のうち原点と正反対側(直径の両端)にあたる。</div>
+<div class="trap"><strong>つまずき:</strong> 共振条件を\(\omega L=1/(\omega C)\)ではなく符号を反転させて立式してしまう、\(\omega_0=1/\sqrt{LC}\)(角周波数)を\(f_0=1/(2\pi\sqrt{LC})\)(周波数)と混同する、円が原点を通る点を「\(\omega\to0\)と\(\omega\to\infty\)という2つの極限が共通して漸近する点」だと理解せず見落とす、などのミスに注意。</div>
+</div>
+</details>
+
+<h3>Q5 — RLC並列回路 — Yが基本量になる場合の円軌跡(弱点強化) <span class="star">★★★</span></h3>
+<div class="problem">
+<div class="meta">第21講: ベクトル軌跡</div>
+<p>抵抗 \(R=10\,\Omega\)、インダクタ \(L=20\,\mathrm{mH}\)、コンデンサ \(C=200\,\mu\mathrm{F}\) を並列に接続したRLC並列回路がある。この回路ではまずアドミタンス \(Y\) が</p>
+<p>\(Y(j\omega)=\dfrac{1}{R}+j\left(\omega C-\dfrac{1}{\omega L}\right)=G+jB\)</p>
+<p>の形で求まる(\(G=1/R\)は一定)。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;">
+  <defs><marker id="arrowQ5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6 Z" fill="#000"/></marker></defs>
+  <circle cx="60" cy="145" r="22" fill="white" stroke="#000" stroke-width="1.5"/>
+  <path d="M48,145 q6,-12 12,0 q6,12 12,0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="60" y="105" font-size="14" text-anchor="middle">V, &#969;</text>
+  <line x1="60" y1="75" x2="60" y2="123" stroke="#000" stroke-width="1.5"/>
+  <line x1="60" y1="167" x2="60" y2="215" stroke="#000" stroke-width="1.5"/>
+  <line x1="60" y1="75" x2="340" y2="75" stroke="#000" stroke-width="1.5"/>
+  <line x1="88" y1="75" x2="118" y2="75" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ5)"/>
+  <text x="103" y="65" font-size="14" text-anchor="middle">I</text>
+  <line x1="60" y1="215" x2="340" y2="215" stroke="#000" stroke-width="1.5"/>
+  <circle cx="160" cy="75" r="3"/>
+  <circle cx="250" cy="75" r="3"/>
+  <circle cx="160" cy="215" r="3"/>
+  <circle cx="250" cy="215" r="3"/>
+  <line x1="160" y1="75" x2="160" y2="125" stroke="#000" stroke-width="1.5"/>
+  <rect x="152" y="125" width="16" height="40" fill="white" stroke="#000" stroke-width="1.5"/>
+  <line x1="160" y1="165" x2="160" y2="215" stroke="#000" stroke-width="1.5"/>
+  <text x="178" y="149" font-size="14">R</text>
+  <line x1="250" y1="75" x2="250" y2="125" stroke="#000" stroke-width="1.5"/>
+  <path d="M250,125 q10,5 0,10 q10,5 0,10 q10,5 0,10 q10,5 0,10" fill="none" stroke="#000" stroke-width="1.5"/>
+  <line x1="250" y1="165" x2="250" y2="215" stroke="#000" stroke-width="1.5"/>
+  <text x="274" y="149" font-size="14">L</text>
+  <line x1="340" y1="75" x2="340" y2="131" stroke="#000" stroke-width="1.5"/>
+  <line x1="332" y1="131" x2="348" y2="131" stroke="#000" stroke-width="1.5"/>
+  <line x1="332" y1="159" x2="348" y2="159" stroke="#000" stroke-width="1.5"/>
+  <line x1="340" y1="159" x2="340" y2="215" stroke="#000" stroke-width="1.5"/>
+  <text x="356" y="149" font-size="14">C</text>
+</svg>
+</div>
+<p>(a) \(\omega=1000\,\mathrm{rad/s}\) のときの \(Y\) を直交形式・極形式で求めよ。</p>
+<p>(b) 共振角周波数 \(\omega_0\) を求めよ。また \(\omega=\omega_0\) のときの \(Y\) と \(Z=1/Y\) を求めよ(直交形式・極形式)。</p>
+<p>(c) 【最重要】 \(Z=1/Y\) の軌跡(円)を、\(Y=G+jB\)(\(G\)は一定)の形から出発して平方完成の過程を一切省略せずに導出せよ。円の中心・半径を求め、(b)で求めた共振点の\(Z\)がこの円上のどの位置に対応するか説明せよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a)</b> \(B=\omega C-\dfrac{1}{\omega L}=1000\times0.0002-\dfrac{1}{1000\times0.02}=0.2-\dfrac{1}{20}=0.2-0.05=0.15\)</p>
+<p>\(Y=0.1+j0.15\,\mathrm{S}\)</p>
+<p>\(|Y|=\sqrt{0.1^2+0.15^2}=\sqrt{0.0325}\approx0.180\,\mathrm{S}\)、\(\theta=\arctan(0.15/0.1)=\arctan1.5\approx56.3^\circ\)</p>
+<p>\(Y\approx0.180\angle56.3^\circ\,\mathrm{S}\)</p>
+<p><b>(b)</b> \(\omega_0=\dfrac{1}{\sqrt{LC}}=\dfrac{1}{\sqrt{0.02\times0.0002}}=\dfrac{1}{\sqrt{4\times10^{-6}}}=\dfrac{1}{0.002}=500\,\mathrm{rad/s}\)</p>
+<p>確認: \(B(500)=500\times0.0002-\dfrac{1}{500\times0.02}=0.1-0.1=0\) ✓</p>
+<p>\(Y(\omega_0)=0.1+j0=0.1\,\mathrm{S}=0.1\angle0^\circ\,\mathrm{S}\)(アドミタンス最小)</p>
+<p>\(Z(\omega_0)=\dfrac{1}{0.1}=10\,\Omega=10\angle0^\circ\,\Omega\)(\(=R\)、インピーダンス最大)</p>
+<p><b>(c)</b> この回路で固定される実部は\(G\)である(\(Z=r+jx\)型の\(r\)の役割を\(G\)が担う)。\(Y=G+jB\)から出発し、問題3・4と全く同じ手順を\(Y\to Z\)の変換に適用する。</p>
+<p>\(Z=\dfrac{1}{Y}=\dfrac{1}{G+jB}=\dfrac{G-jB}{G^2+B^2}=r+jx\)、\(r=\dfrac{G}{G^2+B^2}\)、\(x=-\dfrac{B}{G^2+B^2}\)</p>
+<p>\(r^2+x^2=\dfrac{1}{G^2+B^2}\)。一方\(r=\dfrac{G}{G^2+B^2}\)より\(\dfrac{1}{G^2+B^2}=\dfrac{r}{G}\)。よって</p>
+<p>\(r^2+x^2=\dfrac{r}{G}\ \Rightarrow\ r^2-\dfrac{1}{G}r+x^2=0\ \Rightarrow\ \left(r-\dfrac{1}{2G}\right)^2+x^2=\left(\dfrac{1}{2G}\right)^2\)</p>
+<p>\(G=1/R=0.1\)を代入: 中心\(\left(\dfrac{1}{2\times0.1},0\right)=(5,0)\)、半径\(5\,\Omega\)の円。</p>
+<p>共振点\(Z=10\)について、中心からの距離は\(|10-5|=5=\)半径 ✓ なのでこの点は円の最も右側(実軸上、原点から最も遠い点)にある。</p>
+<p>また原点\((0,0)\)も中心\((5,0)\)から距離\(5=\)半径のため円周上にあり(\(\omega\to0\)または\(\omega\to\infty\)で\(Z\to0\)に近づく点)、共振点\((10,0)\)とは直径の両端の関係にある。</p>
+<p>物理的意味: 並列共振では\(Y\)が最小(\(=G\))になるため\(Z=1/Y\)は最大になる。直列共振(問題4)では逆に\(Z\)が最小・\(Y\)が最大になっており、直列と並列で主従関係がちょうど反転していることが確認できる。</p>
+<div class="point-box"><strong>要点:</strong> 並列回路ではまず\(Y=G+jB\)(\(G\)が一定)の形を作り、そのうえで「有理化 → \(r^2+x^2=r/G\)型の関係式 → 平方完成」という直列の場合と全く同じ手順を適用すると\(Z=1/Y\)の円軌跡が求まる。直列(\(Z\to Y\)円軌跡)と並列(\(Y\to Z\)円軌跡)では、固定される実部の役割がちょうど反転している点が最大のポイント。</div>
+<div class="trap"><strong>つまずき:</strong> 並列回路なのにいきなり\(Z=G+jB\)のように書いてしまう(役割の取り違え)、\(Y=1/Z\)の公式をそのまま\(Z=1/Y\)の式変形に流用して符号や分母を混乱させる、「共振でインピーダンスが最小になる」という直列の性質を並列にもそのまま当てはめてしまう(並列共振ではインピーダンスは最大)、が典型的な誤り。まず\(Y=G+jB\)を正しく立式し、その後\(Z=1/Y\)に対して直列の場合と全く同じ平方完成の手続きを踏むことを徹底する。</div>
+</div>
+</details>
+
+<!-- ====================== 第22講 ====================== -->
+<h2>第22講: 縦続行列の応用 + RLC並列共振の軌跡</h2>
+
+<h3>Q6 — 梯子形二端子対回路の縦続行列と入力インピーダンス <span class="star">★★★</span></h3>
+<div class="problem">
+<div class="meta">第22講: 縦続行列の応用</div>
+<p>図Aに示す二端子対回路について,以下の問いに答えよ。上側端子1→2の経路上に,端子1側から順に「インダクタ\(L\)(直列)」→「コンデンサ\(C\)(並列,分岐点をノード\(m\)-\(m'\)とする)」→「抵抗\(R\)(直列)」が接続されている。下側端子1'-\(m'\)-2'は共通の基準線(そのまま接続)である。電源角周波数を\(\omega\)とする。縦続行列の定義は講義と同じく\(V_1=AV_2+BI_2,\ I_1=CV_2+DI_2\)(\(I_2\)は端子2から2'の外部方向,すなわち回路を後段へ伝わる向きを正とする)とする。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" style="max-width:380px;width:100%;">
+  <line x1="30" y1="190" x2="390" y2="190" stroke="#000" stroke-width="1.5"/>
+  <line x1="30" y1="70" x2="70" y2="70" stroke="#000" stroke-width="1.5"/>
+  <path d="M70,70 q5,-10 10,0 q5,-10 10,0 q5,-10 10,0 q5,-10 10,0 q5,-10 10,0 q5,-10 10,0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="100" y="50" font-size="14" text-anchor="middle">L</text>
+  <line x1="130" y1="70" x2="210" y2="70" stroke="#000" stroke-width="1.5"/>
+  <circle cx="210" cy="70" r="3" fill="#000"/>
+  <line x1="210" y1="70" x2="270" y2="70" stroke="#000" stroke-width="1.5"/>
+  <rect x="270" y="62" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/>
+  <text x="285" y="52" font-size="14" text-anchor="middle">R</text>
+  <line x1="300" y1="70" x2="390" y2="70" stroke="#000" stroke-width="1.5"/>
+  <line x1="210" y1="70" x2="210" y2="120" stroke="#000" stroke-width="1.5"/>
+  <line x1="198" y1="120" x2="222" y2="120" stroke="#000" stroke-width="1.5"/>
+  <line x1="198" y1="132" x2="222" y2="132" stroke="#000" stroke-width="1.5"/>
+  <line x1="210" y1="132" x2="210" y2="190" stroke="#000" stroke-width="1.5"/>
+  <text x="226" y="130" font-size="14">C</text>
+  <circle cx="210" cy="190" r="3" fill="#000"/>
+  <circle cx="30" cy="70" r="3" fill="#000"/>
+  <circle cx="30" cy="190" r="3" fill="#000"/>
+  <circle cx="390" cy="70" r="3" fill="#000"/>
+  <circle cx="390" cy="190" r="3" fill="#000"/>
+  <text x="10" y="64" font-size="14">1</text>
+  <text x="6" y="206" font-size="14">1'</text>
+  <text x="398" y="64" font-size="14">2</text>
+  <text x="396" y="206" font-size="14">2'</text>
+</svg>
+</div>
+<p>(a) 上記3つの基本ブロック単体の縦続行列を,それぞれ\(F_L\)(インダクタ\(L\)の直列ブロック),\(F_C\)(コンデンサ\(C\)の並列ブロック),\(F_R\)(抵抗\(R\)の直列ブロック)として,一般形(\(\omega,L,C,R\)の式)で求めよ。</p>
+<p>(b) <b>(a)で求めた3つの行列を,回路の接続順序(端子1側から2側へ)通りに掛け合わせて利用し</b>,図A全体の縦続行列\(F=\begin{pmatrix}A&B\\C&D\end{pmatrix}\)を\(\omega\)の関数として求めよ。さらに,\(L=2\,\mathrm{mH}\),\(C=5\,\mu\mathrm{F}\),\(R=20\,\Omega\)のとき,\(\omega=5000\,\mathrm{rad/s}\)における\(F\)を具体的な数値行列として求めよ。</p>
+<p>(c) <b>(b)で求めた数値行列\(F\)を利用して</b>,端子2-2'に抵抗\(R_L=40\,\Omega\)を接続したときの端子1側から見た入力インピーダンス\(Z_{in}\)を,直交形式および極形式の両方で求めよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a) 基本ブロックの縦続行列</b></p>
+<p>直列インピーダンス\(Z\)のブロックは\(V_1=V_2+ZI_2,\ I_1=I_2\)より\(\begin{pmatrix}1&Z\\0&1\end{pmatrix}\)。並列アドミタンス\(Y\)のブロックは\(V_1=V_2,\ I_1=YV_2+I_2\)より\(\begin{pmatrix}1&0\\Y&1\end{pmatrix}\)。よって</p>
+<p>\(F_L=\begin{pmatrix}1&j\omega L\\0&1\end{pmatrix},\quad F_C=\begin{pmatrix}1&0\\j\omega C&1\end{pmatrix},\quad F_R=\begin{pmatrix}1&R\\0&1\end{pmatrix}\)</p>
+<p><b>(b) (a)の結果の利用:全体の縦続行列</b></p>
+<p>端子1側からL→C→Rの順に接続されているので\(F=F_L\,F_C\,F_R\)(この積の順序を明示することが重要)。まず\(F_LF_C\)を計算する。</p>
+<p>\(F_LF_C=\begin{pmatrix}1&j\omega L\\0&1\end{pmatrix}\begin{pmatrix}1&0\\j\omega C&1\end{pmatrix}=\begin{pmatrix}1+(j\omega L)(j\omega C)&j\omega L\\j\omega C&1\end{pmatrix}=\begin{pmatrix}1-\omega^2LC&j\omega L\\j\omega C&1\end{pmatrix}\)</p>
+<p>これに\(F_R\)を右から掛ける。</p>
+<p>\(F=(F_LF_C)F_R=\begin{pmatrix}1-\omega^2LC&R(1-\omega^2LC)+j\omega L\\j\omega C&1+j\omega RC\end{pmatrix}\)</p>
+<p>(検算:\(AD-BC=(1-\omega^2LC)(1+j\omega RC)-j\omega C\{R(1-\omega^2LC)+j\omega L\}=(1-\omega^2LC)+\omega^2LC=1\)となり,可逆回路の条件\(AD-BC=1\)を満たす。)</p>
+<p>数値代入:\(\omega=5000,\ L=2\times10^{-3},\ C=5\times10^{-6},\ R=20\)とすると,</p>
+<ul><li>\(\omega^2LC=5000^2\times2\times10^{-3}\times5\times10^{-6}=25\times10^{6}\times10^{-8}=0.25\ \Rightarrow\ A=1-0.25=0.75\)</li><li>\(j\omega L=j\,5000\times2\times10^{-3}=j10\)</li><li>\(B=R(1-\omega^2LC)+j\omega L=20\times0.75+j10=15+j10\)</li><li>\(j\omega C=j\,5000\times5\times10^{-6}=j0.025\)</li><li>\(\omega RC=5000\times20\times5\times10^{-6}=0.5\ \Rightarrow\ D=1+j0.5\)</li></ul>
+<p>\(\displaystyle F=\begin{pmatrix}0.75&15+j10\\j0.025&1+j0.5\end{pmatrix}\)</p>
+<p><b>(c) (b)の結果の利用:入力インピーダンス</b></p>
+<p>端子2-2'に\(R_L\)を接続すると\(V_2=R_LI_2\)なので\(V_1=(AR_L+B)I_2,\ I_1=(CR_L+D)I_2\)より</p>
+<p>\(\displaystyle Z_{in}=\frac{V_1}{I_1}=\frac{AR_L+B}{CR_L+D}\)</p>
+<p>\(R_L=40\)を代入する。</p>
+<p>分子:\(AR_L+B=0.75\times40+(15+j10)=30+15+j10=45+j10\)</p>
+<p>分母:\(CR_L+D=j0.025\times40+(1+j0.5)=j1+1+j0.5=1+j1.5\)</p>
+<p>極形式でクロスチェック(検算用):\(|45+j10|=\sqrt{45^2+10^2}=\sqrt{2125}=46.10,\ \arg=\tan^{-1}(10/45)=12.53^\circ\)。\(|1+j1.5|=\sqrt{1+2.25}=\sqrt{3.25}=1.803,\ \arg=\tan^{-1}(1.5)=56.31^\circ\)。よって\(|Z_{in}|=46.10/1.803=25.57,\ \arg Z_{in}=12.53^\circ-56.31^\circ=-43.78^\circ\)。</p>
+<p>直交形式は分母の共役\((1-j1.5)\)を掛けて計算する。</p>
+<p>\((45+j10)(1-j1.5)=45-j67.5+j10-j^2\cdot15=45-j67.5+j10+15=60-j57.5\)</p>
+<p>\(|1+j1.5|^2=1+2.25=3.25\)なので</p>
+<p>\(\displaystyle Z_{in}=\frac{60-j57.5}{3.25}=\frac{240-j230}{13}=18.46-j17.69\ \Omega\)</p>
+<p>(極形式・直交形式の結果が一致し,検算OK。)</p>
+<p>\(\boxed{Z_{in}\approx18.5-j17.7\ \Omega\;=\;25.6\angle{-43.8^\circ}\ \Omega}\)</p>
+<div class="point-box"><strong>要点:</strong> 二端子対回路を基本ブロックに分解したら,各ブロックのF行列を答案上に明示し,物理的な接続順序(左から右)通りに掛け合わせること。順序を変えると別の行列になる。負荷\(R_L\)を接続したときの\(Z_{in}=(AR_L+B)/(CR_L+D)\)は,F行列の定義式\(V_1=AV_2+BI_2,\ I_1=CV_2+DI_2\)と\(V_2=R_LI_2\)から自力で導けるようにしておく。</div>
+<div class="trap"><strong>つまずき:</strong> 本人はこのタイプで,(a)で個々の行列を求めても,(b)で「回路全体の行列を求めよ」と言われると3つの行列の積という形を答案に書かずに配線図から直接A,B,C,Dを計算してしまう癖がある。この問題では(b)の設問文が「(a)の行列を利用して」と明示しているので,必ず\(F=F_LF_CF_R\)の形を先に書き,行列の積として計算過程を残すこと。直接計算すると掛け算の順序ミス(\(F_CF_L\)のように逆順にする等)や符号ミスに気づきにくい。</div>
+</div>
+</details>
+
+<h3>Q7 — 並列RLC回路のアドミタンス軌跡とインピーダンス軌跡 <span class="star">★★★</span></h3>
+<div class="problem">
+<div class="meta">第22講: RLC並列共振の軌跡</div>
+<p>図Bに示す並列RLC回路(\(R,L,C\)が並列に接続され,角周波数\(\omega\)の交流電源で駆動される)について,\(R=50\,\Omega\),\(L=10\,\mathrm{mH}\),\(C=100\,\mu\mathrm{F}\)とする。電源から見たアドミタンスを\(Y=\dfrac{1}{R}+\dfrac{1}{j\omega L}+j\omega C=G+jB\)(\(G,B\)は実数),インピーダンスを\(Z=1/Y=u+jv\)(\(u,v\)は実数)とする。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;">
+  <defs><marker id="arrowQ7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6 Z" fill="#000"/></marker></defs>
+  <circle cx="60" cy="145" r="22" fill="white" stroke="#000" stroke-width="1.5"/>
+  <path d="M48,145 q6,-12 12,0 q6,12 12,0" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="60" y="105" font-size="14" text-anchor="middle">V, &#969;</text>
+  <line x1="60" y1="75" x2="60" y2="123" stroke="#000" stroke-width="1.5"/>
+  <line x1="60" y1="167" x2="60" y2="215" stroke="#000" stroke-width="1.5"/>
+  <line x1="60" y1="75" x2="340" y2="75" stroke="#000" stroke-width="1.5"/>
+  <line x1="88" y1="75" x2="118" y2="75" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ7)"/>
+  <text x="103" y="65" font-size="14" text-anchor="middle">I</text>
+  <line x1="60" y1="215" x2="340" y2="215" stroke="#000" stroke-width="1.5"/>
+  <circle cx="160" cy="75" r="3"/>
+  <circle cx="250" cy="75" r="3"/>
+  <circle cx="160" cy="215" r="3"/>
+  <circle cx="250" cy="215" r="3"/>
+  <line x1="160" y1="75" x2="160" y2="125" stroke="#000" stroke-width="1.5"/>
+  <rect x="152" y="125" width="16" height="40" fill="white" stroke="#000" stroke-width="1.5"/>
+  <line x1="160" y1="165" x2="160" y2="215" stroke="#000" stroke-width="1.5"/>
+  <text x="178" y="149" font-size="14">R</text>
+  <line x1="250" y1="75" x2="250" y2="125" stroke="#000" stroke-width="1.5"/>
+  <path d="M250,125 q10,5 0,10 q10,5 0,10 q10,5 0,10 q10,5 0,10" fill="none" stroke="#000" stroke-width="1.5"/>
+  <line x1="250" y1="165" x2="250" y2="215" stroke="#000" stroke-width="1.5"/>
+  <text x="274" y="149" font-size="14">L</text>
+  <line x1="340" y1="75" x2="340" y2="131" stroke="#000" stroke-width="1.5"/>
+  <line x1="332" y1="131" x2="348" y2="131" stroke="#000" stroke-width="1.5"/>
+  <line x1="332" y1="159" x2="348" y2="159" stroke="#000" stroke-width="1.5"/>
+  <line x1="340" y1="159" x2="340" y2="215" stroke="#000" stroke-width="1.5"/>
+  <text x="356" y="149" font-size="14">C</text>
+</svg>
+</div>
+<p>(a) \(R,L,C\)の値を代入して,\(G\)の値および\(B(\omega)\)の具体的な式(\(\omega\)の関数)を求めよ。また,\(\omega\)が\(0\to\infty\)と変化するとき\(Y\)の軌跡が複素平面上でどのような図形になるか(直線か円か,通る点は何か)を述べ,共振角周波数\(\omega_0\)(\(B=0\)となる\(\omega\))を求めよ。</p>
+<p>(b) <b>(a)で求めた\(G\)の値を利用して</b>,インピーダンス\(Z=1/Y=u+jv\)の軌跡の方程式を導き,中心と半径を数値で求めよ。(ヒント:\(Y=G+jB\)の逆数を計算し,\(u,v\)の関係式に整理すること。)</p>
+<p>(c) <b>(a),(b)の結果を利用して</b>,\(\omega=500\,\mathrm{rad/s}\)のときの\(Y\)および\(Z\)を直交形式で求めよ。さらに,この\(Z\)が(b)で求めた円の方程式を満たすことを確認せよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a) \(Y(\omega)\)の具体形と共振角周波数</b></p>
+<p>\(G=\dfrac{1}{R}=\dfrac{1}{50}=0.02\ \mathrm{S}\)(\(\omega\)に無関係な定数)。</p>
+<p>\(B(\omega)=\omega C-\dfrac{1}{\omega L}=\omega\times10^{-4}-\dfrac{1}{0.01\,\omega}=1.0\times10^{-4}\,\omega-\dfrac{100}{\omega}\ \mathrm{S}\)</p>
+<p>\(B(\omega)\)は\(\omega\)の単調増加関数で,\(\omega\to0\)で\(B\to-\infty\),\(\omega\to\infty\)で\(B\to+\infty\)。実部\(\mathrm{Re}\,Y=G=0.02\)は\(\omega\)に無関係なので,\(Y\)の軌跡は点\((0.02,0)\)を通り虚軸に平行な垂直な直線である。</p>
+<p>共振角周波数は\(B=0\)すなわち\(\omega C=1/(\omega L)\)より</p>
+<p>\(\displaystyle \omega_0=\frac{1}{\sqrt{LC}}=\frac{1}{\sqrt{0.01\times10^{-4}}}=\frac{1}{\sqrt{10^{-6}}}=\frac{1}{10^{-3}}=1000\ \mathrm{rad/s}\)</p>
+<p>(検算:\(B(1000)=1.0\times10^{-4}\times1000-100/1000=0.1-0.1=0\) ✓)</p>
+<p>\(\boxed{G=0.02\ \mathrm{S},\quad \omega_0=1000\ \mathrm{rad/s}}\)</p>
+<p><b>(b) (a)の結果の利用:インピーダンス軌跡(円)の導出</b></p>
+<p>\(Y=G+jB\)の逆数を計算する。</p>
+<p>\(\displaystyle Z=\frac{1}{G+jB}=\frac{G-jB}{G^2+B^2}\ \Rightarrow\ u=\frac{G}{G^2+B^2},\quad v=\frac{-B}{G^2+B^2}\)</p>
+<p>\(u^2+v^2=\dfrac{G^2+B^2}{(G^2+B^2)^2}=\dfrac{1}{G^2+B^2}\)であり,一方\(u\)の定義式より\(G^2+B^2=G/u\)なので,</p>
+<p>\(u^2+v^2=\dfrac{u}{G}\ \Rightarrow\ u^2-\dfrac{u}{G}+v^2=0\ \Rightarrow\ \left(u-\dfrac{1}{2G}\right)^2+v^2=\left(\dfrac{1}{2G}\right)^2\)</p>
+<p>これは中心\(\left(\dfrac{1}{2G},0\right)\),半径\(\dfrac{1}{2G}\left(=\dfrac{R}{2}\right)\)の円である。(a)で求めた\(G=0.02\)を代入すると,</p>
+<p>中心\(=\left(\dfrac{1}{2\times0.02},0\right)=(25,0)\ \Omega\),半径\(=\dfrac{1}{2\times0.02}=25\ \Omega\)</p>
+<p>(確認:\(R/2=50/2=25\)と一致 ✓)</p>
+<p>\(\boxed{(u-25)^2+v^2=25^2}\)(中心\((25,0)\,\Omega\),半径\(25\,\Omega\)の円)</p>
+<p><b>(c) (a),(b)の結果の利用:\(\omega=500\)での検証</b></p>
+<p>\(B(500)=1.0\times10^{-4}\times500-\dfrac{100}{500}=0.05-0.2=-0.15\ \mathrm{S}\)</p>
+<p>\(Y=0.02-j0.15\ \mathrm{S}\)</p>
+<p>\(Z=1/Y\)を計算する。共役を掛けて,</p>
+<p>\(|Y|^2=0.02^2+0.15^2=0.0004+0.0225=0.0229\)</p>
+<p>\(\displaystyle Z=\frac{0.02+j0.15}{0.0229}=\frac{200}{229}+j\frac{1500}{229}=0.873+j6.550\ \Omega\)</p>
+<p>これを(b)の円の方程式に代入して確認する。</p>
+<p>\(\left(u-25\right)^2+v^2=\left(\dfrac{200}{229}-25\right)^2+\left(\dfrac{1500}{229}\right)^2=\left(-\dfrac{5525}{229}\right)^2+\left(\dfrac{1500}{229}\right)^2=\dfrac{5525^2+1500^2}{229^2}=\dfrac{32775625}{52441}=625\)</p>
+<p>\(25^2=625\)と完全に一致するので,この\(Z\)は確かに(b)で求めた円上にある。</p>
+<p>\(\boxed{Y(500)=0.02-j0.15\ \mathrm{S},\quad Z(500)=0.873+j6.550\ \Omega\ (\text{円上に乗ることを確認済み})}\)</p>
+<div class="point-box"><strong>要点:</strong> 並列RLC回路のアドミタンス\(Y=G+jB\)は\(\mathrm{Re}\,Y=G=1/R\)を通る垂直な直線軌跡,インピーダンス\(Z=1/Y\)はそれを反転した,中心\((1/2G,0)=(R/2,0)\),半径\(R/2\)の円軌跡になる。共振角周波数\(\omega_0=1/\sqrt{LC}\)では\(B=0\)となり,\(Y=(1/R,0)\),\(Z=(R,0)\)はどちらも実軸上の点(直線と円がともにこの点で実軸と交わる)になる。</div>
+<div class="trap"><strong>つまずき:</strong> 具体的な\(\omega\)で\(Y,Z\)を計算したら,(a)(b)で導いた一般式・円の方程式に代入して軌跡上に乗ることを確認する習慣をつけると計算ミスの検出に役立つ。逆に(a)(b)の結果を使わず毎回ゼロから\(Y,Z\)を計算し直すだけだと,検算の基準を持てず数値が間違っていても気づけない。</div>
+</div>
+</details>
+
+<!-- ====================== 第23講 ====================== -->
+<h2>第23講: 三相交流の基礎(Δ結線・対称三相)</h2>
+
+<h3>Q8 — Δ結線:相電流から線電流への変換と対称性の確認 <span class="star">★★★</span></h3>
+<div class="problem">
+<div class="meta">第23講: Δ結線・対称三相</div>
+<p>下図のようなΔ結線の三相負荷において,各枝(相)を流れる電流フェーザが</p>
+\[ I_{ab} = 120\sqrt{3} - j120 \, [\mathrm{A}], \quad I_{bc} = j240 \, [\mathrm{A}], \quad I_{ca} = -120\sqrt{3} - j120 \, [\mathrm{A}] \]
+<p>で与えられているとする。次の各問に答えよ。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;">
+  <defs><marker id="arrowQ8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <line x1="210" y1="70" x2="165.5" y2="147.1" stroke="#000" stroke-width="1.5"/>
+  <line x1="150.5" y1="173.1" x2="106" y2="250" stroke="#000" stroke-width="1.5"/>
+  <line x1="106" y1="250" x2="195" y2="250" stroke="#000" stroke-width="1.5"/>
+  <line x1="225" y1="250" x2="314" y2="250" stroke="#000" stroke-width="1.5"/>
+  <line x1="314" y1="250" x2="269.5" y2="172.9" stroke="#000" stroke-width="1.5"/>
+  <line x1="254.5" y1="147" x2="210" y2="70" stroke="#000" stroke-width="1.5"/>
+  <g transform="translate(158,160) rotate(120)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/></g>
+  <text x="134" y="146" font-size="14" text-anchor="middle">Zab</text>
+  <g transform="translate(210,250) rotate(0)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/></g>
+  <text x="210" y="281" font-size="14" text-anchor="middle">Zbc</text>
+  <g transform="translate(262,160) rotate(-120)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/></g>
+  <text x="286" y="146" font-size="14" text-anchor="middle">Zca</text>
+  <circle cx="210" cy="70" r="4" fill="#000"/>
+  <circle cx="106" cy="250" r="4" fill="#000"/>
+  <circle cx="314" cy="250" r="4" fill="#000"/>
+  <text x="191" y="65" font-size="14" text-anchor="middle">a</text>
+  <text x="111" y="273" font-size="14" text-anchor="middle">b</text>
+  <text x="309" y="273" font-size="14" text-anchor="middle">c</text>
+  <line x1="210" y1="70" x2="210" y2="24" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ8)"/>
+  <circle cx="210" cy="20" r="3" fill="#000"/>
+  <text x="222" y="42" font-size="14">Ia</text>
+  <line x1="106" y1="250" x2="66.5" y2="272.5" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ8)"/>
+  <circle cx="63" cy="275" r="3" fill="#000"/>
+  <text x="30" y="288" font-size="14">Ib</text>
+  <line x1="314" y1="250" x2="353.5" y2="272.5" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ8)"/>
+  <circle cx="357" cy="275" r="3" fill="#000"/>
+  <text x="362" y="288" font-size="14">Ic</text>
+  <line x1="212.1" y1="94.3" x2="187.1" y2="137.6" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ8)"/>
+  <text x="207" y="107" font-size="13">Iab</text>
+  <line x1="126" y1="236" x2="176" y2="236" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ8)"/>
+  <text x="151" y="225" font-size="13" text-anchor="middle">Ibc</text>
+  <line x1="291.9" y1="239.7" x2="266.9" y2="196.4" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ8)"/>
+  <text x="278" y="213" font-size="13">Ica</text>
+</svg>
+</div>
+<p>(a) 線電流 \( I_a \) を直交形式(実部・虚部の形)で求めよ。</p>
+<p>(b) 線電流 \( I_b \) を極形式 \( I_b = |I_b|\angle \theta_b \) で求めよ。</p>
+<p>(c) 線電流 \( I_c \) を極形式で求め,さらに \( I_a, I_b, I_c \) が対称三相電流としての3条件をすべて満たすことを確認せよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a)</b> Δ結線のKCLより \( I_a = I_{ab} - I_{ca} \) である(引く順番に注意:\( I_{ca}-I_{ab} \) ではない)。</p>
+\[
+\begin{aligned}
+I_a &= I_{ab} - I_{ca} \\
+&= (120\sqrt3 - j120) - (-120\sqrt3 - j120) \\
+&= (120\sqrt3+120\sqrt3) + j(-120+120) \\
+&= 240\sqrt3 + j0
+\end{aligned}
+\]
+<p>よって \( \boxed{I_a = 240\sqrt3 \, [\mathrm A]} \)(実軸上,角度は\(0°\))。</p>
+<p><b>(b)</b> 同様に \( I_b = I_{bc} - I_{ab} \) より</p>
+\[
+\begin{aligned}
+I_b &= I_{bc}-I_{ab} \\
+&= j240-(120\sqrt3-j120)\\
+&= -120\sqrt3+j(240+120)\\
+&=-120\sqrt3+j360
+\end{aligned}
+\]
+<p>極形式に直す。まず大きさは</p>
+\[
+|I_b|=\sqrt{(120\sqrt3)^2+360^2}=\sqrt{43200+129600}=\sqrt{172800}=240\sqrt3
+\]
+<p>次に角度を決める。実部が負,虚部が正なので \(I_b\) は第2象限にある。まず絶対値どうしで参照角 \(\theta_0\) を求める。</p>
+\[
+\theta_0=\tan^{-1}\frac{360}{120\sqrt3}=\tan^{-1}\sqrt3=60°
+\]
+<p>第2象限なので \( \theta_b = 180° - \theta_0 \) を使う(実部が正のときと同じ感覚で \(\tan^{-1}\) の値をそのまま角度としない)。</p>
+\[
+\theta_b = 180°-60°=120°
+\]
+<p>よって \( \boxed{I_b = 240\sqrt3 \angle 120° \, [\mathrm A]} \)。</p>
+<p><b>(c)</b></p>
+\[
+\begin{aligned}
+I_c &= I_{ca}-I_{bc}\\
+&=(-120\sqrt3-j120)-j240\\
+&=-120\sqrt3-j360
+\end{aligned}
+\]
+<p>大きさは(b)と同じ比なので \(|I_c|=240\sqrt3\)。実部・虚部とも負なので第3象限,参照角も同じ \(\theta_0=60°\)。第3象限では \(\theta_c=-(180°-\theta_0)\) を使う。</p>
+\[
+\theta_c=-(180°-60°)=-120°
+\]
+<p>よって \( \boxed{I_c = 240\sqrt3 \angle -120° \, [\mathrm A]} \)。</p>
+<p>対称三相電流の3条件を確認する。</p>
+<p>① 振幅:\( |I_a|=|I_b|=|I_c|=240\sqrt3\,[\mathrm A] \) で等しい。</p>
+<p>② 位相差:角度が \(0°,120°,-120°\) であり,互いに120°ずつずれている。</p>
+<p>③ ベクトル和:</p>
+\[
+I_a+I_b+I_c=(240\sqrt3-120\sqrt3-120\sqrt3)+j(0+360-360)=0
+\]
+<p>①〜③がすべて成り立つので,\(I_a,I_b,I_c\) は対称三相電流である。</p>
+<div class="point-box"><strong>要点:</strong> Δ結線のKCLは"どの相電流からどの相電流を引くか"の巡回順が命。\(I_a=I_{ab}-I_{ca}\), \(I_b=I_{bc}-I_{ab}\), \(I_c=I_{ca}-I_{bc}\)(ab→ca, bc→ab, ca→bcの順)を図とセットで覚える。極形式変換は①実部・虚部の符号で象限を先に決める→②\(\tan^{-1}(|\mathrm{Im}|/|\mathrm{Re}|)\)で参照角を求める→③象限に応じて\(180°-\theta_0\)(第2象限)や\(-(180°-\theta_0)\)(第3象限)で補正する、の3ステップを毎回機械的に踏む。</div>
+<div class="trap"><strong>つまずき:</strong> 符号の順番を逆にして\(I_{ca}-I_{ab}\)のように計算すると,全体の符号が反転した誤答(\(-240\sqrt3\)など)になる。また(b)(c)で参照角\(60°\)をそのまま最終角度としてしまう誤り(第2象限を\(60°\),第3象限を\(-60°\)と答える)に注意。実部が負のときは必ず\(180°-\theta_0\)(実部負・虚部正)か\(-(180°-\theta_0)\)(実部負・虚部負)の補正が必要になる。</div>
+</div>
+</details>
+
+<h3>Q9 — 対称三相電圧からΔ負荷の線電流を求める <span class="star">★★☆</span></h3>
+<div class="problem">
+<div class="meta">第23講: Δ結線・対称三相</div>
+<p>Δ結線された対称三相負荷があり,各枝には線間電圧(相電圧)</p>
+\[ E_{ab}=100\sqrt3+j100\,[\mathrm V] \]
+<p>が加わっている。電圧は対称三相であり,\(E_{bc}\)は\(E_{ab}\)より位相が120°遅れ,\(E_{ca}\)はさらに\(E_{bc}\)より120°遅れる(\(E_{ab}\)からは240°遅れる)ものとする。各枝のインピーダンスはすべて等しく \(Z=20+j20\sqrt3\,[\Omega]\) である。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;">
+  <defs><marker id="arrowQ9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <line x1="210" y1="70" x2="165.5" y2="147.1" stroke="#000" stroke-width="1.5"/>
+  <line x1="150.5" y1="173.1" x2="106" y2="250" stroke="#000" stroke-width="1.5"/>
+  <line x1="106" y1="250" x2="195" y2="250" stroke="#000" stroke-width="1.5"/>
+  <line x1="225" y1="250" x2="314" y2="250" stroke="#000" stroke-width="1.5"/>
+  <line x1="314" y1="250" x2="269.5" y2="172.9" stroke="#000" stroke-width="1.5"/>
+  <line x1="254.5" y1="147" x2="210" y2="70" stroke="#000" stroke-width="1.5"/>
+  <g transform="translate(158,160) rotate(120)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/></g>
+  <text x="134" y="146" font-size="14" text-anchor="middle">Z</text>
+  <g transform="translate(210,250) rotate(0)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/></g>
+  <text x="210" y="281" font-size="14" text-anchor="middle">Z</text>
+  <g transform="translate(262,160) rotate(-120)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/></g>
+  <text x="286" y="146" font-size="14" text-anchor="middle">Z</text>
+  <circle cx="210" cy="70" r="4" fill="#000"/>
+  <circle cx="106" cy="250" r="4" fill="#000"/>
+  <circle cx="314" cy="250" r="4" fill="#000"/>
+  <text x="191" y="65" font-size="14" text-anchor="middle">a</text>
+  <text x="111" y="273" font-size="14" text-anchor="middle">b</text>
+  <text x="309" y="273" font-size="14" text-anchor="middle">c</text>
+  <line x1="210" y1="70" x2="210" y2="24" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ9)"/>
+  <circle cx="210" cy="20" r="3" fill="#000"/>
+  <text x="222" y="42" font-size="14">Ia</text>
+  <line x1="106" y1="250" x2="66.5" y2="272.5" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ9)"/>
+  <circle cx="63" cy="275" r="3" fill="#000"/>
+  <text x="30" y="288" font-size="14">Ib</text>
+  <line x1="314" y1="250" x2="353.5" y2="272.5" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ9)"/>
+  <circle cx="357" cy="275" r="3" fill="#000"/>
+  <text x="362" y="288" font-size="14">Ic</text>
+  <line x1="212.1" y1="94.3" x2="187.1" y2="137.6" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ9)"/>
+  <text x="207" y="107" font-size="13">Iab</text>
+  <line x1="126" y1="236" x2="176" y2="236" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ9)"/>
+  <text x="151" y="225" font-size="13" text-anchor="middle">Ibc</text>
+  <line x1="291.9" y1="239.7" x2="266.9" y2="196.4" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ9)"/>
+  <text x="278" y="213" font-size="13">Ica</text>
+</svg>
+</div>
+<p>(a) \(E_{ab}\) を極形式で表せ。</p>
+<p>(b) \(E_{bc}\) と \(E_{ca}\) を求めよ。\(E_{ca}\) は直交形式でも示せ。</p>
+<p>(c) 各枝の電流 \(I_{ab}, I_{ca}\) を求め,線電流 \(I_a\) を極形式で求めよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a)</b></p>
+\[
+|E_{ab}|=\sqrt{(100\sqrt3)^2+100^2}=\sqrt{30000+10000}=\sqrt{40000}=200
+\]
+<p>実部・虚部ともに正なので第1象限。</p>
+\[
+\theta=\tan^{-1}\frac{100}{100\sqrt3}=\tan^{-1}\frac{1}{\sqrt3}=30°
+\]
+<p>よって \( \boxed{E_{ab}=200\angle30°\,[\mathrm V]} \)。</p>
+<p><b>(b)</b> 位相が120°ずつ遅れるので,角度を順に引いていく。</p>
+\[
+E_{bc}=200\angle(30°-120°)=200\angle-90°=-j200\,[\mathrm V]
+\]
+\[
+E_{ca}=200\angle(30°-240°)=200\angle-210°=200\angle150°
+\]
+<p>\(-210°\)に\(360°\)を加えると\(150°\)と同じ向きになる。直交形式に直すと,実部が負・虚部が正の第2象限であることに注意して</p>
+\[
+E_{ca}=200(\cos150°+j\sin150°)=200\left(-\frac{\sqrt3}{2}+j\frac12\right)=-100\sqrt3+j100\,[\mathrm V]
+\]
+<p>よって \( \boxed{E_{bc}=-j200\,[\mathrm V],\ E_{ca}=200\angle150°=-100\sqrt3+j100\,[\mathrm V]} \)。</p>
+<p><b>(c)</b> まず\(Z\)を極形式にする。</p>
+\[
+|Z|=\sqrt{20^2+(20\sqrt3)^2}=\sqrt{400+1200}=40,\quad \theta_Z=\tan^{-1}\frac{20\sqrt3}{20}=\tan^{-1}\sqrt3=60°
+\]
+<p>よって\(Z=40\angle60°\,[\Omega]\)。オームの法則\(I=E/Z\)は極形式のまま,大きさを割り角度を引けばよい。</p>
+\[
+I_{ab}=\frac{E_{ab}}{Z}=\frac{200\angle30°}{40\angle60°}=5\angle-30°=5\left(\frac{\sqrt3}{2}-j\frac12\right)=\frac{5\sqrt3}{2}-j\frac52\,[\mathrm A]
+\]
+\[
+I_{ca}=\frac{E_{ca}}{Z}=\frac{200\angle150°}{40\angle60°}=5\angle90°=j5\,[\mathrm A]
+\]
+<p>Δ結線のKCLより \(I_a=I_{ab}-I_{ca}\)。</p>
+\[
+\begin{aligned}
+I_a&=I_{ab}-I_{ca}\\
+&=\left(\frac{5\sqrt3}{2}-j\frac52\right)-j5\\
+&=\frac{5\sqrt3}{2}-j\frac{15}{2}
+\end{aligned}
+\]
+<p>大きさは</p>
+\[
+|I_a|=\sqrt{\left(\frac{5\sqrt3}{2}\right)^2+\left(\frac{15}{2}\right)^2}=\sqrt{\frac{75}{4}+\frac{225}{4}}=\sqrt{75}=5\sqrt3
+\]
+<p>実部が正,虚部が負なので第4象限。</p>
+\[
+\theta_0=\tan^{-1}\frac{15/2}{5\sqrt3/2}=\tan^{-1}\sqrt3=60°,\quad \theta_a=-\theta_0=-60°
+\]
+<p>よって \( \boxed{I_a = 5\sqrt3 \angle -60°\,[\mathrm A]} \)。</p>
+<p>(検算)対称なΔ負荷では線電流の大きさは相電流の\(\sqrt3\)倍になる。\(|I_{ab}|=5\)なので\(\sqrt3\times5=5\sqrt3\)となり,\(|I_a|\)と一致する。</p>
+<div class="point-box"><strong>要点:</strong> 対称三相電圧は,振幅と1相の角度・回転方向(何度ずつ進むか遅れるか)が分かれば,残り2相は角度をずらすだけで決まる。極形式のままの複素数の割り算(オームの法則)は大きさを割り角度を引くだけで済み,直交形式に戻すより速く確実。最後にΔ結線のKCLで枝電流から線電流へ橋渡しする,という一連の流れを1つの問題として押さえておく。</div>
+<div class="trap"><strong>つまずき:</strong> \(150°\)や\(-210°\)のような角度をそのまま覚えようとせず,必ず\(\cos150°=-\cos30°,\ \sin150°=\sin30°\)のように第1象限の基準角(参照角)に戻して直交形式に変換すること。また(c)で\(I_a=I_{ca}-I_{ab}\)のように順番を逆にすると,虚部の符号が反転した誤答(\(\frac{5\sqrt3}{2}+j\frac{15}{2}\)相当,第1象限)になってしまう。</div>
+</div>
+</details>
+
+<!-- ====================== 第24講 ====================== -->
+<h2>第24講: 三相交流本体(Y/Δ結線・電力・不平衡回路)</h2>
+
+<h3>Q10 — 対称Y結線の相電流 — 一般式による導出 【最重要】 <span class="star">★★★</span></h3>
+<div class="problem">
+<div class="meta">第24講: 三相交流本体 — 本人の既知の弱点を直接検証する問題</div>
+<p>対称三相Y結線電源において、各相の相電圧(相電圧基準)を \(E_a=E,\ E_b=a^{-1}E,\ E_c=a^{-2}E\)(\(a=e^{j2\pi/3}\)、\(E\)は実効値の実数)とする。各相には共通の平衡負荷インピーダンス \(Z=|Z|\,e^{j\theta}\)(\(\theta>0\)、誘導性)が接続されている。中性線インピーダンスは0とする。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;">
+  <line x1="210" y1="170" x2="210" y2="130" stroke="#000" stroke-width="1.5"/>
+  <g transform="translate(210,115) rotate(-90)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="black" stroke-width="1.5"/></g>
+  <text x="228" y="119" font-size="14">Z</text>
+  <line x1="210" y1="100" x2="210" y2="60" stroke="#000" stroke-width="1.5"/>
+  <circle cx="210" cy="60" r="3" fill="black"/>
+  <text x="196" y="50" font-size="14" text-anchor="end">a</text>
+  <line x1="210" y1="60" x2="210" y2="25" stroke="#000" stroke-width="1.5"/>
+  <polygon points="210,17 205,27 215,27" fill="black"/>
+  <text x="219" y="38" font-size="14">Ia</text>
+  <line x1="210" y1="170" x2="175.4" y2="190.0" stroke="#000" stroke-width="1.5"/>
+  <g transform="translate(162.4,197.5) rotate(150)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="black" stroke-width="1.5"/></g>
+  <text x="128" y="188" font-size="14">Z</text>
+  <line x1="149.4" y1="205.0" x2="114.7" y2="225" stroke="#000" stroke-width="1.5"/>
+  <circle cx="114.7" cy="225" r="3" fill="black"/>
+  <text x="124" y="217" font-size="14">b</text>
+  <line x1="114.7" y1="225" x2="84.4" y2="242.5" stroke="#000" stroke-width="1.5"/>
+  <polygon points="77.2,246.6 88.4,246.9 82.8,238" fill="black"/>
+  <text x="55" y="253" font-size="14">Ib</text>
+  <line x1="210" y1="170" x2="244.6" y2="190.0" stroke="#000" stroke-width="1.5"/>
+  <g transform="translate(257.6,197.5) rotate(30)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="black" stroke-width="1.5"/></g>
+  <text x="278" y="188" font-size="14">Z</text>
+  <line x1="270.6" y1="205.0" x2="305.3" y2="225" stroke="#000" stroke-width="1.5"/>
+  <circle cx="305.3" cy="225" r="3" fill="black"/>
+  <text x="296" y="217" font-size="14">c</text>
+  <line x1="305.3" y1="225" x2="335.6" y2="242.5" stroke="#000" stroke-width="1.5"/>
+  <polygon points="342.8,246.6 331.6,246.9 337.2,238" fill="black"/>
+  <text x="345" y="253" font-size="14">Ic</text>
+  <circle cx="210" cy="170" r="3" fill="black"/>
+  <text x="218" y="167" font-size="14">N</text>
+  <text x="210" y="285" font-size="12" text-anchor="middle" fill="#333">※ 平衡三相・中性線インピーダンス0のため中性線は省略</text>
+</svg>
+</div>
+<p>(a) \(I_a=E_a/Z\) を、\(E,\ |Z|,\ \theta\) を用いた指数関数形で求めよ。</p>
+<p>(b) 同様の手順で \(I_b,\ I_c\) を求めよ。ただし指数部の符号は(a)の結果と同じ形、すなわち \(-j\left(\theta+\dfrac{2\pi k}{3}\right)\)(\(k=0,1,2\))の形に統一して表せ。</p>
+<p>(c) (b)の結果を用いて \(I_a+I_b+I_c=0\) が \(\theta\) の値に関わらず常に成り立つことを示せ。この結果が意味することを一言で述べよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a)</b> \(I_a=\dfrac{E_a}{Z}=\dfrac{E}{|Z|e^{j\theta}}=\dfrac{E}{|Z|}\,e^{-j\theta}\)。よって \(\boxed{I_a=\dfrac{E}{|Z|}e^{-j\theta}}\)</p>
+<p><b>(b)</b> \(I_b=\dfrac{E_b}{Z}=\dfrac{a^{-1}E_a}{Z}=a^{-1}I_a\)。\(a^{-1}=e^{-j2\pi/3}\) だから \(I_b=e^{-j\frac{2\pi}{3}}\cdot\dfrac{E}{|Z|}e^{-j\theta}=\dfrac{E}{|Z|}\,e^{-j\left(\theta+\frac{2\pi}{3}\right)}\)。よって \(\boxed{I_b=\dfrac{E}{|Z|}e^{-j\left(\theta+\frac{2\pi}{3}\right)}}\)</p>
+<p>同様に \(I_c=\dfrac{E_c}{Z}=\dfrac{a^{-2}E_a}{Z}=a^{-2}I_a\)。\(a^{-2}=e^{-j4\pi/3}\) だから \(I_c=e^{-j\frac{4\pi}{3}}\cdot\dfrac{E}{|Z|}e^{-j\theta}=\dfrac{E}{|Z|}\,e^{-j\left(\theta+\frac{4\pi}{3}\right)}\)。よって \(\boxed{I_c=\dfrac{E}{|Z|}e^{-j\left(\theta+\frac{4\pi}{3}\right)}}\)</p>
+<p>3つとも指数部は \(-j\left(\theta+\dfrac{2\pi k}{3}\right)\)(\(k=0,1,2\))という<b>同じ符号パターン</b>で書けている。<b>\(I_c\) だけ符号を反転させて \(e^{+j(\theta-2\pi/3)}\) のように書くのは誤り。</b>(参考: \(e^{-j4\pi/3}=e^{-j4\pi/3+j2\pi}=e^{j2\pi/3}\) なので \(I_c=\dfrac{E}{|Z|}e^{-j(\theta-2\pi/3)}\) と表しても数値は同じだが、これは指数の主値を \((-\pi,\pi]\) に取り直しただけで、符号を反転させたのではない点に注意。)</p>
+<p><b>(c)</b> \(I_a+I_b+I_c=\dfrac{E}{|Z|}e^{-j\theta}\left[1+e^{-j\frac{2\pi}{3}}+e^{-j\frac{4\pi}{3}}\right]\)。1の3乗根の和の性質 \(1+a^{-1}+a^{-2}=0\)(\(1+a+a^2=0\) と同値)より括弧内は0。したがって \(\theta\) に関わらず \(\boxed{I_a+I_b+I_c=0}\)。</p>
+<p>意味: 平衡三相Y負荷では中性線に電流が流れない(中性線を除いても回路は成立する)——これが「平衡」の定義そのものである。</p>
+<div class="point-box"><strong>要点:</strong> 対称三相量(電圧・電流いずれも)を \(a,a^{-1},a^{-2}\) で表すとき、指数部の符号は \(k=0,1,2\) に対して \(-j(\theta+2\pi k/3)\) の形で一貫させる。\(I_c\) だけ符号が反転することはない。また \(1+a+a^2=0\) の性質から、平衡回路では常に \(I_a+I_b+I_c=0\) となる。</div>
+<div class="trap"><strong>つまずき(本人の既知の弱点):</strong> \(I_a,I_b\) では \(-j(\theta+2\pi k/3)\) の形を保てていたのに、\(I_c\) だけ符号を反転させてしまうミス(実際に起きた誤り)。この問題はそれを直接検証する設問。指数部を書くたびに、直前の相と同じ「\(-j(\theta+\cdots)\)」の型になっているか目で確認すること。</div>
+</div>
+</details>
+
+<h3>Q11 — 不平衡Y結線+中性線 — 各相電流・中性線電流・全消費電力 <span class="star">★★</span></h3>
+<div class="problem">
+<div class="meta">第24講: 三相交流本体</div>
+<p>三相4線式回路(線路・中性線のインピーダンスは0とする)において、電源の相電圧(実効値、相順 a→b→c)を</p>
+<p>\(E_a=200\angle 0^\circ\ \mathrm{V},\quad E_b=200\angle(-120^\circ)\ \mathrm{V},\quad E_c=200\angle 120^\circ\ \mathrm{V}\)</p>
+<p>とする。Y結線の負荷は相ごとに独立(不平衡)で、\(Z_a=20\angle 0^\circ\ \Omega,\ Z_b=20\angle 60^\circ\ \Omega,\ Z_c=10\angle(-90^\circ)\ \Omega\) である。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg" style="max-width:380px;width:100%;">
+  <defs><marker id="arrowQ11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker></defs>
+  <line x1="50" y1="160" x2="230" y2="160" stroke="black" stroke-width="1.5"/>
+  <circle cx="50" cy="160" r="3" fill="black"/>
+  <text x="50" y="182" font-size="14" text-anchor="middle">N'</text>
+  <line x1="175" y1="160" x2="125" y2="160" stroke="black" stroke-width="1.5" marker-end="url(#arrowQ11)"/>
+  <text x="150" y="146" font-size="14" text-anchor="middle">In</text>
+  <circle cx="230" cy="160" r="3" fill="black"/>
+  <text x="240" y="183" font-size="14">N</text>
+  <line x1="230" y1="160" x2="230" y2="60" stroke="black" stroke-width="1.5"/>
+  <line x1="230" y1="60" x2="280" y2="60" stroke="black" stroke-width="1.5"/>
+  <rect x="280" y="52" width="30" height="16" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="295" y="45" font-size="14" text-anchor="middle">Za</text>
+  <line x1="310" y1="60" x2="430" y2="60" stroke="black" stroke-width="1.5"/>
+  <line x1="395" y1="60" x2="360" y2="60" stroke="black" stroke-width="1.5" marker-end="url(#arrowQ11)"/>
+  <text x="377" y="47" font-size="14" text-anchor="middle">Ia</text>
+  <circle cx="430" cy="60" r="3" fill="black"/>
+  <text x="441" y="64" font-size="14">a</text>
+  <line x1="230" y1="160" x2="280" y2="160" stroke="black" stroke-width="1.5"/>
+  <rect x="280" y="152" width="30" height="16" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="295" y="145" font-size="14" text-anchor="middle">Zb</text>
+  <line x1="310" y1="160" x2="430" y2="160" stroke="black" stroke-width="1.5"/>
+  <line x1="395" y1="160" x2="360" y2="160" stroke="black" stroke-width="1.5" marker-end="url(#arrowQ11)"/>
+  <text x="377" y="147" font-size="14" text-anchor="middle">Ib</text>
+  <circle cx="430" cy="160" r="3" fill="black"/>
+  <text x="441" y="164" font-size="14">b</text>
+  <line x1="230" y1="160" x2="230" y2="260" stroke="black" stroke-width="1.5"/>
+  <line x1="230" y1="260" x2="280" y2="260" stroke="black" stroke-width="1.5"/>
+  <rect x="280" y="252" width="30" height="16" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="295" y="283" font-size="14" text-anchor="middle">Zc</text>
+  <line x1="310" y1="260" x2="430" y2="260" stroke="black" stroke-width="1.5"/>
+  <line x1="395" y1="260" x2="360" y2="260" stroke="black" stroke-width="1.5" marker-end="url(#arrowQ11)"/>
+  <text x="377" y="247" font-size="14" text-anchor="middle">Ic</text>
+  <circle cx="430" cy="260" r="3" fill="black"/>
+  <text x="441" y="264" font-size="14">c</text>
+</svg>
+</div>
+<p>(a) 各相電流 \(I_a, I_b, I_c\) を極形式で求めよ。</p>
+<p>(b) KCL(\(I_a+I_b+I_c=-I_n\))を用いて中性線電流 \(I_n\) を極形式で求めよ。</p>
+<p>(c) 三相全体で消費される有効電力の合計 \(P\) を求めよ。(不平衡なので、各相ごとに \(P_k=|E_k||I_k|\cos\theta_k\) を計算して合計する必要があることに注意。)</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a)</b> 各相独立にオームの法則を適用する。</p>
+<p>\(I_a=\dfrac{E_a}{Z_a}=\dfrac{200\angle0^\circ}{20\angle0^\circ}=10\angle0^\circ\ \mathrm{A}\)</p>
+<p>\(I_b=\dfrac{E_b}{Z_b}=\dfrac{200\angle(-120^\circ)}{20\angle60^\circ}=10\angle(-180^\circ)\ \mathrm{A}\)</p>
+<p>\(I_c=\dfrac{E_c}{Z_c}=\dfrac{200\angle120^\circ}{10\angle(-90^\circ)}=20\angle210^\circ\ \mathrm{A}\ (=20\angle(-150^\circ)\ \mathrm{A})\)</p>
+<p>\(\boxed{I_a=10\angle0^\circ,\ I_b=10\angle(-180^\circ),\ I_c=20\angle210^\circ\ [\mathrm{A}]}\)</p>
+<p><b>(b)</b> 直交形式に変換する。\(I_a=10+j0\)。\(I_b=10\angle(-180^\circ)=-10+j0\)。\(I_c=20\angle210^\circ=20(\cos210^\circ+j\sin210^\circ)=20\left(-\dfrac{\sqrt3}{2}-j\dfrac12\right)=-10\sqrt3-j10\)。</p>
+<p>\(I_a+I_b+I_c=(10-10-10\sqrt3)+j(0+0-10)=-10\sqrt3-j10\)</p>
+<p>\(I_n=-(I_a+I_b+I_c)=10\sqrt3+j10\)。極形式へ: \(|I_n|=\sqrt{(10\sqrt3)^2+10^2}=\sqrt{300+100}=\sqrt{400}=20\)、\(\angle I_n=\tan^{-1}\dfrac{10}{10\sqrt3}=\tan^{-1}\dfrac{1}{\sqrt3}=30^\circ\)。</p>
+<p>\(\boxed{I_n=20\angle30^\circ\ \mathrm{A}}\)</p>
+<p><b>(c)</b> 不平衡なので \(P=\sqrt3 V_LI_L\cos\theta\)(平衡専用の公式)は使えず、各相ごとに \(P_k=|E_k||I_k|\cos(\theta_{E_k}-\theta_{I_k})\) を計算して合計する。</p>
+<p>\(P_a=200\times10\times\cos(0^\circ-0^\circ)=200\times10\times1=2000\ \mathrm{W}\)</p>
+<p>\(P_b=200\times10\times\cos(-120^\circ-(-180^\circ))=200\times10\times\cos60^\circ=200\times10\times0.5=1000\ \mathrm{W}\)</p>
+<p>\(P_c=200\times20\times\cos(120^\circ-210^\circ)=200\times20\times\cos(-90^\circ)=200\times20\times0=0\ \mathrm{W}\)</p>
+<p>(\(Z_c\) は角度\(-90^\circ\)の純リアクタンス(無抵抗)なので、実電力を消費しないのは物理的にも整合。)</p>
+<p>\(P=P_a+P_b+P_c=2000+1000+0\)</p>
+<p>\(\boxed{P=3000\ \mathrm{W}}\)</p>
+<div class="point-box"><strong>要点:</strong> 不平衡回路では \(P=\sqrt3V_LI_L\cos\theta\)(平衡専用公式)は使えない。各相ごとに \(P_k=|E_k||I_k|\cos\theta_k\) を求めて足し合わせる。中性線電流はKCL \(I_a+I_b+I_c=-I_n\) から直接求まる。純リアクタンス負荷(角度\(\pm90^\circ\))は実電力を消費しないという物理的直感の確認にもなる。</div>
+<div class="trap"><strong>つまずき:</strong> 不平衡回路であるにもかかわらず平衡専用公式 \(P=\sqrt3V_LI_L\cos\theta\) を誤って適用してしまうミスに注意。角度の引き算(\(\theta_E-\theta_I\))で符号を混同しないこと。</div>
+</div>
+</details>
+
+<h3>Q12 — Δ結線平衡負荷の線電流・全消費電力とY-Δ等価変換による検証 <span class="star">★★★</span></h3>
+<div class="problem">
+<div class="meta">第24講: 三相交流本体</div>
+<p>線間電圧の実効値 \(V_L=200\ \mathrm{V}\) の対称三相電源に、Δ結線された平衡負荷(各相共通のインピーダンス \(Z_\Delta=20\angle60^\circ\ \Omega\))を接続する。線間電圧 \(V_{ab}=200\angle0^\circ\ \mathrm{V}\) を基準とする。</p>
+<div style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;">
+  <defs><marker id="arrowQ12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <line x1="210" y1="70" x2="165.5" y2="147.1" stroke="#000" stroke-width="1.5"/>
+  <line x1="150.5" y1="173.1" x2="106" y2="250" stroke="#000" stroke-width="1.5"/>
+  <line x1="106" y1="250" x2="195" y2="250" stroke="#000" stroke-width="1.5"/>
+  <line x1="225" y1="250" x2="314" y2="250" stroke="#000" stroke-width="1.5"/>
+  <line x1="314" y1="250" x2="269.5" y2="172.9" stroke="#000" stroke-width="1.5"/>
+  <line x1="254.5" y1="147" x2="210" y2="70" stroke="#000" stroke-width="1.5"/>
+  <g transform="translate(158,160) rotate(120)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/></g>
+  <text x="134" y="146" font-size="14" text-anchor="middle">Z&#916;</text>
+  <g transform="translate(210,250) rotate(0)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/></g>
+  <text x="210" y="281" font-size="14" text-anchor="middle">Z&#916;</text>
+  <g transform="translate(262,160) rotate(-120)"><rect x="-15" y="-8" width="30" height="16" fill="white" stroke="#000" stroke-width="1.5"/></g>
+  <text x="286" y="146" font-size="14" text-anchor="middle">Z&#916;</text>
+  <circle cx="210" cy="70" r="4" fill="#000"/>
+  <circle cx="106" cy="250" r="4" fill="#000"/>
+  <circle cx="314" cy="250" r="4" fill="#000"/>
+  <text x="191" y="65" font-size="14" text-anchor="middle">a</text>
+  <text x="111" y="273" font-size="14" text-anchor="middle">b</text>
+  <text x="309" y="273" font-size="14" text-anchor="middle">c</text>
+  <line x1="210" y1="70" x2="210" y2="24" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ12)"/>
+  <circle cx="210" cy="20" r="3" fill="#000"/>
+  <text x="222" y="42" font-size="14">Ia</text>
+  <line x1="106" y1="250" x2="66.5" y2="272.5" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ12)"/>
+  <circle cx="63" cy="275" r="3" fill="#000"/>
+  <text x="30" y="288" font-size="14">Ib</text>
+  <line x1="314" y1="250" x2="353.5" y2="272.5" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ12)"/>
+  <circle cx="357" cy="275" r="3" fill="#000"/>
+  <text x="362" y="288" font-size="14">Ic</text>
+  <line x1="212.1" y1="94.3" x2="187.1" y2="137.6" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ12)"/>
+  <text x="207" y="107" font-size="13">Iab</text>
+  <line x1="126" y1="236" x2="176" y2="236" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ12)"/>
+  <text x="151" y="225" font-size="13" text-anchor="middle">Ibc</text>
+  <line x1="291.9" y1="239.7" x2="266.9" y2="196.4" stroke="#000" stroke-width="1.5" marker-end="url(#arrowQ12)"/>
+  <text x="278" y="213" font-size="13">Ica</text>
+</svg>
+</div>
+<p>(a) Δ結線の相電流 \(I_{ab}\) を極形式で求めよ。</p>
+<p>(b) 線電流 \(I_a\) を、関係式 \(I_a=\sqrt3\,e^{-j\pi/6}I_{ab}\) を用いて求め、その大きさ \(|I_a|\) を求めよ。</p>
+<p>(c) (i) この三相負荷が消費する有効電力の合計 \(P\) を求めよ。(ii) さらに、この負荷をY結線の等価回路に変換したときの相インピーダンス \(Z_Y\) を求め、Y結線として計算しても同じ電力 \(P\) になることを確認せよ。</p>
+</div>
+<details class="answer-toggle">
+<summary>解答・解説を見る</summary>
+<div class="answer-body">
+<p><b>(a)</b> \(I_{ab}=\dfrac{V_{ab}}{Z_\Delta}=\dfrac{200\angle0^\circ}{20\angle60^\circ}=10\angle(-60^\circ)\ \mathrm{A}\)</p>
+<p>\(\boxed{I_{ab}=10\angle(-60^\circ)\ \mathrm{A}}\)</p>
+<p><b>(b)</b> \(I_a=\sqrt3\,e^{-j\pi/6}I_{ab}=\sqrt3\angle(-30^\circ)\times10\angle(-60^\circ)=10\sqrt3\angle(-90^\circ)\ \mathrm{A}\)</p>
+<p>\(\boxed{I_a=10\sqrt3\angle(-90^\circ)\ \mathrm{A},\quad |I_a|=10\sqrt3\approx17.3\ \mathrm{A}}\)</p>
+<p><b>(c)(i)</b> \(P=\sqrt3\,V_LI_L\cos\theta\)。ここで \(\theta\) は負荷インピーダンスの角度(力率角)\(=60^\circ\)。</p>
+<p>\(P=\sqrt3\times200\times10\sqrt3\times\cos60^\circ=(\sqrt3\times10\sqrt3)\times200\times0.5=30\times200\times0.5\)</p>
+<p>\(\boxed{P=3000\ \mathrm{W}}\)</p>
+<p>(検算: Δ結線の相電力の3倍として \(P=3\times|V_{ab}|\times|I_{ab}|\times\cos60^\circ=3\times200\times10\times0.5=3000\ \mathrm{W}\)。一致。)</p>
+<p><b>(c)(ii)</b> \(Z_Y=\dfrac{Z_\Delta}{3}=\dfrac{20\angle60^\circ}{3}=\dfrac{20}{3}\angle60^\circ\ \Omega\approx6.67\angle60^\circ\ \Omega\)</p>
+<p>等価Y結線の相電圧: \(V_{\mathrm{phase}(Y)}=\dfrac{V_L}{\sqrt3}=\dfrac{200}{\sqrt3}\ \mathrm{V}\)。Y結線では線電流=相電流なので \(I_{\mathrm{phase}(Y)}=I_L=10\sqrt3\ \mathrm{A}\)。</p>
+<p>(整合性確認: オームの法則で \(I_{\mathrm{phase}(Y)}=\dfrac{V_{\mathrm{phase}(Y)}}{Z_Y}=\dfrac{200/\sqrt3}{(20/3)\angle60^\circ}=\dfrac{200}{\sqrt3}\times\dfrac{3}{20}\angle(-60^\circ)=10\sqrt3\angle(-60^\circ)\ \mathrm{A}\)、大きさ \(10\sqrt3\ \mathrm{A}\) で(b)の結果と一致。)</p>
+<p>\(P=3\times V_{\mathrm{phase}(Y)}\times I_{\mathrm{phase}(Y)}\times\cos60^\circ=3\times\dfrac{200}{\sqrt3}\times10\sqrt3\times0.5=3\times2000\times0.5\)</p>
+<p>\(\boxed{P=3000\ \mathrm{W}}\)</p>
+<p>→ Δ結線・Y結線どちらで計算しても \(P=3000\ \mathrm{W}\) となり一致することが確認できた。</p>
+<div class="point-box"><strong>要点:</strong> Δ結線では相電圧=線間電圧、線電流=\(\sqrt3\)×相電流(相電流より30°遅れ)。三相電力の公式 \(P=\sqrt3V_LI_L\cos\theta\) の \(\theta\) は負荷インピーダンスの角度(力率角)。Y-Δ等価変換 \(Z_Y=Z_\Delta/3\) は端子から見た電気的性質(線電流・消費電力)を変えないことを、数値で実際に確認する。</div>
+<div class="trap"><strong>つまずき:</strong> Δ結線の線電流はKCLで直接求めるのではなく、関係式 \(I_a=\sqrt3e^{-j\pi/6}I_{ab}\) を使う点に注意(Y結線の式と混同しないこと)。また \(Z_Y=Z_\Delta/3\) は大きさだけでなく複素数(位相角込み)をそのまま1/3にする点に注意。</div>
+</div>
+</details>
+
+<hr>
+<p style="color:#666;font-size:.9em;">全12問、生成後に問題文だけを見せた別の検証で再計算し、数値・符号の一致を確認済み(Q10は自動検証がエラーになったため筆者が手計算で再確認)。間違えた問題があれば <a href="../mistakes.md">mistakes.md</a> に追記して直前見直しで再出題すること。</p>
+
+</body>
+</html>

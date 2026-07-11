@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第四回演習問題 解答</title>
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  @page { size: A4; margin: 25mm; }
+  body {
+    font-family: "游明朝", "Yu Mincho", "ＭＳ 明朝", serif;
+    font-size: 11pt;
+    line-height: 1.8;
+    color: #000;
+    max-width: 160mm;
+    margin: 0 auto;
+  }
+  h1, h2 {
+    font-family: "游ゴシック", "Yu Gothic", "ＭＳ ゴシック", sans-serif;
+    font-weight: bold;
+  }
+  h1 { font-size: 14pt; text-align: center; margin: 1em 0 1.5em; }
+  h2 { font-size: 12pt; margin: 1.2em 0 0.3em; }
+  p  { text-indent: 0; margin: 0 0 0.4em; }
+  mjx-container { margin: 0.4em 0; }
+</style>
+</head>
+<body>
+
+<h1>第四回演習問題 解答</h1>
+
+<h2>1.</h2>
+<p>平面波 $\psi_p = A_p e^{i(px - p^2 t/2m)/\hbar}$ は $|\psi_p|^2 = |A_p|^2$ で位置に依らないので、</p>
+\[ \int_{-\infty}^{\infty} |\psi_p|^2\,dx = \infty \]
+<p>となって規格化できない。そのままでは Born の解釈に乗らない。</p>
+<p>意味を持つのは、いくつかの平面波を重ね合わせて</p>
+\[ \psi(x,t) = \int dp\,\phi(p)\,\psi_p(x,t) \]
+<p>のような波束を作り、$\int|\psi|^2 dx = C < \infty$ となる場合。あとは $\psi/\sqrt{C}$ で規格化すればよい。</p>
+
+<h2>2.</h2>
+<p>(2.17) の両辺の複素共役をとると、</p>
+\[ -i\hbar\,\frac{\partial \psi^{*}}{\partial t} = -\frac{\hbar^2}{2m}\,\frac{\partial^2 \psi^{*}}{\partial x^2} + V^{*}\psi^{*} \]
+<p>$-1$ をかけて整理すれば</p>
+\[ i\hbar\,\frac{\partial \psi^{*}}{\partial t} = \frac{\hbar^2}{2m}\,\frac{\partial^2 \psi^{*}}{\partial x^2} - V^{*}\psi^{*} \]
+
+<h2>3.</h2>
+<p>$P = \psi^{*}\psi$ を $t$ で微分すると</p>
+\[ \frac{\partial P}{\partial t} = \frac{\partial \psi^{*}}{\partial t}\psi + \psi^{*}\frac{\partial \psi}{\partial t} \]
+<p>(2.17) より</p>
+\[ \frac{\partial \psi}{\partial t} = \frac{i\hbar}{2m}\frac{\partial^2 \psi}{\partial x^2} - \frac{i}{\hbar}V\psi \]
+<p>問 2 の式の両辺を $i\hbar$ で割って</p>
+\[ \frac{\partial \psi^{*}}{\partial t} = -\frac{i\hbar}{2m}\frac{\partial^2 \psi^{*}}{\partial x^2} + \frac{i}{\hbar}V^{*}\psi^{*} \]
+<p>これらを代入して、</p>
+\[ \frac{\partial P}{\partial t} = \left(-\frac{i\hbar}{2m}\frac{\partial^2 \psi^{*}}{\partial x^2} + \frac{i}{\hbar}V^{*}\psi^{*}\right)\psi + \psi^{*}\left(\frac{i\hbar}{2m}\frac{\partial^2 \psi}{\partial x^2} - \frac{i}{\hbar}V\psi\right) \]
+<p>運動エネルギー部分とポテンシャル部分でまとめると、</p>
+\[ \frac{\partial P}{\partial t} = -\frac{i\hbar}{2m}\!\left(\frac{\partial^2 \psi^{*}}{\partial x^2}\psi - \psi^{*}\frac{\partial^2 \psi}{\partial x^2}\right) + \frac{i}{\hbar}\psi^{*}\psi\,(V^{*}-V) \]
+<p>これが (2.43)。</p>
+
+<h2>4.</h2>
+<p>$V$ が実数なら $V^{*}-V = 0$ で第二項が消える。残るのは</p>
+\[ \frac{\partial P}{\partial t} = \frac{i\hbar}{2m}\!\left(\psi^{*}\frac{\partial^2 \psi}{\partial x^2} - \frac{\partial^2 \psi^{*}}{\partial x^2}\psi\right) \]
+<p>ここで</p>
+\[ \frac{\partial}{\partial x}\!\left(\psi^{*}\frac{\partial \psi}{\partial x} - \frac{\partial \psi^{*}}{\partial x}\psi\right) = \psi^{*}\frac{\partial^2 \psi}{\partial x^2} - \frac{\partial^2 \psi^{*}}{\partial x^2}\psi \]
+<p>（$\partial\psi^{*}/\partial x \cdot \partial\psi/\partial x$ の項が打ち消す）が使える。$i\hbar/2m = -\hbar/(2mi)$ を使い書き直すと、</p>
+\[ \frac{\partial P}{\partial t} = -\frac{\partial}{\partial x}\!\left[\frac{\hbar}{2mi}\!\left(\psi^{*}\frac{\partial \psi}{\partial x} - \frac{\partial \psi^{*}}{\partial x}\psi\right)\right] \]
+<p>(2.45) が得られた。</p>
+
+<h2>5.</h2>
+<p>(2.45) を $x \in (-\infty,\infty)$ で積分すると、</p>
+\[ \int_{-\infty}^{\infty} \frac{\partial P}{\partial t}\,dx = -\bigl[j(\infty,t) - j(-\infty,t)\bigr] \]
+<p>Born の解釈から $|x|\to\infty$ で $\psi\to 0$、その微分も $0$ に十分速く近づく。よって両端で $j = 0$。左辺は</p>
+\[ \int_{-\infty}^{\infty}\frac{\partial P}{\partial t}dx = \frac{d}{dt}\int_{-\infty}^{\infty} P\,dx = \frac{dP(t)}{dt} \]
+<p>とできるので、</p>
+\[ \frac{dP(t)}{dt} = 0 \]
+<p>これが (2.42)。</p>
+
+<h2>6.</h2>
+<p>$\psi_p = A_p e^{i(px - p^2 t/2m)/\hbar}$ を $x$ で微分して、</p>
+\[ \frac{\partial \psi_p}{\partial x} = \frac{ip}{\hbar}\psi_p,\quad \frac{\partial \psi_p^{*}}{\partial x} = -\frac{ip}{\hbar}\psi_p^{*} \]
+<p>これを (2.46) に入れる：</p>
+\[ j = \frac{\hbar}{2mi}\!\left(\psi_p^{*}\cdot\frac{ip}{\hbar}\psi_p + \frac{ip}{\hbar}\psi_p^{*}\psi_p\right) = \frac{\hbar}{2mi}\cdot\frac{2ip}{\hbar}|A_p|^2 \]
+\[ j(x,t) = \frac{p}{m}|A_p|^2 \]
+
+<h2>7.</h2>
+<p>$|A_p|^2$ は確率密度、$p/m$ は古典的な速度に対応する。だから問 6 の結果は</p>
+\[ j = (\text{確率密度}) \times (\text{速度}) \]
+<p>の形になっている。古典の流れの式と同じ構造。</p>
+<p>また $j$ が $x$ にも $t$ にもよらないので、連続の式 $\partial P/\partial t = -\partial j/\partial x$ の両辺がそのまま $0$ になる。平面波は運動量 $p$ の粒子の流れが空間全体に一様に分布している状態を表していて、これでは粒子がどこにいるか全く決まらない。$\int |\psi_p|^2 dx$ が発散することの裏返しとも言える。</p>
+
+<h2>8.</h2>
+<p>$\psi = A e^{i(kx - \omega t)}$ を $V = -iV_I$ のシュレディンガー方程式に入れる：</p>
+\[ \hbar\omega = \frac{\hbar^2 k^2}{2m} - iV_I \]
+\[ k^2 = \frac{2m}{\hbar^2}(\hbar\omega + iV_I) \]
+<p>右辺が複素数になるので、$k$ も複素数。$k = k_R + i k_I$ とおくと</p>
+\[ k_R^2 - k_I^2 = \frac{2m\omega}{\hbar},\qquad 2 k_R k_I = \frac{2m V_I}{\hbar^2} \]
+<p>$V_I > 0$ のとき $+x$ 向きに進む波として $k_R > 0$ を選ぶと、上の式から $k_I > 0$ になる。波動関数は</p>
+\[ \psi(x,t) = A\,e^{-k_I x}\,e^{i(k_R x - \omega t)} \]
+\[ |\psi|^2 = |A|^2 e^{-2k_I x} \]
+<p>となって、進む向きに振幅が指数的に減る。</p>
+<p>波束についても見ておく。(2.43) で $V^{*}-V = 2iV_I$ なので、</p>
+\[ \frac{\partial P}{\partial t} = -\frac{\partial j}{\partial x} - \frac{2V_I}{\hbar}P \]
+<p>全空間で積分すると</p>
+\[ \frac{dP(t)}{dt} = -\frac{2V_I}{\hbar}\int |\psi|^2\,dx \]
+<p>$V_I > 0$ なら全確率が時間とともに減る。粒子がこの領域に入ると吸収されて消えていく描像になる。逆に $V_I < 0$ なら確率が増える。ポテンシャルが実数でないと確率保存の前提が崩れるという、講義で出てきた条件 3 の意味がよく分かる例だと思う。</p>
+
+</body>
+</html>

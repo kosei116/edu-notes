@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 中間 カンペ原稿（A3縦・鉛筆用・全網羅・表と図のみ）</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  @page { size: A3 portrait; margin: 7mm; }
+  * { box-sizing: border-box; }
+  body { font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif; color:#000; margin:0; background:#bbb; }
+  .page { width:297mm; min-height:420mm; background:#fff; margin:8px auto; padding:6mm 5mm;
+          column-count:2; column-gap:5mm; }
+  .page-label{ column-span:all; font-weight:700; font-size:11px; border:1.5px solid #000;
+               padding:2px 6px; margin-bottom:4px; }
+  .spine{ column-span:all; border:2px solid #000; padding:3px 6px; font-size:10px;
+          font-weight:700; margin-bottom:5px; }
+  .spine .sub{ font-weight:400; font-size:9px; }
+  .sec{ break-inside:avoid; border:1px solid #000; border-radius:3px;
+        padding:2px 5px 4px; margin:0 0 5px; font-size:9.5px; line-height:1.38; }
+  .sec > h3{ margin:-2px -5px 3px; padding:2px 5px; font-size:10.5px; font-weight:700;
+             border-bottom:1.5px solid #000; background:#e6e6e6; }
+  .sec h4{ margin:3px 0 1px; font-size:9.6px; font-weight:700;
+           text-decoration:underline; }
+  ul{ margin:1px 0; padding-left:14px; } li{ margin:0.5px 0; }
+  table{ border-collapse:collapse; width:100%; font-size:9px; margin:1px 0; }
+  th,td{ border:1px solid #000; padding:1px 3px; vertical-align:top; }
+  th{ background:#e6e6e6; }
+  b{ font-weight:700; } .u{ text-decoration:underline; }
+  .arrow{ font-family:monospace; font-size:9px; margin:1px 0; line-height:1.5; }
+  .box-em{ border:1.4px solid #000; padding:0 2px; font-weight:700; display:inline-block; }
+  .dev{ font-size:8.7px; color:#222; }
+  .dev::before{ content:"〔発展〕"; font-weight:700; }
+  .draw{ border:1.4px dashed #000; padding:2px 4px; margin:2px 0; font-size:8.8px; }
+  figure{ margin:2px 0; text-align:center; }
+  svg{ display:block; margin:1px auto; }
+  .cap{ font-size:8.5px; color:#222; line-height:1.25; text-align:left; }
+  .tech{ column-span:all; border:2px solid #000; padding:3px 6px; font-size:9.6px;
+         font-weight:700; margin-top:2px; }
+  @media print{ body{background:#fff;} .page{margin:0;} }
+</style>
+</head>
+<body>
+
+<!-- ============ ページ1 ============ -->
+<section class="page">
+  <div class="page-label">生理学 中間カンペ原稿（鉛筆・全網羅・表と図のみ）／ページ1：Season 1〜3　※〔発展〕は出題確率低</div>
+
+  <div class="spine">
+    背骨：①細胞という単位 → ②エネルギー/膜輸送 → ③動く細胞 → ④細胞内シグナル → ⑤電位の旅 → ⑥シナプスと記憶
+    <div class="sub">Ca²⁺＝[③筋収縮][④Gq][⑥LTP] 共通／膜の内外差＝[②輸送][⑤電位]を作る／全編「機能=タンパク質の立体構造・構造変化で働く」</div>
+  </div>
+
+  <!-- Season 1 -->
+  <div class="sec">
+    <h3>① 細胞という単位</h3>
+
+    <h4>生理学とは／語源</h4>
+    <table><tr><td>生理学</td><td>生物が<b>正常に機能する仕組み</b>を理解する学問</td></tr>
+    <tr><td>Physiology の語源</td><td>Physis（<b>自然</b>）＋ logos（<b>学問</b>）</td></tr></table>
+
+    <h4>生命＝散逸構造</h4>
+    <table><tr><th></th><th>機械</th><th>生物</th></tr>
+    <tr><th>外部エネで動く</th><td>○</td><td>○</td></tr>
+    <tr><th>構造維持にエネ要</th><td>×</td><td><b>○</b></td></tr>
+    <tr><th>発熱</th><td>OK</td><td><b>致命的</b>(変性)</td></tr>
+    <tr><th>反応</th><td>大きな反応・燃焼</td><td><b>小分け・省エネ</b></td></tr></table>
+    <div class="arrow">秩序⇄崩壊。生命＝エネ流入で <span class="u">平衡を免れる</span>（シュレディンガー/プリゴジン）</div>
+
+    <h4>階層性</h4>
+    <div class="arrow">分子 → 細胞 → 組織 → 器官 → 個体</div>
+    <div class="arrow">単細胞=ゾウリムシ／多細胞=ヒト37兆個・約200種の細胞</div>
+
+    <h4>セントラルドグマ</h4>
+    <div class="arrow">DNA <b>──転写(RNAポリメラーゼ)──→</b> RNA <b>──翻訳──→</b> タンパク質</div>
+    <div class="arrow">複製：DNA → DNA</div>
+    <div class="arrow">翻訳：コドン(3塩基)=1アミノ酸 → tRNAが運ぶ → リボソームが連結</div>
+    <table><tr><th></th><th>DNA</th><th>RNA</th></tr>
+    <tr><th>糖</th><td>デオキシリボース</td><td>リボース</td></tr>
+    <tr><th>鎖</th><td>二重らせん</td><td>一本鎖</td></tr>
+    <tr><th>塩基</th><td>A T G <b>C</b></td><td>A <b>U</b> G C</td></tr>
+    <tr><th>対</th><td colspan="2">A-T, G-C</td></tr></table>
+
+    <h4>発現制御 7ステップ（穴埋め）</h4>
+    <table><tr><td>①</td><td>転写</td><td>⑤</td><td>翻訳</td></tr>
+    <tr><td>②</td><td>RNAスプライシング</td><td>⑥</td><td>タンパク質分解</td></tr>
+    <tr><td>③</td><td>mRNA核外輸送</td><td>⑦</td><td>タンパク質活性調節</td></tr>
+    <tr><td>④</td><td>mRNA分解</td><td colspan="2">→同じゲノムから多様な細胞</td></tr></table>
+
+    <h4>タンパク質</h4>
+    <div class="arrow">20種アミノ酸 → 折りたたみ(静電/水素/ファンデルワールス) → 疎水性コア</div>
+    <table><tr><th colspan="2">機能8種</th></tr>
+    <tr><td>酵素</td><td>シグナル</td></tr>
+    <tr><td>構造</td><td>受容体</td></tr>
+    <tr><td>輸送</td><td>遺伝子調節</td></tr>
+    <tr><td>モーター</td><td>貯蔵</td></tr></table>
+
+    <h4>細胞小器官</h4>
+    <table><tr><th>器官</th><th>役割</th></tr>
+    <tr><td>核</td><td>遺伝情報</td></tr>
+    <tr><td>ミトコンドリア</td><td>ATP合成</td></tr>
+    <tr><td>ゴルジ体</td><td>タンパク質加工</td></tr>
+    <tr><td>細胞膜</td><td>外と内を仕切る</td></tr></table>
+
+    <h4>細胞膜（脂質二重膜・厚さ5nm・両親媒性）</h4>
+    <table><tr><th colspan="2">細胞膜の機能（DNA複製はしない）</th></tr>
+    <tr><td>①</td><td>外と内を仕切る</td></tr>
+    <tr><td>②</td><td>情報を受け取る</td></tr>
+    <tr><td>③</td><td>栄養の取り込み</td></tr>
+    <tr><td>④</td><td>老廃物の排出</td></tr></table>
+    <table><tr><th>物質</th><th>通過</th></tr>
+    <tr><td>非極性小分子(O₂/CO₂/ステロイド)</td><td>○</td></tr>
+    <tr><td>H₂O・小極性(エタノール)</td><td>△</td></tr>
+    <tr><td>大型極性(アミノ酸/糖)</td><td>×</td></tr>
+    <tr><td><b>イオン</b></td><td><b>×</b></td></tr></table>
+    <table><tr><th colspan="2">膜タンパク3役（ゲノムの30%）</th></tr>
+    <tr><td>①</td><td>物質輸送（チャネル/トランスポーター）</td></tr>
+    <tr><td>②</td><td>構造安定化（裏打ち=スペクトリン-アクチン）</td></tr>
+    <tr><td>③</td><td>シグナル伝達（受容体）</td></tr></table>
+    <table><tr><th colspan="2">膜への結合様式 4種</th></tr>
+    <tr><td>1</td><td>膜貫通(αヘリックス/βバレル)</td></tr>
+    <tr><td>2</td><td>αヘリックス単相結合</td></tr>
+    <tr><td>3</td><td>脂質連結</td></tr>
+    <tr><td>4</td><td>タンパク質付着</td></tr></table>
+    <div class="arrow">補助：コレステロール → 流動性↓／糖鎖 → ぬめり・認識</div>
+    <div class="dev">形質≠遺伝子のみ。反応拡散方程式(チューリング)で模様形成／身長・性格・獲得形質・非遺伝性疾患</div>
+
+    <figure>
+      <svg width="220" height="74" viewBox="0 0 220 74">
+        <rect x="14" y="24" width="46" height="22" fill="none" stroke="#000"/><text x="25" y="39" font-size="11">DNA</text>
+        <rect x="92" y="24" width="46" height="22" fill="none" stroke="#000"/><text x="103" y="39" font-size="11">RNA</text>
+        <rect x="168" y="24" width="46" height="22" fill="none" stroke="#000"/><text x="172" y="39" font-size="9">タンパク質</text>
+        <line x1="60" y1="35" x2="90" y2="35" stroke="#000" marker-end="url(#a1)"/>
+        <line x1="138" y1="35" x2="166" y2="35" stroke="#000" marker-end="url(#a1)"/>
+        <text x="62" y="30" font-size="8">転写</text><text x="140" y="30" font-size="8">翻訳</text>
+        <path d="M20,24 Q37,8 88,18" fill="none" stroke="#000" stroke-dasharray="3,2" marker-end="url(#a1)"/><text x="38" y="13" font-size="7">複製</text>
+        <defs><marker id="a1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z"/></marker></defs>
+      </svg>
+      <div class="cap">セントラルドグマ。</div>
+    </figure>
+  </div>
+
+  <!-- Season 2 -->
+  <div class="sec">
+    <h3>② エネルギーと膜輸送</h3>
+
+    <h4>イオン濃度勾配</h4>
+    <table><tr><th>多い側</th><th>イオン</th></tr>
+    <tr><td>細胞外</td><td>Na⁺ Cl⁻ Ca²⁺</td></tr>
+    <tr><td>細胞内</td><td>K⁺</td></tr>
+    <tr><td>同じ</td><td>Mg²⁺</td></tr>
+    <tr><td>小胞体に貯蔵</td><td>Ca²⁺</td></tr></table>
+
+    <h4>膜を横切る輸送 3種</h4>
+    <table><tr><th>輸送</th><th>勾配</th><th>担い手</th><th>エネ</th></tr>
+    <tr><td>①浸透</td><td>水だけ</td><td>アクアポリン(イオン×)</td><td>不要</td></tr>
+    <tr><td>②受動</td><td>従う</td><td>物質=トランスポーター／イオン=チャネル</td><td>不要</td></tr>
+    <tr><td>③能動</td><td>逆らう</td><td>ポンプ</td><td><b>ATP要</b></td></tr></table>
+
+    <h4>エネルギー運搬体</h4>
+    <table><tr><th>タイプ</th><th>分子</th></tr>
+    <tr><td>①高エネリン酸</td><td><b>ATP</b>(→ADP 11-13kJ/mol)・GTP</td></tr>
+    <tr><td>②電子/水素</td><td>NADH・FADH₂・NADPH</td></tr></table>
+
+    <h4>細胞呼吸 3ステージ</h4>
+    <table><tr><th>段階</th><th>場所</th><th>産物（グルコース→）</th></tr>
+    <tr><td>解糖</td><td>細胞質</td><td>ピルビン酸×2・<b>ATP2</b>・NADH2</td></tr>
+    <tr><td>ピルビン酸→アセチルCoA</td><td>ミトコ</td><td>アセチルCoA・CO₂・NADH</td></tr>
+    <tr><td>クエン酸回路</td><td>マトリックス</td><td>NADH3・FADH₂1・GTP1・CO₂2 （／アセチルCoA）</td></tr>
+    <tr><td>電子伝達系</td><td>内膜</td><td>H⁺を膜間腔へ → 勾配 → ATP大量</td></tr></table>
+
+    <h4>電子伝達系の中身</h4>
+    <div class="arrow">NADH → 複合体 → <b>ユビキノン</b> → <b>シトクロムc</b> → O₂+H⁺ → H₂O</div>
+    <div class="arrow">各段で H⁺ を膜間腔へ汲む → <b>プロトン駆動力</b>（ΔV + ΔpH）</div>
+
+    <h4>ミトコンドリア構造</h4>
+    <table><tr><th>部位</th><th>位置/役割</th></tr>
+    <tr><td>外膜</td><td>一番外</td></tr>
+    <tr><td>膜間腔</td><td>外膜と内膜の間（H⁺溜まる）</td></tr>
+    <tr><td>内膜=クリステ</td><td>ひだ。電子伝達系・ATP合成酵素</td></tr>
+    <tr><td>マトリックス</td><td>内膜の中。クエン酸回路</td></tr></table>
+    <div class="arrow">多く存在する細胞 ＝ <b>エネルギー消費の多い細胞（筋肉など）</b>／機能低下 → ATP産生↓</div>
+
+    <h4>ATP合成酵素</h4>
+    <div class="arrow">F₁（α3β3γ・βがATP/ADP結合）+ Fₒ（H⁺で回転）</div>
+    <div class="arrow">H⁺勾配 → Fₒ回転 → βがADPをリン酸化 → ATP</div>
+    <div class="dev">H⁺勾配なし → 逆回転 → ATP消費してH⁺ポンプ</div>
+
+    <h4>ATP収率</h4>
+    <table><tr><td>解糖だけ</td><td><b>2個</b></td></tr>
+    <tr><td>電子伝達系まで</td><td><b>30個</b></td></tr>
+    <tr><td>解糖のNADH</td><td>膜を通れず → 割引</td></tr></table>
+  </div>
+
+  <!-- Season 3 -->
+  <div class="sec">
+    <h3>③ 動く細胞（細胞骨格＋モーター）</h3>
+
+    <h4>細胞骨格 3種</h4>
+    <table><tr><th>種</th><th>太さ</th><th>エネ</th><th>挙動</th><th>役割</th></tr>
+    <tr><td>アクチン</td><td>7-9nm</td><td><b>ATP</b></td><td>+端伸/-端縮=<b>トレッドミル</b>・柔軟</td><td>膜直下・運動・筋収縮</td></tr>
+    <tr><td>微小管</td><td>25nm</td><td><b>GTP</b></td><td>両端で重合脱重合=<b>動的不安定</b>(カタストロフ)・中空13本・中心体から</td><td>輸送レール・分裂</td></tr>
+    <tr><td>中間径</td><td>10nm</td><td>—</td><td>ロープ状・運動しない</td><td>引張支持</td></tr></table>
+    <div class="arrow">アクチン再構成 ON/OFF = 低分子量GTPase（<b>Rho/Rac/Cdc42</b>）</div>
+    <div class="arrow">中心体に <b>γチューブリン</b> → 微小管+端が伸びる</div>
+
+    <h4>アクチンの役割（具体）</h4>
+    <table><tr><td>微絨毛</td><td>糸状仮足(運動先端)</td></tr>
+    <tr><td>細胞質収縮束</td><td>収縮環(分裂のくびれ)</td></tr></table>
+
+    <h4>微小管の役割</h4>
+    <div class="arrow">小器官の配置／細胞内輸送のレール／分裂の紡錘体</div>
+
+    <h4>モーター ↔ 細胞骨格</h4>
+    <table><tr><th>モーター</th><th>レール</th><th>方向</th><th>用途</th></tr>
+    <tr><td>ミオシンII</td><td>アクチン</td><td>−→+</td><td>筋収縮</td></tr>
+    <tr><td>ミオシンV</td><td>アクチン</td><td>−→+</td><td>小胞輸送(1µm/s)</td></tr>
+    <tr><td>キネシン</td><td>微小管</td><td><b>+端へ</b></td><td>1ATP=16nm,0.3µm/s</td></tr>
+    <tr><td>ダイニン</td><td>微小管</td><td><b>−端へ</b></td><td>繊毛・鞭毛</td></tr></table>
+    <div class="arrow">繊毛・鞭毛=<b>9+2</b>構造（モーターはダイニン）</div>
+
+    <h4>細胞運動の協調</h4>
+    <div class="arrow">アクチン重合で仮足を出す → <b>focal contact</b>(インテグリン)で接着 → ミオシンで後方を引く</div>
+
+    <h4>筋収縮 サイクル（クロスブリッジ）</h4>
+    <div class="arrow">①強結合 → ②<b>ATP結合</b>で離れる → ③ATP→ADP+Pi 加水分解で頭部起き → ④<b>ADP放出</b>で首振り＝力発生 → ①…</div>
+    <span class="box-em">Ca²⁺ → トロポニン → トロポミオシンずれ → ミオシン結合部位露出</span>
+    <div class="arrow">平滑筋：Ca²⁺ → ミオシン軽鎖キナーゼ → 軽鎖リン酸化 → 収縮</div>
+
+    <div class="draw"><b>図示①「筋肉の模式図」</b>(下を写経)：Z盤2本／太=ミオシン中央／細=アクチン(Z盤に付く)／中央へ滑る矢印</div>
+    <figure>
+      <svg width="240" height="104" viewBox="0 0 240 104">
+        <line x1="20" y1="8" x2="20" y2="94" stroke="#000" stroke-width="3"/><line x1="220" y1="8" x2="220" y2="94" stroke="#000" stroke-width="3"/>
+        <text x="10" y="103" font-size="9">Z盤</text><text x="210" y="103" font-size="9">Z盤</text>
+        <g stroke="#000" stroke-width="1.2">
+          <line x1="20" y1="28" x2="108" y2="28"/><line x1="20" y1="52" x2="108" y2="52"/><line x1="20" y1="76" x2="108" y2="76"/>
+          <line x1="220" y1="28" x2="132" y2="28"/><line x1="220" y1="52" x2="132" y2="52"/><line x1="220" y1="76" x2="132" y2="76"/>
+        </g>
+        <g stroke="#000" stroke-width="4.5">
+          <line x1="78" y1="28" x2="162" y2="28"/><line x1="78" y1="52" x2="162" y2="52"/><line x1="78" y1="76" x2="162" y2="76"/>
+        </g>
+        <text x="34" y="20" font-size="8">細=アクチン</text><text x="92" y="94" font-size="8">太=ミオシン</text>
+        <line x1="58" y1="88" x2="92" y2="88" stroke="#000" stroke-width="1.2" marker-end="url(#m1)"/>
+        <line x1="182" y1="88" x2="148" y2="88" stroke="#000" stroke-width="1.2" marker-end="url(#m1)"/>
+        <defs><marker id="m1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z"/></marker></defs>
+      </svg>
+    </figure>
+  </div>
+
+</section>
+
+<!-- ============ ページ2 ============ -->
+<section class="page">
+  <div class="page-label">ページ2：Season 4〜6 ＋ 試験テク</div>
+
+  <!-- Season 4 -->
+  <div class="sec">
+    <h3>④ 細胞内シグナル</h3>
+
+    <h4>全体フレーム</h4>
+    <div class="arrow">外シグナル分子 → 受容体 → 細胞内シグナル → 応答</div>
+
+    <h4>シグナル方式 4種</h4>
+    <table><tr><th>方式</th><th>届く範囲</th><th>放出物</th></tr>
+    <tr><td>内分泌</td><td>血流・全身</td><td>ホルモン</td></tr>
+    <tr><td>パラクリン</td><td>近隣の細胞</td><td>局所メディエーター</td></tr>
+    <tr><td>神経</td><td>シナプス</td><td><b>神経伝達物質</b></td></tr>
+    <tr><td>接触(Notch-Delta)</td><td>隣の細胞（膜to膜）</td><td>膜タンパク</td></tr></table>
+
+    <h4>接触型 Notch-Delta</h4>
+    <div class="arrow">Delta結合 → Notch切断（<b>NICD</b>切出） → <b>Hes</b>発現 → 神経分化抑制（遅・長期）</div>
+
+    <h4>疎水性 vs 親水性</h4>
+    <table><tr><th></th><th>疎水性</th><th>親水性</th></tr>
+    <tr><th>例</th><td>ステロイド・脂溶性ビタミン</td><td>アミノ酸・ペプチド</td></tr>
+    <tr><th>膜</th><td>通る</td><td>通れない</td></tr>
+    <tr><th>受容体</th><td>細胞内</td><td>膜表面</td></tr>
+    <tr><th>経路</th><td>核移行→転写（遅・長期）</td><td>3型（次表）</td></tr>
+    <tr><th>DNA結合</th><td><b>Zn²⁺</b> ジンクフィンガー・2量体</td><td>—</td></tr></table>
+    <table><tr><td>応答が速い</td><td>既存タンパクの活性変化</td></tr>
+    <tr><td>応答が遅い</td><td>新たな遺伝子発現</td></tr></table>
+
+    <h4>伝達物質の放出＝エキソサイトーシス</h4>
+    <div class="arrow">小胞 + <b>Rab</b> → <b>v-SNARE + t-SNARE</b> → 膜融合 → 放出</div>
+
+    <h4>膜表面受容体 3型</h4>
+    <table><tr><th>型</th><th>速さ</th><th>仕組み</th></tr>
+    <tr><td>GPCR</td><td>秒〜分</td><td><b>7回膜貫通</b>・Gタンパク(αβγ)・αがGTP/GDP・800種・薬標的30%</td></tr>
+    <tr><td>イオンチャネル型</td><td><b>ms</b></td><td>4〜5サブユニット・<b>選択フィルター</b>・濃度勾配</td></tr>
+    <tr><td>酵素共役(RTK)</td><td>分〜時間</td><td>2量体化→自己リン酸化→Ras→MAP・低濃度10⁻⁹〜10⁻¹¹M</td></tr></table>
+
+    <h4>Gタンパク経路 3種</h4>
+    <table><tr><th>G</th><th>経路</th><th>セカンドメッセンジャー</th></tr>
+    <tr><td>Gs</td><td>アデニル酸シクラーゼ↑</td><td><b>cAMP増</b> → PKA</td></tr>
+    <tr><td>Gi</td><td>アデニル酸シクラーゼ↓</td><td><b>cAMP減</b></td></tr>
+    <tr><td>Gq</td><td>ホスホリパーゼC</td><td><b>DAG + IP₃</b> → 小胞体Ca²⁺放出</td></tr></table>
+    <div class="arrow">例：cAMP → PKA → ホスホリラーゼキナーゼ → グリコーゲン分解</div>
+    <div class="arrow">リン酸化 = ATPからPi付加 → 構造変化 → 活性ON/OFF</div>
+    <span class="box-em">情報伝達の本質＝タンパク質の構造変化</span>
+
+    <div class="draw"><b>図示②「グルタミン酸→Ca²⁺チャネル」</b>：●Glu／チャネル／Ca²⁺の太矢印を外→内へ</div>
+    <figure>
+      <svg width="220" height="92" viewBox="0 0 220 92">
+        <line x1="8" y1="36" x2="212" y2="36" stroke="#000"/><line x1="8" y1="50" x2="212" y2="50" stroke="#000"/>
+        <text x="10" y="17" font-size="8">細胞外(Ca²⁺多)</text><text x="10" y="83" font-size="8">細胞内</text>
+        <path d="M98,31 L94,55 M126,31 L130,55" stroke="#000" stroke-width="2.5" fill="none"/>
+        <text x="136" y="46" font-size="8">Ca²⁺チャネル</text>
+        <circle cx="112" cy="25" r="4.5" fill="#000"/><text x="120" y="23" font-size="8">●グルタミン酸</text>
+        <line x1="112" y1="31" x2="112" y2="78" stroke="#000" stroke-width="3.5" marker-end="url(#m2)"/>
+        <text x="116" y="72" font-size="9">Ca²⁺</text>
+        <defs><marker id="m2" markerWidth="9" markerHeight="9" refX="4" refY="7" orient="auto"><path d="M0,0 L8,0 L4,8 Z"/></marker></defs>
+      </svg>
+    </figure>
+  </div>
+
+  <!-- Season 5 -->
+  <div class="sec">
+    <h3>⑤ 電位の旅</h3>
+
+    <h4>興奮性細胞</h4>
+    <table><tr><th>○（興奮性）</th><th>×</th></tr>
+    <tr><td>ニューロン・骨格筋・有毛細胞・視細胞</td><td><b>赤血球</b></td></tr></table>
+    <div class="arrow">ニューロン構造：樹状突起(入力) → 細胞体 → 軸索(出力)・ミエリン鞘=伝導加速</div>
+
+    <h4>等価電気回路（回路理論）</h4>
+    <table><tr><th>素子</th><th>=何</th></tr>
+    <tr><td>コンデンサ Cₘ</td><td>脂質二重膜</td></tr>
+    <tr><td>抵抗 g_K</td><td>イオンチャネル</td></tr>
+    <tr><td>電池 E_K</td><td>濃度勾配</td></tr></table>
+    <div class="arrow">受動応答（RC充電）：\( V(t)=V_{max}(1-e^{-t/RC}) \)</div>
+    <div class="arrow">導出：\(I=C\frac{dV}{dt}\) → キルヒホッフ \(E-RC\frac{dV}{dt}-V=0\) を解く</div>
+
+    <h4>2種のイオンの流れ</h4>
+    <table><tr><td>拡散電流</td><td><b>フィックの法則</b>（濃度勾配）</td></tr>
+    <tr><td>ドリフト電流</td><td><b>オームの法則</b>（電位勾配）</td></tr>
+    <tr><td>釣り合い(J=0)</td><td>→ Nernst式</td></tr></table>
+
+    <h4>膜電位の測定法</h4>
+    <div class="arrow"><b>細胞内に微小電極を刺入</b> ＋ 細胞外の<b>不関電極(アース 0mV)</b> → 2点の電位差を計測</div>
+
+    <h4>静止膜電位</h4>
+    <div class="arrow">静止時=<b>K⁺漏洩チャネル</b>のみ開 → K⁺濃度勾配(外向)と電位勾配(内向)が釣り合う</div>
+    <div class="arrow">Nernst(37℃)：\( V=62\log_{10}\frac{C_o}{C_i} \)</div>
+    <table><tr><td>K⁺単独計算</td><td><b>−83mV</b></td></tr>
+    <tr><td>実測（Naも漏れる）</td><td><b>−65mV</b></td></tr></table>
+    <table><tr><td>脱分極</td><td>静止より正へ</td></tr>
+    <tr><td>過分極</td><td>静止よりさらに負へ</td></tr>
+    <tr><td>再分極</td><td>ピーク後に戻る</td></tr></table>
+
+    <h4>チャネル3種（活動電位に関わる）</h4>
+    <table><tr><td>電位依存</td><td>膜電位変化で開</td></tr>
+    <tr><td>リガンド依存</td><td>物質結合で開</td></tr>
+    <tr><td>機械刺激依存</td><td>力で開</td></tr></table>
+
+    <h4>活動電位サイクル</h4>
+    <div class="arrow">閾値超 → <b>Na⁺チャネル開</b> → Na⁺流入 → <b>+40mV(脱分極)</b> → Na不活性化 → <b>遅れてK⁺開</b> → K⁺流出 → 再分極 → 過分極 → 静止</div>
+    <table><tr><td>大きさ</td><td><b>全か無か</b>（刺激強度に依らず一定）</td></tr>
+    <tr><td>伝導</td><td>減衰なし</td></tr>
+    <tr><td>方向</td><td>不応期で一方向</td></tr>
+    <tr><td>順</td><td><b>Na先・K後</b></td></tr></table>
+
+    <h4>GHK式</h4>
+    <div class="arrow">\( V_m=\frac{RT}{F}\ln\frac{P_K[K]_o+P_{Na}[Na]_o+P_{Cl}[Cl]_i}{P_K[K]_i+P_{Na}[Na]_i+P_{Cl}[Cl]_o} \)</div>
+    <table><tr><td>静止</td><td>P_K優位 → Nernst近似</td></tr>
+    <tr><td>ピーク</td><td>P_Na優位</td></tr></table>
+    <div class="dev">イカ巨大軸索：外Na↑→ピーク↑（10倍で約58mV）・静止電位は不変</div>
+
+    <div class="draw"><b>図示③「神経等価回路」</b>：抵抗g_K＋電池E_Kの枝とコンデンサCₘの枝を<b>並列</b></div>
+    <figure>
+      <svg width="200" height="88" viewBox="0 0 200 88">
+        <rect x="38" y="12" width="124" height="62" fill="none" stroke="#000" stroke-width="1.2"/>
+        <path d="M38,30 L38,36 L31,39 L45,43 L31,47 L45,51 L38,54 L38,60" fill="none" stroke="#000" stroke-width="1.2"/>
+        <text x="4" y="44" font-size="9">抵抗gK</text>
+        <line x1="32" y1="66" x2="44" y2="66" stroke="#000" stroke-width="1.2"/><line x1="35" y1="70" x2="41" y2="70" stroke="#000" stroke-width="2.5"/>
+        <text x="4" y="72" font-size="9">電池EK</text>
+        <line x1="155" y1="38" x2="169" y2="38" stroke="#000" stroke-width="2"/><line x1="155" y1="44" x2="169" y2="44" stroke="#000" stroke-width="2"/>
+        <text x="172" y="44" font-size="9">Cₘ</text>
+        <line x1="162" y1="12" x2="162" y2="38" stroke="#000" stroke-width="1.2"/><line x1="162" y1="44" x2="162" y2="74" stroke="#000" stroke-width="1.2"/>
+      </svg>
+    </figure>
+    <figure>
+      <svg width="220" height="88" viewBox="0 0 220 88">
+        <line x1="26" y1="10" x2="26" y2="76" stroke="#000"/><line x1="26" y1="76" x2="214" y2="76" stroke="#000"/>
+        <text x="2" y="16" font-size="8">mV</text><text x="188" y="86" font-size="8">時間</text>
+        <line x1="26" y1="20" x2="214" y2="20" stroke="#999" stroke-dasharray="2,2"/><text x="0" y="23" font-size="8">+40</text>
+        <line x1="26" y1="56" x2="214" y2="56" stroke="#999" stroke-dasharray="2,2"/><text x="0" y="59" font-size="8">-65</text>
+        <line x1="26" y1="46" x2="214" y2="46" stroke="#000" stroke-dasharray="4,2"/><text x="186" y="44" font-size="8">閾値</text>
+        <path d="M26,56 L66,54 L80,46 L94,20 L114,56 L124,66 L142,56 L214,56" fill="none" stroke="#000" stroke-width="1.8"/>
+        <text x="86" y="17" font-size="8">Na⁺↑</text><text x="120" y="74" font-size="8">K⁺↓</text>
+      </svg>
+      <div class="cap">活動電位の波形。Na先・K後。</div>
+    </figure>
+  </div>
+
+  <!-- Season 6 -->
+  <div class="sec">
+    <h3>⑥ シナプス伝達と記憶</h3>
+
+    <h4>興奮性 vs 抑制性</h4>
+    <table><tr><th></th><th>伝達物質</th><th>受容体</th><th>イオン</th></tr>
+    <tr><td rowspan="2"><b>興奮性</b><br>(脱分極)</td><td>グルタミン酸</td><td>AMPA/カイニン酸/<b>NMDA</b></td><td>Na⁺（NMDAは<b>Ca²⁺</b>も;Mg/Znで制御）</td></tr>
+    <tr><td>アセチルコリン</td><td>ニコチン性ACh(5サブ)</td><td>陽イオン</td></tr>
+    <tr><td rowspan="2"><b>抑制性</b><br>(過分極)</td><td>GABA</td><td><b>GABA_A=Cl⁻チャネル</b>／<b>GABA_B=GPCR</b></td><td>Cl⁻</td></tr>
+    <tr><td>グリシン</td><td>グリシン受容体</td><td>Cl⁻</td></tr></table>
+    <div class="arrow">GABA_A異常 → てんかん・自閉症</div>
+    <div class="dev">ニコチン依存症：ニコチン → ドーパミンニューロン興奮 → 脳内報酬回路(側坐核/腹側被蓋野)</div>
+
+    <h4>シナプス伝達 4ステップ（電気→化学→電気）</h4>
+    <div class="arrow">①活動電位が軸索終末到達 → <b>電位依存性Ca²⁺チャネル開口</b></div>
+    <div class="arrow">②小胞から<b>伝達物質放出</b>（エキソサイトーシス）</div>
+    <div class="arrow">③後膜の<b>リガンド依存イオンチャネル(受容体)</b>に結合</div>
+    <div class="arrow">④イオン流入 → EPSP or IPSP</div>
+    <div class="arrow">シナプス間隙＝<b>200〜300nm</b></div>
+
+    <h4>受容体の集積</h4>
+    <table><tr><td>イオンチャネル型(GABA_A等)</td><td><b>PSD</b>(シナプス後肥厚)に密集</td></tr>
+    <tr><td>GPCR型(GABA_B・ドーパミン)</td><td><span class="dev">シナプスに密集しない・拡散性伝達</span></td></tr></table>
+
+    <h4>加算と発火</h4>
+    <div class="arrow">数百〜数千シナプス入力を<b>足し算</b>(時間/空間加算) → 閾値超 → 活動電位（→⑤へ戻る）</div>
+    <table><tr><td>EPSP</td><td>10-30 pA</td></tr>
+    <tr><td>IPSP</td><td>10-100 pA</td></tr></table>
+
+    <h4>記憶の場所</h4>
+    <table><tr><th>記憶</th><th>短期</th><th>長期</th></tr>
+    <tr><td>陳述的(イメージ/言語)</td><td>海馬</td><td>大脳皮質</td></tr>
+    <tr><td>手続き(自転車等)</td><td>大脳基底核</td><td>小脳</td></tr></table>
+    <div class="arrow">実体＝シナプス／神経細胞ヒト1000億個</div>
+
+    <h4>シナプスの強さを決める因子</h4>
+    <table><tr><td>1</td><td>伝達物質の量</td></tr>
+    <tr><td>2</td><td>チャネルの性質(開きやすさ・開口時間)</td></tr>
+    <tr><td>3</td><td>受容体の数</td></tr>
+    <tr><td>4</td><td><b>スパイン</b>(樹状突起のトゲ＝興奮性シナプス・グルタミン酸受容体)の大小・数・形態</td></tr></table>
+
+    <h4>シナプス可塑性</h4>
+    <table><tr><th></th><th>LTP（長期増強）</th><th>LTD（長期抑圧）</th></tr>
+    <tr><td>伝達</td><td>増強(1時間以上)</td><td>抑圧</td></tr>
+    <tr><td>スパイン</td><td>拡大</td><td>縮小</td></tr>
+    <tr><td>AMPA受容体</td><td><b>増加</b></td><td><b>減少</b></td></tr>
+    <tr><td>場所例</td><td>海馬（陳述）</td><td>小脳（手続き）</td></tr></table>
+    <div class="arrow">シナプス可塑性＝経験で構造・強さが変化 ＝記憶・学習の基盤</div>
+
+    <div class="draw"><b>図示④「シナプスの構造」</b>：軸索終末／小胞／間隙／伝達物質／受容体／後膜 を入れる</div>
+    <figure>
+      <svg width="220" height="116" viewBox="0 0 220 116">
+        <path d="M36,6 Q110,2 184,6 L184,42 Q110,50 36,42 Z" fill="none" stroke="#000" stroke-width="1.2"/>
+        <text x="70" y="20" font-size="8">軸索終末</text>
+        <circle cx="84" cy="33" r="5" fill="none" stroke="#000"/><circle cx="110" cy="36" r="5" fill="none" stroke="#000"/><circle cx="136" cy="33" r="5" fill="none" stroke="#000"/>
+        <text x="142" y="32" font-size="8">小胞</text>
+        <text x="2" y="60" font-size="8">間隙</text><line x1="36" y1="56" x2="184" y2="56" stroke="#999" stroke-dasharray="3,3"/>
+        <circle cx="108" cy="49" r="2.3" fill="#000"/><circle cx="114" cy="52" r="2.3" fill="#000"/><circle cx="102" cy="52" r="2.3" fill="#000"/>
+        <text x="120" y="50" font-size="8">伝達物質</text>
+        <rect x="36" y="62" width="148" height="13" fill="none" stroke="#000" stroke-width="1.2"/>
+        <path d="M100,62 L97,75 M120,62 L123,75" stroke="#000" stroke-width="2.2" fill="none"/>
+        <text x="126" y="71" font-size="8">受容体</text>
+        <text x="38" y="88" font-size="8">シナプス後膜</text>
+      </svg>
+    </figure>
+  </div>
+
+  <div class="tech">
+    試験テク：①「〜のみ/すべて/絶対/必ず」→誤答疑う。②背骨のどのSeasonか特定 → 該当ブロックで絞る。③図示は要素名と矢印を必ず書く＋脇に1〜2行の説明。④紙が足りない時は〔発展〕から削る。
+  </div>
+</section>
+
+</body>
+</html>

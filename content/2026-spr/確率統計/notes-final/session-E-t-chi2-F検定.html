@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session E: 正規モデルの精密化 t/χ²/F (保険)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.flowcard {
+  background: #f3e5f5;
+  border: 2px solid #8e24aa;
+  padding: 1em 1.2em;
+  margin: 1.2em 0;
+  border-radius: 6px;
+}
+.flowcard h3 { margin-top: 0; color: #6a1b9a; }
+.checklist {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em 0.8em 1em;
+  margin: 1em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.warn-big {
+  background: #fff3e0;
+  border: 2px solid #f9a825;
+  padding: 1em 1.2em;
+  margin: 1.5em 0;
+  border-radius: 6px;
+  font-size: 1.05em;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session E: 正規モデルの精密化 — t / χ² / F 検定 (保険)</h1>
+
+<div class="warn-big">
+<strong>⚠️ このセッションの位置づけ: 優先度 低（保険）</strong><br>
+スライド11 は分量が最多だが、<strong>過去問3年ではここから計算問題は一度も出ていない</strong>。深追いはしない。
+今年初出のリスクに一度だけ備え、<strong>「棄却域の形（χ²・F は左右非対称）」だけ</strong>押さえれば十分。
+細かい数値計算や証明には時間をかけない。
+</div>
+
+<!-- ============ ロードマップ ============ -->
+<section>
+  <h2>学習ロードマップ</h2>
+  <p>Session D（漸近正規性 → 信頼区間・Z検定）の続き。分散が絡む正規モデルを、標準正規から組み立てた3つの分布で精密化する。この順で進む。</p>
+
+  <ol>
+    <li>
+      <strong>分散既知(z) → 未知(t) の対応 [中]</strong> — <code>σ</code> を <code>s</code> に替えると <code>N(0,1)</code> が <code>t(n−1)</code> になる。<br>
+      <small>なぜ最初: 既に知っている Z検定からの最短の橋。ここが t を使う唯一の動機。</small>
+    </li>
+    <li>
+      <strong>χ² / t / F の正体 [中]</strong> — 3分布を「標準正規からの組み立て」で1行ずつ。<br>
+      <small>なぜここ: 以降の検定統計量はすべてこの3つの部品でできている。</small>
+    </li>
+    <li>
+      <strong>正規標本の2つの事実 [中]</strong> — <code>(n−1)s²/σ² ~ χ²(n−1)</code> と <code>X̄ ⊥ s²</code>。<br>
+      <small>なぜここ: t検定・χ²検定が成り立つ土台。要点1と2をつなぐ事実。</small>
+    </li>
+    <li>
+      <strong>χ²検定（分散）と F検定（分散比）[中]</strong> — 統計量の形を1つずつ。<br>
+      <small>なぜここ: 事実3を検定に落とし込むだけ。</small>
+    </li>
+    <li>
+      <strong>★ 棄却域の非対称性 [中／本命]</strong> — χ²・F は歪むので下側と上側で別の分位点。<br>
+      <small>なぜ最重要: このセッションで唯一必ず覚える所。図で直感を作る。</small>
+    </li>
+    <li>
+      <strong>Welch検定 [軽]</strong> — 分散が異なる2標本の平均差。名前と式だけ。<br>
+      <small>なぜ最後: 紹介レベル。自由度は近似という一点だけ知っていればよい。</small>
+    </li>
+  </ol>
+
+  <h3>出題予測</h3>
+  <ul>
+    <li>記述・定義: χ²・t・F の定義、t検定統計量 \(T=\sqrt{n}(\bar X-\mu)/s\) の形</li>
+    <li>図示・選択: <strong>棄却域の非対称性</strong>（下側 \(\alpha/2\) 分位点・上側 \(1-\alpha/2\) 分位点）</li>
+    <li>計算: 過去問実績ゼロ。出ても片側/両側の分位点の引き分けを問う程度と予想</li>
+  </ul>
+</section>
+
+<!-- ============ 1. z → t ============ -->
+<section>
+  <h2>1. 分散既知(z) → 未知(t) の対応</h2>
+
+  <div class="key-point">
+    <strong>要点:</strong> 母平均 \(\mu\) の検定で、母分散 \(\sigma^2\) を「知らない」だけの差。
+    \(\sigma\) をデータの不偏標準偏差 \(s\) に置き換えると、帰無分布は \(N(0,1)\) から \(t(n-1)\) に変わる。
+    \[
+    T=\frac{\sqrt{n}\,(\bar X-\mu)}{s}\ \sim\ t(n-1).
+    \]
+  </div>
+
+  <p>ここで \(\bar X=\tfrac1n\sum X_i\)、\(s^2=\tfrac{1}{n-1}\sum (X_i-\bar X)^2\)（不偏分散）、\(s=\sqrt{s^2}\)。標本サイズを \(n\) とする。</p>
+
+  <p>変わるのは1か所だけ。表で並べる。</p>
+
+  <table>
+    <tr><th></th><th>分散 \(\sigma^2\) 既知</th><th>分散 \(\sigma^2\) 未知</th></tr>
+    <tr><td>統計量</td><td>\(Z=\dfrac{\sqrt{n}(\bar X-\mu)}{\sigma}\)</td><td>\(T=\dfrac{\sqrt{n}(\bar X-\mu)}{s}\)</td></tr>
+    <tr><td>帰無分布</td><td>\(N(0,1)\)</td><td>\(t(n-1)\)</td></tr>
+    <tr><td>\(1-\alpha\) 信頼区間</td><td>\(\bar X\pm z_{1-\alpha/2}\,\dfrac{\sigma}{\sqrt n}\)</td><td>\(\bar X\pm t_{1-\alpha/2}(n-1)\,\dfrac{s}{\sqrt n}\)</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>なぜ t になるのか（1行の直感）:</strong> \(\sigma\) を「推定した \(s\)」で割るぶん、余分なばらつきが分母に乗る。だから正規より裾が厚い分布 = t になる。\(n\) が大きいと \(s\to\sigma\) で \(t(n-1)\to N(0,1)\) に戻る。
+  </div>
+
+  <p class="bridge">→ この \(T\) がなぜ \(t(n-1)\) かは、次の χ²・t・F の「組み立て」を見ると一発で分かる。</p>
+</section>
+
+<!-- ============ 2. χ²/t/F の正体 ============ -->
+<section>
+  <h2>2. χ² / t / F の正体（標準正規からの組み立て）</h2>
+
+  <div class="key-point">
+    3つとも「標準正規 \(Z\sim N(0,1)\) から作った量」。定義を1行ずつ。
+    \[
+    \chi^2(\nu)=Z_1^2+\cdots+Z_\nu^2,\qquad
+    t(\nu)=\frac{Z}{\sqrt{Y/\nu}},\qquad
+    F(\nu_1,\nu_2)=\frac{Y_1/\nu_1}{Y_2/\nu_2}.
+    \]
+    ここで \(Z,Z_i\sim N(0,1)\)、\(Y,Y_i\sim\chi^2\)、すべて独立。\(\nu\) は自由度。
+  </div>
+
+  <table>
+    <tr><th>分布</th><th>組み立て</th><th>形</th><th>主な用途</th></tr>
+    <tr><td>\(\chi^2(\nu)\)</td><td>標準正規 \(\nu\) 個の2乗和</td><td><strong>非負・右に歪む（非対称）</strong></td><td>分散の検定</td></tr>
+    <tr><td>\(t(\nu)\)</td><td>\(Z\big/\sqrt{Y/\nu}\)（\(Y\sim\chi^2(\nu)\)）</td><td>左右対称・正規より裾が厚い</td><td>分散未知の平均検定</td></tr>
+    <tr><td>\(F(\nu_1,\nu_2)\)</td><td>2つの \(\chi^2\) を自由度で割った比</td><td><strong>非負・右に歪む（非対称）</strong></td><td>分散比の検定</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>要点1（t検定）への接続:</strong> \(T=\sqrt n(\bar X-\mu)/s\) を分子分母に分けると
+    \(\dfrac{\sqrt n(\bar X-\mu)/\sigma}{s/\sigma}=\dfrac{Z}{\sqrt{Y/(n-1)}}\)。
+    分子は \(N(0,1)\)、分母の \(Y=(n-1)s^2/\sigma^2\) は \(\chi^2(n-1)\)。これは t の定義そのもの → \(T\sim t(n-1)\)。
+  </div>
+
+  <p class="bridge">→ 「分母が \(\chi^2(n-1)\) になる」「分子と分母が独立」という2つの事実が要る。それが次。</p>
+</section>
+
+<!-- ============ 3. 正規標本の2つの事実 ============ -->
+<section>
+  <h2>3. 正規標本の2つの事実</h2>
+
+  <div class="key-point">
+    \(X_1,\dots,X_n\) が i.i.d. で \(N(\mu,\sigma^2)\) のとき:
+    \[
+    \frac{(n-1)s^2}{\sigma^2}\ \sim\ \chi^2(n-1),\qquad
+    \bar X \perp s^2\ (\text{独立}).
+    \]
+  </div>
+
+  <ul>
+    <li>第1式: 不偏分散 \(s^2\) を規格化すると自由度 \(n-1\) の χ²。自由度が \(n\) でなく \(n-1\) なのは、\(\bar X\) を1個推定に使ってしまうから（1自由度を消費）。</li>
+    <li>第2式: 標本平均 \(\bar X\) と標本分散 \(s^2\) は独立。正規分布に特有の性質で、t の分子と分母の独立性がここから来る。</li>
+  </ul>
+
+  <div class="banner">
+    この2つを認めれば、要点2で見た \(T=Z/\sqrt{Y/(n-1)}\sim t(n-1)\) が正当化される。証明は範囲外なので事実として持っておけば十分。
+  </div>
+
+  <p class="bridge">→ 第1式をそのまま検定に使うと χ²検定、2標本に広げると F検定になる。</p>
+</section>
+
+<!-- ============ 4. χ²検定・F検定 ============ -->
+<section>
+  <h2>4. χ²検定（分散）と F検定（分散比）</h2>
+
+  <div class="key-point">
+    <strong>χ²検定（1標本の分散）:</strong> \(H_0:\sigma^2=\sigma_0^2\) の下で
+    \[
+    \chi^2=\frac{(n-1)s^2}{\sigma_0^2}\ \sim\ \chi^2(n-1).
+    \]
+    <strong>F検定（2標本の分散比）:</strong> 2群が同分散 \(H_0:\sigma_1^2=\sigma_2^2\) の下で
+    \[
+    F=\frac{s_1^2}{s_2^2}\ \sim\ F(m-1,\,n-1).
+    \]
+  </div>
+
+  <p>\(s_1^2,s_2^2\) は各群（サイズ \(m,n\)）の不偏分散。χ²検定は要点3の第1式に \(\sigma_0^2\) を入れただけ。F検定は2つの \(\chi^2/\text{自由度}\) の比なので、要点2の F の定義そのもの。</p>
+
+  <div class="example">
+    <strong>使い分けの一言:</strong> 「分散そのものが基準値か？」→ χ²検定。「2群の分散が等しいか？」→ F検定（比が1に近いかを見る）。
+  </div>
+
+  <p class="bridge">→ ここからが本命。χ² も F も<strong>非対称</strong>なので、棄却域の作り方が正規・t と決定的に違う。</p>
+</section>
+
+<!-- ============ 5. ★棄却域の非対称性 ============ -->
+<section>
+  <h2>5. ★ 棄却域の非対称性（このセッションの本命）</h2>
+
+  <div class="caution">
+    <strong>ここだけは必ず覚える:</strong> \(\chi^2\) と \(F\) は左右非対称（右に歪む）。
+    だから両側検定の棄却域は「\(\pm\) 同じ値」ではなく、<strong>下側 \(\alpha/2\) 分位点</strong>と<strong>上側 \(1-\alpha/2\) 分位点</strong>を別々に引く。
+  </div>
+
+  <p>正規・t は左右対称なので、両側の臨界値は \(\pm z_{1-\alpha/2}\) のように符号違いで済む。χ²・F はこれが使えない。</p>
+
+  <table>
+    <tr><th>検定</th><th>帰無分布</th><th>両側 \(\alpha\) の棄却域</th></tr>
+    <tr><td>平均（分散既知）</td><td>\(N(0,1)\)（対称）</td><td>\(|Z|>z_{1-\alpha/2}\)</td></tr>
+    <tr><td>平均（分散未知）</td><td>\(t(n-1)\)（対称）</td><td>\(|T|>t_{1-\alpha/2}(n-1)\)</td></tr>
+    <tr><td>分散（χ²検定）</td><td>\(\chi^2(n-1)\)（<strong>非対称</strong>）</td><td>\(\chi^2<\chi^2_{\alpha/2}(n-1)\) <strong>または</strong> \(\chi^2>\chi^2_{1-\alpha/2}(n-1)\)</td></tr>
+    <tr><td>分散比（F検定）</td><td>\(F(m-1,n-1)\)（<strong>非対称</strong>）</td><td>\(F\lt F_{\alpha/2}(m-1,n-1)\) <strong>または</strong> \(F\gt F_{1-\alpha/2}(m-1,n-1)\)</td></tr>
+  </table>
+
+  <h3>図で見る非対称性</h3>
+  <p>χ²（右に歪んだ山）の両側棄却域。左右の裾はどちらも面積 \(\alpha/2\) だが、<strong>山からの距離が違う</strong>のがポイント。</p>
+
+  <div class="derivation" style="text-align:center;">
+  <svg viewBox="0 0 640 240" width="100%" style="max-width:640px;" xmlns="http://www.w3.org/2000/svg">
+    <!-- 軸 -->
+    <line x1="50" y1="190" x2="610" y2="190" stroke="#333" stroke-width="1.5"/>
+    <text x="600" y="212" font-size="13" fill="#333">χ²</text>
+    <!-- 密度曲線（右に歪んだ山） -->
+    <path d="M50,190 C110,190 140,60 200,50 C270,38 330,110 410,150 C480,175 550,186 610,188"
+          fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+    <!-- 左裾の塗り（下側 α/2） -->
+    <path d="M50,190 C110,190 140,60 150,58 L150,190 Z" fill="#e53935" fill-opacity="0.45"/>
+    <line x1="150" y1="190" x2="150" y2="45" stroke="#e53935" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="92" y="212" font-size="12" fill="#c62828">下側 χ²₍α/2₎</text>
+    <text x="150" y="40" font-size="11" fill="#c62828" text-anchor="middle">面積 α/2</text>
+    <!-- 右裾の塗り（上側 1−α/2） -->
+    <path d="M430,190 C470,178 540,187 610,188 L610,190 Z" fill="#e53935" fill-opacity="0.45"/>
+    <path d="M430,190 C450,166 470,160 430,160" fill="none" stroke="none"/>
+    <line x1="430" y1="190" x2="430" y2="120" stroke="#e53935" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="410" y="212" font-size="12" fill="#c62828">上側 χ²₍1−α/2₎</text>
+    <text x="490" y="150" font-size="11" fill="#c62828" text-anchor="middle">面積 α/2</text>
+    <!-- 中央の注記 -->
+    <text x="215" y="90" font-size="12" fill="#1565c0">受容域（面積 1−α）</text>
+    <!-- 距離の非対称を示す注記 -->
+    <text x="200" y="232" font-size="12" fill="#555" text-anchor="middle">山（ピーク）</text>
+    <line x1="200" y1="190" x2="200" y2="52" stroke="#999" stroke-width="1" stroke-dasharray="2 3"/>
+  </svg>
+  </div>
+
+  <div class="example">
+    左の裾はピークのすぐ近く、右の裾はピークから遠くまで伸びる。面積は同じ \(\alpha/2\) でも切る位置が非対称。正規・t なら左右対称でこの心配は無い。F も同じ形（右に歪む）。
+  </div>
+
+  <div class="caution">
+    <strong>やりがちなミス:</strong> χ²・F の両側検定で「上側の臨界値だけ見て左は符号反転」とやってしまう。χ²・F は負の値を取らないので \(\pm\) は無意味。下側は必ず別の分位点（\(\alpha/2\) 点）を数表から引く。
+  </div>
+
+  <p class="bridge">→ 最後に、2標本の平均差で分散が等しくない場合の Welch を名前だけ押さえる。</p>
+</section>
+
+<!-- ============ 6. Welch検定 ============ -->
+<section>
+  <h2>6. Welch検定（紹介レベル）</h2>
+
+  <div class="key-point">
+    分散が異なるかもしれない2標本の<strong>平均差</strong>の検定。統計量は
+    \[
+    T=\frac{\bar X-\bar Y}{\sqrt{\,s_1^2/m+s_2^2/n\,}},
+    \]
+    帰無分布は \(t(\hat\nu)\) で、<strong>自由度 \(\hat\nu\) は近似で決める</strong>（整数にならない）。
+  </div>
+
+  <p>\(\bar X,\bar Y\) は2群の標本平均、\(s_1^2,s_2^2\) は各群の不偏分散、\(m,n\) は各群のサイズ。等分散を仮定するプールした t検定と違い、分散をまとめずに各群の \(s_i^2/(\text{サイズ})\) を足す点が特徴。</p>
+
+  <div class="banner">
+    覚えるのは2点だけ。<strong>(1)</strong> 分母は各群の分散をサイズで割って足したもの。<strong>(2)</strong> 自由度は近似値 \(\hat\nu\)。近似式の暗記は不要。
+  </div>
+</section>
+
+<!-- ============ 理解確認 ============ -->
+<section>
+  <h2>理解確認</h2>
+
+  <p>見ずに答えられるかチェック。詰まったら上の該当節に戻る。</p>
+
+  <h3>Q1. 分散未知の母平均検定の統計量とその分布は？</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(T=\dfrac{\sqrt n(\bar X-\mu)}{s}\sim t(n-1)\)。分散既知の \(Z=\sqrt n(\bar X-\mu)/\sigma\sim N(0,1)\) で \(\sigma\) を不偏標準偏差 \(s\) に替えただけ。\(s\) で推定したぶん裾が厚くなり t になる。</p>
+  </details>
+
+  <h3>Q2. χ²・t・F を標準正規から1行ずつ定義せよ。</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(\chi^2(\nu)=Z_1^2+\cdots+Z_\nu^2\)（標準正規 \(\nu\) 個の2乗和）。\(t(\nu)=Z/\sqrt{Y/\nu}\)（\(Z\sim N(0,1),\,Y\sim\chi^2(\nu)\)、独立）。\(F(\nu_1,\nu_2)=(Y_1/\nu_1)/(Y_2/\nu_2)\)（\(Y_i\sim\chi^2\)、独立）。</p>
+  </details>
+
+  <h3>Q3. 正規標本で使う2つの事実は？</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(\dfrac{(n-1)s^2}{\sigma^2}\sim\chi^2(n-1)\)、および \(\bar X\perp s^2\)（独立）。自由度が \(n-1\) なのは \(\bar X\) の推定に1自由度使うから。この2つで t の「分母が χ²」「分子分母が独立」が言える。</p>
+  </details>
+
+  <h3>Q4. 分散のχ²検定と分散比のF検定の統計量は？</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>χ²検定: \(\chi^2=(n-1)s^2/\sigma_0^2\sim\chi^2(n-1)\)（\(H_0:\sigma^2=\sigma_0^2\)）。F検定: \(F=s_1^2/s_2^2\sim F(m-1,n-1)\)（\(H_0:\sigma_1^2=\sigma_2^2\)）。</p>
+  </details>
+
+  <h3>Q5. ★ χ²検定の両側棄却域は、正規のときと何が違う？</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>χ² は非対称なので \(\pm\) 対称では書けない。棄却域は \(\chi^2<\chi^2_{\alpha/2}(n-1)\)（下側 \(\alpha/2\) 分位点）または \(\chi^2>\chi^2_{1-\alpha/2}(n-1)\)（上側 \(1-\alpha/2\) 分位点）。左右の分位点を別々に数表から引く。F も同様。正規・t は対称なので \(|統計量|>\)（上側分位点）で済む。</p>
+  </details>
+
+  <h3>Q6. Welch検定は何のための検定で、注意点は？</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>分散が等しいと仮定できない2標本の平均差の検定。\(T=(\bar X-\bar Y)/\sqrt{s_1^2/m+s_2^2/n}\)。自由度は近似値 \(\hat\nu\)（整数にならない）で \(t(\hat\nu)\) を使う。</p>
+  </details>
+</section>
+
+<div class="banner">
+  <p>このセッションの取り分は一点。<strong>χ²・F は非対称だから、両側棄却域は下側 \(\alpha/2\) と上側 \(1-\alpha/2\) を別々に引く。</strong> それ以外は「Session D の Z検定で σ を s に替えると t になる」という橋を思い出せれば十分。過去問実績ゼロの範囲なので、ここに時間をかけすぎないこと。</p>
+</div>
+
+</body>
+</html>

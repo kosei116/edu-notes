@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>クラス3：交流回路と記号的計算法</title>
+<script>
+MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  body { font-family: "游明朝","Yu Mincho",serif; font-size: 11pt; line-height: 1.75;
+         max-width: 760px; margin: 2em auto; padding: 0 1em; color: #000; }
+  h1, h2, h3, h4 { font-family: "游ゴシック","Yu Gothic",sans-serif; }
+  h1 { font-size: 15pt; }
+  h2 { font-size: 13pt; margin-top: 1.5em; border-left: 4px solid #888; padding-left: 0.6em; }
+  h3 { font-size: 12pt; margin-top: 1.2em; }
+  h4 { font-size: 11pt; margin: 0.8em 0 0.2em; color: #333; }
+  .q { margin: 1em 0; }
+  .sol { background: #fafafa; padding: 0.8em 1em; border-left: 3px solid #bbb; margin: 0.6em 0; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 1.5em 0; }
+  ul { padding-left: 1.5em; }
+</style>
+</head>
+<body>
+
+<h1>クラス3：交流回路と記号的計算法（インピーダンス）</h1>
+
+<h2>基本問題</h2>
+
+<div class="q"><strong>B1.</strong> $R = 10\,\Omega$、$L = 0.1\,\mathrm{H}$、$C = 500\,\mu\mathrm{F}$ 直列、$e(t) = 100\sqrt{2}\sin(100 t)\,\mathrm{V}$。$\boldsymbol{Z}$、$\boldsymbol{I}$、$i(t)$ を求めよ。</div>
+
+<div class="q"><strong>B2.</strong> RL 直列、$E = 100\,\mathrm{V}$、$\omega = 100\,\mathrm{rad/s}$、$I = 2\,\mathrm{A}$、$|\boldsymbol{V}_L| = 80\,\mathrm{V}$。$R, L$ を求めよ。</div>
+
+<div class="q"><strong>B3.</strong> $R = 20\,\Omega$、$C = 100\,\mu\mathrm{F}$ 並列、$\omega = 500\,\mathrm{rad/s}$、$V = 50\,\mathrm{V}$。$\boldsymbol{Y}$、$|\boldsymbol{I}|$、位相を求めよ。</div>
+
+<div class="q"><strong>B4.</strong> $R = 10\,\Omega$、$L = 10\,\mathrm{mH}$ 並列、$\omega = 1000\,\mathrm{rad/s}$、$V = 100\,\mathrm{V}$。電源電流の大きさと位相を求めよ。</div>
+
+<div class="q"><strong>B5.</strong> $R = 10\,\Omega$、$C = 100\,\mu\mathrm{F}$ 直列、$\omega = 1000\,\mathrm{rad/s}$、$V = 100\,\mathrm{V}$。$\boldsymbol{I}$ を求め、フェーザ図を描け。</div>
+
+<hr>
+
+<h2>応用問題</h2>
+
+<div class="q"><strong>A1.</strong> $\boldsymbol{Z}_1 = 5 + j5$、$\boldsymbol{Z}_2 = 5 - j5\,\Omega$ の並列合成。</div>
+
+<div class="q"><strong>A2.</strong> RLC 直列（$R = 3$、$L = 10\,\mathrm{mH}$、$C = 1\,\mathrm{mF}$）。位相 $\pi/4$ 遅れになる $\omega$ を求めよ。</div>
+
+<div class="q"><strong>A3.</strong> $\boldsymbol{Z}_1 = 3 - j5$ に $\boldsymbol{Z}_2 = 10\,\Omega$ と $\boldsymbol{Z}_3 = j10\,\Omega$ の並列を直列接続、$\boldsymbol{E} = 80\angle 0°\,\mathrm{V}$。$\boldsymbol{I}$、$\boldsymbol{I}_2$、$\boldsymbol{I}_3$ を求めよ。</div>
+
+<hr>
+
+<h2>解答（基本）</h2>
+
+<h3>B1：RLC 直列の合成</h3>
+<div class="sol">
+<h4>方針</h4>
+直列なのでインピーダンスを足すだけ。$R$ は実部、$j\omega L$ と $-j/(\omega C)$ は虚部に入る。
+
+<h4>立式</h4>
+$\omega L$ と $1/(\omega C)$ を計算 → $\boldsymbol{Z} = R + j(\omega L - 1/(\omega C))$ → 極形式に直す → $\boldsymbol{I} = \boldsymbol{E}/\boldsymbol{Z}$ → 瞬時値。
+
+<h4>計算</h4>
+$\omega L = 100 \cdot 0.1 = 10\,\Omega$<br>
+$\dfrac{1}{\omega C} = \dfrac{1}{100 \cdot 5\times 10^{-4}} = 20\,\Omega$<br>
+$\boldsymbol{Z} = 10 + j(10 - 20) = 10 - j10\,\Omega$<br>
+$|\boldsymbol{Z}| = \sqrt{10^2 + 10^2} = 10\sqrt{2}\,\Omega$、$\arg \boldsymbol{Z} = \tan^{-1}(-10/10) = -\pi/4$<br>
+$\therefore \boldsymbol{Z} = 10\sqrt{2}\,e^{-j\pi/4}\,\Omega$（容量性）<br>
+$\boldsymbol{E} = 100\angle 0°$、$\boldsymbol{I} = 100/(10\sqrt{2}\,e^{-j\pi/4}) = 5\sqrt{2}\,e^{j\pi/4}\,\mathrm{A}$<br>
+$$i(t) = \sqrt{2}\cdot 5\sqrt{2}\sin(100 t + \pi/4) = 10\sin(100 t + \pi/4)\,\mathrm{A}$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$1/(\omega C) > \omega L$ → 容量性。電流は電圧より進む。逆なら誘導性。</li>
+<li>$\boldsymbol{Z}$ が極形式で出たら $\boldsymbol{I} = \boldsymbol{E}/\boldsymbol{Z}$ は<strong>振幅を割って位相を引く</strong>だけ。</li>
+<li>瞬時値に戻すとき、$\boldsymbol{I}$ の振幅（実効値）に $\sqrt{2}$ を掛けて最大値にする。</li>
+</ul>
+</div>
+
+<h3>B2：測定値からパラメータ逆算</h3>
+<div class="sol">
+<h4>方針</h4>
+$|\boldsymbol{V}_L| = \omega L \cdot I$ で $L$ を直接求める。続いて全体の電圧の関係 $|\boldsymbol{E}|^2 = |\boldsymbol{V}_R|^2 + |\boldsymbol{V}_L|^2$（直角三角形）から $R$ を出す。
+
+<h4>立式</h4>
+RL 直列なので $\boldsymbol{V}_R \perp \boldsymbol{V}_L$（$\boldsymbol{V}_R$ は電流と同位相、$\boldsymbol{V}_L$ は電流より $\pi/2$ 進み）。
+$$|\boldsymbol{E}|^2 = (RI)^2 + (\omega L \cdot I)^2$$
+
+<h4>計算</h4>
+$\omega L = |\boldsymbol{V}_L|/I = 80/2 = 40\,\Omega$<br>
+$L = 40/100 = 0.4\,\mathrm{H}$<br>
+$(RI)^2 = |\boldsymbol{E}|^2 - |\boldsymbol{V}_L|^2 = 100^2 - 80^2 = 3600$<br>
+$RI = 60$、$R = 30\,\Omega$<br>
+検算：$|\boldsymbol{Z}|^2 = R^2 + (\omega L)^2 = 900 + 1600 = 2500$、$|\boldsymbol{Z}| = 50$、$|I| = 100/50 = 2$ ✓
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>RL 直列では電圧フェーザは<strong>3-4-5 みたいな直角三角形</strong>を作る。これを覚えると即解。</li>
+<li>$|\boldsymbol{V}_R| + |\boldsymbol{V}_L| \neq |\boldsymbol{E}|$（足すんじゃなくて<strong>三平方</strong>）。混同しがち。</li>
+<li>位相をベクトル的に扱う代わりに、|·|² の関係だけで R, L が出る点が美味しい。</li>
+</ul>
+</div>
+
+<h3>B3：RC 並列のアドミタンス</h3>
+<div class="sol">
+<h4>方針</h4>
+並列回路は<strong>アドミタンス（$\boldsymbol{Y}$）の和</strong>で扱うと簡単。各素子のアドミタンスを足すだけ。
+
+<h4>立式</h4>
+$\boldsymbol{Y}_R = 1/R$（実数）、$\boldsymbol{Y}_C = j\omega C$（虚数）。並列：$\boldsymbol{Y} = 1/R + j\omega C$。
+電流：$|\boldsymbol{I}| = |\boldsymbol{Y}| \cdot |\boldsymbol{V}|$、位相は $\arg \boldsymbol{Y}$。
+
+<h4>計算</h4>
+$1/R = 1/20 = 0.05\,\mathrm{S}$<br>
+$\omega C = 500 \cdot 10^{-4} = 0.05\,\mathrm{S}$<br>
+$\boldsymbol{Y} = 0.05 + j0.05 = 0.05\sqrt{2}\,e^{j\pi/4}\,\mathrm{S}$<br>
+$|\boldsymbol{I}| = 0.05\sqrt{2} \cdot 50 = 2.5\sqrt{2}\,\mathrm{A}$<br>
+電流の偏角 $= \pi/4$（電圧より進む）
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>並列だから「インピーダンスの逆数の和」になる → アドミタンスで足し算したほうが楽。</li>
+<li>$\boldsymbol{Y}_C = j\omega C$（$\boldsymbol{Z}_C$ は $-j/(\omega C)$ で<strong>分母に $\omega$ がある</strong>のと逆）。混乱しやすい。</li>
+<li>RC 並列 → 容量性 → 電流は電圧より<strong>進む</strong>（$+\pi/4$）。</li>
+</ul>
+</div>
+
+<h3>B4：RL 並列のアドミタンス</h3>
+<div class="sol">
+<h4>方針</h4>
+B3 と同じ手順。RL 並列なので、$L$ のアドミタンスは $-j/(\omega L)$（負の虚数）。電流は電圧より遅れる。
+
+<h4>計算</h4>
+$\omega L = 1000 \cdot 0.01 = 10\,\Omega$、$1/(\omega L) = 0.1\,\mathrm{S}$<br>
+$\boldsymbol{Y} = 1/R + 1/(j\omega L) = 0.1 - j0.1 = 0.1\sqrt{2}\,e^{-j\pi/4}\,\mathrm{S}$<br>
+$|\boldsymbol{I}| = 0.1\sqrt{2} \cdot 100 = 10\sqrt{2}\,\mathrm{A}$、電流は電圧より $\pi/4$ 遅れる
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$1/(j\omega L) = -j/(\omega L)$。$j$ を分母から払うのが要点。</li>
+<li>RL 並列 → 誘導性 → 電流は電圧より<strong>遅れる</strong>（$-\pi/4$）。</li>
+</ul>
+</div>
+
+<h3>B5：RC 直列のフェーザ図</h3>
+<div class="sol">
+<h4>方針</h4>
+直列回路なら<strong>電流を基準</strong>にしてフェーザ図を描く（電流が各素子に共通）。各素子の電圧を相対位相で配置。
+
+<h4>計算</h4>
+$1/(\omega C) = 1/(1000 \cdot 10^{-4}) = 10\,\Omega$<br>
+$\boldsymbol{Z} = 10 - j10 = 10\sqrt{2}\,e^{-j\pi/4}\,\Omega$<br>
+$\boldsymbol{I} = 100/\boldsymbol{Z} = 5\sqrt{2}\,e^{j\pi/4}\,\mathrm{A}$<br>
+$\boldsymbol{V}_R = R\boldsymbol{I}$（$\boldsymbol{I}$ と同位相）<br>
+$\boldsymbol{V}_C = -j/(\omega C) \cdot \boldsymbol{I} = -j \cdot 10 \cdot 5\sqrt{2}\,e^{j\pi/4} = 50\sqrt{2}\,e^{j\pi/4 - j\pi/2} = 50\sqrt{2}\,e^{-j\pi/4}$（$\boldsymbol{I}$ より $\pi/2$ 遅れる）<br>
+和：$\boldsymbol{V}_R + \boldsymbol{V}_C = \boldsymbol{E}$（KVL）
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$\boldsymbol{V}_C$ は電流より<strong>$\pi/2$ 遅れる</strong>（$-j$）。$\boldsymbol{V}_L$ は逆に進む（$+j$）。混同しない。</li>
+<li>フェーザ図は KVL を可視化する手段。3 つの矢印が三角形を閉じるはず。</li>
+</ul>
+</div>
+
+<h2>解答（応用）</h2>
+
+<h3>A1：共役並列は純抵抗</h3>
+<div class="sol">
+<h4>方針</h4>
+複素共役どうしを並列にすると、和（分母）が実数、積（分子）も実数になり、結果は<strong>純抵抗</strong>に縮約される。
+
+<h4>立式</h4>
+$\boldsymbol{Z}_1 + \boldsymbol{Z}_2 = (5 + j5) + (5 - j5) = 10$<br>
+$\boldsymbol{Z}_1 \boldsymbol{Z}_2 = (5)^2 - (j5)^2 = 25 - (-25) = 50$
+
+<h4>計算</h4>
+$$\boldsymbol{Z}_p = \dfrac{\boldsymbol{Z}_1 \boldsymbol{Z}_2}{\boldsymbol{Z}_1 + \boldsymbol{Z}_2} = \dfrac{50}{10} = 5\,\Omega$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$\boldsymbol{Z}\cdot\overline{\boldsymbol{Z}} = |\boldsymbol{Z}|^2$（実数）、$\boldsymbol{Z} + \overline{\boldsymbol{Z}} = 2\,\mathrm{Re}(\boldsymbol{Z})$。これを使えば計算ゼロ。</li>
+<li>「インダクタとキャパシタで同じ大きさのリアクタンス」を並列にすると共振になり $\boldsymbol{Z}_p \to \infty$（クラス5 の並列共振と関連）。本問の Z₁, Z₂ は<strong>抵抗成分も含む</strong>のでそうはならない。</li>
+</ul>
+</div>
+
+<h3>A2：位相条件から $\omega$ 逆算</h3>
+<div class="sol">
+<h4>方針</h4>
+$\tan\phi = X/R$。$\phi = \pi/4$ なら $\tan\phi = 1$ → $X = R$。これを $\omega$ の方程式に直して解く（2 次方程式）。
+
+<h4>立式</h4>
+位相条件：$\omega L - \dfrac{1}{\omega C} = R$<br>
+両辺 $\omega$ 倍：$\omega^2 L - \dfrac{1}{C} = R\omega$ → $L\omega^2 - R\omega - \dfrac{1}{C} = 0$
+
+<h4>計算</h4>
+$L = 0.01$、$R = 3$、$1/C = 1000$ を代入：<br>
+$0.01\omega^2 - 3\omega - 1000 = 0$<br>
+両辺 ×100：$\omega^2 - 300\omega - 10^5 = 0$<br>
+$\omega = \dfrac{300 + \sqrt{300^2 + 4\cdot 10^5}}{2} = \dfrac{300 + \sqrt{490000}}{2} = \dfrac{300 + 700}{2} = 500\,\mathrm{rad/s}$<br>
+検算：$\omega L = 5$、$1/(\omega C) = 2$、$X = 3 = R$ ✓
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>判別式 $R^2 + 4L/C$ が完全平方なら解はきれい。試験ではそうなるように出題されることが多い。</li>
+<li>2 解のうち負の方は物理的に却下（角周波数は正）。</li>
+<li>「電流が遅れる」＝<strong>誘導性</strong>＝$\omega L > 1/(\omega C)$ → 共振周波数より高い領域。</li>
+</ul>
+</div>
+
+<h3>A3：直並列の電流分配</h3>
+<div class="sol">
+<h4>方針</h4>
+直並列複合は「全電流 → 並列両端の電圧 → 各枝電流」の順。$\boldsymbol{Z}_1$ のリアクタンスと並列部のリアクタンスが打ち消すよう仕組んであるので、$\boldsymbol{Z}_\mathrm{tot}$ は純抵抗になる。
+
+<h4>立式</h4>
+並列部：$\boldsymbol{Z}_{23} = \dfrac{\boldsymbol{Z}_2 \boldsymbol{Z}_3}{\boldsymbol{Z}_2 + \boldsymbol{Z}_3}$<br>
+全体：$\boldsymbol{Z}_\mathrm{tot} = \boldsymbol{Z}_1 + \boldsymbol{Z}_{23}$<br>
+電源電流：$\boldsymbol{I} = \boldsymbol{E}/\boldsymbol{Z}_\mathrm{tot}$<br>
+並列両端電圧：$\boldsymbol{V}_p = \boldsymbol{I} \cdot \boldsymbol{Z}_{23}$<br>
+各枝電流：$\boldsymbol{I}_2 = \boldsymbol{V}_p / \boldsymbol{Z}_2$、$\boldsymbol{I}_3 = \boldsymbol{V}_p / \boldsymbol{Z}_3$
+
+<h4>計算</h4>
+$\boldsymbol{Z}_{23} = \dfrac{10 \cdot j10}{10 + j10} = \dfrac{j100(10 - j10)}{(10+j10)(10-j10)} = \dfrac{j100 \cdot 10 + 100\cdot 10}{200} = \dfrac{1000 + j1000}{200} = 5 + j5\,\Omega$<br>
+$\boldsymbol{Z}_\mathrm{tot} = (3 - j5) + (5 + j5) = 8\,\Omega$<br>
+$\boldsymbol{I} = 80/8 = 10\,\mathrm{A}$<br>
+$\boldsymbol{V}_p = 10 \cdot (5 + j5) = 50 + j50 = 50\sqrt{2}\,e^{j\pi/4}\,\mathrm{V}$<br>
+$\boldsymbol{I}_2 = (50 + j50)/10 = 5 + j5 = 5\sqrt{2}\,e^{j\pi/4}\,\mathrm{A}$<br>
+$\boldsymbol{I}_3 = (50 + j50)/(j10) = (50 + j50)(-j)/10 = (-j50 + 50)/10 = 5 - j5 = 5\sqrt{2}\,e^{-j\pi/4}\,\mathrm{A}$<br>
+検算：$\boldsymbol{I}_2 + \boldsymbol{I}_3 = 10 = \boldsymbol{I}$ ✓
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$\boldsymbol{I}_2$ と $\boldsymbol{I}_3$ は互いに<strong>$\pi/2$ ズレている</strong>のに、和が実数になるのは RC 系と RL 系のリアクタンスが直交するから。</li>
+<li>並列両端の電圧は<strong>各枝で共通</strong>。これを基準にして各枝の電流を独立に計算。</li>
+<li>$\boldsymbol{Z}_1$ が容量性、並列部が誘導性で、虚部が相殺 → $\boldsymbol{Z}_\mathrm{tot}$ が純抵抗。これは LC 共振の応用例。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>追加問題（弱点補強）</h2>
+
+<div class="q"><strong>追B6.</strong> $L = 50\,\mathrm{mH}$ 単体に $v(t) = 100\sin(200 t)\,\mathrm{V}$ を加える。$i(t)$ を求め、$v$ と $i$ の位相関係を述べよ。</div>
+
+<div class="q"><strong>追B7.</strong> $C = 100\,\mu\mathrm{F}$ 単体に $v(t) = 50\sin(1000 t)\,\mathrm{V}$ を加える。$i(t)$ を求めよ。</div>
+
+<div class="q"><strong>追B8.</strong> 観測波形が $v(t) = 100\sin\omega t$、$i(t) = 20\sin(\omega t - \pi/3)$。負荷の $\boldsymbol{Z}$ を $|Z|e^{j\phi}$ で表し、抵抗分 $R$ とリアクタンス分 $X$ を求めよ。</div>
+
+<div class="q"><strong>追B9.</strong> $R = 6\,\Omega$、$L = 8\,\mathrm{mH}$ 直列。$\omega = 1000\,\mathrm{rad/s}$ での $|\boldsymbol{Y}|$ を求め、$\omega \to 0$ と $\omega \to \infty$ での挙動を述べよ。</div>
+
+<div class="q"><strong>追B10.</strong> RL 直列を電圧計で測ると $V_R = 30\,\mathrm{V}$、$V_L = 40\,\mathrm{V}$。電源電圧 $|E|$ と力率 $\cos\phi$ を求めよ。</div>
+
+<h3>追B6：L 単体（電流が $\pi/2$ 遅れる）</h3>
+<div class="sol">
+<h4>方針</h4>
+$L$ 単体では $v = L\,di/dt$。フェーザで $\boldsymbol{V} = j\omega L \boldsymbol{I}$ → $\boldsymbol{I} = \boldsymbol{V}/(j\omega L)$。$j$ で割る＝$\pi/2$ <strong>遅らせる</strong>。
+
+<h4>立式</h4>
+$\omega L$ を計算 → $|I|_\text{最大} = |V|_\text{最大}/(\omega L)$ → 位相は $v$ の位相 $-\pi/2$。
+
+<h4>計算</h4>
+$\omega L = 200 \cdot 0.05 = 10\,\Omega$<br>
+$|I|_\text{最大} = 100/10 = 10\,\mathrm{A}$<br>
+$$i(t) = 10\sin(200 t - \pi/2)\,\mathrm{A} = -10\cos(200 t)\,\mathrm{A}$$
+
+<svg width="380" height="120" viewBox="0 0 380 120" xmlns="http://www.w3.org/2000/svg">
+  <line x1="10" y1="60" x2="370" y2="60" stroke="#888"/>
+  <line x1="20" y1="10" x2="20" y2="110" stroke="#888"/>
+  <path d="M20,60 Q65,10 110,60 T200,60 T290,60 T380,60" fill="none" stroke="#c33" stroke-width="1.6"/>
+  <path d="M20,60 Q42,110 65,60 T155,60 T245,60 T335,60" fill="none" stroke="#36c" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="350" y="25" fill="#c33" font-size="11">v</text>
+  <text x="350" y="100" fill="#36c" font-size="11">i</text>
+  <text x="60" y="20" font-size="10" fill="#555">π/2 遅れ →</text>
+</svg>
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$L$ では電流が遅れる、$C$ では進む、$R$ では同位相。これは暗記。</li>
+<li>位相 $-\pi/2$ の $\sin$ は $-\cos$。三角関数の対応を間違えない。</li>
+<li>「最大値同士の関係」と「実効値同士の関係」が混ざらないように、フェーザは実効値で扱い瞬時値に戻すとき $\sqrt{2}$ を掛けるのが安全。</li>
+</ul>
+</div>
+
+<h3>追B7：C 単体（電流が $\pi/2$ 進む）</h3>
+<div class="sol">
+<h4>方針</h4>
+$\boldsymbol{I} = j\omega C \boldsymbol{V}$。$j$ を掛ける＝$\pi/2$ <strong>進める</strong>。
+
+<h4>計算</h4>
+$\omega C = 1000 \cdot 10^{-4} = 0.1\,\mathrm{S}$<br>
+$|I|_\text{最大} = 0.1 \cdot 50 = 5\,\mathrm{A}$<br>
+$$i(t) = 5\sin(1000 t + \pi/2)\,\mathrm{A} = 5\cos(1000 t)\,\mathrm{A}$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$C$ は「電圧をかける前に電流が流れて充電する」イメージ → 電流が先（進み）。</li>
+<li>素子別の対応表：$\boldsymbol{Z}_R = R$（同位相）、$\boldsymbol{Z}_L = j\omega L$（電流 $\pi/2$ 遅れ）、$\boldsymbol{Z}_C = 1/(j\omega C)$（電流 $\pi/2$ 進み）。</li>
+</ul>
+</div>
+
+<h3>追B8：観測波形から $\boldsymbol{Z}$ を読み取る</h3>
+<div class="sol">
+<h4>方針</h4>
+画面に映る情報は「振幅比」と「位相差」だけ。これがそのまま $|Z|$ と $\phi$ になる：
+$$|Z| = \dfrac{|V|_\text{最大}}{|I|_\text{最大}},\qquad \phi = \arg \boldsymbol{V} - \arg \boldsymbol{I}$$
+
+<h4>立式</h4>
+位相差は $0 - (-\pi/3) = \pi/3$。電流が遅れているので $\phi > 0$（誘導性）。
+$R = |Z|\cos\phi$、$X = |Z|\sin\phi$。
+
+<h4>計算</h4>
+$|Z| = 100/20 = 5\,\Omega$<br>
+$\boldsymbol{Z} = 5\,e^{j\pi/3}\,\Omega$<br>
+$R = 5\cos(\pi/3) = 5 \cdot 1/2 = 2.5\,\Omega$<br>
+$X = 5\sin(\pi/3) = 5 \cdot \sqrt{3}/2 = (5\sqrt{3}/2)\,\Omega$<br>
+$\therefore \boldsymbol{Z} = 2.5 + j\cdot 5\sqrt{3}/2\,\Omega$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>「電流が遅れる」＝ 電流の位相角が電圧より小さい ＝ $\boldsymbol{Z}$ の偏角は<strong>正</strong>（符号が逆になる、注意）。</li>
+<li>振幅比は最大値同士でも実効値同士でも同じ（$\sqrt{2}$ が約分される）。</li>
+<li>抵抗分は $\cos\phi$、リアクタンス分は $\sin\phi$。直角三角形の図を描けばどちらか迷わない。</li>
+</ul>
+</div>
+
+<h3>追B9：$|\boldsymbol{Y}|$ の周波数挙動</h3>
+<div class="sol">
+<h4>方針</h4>
+$\boldsymbol{Y} = 1/\boldsymbol{Z}$ なので $|\boldsymbol{Y}| = 1/|\boldsymbol{Z}|$。$|\boldsymbol{Z}| = \sqrt{R^2 + (\omega L)^2}$ は $\omega$ について単調増加 → $|\boldsymbol{Y}|$ は単調減少。
+
+<h4>計算</h4>
+$\omega L = 1000 \cdot 0.008 = 8\,\Omega$<br>
+$|\boldsymbol{Z}| = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = 10\,\Omega$<br>
+$|\boldsymbol{Y}| = 1/10 = 0.1\,\mathrm{S}$<br>
+極限：<br>
+$\omega \to 0$ ：$\omega L \to 0$ → $|\boldsymbol{Z}| \to R = 6$、$|\boldsymbol{Y}| \to 1/R = 1/6\,\mathrm{S}$（DC で L は短絡）<br>
+$\omega \to \infty$ ：$|\boldsymbol{Z}| \to \infty$、$|\boldsymbol{Y}| \to 0$（高周波で L は開放）
+
+<svg width="320" height="140" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="120" x2="310" y2="120" stroke="#444"/>
+  <line x1="40" y1="20" x2="40" y2="120" stroke="#444"/>
+  <text x="20" y="40" font-size="10">|Y|</text>
+  <text x="300" y="135" font-size="10">ω</text>
+  <text x="0" y="55" font-size="10">1/R</text>
+  <path d="M40,55 C90,60 140,90 200,108 C240,115 280,118 310,119" fill="none" stroke="#36c" stroke-width="1.7"/>
+  <line x1="40" y1="55" x2="50" y2="55" stroke="#888" stroke-dasharray="3,3"/>
+</svg>
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>「$L$ は DC で短絡、$C$ は DC で開放」「$L$ は高周波で開放、$C$ は高周波で短絡」— $\boldsymbol{Y}$ の極限を見るときの基本。</li>
+<li>RC 直列なら逆の動き：$\omega \to 0$ で $|\boldsymbol{Y}| \to 0$、$\omega \to \infty$ で $|\boldsymbol{Y}| \to 1/R$。</li>
+<li>$|\boldsymbol{Y}|$ 単体ではなく $\boldsymbol{Y}$ の偏角も $\omega$ とともに変わる（RL 直列なら $-\pi/2 \to 0$）。</li>
+</ul>
+</div>
+
+<h3>追B10：電圧計の読み（3-4-5 三角形）</h3>
+<div class="sol">
+<h4>方針</h4>
+電圧計は<strong>実効値の大きさ</strong>しか表示しない。RL 直列では $\boldsymbol{V}_R \perp \boldsymbol{V}_L$ なので：
+$$|E|^2 = V_R^2 + V_L^2,\qquad \cos\phi = V_R/|E|$$
+
+<h4>計算</h4>
+$|E| = \sqrt{30^2 + 40^2} = \sqrt{2500} = 50\,\mathrm{V}$<br>
+$\cos\phi = 30/50 = 0.6$（遅れ力率）<br>
+（位相角 $\phi = \tan^{-1}(40/30) = \tan^{-1}(4/3) \approx 53.13°$）
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$|E| = V_R + V_L$ ではなく<strong>三平方</strong>。直列なのに足し算にならないのは位相のせい。</li>
+<li>3-4-5 三角形は試験頻出。$V_R:V_L:|E| = 3:4:5$ を覚えておくと即解。</li>
+<li>力率 = 抵抗成分の比 = $\cos\phi = R/|Z| = V_R/|E|$。$|Z|$ を出さなくても求まる。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>要点</h2>
+<ul>
+  <li>直列：$\boldsymbol{Z}$ の和。並列：$\boldsymbol{Y}$ の和（または積／和）</li>
+  <li>$X > 0$ で誘導性（電流遅れ）、$X < 0$ で容量性（電流進み）</li>
+  <li>共役どうしの並列 → 純抵抗</li>
+  <li>位相条件から $\omega$ を出すときは <strong>$L\omega^2 - R\omega - 1/C = 0$</strong> の 2 次方程式</li>
+  <li>直並列の解析は「全電流 → 並列両端電圧 → 各枝電流」</li>
+  <li>RL 直列なら $|\boldsymbol{V}_R|, |\boldsymbol{V}_L|, |\boldsymbol{E}|$ は直角三角形</li>
+</ul>
+
+</body>
+</html>

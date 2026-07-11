@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 中間試験 演習 — 使い方と1日プラン</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.6em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.25em;margin-top:2em;color:#333;border-left:5px solid #1565c0;padding-left:.5em;}
+h3{font-size:1.05em;margin-top:1.5em;}
+ol,ul{padding-left:1.5em;}li{margin:.35em 0;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.story{background:#e3f2fd;border-left:4px solid #1e88e5;padding:.8em 1em;margin:1em 0;}
+.nav{display:flex;justify-content:space-between;margin:0 0 1.5em;padding:.5em 0;border-bottom:1px solid #ddd;}
+.nav a{color:#1565c0;text-decoration:none;padding:.3em .6em;border-radius:3px;background:#f5f5f5;}
+.phase{border:1px solid #ddd;border-radius:6px;padding:1em 1.2em;margin:1em 0;background:#fafafa;}
+.phase h3{margin-top:0;color:#1565c0;}
+.phase .time{font-size:.9em;color:#666;float:right;}
+.card{display:block;border:1px solid #ddd;border-radius:6px;padding:.9em 1.1em;margin:.7em 0;text-decoration:none;color:#222;background:#fff;}
+.card:hover{background:#e3f2fd;border-color:#1e88e5;}
+.card .title{font-weight:600;color:#1565c0;font-size:1.05em;}
+.card .desc{font-size:.92em;color:#555;margin-top:.3em;}
+table{border-collapse:collapse;margin:1em 0;font-size:.94em;width:100%;}
+th,td{border:1px solid #bbb;padding:.4em .7em;text-align:left;vertical-align:top;}
+th{background:#f0f0f0;}
+.star{color:#e65100;font-weight:bold;}
+.checklist{list-style:none;padding-left:0;}
+.checklist li{margin:.4em 0;padding-left:1.6em;position:relative;}
+.checklist li::before{content:"\2610";position:absolute;left:0;color:#1565c0;font-size:1.1em;}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="../解説/00_目次.html">← 解説目次に戻る</a>
+  <span>演習トップ</span>
+</nav>
+
+<h1>理解度確認試験① 演習セット — 使い方と1日プラン</h1>
+
+<div class="story">
+<p><strong>試験:</strong> 2026-06-04(木) 理解度確認試験①<br>
+<strong>範囲:</strong> §0 相対論 〜 §3.1.2 対称的無限障壁量子井戸まで (§3.2 以降は範囲外)<br>
+<strong>形式:</strong> 自由記述。導出・計算中心。持ち込みは教場で要確認。</p>
+<p>このセットは「試験前1日」で回すために組んである。順番通りに進めれば 90分模試まで通せる。</p>
+</div>
+
+<h2>1日プラン (合計 約 7〜8 時間)</h2>
+
+<div class="phase">
+<h3>Phase 1 — 白紙再現ドリル 5本<span class="time">90 分</span></h3>
+<p>得点に直結する5本の導出を、何も見ずに白紙に書く。書けなかったら解答を見て、もう一度白紙で書き直す。</p>
+<ul class="checklist">
+  <li>ドリル1: Born解釈と3つの制約 (3分テンプレ)</li>
+  <li>ドリル2: 確率の連続の式と確率流 \(j\)</li>
+  <li>ドリル3: \(d\langle x\rangle/dt = \langle\hat p\rangle/m\)</li>
+  <li>ドリル4: 標準無限井戸 [0,a] の完全解</li>
+  <li>ドリル5: 対称無限井戸 [-a,a] の完全解 (偶奇)</li>
+</ul>
+</div>
+
+<div class="phase">
+<h3>Phase 2 — コア演習 17問<span class="time">180 分</span></h3>
+<p>範囲内の典型パターンを網羅。★★★+★★ を最優先 (今回は ★ が無く、全問が試験で点になる実用問題で構成)。</p>
+<ul class="checklist">
+  <li>Q1〜Q9: ★★★ (Born / 連続の式 / 無限井戸)</li>
+  <li>Q10〜Q14: ★★ (Ehrenfest / 交換子+Êバージョン / 変数分離 / p̂エルミート / Gauss波束)</li>
+  <li>Q15〜Q17: ★★ (古典井戸 \(P_{CL}\) / δ恒等式 / Êエルミート性)</li>
+</ul>
+</div>
+
+<div class="phase">
+<h3>Phase 3 — 模擬試験 A<span class="time">90 分</span></h3>
+<p>本番形式 5問 90分。問題のみのページを印刷して時間を測って解く。終わったら採点基準で自己採点。</p>
+</div>
+
+<div class="phase">
+<h3>Phase 4 — 模擬試験 B (応用ひねり)<span class="time">90 分</span></h3>
+<p>同じく90分。模試Aで弱かったテーマが本番で出ても潰せるように、視点を少しずらした問題で再確認する。</p>
+</div>
+
+<div class="phase">
+<h3>Phase 5 — 直前見直し<span class="time">30 分</span></h3>
+<p>就寝前。以下を順に通読:</p>
+<ul class="checklist">
+  <li>ドリル5本のチェックリストだけ眺める (各ステップが頭に残っているか)</li>
+  <li>下の「出題予測表」をもう一度</li>
+  <li><code>~/edu/2026-spr/量子力学/mistakes.md</code> (もし作っていれば)</li>
+</ul>
+</div>
+
+<h2>出題予測表 (重要度 × テーマ × 想定配点)</h2>
+
+<table>
+<thead><tr><th>重要度</th><th>テーマ</th><th>典型出題</th><th>想定配点</th></tr></thead>
+<tbody>
+<tr><td class="star">★★★</td><td>Born解釈とその制約</td><td>$|\psi|^2$ → 規格化 → 3制約を論述</td><td>15-20</td></tr>
+<tr><td class="star">★★★</td><td>確率の連続の式・確率流 \(j\)</td><td>$P=\psi^*\psi$ の時間微分から完答</td><td>20-25</td></tr>
+<tr><td class="star">★★★</td><td>標準無限井戸 [0,a]</td><td>境界条件から \(E_n,u_n\) + 規格化</td><td>20-25</td></tr>
+<tr><td class="star">★★★</td><td>対称無限井戸 [-a,a]</td><td>偶奇分けと両系列の \(E,u\)</td><td>20-25</td></tr>
+<tr><td>★★</td><td>Ehrenfest型</td><td>$d\langle x\rangle/dt = \langle\hat p\rangle/m$ の導出</td><td>15</td></tr>
+<tr><td>★★</td><td>交換子 \([x,\hat p]\)</td><td>テスト関数で \(=i\hbar\)、\([x,\hat p^2]=2i\hbar\hat p\)</td><td>10-15</td></tr>
+<tr><td>★★</td><td>変数分離・定常状態</td><td>時間に依存しないSE 導出、\(\Delta E=0\)</td><td>10-15</td></tr>
+<tr><td>★★</td><td>$\hat p$ のエルミート性</td><td>部分積分で示す</td><td>10</td></tr>
+<tr><td>★★</td><td>Gauss波束</td><td>\(\Delta x\Delta p=\hbar/2\) を \(t=0\) で確認</td><td>10-15</td></tr>
+<tr><td>★★</td><td>古典井戸 \(P_{CL}=2/(\tau v(x))\)</td><td>滞在時間から $P_{CL}$、無限井戸=$1/2a$、調和振動子=$1/(\pi\sqrt{A^2-x^2})$</td><td>15-20</td></tr>
+<tr><td>★★</td><td>δ恒等式 \(\delta(ax), \delta(x^2-a^2)\)</td><td>変数変換+ヤコビアン、ゼロ点ごとに $1/|g'|$</td><td>10-15</td></tr>
+<tr><td>★★</td><td>$\hat E$ のエルミート性</td><td>SEで$\hat H$に置換 → 空間部分積分</td><td>10-15</td></tr>
+<tr><td>★</td><td>相対論E-pの非相対論展開</td><td>$E\simeq mc^2+p^2/2m$</td><td>5</td></tr>
+</tbody>
+</table>
+
+<div class="key-point">
+<strong>取りこぼし禁止の最優先 3つ:</strong>
+<ol>
+<li>Born解釈とその制約 — 宗田先生が毎年問1で出している</li>
+<li>確率の連続の式 + \(j\) の完全導出 — 範囲の山場</li>
+<li>無限井戸 (標準 or 対称) の固有値・固有関数 — 範囲の到達点</li>
+</ol>
+</div>
+
+<h2>演習ファイルへのリンク</h2>
+
+<a class="card" href="演習_01_白紙再現ドリル.html">
+<div class="title">演習 01 — 白紙再現ドリル 5本</div>
+<div class="desc">得点直結の5導出を白紙で再現。完全解答+チェックリスト付き。</div>
+</a>
+
+<a class="card" href="演習_02_コア演習.html">
+<div class="title">演習 02 — コア演習 17問</div>
+<div class="desc">範囲内の典型パターンを網羅。★★★を9問、★★を8問 (古典井戸/δ恒等式/Êエルミート性を追加)。</div>
+</a>
+
+<a class="card" href="演習_03_模擬試験A.html">
+<div class="title">演習 03 — 模擬試験 A (90分5問)</div>
+<div class="desc">典型構成。問題のみのページ + 解答 + 採点基準。</div>
+</a>
+
+<a class="card" href="演習_04_模擬試験B.html">
+<div class="title">演習 04 — 模擬試験 B (90分5問)</div>
+<div class="desc">応用ひねり版。視点をずらした問題で本番耐性を上げる。</div>
+</a>
+
+<h2>解説資料 (復習用)</h2>
+
+<a class="card" href="../解説/00_目次.html"><div class="title">解説目次</div><div class="desc">4章構成の全体ガイド</div></a>
+<a class="card" href="../解説/01_第1章.html"><div class="title">第1章 — 波は飛び飛びになる</div><div class="desc">波動方程式・フーリエ・δ関数・Parseval</div></a>
+<a class="card" href="../解説/02_第2章.html"><div class="title">第2章 — 電子も波だ</div><div class="desc">演算子置換・Schrödinger方程式</div></a>
+<a class="card" href="../解説/03_第3章.html"><div class="title">第3章 — 波は確率を表す</div><div class="desc">Born解釈・連続の式・期待値・エルミート性</div></a>
+<a class="card" href="../解説/04_第4章.html"><div class="title">第4章 — 謎が解けた!</div><div class="desc">変数分離・交換子・無限井戸</div></a>
+
+<h2>当日の動き方</h2>
+<div class="caution">
+<ul>
+<li>全体を読み、確実に取れる問題 (問1=Born+制約) から</li>
+<li>論述は「$|\psi|^2$ → ∫=1 → 制約」の1本の筋で書く。規格化・連続性・$\psi(\infty)=0$ の3点を必ず入れる</li>
+<li>導出は ①最終形を先に書く ②ステップを式と短い言葉で並べる ③前提 (境界条件・実数性) を明示</li>
+<li>詰まったら飛ばす。最後に戻る。部分点狙いで何か書く</li>
+</ul>
+</div>
+
+<nav class="nav" style="margin:3em 0 0;border-top:1px solid #ddd;border-bottom:none;padding-top:.8em;">
+<a href="../解説/00_目次.html">← 解説目次</a>
+<a href="演習_01_白紙再現ドリル.html">次: 白紙再現ドリル →</a>
+</nav>
+
+</body>
+</html>

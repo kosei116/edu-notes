@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 演習2: 応用（信頼区間・仮説検定 / 大問3型）</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.flowcard {
+  background: #f3e5f5;
+  border: 2px solid #8e24aa;
+  padding: 1em 1.2em;
+  margin: 1.2em 0;
+  border-radius: 6px;
+}
+.flowcard h3 { margin-top: 0; color: #6a1b9a; }
+.checklist {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em 0.8em 1em;
+  margin: 1em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.warn-big {
+  background: #fff3e0;
+  border: 2px solid #f9a825;
+  padding: 1em 1.2em;
+  margin: 1.5em 0;
+  border-radius: 6px;
+  font-size: 1.05em;
+}
+.problem {
+  background: #eceff1;
+  border-left: 4px solid #546e7a;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>演習2: 応用（信頼区間・仮説検定 / 大問3型）</h1>
+
+<div class="warn-big">
+<strong>🎯 狙い</strong><br>
+大問3は毎年ほぼ同じ流れ。<strong>漸近正規性 → 信頼区間 → 検定統計量 → 数値判定</strong> を一本の筋で通す。<br>
+分布ネタ（大問1・2）で作った <span style="white-space:nowrap;">MLE \(\hat\theta\)</span> と Fisher情報量 \(I(\theta)\) を「そのまま代入する場所」がここ。新しい理論は増えない。<strong>代入先を間違えないこと</strong>が全て。
+</div>
+
+<!-- ============ 0. 共通の型 ============ -->
+<section>
+  <h2>0. 大問3の共通の型（これを丸暗記）</h2>
+
+  <p>どの題材でも、次の5ステップに落ちる。問題文の分布が変わっても骨は同じ。</p>
+
+  <div class="flowcard">
+    <h3>大問3・処理の5ステップ</h3>
+    <ol>
+      <li><strong>道具を出す</strong>: 母数 \(\theta\) の最尤推定量 \(\hat\theta\) と Fisher情報量 \(I(\theta)\)（＝大問1・2の結果）</li>
+      <li><strong>漸近正規性</strong>: \(\sqrt{n}(\hat\theta-\theta_0)\to N\!\left(0,\dfrac{1}{I(\theta_0)}\right)\)。言い換えると \(\hat\theta\approx N\!\left(\theta_0,\ \dfrac{1}{nI(\theta_0)}\right)\)</li>
+      <li><strong>信頼区間</strong>: \(\displaystyle \left[\ \hat\theta\ \pm\ z_{1-\alpha/2}\cdot\frac{1}{\sqrt{nI(\hat\theta)}}\ \right]\)（分散には <strong>推定値 \(\hat\theta\)</strong> を代入）</li>
+      <li><strong>検定統計量</strong>: \(H_0:\theta=\theta_0\) の下で \(\displaystyle Z=\sqrt{nI(\theta_0)}\,(\hat\theta-\theta_0)\sim N(0,1)\)（分散には <strong>帰無値 \(\theta_0\)</strong> を代入）</li>
+      <li><strong>判定</strong>: 片側／両側で臨界値を数表から引き、\(Z\)（または \(|Z|\)）と比べる</li>
+    </ol>
+  </div>
+
+  <div class="caution">
+    <strong>最頻出のミス — 分散に何を入れるか。</strong><br>
+    信頼区間は「真の値が分からないから区間で言う」場面 → 分散に <strong>\(\hat\theta\)</strong>。<br>
+    検定は「\(H_0\) が正しいと仮定して矛盾を探す」場面 → 分散に <strong>\(\theta_0\)</strong>（帰無値）。<br>
+    A-1(a) は \(\lambda\!=\!576\)、A-1(b) は \(\lambda\!=\!575\)（昨年値）を分散に入れる。この差が出所。
+  </div>
+
+  <h3>数表の引き方（\(b=\int_a^\infty\varphi\,dx\) 型）</h3>
+
+  <p>数表は「上側確率 \(b\) を与えると横軸 \(a\) が読める」形で配られる。\(z_{1-\alpha/2}\) を出すには <strong>上側確率 \(b=\alpha/2\)</strong> の行を引く。片側なら \(b=\alpha\)。</p>
+
+  <table>
+    <tr><th>使う場面</th><th>分位点</th><th>数表で引く上側確率 \(b\)</th><th>値</th></tr>
+    <tr><td>\(\alpha=0.05\) 片側</td><td>\(z_{0.95}\)</td><td>\(0.05\)</td><td>\(1.64\)</td></tr>
+    <tr><td>\(\alpha=0.05\) 両側 / 95% CI</td><td>\(z_{0.975}\)</td><td>\(0.025\)</td><td>\(1.96\)</td></tr>
+    <tr><td>\(\alpha=0.01\) 片側</td><td>\(z_{0.99}\)</td><td>\(0.01\)</td><td>\(2.33\)</td></tr>
+    <tr><td>\(\alpha=0.01\) 両側 / 99% CI</td><td>\(z_{0.995}\)</td><td>\(0.005\)</td><td>\(2.58\)</td></tr>
+  </table>
+
+  <h3>片側か両側か</h3>
+  <ul>
+    <li>対立仮説が「\(\ne\)」（異なる・差がある） → <strong>両側</strong>、臨界値 \(z_{1-\alpha/2}\)、棄却域 \(|Z|>z_{1-\alpha/2}\)</li>
+    <li>対立仮説が「\(>\)」「\(<\)」（増えた・多い・長い） → <strong>片側</strong>、臨界値 \(z_{1-\alpha}\)、棄却域 \(Z>z_{1-\alpha}\) または \(Z<-z_{1-\alpha}\)</li>
+  </ul>
+
+  <!-- 棄却域の図 -->
+  <p style="text-align:center; margin-top:1.2em;">
+  <svg viewBox="0 0 640 210" width="100%" style="max-width:600px; border:1px solid #ddd; background:#fff;">
+    <!-- axis -->
+    <line x1="40" y1="180" x2="600" y2="180" stroke="#333" stroke-width="1"/>
+    <!-- left tail -->
+    <polygon points="60,180 92.5,179.7 125,178.4 157.5,173.9 190,161.1 192.6,159.5 192.6,180"
+             fill="#e53935" fill-opacity="0.35"/>
+    <!-- right tail -->
+    <polygon points="447.4,159.5 450,161.1 482.5,173.9 515,178.4 547.5,179.7 580,180 447.4,180"
+             fill="#e53935" fill-opacity="0.35"/>
+    <!-- bell curve -->
+    <polyline points="60,180 92.5,179.7 125,178.4 157.5,173.9 190,161.1 222.5,134.5 255,95.1 287.5,56.5 320,40 352.5,56.5 385,95.1 417.5,134.5 450,161.1 482.5,173.9 515,178.4 547.5,179.7 580,180"
+              fill="none" stroke="#1e88e5" stroke-width="2"/>
+    <!-- critical lines -->
+    <line x1="192.6" y1="60" x2="192.6" y2="180" stroke="#e53935" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="447.4" y1="60" x2="447.4" y2="180" stroke="#e53935" stroke-width="1" stroke-dasharray="4 3"/>
+    <!-- labels -->
+    <text x="320" y="205" font-size="13" text-anchor="middle" fill="#333">0</text>
+    <text x="192.6" y="205" font-size="13" text-anchor="middle" fill="#c62828">−z₁₋α/₂</text>
+    <text x="447.4" y="205" font-size="13" text-anchor="middle" fill="#c62828">z₁₋α/₂</text>
+    <text x="110" y="120" font-size="13" text-anchor="middle" fill="#c62828">棄却域</text>
+    <text x="530" y="120" font-size="13" text-anchor="middle" fill="#c62828">棄却域</text>
+    <text x="320" y="150" font-size="13" text-anchor="middle" fill="#2e7d32">受容域</text>
+  </svg><br>
+  <span style="font-size:0.9em; color:#555;">両側検定の棄却域。両裾の面積の合計が \(\alpha\)（片側なら片方の裾だけで \(\alpha\)）。</span>
+  </p>
+
+  <h3>有効数字</h3>
+  <p>数表は2桁精度（\(1.96,\ 2.58\) など）なので、最終値は <strong>3桁</strong>まで書けば十分。無意味な桁を並べない。信頼区間は \([571.3,\ 580.7]\) のように端点を3桁で。</p>
+
+  <div class="bridge">
+    ここで使う \(\hat\theta\) と \(I(\theta)\) の出し方は 6ステップ・ドリル（演習1 / Session C）、漸近正規性の中身は Session D で扱った内容。忘れていたらそちらへ。
+  </div>
+</section>
+
+<!-- ============ A-4 ウォームアップ ============ -->
+<section>
+  <h2>A-4. ウォームアップ（基礎）— 視聴率（ベルヌーイ1標本）</h2>
+
+  <p>まず1標本で型を通す。分布はベルヌーイ \(g(y;\theta)=\theta^y(1-\theta)^{1-y}\)、\(y\in\{0,1\}\)。使う道具は \(\hat\theta=\bar X\)、\(I(\theta)=\dfrac{1}{\theta(1-\theta)}\)。</p>
+
+  <div class="problem">
+    <p>ある番組の視聴率 \(\theta\) を調べるため、無作為に \(N=1600\) 世帯を選び、視聴していれば \(X_i=1\)、していなければ \(X_i=0\) とした。うち \(320\) 世帯が視聴しており、\(\bar X=0.20\) だった。</p>
+    <ol>
+      <li>\(\theta\) の95%信頼区間を記号で構成し、数値で求めよ。</li>
+      <li>前回の視聴率は \(0.18\) だった。「今回は前回より上がった」と有意水準5%で言えるか。検定統計量を構成して判定せよ。</li>
+    </ol>
+  </div>
+
+  <details class="answer">
+    <summary>解答</summary>
+
+    <p><strong>(1) 信頼区間</strong></p>
+    <p>ベルヌーイの MLE は \(\hat\theta=\bar X\)、Fisher情報量は \(I(\theta)=\dfrac{1}{\theta(1-\theta)}\)。漸近分散は</p>
+    \[
+    \operatorname{Var}(\hat\theta)=\frac{1}{N\,I(\hat\theta)}=\frac{\hat\theta(1-\hat\theta)}{N}.
+    \]
+    <p>95%信頼区間は</p>
+    \[
+    \left[\ \bar X\ \pm\ 1.96\sqrt{\frac{\bar X(1-\bar X)}{N}}\ \right].
+    \]
+    <p>数値を入れる。標準誤差は</p>
+    \[
+    \sqrt{\frac{0.20\cdot0.80}{1600}}=\sqrt{\frac{0.16}{1600}}=\sqrt{0.0001}=0.01.
+    \]
+    <p>したがって \(0.20\pm1.96\cdot0.01=0.20\pm0.0196\)、</p>
+    \[
+    \boxed{\ [0.180,\ 0.220]\ }
+    \]
+
+    <p><strong>(2) 検定</strong></p>
+    <p>「上がったか」だから片側。仮説は \(H_0:\theta=0.18,\ H_1:\theta>0.18\)。検定統計量は帰無値 \(\theta_0=0.18\) を分散に入れて標準化する。</p>
+    \[
+    Z=\frac{\bar X-\theta_0}{\sqrt{\theta_0(1-\theta_0)/N}}
+     =\frac{0.20-0.18}{\sqrt{0.18\cdot0.82/1600}}.
+    \]
+    <div class="derivation">
+      分母を計算する。
+      \[
+      \frac{0.18\cdot0.82}{1600}=\frac{0.1476}{1600}=9.225\times10^{-5},\qquad
+      \sqrt{9.225\times10^{-5}}=9.60\times10^{-3}.
+      \]
+      よって
+      \[
+      Z=\frac{0.02}{0.00960}=2.08.
+      \]
+    </div>
+    <p>\(\alpha=0.05\) 片側の臨界値は \(z_{0.95}=1.64\)。\(Z=2.08>1.64\) なので棄却。</p>
+    <p><strong>視聴率は前回より上がったと言える（有意水準5%）。</strong>（ちなみに \(\alpha=0.01\) 片側なら \(z_{0.99}=2.33>2.08\) で受容になる。境界に近い例。）</p>
+  </details>
+
+  <div class="bridge">要点：CI の分散は \(\hat\theta=0.20\)、検定の分散は \(\theta_0=0.18\)。この使い分けが本番でも効く。</div>
+</section>
+
+<!-- ============ A-1 熱中症 ============ -->
+<section>
+  <h2>A-1. 熱中症搬送（2023 大問3）— Poisson と ガンマ型</h2>
+
+  <div class="problem">
+    <p>S市の1日あたりの熱中症搬送者数 \(X\) は Poisson分布 \(f(x;\lambda)=e^{-\lambda}\dfrac{\lambda^x}{x!}\)（\(x=0,1,2,\dots\)）に従うとする。ある夏の \(100\) 日間で、搬送者数の合計は \(57600\) 人だった。</p>
+    <ol type="a">
+      <li>母数 \(\lambda\) の95%信頼区間を求めよ。</li>
+      <li>昨年の平均は \(\eta=575\) 人/日だった。今年は別の \(m=23\) 日間で合計 \(13501\) 人が搬送された。「今年は昨年より多い」を検定するための統計量 \(T_1\) を構成し、値を求めよ。</li>
+      <li>有意水準1%で \(H_0:\lambda=575\) を検定せよ。</li>
+    </ol>
+    <p>搬送された人の入院日数 \(Y\) は密度 \(g(y;\theta)=\theta^2 y\,e^{-\theta y}\)（\(y>0\)、ガンマ型）に従うとする。\(E[Y]=2/\theta\)、\(\operatorname{Var}(Y)=2/\theta^2\)、MLE は \(\hat\theta=2/\bar Y\)、\(I(\theta)=2/\theta^2\)。</p>
+    <ol type="a" start="4">
+      <li>\(n=50\) 人のデータで \(\bar Y=2.5\) 日だった。\(\theta\) の最尤推定値を求めよ。</li>
+      <li>全国平均入院日数 \(\mu=E[Y]=2/\theta\) が全国値と等しいかを検定する統計量 \(T_2\) を、標本平均の漸近正規性から構成せよ。</li>
+      <li>全国値 \(\mu=2\) 日、\(n=50\) のとき、有意水準1%（両側）で検定せよ。</li>
+    </ol>
+  </div>
+
+  <details class="answer">
+    <summary>解答</summary>
+
+    <p><strong>(a)</strong> Poisson の MLE は \(\hat\lambda=\bar X\)、\(I(\lambda)=1/\lambda\) なので漸近分散 \(\operatorname{Var}(\hat\lambda)=\hat\lambda/n\)。</p>
+    <p>\(\bar X=57600/100=576\)。分散と標準誤差は</p>
+    \[
+    \operatorname{Var}(\hat\lambda)=\frac{576}{100}=5.76,\qquad \mathrm{SE}=\sqrt{5.76}=2.4.
+    \]
+    <p>95%信頼区間は \(576\pm1.96\cdot2.4=576\pm4.70\)、</p>
+    \[
+    \boxed{\ [571.3,\ 580.7]\ }
+    \]
+
+    <p><strong>(b)</strong> \(H_0:\lambda=\eta=575,\ H_1:\lambda>575\)。今年の標本平均は \(\bar X=13501/23=587\)。帰無仮説の下では \(\operatorname{Var}(\bar X)=\eta/m\) なので、標準化して</p>
+    \[
+    T_1=\frac{\bar X-\eta}{\sqrt{\eta/m}}=\sqrt{\frac{m}{\eta}}\,(\bar X-\eta).
+    \]
+    <div class="derivation">
+      標準誤差は \(\sqrt{\eta/m}=\sqrt{575/23}=\sqrt{25}=5\)。よって
+      \[
+      T_1=\frac{587-575}{5}=\frac{12}{5}=2.4.
+      \]
+    </div>
+
+    <p><strong>(c)</strong> 「多い」なので右片側。\(\alpha=0.01\) 片側の臨界値は \(z_{0.99}=2.33\)。\(T_1=2.4>2.33\) なので棄却。</p>
+    <p><strong>今年は昨年より搬送者が多いと言える（有意水準1%）。</strong></p>
+
+    <p><strong>(d)</strong> \(\hat\theta=2/\bar Y=2/2.5=\boxed{0.8}\)。</p>
+
+    <p><strong>(e)</strong> 標本平均 \(\bar Y\) の漸近正規性を使う。\(\mu=2/\theta\) と表すと \(\theta=2/\mu\) なので、分散を \(\mu\) で書き直せる。</p>
+    \[
+    \operatorname{Var}(Y)=\frac{2}{\theta^2}=\frac{2}{(2/\mu)^2}=\frac{\mu^2}{2}.
+    \]
+    <p>ゆえに \(\operatorname{Var}(\bar Y)=\dfrac{\mu^2}{2n}\)。帰無値 \(\mu\) で標準化して</p>
+    \[
+    T_2=\frac{\bar Y-\mu}{\sqrt{\mu^2/(2n)}}=\frac{\sqrt{2n}\,(\bar Y-\mu)}{\mu}.
+    \]
+
+    <p><strong>(f)</strong> \(\mu=2,\ n=50\)。標準誤差は</p>
+    \[
+    \mathrm{SE}=\frac{\mu}{\sqrt{2n}}=\frac{2}{\sqrt{100}}=\frac{2}{10}=0.2,\qquad
+    T_2=\frac{2.5-2}{0.2}=2.5.
+    \]
+    <p>「等しいか」なので両側。\(\alpha=0.01\) 両側の臨界値は \(z_{0.995}=2.58\)。\(|T_2|=2.5<2.58\) なので受容。</p>
+    <p><strong>全国平均と異なるとは言えない（有意水準1%）。</strong></p>
+  </details>
+
+  <div class="caution">
+    (b) の分散に入れるのは今年の \(587\) ではなく昨年値 \(\eta=575\)。帰無仮説「\(\lambda=575\)」を仮定した世界での散らばりを測るから。ここを \(587\) にすると別物になる。
+  </div>
+</section>
+
+<!-- ============ A-2 知事選挙 ============ -->
+<section>
+  <h2>A-2. 知事選挙（2024 大問4）— ベルヌーイ / ±1 変量</h2>
+
+  <div class="problem">
+    <p>知事選で候補Aの得票率 \(\theta\) を推定する。有権者から \(N\) 人を無作為抽出し、Aに投票したなら \(X_i=1\)、そうでなければ \(0\)（ベルヌーイ \(\theta\)）とする。得票率を \(R=100\theta\)（\(\%\)）とも書く。</p>
+    <ol type="a">
+      <li>\(\theta\) の95%信頼区間を記号で構成せよ。</li>
+      <li>出口調査で \(N=10000\)、\(\bar X=0.36\) だった。区間を数値で求めよ。</li>
+      <li>\(H_0:\theta=0.4,\ H_1:\theta>0.4\)（得票率が40%を超えるか）の検定統計量 \(T_1\) を構成せよ。</li>
+      <li>開票率1%（総票数 \(6{,}000{,}000\) の1%）の時点で、有意水準1%（片側）で「40%超」と言える得票率 \(R\) の下限はいくらか。</li>
+    </ol>
+    <p>次に、候補BとCの一騎打ちを考える。各票を B なら \(Y=+1\)、C なら \(Y=-1\) とする。開票済み票のうち B が \(N_B\) 票、C が \(N_C\) 票。</p>
+    <ol type="a" start="5">
+      <li>「BとCの実力は互角（\(H_0:E[Y]=0\)）」を検定する統計量 \(T_2\) を \(N_B,\ N_C\) で表せ。</li>
+      <li>\(N_B+N_C=250000\) のとき、有意水準1%（両側）で勝敗が確定する票差 \(|N_B-N_C|\) を求めよ。</li>
+    </ol>
+  </div>
+
+  <details class="answer">
+    <summary>解答</summary>
+
+    <p><strong>(a)</strong> ベルヌーイなので \(\hat\theta=\bar X\)、\(I(\theta)=\dfrac{1}{\theta(1-\theta)}\)、漸近分散 \(\operatorname{Var}(\hat\theta)=\dfrac{\theta(1-\theta)}{N}\)。95%信頼区間は</p>
+    \[
+    \left[\ \bar X\ \pm\ 1.96\sqrt{\frac{\bar X(1-\bar X)}{N}}\ \right].
+    \]
+
+    <p><strong>(b)</strong> 標準誤差は</p>
+    \[
+    \sqrt{\frac{0.36\cdot0.64}{10000}}=\sqrt{\frac{0.2304}{10000}}=0.0048.
+    \]
+    <p>\(0.36\pm1.96\cdot0.0048=0.36\pm0.0094\)、</p>
+    \[
+    \boxed{\ [0.351,\ 0.369]\ }
+    \]
+
+    <p><strong>(c)</strong> 帰無値 \(\theta_0=0.4\) を分散に入れて標準化する。</p>
+    \[
+    T_1=\frac{\bar X-0.4}{\sqrt{0.4\cdot0.6/N}}=\frac{\sqrt{N}\,(\bar X-0.4)}{\sqrt{0.24}}.
+    \]
+    <p>得票率 \(R=100\bar X\) で書けば \(T_1=\dfrac{R-40}{\sqrt{2400/N}}\)。</p>
+
+    <p><strong>(d)</strong> 開票率1% なので \(N=6{,}000{,}000\times0.01=60000\)。\(\alpha=0.01\) 片側で \(z_{0.99}=2.33\)。棄却の境目の得票率は</p>
+    \[
+    \theta_{\mathrm{crit}}=0.4+2.33\sqrt{\frac{0.24}{60000}}.
+    \]
+    <div class="derivation">
+      \(\dfrac{0.24}{60000}=4\times10^{-6}\)、\(\sqrt{4\times10^{-6}}=0.002\)。よって
+      \[
+      \theta_{\mathrm{crit}}=0.4+2.33\cdot0.002=0.4+0.00466=0.40466.
+      \]
+    </div>
+    <p>\(R_{\mathrm{crit}}\approx 40.5\%\)。<strong>得票率が約40.5%を超えれば「40%を超えた」と言える。</strong></p>
+
+    <p><strong>(e)</strong> \(H_0\) の下では \(E[Y]=0\)、\(\operatorname{Var}(Y)=E[Y^2]=1\)（\(Y=\pm1\) なので \(Y^2=1\)）。標本平均は \(\bar Y=\dfrac{N_B-N_C}{N_B+N_C}\)、その標準誤差は \(1/\sqrt{N_B+N_C}\)。標準化して</p>
+    \[
+    T_2=\frac{\bar Y}{1/\sqrt{N_B+N_C}}=\sqrt{N_B+N_C}\cdot\frac{N_B-N_C}{N_B+N_C}
+       =\frac{N_B-N_C}{\sqrt{N_B+N_C}}.
+    \]
+
+    <p><strong>(f)</strong> \(\alpha=0.01\) 両側で \(z_{0.995}=2.58\)。棄却条件は</p>
+    \[
+    |T_2|=\frac{|N_B-N_C|}{\sqrt{250000}}>2.58
+    \quad\Longleftrightarrow\quad
+    |N_B-N_C|>2.58\cdot500=1290.
+    \]
+    <p><strong>票差が1290票を超えれば、有意水準1%で勝敗が確定する。</strong></p>
+  </details>
+
+  <div class="caution">
+    (e) の \(\operatorname{Var}(Y)=1\) は「\(Y=\pm1\) かつ \(E[Y]=0\)」から \(E[Y^2]=1\) で出る。\(\theta(1-\theta)\) 型と混同しない。ここは \(\pm1\) 変量の別モデル。
+  </div>
+</section>
+
+<!-- ============ A-3 カレー屋 ============ -->
+<section>
+  <h2>A-3. カレー屋の行列（2025 大問3）— 幾何 と 指数（2標本）</h2>
+
+  <div class="problem">
+    <p>人気カレー屋の行列を調べる。ある客の前に並ぶ人数 \(X\) は幾何分布 \(f(x;\lambda)=\lambda(1-\lambda)^x\)（\(x=0,1,2,\dots\)）に従う。MLE は \(\hat\lambda=\dfrac{1}{1+\bar X}\)、\(I(\lambda)=\dfrac{1}{\lambda^2(1-\lambda)}\)。</p>
+    <ol type="a">
+      <li>\(\lambda\) の95%信頼区間の <strong>下側信頼限界</strong>を記号で書け。</li>
+      <li>\(m=90\) 人のデータで \(\bar X=9\) のとき、区間を数値で求めよ。</li>
+    </ol>
+    <p>待ち時間 \(Z\) は指数分布 \(g(z;\theta)=\dfrac1\theta e^{-z/\theta}\)（平均 \(\theta\)）に従う。MLE は \(\hat\theta=\bar Z\)、\(I(\theta)=1/\theta^2\)。</p>
+    <ol type="a" start="3">
+      <li>\(\theta\) の99%信頼区間の <strong>下側信頼限界</strong>を記号で書け。</li>
+    </ol>
+    <p>昼（群1）と夕食時（群2）で待ち時間の母平均が等しいか調べる。\(H_0:\theta_1=\theta_2=\theta_0,\ H_1:\theta_2>\theta_1\)。</p>
+    <ol type="a" start="4">
+      <li>帰無仮説の下での共通母数 \(\theta_0\) のプールした最尤推定量 \(\hat\theta_0\) を作れ。</li>
+      <li>検定統計量 \(T\) を構成せよ。</li>
+      <li>\(n_1=16,\ n_2=9,\ \bar Z_1=24,\ \bar Z_2=36\)（分）のとき、有意水準1%（片側）で判定せよ。</li>
+    </ol>
+  </div>
+
+  <details class="answer">
+    <summary>解答</summary>
+
+    <p><strong>(a)</strong> 漸近分散は \(\operatorname{Var}(\hat\lambda)=\dfrac{1}{m\,I(\hat\lambda)}=\dfrac{\hat\lambda^2(1-\hat\lambda)}{m}\)。標準誤差は \(\hat\lambda\sqrt{(1-\hat\lambda)/m}\)。下側信頼限界（95%）は</p>
+    \[
+    \hat\lambda-1.96\,\hat\lambda\sqrt{\frac{1-\hat\lambda}{m}}.
+    \]
+
+    <p><strong>(b)</strong> \(\hat\lambda=\dfrac{1}{1+9}=0.1\)。分散は</p>
+    \[
+    \operatorname{Var}(\hat\lambda)=\frac{0.1^2\cdot0.9}{90}=\frac{0.009}{90}=0.0001,\qquad \mathrm{SE}=0.01.
+    \]
+    <p>\(0.1\pm1.96\cdot0.01=0.1\pm0.0196\)、</p>
+    \[
+    \boxed{\ [0.080,\ 0.120]\ }
+    \]
+
+    <p><strong>(c)</strong> 指数は \(\hat\theta=\bar Z\)、\(I(\theta)=1/\theta^2\) なので \(\operatorname{Var}(\hat\theta)=\dfrac{1}{nI(\hat\theta)}=\dfrac{\hat\theta^2}{n}\)、標準誤差 \(\hat\theta/\sqrt{n}\)。99%（両側の分位点は \(z_{0.995}=2.58\)）の下側信頼限界は</p>
+    \[
+    \bar Z-2.58\cdot\frac{\bar Z}{\sqrt{n}}=\bar Z\!\left(1-\frac{2.58}{\sqrt{n}}\right).
+    \]
+
+    <p><strong>(d)</strong> 指数分布の MLE は標本平均そのもの。帰無仮説の下では両群が同じ \(\theta_0\) を持つので、全データをまとめた標本平均が \(\theta_0\) の最尤推定量になる。</p>
+    \[
+    \hat\theta_0=\frac{\sum_i Z^{(1)}_i+\sum_j Z^{(2)}_j}{n_1+n_2}=\frac{n_1\bar Z_1+n_2\bar Z_2}{n_1+n_2}.
+    \]
+
+    <p><strong>(e)</strong> 各群の推定量の分散は \(\operatorname{Var}(\hat\theta_i)=\dfrac{\theta_0^2}{n_i}\)。差 \(\bar Z_1-\bar Z_2\) は \(H_0\) の下で平均0、分散 \(\theta_0^2\!\left(\dfrac{1}{n_1}+\dfrac{1}{n_2}\right)\)。\(\theta_0\) を \(\hat\theta_0\) で置き換えて標準化する。</p>
+    \[
+    T=\frac{\bar Z_1-\bar Z_2}{\hat\theta_0\sqrt{\dfrac{1}{n_1}+\dfrac{1}{n_2}}}.
+    \]
+
+    <p><strong>(f)</strong> プール推定量から順に代入する。</p>
+    <div class="derivation">
+      \[
+      \hat\theta_0=\frac{16\cdot24+9\cdot36}{16+9}=\frac{384+324}{25}=\frac{708}{25}=28.32.
+      \]
+      \[
+      \sqrt{\frac{1}{16}+\frac{1}{9}}=\sqrt{0.0625+0.1111}=\sqrt{0.1736}=0.4167.
+      \]
+      \[
+      \text{分母}=28.32\cdot0.4167=11.8,\qquad
+      T=\frac{24-36}{11.8}=\frac{-12}{11.8}=-1.02.
+      \]
+    </div>
+    <p>\(H_1:\theta_2>\theta_1\)（夕食時が長い）は左片側で、棄却域は \(T<-z_{0.99}=-2.33\)。\(T=-1.02>-2.33\) なので受容。</p>
+    <p><strong>夕食時の待ち時間が昼より長いとは言えない（有意水準1%）。</strong></p>
+  </details>
+
+  <div class="caution">
+    2標本の検定は「差の分散」を作るのがコア。各群バラバラの \(\hat\theta_i\) ではなく、\(H_0\) の下で全部同じ母数と見て <strong>プール推定量 \(\hat\theta_0\)</strong> を分散に使う。片側の向き（\(H_1\) が \(>\) なら \(T\) は負側で棄却）も取り違えないこと。
+  </div>
+</section>
+
+<!-- ============ まとめ ============ -->
+<section>
+  <h2>まとめ — この4問で確認したこと</h2>
+
+  <div class="checklist">
+    <ul>
+      <li>信頼区間の分散は \(\hat\theta\)、検定の分散は \(\theta_0\)（A-1 (a) vs (b)）</li>
+      <li>片側／両側は対立仮説の記号で決める（\(>,<\) は片側、\(\ne\) は両側）</li>
+      <li>数表は上側確率 \(b=\alpha/2\)（両側）または \(b=\alpha\)（片側）で引く</li>
+      <li>2標本は差の分散をプール推定量で作る（A-3 (d)(e)）</li>
+      <li>\(\pm1\) 変量は \(\operatorname{Var}=1\)、比率は \(\operatorname{Var}=\theta(1-\theta)\)（A-2 (e) vs (a)）</li>
+      <li>最終値は3桁で止める</li>
+    </ul>
+  </div>
+
+  <div class="banner">
+    大問3は「代入ゲーム」。難所は分散に \(\hat\theta\) を入れるか \(\theta_0\) を入れるか、そして片側／両側の判断だけ。この2点さえ外さなければ、あとは数表を引いて比べるだけで満点に届く。
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 期末 — 頻出テーマ別演習ドリル</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 820px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.7em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.35em;
+  margin-top: 2.5em;
+  color: #333;
+  border-left: 6px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.15em;
+  margin-top: 1.6em;
+  color: #444;
+}
+h4 {
+  font-size: 1.0em;
+  margin-top: 1.2em;
+  color: #555;
+}
+h5 {
+  font-size: 0.95em;
+  margin-top: 1.0em;
+  color: #666;
+}
+ol, ul { padding-left: 1.6em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+table { border-collapse: collapse; margin: 1em 0; font-size: 0.95em; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; vertical-align: top; }
+th { background: #f0f0f0; }
+.badge {
+  display: inline-block;
+  color: #fff;
+  font-size: 0.75em;
+  padding: 0.15em 0.55em;
+  border-radius: 3px;
+  margin-right: 0.3em;
+  vertical-align: middle;
+  font-weight: bold;
+}
+.star3 { background: #e53935; }
+.star2 { background: #fb8c00; }
+.star1 { background: #757575; }
+.type-badge {
+  background: #1976d2;
+  color: #fff;
+  font-size: 0.75em;
+  padding: 0.15em 0.55em;
+  border-radius: 3px;
+  margin-right: 0.3em;
+  display: inline-block;
+}
+.diff-badge {
+  background: #6a1b9a;
+  color: #fff;
+  font-size: 0.75em;
+  padding: 0.15em 0.55em;
+  border-radius: 3px;
+  margin-right: 0.3em;
+  display: inline-block;
+}
+.usage {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.summary-table th {
+  background: #e3f2fd;
+}
+.problem-block {
+  margin: 2.5em 0;
+  padding: 1em 1.3em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fafafa;
+}
+.problem-meta { margin-bottom: 0.8em; }
+.problem-statement {
+  background: #fff;
+  border-left: 4px solid #1565c0;
+  padding: 0.8em 1.1em;
+  margin: 0.8em 0;
+  white-space: pre-wrap;
+}
+details {
+  margin: 1em 0;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+}
+details > summary {
+  cursor: pointer;
+  padding: 0.6em 1em;
+  background: #eceff1;
+  font-weight: bold;
+  border-radius: 4px;
+}
+details[open] > summary {
+  border-bottom: 1px solid #bbb;
+  border-radius: 4px 4px 0 0;
+}
+.answer-body {
+  padding: 0.8em 1.2em;
+  white-space: pre-wrap;
+  line-height: 1.75;
+}
+.grading {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.grading h4 { margin-top: 0; color: #2e7d32; }
+.mistakes {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.mistakes h4 { margin-top: 0; color: #c62828; }
+.corrected-note {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.5em 0.9em;
+  margin: 0.6em 0;
+  font-size: 0.9em;
+}
+.section-header {
+  background: linear-gradient(90deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%);
+  border: 2px solid #f57c00;
+  border-radius: 6px;
+  padding: 0.8em 1.2em;
+  margin: 2em 0 1em;
+}
+.section-header h2 {
+  margin: 0;
+  border: none;
+  padding: 0;
+  color: #e65100;
+}
+</style>
+<script>
+window.MathJax={
+  tex:{
+    inlineMath:[['$','$'],['\\(','\\)']],
+    displayMath:[['$$','$$'],['\\[','\\]']],
+    processEscapes:true
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>量子力学 期末 — 頻出テーマ別演習ドリル</h1>
+
+<p>担当: 宗田／電生2年 期末対策。過去問頻度と講義スコープに基づく14テーマ、独立検証済みの解答つき。修正が入っているテーマは <strong>corrected版</strong> を採用している。</p>
+
+<!-- ============ 使い方 ============ -->
+<section class="usage">
+<h2 style="border:none;padding:0;margin-top:0;">使い方</h2>
+<ol>
+  <li><strong>問題文を読む</strong> — まず「解答を見る」を開かず、自力で解答の骨格を紙に書き出す。</li>
+  <li><strong>採点ポイントで自己採点</strong> — 骨格を「採点ポイント」の各項目と照合する。丸ごと抜けている項目があれば、そこがあなたの弱点。</li>
+  <li><strong>よくある誤答を確認</strong> — 自分が同じミスをしていないかチェック。特に符号・共役の取り扱いは要注意。</li>
+  <li><strong>解答本体で導出を追う</strong> — 詳細な計算・論理展開を確認。宗田採点では「導出過程」に配点が集中するので、飛ばさず丁寧に。</li>
+  <li><strong>2周目は書き写しなしで再現</strong> — 1周目で採点ポイントを暗記した状態で、白紙から答案を再構成できるか試す。これができれば本番対応可。</li>
+</ol>
+<p><strong>優先順位</strong>: ★★★のテーマ(1〜5)から着手。特にテーマ1〜3は毎年配点の8〜10割を占める。</p>
+</section>
+
+<!-- ============ 出題予測サマリ表 ============ -->
+<section>
+<h2>出題予測サマリ表</h2>
+<table class="summary-table">
+<tr><th>#</th><th>テーマ</th><th>確率</th><th>問題タイプ</th><th>難易度</th></tr>
+<tr><td>1</td><td>Bornの確率解釈と$\psi$に課す制約</td><td><span class="badge star3">★★★</span></td><td>記述</td><td>標準</td></tr>
+<tr><td>2</td><td>昇降演算子の関係式 $\hat L_\pm Y_{l,m}$ の証明</td><td><span class="badge star3">★★★</span></td><td>証明</td><td>標準</td></tr>
+<tr><td>3</td><td>剛体回転子 $\hat H=\hat{\mathbf L}^2/2I$:規格化・確率・$\langle E\rangle$</td><td><span class="badge star3">★★★</span></td><td>計算</td><td>標準</td></tr>
+<tr><td>4</td><td>期待値の時間発展 $d\langle\hat A\rangle/dt$ と保存量条件</td><td><span class="badge star3">★★★</span></td><td>証明+論述+応用</td><td>標準</td></tr>
+<tr><td>5</td><td>$\hat L_\pm$から$-l\le m\le l$の導出と原子軌道への応用</td><td><span class="badge star3">★★★</span></td><td>証明+論述</td><td>標準</td></tr>
+<tr><td>6</td><td>固有関数展開 $\psi=\sum a_n u_n$ と $\langle\hat E\rangle=\sum|a_n|^2 E_n$</td><td><span class="badge star2">★★</span></td><td>証明・導出</td><td>標準</td></tr>
+<tr><td>7</td><td>エルミート演算子の固有値が実数であることの証明</td><td><span class="badge star2">★★</span></td><td>証明</td><td>標準</td></tr>
+<tr><td>8</td><td>エルミート演算子:異なる固有値の直交性・完備性・展開係数</td><td><span class="badge star2">★★</span></td><td>証明</td><td>標準</td></tr>
+<tr><td>9</td><td>角運動量の交換関係 $[\hat L_x,\hat L_y]=i\hbar\hat L_z$、$[\hat{\mathbf L}^2,\hat L_z]=0$</td><td><span class="badge star2">★★</span></td><td>証明</td><td>標準</td></tr>
+<tr><td>10</td><td>パリティ演算子:定義・固有値$\pm 1$・$Y_{l,m}$のパリティ・応用</td><td><span class="badge star2">★★</span></td><td>混合</td><td>標準</td></tr>
+<tr><td>11</td><td>交換子 $[\hat A,\hat B]=0$ と同時固有関数の存在条件</td><td><span class="badge star2">★★</span></td><td>記述</td><td>標準</td></tr>
+<tr><td>12</td><td>確率の連続の式と確率流 $j$ の導出、確率保存条件</td><td><span class="badge star2">★★</span></td><td>証明・導出</td><td>標準</td></tr>
+<tr><td>13</td><td>無限障壁井戸(1粒子)の $u_n(x)$, $E_n$ の導出と規格化</td><td><span class="badge star2">★★</span></td><td>計算</td><td>標準</td></tr>
+<tr><td>14</td><td>剛体回転子:時間発展・観測確率・$\langle L_z\rangle$・$\langle L^2\rangle$</td><td><span class="badge star2">★★</span></td><td>計算</td><td>標準</td></tr>
+</table>
+<p><em>確率:</em> ★★★=毎年出題級 / ★★=数年に一度は出題 / 過去問傾向および講義スコープに基づく推定。</p>
+</section>
+
+<!-- ============ ★★★ セクション ============ -->
+<div class="section-header">
+<h2>最重要 ★★★ セクション(テーマ1〜5)</h2>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 1: Born解釈 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ1: Bornの確率解釈と$\psi$に課す制約</h3>
+<div class="problem-meta">
+<span class="badge star3">★★★</span>
+<span class="type-badge">記述</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">波動関数 $\psi(x,t)$ について、以下の問いに答えなさい。
+
+<strong>(1)</strong> $\psi(x,t)$ に対する <strong>Bornの確率解釈</strong> を、区間 $[a,b]$ に粒子を見出す確率の表式とあわせて記述しなさい。
+
+<strong>(2)</strong> Bornの解釈が成立するために $\psi(x,t)$ が満たすべき制約を <strong>4つ</strong> 挙げ、それぞれについて「なぜその制約が必要か」を1〜2行で述べなさい。特に、これらの制約は Schrödinger 方程式が数学的に要求するものか、それとも確率解釈が要求するものかを明記すること。
+
+<strong>(3)</strong> 自由粒子の平面波解 $\psi(x,t) = A\, e^{i(px - Et)/\hbar}$ ($A,\ p,\ E$ は実定数、$E = p^2/2m$)は、Schrödinger 方程式 $i\hbar\,\partial_t\psi = -\dfrac{\hbar^2}{2m}\partial_x^2\psi$ を満たす。この $\psi$ は (2) の制約のうちどれを満たし、どれを満たさないかを論じ、Born解釈の観点から自由粒子をどのように扱うべきかを述べなさい。</div>
+
+<div class="corrected-note">★ 検証で「要修正」判定。連続性の由来を「SE由来」に修正した版を採用。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) Bornの確率解釈</h4>
+
+波動関数 $\psi(x,t)$ の絶対値の2乗
+$$P(x,t) = |\psi(x,t)|^2 = \psi^*(x,t)\,\psi(x,t)$$
+は、時刻 $t$ において位置 $x$ の近傍 $dx$ に粒子を見出す <strong>確率密度</strong> を表す(次元は $[\text{長さ}]^{-1}$)。したがって時刻 $t$ に粒子を区間 $[a,b]$ に見出す確率は
+$$P([a,b],\, t) = \int_a^b |\psi(x,t)|^2\, dx.$$
+全確率は $\int_{-\infty}^{\infty} |\psi|^2\, dx = 1$ で規格化される。
+
+<h4>(2) $\psi$ に課される4つの制約と、その由来</h4>
+
+標準的な4条件を挙げ、<strong>Schrödinger方程式(SE)由来か、Born解釈由来か</strong> を明記する。
+
+<strong>1. 一価性 [Born由来]</strong>
+$\psi(x,t)$ は各 $(x,t)$ に対し一意の値をとる。
+理由: 同じ点で $|\psi|^2$ が複数の値を持つと確率密度が定義できない。SE 自体は多価解を排除しない。
+
+<strong>2. 有限性(各点で発散しない)[Born由来]</strong>
+$\psi$ は各 $(x,t)$ で有限値をとる。
+理由: $|\psi|^2$ が非可積分な特異性を持つと確率密度として使えない。SE は特異点を持つ解も許容し得るので、これは Born 側の要請。
+
+<strong>3. 規格化可能性 [Born由来]</strong>
+$\int_{-\infty}^{\infty} |\psi(x,t)|^2\, dx$ が有限(= 1 に取れる)。
+理由: 全空間の全確率が 1 でなければならないから。SE の解の中には規格化不可能なもの(平面波)も多数あり、SE 自身は規格化可能性を要求しない。
+
+<strong>4. $\psi$ および $\partial_x\psi$ の連続性 [SE 由来(有限ポテンシャル下)]</strong>
+$\psi(x,t)$ と $\psi'(x,t)$ が $x$ について連続。
+理由: SE を微小区間 $[x-\varepsilon, x+\varepsilon]$ で積分すると
+$$-\frac{\hbar^2}{2m}\bigl[\psi'(x+\varepsilon) - \psi'(x-\varepsilon)\bigr] + \int V \psi\, dx = \int E \psi\, dx$$
+となり、$V$ が有限なら $\varepsilon\to 0$ で $\psi'$ の跳びは $0$、すなわち $\psi'$ は連続。$\psi'$ が有限なら $\psi$ も連続。これは <strong>SE と有限ポテンシャルという物理設定から数学的に要求される</strong> 条件であり、Born 解釈からは出てこない($L^2$ 関数は一般に連続とは限らない)。
+※ $V$ が無限大に発散する境界(無限井戸壁)では $\psi'$ の連続性は放棄され、$\psi$ の連続性(=境界で $0$)だけが残る。
+
+<strong>まとめ</strong>: 1〜3 は「$|\psi|^2$ を確率密度と解釈する」ための Born 側の要請、4 は「有限ポテンシャル下で SE を満たす」ことから来る数学的帰結。「4条件すべてが Born 由来で、SE は要求しない」とするのは誤り。
+
+<h4>(3) 平面波 $\psi = A e^{i(px-Et)/\hbar}$ の判定</h4>
+
+$|\psi|^2 = |A|^2$ は定数。
+
+<table>
+<tr><th>条件</th><th>判定</th><th>理由</th></tr>
+<tr><td>一価性</td><td>満たす</td><td>各 $(x,t)$ で値は一意</td></tr>
+<tr><td>有限性</td><td>満たす</td><td>全 $x$ で $|\psi|=|A|<\infty$</td></tr>
+<tr><td>規格化可能性</td><td><strong>満たさない</strong></td><td>$\int_{-\infty}^{\infty}|A|^2\,dx=\infty$</td></tr>
+<tr><td>$\psi,\psi'$ の連続性</td><td>満たす</td><td>$\psi,\psi'=(ip/\hbar)\psi$ とも $C^\infty$</td></tr>
+</table>
+
+したがって平面波は SE の解ではあるが、<strong>Born 由来の規格化可能性を満たさないため、単独では物理的な粒子状態を表す波動関数として採用できない</strong>。
+
+<strong>扱い方</strong>: 自由粒子の物理状態は平面波を運動量 $p$ について重ね合わせた <strong>波束</strong>
+$$\psi(x,t) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty} \phi(p)\, e^{i(px - E(p)t)/\hbar}\, dp,\quad E(p)=\frac{p^2}{2m}$$
+として構成する。$\phi(p) \in L^2(dp)$ であれば、Parseval により
+$$\int |\psi(x,t)|^2\, dx = \int |\phi(p)|^2\, dp < \infty$$
+となり規格化可能で、Born 解釈が適用できる。平面波は運動量演算子の連続スペクトル固有関数として、この重ね合わせを作るための <strong>基底(超関数的な固有関数)</strong> としてのみ意味を持つ。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>【(1) Born解釈: 8点】$|\psi(x,t)|^2 = \psi^*\psi$ が確率密度であると明記(4点) / 区間確率が $\int_a^b|\psi|^2 dx$ と書ける(3点) / 「確率密度」であって「確率」ではない旨、または次元 $[x]^{-1}$ に触れる(1点)</li>
+<li>【(2) 4つの制約: 各4点 × 4 = 16点】規格化可能・$|x|\to\infty$ 消失(あるいは有限性)・連続性($\psi,\partial_x\psi$)・一価性、各項目で「なぜ必要か」まで書く</li>
+<li>【(2) 制約の由来を明記: 4点】連続性はSE由来、他はBorn由来。この分類を明記していれば満点。宗田担当では鉄板の減点ポイント</li>
+<li>【(3) 平面波の判定: 8点】$|\psi|^2 = |A|^2$ を明示的に計算(2点) / 規格化不能($\int = \infty$)を式で示す(2点) / 連続性・一価性は満たす、と正しく分別(2点) / 有限性を満たすことに言及(2点)</li>
+<li>【(3) 波束による処理: 4点】平面波の重ね合わせ(波束)にすれば規格化可能になる旨を述べる(2点) / 平面波は基底として使う、Parseval $\int|\psi|^2 dx = \int|\phi|^2 dp$ など根拠を示す(2点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>「制約はすべて Born 由来」あるいは「すべて SE 由来」と一括りにする(最頻出減点。連続性のみSE由来、他はBorn由来という区別が採点の急所)</li>
+<li>$|\psi|^2$ を「確率」と書く(正しくは「確率密度」。次元が違う)</li>
+<li>制約を「規格化・連続性・一価性」の3つしか挙げず、有限性(または遠方消失)を落とす</li>
+<li>連続性の条件で $\psi$ だけ書いて $\partial_x\psi$ の連続性を落とす</li>
+<li>平面波について「規格化不能だから物理的意味がない」で終わらせ、波束にすれば扱える点を書かない(自由粒子を量子力学でどう扱うかまで論じるのが宗田の求める答案)</li>
+<li>制約の理由付けを書かず、単に4つ列挙して終わる</li>
+<li>規格化条件を $\int|\psi|dx = 1$ と書く(絶対値の1乗ではなく2乗)</li>
+<li>区間確率を $|\psi(x,t)|^2$ そのものとする(積分を書かないと確率にならない)</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 2: L_± の関係式証明 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ2: 昇降演算子の関係式 $\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,|Y_{l,m\pm 1}\rangle$ の証明</h3>
+<div class="problem-meta">
+<span class="badge star3">★★★</span>
+<span class="type-badge">証明</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">$z$ 軸を量子化軸に選び、角運動量演算子 $\hat{\mathbf L}=\hat{\mathbf r}\times\hat{\mathbf p}$ の同時固有関数として、球面調和関数 $Y_{l,m}(\theta,\phi)$ に対応する状態ベクトル $|Y_{l,m}\rangle$ を導入する。これは
+$$\hat{\mathbf L}^2|Y_{l,m}\rangle=\hbar^2 l(l+1)|Y_{l,m}\rangle,\qquad \hat L_z|Y_{l,m}\rangle=\hbar m\,|Y_{l,m}\rangle$$
+を満たし、$\langle Y_{l',m'}|Y_{l,m}\rangle=\delta_{l'l}\delta_{m'm}$ に規格化されているとする。上昇・下降演算子を $\hat L_\pm\equiv \hat L_x\pm i\hat L_y$ で定義する。角運動量の交換関係および $[\hat{\mathbf L}^2,\hat L_i]=0$ は既知。
+
+<strong>(1)</strong> $[\hat{\mathbf L}^2,\hat L_\pm]=0$, $[\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm$ を示せ。
+
+<strong>(2)</strong> $\hat L_\pm|Y_{l,m}\rangle$ が $\hat{\mathbf L}^2$ および $\hat L_z$ の同時固有関数となっており、それぞれの固有値を求めよ。$\hat L_\pm|Y_{l,m}\rangle=c_\pm(l,m)\,|Y_{l,m\pm 1}\rangle$ の形に書けることを説明せよ。
+
+<strong>(3)</strong> $\hat L_\mp\hat L_\pm=\hat{\mathbf L}^2-\hat L_z^2\mp\hbar\hat L_z$ を証明せよ。
+
+<strong>(4)</strong> $\hat L_\pm^\dagger=\hat L_\mp$ を用いて $c_\pm(l,m)$ を決定し、$\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,|Y_{l,m\pm 1}\rangle$ を示せ。位相は正の実数に取るものとする。
+
+<strong>(5)</strong> ノルムの非負性から量子数 $m$ の取り得る範囲を求めよ。また原子中の電子軌道配置(方位量子数 $l$ に対する磁気量子数 $m$ の個数)にどのように反映されるかを簡潔に述べよ。</div>
+
+<div class="corrected-note">★ 検証で「要修正」判定(範囲外のPauli排他/スピンを削除した版を採用)。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) 交換関係の導出</h4>
+
+$\hat L_\pm=\hat L_x\pm i\hat L_y$ は $\hat L_x,\hat L_y$ の線形結合であり、$[\hat{\mathbf L}^2,\hat L_x]=[\hat{\mathbf L}^2,\hat L_y]=0$ が既知だから、
+$$[\hat{\mathbf L}^2,\hat L_\pm]=[\hat{\mathbf L}^2,\hat L_x]\pm i[\hat{\mathbf L}^2,\hat L_y]=0.$$
+
+次に $[\hat L_z,\hat L_x]=i\hbar\hat L_y$、$[\hat L_z,\hat L_y]=-i\hbar\hat L_x$(既知の $[\hat L_y,\hat L_z]=i\hbar\hat L_x$ の反対称性から)を用いて
+$$[\hat L_z,\hat L_\pm]=i\hbar\hat L_y\pm i(-i\hbar\hat L_x)=\pm\hbar(\hat L_x\pm i\hat L_y)=\pm\hbar\hat L_\pm.$$
+
+<h4>(2) 同時固有関数であること</h4>
+
+$[\hat{\mathbf L}^2,\hat L_\pm]=0$ より
+$$\hat{\mathbf L}^2(\hat L_\pm|Y_{l,m}\rangle)=\hat L_\pm\hat{\mathbf L}^2|Y_{l,m}\rangle=\hbar^2 l(l+1)(\hat L_\pm|Y_{l,m}\rangle).$$
+$l$ は不変。
+
+$[\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm$ より $\hat L_z\hat L_\pm=\hat L_\pm\hat L_z\pm\hbar\hat L_\pm$。よって
+$$\hat L_z(\hat L_\pm|Y_{l,m}\rangle)=(\hat L_\pm\hat L_z\pm\hbar\hat L_\pm)|Y_{l,m}\rangle=\hbar(m\pm 1)(\hat L_\pm|Y_{l,m}\rangle).$$
+
+同時固有関数は $(l,m\pm 1)$ で規格化を除いて一意に定まるから
+$$\hat L_\pm|Y_{l,m}\rangle=c_\pm(l,m)\,|Y_{l,m\pm 1}\rangle.$$
+
+<h4>(3) 恒等式の証明</h4>
+
+$$\hat L_\mp\hat L_\pm=(\hat L_x\mp i\hat L_y)(\hat L_x\pm i\hat L_y)=\hat L_x^2+\hat L_y^2\pm i[\hat L_x,\hat L_y].$$
+$[\hat L_x,\hat L_y]=i\hbar\hat L_z$ を代入すると $\pm i\cdot i\hbar\hat L_z=\mp\hbar\hat L_z$。また $\hat L_x^2+\hat L_y^2=\hat{\mathbf L}^2-\hat L_z^2$ ゆえ
+$$\hat L_\mp\hat L_\pm=\hat{\mathbf L}^2-\hat L_z^2\mp\hbar\hat L_z.$$
+
+<h4>(4) 比例係数の決定</h4>
+
+$\hat L_x^\dagger=\hat L_x,\ \hat L_y^\dagger=\hat L_y$ より $\hat L_\pm^\dagger=\hat L_\mp$。
+
+<strong>評価1</strong>: $\hat L_\pm|Y_{l,m}\rangle=c_\pm(l,m)|Y_{l,m\pm 1}\rangle$ より $\|\hat L_\pm|Y_{l,m}\rangle\|^2=|c_\pm(l,m)|^2$。
+
+<strong>評価2</strong>: (3) を用いて
+$$\|\hat L_\pm|Y_{l,m}\rangle\|^2=\langle Y_{l,m}|\hat L_\mp\hat L_\pm|Y_{l,m}\rangle=\hbar^2 l(l+1)-\hbar^2 m^2\mp\hbar^2 m=\hbar^2[l(l+1)-m(m\pm 1)].$$
+
+ゆえに $|c_\pm(l,m)|^2=\hbar^2[l(l+1)-m(m\pm 1)]$。位相を正の実数に取ると
+$$\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,|Y_{l,m\pm 1}\rangle.$$
+
+<h4>(5) $m$ の範囲と原子軌道への反映</h4>
+
+ノルムの非負性より
+$$l(l+1)-m(m+1)\ge 0\quad\text{かつ}\quad l(l+1)-m(m-1)\ge 0.$$
+
+前者を解いて $-(l+1)\le m\le l$、後者から $-l\le m\le l+1$。共通部分は $-l\le m\le l$。
+
+上端 $m=l$ で $\hat L_+|Y_{l,l}\rangle=0$、下端 $m=-l$ で $\hat L_-|Y_{l,-l}\rangle=0$ となって整合。$\hat L_\pm$ が $m$ を整数だけずらすことと合わせ
+$$m=-l,\,-l+1,\,\dots,\,l-1,\,l\quad(\text{合計}\ 2l+1\ \text{個}).$$
+
+<strong>原子中の電子軌道配置への反映</strong>: 方位量子数 $l$ に対して磁気量子数は $m=-l,-l+1,\dots,l$ の $2l+1$ 通りを取り、$z$ 軸まわりの角運動量射影が異なる $2l+1$ 個の軌道が同じ $\hat{\mathbf L}^2$ 固有値 $\hbar^2 l(l+1)$ のもとで縮退する。具体的には $l=0$ の s 副殻に 1 個、$l=1$ の p 副殻に 3 個($p_{-1},p_0,p_{+1}$)、$l=2$ の d 副殻に 5 個、$l=3$ の f 副殻に 7 個の軌道が存在する。すなわち各副殻に含まれる軌道数 $2l+1$ は、$\hat L_\pm$ のノルム非負性から出る $-l\le m\le l$ の帰結そのものである。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) $[\hat{\mathbf L}^2,\hat L_\pm]=0$ を線形性で導く(2点)</li>
+<li>(1) $[\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm$ を $[\hat L_z,\hat L_x]$ と $[\hat L_z,\hat L_y]$ から具体的に計算(3点)。符号ミス-1点</li>
+<li>(2) $\hat{\mathbf L}^2(\hat L_\pm Y_{l,m})=\hbar^2 l(l+1)(\hat L_\pm Y_{l,m})$ の導出(2点)</li>
+<li>(2) $\hat L_z(\hat L_\pm Y_{l,m})=\hbar(m\pm 1)(\hat L_\pm Y_{l,m})$ の導出で $\hat L_z\hat L_\pm=\hat L_\pm\hat L_z\pm\hbar\hat L_\pm$ を明示(3点)</li>
+<li>(2) 比例関係 $\hat L_\pm|Y_{l,m}\rangle\propto|Y_{l,m\pm 1}\rangle$ の結論(2点)</li>
+<li>(3) $\hat L_\mp\hat L_\pm=\hat L_x^2+\hat L_y^2\pm i[\hat L_x,\hat L_y]$ 展開(2点)</li>
+<li>(3) 符号 $\mp\hbar\hat L_z$ の処理と $\hat L_x^2+\hat L_y^2=\hat{\mathbf L}^2-\hat L_z^2$ 変換(2点)</li>
+<li>(4) $\hat L_\pm^\dagger=\hat L_\mp$ の導出(2点)</li>
+<li>(4) $\|\hat L_\pm|Y_{l,m}\rangle\|^2=\langle Y_{l,m}|\hat L_\mp\hat L_\pm|Y_{l,m}\rangle$ の変形(2点)</li>
+<li>(4) (3)を用いて $\hbar^2[l(l+1)-m(m\pm 1)]$ を得る(3点)</li>
+<li>(4) 係数 $c_\pm(l,m)=\hbar\sqrt{l(l+1)-m(m\pm 1)}$ の明示(2点)</li>
+<li>(5) 2つの不等式から $-l\le m\le l$ の導出(3点)</li>
+<li>(5) 磁気量子数の総数 $2l+1$ と原子軌道への反映(2点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>係数を $\sqrt{l(l+1)-m^2}$ と書く。正しくは $\sqrt{l(l+1)-m(m\pm 1)}$。$\mp\hbar\hat L_z$ 項を落とすと $m^2$ になる</li>
+<li>$[\hat L_z,\hat L_y]$ の符号を逆に覚える。正しくは $[\hat L_z,\hat L_y]=-i\hbar\hat L_x$</li>
+<li>$\hat L_\mp\hat L_\pm$ で $\pm i\cdot i\hbar\hat L_z=\pm\hbar\hat L_z$ と書く(実際は $\mp\hbar\hat L_z$)</li>
+<li>$\hat L_+^\dagger=\hat L_+$ としてしまう(自己エルミート誤り、正しくは $\hat L_\pm^\dagger=\hat L_\mp$)</li>
+<li>(2) で $\hat L_z\hat L_\pm=\hat L_\pm\hat L_z$ と可換扱いし、$\pm\hbar\hat L_\pm$ を落とす</li>
+<li>(5) で不等式を1つしか立てず片側だけで済ませる</li>
+<li>(4) のノルム評価2で $\hbar$ を掛け忘れて次元が合わない</li>
+<li>スピン・Pauliを持ち出して電子数計算をしてしまう(今年の範囲外)</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 3: 剛体回転子 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ3: 剛体回転子 $\hat H=\hat{\mathbf L}^2/2I$ — 規格化・確率・エネルギー期待値</h3>
+<div class="problem-meta">
+<span class="badge star3">★★★</span>
+<span class="type-badge">計算</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">ハミルトニアン $\hat H=\hat{\mathbf L}^2/2I$ で記述される剛体回転子を考える。$Y_{l,m}$ は $\hat{\mathbf L}^2$ と $\hat L_z$ の同時固有関数で、$\hat{\mathbf L}^2 Y_{l,m}=\hbar^2 l(l+1)Y_{l,m}$, $\hat L_z Y_{l,m}=\hbar m\,Y_{l,m}$、$\int Y_{l,m}^*\,Y_{l',m'}\,d\Omega=\delta_{ll'}\delta_{mm'}$。
+
+いま波動関数が
+$$\psi(\theta,\phi)=N\Bigl\{\sqrt{2}\,Y_{0,0}+(1+i)\,Y_{1,1}+2\,Y_{2,-1}+(1-i)\,Y_{2,1}\Bigr\}$$
+で与えられている。
+
+<strong>(1)</strong> 規格化因子 $N$ を求めよ($N>0$)。
+<strong>(2)</strong> エネルギー期待値 $\langle\hat H\rangle$ を求めよ。
+<strong>(3)</strong> 次の確率を求めよ。
+ (a) $l=2$ が観測される確率 $\mathrm{Prob}(l=2)$
+ (b) $m=1$ が観測される確率 $\mathrm{Prob}(m=1)$
+ (c) $E=3\hbar^2/I$ かつ $m=-1$ が観測される確率</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>準備:エネルギー固有値と確率解釈</h4>
+
+$\hat H=\hat{\mathbf L}^2/2I$ より $E_l=\hbar^2 l(l+1)/(2I)$。
+$$E_0=0,\qquad E_1=\frac{\hbar^2}{I},\qquad E_2=\frac{3\hbar^2}{I}.$$
+
+展開係数 $a_{0,0}=N\sqrt{2},\ a_{1,1}=N(1+i),\ a_{2,-1}=2N,\ a_{2,1}=N(1-i)$ から
+$$|a_{0,0}|^2=2N^2,\ |a_{1,1}|^2=|1+i|^2 N^2=2N^2,\ |a_{2,-1}|^2=4N^2,\ |a_{2,1}|^2=2N^2.$$
+($|1+i|^2=(1+i)(1-i)=2$、$|1-i|^2=2$。)
+
+<h4>(1) 規格化因子</h4>
+
+$\langle\psi|\psi\rangle=|a_{0,0}|^2+|a_{1,1}|^2+|a_{2,-1}|^2+|a_{2,1}|^2=10N^2=1$。
+$$\boxed{N=\frac{1}{\sqrt{10}}}$$
+
+以後、確率は
+$$P(0,0)=\tfrac{1}{5},\ P(1,1)=\tfrac{1}{5},\ P(2,-1)=\tfrac{2}{5},\ P(2,1)=\tfrac{1}{5}.$$
+
+<h4>(2) エネルギー期待値</h4>
+
+$$\langle\hat H\rangle=\sum_{l,m}|a_{l,m}|^2 E_l=\tfrac{1}{5}\cdot 0+\tfrac{1}{5}\cdot\tfrac{\hbar^2}{I}+\tfrac{2}{5}\cdot\tfrac{3\hbar^2}{I}+\tfrac{1}{5}\cdot\tfrac{3\hbar^2}{I}=\tfrac{\hbar^2}{I}\cdot\tfrac{10}{5}=\frac{2\hbar^2}{I}.$$
+
+<h4>(3) 各確率</h4>
+
+<strong>(a) $\mathrm{Prob}(l=2)$</strong>: $l=2$ の項は $Y_{2,-1}$ と $Y_{2,1}$。
+$$\mathrm{Prob}(l=2)=P(2,-1)+P(2,1)=\tfrac{2}{5}+\tfrac{1}{5}=\tfrac{3}{5}.$$
+
+<strong>(b) $\mathrm{Prob}(m=1)$</strong>: $m=1$ の項は $Y_{1,1}$ と $Y_{2,1}$。
+$$\mathrm{Prob}(m=1)=P(1,1)+P(2,1)=\tfrac{1}{5}+\tfrac{1}{5}=\tfrac{2}{5}.$$
+
+<strong>(c) $\mathrm{Prob}(E=3\hbar^2/I\ \text{and}\ m=-1)$</strong>: $E=3\hbar^2/I$ は $l=2$。「$l=2$ かつ $m=-1$」は $Y_{2,-1}$ のみ。
+$$\mathrm{Prob}=P(2,-1)=\tfrac{2}{5}.$$
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) 正規直交性を使い規格化が $\sum|a_{l,m}|^2=1$ に帰着することを述べる(+2点)</li>
+<li>(1) $|1+i|^2=2$, $|1-i|^2=2$, $|\sqrt 2|^2=2$ を正しく計算し $N=1/\sqrt{10}$(+2点)</li>
+<li>(2) $E_l=\hbar^2 l(l+1)/(2I)$、$E_0=0,\ E_1=\hbar^2/I,\ E_2=3\hbar^2/I$(+2点)</li>
+<li>(2) 期待値公式で $2\hbar^2/I$(+2点)</li>
+<li>(3a) $l=2$ の全$m$を足して $3/5$(+2点)。片方だけ+1点</li>
+<li>(3b) $m=1$ の全$l$を足して $2/5$(+2点)</li>
+<li>(3c) $E=3\hbar^2/I\Leftrightarrow l=2$ を明記し $Y_{2,-1}$ のみで $2/5$(+2点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>$|1+i|^2=1^2+i^2=0$ と誤計算。正しくは $|1+i|^2=1+1=2$</li>
+<li>$|\sqrt{2}|^2=\sqrt{2}$。正しくは $2$(実係数でも二乗)</li>
+<li>エネルギー公式で $/2I$ を忘れ結果が2倍になる</li>
+<li>$E_l=\hbar^2 l^2/(2I)$ のように $l(l+1)$ を $l^2$ と書く</li>
+<li>規格化後に $N^2$ をかけ忘れ確率の総和が1にならない</li>
+<li>$\mathrm{Prob}(l=2)$ で片方の$m$だけを足す(周辺化忘れ)</li>
+<li>(c) で「かつ」を無視して $\mathrm{Prob}(E=3\hbar^2/I)$ と混同</li>
+<li>複素数を絶対値二乗せずそのまま確率に使う</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 4: 期待値の時間発展 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ4: 期待値の時間発展と保存量条件</h3>
+<div class="problem-meta">
+<span class="badge star3">★★★</span>
+<span class="type-badge">証明+論述+応用</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">Schrödinger方程式 $i\hbar\,\partial\psi/\partial t=\hat H\psi$ を満たす規格化された波動関数 $\psi(x,t)$ を考える。$\hat H$ はエルミート、$|x|\to\infty$ で $\psi\to 0$。演算子 $\hat A(t)$ はあらわに時間依存してよい。期待値 $\langle\hat A\rangle_t=\int\psi^*\hat A\psi\,dx$。
+
+<strong>(1)</strong> 次式を証明せよ。
+$$\frac{d}{dt}\langle\hat A\rangle_t=\left\langle\frac{\partial\hat A}{\partial t}\right\rangle_t+\frac{i}{\hbar}\left\langle[\hat H,\hat A]\right\rangle_t$$
+
+<strong>(2)</strong> $\hat O$ が保存量となる条件を、(1)に基づいて説明せよ。
+
+<strong>(3)</strong> 剛体回転子 $\hat H=\hat{\mathbf L}^2/2I$ に対して $\hat L_z$ が保存量であることを示せ。$[\hat{\mathbf L}^2,\hat L_z]=0$ は既知。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) 一般公式の証明</h4>
+
+<strong>Step 1</strong>: 期待値の定義を時間微分し Leibniz で3項に分解。
+$$\frac{d}{dt}\langle\hat A\rangle_t=\int\!\left[(\partial_t\psi^*)\hat A\psi+\psi^*(\partial_t\hat A)\psi+\psi^*\hat A(\partial_t\psi)\right]dx.\quad(\star)$$
+真ん中の項は $\langle\partial_t\hat A\rangle_t$。
+
+<strong>Step 2</strong>: Schrödinger方程式で書き換え。
+$$\partial_t\psi=-\tfrac{i}{\hbar}\hat H\psi,\qquad \partial_t\psi^*=+\tfrac{i}{\hbar}(\hat H\psi)^*.$$
+($i^*=-i$ に注意)
+
+<strong>Step 3</strong>: $(\star)$ の第1・3項に代入。
+<strong>第3項</strong>: $\int\psi^*\hat A(\partial_t\psi)dx=-\tfrac{i}{\hbar}\langle\hat A\hat H\rangle_t$.
+<strong>第1項</strong>: $\int(\partial_t\psi^*)\hat A\psi\,dx=+\tfrac{i}{\hbar}\int(\hat H\psi)^*(\hat A\psi)dx$.
+$\hat H$ のエルミート性 $\int(\hat H\psi)^*(\hat A\psi)dx=\int\psi^*\hat H\hat A\psi\,dx=\langle\hat H\hat A\rangle_t$ を用いて $+\tfrac{i}{\hbar}\langle\hat H\hat A\rangle_t$。
+
+<strong>Step 4</strong>: 合流。
+$$\frac{d}{dt}\langle\hat A\rangle_t=\langle\partial_t\hat A\rangle_t+\frac{i}{\hbar}(\langle\hat H\hat A\rangle_t-\langle\hat A\hat H\rangle_t)=\langle\partial_t\hat A\rangle_t+\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle_t.\ \blacksquare$$
+
+<h4>(2) 保存量の条件</h4>
+
+$d\langle\hat O\rangle_t/dt=0$ が任意の $\psi$ で成立するには、右辺が恒等的にゼロ、すなわち
+<strong>1.</strong> $\partial_t\hat O=0$(あらわに時間非依存)
+<strong>2.</strong> $[\hat H,\hat O]=0$($\hat H$ と可換)
+の2条件が同時に必要。物理量は通常あらわに時間非依存なので、実際上は $[\hat H,\hat O]=0$ が条件。
+
+<h4>(3) $\hat L_z$ の保存</h4>
+
+$\hat L_z=(\hbar/i)\partial_\phi$ は $t$ にあらわに依存しないので $\partial_t\hat L_z=0$。また
+$$[\hat H,\hat L_z]=\left[\frac{\hat{\mathbf L}^2}{2I},\hat L_z\right]=\frac{1}{2I}[\hat{\mathbf L}^2,\hat L_z]=0.$$
+
+したがって (2) の2条件が成立し、(1) より $d\langle\hat L_z\rangle_t/dt=0$。$\blacksquare$
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1)(a) 期待値定義を積分形で書き Leibniz で3項に分解(1点)</li>
+<li>(1)(b) SE から $\partial_t\psi=-i\hat H\psi/\hbar$、複素共役から $\partial_t\psi^*=+i(\hat H\psi)^*/\hbar$。符号が正しい(1点)</li>
+<li>(1)(c) $\hat H$ のエルミート性 $\int(\hat H\psi)^*(\hat A\psi)dx=\int\psi^*\hat H\hat A\psi\,dx$ を<strong>明示</strong>して $\hat H$ を右へ(2点)</li>
+<li>(1)(d) 交換子 $[\hat H,\hat A]$ の順序が正しい(2点)</li>
+<li>(1)(e) 所望の等式に到達(1点)</li>
+<li>(2) $\partial_t\hat O=0$ 明記(1点)、$[\hat H,\hat O]=0$ 明記(1点)、両条件が同時と説明(1点)</li>
+<li>(3) $\partial_t\hat L_z=0$ + $[\hat H,\hat L_z]=0$ + 結論(2点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>$\hat H$ のエルミート性を使わずに「$\hat H$ は実数だから」と誤った理由で式変形</li>
+<li>SE の符号を逆にして $\partial_t\psi=+i\hat H\psi/\hbar$ と書く(以降の符号がすべて反転)</li>
+<li>複素共役で $i^*=-i$ を落とし $\partial_t\psi^*$ の符号を誤る</li>
+<li>交換子の順序を $[\hat A,\hat H]$ にして符号が逆になる</li>
+<li>保存量条件で $[\hat H,\hat O]=0$ しか書かず $\partial_t\hat O=0$ を落とす</li>
+<li>境界項の議論を持ち出して複雑にする(エルミート性証明時に済んでいる)</li>
+<li>剛体回転子ではなく一般中心力ポテンシャルを持ち出して余計な一般化をする</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 5: L±から-l≤m≤lと原子軌道 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ5: $\hat L_\pm$の関係式から $-l\le m\le l$ を導出、原子軌道への応用</h3>
+<div class="problem-meta">
+<span class="badge star3">★★★</span>
+<span class="type-badge">混合(証明+論述)</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">角運動量演算子の交換関係 $[\hat L_x,\hat L_y]=i\hbar\hat L_z$(巡回)、$[\hat{\mathbf L}^2,\hat L_z]=0$ 既知。$Y_{l,m}$ は $\hat{\mathbf L}^2 Y_{l,m}=l(l+1)\hbar^2 Y_{l,m}$, $\hat L_z Y_{l,m}=m\hbar Y_{l,m}$、規格直交系。$\hat L_\pm=\hat L_x\pm i\hat L_y$。
+
+<strong>(1)</strong> $\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,|Y_{l,m\pm 1}\rangle$ を示せ。
+
+<strong>(2)</strong> $-l\le m\le l$ を導き、$l$ 固定時の $m$ の値をすべて列挙せよ。
+
+<strong>(3)</strong> 水素型原子中の電子について $(n,l,m)$ の許容範囲と規則、軌道記号 1s,2s,2p,3s,3p,3d の対応、および $n$ 殻に含まれる軌道数 $n^2$ を説明せよ。</div>
+
+<div class="corrected-note">★ 検証で「要修正」判定(範囲外のPauli排他・電子数 $2n^2$ を削除し、軌道数 $n^2$ までに絞った版を採用)。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) 昇降演算子の作用</h4>
+
+補助交換関係:
+$[\hat{\mathbf L}^2,\hat L_\pm]=0$、$[\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm$、$\hat L_\mp\hat L_\pm=\hat{\mathbf L}^2-\hat L_z^2\mp\hbar\hat L_z$。
+
+$[\hat{\mathbf L}^2,\hat L_\pm]=0$ より $\hat L_\pm|Y_{lm}\rangle$ は $\hat{\mathbf L}^2$ の固有値 $l(l+1)\hbar^2$ を保つ。
+$[\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm$ より $\hat L_z(\hat L_\pm|Y_{lm}\rangle)=(m\pm 1)\hbar(\hat L_\pm|Y_{lm}\rangle)$。
+したがって $\hat L_\pm|Y_{lm}\rangle=c_\pm(l,m)|Y_{l,m\pm 1}\rangle$。
+
+$\hat L_\pm^\dagger=\hat L_\mp$ より
+$$\|\hat L_\pm|Y_{lm}\rangle\|^2=\langle Y_{lm}|\hat L_\mp\hat L_\pm|Y_{lm}\rangle=\hbar^2[l(l+1)-m(m\pm 1)].$$
+位相を実正に取り
+$$\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm 1)}\,|Y_{l,m\pm 1}\rangle.$$
+
+<h4>(2) $-l\le m\le l$ と $m$ の列挙</h4>
+
+ノルム非負条件から
+上端: $l(l+1)-m(m+1)=(l-m)(l+m+1)\ge 0$ → $m\le l$
+下端: $l(l+1)-m(m-1)=(l+m)(l-m+1)\ge 0$ → $m\ge -l$
+
+$\hat L_\pm$ は $m$ を $\pm 1$ 変える。周期境界 $\Phi_m(\phi+2\pi)=\Phi_m(\phi)$ から $m\in\mathbb{Z}$。最上端で $\hat L_+|Y_{ll}\rangle=0$ となる要請から $l$ も非負整数。
+
+$$m=-l,-l+1,\dots,l-1,l\quad(2l+1\ \text{個}).$$
+
+<h4>(3) 水素型原子の量子数と軌道記号</h4>
+
+水素型原子 $V(r)=-Ze^2/(4\pi\varepsilon_0 r)$ の Schrödinger 方程式を球座標で変数分離すると、束縛状態は $(n,l,m)$ で指定される。
+
+<ul>
+<li><strong>主量子数</strong> $n=1,2,3,\dots$(動径方程式の量子化)。$E_n=-Z^2\cdot\mathrm{Ry}/n^2$。</li>
+<li><strong>方位量子数</strong> $l=0,1,2,\dots,n-1$(動径方程式の正則性から $l\le n-1$)。</li>
+<li><strong>磁気量子数</strong> $m=-l,-l+1,\dots,l-1,l$(問(2)より $2l+1$ 個)。</li>
+</ul>
+
+軌道記号: $l=0,1,2,3,\dots$ を s, p, d, f, … と書き、頭に $n$。
+
+<table>
+<tr><th>$n$</th><th>$l$</th><th>記号</th><th>$m$</th><th>軌道数 $2l+1$</th></tr>
+<tr><td>1</td><td>0</td><td>1s</td><td>0</td><td>1</td></tr>
+<tr><td>2</td><td>0</td><td>2s</td><td>0</td><td>1</td></tr>
+<tr><td>2</td><td>1</td><td>2p</td><td>$-1,0,+1$</td><td>3</td></tr>
+<tr><td>3</td><td>0</td><td>3s</td><td>0</td><td>1</td></tr>
+<tr><td>3</td><td>1</td><td>3p</td><td>$-1,0,+1$</td><td>3</td></tr>
+<tr><td>3</td><td>2</td><td>3d</td><td>$-2,-1,0,+1,+2$</td><td>5</td></tr>
+</table>
+
+主量子数 $n$ の殻に含まれる軌道の総数:
+$$\sum_{l=0}^{n-1}(2l+1)=n^2.$$
+
+すなわち $n=1$ で1軌道、$n=2$ で4軌道、$n=3$ で9軌道。
+
+<strong>規則のまとめ</strong>: $n\in\{1,2,3,\dots\},\ 0\le l\le n-1,\ -l\le m\le l$.
+
+(注)電子スピンおよび Pauli 排他原理を用いた「殻あたり $2n^2$ 個の電子収容」は今年の範囲外のため扱わない。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) 補助交換関係 $[\hat{\mathbf L}^2,\hat L_\pm]=0$, $[\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm$ の導出(各3点、計6点)</li>
+<li>(1) 恒等式 $\hat L_\mp\hat L_\pm=\hat{\mathbf L}^2-\hat L_z^2\mp\hbar\hat L_z$ の導出(4点)</li>
+<li>(1) $\hat L_z(\hat L_\pm|Y_{lm}\rangle)=(m\pm 1)\hbar(\hat L_\pm|Y_{lm}\rangle)$ の証明と比例関係(4点)</li>
+<li>(1) エルミート共役+ノルム評価で $\hbar^2[l(l+1)-m(m\pm 1)]$(6点)</li>
+<li>(2) ノルム非負性から2つの不等式で $-l\le m\le l$(5点)</li>
+<li>(2) $m$ の飛び幅と最上端の条件から $2l+1$ 個(3点)</li>
+<li>(3) $(n,l,m)$ の範囲と規則(4点)</li>
+<li>(3) 軌道記号の対応表(4点)</li>
+<li>(3) $n$ 殻の軌道数 $n^2$ の計算(4点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>係数を $\sqrt{l(l+1)-m^2}$ と書く(正しくは $m(m\pm 1)$)</li>
+<li>$\hat L_\mp\hat L_\pm$ の符号 $\mp\hbar\hat L_z$ を反対に覚える</li>
+<li>$\hat L_+^\dagger=\hat L_+$(誤り、正しくは $\hat L_\mp$)</li>
+<li>$m\le l$ しか導かず $-l\le m$ を落とす</li>
+<li>$m$ の離散性の根拠(周期境界)を書かない</li>
+<li>$l$ の上限 $l\le n-1$ を落とす(動径方程式由来と分けて記述)</li>
+<li>1s, 2s, 2p の対応で $l$ と $n$ を取り違える</li>
+<li>今年の範囲外(Pauli排他・スピン)を持ち込んで $2n^2$ で答える → 減点対象</li>
+</ul>
+</div>
+</div>
+
+<!-- ============ ★★ セクション ============ -->
+<div class="section-header">
+<h2>頻出 ★★ セクション(テーマ6〜14)</h2>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 6: 固有関数展開 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ6: 固有関数展開と期待値の導出 $\langle\hat E\rangle=\sum|a_n|^2 E_n$</h3>
+<div class="problem-meta">
+<span class="badge star2">★★</span>
+<span class="type-badge">証明・導出</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">エルミート演算子 $\hat H$ の固有関数 $\{u_n\}$ が規格直交完備系:$\hat H u_n=E_n u_n$, $\langle u_n|u_m\rangle=\delta_{nm}$。時間依存Schrödinger方程式の一般解を
+$$\psi(x,t)=\sum_n a_n u_n(x)\,e^{-iE_n t/\hbar}$$
+と展開する。
+
+<strong>(1)</strong> 展開係数 $a_n$ を $u_n$ と $\psi(x,0)$ で表せ。導出過程を示せ。
+<strong>(2)</strong> $\langle\psi|\psi\rangle=1$ から $\sum_n|a_n|^2=1$ を、二重和・直交性・時間因子の扱いを明示して導出せよ。
+<strong>(3)</strong> $|a_n|^2$ の物理的意味を、Born解釈との類比を明示しながら説明せよ。
+<strong>(4)</strong> $\langle\hat E\rangle=\sum_n|a_n|^2 E_n$ を導出し、時間非依存性(エネルギー保存)が導出のどこから帰結するかを説明せよ。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) 展開係数</h4>
+
+$t=0$ で $\psi(x,0)=\sum_n a_n u_n(x)$。両辺に左から $u_m^*(x)$ を掛けて積分:
+$$\int u_m^*\psi(x,0)dx=\sum_n a_n\int u_m^* u_n dx=\sum_n a_n\delta_{mn}=a_m.$$
+
+$$\boxed{a_n=\langle u_n|\psi(0)\rangle=\int u_n^*(x)\psi(x,0)dx.}$$
+
+<h4>(2) $\sum|a_n|^2=1$</h4>
+
+$\psi$ に対する複素共役ではダミー変数 $n,m$ を別に取る:
+$$\langle\psi|\psi\rangle=\sum_{n,m}a_n^* a_m e^{i(E_n-E_m)t/\hbar}\int u_n^* u_m dx=\sum_{n,m}a_n^* a_m e^{i(E_n-E_m)t/\hbar}\delta_{nm}.$$
+直交性で $n=m$ のみ、そのとき指数因子は $1$。よって
+$$\langle\psi|\psi\rangle=\sum_n|a_n|^2=1.$$
+
+<h4>(3) $|a_n|^2$ の物理的意味</h4>
+
+$|a_n|^2$ は「エネルギー固有値 $E_n$ を観測する確率」。Born解釈で $|\psi(x)|^2 dx$ が位置測定の確率密度であるのと同じ構造で、$|a_n|^2$ はエネルギー測定の(離散版)確率。$a_n=\langle u_n|\psi\rangle$ は「$\psi$ を固有状態 $u_n$ 方向に射影した振幅」で、その絶対値の2乗が確率になる、というのが量子測定理論の中核。$\sum|a_n|^2=1$ が全確率保存を保証する。
+
+<h4>(4) エネルギー期待値と時間非依存性</h4>
+
+$\hat H$ を右の $\psi$ に作用させると $\hat H u_m=E_m u_m$ より
+$$\langle\hat E\rangle=\sum_{n,m}a_n^* a_m E_m e^{i(E_n-E_m)t/\hbar}\delta_{nm}=\sum_n|a_n|^2 E_n.$$
+
+<strong>時間非依存性</strong>: 直交性 $\delta_{nm}$ が $n=m$ のみを残すので、指数因子 $e^{i(E_n-E_m)t/\hbar}$ が自動的に $1$ になる。これが $t$ の消える理由であり、エネルギー $\hat H$ が保存量であることを反映している。より一般に $[\hat H,\hat A]=0$ なる $\hat A$ について同じ論法で時間非依存性が示せる。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) $t=0$ で位相因子が1になることを明示(1点)、$u_m^*$ を掛けて積分(1点)、和と積分の順序交換(1点)、直交性で $a_m$ を抽出(1点)、$a_n=\langle u_n|\psi(0)\rangle$(1点)</li>
+<li>(2) 二重和のダミーを別記号にする(1点)、$\sum_n\sum_m$ の形で書く(1点)、時間因子 $e^{i(E_n-E_m)t/\hbar}$ を残す(1点)、$\delta_{nm}$ の適用(1点)、$n=m$ で指数因子が1(1点)、結論 $\sum|a_n|^2=1$(1点)</li>
+<li>(3) $|a_n|^2$ = エネルギー観測確率(1点)、Born解釈 $|\psi(x)|^2 dx$ の引用(1点)、類比構造(1点)、全確率1の対応(1点)</li>
+<li>(4) $\hat H u_m=E_m u_m$ を適用(1点)、二重和・時間因子・直交性を(2)と同じ手順(1点)、$n=m$ のみ残す(1点)、$\langle\hat E\rangle=\sum|a_n|^2 E_n$(1点)、時間非依存性の理由を「直交性が $n=m$ を選ぶため指数因子が1」と説明(1点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>展開係数を実数として $a_n^2$ で計算する(必ず $|a_n|^2=a_n^*a_n$)</li>
+<li>二重和を書かず $\sum_n$ だけで済ませる(直交性 $\delta_{nm}$ が発動する場所が消える)</li>
+<li>時間因子 $e^{-iE_n t/\hbar}$ を途中で消してしまう($n=m$ で1になる肝を示せなくなる)</li>
+<li>「完備性から明らか」で導出を飛ばす(宗田は導出を書かないと減点)</li>
+<li>期待値で $\hat H$ を右に作用させて $E_m$ を出すステップを飛ばす</li>
+<li>$|a_n|^2$ を「$\hat H$ の期待値そのもの」と混同</li>
+<li>時間非依存性の理由を「$\hat H$ が時間に陽依存しないから」で済ませる(採点者の意図は「導出のどのステップで時間が消えたか」)</li>
+<li>Born解釈との類比を書き忘れる</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 7: エルミート実固有値 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ7: エルミート演算子の固有値が実数であることの証明</h3>
+<div class="problem-meta">
+<span class="badge star2">★★</span>
+<span class="type-badge">証明</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">物理量に対応する量子力学演算子 $\hat A$ はエルミートであることが要請される。
+
+<strong>①</strong> $\hat A$ が「エルミート」の定義を、任意の $\psi,\phi$ を用いた内積表現で書き下せ。同値な期待値表現も併記せよ。
+
+<strong>②</strong> $\hat A$ の固有値 $a$ に属する固有関数 $\psi_a$($\hat A\psi_a=a\psi_a$、規格化)について、$a$ が実数であることを、$\hat A$ のエルミート性のみを用いて証明せよ(導出は省略しないこと)。
+
+<strong>③</strong> ②の結果が「物理量の測定」に対して持つ意味を簡潔に説明せよ。</div>
+
+<div class="corrected-note">★ 検証で「要修正」判定。エルミート性の等価変形 $\int\psi^*\hat A\phi\,dx=\int(\hat A\psi)^*\phi\,dx$ の $\psi\leftrightarrow\phi$ 取り違え箇所を訂正した版を採用。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>① エルミート演算子の定義</h4>
+
+任意の $\psi,\phi$ に対して
+$$\int\psi^*(x)\,\hat A\,\phi(x)\,dx=\int(\hat A\psi(x))^*\,\phi(x)\,dx$$
+が成立するとき $\hat A$ をエルミート演算子という。bra-ket で
+$$\langle\psi|\hat A\phi\rangle=\langle\hat A\psi|\phi\rangle\ \Longleftrightarrow\ \langle\psi|\hat A|\phi\rangle=\langle\phi|\hat A|\psi\rangle^*.$$
+
+同値な期待値表現: 任意の $\psi$ について $\langle\hat A\rangle_\psi\in\mathbb{R}$、すなわち $\langle\hat A\rangle^*=\langle\hat A\rangle$。(定義で $\psi=\phi$ とおけば得られる。)
+
+<h4>② 固有値が実数であることの証明</h4>
+
+固有値方程式 $\hat A\psi_a=a\psi_a$、$\langle\psi_a|\psi_a\rangle=1$。
+
+<strong>手順1</strong>: 両辺に左から $\psi_a^*$ を掛けて積分。
+$$\int\psi_a^*\hat A\psi_a\,dx=a\int|\psi_a|^2 dx=a.\quad(2)$$
+
+<strong>手順2</strong>: 固有値方程式の複素共役($a$ を複素の可能性を残して $a^*$):
+$$(\hat A\psi_a)^*=a^*\psi_a^*.\quad(3)$$
+
+<strong>手順3</strong>: (3) に $\psi_a$ を掛けて積分:
+$$\int(\hat A\psi_a)^*\psi_a\,dx=a^*\int|\psi_a|^2 dx=a^*.\quad(4)$$
+
+<strong>手順4</strong>: エルミート性の一般形
+$$\int\psi^*\hat A\phi\,dx=\int(\hat A\psi)^*\phi\,dx$$
+に $\psi=\phi=\psi_a$ を代入:
+$$\int\psi_a^*\hat A\psi_a\,dx=\int(\hat A\psi_a)^*\psi_a\,dx.\quad(5)$$
+
+<strong>手順5</strong>: (2), (4), (5) より $a=a^*$、すなわち $a\in\mathbb{R}$。$\blacksquare$
+
+<strong>別解</strong>: (2) より $\langle\psi_a|\hat A|\psi_a\rangle=a$。①後半の「期待値は実数」より左辺は実数、よって $a\in\mathbb{R}$。ただし①で期待値の実数性を書いておかないと循環論法。
+
+<h4>③ 物理的意味</h4>
+
+量子力学では物理量 $A$ の測定値は $\hat A$ の固有値である。②より $\hat A$ がエルミートなら固有値は必ず実数、これは「観測量は実数値で得られる」実験事実と整合する。逆にこの実験事実が「物理量に対応する演算子はエルミートでなければならない」という要請の物理的根拠を与えている。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>① エルミートの定義式 $\int\psi^*\hat A\phi\,dx=\int(\hat A\psi)^*\phi\,dx$ を正しく書ける(3点)。同値表現「期待値は実数」に言及(+2点、計5点)</li>
+<li>② 固有値方程式 $\hat A\psi_a=a\psi_a$ の明示(1点)</li>
+<li>② $\psi_a^*$ を掛け積分し $\langle\psi_a|\hat A|\psi_a\rangle=a$ の導出(3点、規格化条件の明示要)</li>
+<li>② 複素共役をとる際、$a$ を最初から実数扱いしない(2点)</li>
+<li>② $\int(\hat A\psi_a)^*\psi_a\,dx=a^*$ の導出(2点)</li>
+<li>② エルミート性から $a=a^*\Rightarrow a\in\mathbb{R}$ を結論(3点)</li>
+<li>③ 「測定値=固有値」を明示(2点)、実数性が要請の根拠であると言及(2点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>最初から $a$ を実数と仮定してしまう(証明にならない)</li>
+<li>エルミートの定義を $\hat A=\hat A^\dagger$ とだけ書き、$\dagger$ を内積で定義しない</li>
+<li>「期待値が実数だから」で1行で片付ける(①で期待値の実数性を明示していないと論理飛躍)</li>
+<li>規格化条件 $\langle\psi_a|\psi_a\rangle=1$ の明示を忘れる</li>
+<li>「異なる固有値の固有関数は直交」の証明とごちゃ混ぜにする</li>
+<li>エルミート性を「係数が実数」等と誤って具体例で説明する(反例:$\hat p=-i\hbar\partial_x$)</li>
+<li>③ で「波動関数が収縮する」等の別話題に脱線</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 8: 直交性・完備性・展開係数 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ8: エルミート演算子:異なる固有値の直交性・完備性・展開係数</h3>
+<div class="problem-meta">
+<span class="badge star2">★★</span>
+<span class="type-badge">証明</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">エルミート演算子 $\hat A$ の固有値方程式を $\hat A u_n=a_n u_n$($n=1,2,\dots$、$a_n$ 非縮退)とする。$\langle f|g\rangle\equiv\int f^*g\,dx$。
+
+<strong>(1)</strong> $\hat A$ の「エルミート」の定義を書き、固有値 $a_n$ が実数であることを証明せよ。
+
+<strong>(2)</strong> $a_n\neq a_m$ ⇒ $\langle u_n|u_m\rangle=0$ を証明せよ(導出過程を省略しない)。
+
+<strong>(3)</strong> $\{u_n\}$ を規格直交系 $\langle u_n|u_m\rangle=\delta_{nm}$ に取る。完備性の数式(恒等演算子 $\hat 1$ での表現)と物理的意味を述べよ。
+
+<strong>(4)</strong> $\psi=\sum c_n u_n$ について
+ (i) $c_n=\langle u_n|\psi\rangle$ の導出、
+ (ii) $\sum|c_n|^2=1$ の導出、
+ (iii) $\langle\hat A\rangle=\sum|c_n|^2 a_n$ の導出、および $|c_n|^2$ の物理的意味。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) エルミート性と固有値実数</h4>
+
+定義: $\langle\psi|\hat A|\phi\rangle^*=\langle\phi|\hat A|\psi\rangle$ 任意の $\psi,\phi$。$\psi=\phi$ で $\langle\hat A\rangle\in\mathbb{R}$。
+
+証明: $\hat A u_n=a_n u_n$ に $u_n^*$ を掛け積分 → $\langle u_n|\hat A|u_n\rangle=a_n\langle u_n|u_n\rangle$。エルミート性で左辺は実数、$\langle u_n|u_n\rangle$ も実数正なので $a_n\in\mathbb{R}$。$\blacksquare$
+
+<h4>(2) 直交性の証明</h4>
+
+2つの内積:
+$$\langle u_m|\hat A|u_n\rangle=a_n\langle u_m|u_n\rangle,\quad(2.1)$$
+$$\langle u_n|\hat A|u_m\rangle=a_m\langle u_n|u_m\rangle.\quad(2.2)$$
+
+エルミート性より $\langle u_n|\hat A|u_m\rangle^*=\langle u_m|\hat A|u_n\rangle$。(2.2) の複素共役を取り $a_m$ が実数、$\langle u_n|u_m\rangle^*=\langle u_m|u_n\rangle$ を用いて
+$$\langle u_n|\hat A|u_m\rangle^*=a_m\langle u_m|u_n\rangle.\quad(2.3)$$
+
+したがって $a_n\langle u_m|u_n\rangle=a_m\langle u_m|u_n\rangle$、$(a_n-a_m)\langle u_m|u_n\rangle=0$。$a_n\neq a_m$ より $\langle u_m|u_n\rangle=0$。$\blacksquare$
+
+<h4>(3) 完備性</h4>
+
+$$\sum_n|u_n\rangle\langle u_n|=\hat 1.$$
+
+物理的意味: $|u_n\rangle\langle u_n|$ は $u_n$ 方向への射影演算子で、その和が恒等演算子。$\{u_n\}$ が状態空間全体を張り、任意の状態を $u_n$ の重ね合わせで表せる。
+
+<h4>(4) 展開係数</h4>
+
+<strong>(i)</strong> $\psi=\sum_m c_m u_m$ に $\langle u_n|$ を掛け直交性で
+$$\langle u_n|\psi\rangle=\sum_m c_m\delta_{nm}=c_n.$$
+
+<strong>(ii)</strong> $\langle\psi|\psi\rangle=\sum_{n,m}c_n^* c_m\delta_{nm}=\sum_n|c_n|^2=1$。
+
+<strong>(iii)</strong> $\hat A u_m=a_m u_m$ を用いて
+$$\langle\hat A\rangle=\sum_{n,m}c_n^* c_m a_m\delta_{nm}=\sum_n|c_n|^2 a_n.$$
+
+<strong>$|c_n|^2$ の物理的意味</strong>: 状態 $\psi$ で物理量 $A$ を測定して固有値 $a_n$ を観測する確率。$\sum|c_n|^2=1$ と $\langle\hat A\rangle=\sum|c_n|^2 a_n$ の両方から自然にそう解釈される。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) エルミートの定義 $\langle\psi|\hat A|\phi\rangle^*=\langle\phi|\hat A|\psi\rangle$(2点)</li>
+<li>(1) 固有値方程式に $u_n^*$ を掛け積分し $\langle u_n|\hat A|u_n\rangle=a_n\langle u_n|u_n\rangle$(2点)、$(a_n-a_n^*)\langle u_n|u_n\rangle=0$ から結論(2点)</li>
+<li>(2) $\langle u_m|\hat A|u_n\rangle$ と $\langle u_n|\hat A|u_m\rangle$ の両方を書く(2点)、エルミート性と $a_m$ 実数から (2.3) 変形(2点)、$(a_n-a_m)\langle u_m|u_n\rangle=0$ で結論(2点)</li>
+<li>(3) $\sum|u_n\rangle\langle u_n|=\hat 1$(2点)、物理的意味(1点)</li>
+<li>(4-i) $c_n=\langle u_n|\psi\rangle$ 導出手順(2点)</li>
+<li>(4-ii) 二重和と直交性で潰す過程(2点)</li>
+<li>(4-iii) $\hat A u_m=a_m u_m$ 代入(2点)、直交性で単一和(2点)、$|c_n|^2$ の物理的意味(1点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>エルミートの定義で複素共役 $^*$ を書き忘れる</li>
+<li>「期待値実数だから固有値実数」で1文終わり</li>
+<li>直交性証明で片側の内積しか書かない</li>
+<li>$a_m$ が実数であることを (2.3) で使わない</li>
+<li>$\langle u_n|u_m\rangle^*=\langle u_m|u_n\rangle$ の共役入れ替えを忘れる</li>
+<li>完備性を $\sum\langle u_n|u_n\rangle=1$ と内積の和に混同</li>
+<li>$c_n=\langle\psi|u_n\rangle$ と共役の順序を逆に書く</li>
+<li>(4-ii) で二重和のダミーを1つにまとめてしまう</li>
+<li>$|c_n|^2$ を「確率密度」と書く(離散スペクトルなので「確率」)</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 9: 角運動量交換関係 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ9: 角運動量の交換関係 $[\hat L_x,\hat L_y]=i\hbar\hat L_z$, $[\hat{\mathbf L}^2,\hat L_z]=0$ の導出</h3>
+<div class="problem-meta">
+<span class="badge star2">★★</span>
+<span class="type-badge">証明</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">$\hat{\mathbf L}=\hat{\mathbf r}\times\hat{\mathbf p}$、$\hat L_x=\hat y\hat p_z-\hat z\hat p_y$ 等、$\hat{\mathbf L}^2=\hat L_x^2+\hat L_y^2+\hat L_z^2$。正準交換関係 $[\hat x_i,\hat p_j]=i\hbar\delta_{ij}$ 他は既知。
+
+<strong>(1)</strong> $[\hat A\hat B,\hat C]=\hat A[\hat B,\hat C]+[\hat A,\hat C]\hat B$ を示せ。
+<strong>(2)</strong> $[\hat L_x,\hat L_y]=i\hbar\hat L_z$ を示せ。導出過程を省略しないこと。
+<strong>(3)</strong> $[\hat{\mathbf L}^2,\hat L_z]=0$ を示せ。
+<strong>(4)</strong> (3) の物理的意味を、オブザーバブルの同時測定と関連づけて 1〜2 文で述べよ。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) 恒等式</h4>
+
+$[\hat A\hat B,\hat C]=\hat A\hat B\hat C-\hat C\hat A\hat B$ に $\pm\hat A\hat C\hat B$ を加減:
+$$=\hat A\hat B\hat C-\hat A\hat C\hat B+\hat A\hat C\hat B-\hat C\hat A\hat B=\hat A[\hat B,\hat C]+[\hat A,\hat C]\hat B.\ \blacksquare$$
+
+<h4>(2) $[\hat L_x,\hat L_y]=i\hbar\hat L_z$</h4>
+
+$[\hat L_x,\hat L_y]=[\hat y\hat p_z-\hat z\hat p_y,\hat z\hat p_x-\hat x\hat p_z]$ を4項に展開。
+
+(i) $[\hat y\hat p_z,\hat z\hat p_x]=\hat y[\hat p_z,\hat z\hat p_x]+[\hat y,\hat z\hat p_x]\hat p_z=\hat y(-i\hbar)\hat p_x=-i\hbar\hat y\hat p_x$.
+(ii) $[\hat y\hat p_z,\hat x\hat p_z]=0$(全て可換)。
+(iii) $[\hat z\hat p_y,\hat z\hat p_x]=0$(全て可換)。
+(iv) $[\hat z\hat p_y,\hat x\hat p_z]=\hat z[\hat p_y,\hat x\hat p_z]+[\hat z,\hat x\hat p_z]\hat p_y=(i\hbar\hat x)\hat p_y=i\hbar\hat x\hat p_y$.
+
+合計 $-i\hbar\hat y\hat p_x+i\hbar\hat x\hat p_y=i\hbar(\hat x\hat p_y-\hat y\hat p_x)=i\hbar\hat L_z$。$\blacksquare$
+
+<h4>(3) $[\hat{\mathbf L}^2,\hat L_z]=0$</h4>
+
+$[\hat{\mathbf L}^2,\hat L_z]=[\hat L_x^2,\hat L_z]+[\hat L_y^2,\hat L_z]+\underbrace{[\hat L_z^2,\hat L_z]}_{=0}$.
+
+$[\hat L_x,\hat L_z]=-i\hbar\hat L_y$, $[\hat L_y,\hat L_z]=i\hbar\hat L_x$ を用いて
+$$[\hat L_x^2,\hat L_z]=\hat L_x(-i\hbar\hat L_y)+(-i\hbar\hat L_y)\hat L_x=-i\hbar(\hat L_x\hat L_y+\hat L_y\hat L_x),$$
+$$[\hat L_y^2,\hat L_z]=\hat L_y(i\hbar\hat L_x)+(i\hbar\hat L_x)\hat L_y=i\hbar(\hat L_y\hat L_x+\hat L_x\hat L_y).$$
+
+反交換子部分が符号違いで打ち消し合い、合計 $0$。$\blacksquare$
+
+<h4>(4) 物理的意味</h4>
+
+$[\hat A,\hat B]=0$ のとき $\hat A,\hat B$ は同時固有関数系を持ち、同時に確定測定値を取れる。したがって $[\hat{\mathbf L}^2,\hat L_z]=0$ は「$L^2$ と $L_z$ は同時に確定測定できる」ことを意味し、その同時固有関数が球面調和関数 $Y_{l,m}$($\hat{\mathbf L}^2 Y_{l,m}=\hbar^2 l(l+1)Y_{l,m}$、$\hat L_z Y_{l,m}=\hbar m Y_{l,m}$)である根拠となる。一方 $[\hat L_x,\hat L_y]\neq 0$ より $L_x,L_y$ は同時確定できない。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) $\pm\hat A\hat C\hat B$ を加減するアイデア(3点)</li>
+<li>(2) 双線形展開で4項に分解(2点)、各項の計算1点×4=4点、結論 $i\hbar\hat L_z$(1点)</li>
+<li>(3) $\hat{\mathbf L}^2$ 展開と $[\hat L_z^2,\hat L_z]=0$ の明示(2点)、$[\hat L_x,\hat L_z]$ と $[\hat L_y,\hat L_z]$ の符号(2点)、2乗の交換子で反交換子形を導く(3点)、相殺で結論(1点)</li>
+<li>(4) 「可換 ⇔ 同時固有関数 ⇔ 同時確定測定値」の連関、$Y_{l,m}$ が同時固有関数、あるいは $L_x,L_y$ との対比(2点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>双線形展開時に符号を落とす</li>
+<li>中2項が0になる根拠を書かない</li>
+<li>$[\hat x,\hat p]$ の符号を取り違え $[\hat L_x,\hat L_y]=-i\hbar\hat L_z$ にする</li>
+<li>結論で $\hat x\hat p_y-\hat y\hat p_x$ の順序を勝手に入れ替える</li>
+<li>(3) で $[\hat L_i^2,\hat L_z]=2\hat L_i[\hat L_i,\hat L_z]$ にまとめる(非可換なので誤り)</li>
+<li>(3) で $[\hat L_x,\hat L_z]$ の符号を流用ミス</li>
+<li>(4) で「保存量」と答える(保存量は $[\hat H,\hat O]=0$ の話。ここでは同時測定可能性)</li>
+<li>(4) で「不確定性関係が成立」と書く(逆に不確定性が消えるケース)</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 10: パリティ -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ10: パリティ演算子 — 定義・エルミート性・固有値$\pm 1$・$Y_{l,m}$のパリティ・応用</h3>
+<div class="problem-meta">
+<span class="badge star2">★★</span>
+<span class="type-badge">混合(記述+証明+計算)</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement"><strong>(1)</strong> 3次元パリティ演算子 $\hat P$ の定義を述べ、エルミート性および固有値が $\pm 1$ に限られることを示せ。
+
+<strong>(2)</strong> $\mathbf r\to -\mathbf r$ が球座標で $(r,\theta,\phi)\to(r,\pi-\theta,\phi+\pi)$ となることを示し、$P_l^m(-\cos\theta)=(-1)^{l-m}P_l^m(\cos\theta)$ を用いて $\hat P Y_{l,m}=(-1)^l Y_{l,m}$ を示せ。
+
+<strong>(3)</strong> $\hat H=\hat{\mathbf L}^2/2I$ について $[\hat H,\hat P]=0$ を示し、物理的意味を1〜2行で述べよ。
+
+<strong>(4)</strong> 波動関数
+$$\psi=N\{Y_{0,0}+2Y_{1,0}-(1+i)Y_{2,1}+\sqrt 3\,Y_{3,0}\}$$
+について、① $N$、② $\mathrm{Prob}(\hat P=+1)$、③ $\mathrm{Prob}(E=3\hbar^2/I)$ を求めよ。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) 定義・エルミート性・固有値$\pm 1$</h4>
+
+<strong>定義</strong>: $\hat P\psi(\mathbf r)=\psi(-\mathbf r)$。
+
+<strong>エルミート性</strong>: $\langle\psi|\hat P\phi\rangle=\int\psi^*(\mathbf r)\phi(-\mathbf r)d^3r$。変数変換 $\mathbf r'=-\mathbf r$(ヤコビアン $|-1|^3=1$、範囲不変)で
+$$=\int\psi^*(-\mathbf r')\phi(\mathbf r')d^3r'=\int(\hat P\psi(\mathbf r'))^*\phi(\mathbf r')d^3r'=\langle\hat P\psi|\phi\rangle.\ \blacksquare$$
+
+<strong>固有値 $\pm 1$</strong>: $\hat P^2\psi(\mathbf r)=\psi(\mathbf r)$ より $\hat P^2=\hat 1$。$\hat P u=\lambda u$ に $\hat P$ をもう1回作用して $u=\lambda^2 u$、$u\neq 0$ から $\lambda^2=1\Rightarrow\lambda=\pm 1$。$\blacksquare$
+
+<h4>(2) 球座標変換と $(-1)^l$</h4>
+
+$(x,y,z)\to(-x,-y,-z)$: $r$ 不変、$z\to -z$ で $\cos\theta\to-\cos\theta$ すなわち $\theta\to\pi-\theta$。$x\to-x,y\to-y$ で $\cos\phi\to-\cos\phi,\sin\phi\to-\sin\phi$ すなわち $\phi\to\phi+\pi$。
+
+$Y_{l,m}=C_{l,m}P_l^m(\cos\theta)e^{im\phi}$ に適用:
+$$\hat P Y_{l,m}=C_{l,m}P_l^m(-\cos\theta)e^{im(\phi+\pi)}=(-1)^{l-m}\cdot(-1)^m\,Y_{l,m}=(-1)^l Y_{l,m}.\ \blacksquare$$
+
+<h4>(3) $[\hat H,\hat P]=0$</h4>
+
+$\hat{\mathbf L}=\hat{\mathbf r}\times\hat{\mathbf p}$。パリティのもとで $\hat{\mathbf r}\to-\hat{\mathbf r}$, $\hat{\mathbf p}\to-\hat{\mathbf p}$ だから $\hat{\mathbf L}\to(-1)(-1)\hat{\mathbf L}=+\hat{\mathbf L}$(軸性ベクトル)。したがって $[\hat{\mathbf L}^2,\hat P]=0$、$[\hat H,\hat P]=0$。
+
+物理的意味: 同時固有関数(=$Y_{l,m}$)が取れ、エネルギーとパリティを同時に確定測定できる。パリティは保存量。
+
+<h4>(4) 具体計算</h4>
+
+<table>
+<tr><th>項</th><th>係数</th><th>$|c|^2$</th><th>$l$</th><th>パリティ</th><th>$E_l$</th></tr>
+<tr><td>$Y_{0,0}$</td><td>$1$</td><td>$1$</td><td>0</td><td>$+1$</td><td>$0$</td></tr>
+<tr><td>$Y_{1,0}$</td><td>$2$</td><td>$4$</td><td>1</td><td>$-1$</td><td>$\hbar^2/I$</td></tr>
+<tr><td>$Y_{2,1}$</td><td>$-(1+i)$</td><td>$2$</td><td>2</td><td>$+1$</td><td>$3\hbar^2/I$</td></tr>
+<tr><td>$Y_{3,0}$</td><td>$\sqrt 3$</td><td>$3$</td><td>3</td><td>$-1$</td><td>$6\hbar^2/I$</td></tr>
+</table>
+
+① $\sum|c|^2=10$ → $N=1/\sqrt{10}$。
+
+② パリティ $+1$ は $l$ 偶数($l=0,2$): $\mathrm{Prob}=(1+2)/10=3/10$。
+
+③ $E=3\hbar^2/I\Leftrightarrow l(l+1)=6\Leftrightarrow l=2$。$l=2$ の項は $Y_{2,1}$ のみ: $\mathrm{Prob}=2/10=1/5$。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) 定義(2点)、エルミート性(積分・変数変換・結論で5点)、固有値$\pm 1$(3点)</li>
+<li>(2) 球座標変換の導出(4点)、$P_l^m$ 適用と $(-1)^m$ の合算(4点)</li>
+<li>(3) $\hat{\mathbf L}$ が軸性ベクトルで不変(3点)、物理的意味(2点)</li>
+<li>(4)① $|c|^2$ の計算($|1+i|^2=2$)(2点)、$N=1/\sqrt{10}$(1点)</li>
+<li>(4)② 偶数 $l$ を選び $3/10$(3点)</li>
+<li>(4)③ $l(l+1)=6\Rightarrow l=2$、$Y_{2,1}$ のみ、$1/5$(3点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>エルミート性証明で変数変換を書かず、いきなり $\psi^*(-\mathbf r)$ の形に置き換える</li>
+<li>$\hat P^2=\hat 1$ から直接固有値 $\pm 1$ と結論(固有値方程式に $\hat P$ を再作用させる手順が必要)</li>
+<li>球座標のパリティを $(\theta,\phi)\to(-\theta,-\phi)$ と書く(正しくは $\theta\to\pi-\theta$)</li>
+<li>$P_l^m$ のパリティを $(-1)^l$ とする(正しくは $(-1)^{l-m}$)</li>
+<li>$\hat{\mathbf L}$ をパリティ反転で $-\hat{\mathbf L}$ にする($\hat{\mathbf r},\hat{\mathbf p}$ とも反転で符号が変わるため外積は不変)</li>
+<li>$|1+i|^2=1+i^2=0$ とする複素数のミス</li>
+<li>パリティ確率で $l$ ではなく $m$ を条件に使う</li>
+<li>エネルギー確率で $Y_{2,0}$ の項も足す(この問題では存在しない)</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 11: 交換子と同時固有関数 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ11: 交換子 $[\hat A,\hat B]=0$ と同時固有関数の存在条件</h3>
+<div class="problem-meta">
+<span class="badge star2">★★</span>
+<span class="type-badge">記述(証明+応用判定)</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement"><strong>(1)</strong> $[\hat A\hat B,\hat C]=\hat A[\hat B,\hat C]+[\hat A,\hat C]\hat B$ を交換子の定義から示せ。
+
+<strong>(2)</strong> エルミート $\hat A,\hat B$ で $\hat A$ の固有値がすべて非縮退のとき、$[\hat A,\hat B]=0\Rightarrow$ 同時固有関数を持つ、を証明せよ。
+
+<strong>(3)</strong> 以下の各組について同時固有関数を持つか判定せよ。
+ (a) $\hat{\mathbf L}^2$ と $\hat L_z$
+ (b) $\hat x$ と $\hat p=-i\hbar\,d/dx$
+ (c) 対称ポテンシャル $V(-x)=V(x)$ の $\hat H=\hat p^2/2m+V(\hat x)$ とパリティ $\hat P$</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) 積の展開則</h4>
+
+$\hat A[\hat B,\hat C]+[\hat A,\hat C]\hat B=\hat A(\hat B\hat C-\hat C\hat B)+(\hat A\hat C-\hat C\hat A)\hat B$
+$=\hat A\hat B\hat C-\hat A\hat C\hat B+\hat A\hat C\hat B-\hat C\hat A\hat B=\hat A\hat B\hat C-\hat C\hat A\hat B=[\hat A\hat B,\hat C].\ \blacksquare$
+
+<h4>(2) 可換 ⇒ 同時固有関数</h4>
+
+$\hat A\psi_a=a\psi_a$ に左から $\hat B$ を作用: $\hat B\hat A\psi_a=a\hat B\psi_a$。
+$[\hat A,\hat B]=0$ より左辺 $=\hat A(\hat B\psi_a)$。ゆえに $\hat A(\hat B\psi_a)=a(\hat B\psi_a)$。
+非縮退より $\hat B\psi_a=b\psi_a$。$\psi_a$ は $\hat A,\hat B$ の同時固有関数。$\blacksquare$
+
+<h4>(3a) $\hat{\mathbf L}^2$ と $\hat L_z$</h4>
+
+$[\hat L_x^2,\hat L_z]=-i\hbar(\hat L_x\hat L_y+\hat L_y\hat L_x)$、$[\hat L_y^2,\hat L_z]=+i\hbar(\hat L_x\hat L_y+\hat L_y\hat L_x)$、$[\hat L_z^2,\hat L_z]=0$。
+合計 $[\hat{\mathbf L}^2,\hat L_z]=0$。<strong>同時固有関数を持つ</strong>。具体例: $Y_{l,m}(\theta,\phi)$、$\hat{\mathbf L}^2 Y_{l,m}=\hbar^2 l(l+1)Y_{l,m}$、$\hat L_z Y_{l,m}=\hbar m Y_{l,m}$。
+
+<h4>(3b) $\hat x$ と $\hat p$</h4>
+
+$\hat x\hat p f=-i\hbar x f'$、$\hat p\hat x f=-i\hbar(f+xf')$、ゆえに $[\hat x,\hat p]f=i\hbar f$。
+$[\hat x,\hat p]=i\hbar\neq 0$。<strong>同時固有関数を持たない</strong>。Heisenberg の不確定性関係 $\Delta x\cdot\Delta p\ge\hbar/2$ の代数的起源。
+
+<h4>(3c) 対称 $V$ 下の $\hat H$ と $\hat P$</h4>
+
+$\hat P\hat p^2\psi(x)=-\hbar^2\psi''(-x)$、$\hat p^2\hat P\psi(x)=-\hbar^2 d^2\psi(-x)/dx^2=-\hbar^2\psi''(-x)$(2階微分で符号不変)。よって $[\hat p^2,\hat P]=0$。
+
+$V(-x)=V(x)$ より $\hat P V(x)\psi(x)=V(-x)\psi(-x)=V(x)\psi(-x)=V(\hat x)\hat P\psi(x)$。$[V(\hat x),\hat P]=0$。
+
+ゆえに $[\hat H,\hat P]=0$。<strong>同時固有関数を持つ</strong>。具体例: 対称井戸の $u_n(x)=\sqrt{2/a}\cos(n\pi x/a)$($n$ 奇、偶パリティ)、$\sqrt{2/a}\sin(n\pi x/a)$($n$ 偶、奇パリティ)。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) 定義展開・中央2項相殺・$[\hat A\hat B,\hat C]$ への還元(5点)</li>
+<li>(2) $\hat B$ 作用・可換性で書き換え・非縮退で $\hat B\psi_a=b\psi_a$・結論(6点)</li>
+<li>(3a) $\hat{\mathbf L}^2$ 分解と (1) 適用(2点)、反交換子相殺(2点)、$Y_{l,m}$ の具体例(1点)</li>
+<li>(3b) テスト関数 $f$ に作用させて $[\hat x,\hat p]f=i\hbar f$(2点)、不確定性関係への言及(1点)</li>
+<li>(3c) $[\hat p^2,\hat P]=0$ 明示計算(2点)、$V$ の対称性使用(2点)、対称井戸の偶奇例(1点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>演算子どうしを勝手に交換して計算する</li>
+<li>(1) の順序を $\hat B[\hat A,\hat C]+[\hat B,\hat C]\hat A$ に取り違える</li>
+<li>(2) で非縮退の仮定を明示せずに $\hat B\psi_a=b\psi_a$ と結論</li>
+<li>(2) で「可換だから同時固有関数」と結論だけ書く</li>
+<li>(3a) を $[\hat{\mathbf L}^2,\hat L_z]=0$ 一言で済ませて計算を省略</li>
+<li>(3b) $[\hat x,\hat p]=i\hbar$ をテスト関数なしで書く</li>
+<li>(3b) 「$\neq 0$」で止め不確定性関係との関連を書かない</li>
+<li>(3c) $\hat p^2$ が空間反転で符号反転すると誤解(2階微分は不変)</li>
+<li>(3c) 「$V$ が偶関数だから明らか」で式変形を書かない</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 12: 連続の式 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ12: 確率の連続の式 $\partial_t P+\partial_x j=0$ と確率流 $j$ の導出</h3>
+<div class="problem-meta">
+<span class="badge star2">★★</span>
+<span class="type-badge">証明・導出</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">1次元 $\psi(x,t)$ が実ポテンシャル $V(x)$ の Schrödinger 方程式 $i\hbar\partial_t\psi=-(\hbar^2/2m)\partial_x^2\psi+V\psi$ を満たすとする。$P=|\psi|^2$。
+
+<strong>(1)</strong> $P$ と適切に定義した確率流 $j$ について連続の式 $\partial_t P+\partial_x j=0$ を示し、$j$ を $\psi,\psi^*$ で明示せよ。
+
+<strong>(2)</strong> $\int_{-\infty}^\infty|\psi|^2 dx$ が時間に依らないこと(規格化保存)を示し、$\psi$ と $V$ に課される条件をすべて明示せよ。
+
+<strong>(3)</strong> 平面波 $\psi=Ae^{i(px-Et)/\hbar}$ について $j$ を具体的に計算し、古典描像との比較を述べよ。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) 連続の式と確率流</h4>
+
+$\partial_t P=(\partial_t\psi^*)\psi+\psi^*(\partial_t\psi)$。SE より $\partial_t\psi=(i\hbar/2m)\partial_x^2\psi-(i/\hbar)V\psi$、複素共役で $V^*=V$ を用いて $\partial_t\psi^*=-(i\hbar/2m)\partial_x^2\psi^*+(i/\hbar)V\psi^*$。$V$ の項は
+$$\tfrac{i}{\hbar}V\psi^*\psi-\tfrac{i}{\hbar}\psi^*V\psi=0$$
+と相殺($V$ 実数が本質)。したがって
+$$\partial_t P=\frac{i\hbar}{2m}\left(\psi^*\partial_x^2\psi-\partial_x^2\psi^*\cdot\psi\right).$$
+
+恒等式 $\partial_x(\psi^*\partial_x\psi-\partial_x\psi^*\cdot\psi)=\psi^*\partial_x^2\psi-\partial_x^2\psi^*\cdot\psi$(交差項 $\partial_x\psi^*\partial_x\psi$ が相殺)を用いて
+$$\partial_t P=\frac{i\hbar}{2m}\partial_x(\psi^*\partial_x\psi-\partial_x\psi^*\cdot\psi)=-\partial_x j,$$
+$$\boxed{j(x,t)=\frac{\hbar}{2mi}(\psi^*\partial_x\psi-\partial_x\psi^*\cdot\psi)=\frac{\hbar}{m}\mathrm{Im}(\psi^*\partial_x\psi).}$$
+これで $\partial_t P+\partial_x j=0$。
+
+<h4>(2) 確率保存と成立条件</h4>
+
+$$\frac{d}{dt}\int_{-\infty}^\infty|\psi|^2 dx=-\int_{-\infty}^\infty\partial_x j\,dx=-[j]_{-\infty}^\infty.$$
+
+$|x|\to\infty$ で $\psi\to 0$ かつ $\partial_x\psi\to 0$ なら $j(\pm\infty)=0$ で境界項ゼロ。したがって全空間確率は時間に依らず一定。
+
+<strong>成立条件</strong>: (i) $\psi$ が SE を満たす、(ii) $V$ が実数値、(iii) $\psi$ が規格化可能で $|x|\to\infty$ で $\psi,\partial_x\psi\to 0$。
+
+<h4>(3) 平面波の確率流</h4>
+
+$\partial_x\psi=(ip/\hbar)\psi$, $\partial_x\psi^*=-(ip/\hbar)\psi^*$ より
+$$\psi^*\partial_x\psi-\partial_x\psi^*\cdot\psi=(2ip/\hbar)|A|^2,$$
+$$j=\frac{\hbar}{2mi}\cdot\frac{2ip}{\hbar}|A|^2=\frac{p}{m}|A|^2=v|A|^2=v P.$$
+
+$j=vP$ すなわち「流束=密度×速度」の古典形。粒子が速度 $v=p/m$ で一様に流れる古典描像に対応する。$P=|A|^2$ 定数なので連続の式は自明に成立。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) $\partial_t P$ を Leibniz で展開(2点)、SE から $\partial_t\psi$ 書き換え($V^*=V$ 明示)(3点)、$V$ 相殺の明示(2点)、恒等式 $\partial_x(\psi^*\partial_x\psi-\partial_x\psi^*\cdot\psi)=\psi^*\partial_x^2\psi-\partial_x^2\psi^*\cdot\psi$(2点)、$j$ の定義と結論(3点)</li>
+<li>(2) 全空間積分と境界項(2点)、$\psi\to 0$ で境界項ゼロ(2点)、3条件の列挙(3点)</li>
+<li>(3) $j=(p/m)|A|^2$ 導出(2点)、$j=vP$ と古典描像対応(2点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>$V$ が実数であることを明示せず $V$ 項が消える理由を書かない</li>
+<li>確率流 $j$ の符号を取り違え($i\hbar/2m=-\hbar/(2mi)$ に注意)</li>
+<li>恒等式(交差項相殺)の途中計算を書かず、いきなり $\partial_x$ の中に押し込む(宗田は導出過程を書かないと減点)</li>
+<li>(2) で境界項ゼロの理由を明示せず、無言で消す</li>
+<li>確率保存条件で「SE を満たす」だけ挙げ、$V$ 実数・規格化可能を忘れる</li>
+<li>平面波の計算で $-\partial_x\psi^*\cdot\psi$ を忘れ $j$ が半分になる</li>
+<li>(3) で $j=vP$ の物理的意味(流束=密度×速度)を書かず数値だけ</li>
+<li>$j$ の定義に $\hbar/m$ を書いて $\hbar/(2mi)$ の $1/2$ を落とす</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 13: 無限障壁井戸 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ13: 無限障壁井戸(1粒子) $u_n(x)$, $E_n$ の導出と規格化</h3>
+<div class="problem-meta">
+<span class="badge star2">★★</span>
+<span class="type-badge">計算</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">質量 $m$ の1粒子、$V(x)=0$($0<x<a$)、$V=\infty$(それ以外)。
+
+<strong>(1)</strong> 内部の時間非依存 SE を書き $u''=-k^2 u$($k=\sqrt{2mE}/\hbar$)に整理せよ。外部で $u=0$ を Born 解釈から説明せよ。
+
+<strong>(2)</strong> 一般解と境界条件 $u(0)=u(a)=0$ から $E_n$ を求めよ。$n$ の取り得る値も明示。
+
+<strong>(3)</strong> 規格化条件から規格化された固有関数 $u_n(x)$ を求めよ。
+
+<strong>(4)</strong> $E_1>0$ を不確定性関係 $\Delta x\cdot\Delta p\ge\hbar/2$ を用いて 2〜3行で説明せよ。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>(1) 内部 SE と外部消滅</h4>
+
+内部 $0<x<a$: $-(\hbar^2/2m)u''=Eu$ すなわち $u''=-k^2 u$、$k=\sqrt{2mE}/\hbar>0$。
+
+外部 $V=\infty$: Born 解釈により $|u|^2 dx$ が確率密度で規格化可能でなければならず、$V\to\infty$ の領域では波動関数が有限のエネルギー固有値をもつためには $u=0$ でなければならない(粒子存在確率 0)。
+
+<h4>(2) 一般解・境界条件・エネルギー</h4>
+
+一般解 $u=A\sin kx+B\cos kx$。境界条件は波動関数の連続性(Born 解釈で不連続不可)から $u(0)=u(a)=0$。
+
+$u(0)=B=0$ → $u=A\sin kx$。$u(a)=A\sin ka=0$、$A\neq 0$ より $\sin ka=0$ すなわち $ka=n\pi$。
+
+$n=0$ は $u\equiv 0$ で不可、$n<0$ は符号違いで規格化定数に吸収され独立でない。したがって
+$$k_n=\frac{n\pi}{a},\quad n=1,2,3,\dots$$
+$$\boxed{E_n=\frac{\hbar^2 k_n^2}{2m}=\frac{\hbar^2\pi^2 n^2}{2ma^2},\quad n=1,2,3,\dots}$$
+
+<h4>(3) 規格化</h4>
+
+$\int_0^a|u_n|^2 dx=|A|^2\int_0^a\sin^2(n\pi x/a)dx=|A|^2\cdot a/2=1$ → $|A|=\sqrt{2/a}$。
+$$\boxed{u_n(x)=\sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a},\quad n=1,2,3,\dots\ (0<x<a)}$$
+
+<h4>(4) $E_1>0$ の説明</h4>
+
+粒子は幅 $a$ の井戸に閉じ込められるので $\Delta x\lesssim a$。不確定性関係より $\Delta p\gtrsim\hbar/(2a)$、運動量ゆらぎがゼロにできない。基底状態でも $\langle\hat p\rangle=0$ でも $\langle\hat p^2\rangle=(\Delta p)^2\gtrsim\hbar^2/(4a^2)$、運動エネルギー $\langle\hat p^2\rangle/(2m)$ に正の下限がある。実際 $E_1=\hbar^2\pi^2/(2ma^2)$ はこのオーダーを満たす。古典粒子は静止 $p=0$ を許すため $E_{\rm CL,min}=0$ となる点が量子論との本質的な違い。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) SE から $u''=-k^2 u$(5点)、外部 $u=0$ を Born 解釈から論じる(3点)</li>
+<li>(2) 一般解・境界条件(5点)、$B=0$ と $\sin ka=0$(5点)、$n=1,2,3,\dots$ に限定(4点)、$E_n$ の最終形(3点)</li>
+<li>(3) 積分 $\int_0^a\sin^2=a/2$(5点)、$u_n=\sqrt{2/a}\sin(n\pi x/a)$(5点)</li>
+<li>(4) $\Delta x\lesssim a\Rightarrow\Delta p\gtrsim\hbar/(2a)$ と運動エネルギー下限(5点)、古典との対比(2点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>規格化定数を $\sqrt{a/2}$ や $1/\sqrt a$ と誤る(対称井戸との混同)</li>
+<li>$n=0$ を許容(自明解で規格化不能)</li>
+<li>境界条件を「波動関数はゼロだから」で済ませ、連続性→外部$u=0$との接続を書かない</li>
+<li>$B=0$ の理由を書かず結論だけ</li>
+<li>$E_n\propto n$ と書く(正しくは $n^2$)</li>
+<li>$\int_0^a\sin^2=a$ と誤る(正しくは $a/2$)</li>
+<li>不確定性関係を1行「原理があるから」で済ませ、オーダー評価まで踏み込まない</li>
+<li>波動関数を $Ae^{ikx}$ 型で書き自明解しか得られない</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================================ -->
+<!-- テーマ 14: 剛体回転子の時間発展 -->
+<!-- ================================================================ -->
+<div class="problem-block">
+<h3>テーマ14: 剛体回転子の時間発展 $\psi(\theta,\phi,t)$・観測確率・角運動量期待値</h3>
+<div class="problem-meta">
+<span class="badge star2">★★</span>
+<span class="type-badge">計算</span>
+<span class="diff-badge">標準</span>
+</div>
+
+<div class="problem-statement">$\hat H=\hat{\mathbf L}^2/2I$。$t=0$ で
+$$\psi(\theta,\phi,0)=N\{Y_{0,0}+2Y_{1,0}+iY_{1,1}+Y_{2,0}\}.$$
+
+<strong>(1)</strong> 規格化因子 $N$($N>0$)を求めよ。
+<strong>(2)</strong> $\psi(\theta,\phi,t)$ を求めよ。
+<strong>(3)</strong> 時刻 $t$ における確率 (a) $\mathrm{Prob}(L_z=\hbar)$、(b) $\mathrm{Prob}(\mathbf L^2=2\hbar^2)$。
+<strong>(4)</strong> $\langle\hat L_z\rangle_t$、$\langle\hat{\mathbf L}^2\rangle_t$ を求め、時間依存性を交換子の観点から一言添えよ。</div>
+
+<details>
+<summary>解答を見る</summary>
+<div class="answer-body">
+<h4>準備</h4>
+
+$E_l=l(l+1)\hbar^2/2I$: $E_0=0$, $E_1=\hbar^2/I$, $E_2=3\hbar^2/I$。
+
+<h4>(1) 規格化</h4>
+
+$\langle\psi(0)|\psi(0)\rangle=|N|^2(1+4+1+1)=7|N|^2=1$ → $N=1/\sqrt 7$。
+
+<h4>(2) 時間発展</h4>
+
+$Y_{l,m}$ は $\hat H$ の固有関数なので各成分ごとに $e^{-iE_l t/\hbar}$:
+$$\psi(\theta,\phi,t)=\frac{1}{\sqrt 7}\Bigl\{Y_{0,0}+(2Y_{1,0}+iY_{1,1})e^{-i\hbar t/I}+Y_{2,0}e^{-3i\hbar t/I}\Bigr\}.$$
+
+($Y_{0,0}$ は $E_0=0$ で位相なし。$Y_{1,0},Y_{1,1}$ は同じ $l=1$ で同じ位相。)
+
+<h4>(3) 観測確率</h4>
+
+位相因子の絶対値は1なので $|a_{l,m}(t)|^2=|a_{l,m}|^2$、確率は時刻に依らない。
+
+(a) $L_z=\hbar$ ⇔ $m=1$、該当は $Y_{1,1}$ のみ:
+$$\mathrm{Prob}(L_z=\hbar)=|a_{1,1}|^2=\left|\frac{i}{\sqrt 7}\right|^2=\frac{1}{7}.$$
+
+(b) $\mathbf L^2=2\hbar^2$ ⇔ $l(l+1)=2\Rightarrow l=1$、該当は $Y_{1,0}$ と $Y_{1,1}$:
+$$\mathrm{Prob}(\mathbf L^2=2\hbar^2)=\frac{4}{7}+\frac{1}{7}=\frac{5}{7}.$$
+
+<h4>(4) 期待値</h4>
+
+$m$ の値: $Y_{0,0}:0, Y_{1,0}:0, Y_{1,1}:1, Y_{2,0}:0$。
+$$\langle\hat L_z\rangle_t=\frac{1}{7}(1\cdot 1)\hbar=\frac{\hbar}{7}.$$
+
+$l(l+1)$ の値: $Y_{0,0}:0, Y_{1,0}:2, Y_{1,1}:2, Y_{2,0}:6$。
+$$\langle\hat{\mathbf L}^2\rangle_t=\frac{1}{7}(0+8+2+6)\hbar^2=\frac{16\hbar^2}{7}.$$
+
+<strong>時間依存性について</strong>: $\hat H\propto\hat{\mathbf L}^2$ かつ $[\hat{\mathbf L}^2,\hat L_z]=0$ より
+$$[\hat H,\hat{\mathbf L}^2]=0,\quad [\hat H,\hat L_z]=\frac{1}{2I}[\hat{\mathbf L}^2,\hat L_z]=0.$$
+したがって $\hat L_z,\hat{\mathbf L}^2$ は保存量で、期待値は時刻に依らず一定。
+</div>
+</details>
+
+<div class="grading">
+<h4>採点ポイント</h4>
+<ul>
+<li>(1) 直交性で交差項が落ちる(2点)、$|i|^2=1$(1点)、$N=1/\sqrt 7$(1点)</li>
+<li>(2) $E_l=l(l+1)\hbar^2/2I$ 明示(2点)、各成分に $e^{-iE_l t/\hbar}$ の理由付け(2点)、$E$ の値(2点)、最終式(2点)</li>
+<li>(3a) $m=1$ の成分特定(1点)、$|a_{1,1}|^2=1/7$(1点)、時刻に依らない旨(1点)</li>
+<li>(3b) $l(l+1)=2\Rightarrow l=1$(1点)、$m=0,1$ 両方を足す(2点)、$5/7$(1点)</li>
+<li>(4) $\langle\hat O\rangle=\sum|a_{l,m}|^2 o_{l,m}$ 公式使用(2点)、$\langle\hat L_z\rangle_t=\hbar/7$(2点)、$\langle\hat{\mathbf L}^2\rangle_t=16\hbar^2/7$(2点)、$[\hat H,\hat L_z]=[\hat H,\hat{\mathbf L}^2]=0$ で保存量、時間に依らないと説明(3点)</li>
+</ul>
+</div>
+
+<div class="mistakes">
+<h4>よくある誤答</h4>
+<ul>
+<li>時間発展で全体に単一の位相を掛ける(正しくは各 $Y_{l,m}$ ごと $e^{-iE_l t/\hbar}$)</li>
+<li>$E_l=l\hbar^2/2I$ と書く(正しくは $l(l+1)$)</li>
+<li>$\mathrm{Prob}(L_z=\hbar)$ で $m=\pm 1$ を両方拾って $2/7$</li>
+<li>$\mathrm{Prob}(\mathbf L^2=2\hbar^2)$ で $m$ を勝手に絞る(正しくは $l=1$ の全 $m$ を足す)</li>
+<li>$|i|^2=-1$ とする複素数のミス</li>
+<li>「時刻の位相が残るから確率が振動する」と誤答(位相の絶対値は1)</li>
+<li>$[\hat H,\hat L_z]=0$ を「$\hat H$ に $\hat L_z$ を含まないから当たり前」と誤って正当化(正しくは $\hat H\propto\hat{\mathbf L}^2$ かつ $[\hat{\mathbf L}^2,\hat L_z]=0$)</li>
+</ul>
+</div>
+</div>
+
+<hr style="margin-top:3em;">
+<p style="text-align:center;color:#666;font-size:0.9em;">量子力学 期末対策ドリル — 14テーマ / 独立検証済み<br>
+更新日: 2026-07-08</p>
+
+</body>
+</html>

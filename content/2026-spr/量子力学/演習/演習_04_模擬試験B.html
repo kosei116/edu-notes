@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 中間試験 — 模擬試験 B</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.75;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.55em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.2em;margin-top:2em;color:#fff;background:#6a1b9a;padding:.4em .7em;border-radius:4px;}
+h3{font-size:1.05em;margin-top:1.5em;color:#6a1b9a;border-left:4px solid #6a1b9a;padding-left:.5em;}
+ol,ul{padding-left:1.5em;}li{margin:.35em 0;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.story{background:#e3f2fd;border-left:4px solid #1e88e5;padding:.8em 1em;margin:1em 0;}
+.problem-only{background:#fff;border:2px solid #6a1b9a;padding:1em 1.3em;margin:1em 0;border-radius:6px;}
+.problem-only .qnum{font-weight:bold;color:#6a1b9a;font-size:1.05em;}
+.problem-only .pts{float:right;background:#6a1b9a;color:#fff;padding:.05em .55em;border-radius:3px;font-size:.85em;}
+.answer-block{background:#fafafa;border-left:4px solid #555;padding:.9em 1.2em;margin:1em 0;}
+.criteria{background:#f3e5f5;border-left:4px solid #8e24aa;padding:.7em 1em;margin:.8em 0;font-size:.95em;}
+.criteria strong{color:#4a148c;}
+.criteria ul{margin:.3em 0;}
+.linkback{background:#e0f7fa;border-left:4px solid #00838f;padding:.5em .9em;margin:.7em 0;font-size:.93em;}
+.linkback a{color:#006064;font-weight:600;}
+.nav{display:flex;justify-content:space-between;margin:0 0 1.5em;padding:.5em 0;border-bottom:1px solid #ddd;}
+.nav a{color:#1565c0;text-decoration:none;padding:.3em .6em;border-radius:3px;background:#f5f5f5;}
+.pagebreak{page-break-before:always;border-top:3px double #888;margin:3em 0 1em;padding-top:1em;}
+.step{margin:.5em 0;}
+.step .label{display:inline-block;background:#6a1b9a;color:#fff;padding:.05em .5em;border-radius:3px;font-size:.85em;margin-right:.4em;}
+.timer{background:#6a1b9a;color:#fff;padding:.6em 1em;border-radius:4px;font-weight:600;text-align:center;margin:1em 0;}
+@media print{h2{color:#000;background:#eee;}.problem-only,.answer-block{page-break-inside:avoid;}.pagebreak{page-break-before:always;}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+<a href="演習_03_模擬試験A.html">← 模擬試験A</a>
+<a href="演習_00_使い方と1日プラン.html">↑ トップ</a>
+</nav>
+
+<h1>模擬試験 B (応用ひねり)</h1>
+
+<div class="timer">制限時間 90分 / 配点 100点満点 (問1: 20 + 問2: 25 + 問3: 20 + 問4: 15 + 問5: 20)</div>
+
+<div class="story">
+<p><strong>このセットの狙い:</strong> 模試Aと同じテーマを少し違う角度から問う。範囲は §3.1.2 までを厳守 (多粒子系・Pauli・スピン・角運動量は範囲外なので出さない)。模試Aで取れたテーマでも、視点が変わると対応できないことがあるので、それを潰すために解く。</p>
+</div>
+
+<!-- ===================================================================== -->
+<!-- Section 1: Problems                                                     -->
+<!-- ===================================================================== -->
+
+<h2>Section 1: 問題 (印刷推奨)</h2>
+
+<div class="problem-only">
+<span class="qnum">問1.</span> <span class="pts">20点</span>
+<p>対称無限井戸 \(V(x) = 0\;(-a<x<a),\;V=\infty\;(\text{他})\) で振動する粒子について、以下に答えよ。</p>
+<ol>
+<li>古典力学的に振幅 \(a\) (壁) で速度 \(v_0=\sqrt{2E/m}\) で振動する場合、滞在時間 \(dt = dx/v\) から古典確率分布 \(P_{CL}(x)\) を求めよ。</li>
+<li>量子力学的に、対称井戸の基底状態 \(u_1^{(+)}(x) = \dfrac{1}{\sqrt a}\cos\dfrac{\pi x}{2a}\) の確率密度 \(|u_1^{(+)}(x)|^2\) を計算せよ。</li>
+<li>(1) と (2) の分布を比較し、量子の基底状態と古典分布の違いを論述せよ。波動関数の節 (zero) と関連付けて、量子効果がどこで顕著になるか述べよ。</li>
+</ol>
+</div>
+
+<div class="problem-only">
+<span class="qnum">問2.</span> <span class="pts">25点</span>
+<p>対称無限障壁井戸ポテンシャル</p>
+\[ V(x) = \begin{cases} 0 & (-a < x < a) \\ \infty & (\text{それ以外}) \end{cases} \]
+<p>の中に閉じ込められた質量 \(m\) の粒子について、以下に答えよ。</p>
+<ol>
+<li>境界条件を明示せよ。</li>
+<li>境界条件から偶パリティと奇パリティの2つの場合に分かれることを示し、両系列の固有エネルギー \(E_n^{(+)}, E_n^{(-)}\) と規格化固有関数 \(u_n^{(+)}(x), u_n^{(-)}(x)\) を導出せよ。</li>
+<li>系全体のエネルギー準位を低い順に並べたとき、最初の4つを書け。</li>
+</ol>
+</div>
+
+<div class="problem-only">
+<span class="qnum">問3.</span> <span class="pts">20点</span>
+<p>規格化された2つのエネルギー固有関数 \(\psi_{E_1}(x), \psi_{E_2}(x)\) (ともに実関数、\(E_1\ne E_2\)) の等重み重ね合わせ</p>
+\[ \psi(x,t) = \frac{1}{\sqrt 2}\!\left[\psi_{E_1}(x)e^{-iE_1 t/\hbar} + \psi_{E_2}(x)e^{-iE_2 t/\hbar}\right] \]
+<p>について、以下に答えよ。</p>
+<ol>
+<li>確率密度 \(|\psi(x,t)|^2\) を計算し、時間に依存する干渉項を明示せよ。</li>
+<li>エネルギー期待値 \(\langle\hat E\rangle\) と分散 \((\Delta E)^2\) を計算し、これが時間に依存しないことを示せ。</li>
+<li>定常状態 (単一の固有状態 \(\psi_E e^{-iEt/\hbar}\)) の場合、\(\Delta E\) はどうなるか。</li>
+</ol>
+</div>
+
+<div class="problem-only">
+<span class="qnum">問4.</span> <span class="pts">15点</span>
+<p>運動量演算子 \(\hat p = (\hbar/i)\partial_x\) について、以下に答えよ。</p>
+<ol>
+<li>規格化可能な波動関数 \(\psi\) に対し、\(\hat p\) がエルミート、すなわち \(\int\psi^*\hat p\psi\,dx = \int(\hat p\psi)^*\psi\,dx\) を満たすことを部分積分で示せ。</li>
+<li>(1) の結果から、\(\hat p\) の期待値 \(\langle\hat p\rangle\) が必ず実数になることを示し、なぜそれが物理的に必要なのかを説明せよ。</li>
+</ol>
+</div>
+
+<div class="problem-only">
+<span class="qnum">問5.</span> <span class="pts">20点</span>
+<p>標準無限井戸 [0, a] の基底状態 \(u_1(x) = \sqrt{2/a}\sin(\pi x/a)\) について、以下に答えよ。</p>
+<ol>
+<li>\(\langle x\rangle, \langle x^2\rangle\) を計算し、座標の不確定性 \(\Delta x\) を求めよ。</li>
+<li>\(\langle\hat p\rangle, \langle\hat p^2\rangle\) を計算し、運動量の不確定性 \(\Delta p\) を求めよ。(ヒント: \(\langle\hat p^2\rangle\) は固有方程式から直接出る。)</li>
+<li>\(\Delta x\cdot\Delta p\) を求め、不確定性原理 \(\Delta x\Delta p \ge \hbar/2\) を満たしていることを確認せよ。</li>
+</ol>
+</div>
+
+<!-- ===================================================================== -->
+<!-- Section 2: Answers and grading                                          -->
+<!-- ===================================================================== -->
+
+<div class="pagebreak"></div>
+
+<h2>Section 2: 解答と採点基準</h2>
+
+<div class="caution">
+<strong>採点ルール:</strong> 模試Aと同じ。最終結果よりも導出過程に点が来る。論述問題は語彙の正確さも採点対象 (「規格化」「可積分」「実数性」など)。
+</div>
+
+<!-- ============== 問1 解答 ============== -->
+<h3>問1 解答 (20点)</h3>
+
+<div class="answer-block">
+<p><strong>(1) 古典確率分布:</strong> 古典粒子はエネルギー保存から井戸内で速度 \(v_0=\sqrt{2E/m}\) が一定。井戸 \([-a,a]\) を往復するので1周期は \(\tau = 4a/v_0\)。滞在時間 \(dt = dx/v_0\) を1周期で2回通る (右往復) ことに注意して</p>
+\[ P_{CL}(x)\,dx = \frac{2\,dt}{\tau} = \frac{2\,dx}{\tau v_0} = \frac{2\,dx}{(4a/v_0)\cdot v_0} = \frac{dx}{2a}. \]
+\[ \boxed{\,P_{CL}(x) = \frac{1}{2a}\quad(-a<x<a),\;\;\text{それ以外で } 0.\,} \]
+井戸幅 \(2a\) に均等に分布する一様分布。
+
+<p><strong>(2) 量子の基底確率密度:</strong> 対称井戸の偶パリティ最低状態 (\(n=1\)):</p>
+\[ |u_1^{(+)}(x)|^2 = \frac{1}{a}\cos^2\!\frac{\pi x}{2a}\quad(-a<x<a). \]
+これは \(x=0\) で最大 \(1/a\)、壁 \(x=\pm a\) で \(\cos^2(\pi/2) = 0\) (零) になる。規格化チェック: \(\int_{-a}^{a}(1/a)\cos^2(\pi x/(2a))dx = (1/a)\cdot a = 1\) (倍角公式 \(\cos^2\theta=(1+\cos2\theta)/2\) で \(\cos\) の項は \(\sin\) の \(\pm a\) 端で 0)。
+
+<p><strong>(3) 比較と論述:</strong></p>
+<ul>
+<li><strong>分布の形状:</strong> 古典は一様 (\(1/(2a)\) で平坦)、量子の基底は中央にピークを持つコサインの2乗 (中央 \(1/a\)、壁ゼロ)。古典では「壁にどれだけ近いか」は無関係 (速度一定なのでどこでも同じ滞在時間)、量子では「壁で必ず \(\psi=0\)」のためゼロに近づく。</li>
+<li><strong>節 (zero) との関連:</strong> 量子の基底 \(u_1^{(+)}\) は壁 (\(x=\pm a\)) でゼロになるが、井戸内部 (\(-a&lt;x&lt;a\)) に節を持たない (最低エネルギー固有状態は節ゼロ個が一般則)。励起状態 \(u_2^{(+)} \propto \cos(3\pi x/(2a))\) や \(u_n^{(-)}\) では井戸内部に節が現れ、その点で確率密度がゼロになるが、古典分布は節を持たない。</li>
+<li><strong>量子効果が顕著になる場所:</strong> 壁の近傍 (確率密度の急速な減少) と励起状態の節。古典では到達確率が「速度の逆数」で決まるのに対し、量子では「波動関数の節と腹」によって決まる。</li>
+<li><strong>古典極限 (\(n\to\infty\)):</strong> 大きな \(n\) で \(|u_n^{(\pm)}|^2\) の節は密に並び、空間平均すると \(\cos^2\) や \(\sin^2\) の平均値 \(1/2\) を取って \((1/a)\cdot(1/2)=1/(2a)\) に近づく。古典分布が量子分布の高励起極限の平均として復元される (式 (3.47) の精神)。</li>
+</ul>
+</div>
+
+<div class="criteria">
+<strong>採点基準 (20点):</strong>
+<ul>
+<li>(1) 周期 $\tau = 4a/v_0$ と滞在時間係数2の明示: 3点</li>
+<li>(1) $P_{CL}(x) = 1/(2a)$ (一様分布) + 範囲の明示: 3点</li>
+<li>(2) $|u_1^{(+)}|^2 = (1/a)\cos^2(\pi x/(2a))$ の計算: 3点</li>
+<li>(2) 中央でピーク$1/a$・壁でゼロの言及: 2点</li>
+<li>(3) 古典=一様 vs 量子=中央集中の対比: 3点</li>
+<li>(3) 節 (壁でゼロ・励起状態の節) との関連: 3点</li>
+<li>(3) 古典極限 ($n\to\infty$で平均すると $P_{CL}$ に近づく) への言及: 3点</li>
+</ul>
+</div>
+
+<div class="linkback">外したテーマ → <a href="演習_02_コア演習.html">Q15: 古典井戸の $P_{CL}$</a> と <a href="演習_02_コア演習.html">Q7: 対称井戸の固有関数</a></div>
+
+<!-- ============== 問2 解答 ============== -->
+<h3>問2 解答 (25点)</h3>
+
+<div class="answer-block">
+<p><strong>(1) 境界条件:</strong> 壁の外で \(V=\infty\Rightarrow \psi=0\)、連続性から</p>
+\[ \psi(+a) = 0, \quad \psi(-a) = 0. \]
+
+<p><strong>(2) 偶奇分け:</strong> 内部で \(\psi''=-k^2\psi\) (\(k=\sqrt{2mE}/\hbar\))、一般解 \(\psi = A\sin kx + B\cos kx\)。境界条件から</p>
+\[ A\sin ka + B\cos ka = 0, \quad -A\sin ka + B\cos ka = 0. \]
+和と差で
+\[ B\cos ka = 0, \quad A\sin ka = 0. \]
+\(\sin ka\) と \(\cos ka\) は同時にゼロにならないので、排反な2ケース:
+
+<p><u>偶パリティ (\(A=0\)、\(\cos ka=0\)):</u> \(ka=(n-1/2)\pi\;(n=1,2,\dots)\)、よって</p>
+\[ \boxed{\,E_n^{(+)} = \frac{\hbar^2(2n-1)^2\pi^2}{8ma^2}, \quad u_n^{(+)}(x) = \frac{1}{\sqrt a}\cos\frac{(2n-1)\pi x}{2a}.\,} \]
+規格化: \(\int_{-a}^{a}\cos^2 dx = a\)。
+
+<p><u>奇パリティ (\(B=0\)、\(\sin ka=0\)):</u> \(ka=n\pi\;(n=1,2,\dots)\)、よって</p>
+\[ \boxed{\,E_n^{(-)} = \frac{\hbar^2 n^2\pi^2}{2ma^2}, \quad u_n^{(-)}(x) = \frac{1}{\sqrt a}\sin\frac{n\pi x}{a}.\,} \]
+規格化: \(\int_{-a}^{a}\sin^2 dx = a\)。
+
+<p><strong>(3) 準位を低い順に:</strong> 共通因子を \(E_0 = \hbar^2\pi^2/(8ma^2)\) とおくと</p>
+<ul style="list-style-type:none;padding-left:1em;">
+<li>\(E_1^{(+)} = 1\cdot E_0\)</li>
+<li>\(E_1^{(-)} = 4 E_0\)</li>
+<li>\(E_2^{(+)} = 9 E_0\)</li>
+<li>\(E_2^{(-)} = 16 E_0\)</li>
+</ul>
+すなわち低い順に \(E_1^{(+)}, E_1^{(-)}, E_2^{(+)}, E_2^{(-)}\)。
+</div>
+
+<div class="criteria">
+<strong>採点基準 (25点):</strong>
+<ul>
+<li>(1) 境界条件 + 連続性からの導出: 3点</li>
+<li>(2) 2式を足し引きして $B\cos ka=0, A\sin ka=0$: 4点</li>
+<li>(2) 排反な2ケースの説明: 3点</li>
+<li>(2) 偶: $E_n^{(+)}, u_n^{(+)}$: 5点</li>
+<li>(2) 奇: $E_n^{(-)}, u_n^{(-)}$: 5点</li>
+<li>(2) 規格化 $1/\sqrt a$ の計算: 2点</li>
+<li>(3) 準位の並び (4つ): 3点</li>
+</ul>
+</div>
+
+<div class="linkback">外したテーマ → <a href="演習_01_白紙再現ドリル.html">ドリル5: 対称井戸</a> + <a href="演習_02_コア演習.html">Q7: 対称井戸</a></div>
+
+<!-- ============== 問3 解答 ============== -->
+<h3>問3 解答 (20点)</h3>
+
+<div class="answer-block">
+<p><strong>(1) 確率密度:</strong></p>
+\[ |\psi|^2 = \psi^*\psi = \frac{1}{2}\!\left[\psi_{E_1}^2 + \psi_{E_2}^2 + \psi_{E_1}\psi_{E_2}(e^{i(E_1-E_2)t/\hbar} + e^{-i(E_1-E_2)t/\hbar})\right]. \]
+\(e^{i\theta}+e^{-i\theta}=2\cos\theta\) より
+\[ \boxed{\,|\psi(x,t)|^2 = \frac{1}{2}(\psi_{E_1}^2 + \psi_{E_2}^2) + \psi_{E_1}\psi_{E_2}\cos\frac{(E_1-E_2)t}{\hbar}.\,} \]
+最後の項が時間で振動する干渉項。振動周期 \(T = 2\pi\hbar/|E_1-E_2|\)。
+
+<p><strong>(2) エネルギー期待値と分散:</strong></p>
+<p>\(\hat H\psi_{E_n}=E_n\psi_{E_n}\) と \(\int\psi_{E_1}\psi_{E_2}dx=0\) (固有関数の直交性) を使う。</p>
+\[ \langle\hat H\rangle = \int\psi^*\hat H\psi\,dx = \frac{1}{2}(E_1 + E_2). \]
+\[ \langle\hat H^2\rangle = \int\psi^*\hat H^2\psi\,dx = \frac{1}{2}(E_1^2 + E_2^2). \]
+(時間因子 \(e^{\mp iE_n t/\hbar}\) が積で打ち消し合うため時間に依存しない。)
+\[ (\Delta E)^2 = \langle\hat H^2\rangle - \langle\hat H\rangle^2 = \frac{1}{2}(E_1^2+E_2^2) - \frac{1}{4}(E_1+E_2)^2 = \frac{1}{4}(E_1-E_2)^2. \]
+\[ \Delta E = \frac{|E_1-E_2|}{2}. \]
+これは \(t\) に依存しない (式 (2.101))。
+
+<p><strong>(3) 定常状態の場合:</strong></p>
+単一固有状態なら \(\hat H\psi = E\psi\) から \(\langle\hat H\rangle = E, \langle\hat H^2\rangle = E^2\)、よって
+\[ \Delta E = 0. \]
+これがエネルギー固有状態の特徴 (式 (2.91))。
+</div>
+
+<div class="criteria">
+<strong>採点基準 (20点):</strong>
+<ul>
+<li>(1) $|\psi|^2$ の展開: 3点</li>
+<li>(1) 干渉項 ($\cos$) の形: 3点</li>
+<li>(2) 直交性の利用: 2点</li>
+<li>(2) $\langle\hat H\rangle$ の計算: 3点</li>
+<li>(2) $\langle\hat H^2\rangle$ の計算: 3点</li>
+<li>(2) $\Delta E = |E_1-E_2|/2$: 3点</li>
+<li>(2) 時間に依存しないことの指摘: 1点</li>
+<li>(3) 定常状態で $\Delta E=0$: 2点</li>
+</ul>
+</div>
+
+<div class="linkback">外したテーマ → <a href="演習_02_コア演習.html">Q10: 干渉項</a> + <a href="演習_02_コア演習.html">Q11: 定常状態</a></div>
+
+<!-- ============== 問4 解答 ============== -->
+<h3>問4 解答 (15点)</h3>
+
+<div class="answer-block">
+<p><strong>(1) エルミート性:</strong></p>
+\[ \int\psi^*\hat p\psi\,dx = \frac{\hbar}{i}\int\psi^*\partial_x\psi\,dx. \]
+部分積分 (\(\psi(\pm\infty)=0\) より境界項ゼロ):
+\[ = -\frac{\hbar}{i}\int(\partial_x\psi^*)\psi\,dx. \]
+ここで \(-\hbar/i = -\hbar/i\cdot(i/i)\cdot i = i\hbar\)、\(i\hbar = -(\hbar/i)\) なので
+\[ -\frac{\hbar}{i}\partial_x\psi^* = \left(\frac{\hbar}{i}\partial_x\psi\right)^{\!*} = (\hat p\psi)^*. \]
+<span style="font-size:.93em;color:#666;">(複素共役で $1/i = -i \to (\hbar/i)^*=-\hbar/i=i\hbar$、両辺の$\partial_x\psi$側を $\psi\to\psi^*$ に換える。)</span>
+よって
+\[ \int\psi^*\hat p\psi\,dx = \int(\hat p\psi)^*\psi\,dx. \]
+
+<p><strong>(2) 期待値が実数:</strong></p>
+\((1)\) の右辺は左辺の複素共役そのもの:
+\[ \int(\hat p\psi)^*\psi\,dx = \left[\int\psi^*\hat p\psi\,dx\right]^{\!*} = \langle\hat p\rangle^*. \]
+よって \(\langle\hat p\rangle = \langle\hat p\rangle^*\)、つまり \(\langle\hat p\rangle\in\mathbb R\)。
+<p><strong>物理的必要性:</strong> 運動量は実験で測れる物理量 (オブザーバブル) であり、測定値は実数でなければならない。よって対応する演算子の期待値も実数であるべき。これがエルミート演算子を物理量の演算子として採用する根拠。</p>
+</div>
+
+<div class="criteria">
+<strong>採点基準 (15点):</strong>
+<ul>
+<li>(1) 部分積分の実行: 3点</li>
+<li>(1) 境界項=0の根拠 ($\psi(\pm\infty)=0$): 2点</li>
+<li>(1) 複素共役と $\hbar/i$ の符号処理: 3点</li>
+<li>(1) エルミート関係式 (最終形): 2点</li>
+<li>(2) $\langle\hat p\rangle = \langle\hat p\rangle^*$ の論証: 2点</li>
+<li>(2) 「オブザーバブルは実数」の物理的説明: 3点</li>
+</ul>
+</div>
+
+<div class="linkback">外したテーマ → <a href="演習_02_コア演習.html">Q13: エルミート性</a></div>
+
+<!-- ============== 問5 解答 ============== -->
+<h3>問5 解答 (20点)</h3>
+
+<div class="answer-block">
+<p><strong>(1) \(\langle x\rangle, \langle x^2\rangle, \Delta x\):</strong></p>
+<p>確率密度 \(|u_1|^2 = (2/a)\sin^2(\pi x/a)\) は \(x=a/2\) について対称 (\(\sin^2[\pi(a-x)/a]=\sin^2[\pi-\pi x/a]=\sin^2(\pi x/a)\)) なので</p>
+\[ \langle x\rangle = \frac{a}{2}. \]
+\(\langle x^2\rangle\): \(\sin^2(\pi x/a) = [1-\cos(2\pi x/a)]/2\)、
+\[ \langle x^2\rangle = \frac{2}{a}\int_0^a x^2\sin^2(\pi x/a)dx = \frac{1}{a}\!\left[\int_0^a x^2 dx - \int_0^a x^2\cos(2\pi x/a)dx\right]. \]
+第1項 = \(a^3/3 \cdot (1/a) = a^2/3\)。第2項は部分積分2回 (\(\int x^2\cos\beta x = (2x/\beta^2)\cos\beta x + (x^2/\beta - 2/\beta^3)\sin\beta x\) などを使うが、簡単化のため):
+\[ \int_0^a x^2\cos(2\pi x/a)dx = \frac{a^3}{2\pi^2}. \]
+よって
+\[ \langle x^2\rangle = \frac{a^2}{3} - \frac{a^2}{2\pi^2}. \]
+\[ (\Delta x)^2 = \langle x^2\rangle - \langle x\rangle^2 = \frac{a^2}{3} - \frac{a^2}{2\pi^2} - \frac{a^2}{4} = \frac{a^2}{12} - \frac{a^2}{2\pi^2} = a^2\!\left(\frac{\pi^2-6}{12\pi^2}\right). \]
+\[ \Delta x = \frac{a}{2\pi}\sqrt{\frac{\pi^2-6}{3}}. \]
+
+<p><strong>(2) \(\langle\hat p\rangle, \langle\hat p^2\rangle, \Delta p\):</strong></p>
+\(u_1\) は実関数なので
+\[ \langle\hat p\rangle = \frac{\hbar}{i}\int u_1\,u_1'\,dx = \frac{\hbar}{2i}\!\left[u_1^2\right]_0^a = 0 \]
+(\(u_1(0)=u_1(a)=0\) より境界寄与ゼロ)。
+<p>\(\langle\hat p^2\rangle\): 固有方程式 \(-\hbar^2 u_1'' = 2mE_1 u_1\) から \(\hat p^2 u_1 = -\hbar^2 u_1'' = 2mE_1 u_1\)。よって</p>
+\[ \langle\hat p^2\rangle = 2mE_1 = \frac{\hbar^2\pi^2}{a^2}. \]
+\[ \Delta p = \sqrt{\langle\hat p^2\rangle - \langle\hat p\rangle^2} = \frac{\hbar\pi}{a}. \]
+
+<p><strong>(3) \(\Delta x\Delta p\) と不確定性原理:</strong></p>
+\[ \Delta x\cdot\Delta p = \frac{a}{2\pi}\sqrt{\frac{\pi^2-6}{3}}\cdot\frac{\hbar\pi}{a} = \frac{\hbar}{2}\sqrt{\frac{\pi^2-6}{3}}. \]
+数値: \(\pi^2\approx 9.87\)、\((\pi^2-6)/3\approx 1.290\)、\(\sqrt{1.290}\approx 1.136\)。よって
+\[ \Delta x\Delta p \approx 0.568\,\hbar > \hbar/2 = 0.5\,\hbar. \]
+不確定性原理を満たす (Gauss波束のような最小不確定状態ではない)。
+</div>
+
+<div class="criteria">
+<strong>採点基準 (20点):</strong>
+<ul>
+<li>(1) $\langle x\rangle=a/2$ (対称性): 2点</li>
+<li>(1) $\langle x^2\rangle$ の積分計算: 4点</li>
+<li>(1) $\Delta x = (a/2\pi)\sqrt{(\pi^2-6)/3}$: 2点</li>
+<li>(2) $\langle\hat p\rangle=0$ (実関数の根拠): 2点</li>
+<li>(2) $\langle\hat p^2\rangle = 2mE_1 = \hbar^2\pi^2/a^2$ (固有方程式利用): 4点</li>
+<li>(2) $\Delta p = \hbar\pi/a$: 2点</li>
+<li>(3) $\Delta x\Delta p = (\hbar/2)\sqrt{(\pi^2-6)/3}$: 2点</li>
+<li>(3) $\ge\hbar/2$ の確認 (数値評価): 2点</li>
+</ul>
+</div>
+
+<div class="linkback">外したテーマ → <a href="演習_02_コア演習.html">Q8: $n=1$ の $\Delta x \Delta p$</a></div>
+
+<h3>合計と振り返り</h3>
+<div class="key-point">
+<ul>
+<li>模試A・B両方で 70点以上: 本番でも安定して書ける。当日は問1から順に取りに行く。</li>
+<li>模試Bが模試Aより落ちる場合: 視点を変えられると弱い。論述の問1や応用 (Q3 干渉項, Q5 数値計算) で失点していないか確認。</li>
+<li>模試A・Bとも60点未満: 残り時間をドリル5本の白紙再現に全振りする (Phase 5 の見直しよりも先に)。</li>
+</ul>
+</div>
+
+<div class="example">
+<strong>当日の戦略 (再掲):</strong>
+<ol>
+<li>問1 (Born解釈・規格化条件論述) から確実に取る</li>
+<li>問題用紙の全体を読み、確実に取れる順に取る</li>
+<li>無限井戸 (標準/対称) は配点が大きい → 必ず時間を確保</li>
+<li>導出問題は ①最終形を先に書く ②ステップを式と短い言葉で並べる ③前提を明示</li>
+<li>詰まったら飛ばす。最後に戻る。部分点狙いで何か書く</li>
+</ol>
+</div>
+
+<nav class="nav" style="margin:3em 0 0;border-top:1px solid #ddd;border-bottom:none;padding-top:.8em;">
+<a href="演習_03_模擬試験A.html">← 模擬試験A</a>
+<a href="演習_00_使い方と1日プラン.html">↑ トップに戻る</a>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session 3: 独立性が特性関数を「積」に変える威力</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.step {
+  background: #f3e5f5;
+  border-left: 4px solid #8e24aa;
+  padding: 0.6em 1em;
+  margin: 0.6em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.problem {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session 3: 独立性が特性関数を「積」に変える威力</h1>
+
+<div class="banner">
+<strong>このセッションの問い</strong>: なぜ独立な変数の和を考えるとき、密度の畳み込みではなく特性関数の積で考えるのか?<br>
+答え: 独立 ⇒ 特性関数が掛け算になるから。畳み込みの面倒な積分が、単なる掛け算に化ける。
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>「独立性の定義 → 平均・分散への効果 → 特性関数への効果 → 具体計算」の順。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. 独立性の定義</strong> [前提]<br>
+      <span class="why">同時確率が積に分解する、が出発点</span>
+    </li>
+    <li>
+      <strong>2. 独立 ⇒ 平均・分散がどうなるか</strong> [★★]<br>
+      <span class="why">\(E[XY]=E[X]E[Y]\) と分散の加法性。過去問の (f) で使う</span>
+    </li>
+    <li>
+      <strong>3. 独立 ⇒ 特性関数が積になる</strong> [★★★]<br>
+      <span class="why">このセッションの主役。過去問の (g) の核心</span>
+    </li>
+    <li>
+      <strong>4. \(U_1 + U_2\) を計算 → 三角分布が出る</strong> [★★★]<br>
+      <span class="why">Session 2 で予告した三角分布をここで回収</span>
+    </li>
+    <li>
+      <strong>5. 和と差・正規分布の和</strong> [★★]<br>
+      <span class="why">\(U_1 - U_2\) や \(N_1 + N_2\) のバリエーション</span>
+    </li>
+    <li>
+      <strong>6. 演習: 過去問 (f)(g)(h) を3年分</strong> [★★★]<br>
+      <span class="why">手を動かして定着</span>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2>1. 独立性の定義</h2>
+
+  <div class="key-point">
+    確率変数 \(X, Y\) が <strong>独立 (independent)</strong> とは、任意の \(x, y\) に対して
+\[
+P(X = x, Y = y) = P(X = x)\,P(Y = y)
+\]
+    が成り立つこと。(連続分布なら同時密度 = 周辺密度の積: \(f(x,y) = g(x)h(y)\))
+  </div>
+
+  <p>直感: <strong>一方の結果が、もう一方の確率に影響しない</strong>。骰子を2回振るとき、1回目の目は2回目の目に影響しない。</p>
+
+  <p>独立性のいちばん大事な帰結が <strong>「期待値の積への分解」</strong>:</p>
+
+  <div class="key-point">
+    \(X, Y\) が独立 \(\Rightarrow\) 任意の関数 \(g, h\) に対して
+\[
+E[g(X)\,h(Y)] = E[g(X)]\,E[h(Y)]
+\]
+  </div>
+
+  <p>この1本の式から、平均・分散・特性関数のすべての性質が出てくる。</p>
+
+  <p class="bridge">→ まず平均・分散への効果を見る。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2>2. 独立 ⇒ 平均・分散への効果</h2>
+
+  <h3>平均の乗法性</h3>
+
+  <div class="key-point">
+    独立 \(\Rightarrow\) \(E[XY] = E[X]\,E[Y]\)
+  </div>
+
+  <p>(上の式で \(g(X) = X\), \(h(Y) = Y\) と置いただけ)</p>
+
+  <h3>共分散がゼロになる</h3>
+
+  <div class="derivation">
+  \[
+  \mathrm{Cov}(X, Y) = E[XY] - E[X]E[Y] \overset{\text{独立}}{=} E[X]E[Y] - E[X]E[Y] = 0
+  \]
+  </div>
+
+  <div class="caution">
+    <strong>逆は成り立たない</strong>: 共分散が 0 でも独立とは限らない。「独立 ⇒ 無相関」は真だが「無相関 ⇒ 独立」は偽。
+  </div>
+
+  <h3>分散の加法性</h3>
+
+  <p>一般に分散には次の展開公式がある:</p>
+
+  \[
+  \mathrm{Var}(aX + bY) = a^2 \mathrm{Var}(X) + 2ab\,\mathrm{Cov}(X, Y) + b^2 \mathrm{Var}(Y)
+  \]
+
+  <p>独立なら \(\mathrm{Cov} = 0\) なので中央の項が消える:</p>
+
+  <div class="key-point">
+    独立のとき:
+\[
+\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y)
+\]
+\[
+\mathrm{Var}(X - Y) = \mathrm{Var}(X) + \mathrm{Var}(Y)
+\]
+  </div>
+
+  <div class="caution">
+    <strong>差でも「足し算」</strong>: \(\mathrm{Var}(X - Y)\) は \(b = -1\) なので \(b^2 = 1\)。分散は<strong>引いても足される</strong>。引き算だからといって分散が引かれるわけではない。
+  </div>
+
+  <div class="example">
+    <p><strong>例: \(U \sim U(-1, 1)\) の和の分散</strong></p>
+    <p>\(U(-1,1)\) の分散は \((b-a)^2/12 = 4/12 = 1/3\)。</p>
+    <p>独立な \(U_1, U_2\) について \(Y = U_1 + U_2\) なら:</p>
+    \[
+    \mathrm{Var}(Y) = \mathrm{Var}(U_1) + \mathrm{Var}(U_2) = \frac{1}{3} + \frac{1}{3} = \frac{2}{3}
+    \]
+  </div>
+
+  <p class="bridge">→ 次が主役。特性関数への効果。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2>3. 独立 ⇒ 特性関数が積になる</h2>
+
+  <div class="key-point">
+    \(X, Y\) が独立 \(\Rightarrow\) \(\phi_{X+Y}(s) = \phi_X(s) \cdot \phi_Y(s)\)
+  </div>
+
+  <p>導出 (Session 1 でも見たが、ここが本セッションの核心なので再掲):</p>
+
+  <div class="derivation">
+  \[
+  \phi_{X+Y}(s) = E[e^{is(X+Y)}] = E[e^{isX} \cdot e^{isY}]
+  \overset{\text{独立}}{=} E[e^{isX}] \cdot E[e^{isY}] = \phi_X(s)\,\phi_Y(s)
+  \]
+  </div>
+
+  <h3>なぜこれが「威力」なのか</h3>
+
+  <p>密度関数で \(X + Y\) の分布を求めるには <strong>畳み込み積分</strong> が必要:</p>
+
+  \[
+  f_{X+Y}(z) = \int_{-\infty}^\infty f_X(x)\,f_Y(z - x)\,dx
+  \]
+
+  <p>これは一般に大変。一方、特性関数なら <strong>ただの掛け算</strong>:</p>
+
+  \[
+  \phi_{X+Y}(s) = \phi_X(s)\,\phi_Y(s)
+  \]
+
+  <div class="banner">
+    <strong>戦略</strong>: 「和の分布を直接求める」のではなく、<strong>「特性関数の積を計算 → 1対1対応で分布を読み取る」</strong> 経路を使う。これが特性関数を導入した最大の理由。
+  </div>
+
+  <h3>同分布の n 個の和</h3>
+
+  <p>独立同分布 \(X_1, \ldots, X_n\) (それぞれ特性関数 \(\phi\)) の和なら:</p>
+
+  \[
+  \phi_{X_1 + \cdots + X_n}(s) = \phi(s)^n
+  \]
+
+  <p>これが Session 4 の CLT で \(\phi_{T_n}(s) = (\phi_{Y_{n1}}(s))^n\) として出てくる形。</p>
+
+  <p class="bridge">→ 実際に \(U_1 + U_2\) を計算して、三角分布を回収する。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4. \(U_1 + U_2\) を計算 → 三角分布が出る</h2>
+
+  <p>独立な \(U_1, U_2 \sim U(-1, 1)\) の和 \(Y = U_1 + U_2\) を考える。</p>
+
+  <h3>特性関数で計算</h3>
+
+  <p>Session 1 で \(U(-1,1)\) の特性関数は \(\phi_U(s) = \dfrac{\sin s}{s}\) と求めた。独立和なので積:</p>
+
+  <div class="derivation">
+  \[
+  \phi_Y(s) = \phi_U(s)^2 = \left(\frac{\sin s}{s}\right)^2 = \frac{\sin^2 s}{s^2}
+  \]
+  </div>
+
+  <h3>この特性関数が三角分布に対応する</h3>
+
+  <p>\(Y = U_1 + U_2\) の値域は \([-2, 2]\)。密度関数は <strong>三角形</strong> になる:</p>
+
+  <div class="derivation">
+  畳み込みで密度を直接求めると (\(U(-1,1)\) の密度は \(1/2\)):
+  \[
+  f_Y(z) = \int f_U(x) f_U(z - x)\,dx
+  \]
+  これを計算すると \([-2, 2]\) 上の三角形:
+  \[
+  f_Y(z) = \begin{cases}
+  \frac{1}{4}(2 + z) & (-2 \leq z < 0) \\
+  \frac{1}{4}(2 - z) & (0 \leq z \leq 2) \\
+  0 & (それ以外)
+  \end{cases}
+  \]
+  </div>
+
+  <div class="banner">
+    <strong>Session 2 の回収</strong>: 三角分布の特性関数を直接積分するのは面倒だった。でも「2つの一様分布の独立和」と見れば、<strong>\(\phi_U(s)^2\) という掛け算1回</strong>で済む。これが「和は特性関数の積で考える」威力の典型例。
+  </div>
+
+  <h3>2つの経路の使い分け</h3>
+
+  <table>
+    <tr><th>欲しいもの</th><th>経路</th></tr>
+    <tr><td>\(Y = U_1 + U_2\) の特性関数</td><td>\(\phi_U(s)^2\) (掛け算)</td></tr>
+    <tr><td>\(Y\) の密度関数</td><td>畳み込み積分 or 三角分布と認識</td></tr>
+    <tr><td>\(Y\) の分散</td><td>\(\mathrm{Var}(U_1) + \mathrm{Var}(U_2)\) (加法性)</td></tr>
+  </table>
+
+  <p class="bridge">→ 次は差の場合と、正規分布の和。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2>5. 和と差・正規分布の和</h2>
+
+  <h3>差 \(U_1 - U_2\) の特性関数</h3>
+
+  <p>\(-U_2\) の特性関数は線形変換則 (\(a = -1\)) で \(\phi_{-U_2}(s) = \phi_{U_2}(-s)\)。一様分布は対称なので \(\phi_U(-s) = \phi_U(s)\)。よって:</p>
+
+  <div class="derivation">
+  \[
+  \phi_{U_1 - U_2}(s) = \phi_{U_1}(s)\,\phi_{-U_2}(s) = \phi_U(s)\,\phi_U(-s) = \phi_U(s)^2
+  \]
+  </div>
+
+  <p>対称分布では <strong>和でも差でも特性関数が同じ</strong> (\(\phi_U(s)^2\)) になる。分散も同じ (\(\mathrm{Var}(U_1) + \mathrm{Var}(U_2)\))。</p>
+
+  <h3>正規分布の和 — 再び正規分布になる</h3>
+
+  <p>独立な \(N_1, N_2 \sim N(0, 1)\) の和 \(X = N_1 + N_2\):</p>
+
+  <div class="derivation">
+  \[
+  \phi_X(s) = \phi_N(s)^2 = \left(e^{-s^2/2}\right)^2 = e^{-s^2} = e^{-2 \cdot s^2/2}
+  \]
+  </div>
+
+  <p>これは <strong>分散 2 の正規分布 \(N(0, 2)\)</strong> の特性関数 (\(\exp(-\sigma^2 s^2/2)\) で \(\sigma^2 = 2\))。</p>
+
+  <div class="key-point">
+    <strong>正規分布の再生性</strong>: 独立な正規分布の和は、また正規分布になる。平均は和、分散は和。
+\[
+N(\mu_1, \sigma_1^2) + N(\mu_2, \sigma_2^2) = N(\mu_1 + \mu_2,\ \sigma_1^2 + \sigma_2^2)
+\]
+  </div>
+
+  <p>これは特性関数が <strong>指数の肩で足し算になる</strong> ことから自然に出る (\(e^{a} \cdot e^{b} = e^{a+b}\))。</p>
+
+  <p class="bridge">→ 過去問で実践する。</p>
+</section>
+
+<!-- ============ 演習 ============ -->
+<section>
+  <h2>6. 演習: 過去問 (f)(g)(h) を3年分</h2>
+
+  <p><strong>まず自力で解いてから</strong>、下の「解答・解説を見る」を開いて確認する。</p>
+
+  <h3>2023 (f) — \(Y = U_1 + U_2\) の分散</h3>
+  <div class="problem">\(U \sim U(-1, 1)\)、独立な \(U_1, U_2\) について \(Y = U_1 + U_2\)。\(Y\) の分散を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 一様分布の分散の公式</strong></p>
+    <p>\(U(a, b)\) (区間 \([a, b]\) 上の一様分布) の分散は \((b - a)^2 / 12\)。これは積分で導ける:</p>
+    \[
+    E[U] = \frac{a + b}{2}, \quad \mathrm{Var}(U) = \frac{(b - a)^2}{12}
+    \]
+    <p>区間 \((-1, 1)\): \(a = -1\), \(b = 1\), \((b - a)^2 = 4\) なので</p>
+    \[
+    \mathrm{Var}(U) = \frac{4}{12} = \frac{1}{3}
+    \]
+
+    <p><strong>ステップ2: 分散の加法性 (独立和)</strong></p>
+    <p>独立 \(\Rightarrow\) \(\mathrm{Cov}(U_1, U_2) = 0\) なので、分散の展開公式</p>
+    \[
+    \mathrm{Var}(U_1 + U_2) = \mathrm{Var}(U_1) + 2\,\mathrm{Cov}(U_1, U_2) + \mathrm{Var}(U_2)
+    \]
+    <p>から中央の項が消える:</p>
+    \[
+    \mathrm{Var}(Y) = \mathrm{Var}(U_1) + \mathrm{Var}(U_2) = \frac{1}{3} + \frac{1}{3} = \boxed{\frac{2}{3}}
+    \]
+  </details>
+
+  <h3>2023 (g) — \(Y = U_1 + U_2\) の特性関数</h3>
+  <div class="problem">\(Y\) の特性関数 \(\phi_Y(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 独立和 ⇒ 特性関数は積</strong></p>
+    <p>定義から:</p>
+    \[
+    \phi_Y(s) = E[e^{isY}] = E[e^{is(U_1 + U_2)}] = E[e^{isU_1} \cdot e^{isU_2}]
+    \]
+    <p>独立 \(\Rightarrow\) 期待値の積に分解:</p>
+    \[
+    = E[e^{isU_1}] \cdot E[e^{isU_2}] = \phi_{U_1}(s) \cdot \phi_{U_2}(s)
+    \]
+    <p>\(U_1, U_2\) は同分布なので</p>
+    \[
+    \phi_Y(s) = \phi_U(s)^2
+    \]
+
+    <p><strong>ステップ2: Session 1 の結果を使う</strong></p>
+    <p>\(U(-1, 1)\) の特性関数: \(\phi_U(s) = \sin s / s\) (Session 1 2023(a))。</p>
+    \[
+    \phi_Y(s) = \left(\frac{\sin s}{s}\right)^2 = \boxed{\frac{\sin^2 s}{s^2}}
+    \]
+  </details>
+
+  <h3>2023 (h) — \(Y = U_1 + U_2\) の密度関数</h3>
+  <div class="problem">\(Y\) の確率密度関数を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 直接畳み込み積分で計算するか、図形的に三角分布になることから求める。</p>
+
+    <p><strong>解法1: 図形的考察</strong></p>
+    <p>\(Y = U_1 + U_2\) の値域は \([-1 + (-1), 1 + 1] = [-2, 2]\)。</p>
+    <p>畳み込みは「2つの長方形の重なり面積」と考えると、\(Y = 0\) のときが最大、\(Y = \pm 2\) で 0 になる二等辺三角形が出る。</p>
+    <p>正規化: 全積分 = 三角形の面積 = 1。底辺 \(4\)、高さ \(h\) として \(4 \cdot h / 2 = 1 \Rightarrow h = 1/2\)。</p>
+    <p>頂点 \((0, 1/2)\) を通り、両端で 0 になる三角形:</p>
+    \[
+    f_Y(z) = \begin{cases}
+    \dfrac{2 + z}{4} & (-2 \leq z < 0) \\
+    \dfrac{2 - z}{4} & (0 \leq z \leq 2) \\
+    0 & (それ以外)
+    \end{cases}
+    \]
+    <p>(\(z = 0\) で \(f_Y(0) = 1/2\)、\(z = \pm 2\) で 0 を確認)</p>
+
+    <p>絶対値でまとめると:</p>
+    \[
+    f_Y(z) = \frac{2 - |z|}{4} \quad (|z| \leq 2)
+    \]
+
+    <p><strong>解法2: 畳み込み積分</strong></p>
+    \[
+    f_Y(z) = \int_{-\infty}^\infty f_U(x) f_U(z - x)\,dx
+    \]
+    <p>\(f_U(x) = 1/2\) (\(-1 \leq x \leq 1\))。被積分関数が非ゼロなのは \(-1 \leq x \leq 1\) かつ \(-1 \leq z - x \leq 1\)、つまり \(z - 1 \leq x \leq z + 1\) と \(-1 \leq x \leq 1\) の共通範囲。</p>
+    <p>\(z\) の値で場合分けして積分すると、解法1 と同じ三角分布が出る。</p>
+
+    <div class="banner">
+      <strong>ポイント</strong>: 三角分布が出るのは「2つの同じ一様分布の独立和」の典型例。覚えておくと便利。
+    </div>
+  </details>
+
+  <h3>2024 (b) — \(X = N_1 + N_2\) の分散</h3>
+  <div class="problem">独立な \(N_1, N_2 \sim N(0, 1)\)、\(X = N_1 + N_2\)。\(X\) の分散を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p>標準正規分布の分散は 1。独立和の分散は加法的:</p>
+    \[
+    \mathrm{Var}(X) = \mathrm{Var}(N_1) + \mathrm{Var}(N_2) = 1 + 1 = \boxed{2}
+    \]
+    <p>(導出は 2023(f) と同じパターン: 分散展開公式の中央項 \(2\mathrm{Cov} = 0\) で消える)</p>
+  </details>
+
+  <h3>2024 (c) — \(X = N_1 + N_2\) の特性関数</h3>
+  <div class="problem">\(X\) の特性関数 \(\phi_X(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 独立和の特性関数</strong></p>
+    \[
+    \phi_X(s) = \phi_N(s)^2
+    \]
+
+    <p><strong>ステップ2: Session 1 で求めた標準正規の特性関数を代入</strong></p>
+    <p>\(\phi_N(s) = e^{-s^2/2}\) なので:</p>
+    \[
+    \phi_X(s) = \left(e^{-s^2/2}\right)^2 = e^{-s^2/2 \cdot 2} = \boxed{e^{-s^2}}
+    \]
+    <p>(指数の積は指数の和: \((e^a)^2 = e^{2a}\))</p>
+
+    <p><strong>ステップ3: 結果の解釈</strong></p>
+    <p>\(e^{-s^2}\) を \(N(0, \sigma^2)\) の特性関数の一般形 \(\exp(-\sigma^2 s^2/2)\) と見比べると、\(\sigma^2 s^2 / 2 = s^2\) より \(\sigma^2 = 2\)。</p>
+    <p>つまり <strong>\(X \sim N(0, 2)\)</strong>。これは (b) で求めた分散 2 と一致 ✓</p>
+
+    <div class="key-point">
+      <strong>正規分布の再生性</strong>: 独立な正規分布の和は再び正規分布。平均は和、分散も和。
+      \[
+      N(\mu_1, \sigma_1^2) + N(\mu_2, \sigma_2^2) = N(\mu_1 + \mu_2, \sigma_1^2 + \sigma_2^2)
+      \]
+      これは特性関数が \(\exp(-\sigma^2 s^2/2)\) という指数で、独立和で指数の肩が足し算になるから自然に出る。
+    </div>
+  </details>
+
+  <h3>2024 (f) — \(Y = U_1 - U_2\) の分散</h3>
+  <div class="problem">独立な \(U_1, U_2 \sim U(0, 1)\)、\(Y = U_1 - U_2\)。\(Y\) の分散を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: \(U(0, 1)\) の分散</strong></p>
+    \[
+    \mathrm{Var}(U) = \frac{(1 - 0)^2}{12} = \frac{1}{12}
+    \]
+
+    <p><strong>ステップ2: 差の分散も「足し算」になる</strong></p>
+    <p>分散の展開公式:</p>
+    \[
+    \mathrm{Var}(U_1 - U_2) = \mathrm{Var}(U_1) + (-1)^2 \mathrm{Var}(U_2) - 2\,\mathrm{Cov}(U_1, U_2)
+    \]
+    <p>独立 \(\Rightarrow\) \(\mathrm{Cov} = 0\)。さらに \((-1)^2 = 1\) なので:</p>
+    \[
+    \mathrm{Var}(Y) = \mathrm{Var}(U_1) + \mathrm{Var}(U_2) = \frac{1}{12} + \frac{1}{12} = \boxed{\frac{1}{6}}
+    \]
+
+    <div class="caution">
+      <strong>よくある間違い</strong>: 「差だから分散が引かれるのでは?」と思いがちだが、<strong>分散は引いても足される</strong>。これは \(\mathrm{Var}(-X) = \mathrm{Var}(X)\) (符号反転は分散を変えない) から来る。
+    </div>
+  </details>
+
+  <h3>2024 (g) — \(Y = U_1 - U_2\) の特性関数</h3>
+  <div class="problem">\(Y\) の特性関数 \(\phi_Y(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: \(Y = U_1 + (-U_2)\) と見て独立和の積</strong></p>
+    \[
+    \phi_Y(s) = \phi_{U_1}(s) \cdot \phi_{-U_2}(s)
+    \]
+    <p>\(U_1\) と \(-U_2\) も独立 (\(-U_2\) は \(U_2\) の関数なので、\(U_1, U_2\) が独立なら \(U_1, -U_2\) も独立)。</p>
+
+    <p><strong>ステップ2: \(-U_2\) の特性関数 (線形変換)</strong></p>
+    \[
+    \phi_{-U_2}(s) = E[e^{is(-U_2)}] = E[e^{i(-s)U_2}] = \phi_{U_2}(-s)
+    \]
+
+    <p><strong>ステップ3: Session 1 の \(\phi_U(s) = (e^{is} - 1)/(is)\) (\(U(0, 1)\)) を代入</strong></p>
+    \[
+    \phi_U(s) = \frac{e^{is} - 1}{is}, \quad \phi_U(-s) = \frac{e^{-is} - 1}{-is}
+    \]
+    \[
+    \phi_Y(s) = \frac{e^{is} - 1}{is} \cdot \frac{e^{-is} - 1}{-is}
+    \]
+
+    <p><strong>ステップ4: 分母の整理</strong></p>
+    \[
+    \frac{1}{is \cdot (-is)} = \frac{1}{-(is)^2} = \frac{1}{-(-s^2)} = \frac{1}{s^2}
+    \]
+    <p>(\((is)^2 = i^2 s^2 = -s^2\))</p>
+
+    <p><strong>ステップ5: 分子の展開</strong></p>
+    \[
+    (e^{is} - 1)(e^{-is} - 1) = e^{is} \cdot e^{-is} - e^{is} - e^{-is} + 1 = 1 - e^{is} - e^{-is} + 1 = 2 - (e^{is} + e^{-is})
+    \]
+    <p>Euler の公式 \(e^{is} + e^{-is} = 2\cos s\):</p>
+    \[
+    = 2 - 2\cos s
+    \]
+
+    <p><strong>ステップ6: まとめ</strong></p>
+    \[
+    \phi_Y(s) = \frac{2 - 2\cos s}{s^2} = \boxed{\frac{2(1 - \cos s)}{s^2}}
+    \]
+
+    <p>(半角の公式 \(1 - \cos s = 2\sin^2(s/2)\) でさらに \(\phi_Y(s) = \dfrac{4\sin^2(s/2)}{s^2}\) と書ける)</p>
+
+    <div class="banner">
+      <strong>豆知識</strong>: この特性関数は <strong>\([-1, 1]\) 上の三角分布</strong>のもの。実は \(U_1 - U_2\) の分布は \([-1, 1]\) 上の三角分布になる (2023(h) と類似)。
+    </div>
+  </details>
+
+  <h3>2025 (f) — \(Z = Y_1 - Y_2\) の分散</h3>
+  <div class="problem">\(Y = \log(1/U)\) (\(U \sim U(0,1)\))、独立な \(Y_1, Y_2\) について \(Z = Y_1 - Y_2\)。\(Z\) の分散を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: \(Y\) の分布を確認</strong></p>
+    <p>Session 2 で見たように、\(Y = \log(1/U)\) は <strong>指数分布 \(\mathrm{Exp}(1)\)</strong> (rate \(\alpha = 1\) の指数分布)。</p>
+
+    <p><strong>ステップ2: 指数分布の分散</strong></p>
+    <p>Session 2 (2025 (c)) で求めたとおり \(\mathrm{Var}(Y) = 1/\alpha^2 = 1\)。</p>
+
+    <p><strong>ステップ3: 差の分散</strong></p>
+    <p>2024(f) と同様、差でも分散は加法的:</p>
+    \[
+    \mathrm{Var}(Z) = \mathrm{Var}(Y_1) + \mathrm{Var}(Y_2) = 1 + 1 = \boxed{2}
+    \]
+  </details>
+
+  <h3>2025 (g) — \(Z = Y_1 - Y_2\) の特性関数</h3>
+  <div class="problem">\(Z\) の特性関数 \(\phi_Z(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: 独立和の積として書く</strong></p>
+    \[
+    \phi_Z(s) = \phi_Y(s) \cdot \phi_{-Y_2}(s) = \phi_Y(s) \cdot \phi_Y(-s)
+    \]
+
+    <p><strong>ステップ2: Session 2 の結果を使う</strong></p>
+    <p>\(\phi_Y(s) = 1/(1 - is)\) (Session 2 2025(e))。\(s \to -s\) で:</p>
+    \[
+    \phi_Y(-s) = \frac{1}{1 - i(-s)} = \frac{1}{1 + is}
+    \]
+
+    <p><strong>ステップ3: 積を整理</strong></p>
+    \[
+    \phi_Z(s) = \frac{1}{1 - is} \cdot \frac{1}{1 + is} = \frac{1}{(1 - is)(1 + is)}
+    \]
+    <p>分母を展開 (\((a - b)(a + b) = a^2 - b^2\) パターン):</p>
+    \[
+    (1 - is)(1 + is) = 1^2 - (is)^2 = 1 - (-s^2) = 1 + s^2
+    \]
+    \[
+    \phi_Z(s) = \boxed{\frac{1}{1 + s^2}}
+    \]
+
+    <div class="banner">
+      <strong>これは Laplace 分布 (両側指数分布) の特性関数</strong>。\(Z = Y_1 - Y_2\) (2つの独立な指数分布の差) は Laplace 分布になる、という有名な結果。
+    </div>
+
+    <p>(密度は \(f_Z(z) = (1/2) e^{-|z|}\) という、\(z = 0\) で尖った形)</p>
+  </details>
+
+  <div class="banner">
+    過去問の (f)(g)(h) は <strong>「独立和の分散 (加法性) + 特性関数 (積)」</strong> のパターン。分散は足し算、特性関数は掛け算、と覚えておけば機械的に解ける。
+  </div>
+</section>
+
+<!-- ============ セルフチェック ============ -->
+<section>
+  <h2>セルフチェック</h2>
+
+  <ol>
+    <li>独立性の定義は?
+      <div class="example">→ \(P(X=x, Y=y) = P(X=x)P(Y=y)\)、あるいは \(E[g(X)h(Y)] = E[g(X)]E[h(Y)]\)</div>
+    </li>
+    <li>独立 ⇒ 共分散は?
+      <div class="example">→ \(\mathrm{Cov}(X,Y) = 0\)。ただし逆は成り立たない</div>
+    </li>
+    <li>\(\mathrm{Var}(X - Y)\) は独立のとき?
+      <div class="example">→ \(\mathrm{Var}(X) + \mathrm{Var}(Y)\)。差でも足す (\(b^2 = 1\) のため)</div>
+    </li>
+    <li>独立 ⇒ \(\phi_{X+Y}\) は?
+      <div class="example">→ \(\phi_X(s)\phi_Y(s)\)。\(E[e^{isX}e^{isY}]\) を独立性で分離</div>
+    </li>
+    <li>なぜ特性関数の積を使うと嬉しい?
+      <div class="example">→ 密度の畳み込み積分が、ただの掛け算になるから</div>
+    </li>
+    <li>\(U_1 + U_2\) の特性関数と分布は?
+      <div class="example">→ \(\phi_U(s)^2\)、密度は三角分布</div>
+    </li>
+    <li>正規分布の独立和は?
+      <div class="example">→ また正規分布 (再生性)。平均は和、分散は和</div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>次のセッション</h2>
+  <p><strong>Session 4: Taylor 展開で CLT が「必然」に見えてくる</strong></p>
+  <p>独立同分布の和を標準化した \(T_n = \sum Y_{nk}\) の特性関数は \((\phi_{Y_{n1}}(s))^n\)。これを Taylor 展開すると、<strong>分布の形に関係なく</strong> \(\exp(-s^2/2)\) に収束する。中心極限定理の正体を、Session 0〜3 で積み上げた道具で一気に解く。</p>
+</section>
+
+</body>
+</html>

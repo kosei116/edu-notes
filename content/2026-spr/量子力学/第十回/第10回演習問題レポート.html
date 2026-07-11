@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第10回演習問題レポート</title>
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  @page { size: A4; margin: 25mm; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "游明朝", "Yu Mincho", "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", serif;
+    font-size: 11pt;
+    line-height: 1.8;
+    color: #000;
+    max-width: 160mm;
+    margin: 0 auto;
+  }
+  .cover {
+    width: 160mm;
+    height: 247mm;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+  }
+  .course { font-size: 14pt; margin-bottom: 1.5em; }
+  .title  { font-size: 22pt; font-weight: bold; margin: 1em 0 3em; letter-spacing: 0.1em; }
+  .info   { font-size: 14pt; line-height: 2.4; }
+  h1, h2, h3 {
+    font-family: "游ゴシック", "Yu Gothic", "ＭＳ ゴシック", sans-serif;
+    font-weight: bold;
+  }
+  h1 { font-size: 14pt; text-align: center; margin: 1em 0 1.5em; }
+  h2 { font-size: 12pt; margin: 1.2em 0 0.3em; }
+  h3 { font-size: 11pt; margin: 0.8em 0 0.2em; }
+  p  { text-indent: 0; margin: 0 0 0.4em; }
+  mjx-container { margin: 0.4em 0; }
+  @media print {
+    h1, h2, h3 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="course">量子力学</p>
+  <p class="title">第10回演習問題レポート</p>
+  <div class="info">
+    <p>提出日:2026年7月1日</p>
+    <p>学籍番号:1Y25F098</p>
+    <p>氏名:土井 康生</p>
+  </div>
+</div>
+
+<h1>第十回演習問題 解答</h1>
+
+<h2>問1.</h2>
+<p>2粒子系のハミルトニアン (6.1) を、重心座標と相対座標に書き換えて相対運動の Schrödinger 方程式 (6.4) を得る手続きを示す。全質量と換算質量を</p>
+\[ M \equiv m_1 + m_2, \qquad \mu \equiv \frac{m_1 m_2}{m_1+m_2} \]
+<p>で定義する。重心座標 $\mathbf{R}=(m_1\mathbf{r}_1+m_2\mathbf{r}_2)/M$ と相対座標 $\mathbf{r}=\mathbf{r}_1-\mathbf{r}_2$ を用いると、逆変換は</p>
+\[ \mathbf{r}_1 = \mathbf{R} + \frac{m_2}{M}\mathbf{r}, \qquad \mathbf{r}_2 = \mathbf{R} - \frac{m_1}{M}\mathbf{r} \]
+<p>となる。連鎖律で $\nabla_1,\nabla_2$ を $\nabla_R,\nabla_r$ で表す。粒子1の座標 $\mathbf{r}_1$ を動かすと $\mathbf{R}$ は $m_1/M$ 倍だけ動き、$\mathbf{r}$ はそのまま動くので</p>
+\[ \nabla_1 = \frac{m_1}{M}\nabla_R + \nabla_r, \qquad \nabla_2 = \frac{m_2}{M}\nabla_R - \nabla_r \]
+<p>これを2乗して</p>
+\[ \nabla_1^2 = \left(\frac{m_1}{M}\right)^2 \nabla_R^2 + 2\frac{m_1}{M}\nabla_R\!\cdot\!\nabla_r + \nabla_r^2 \]
+\[ \nabla_2^2 = \left(\frac{m_2}{M}\right)^2 \nabla_R^2 - 2\frac{m_2}{M}\nabla_R\!\cdot\!\nabla_r + \nabla_r^2 \]
+<p>(6.7) より運動エネルギーは $\hat T_1+\hat T_2 = -\hbar^2\nabla_1^2/(2m_1)-\hbar^2\nabla_2^2/(2m_2)$。これに代入すると</p>
+\[ \hat T_1 + \hat T_2 = -\frac{\hbar^2}{2}\!\left[\frac{1}{m_1}\nabla_1^2 + \frac{1}{m_2}\nabla_2^2\right] \]
+<p>3種類の項の係数を順に見る。まず $\nabla_R^2$ の係数は</p>
+\[ \frac{1}{m_1}\!\left(\frac{m_1}{M}\right)^{\!2} + \frac{1}{m_2}\!\left(\frac{m_2}{M}\right)^{\!2} = \frac{m_1+m_2}{M^2} = \frac{1}{M} \]
+<p>次に交差項 $\nabla_R\!\cdot\!\nabla_r$ の係数は</p>
+\[ \frac{1}{m_1}\cdot 2\frac{m_1}{M} - \frac{1}{m_2}\cdot 2\frac{m_2}{M} = \frac{2}{M} - \frac{2}{M} = 0 \]
+<p>で完全に消える。最後に $\nabla_r^2$ の係数は</p>
+\[ \frac{1}{m_1} + \frac{1}{m_2} = \frac{m_1+m_2}{m_1 m_2} = \frac{1}{\mu} \]
+<p>したがって</p>
+\[ \hat T_1 + \hat T_2 = -\frac{\hbar^2}{2M}\nabla_R^2 - \frac{\hbar^2}{2\mu}\nabla_r^2 = \frac{\hat P^2}{2M} + \frac{\hat p^2}{2\mu} \]
+<p>ここで $\hat P=(\hbar/i)\nabla_R$ は重心運動量、$\hat p=(\hbar/i)\nabla_r$ は相対運動量とした。ポテンシャルは $V(\mathbf{r}_1-\mathbf{r}_2)=V(\mathbf{r})$ で $\mathbf{R}$ を含まないので、全ハミルトニアンは</p>
+\[ \hat H = \frac{\hat P^2}{2M} + \frac{\hat p^2}{2\mu} + V(\mathbf{r}) \]
+<p>と分離した形に書ける。波動関数を $\Psi(\mathbf{R},\mathbf{r})=\Phi(\mathbf{R})\psi(\mathbf{r})$ と変数分離して定常 Schrödinger 方程式に代入すると、$\Phi$ と $\psi$ の等式に割ることで</p>
+\[ \frac{\hat P^2}{2M}\Phi(\mathbf{R}) = E_{\mathrm{CM}}\,\Phi(\mathbf{R}) \]
+\[ \left(\frac{\hat p^2}{2\mu} + V(\mathbf{r})\right)\psi(\mathbf{r}) = E\,\psi(\mathbf{r}) \]
+<p>の2本に分かれる。前者は自由粒子の運動で平面波が解になるだけなので、注目すべきは後者、すなわち (6.4) である。$m_1 \ll m_2$ のとき $\mu = m_1 m_2/M \to m_1$ となり、換算質量は軽い方の質量(電子系なら電子質量)に一致する。</p>
+
+<h2>問2.</h2>
+<p>(6.9)〜(6.11) を代入して直接確かめる。まず</p>
+\[ x^2+y^2+z^2 = r^2\sin^2\!\theta(\cos^2\!\varphi+\sin^2\!\varphi) + r^2\cos^2\!\theta = r^2\sin^2\!\theta + r^2\cos^2\!\theta = r^2 \]
+<p>ゆえに $r=\sqrt{x^2+y^2+z^2}$、これが (6.12)。次に</p>
+\[ \frac{y}{x} = \frac{r\sin\theta\sin\varphi}{r\sin\theta\cos\varphi} = \tan\varphi \]
+<p>で (6.13)。最後に $z/r = r\cos\theta/r = \cos\theta$ で (6.14) を得る。</p>
+
+<h2>問3.</h2>
+<p>デカルト座標のラプラシアン (6.15) を球座標に書き換える。連鎖律から</p>
+\[ \frac{\partial}{\partial x_i} = \frac{\partial r}{\partial x_i}\frac{\partial}{\partial r} + \frac{\partial \theta}{\partial x_i}\frac{\partial}{\partial \theta} + \frac{\partial \varphi}{\partial x_i}\frac{\partial}{\partial \varphi} \qquad (x_i = x,y,z) \]
+<p>各偏導関数を (6.12)〜(6.14) から求める。$r^2=x^2+y^2+z^2$ を $x$ で偏微分すると $2r(\partial r/\partial x)=2x$ から</p>
+\[ \frac{\partial r}{\partial x} = \frac{x}{r} = \sin\theta\cos\varphi \]
+<p>同様に $\partial r/\partial y = \sin\theta\sin\varphi$、$\partial r/\partial z = \cos\theta$。次に $\cos\theta=z/r$ の両辺を $x$ で偏微分すると $-\sin\theta(\partial\theta/\partial x) = -z(\partial r/\partial x)/r^2$、これを整理して</p>
+\[ \frac{\partial\theta}{\partial x} = \frac{z}{r^2\sin\theta}\!\cdot\!\frac{x}{r} = \frac{\cos\theta\cos\varphi}{r} \]
+<p>同様に $\partial\theta/\partial y = \cos\theta\sin\varphi/r$、$\partial\theta/\partial z = -\sin\theta/r$。$\tan\varphi=y/x$ から $\sec^2\!\varphi\,(\partial\varphi/\partial x) = -y/x^2$ で</p>
+\[ \frac{\partial\varphi}{\partial x} = -\frac{y\cos^2\!\varphi}{x^2} = -\frac{\sin\varphi}{r\sin\theta} \]
+<p>同じ手順で $\partial\varphi/\partial y = \cos\varphi/(r\sin\theta)$、$\partial\varphi/\partial z = 0$ を得る。まとめると</p>
+\[ \frac{\partial}{\partial x} = \sin\theta\cos\varphi\,\partial_r + \frac{\cos\theta\cos\varphi}{r}\,\partial_\theta - \frac{\sin\varphi}{r\sin\theta}\,\partial_\varphi \]
+\[ \frac{\partial}{\partial y} = \sin\theta\sin\varphi\,\partial_r + \frac{\cos\theta\sin\varphi}{r}\,\partial_\theta + \frac{\cos\varphi}{r\sin\theta}\,\partial_\varphi \]
+\[ \frac{\partial}{\partial z} = \cos\theta\,\partial_r - \frac{\sin\theta}{r}\,\partial_\theta \]
+
+<h3>動径部分</h3>
+<p>3つの演算子を $\partial/\partial x_i = A_i\,\partial_r + B_i\,\partial_\theta + C_i\,\partial_\varphi$ と略記する。係数は上の3式そのもので、たとえば $A_x=\sin\theta\cos\varphi,\ B_x=\cos\theta\cos\varphi/r,\ C_x=-\sin\varphi/(r\sin\theta)$ である。$\partial^2/\partial x_i^2$ を3方向で足すと、最高階 $\partial_r^2$ の係数は $\sum_i A_i^2$ で</p>
+\[ \sum_i A_i^2 = \sin^2\!\theta(\cos^2\!\varphi+\sin^2\!\varphi) + \cos^2\!\theta = 1 \]
+<p>となり、$\partial^2/\partial r^2$ がそのまま1つ残る。$\partial_r$ の1階項は、外側の微分の $\partial_\theta,\partial_\varphi$ 成分が内側の係数 $A_i$ に作用して現れ、その係数は $\sum_i(B_i\,\partial_\theta A_i + C_i\,\partial_\varphi A_i)$ である。2つの和を別々に計算すると</p>
+\[ \sum_i B_i\,\partial_\theta A_i = \frac{\cos^2\!\theta\cos^2\!\varphi+\cos^2\!\theta\sin^2\!\varphi+\sin^2\!\theta}{r} = \frac{1}{r} \]
+\[ \sum_i C_i\,\partial_\varphi A_i = \frac{\sin^2\!\varphi+\cos^2\!\varphi}{r} = \frac{1}{r} \]
+<p>合わせて $\partial_r$ の係数は $2/r$ になる。動径部分は</p>
+\[ \frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r} \]
+<p>となる。</p>
+
+<h3>角度部分</h3>
+<p>$\partial_\theta^2,\ \partial_\varphi^2$ の係数はそれぞれ $\sum_i B_i^2,\ \sum_i C_i^2$ で</p>
+\[ \sum_i B_i^2 = \frac{\cos^2\!\theta\cos^2\!\varphi + \cos^2\!\theta\sin^2\!\varphi + \sin^2\!\theta}{r^2} = \frac{1}{r^2} \]
+\[ \sum_i C_i^2 = \frac{\sin^2\!\varphi + \cos^2\!\varphi}{r^2\sin^2\!\theta} = \frac{1}{r^2\sin^2\!\theta} \]
+<p>$\partial_\theta$ の1階項の係数は $\sum_i(A_i\,\partial_r B_i + B_i\,\partial_\theta B_i + C_i\,\partial_\varphi B_i)$ である。前2つはいずれも $0$ になり、最後の和だけが残って</p>
+\[ \sum_i C_i\,\partial_\varphi B_i = \frac{\cos\theta(\sin^2\!\varphi+\cos^2\!\varphi)}{r^2\sin\theta} = \frac{\cot\theta}{r^2} \]
+<p>$\partial_\varphi$ の1階項は同じ計算で $0$ になる。2階の交差項 $\partial_r\partial_\theta,\ \partial_r\partial_\varphi,\ \partial_\theta\partial_\varphi$ の係数はそれぞれ $\sum_i A_iB_i,\ \sum_i A_iC_i,\ \sum_i B_iC_i$ に比例するが</p>
+\[ \sum_i A_iB_i = \sum_i A_iC_i = \sum_i B_iC_i = 0 \]
+<p>ですべて消える。以上を集めると</p>
+\[ \nabla^2 = \frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r} + \frac{1}{r^2}\!\left[\frac{\partial^2}{\partial\theta^2} + \cot\theta\,\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\!\theta}\frac{\partial^2}{\partial\varphi^2}\right] \]
+<p>(6.15) の $\hat T=-\hbar^2\nabla^2/(2m)$ にそのまま代入すれば</p>
+\[ \hat T = -\frac{\hbar^2}{2m}\!\left\{\frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r} + \frac{1}{r^2}\!\left[\frac{\partial^2}{\partial\theta^2} + \cot\theta\,\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\!\theta}\frac{\partial^2}{\partial\varphi^2}\right]\!\right\} \]
+<p>となり、(6.16) を得る。</p>
+
+<h2>問4.</h2>
+<p>$\hat{\mathbf L}=\mathbf{r}\times\hat{\mathbf p}$ を単位ベクトル $\mathbf{e}_x,\mathbf{e}_y,\mathbf{e}_z$ を用いた行列式で書くと</p>
+\[ \hat{\mathbf L} = \begin{vmatrix} \mathbf{e}_x & \mathbf{e}_y & \mathbf{e}_z \\ x & y & z \\ \hat p_x & \hat p_y & \hat p_z \end{vmatrix} \]
+<p>第1行で余因子展開する。$\mathbf{e}_y$ の余因子には $(-1)^{1+2}=-1$ の符号がつくことに注意して</p>
+\[ \hat{\mathbf L} = \mathbf{e}_x(y\hat p_z - z\hat p_y) - \mathbf{e}_y(x\hat p_z - z\hat p_x) + \mathbf{e}_z(x\hat p_y - y\hat p_x) \]
+<p>各成分を読み取ると</p>
+\[ \hat L_x = y\hat p_z - z\hat p_y \]
+\[ \hat L_y = z\hat p_x - x\hat p_z \]
+\[ \hat L_z = x\hat p_y - y\hat p_x \]
+<p>で (6.18)〜(6.20) と一致する。ここで積は成分の異なる座標と運動量の組合せ ($x$ と $\hat p_y$ など) しか現れず、$[x,\hat p_y]=0$ 等が成り立つので、掛ける順序を入れ替えても曖昧さは生じない。</p>
+
+</body>
+</html>

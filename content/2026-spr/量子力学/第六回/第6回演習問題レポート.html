@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第6回演習問題レポート</title>
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  @page { size: A4; margin: 25mm; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "游明朝", "Yu Mincho", "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", serif;
+    font-size: 11pt;
+    line-height: 1.8;
+    color: #000;
+    max-width: 160mm;
+    margin: 0 auto;
+  }
+  .cover {
+    width: 160mm;
+    height: 247mm;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+  }
+  .course { font-size: 14pt; margin-bottom: 1.5em; }
+  .title  { font-size: 22pt; font-weight: bold; margin: 1em 0 3em; letter-spacing: 0.1em; }
+  .info   { font-size: 14pt; line-height: 2.4; }
+  h1, h2 {
+    font-family: "游ゴシック", "Yu Gothic", "ＭＳ ゴシック", sans-serif;
+    font-weight: bold;
+  }
+  h1 { font-size: 14pt; text-align: center; margin: 1em 0 1.5em; }
+  h2 { font-size: 12pt; margin: 1.2em 0 0.3em; }
+  p  { text-indent: 0; margin: 0 0 0.4em; }
+  mjx-container { margin: 0.4em 0; }
+  @media print {
+    h1, h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="course">量子力学</p>
+  <p class="title">第6回演習問題レポート</p>
+  <div class="info">
+    <p>提出日:2026年5月27日</p>
+    <p>学籍番号:1Y25F098</p>
+    <p>氏名:土井 康生</p>
+  </div>
+</div>
+
+<h1>第六回演習問題 解答</h1>
+
+<h2>1.</h2>
+<p>式(2.87) の $i\hbar\,dT/dt = E\,T(t)$ は変数分離形なので、$T$ と $t$ を分けて</p>
+\[ \frac{dT}{T} = \frac{E}{i\hbar}\,dt = -\frac{iE}{\hbar}\,dt \]
+<p>両辺を積分すると $\ln T = -\dfrac{iE}{\hbar}t + C$($C$ は積分定数)。$t=0$ で $T(0)=1$ と規格化すれば $C=0$ なので</p>
+\[ T(t) = e^{-iEt/\hbar} \]
+
+<h2>2.</h2>
+<p>定常状態 $\psi(x,t)=\psi_E(x)\,e^{-iEt/\hbar}$ に $\hat E = i\hbar\,\partial/\partial t$ を作用させる。$x$ 微分は関係せず、</p>
+\[ \hat E\,\psi = i\hbar\,\frac{\partial}{\partial t}\!\left(\psi_E\,e^{-iEt/\hbar}\right) = i\hbar\!\left(-\frac{iE}{\hbar}\right)\psi_E\,e^{-iEt/\hbar} = E\,\psi \]
+<p>つまり $\psi$ は $\hat E$ の固有値 $E$ の固有関数になっている。期待値は</p>
+\[ \langle \hat E\rangle = \int \psi^{*}\,(\hat E\psi)\,dx = E\int \psi^{*}\psi\,dx = E \]
+<p>同じく $\hat E^{2}\psi = \hat E(E\psi) = E^{2}\psi$ だから</p>
+\[ \langle \hat E^{2}\rangle = \int \psi^{*}\,(\hat E^{2}\psi)\,dx = E^{2} \]
+<p>したがって</p>
+\[ \Delta E = \sqrt{\langle \hat E^{2}\rangle - \langle \hat E\rangle^{2}} = \sqrt{E^{2}-E^{2}} = 0 \]
+<p>定常状態ではエネルギーのゆらぎがゼロになる。</p>
+
+<h2>3.</h2>
+<p>式(2.93) は $-\dfrac{\hbar^{2}}{2m}\psi_E'' = E\psi_E$。整理すると</p>
+\[ \psi_E'' = -\frac{2mE}{\hbar^{2}}\psi_E \]
+<p>$E>0$ なら $k = \sqrt{2mE}/\hbar$ と置いて $\psi_E'' = -k^{2}\psi_E$ という単振動型の方程式になる。一般解は $e^{\pm ikx}$ なので</p>
+\[ \psi_E(x) = e^{\pm i\sqrt{2mE}\,x/\hbar} \]
+
+<h2>4.</h2>
+<p>$\psi = \dfrac{1}{\sqrt{2}}\left(\psi_{E_1}e^{-iE_1 t/\hbar} + \psi_{E_2}e^{-iE_2 t/\hbar}\right)$ に $\hat E=i\hbar\,\partial_t$ を作用させると、各項の時間因子から固有値が出て</p>
+\[ \hat E\,\psi = \frac{1}{\sqrt{2}}\left(E_1\,\psi_{E_1}e^{-iE_1 t/\hbar} + E_2\,\psi_{E_2}e^{-iE_2 t/\hbar}\right) \]
+<p>期待値を計算する。$\psi_{E_1},\psi_{E_2}$ は実関数で規格直交($\int\psi_{E_i}\psi_{E_j}dx=\delta_{ij}$)とする。$\langle\hat E\rangle=\int\psi^{*}(\hat E\psi)dx$ で、添字の異なる交差項は時間因子 $e^{\pm i(E_1-E_2)t/\hbar}$ を持つが直交性で積分が消えるので、残るのは対角項だけ:</p>
+\[ \langle \hat E\rangle = \frac{1}{2}\left(E_1\int\psi_{E_1}^{2}dx + E_2\int\psi_{E_2}^{2}dx\right) = \frac{E_1+E_2}{2} \]
+<p>同様に $\hat E^{2}\psi$ では各項に $E_i^{2}$ が掛かるので</p>
+\[ \langle \hat E^{2}\rangle = \frac{1}{2}\left(E_1^{2} + E_2^{2}\right) \]
+<p>これらから</p>
+\[ \langle \hat E^{2}\rangle - \langle \hat E\rangle^{2} = \frac{E_1^{2}+E_2^{2}}{2} - \left(\frac{E_1+E_2}{2}\right)^{2} = \frac{2(E_1^{2}+E_2^{2}) - (E_1+E_2)^{2}}{4} = \frac{(E_1-E_2)^{2}}{4} \]
+<p>よって</p>
+\[ \Delta E = \sqrt{\langle \hat E^{2}\rangle - \langle \hat E\rangle^{2}} = \frac{|E_1-E_2|}{2} \neq 0 \]
+<p>2つの定常状態の重ね合わせでは、エネルギーが確定せずゆらぎが残る。</p>
+
+<h2>5.</h2>
+<p>確率密度 $P(x,t)=|\psi|^{2}=\psi^{*}\psi$ を展開する。$\psi_{E_1},\psi_{E_2}$ は実関数なので $\psi^{*}=\dfrac{1}{\sqrt{2}}\left(\psi_{E_1}e^{+iE_1 t/\hbar}+\psi_{E_2}e^{+iE_2 t/\hbar}\right)$。掛け合わせると</p>
+\[ |\psi|^{2} = \frac{1}{2}\Big[\psi_{E_1}^{2} + \psi_{E_2}^{2} + \psi_{E_1}\psi_{E_2}\,e^{+i(E_1-E_2)t/\hbar} + \psi_{E_1}\psi_{E_2}\,e^{-i(E_1-E_2)t/\hbar}\Big] \]
+<p>交差項の指数をまとめると、$e^{i\theta}+e^{-i\theta}=2\cos\theta$ より</p>
+\[ \psi_{E_1}\psi_{E_2}\Big(e^{+i(E_1-E_2)t/\hbar}+e^{-i(E_1-E_2)t/\hbar}\Big) = 2\,\psi_{E_1}\psi_{E_2}\cos\!\frac{(E_1-E_2)t}{\hbar} \]
+<p>$\cos$ は偶関数なので位相の符号は気にしなくてよく、$\cos\dfrac{(E_1-E_2)t}{\hbar}=\cos\dfrac{|E_1-E_2|t}{\hbar}$。代入して整理すると</p>
+\[ P(x,t) = \frac{1}{2}\left(\psi_{E_1}^{2}+\psi_{E_2}^{2}\right) + \psi_{E_1}\psi_{E_2}\cos\!\frac{|E_1-E_2|t}{\hbar} \]
+<p>第1項は時間によらない定常部分、第2項が振動数 $|E_1-E_2|/\hbar$ で揺れる干渉項になる。</p>
+
+<h2>6.</h2>
+<p>運動量空間では $\hat x = i\hbar\,d/dp$、$\hat p = p$(掛け算演算子)。交換子 $[\hat x,p]=\hat x p - p\hat x$ を任意の関数 $g(p)$ に右から作用させる。</p>
+\[ [\hat x,p]\,g(p) = \hat x\big(p\,g\big) - p\,\hat x\,g = i\hbar\frac{d}{dp}\big(p\,g\big) - p\cdot i\hbar\frac{dg}{dp} \]
+<p>第1項に積の微分を使うと</p>
+\[ i\hbar\frac{d}{dp}\big(p\,g\big) = i\hbar\!\left(g + p\frac{dg}{dp}\right) = i\hbar\,g + i\hbar\,p\frac{dg}{dp} \]
+<p>これを戻すと $p\,dg/dp$ の項が打ち消し合って</p>
+\[ [\hat x,p]\,g = i\hbar\,g + i\hbar\,p\frac{dg}{dp} - i\hbar\,p\frac{dg}{dp} = i\hbar\,g(p) \]
+<p>$g(p)$ は任意なので、演算子として</p>
+\[ [\hat x,p] = i\hbar \]
+
+<h2>7.</h2>
+<p>座標空間で $\hat p=\dfrac{\hbar}{i}\dfrac{d}{dx}$。$[x,\hat p^{2}]=x\hat p^{2}-\hat p^{2}x$ を任意の関数 $f(x)$ に右から作用させる。まず $\hat p^{2}f = -\hbar^{2}f''$ なので</p>
+\[ x\,\hat p^{2}f = -\hbar^{2}\,x\,f'' \]
+<p>もう一方は、$\hat p^{2}(xf)=-\hbar^{2}\dfrac{d^{2}}{dx^{2}}(xf)$ を計算する。</p>
+\[ \frac{d}{dx}(xf) = f + x f',\qquad \frac{d^{2}}{dx^{2}}(xf) = f' + (f' + x f'') = 2f' + x f'' \]
+<p>よって</p>
+\[ \hat p^{2}(xf) = -\hbar^{2}\big(2f' + x f''\big) \]
+<p>差をとると $xf''$ の項が消えて</p>
+\[ [x,\hat p^{2}]\,f = -\hbar^{2}x f'' - \big(-\hbar^{2}(2f'+x f'')\big) = 2\hbar^{2}f' \]
+<p>$\hat p f = \dfrac{\hbar}{i}f'$ より $f' = \dfrac{i}{\hbar}\hat p f$ なので</p>
+\[ [x,\hat p^{2}]\,f = 2\hbar^{2}\cdot\frac{i}{\hbar}\hat p f = 2i\hbar\,\hat p f \]
+<p>$f$ は任意だから</p>
+\[ [x,\hat p^{2}] = 2i\hbar\,\hat p \]
+
+<h2>8.</h2>
+<p>$\hat E = i\hbar\,\partial/\partial t$。問6,7と同じく、テスト関数 $f$ に右から作用させて評価する。</p>
+<p>まず $[\hat E,t]=\hat E\,t - t\,\hat E$。$t$ は掛け算演算子なので</p>
+\[ [\hat E,t]\,f = i\hbar\frac{\partial}{\partial t}(t f) - t\cdot i\hbar\frac{\partial f}{\partial t} = i\hbar\!\left(f + t\frac{\partial f}{\partial t}\right) - i\hbar\,t\frac{\partial f}{\partial t} = i\hbar\,f \]
+<p>よって</p>
+\[ [\hat E,t] = i\hbar \]
+<p>次に $[\hat E,x]$。$\hat E$ は時間微分、$x$ は時間に依らない掛け算なので作用が交換し、</p>
+\[ [\hat E,x]\,f = i\hbar\frac{\partial}{\partial t}(x f) - x\cdot i\hbar\frac{\partial f}{\partial t} = i\hbar\,x\frac{\partial f}{\partial t} - i\hbar\,x\frac{\partial f}{\partial t} = 0 \]
+<p>したがって</p>
+\[ [\hat E,x] = 0 \]
+<p>時間とエネルギーは交換せず、空間座標とエネルギーは交換する。</p>
+
+<h2>9.</h2>
+<p>式(2.108) は $[x,\hat p]=i\hbar$。$\hbar\to0$ の極限では右辺がゼロになり $[x,\hat p]\to0$ となるので、$x$ と $\hat p$ は可換な量、すなわち順序を入れ替えても同じ結果を与える普通の数(古典的な物理量)とみなせる。</p>
+<p>同時に不確定性関係 $\Delta x\,\Delta p\geq\hbar/2$ の右辺も $0$ に向かうから、位置と運動量を同時にいくらでも正確に決められるようになる。量子力学に特有のゆらぎや非可換性が消え、両者を確定値として扱う古典力学へ移行する、と読める。$\hbar$ が量子効果の大きさを測る尺度になっているわけだ。</p>
+
+</body>
+</html>

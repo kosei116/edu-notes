@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session 5: 条件付確率 → Bayes の自然な導出</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.step {
+  background: #f3e5f5;
+  border-left: 4px solid #8e24aa;
+  padding: 0.6em 1em;
+  margin: 0.6em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.problem {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session 5: 条件付確率 → Bayes の自然な導出</h1>
+
+<div class="banner">
+<strong>このセッションの問い</strong>: Bayes の定理は暗記するもの?<br>
+答え: 違う。<strong>条件付確率の定義 1 行から、3 行で自分で出せる</strong>。暗記する必要はない。
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>「条件付確率の定義 → 連鎖則 → 全確率の公式 → Bayes」と一本の流れで導出。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. 条件付確率の定義</strong> [前提]<br>
+      <span class="why">出発点。これさえ覚えれば後は全部導ける</span>
+    </li>
+    <li>
+      <strong>2. 連鎖則と全確率の公式</strong> [★★]<br>
+      <span class="why">定義から自然に出てくる2つの道具</span>
+    </li>
+    <li>
+      <strong>3. Bayes の定理の導出</strong> [★★★]<br>
+      <span class="why">3行で導ける。基本形と一般形</span>
+    </li>
+    <li>
+      <strong>4. 独立性と条件付独立</strong> [★★]<br>
+      <span class="why">過去問 (癌検診・AI・経営状態) の鍵</span>
+    </li>
+    <li>
+      <strong>5. 文章題の必殺技 (4ステップ)</strong> [★★★]<br>
+      <span class="why">事象を整理 → 確率を書き下す → 求めたい確率を式で → Bayes</span>
+    </li>
+    <li>
+      <strong>6. 演習: 2023 大問2 (癌検診) 完全攻略</strong> [★★★]<br>
+      <span class="why">手順を体に染み込ませる</span>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2>1. 条件付確率の定義</h2>
+
+  <div class="key-point">
+    事象 \(A\) が起きたという条件のもとで事象 \(B\) が起きる確率:
+\[
+P(B|A) = \frac{P(A \cap B)}{P(A)}
+\]
+    (\(P(A) > 0\) のときに定義される)
+  </div>
+
+  <p>直感: <strong>「\(A\) が起きた世界」に視野を絞り、その中で \(B\) が起きる割合</strong>。</p>
+
+  <div class="example">
+    <p><strong>例</strong>: 骰子で「偶数が出た」(\(A = \{2,4,6\}\)) のもとで「素数が出る」(\(B = \{2,3,5\}\)) 確率</p>
+    \[
+    P(B|A) = \frac{P(A \cap B)}{P(A)} = \frac{P(\{2\})}{P(\{2,4,6\})} = \frac{1/6}{3/6} = \frac{1}{3}
+    \]
+    <p>「偶数が出た」と分かれば、可能性は {2,4,6} の3つ。そのうち素数は {2} の1つ → 1/3。</p>
+  </div>
+
+  <div class="caution">
+    <strong>記号に注意</strong>: \(P(B|A)\) と \(P(A|B)\) は全く別。「| の左が知りたい事象、右が条件」と覚える。
+  </div>
+
+  <p class="bridge">→ この定義から、Bayes に至るまでの道具を全部導く。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2>2. 連鎖則と全確率の公式</h2>
+
+  <h3>連鎖則 — 定義の単純な変形</h3>
+
+  <p>定義 \(P(B|A) = P(A \cap B)/P(A)\) の両辺に \(P(A)\) を掛けるだけ:</p>
+
+  <div class="key-point">
+\[
+P(A \cap B) = P(A) \cdot P(B|A) = P(B) \cdot P(A|B)
+\]
+  </div>
+
+  <p>(右の等式は対称性から。条件をどちらにつけるかの違い)</p>
+
+  <p>3 事象に拡張:</p>
+
+  \[
+  P(A \cap B \cap C) = P(A) \cdot P(B|A) \cdot P(C|A \cap B)
+  \]
+
+  <p>左から順に「\(A\)」「\(A\) のもとで \(B\)」「\(A \cap B\) のもとで \(C\)」と条件を増やしていく。</p>
+
+  <h3>全確率の公式 — Ω を分割して足す</h3>
+
+  <p>\(\Omega\) を排反な事象 \(A_1, A_2, \ldots, A_n\) で <strong>分割</strong> する (\(\Omega = A_1 + A_2 + \cdots + A_n\))。すると任意の事象 \(B\) について:</p>
+
+  <div class="derivation">
+  \(B\) を \(A_k\) たちで切り分ける:
+  \[
+  B = (B \cap A_1) + (B \cap A_2) + \cdots + (B \cap A_n)
+  \]
+  確率の加法性 + 連鎖則:
+  \[
+  P(B) = \sum_{k=1}^n P(B \cap A_k) = \sum_{k=1}^n P(A_k) \cdot P(B|A_k)
+  \]
+  </div>
+
+  <div class="key-point">
+    <strong>全確率の公式</strong>:
+\[
+P(B) = \sum_{k=1}^n P(A_k)\,P(B|A_k)
+\]
+  </div>
+
+  <p>直感: <strong>「\(B\) が起きる確率を、\(A_k\) のシナリオごとに分けて重み付き平均する」</strong>。</p>
+
+  <div class="example">
+    <p><strong>例</strong>: 癌検診で「検査Aで陽性」(\(B = A_{陽性}\)) の確率を、癌か否か (\(K, K^c\)) のシナリオに分ける:</p>
+    \[
+    P(A_{陽性}) = P(K) \cdot P(A_{陽性}|K) + P(K^c) \cdot P(A_{陽性}|K^c)
+    \]
+  </div>
+
+  <p class="bridge">→ 連鎖則と全確率の公式が揃えば、Bayes は自動的に出る。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2>3. Bayes の定理の導出</h2>
+
+  <h3>基本形 — 連鎖則の対称性から3行</h3>
+
+  <div class="derivation">
+  Step 1: 連鎖則の左右等式
+  \[
+  P(A) \cdot P(B|A) = P(B) \cdot P(A|B)
+  \]
+  Step 2: \(P(B)\) で割る
+  \[
+  P(A|B) = \frac{P(A) \cdot P(B|A)}{P(B)}
+  \]
+  これが <strong>Bayes の定理 (基本形)</strong>。
+  </div>
+
+  <div class="key-point">
+\[
+P(A|B) = \frac{P(A)\,P(B|A)}{P(B)}
+\]
+  </div>
+
+  <h3>一般形 — 分母を全確率で展開</h3>
+
+  <p>\(\Omega = A_1 + A_2 + \cdots + A_n\) と分割されているとき、分母 \(P(B)\) を全確率の公式で展開:</p>
+
+  <div class="key-point">
+\[
+P(A_i | B) = \frac{P(A_i)\,P(B|A_i)}{\sum_{k=1}^n P(A_k)\,P(B|A_k)}
+\]
+  </div>
+
+  <h3>意味: 確率の更新</h3>
+
+  <p>Bayes の定理は <strong>「観測 \(B\) で確率がどう更新されるか」</strong> を表す:</p>
+
+  <table>
+    <tr><th>記号</th><th>呼び名</th><th>意味</th></tr>
+    <tr><td>\(P(A)\)</td><td>事前確率 (prior)</td><td>観測前の \(A\) の確率</td></tr>
+    <tr><td>\(P(B|A)\)</td><td>尤度 (likelihood)</td><td>\(A\) のもとで \(B\) が起きる確率</td></tr>
+    <tr><td>\(P(A|B)\)</td><td>事後確率 (posterior)</td><td>\(B\) を観測した後の \(A\) の確率</td></tr>
+  </table>
+
+  <p>例: 「癌である確率」(事前) が「検査陽性」(\(B\)) という観測でどう変わるか (事後) を計算するのが Bayes。</p>
+
+  <div class="caution">
+    <strong>暗記不要</strong>: Bayes は <strong>条件付確率の定義 + 連鎖則 + 全確率の公式</strong> から自動的に出る。試験で公式を忘れたら、定義から3行で書き直せば OK。
+  </div>
+
+  <p class="bridge">→ 文章題に必須の「独立性」「条件付独立」を確認する。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4. 独立性と条件付独立</h2>
+
+  <h3>独立性 (復習)</h3>
+
+  <div class="key-point">
+    \(A, B\) が独立 \(\Leftrightarrow\) \(P(A \cap B) = P(A)\,P(B)\) \(\Leftrightarrow\) \(P(B|A) = P(B)\)
+  </div>
+
+  <p>意味: \(A\) が起きても \(B\) の確率は変わらない (情報を持たない)。</p>
+
+  <h3>条件付独立 — 過去問頻出</h3>
+
+  <p>過去問の文章題で <strong>必ず</strong> 出てくる概念。</p>
+
+  <div class="key-point">
+    <strong>条件付独立</strong>: 事象 \(C\) のもとで \(A, B\) が独立とは、
+\[
+P(A \cap B | C) = P(A|C)\,P(B|C)
+\]
+    が成り立つこと。
+  </div>
+
+  <p>意味: <strong>「\(C\) という情報を与えた世界の中で」</strong> \(A\) と \(B\) が独立。</p>
+
+  <div class="example">
+    <p><strong>過去問の例</strong>:</p>
+    <ul>
+      <li>2023 (癌検診): 「<strong>癌でない人</strong>に対して、検査A,Bでの判断結果は独立な事象」 → \(K^c\) の下で A,B 独立</li>
+      <li>2024 (AI 3種): 「<strong>A が不正解のとき</strong>、B と C は独立」 → \(A^c\) の下で B,C 独立</li>
+      <li>2025 (経営状態): 「<strong>経営状態の悪い会社で</strong>、資金力と技術力は独立」 → 経営悪の下で資金・技術独立</li>
+    </ul>
+  </div>
+
+  <div class="caution">
+    <strong>条件付独立 ≠ 独立</strong>: 「\(C\) の下で独立」と「(無条件で) 独立」は別。例えば癌検診では「癌でない人の中では検査A,B独立」だが、全体としては検査A,B は (癌の人に対して両方陽性傾向があるので) 相関する。
+  </div>
+
+  <p class="bridge">→ 道具が揃った。文章題の解き方を整理する。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2>5. 文章題の必殺技 (4ステップ)</h2>
+
+  <p>過去問の大問2 は 3 事象が絡む文章題。情報量が多いが、<strong>機械的な手順</strong> で処理できる。</p>
+
+  <div class="key-point">
+    <strong>4ステップ手順</strong>:
+    <ol>
+      <li><strong>事象を記号化</strong> — 例: \(K=\) 癌、\(A=\) 検査A陽性、…</li>
+      <li><strong>既知の確率を全て書き下す</strong> — 周辺確率と条件付確率を分けて整理</li>
+      <li><strong>求めたい確率を式で書く</strong> — どの記号同士の条件付か明確に</li>
+      <li><strong>連鎖則・全確率・Bayes に当てはめる</strong> — 機械的に</li>
+    </ol>
+  </div>
+
+  <h3>Step 2 の整理表 (テンプレート)</h3>
+
+  <p>事象が3つあるとき、整理する確率の種類:</p>
+
+  <table>
+    <tr><th>種類</th><th>例</th><th>使い道</th></tr>
+    <tr><td>周辺確率</td><td>\(P(K), P(A), P(B)\)</td><td>全確率の公式の重み</td></tr>
+    <tr><td>条件付確率</td><td>\(P(A|K), P(B|K^c)\)</td><td>連鎖則の片割れ</td></tr>
+    <tr><td>同時確率</td><td>\(P(A \cap B), P(A \cap B | K)\)</td><td>Bayes の分子</td></tr>
+    <tr><td>独立性の仮定</td><td>「\(K^c\) の下で A,B 独立」</td><td>同時確率を積に分解</td></tr>
+  </table>
+
+  <h3>パターン認識</h3>
+
+  <table>
+    <tr><th>問題の形</th><th>使う道具</th></tr>
+    <tr><td>「\(B\) の確率は?」(周辺)</td><td>全確率の公式</td></tr>
+    <tr><td>「\(B\) のもとで \(A\) の確率は?」</td><td>Bayes</td></tr>
+    <tr><td>「\(A \cap B\) の確率は?」(同時)</td><td>連鎖則 or 独立性</td></tr>
+    <tr><td>「\(C\) のもとで \(A \cap B\)?」(条件付き同時)</td><td>条件付独立 (与えられていれば積に分解)</td></tr>
+  </table>
+
+  <p class="bridge">→ 実際に 2023 大問2 を完全攻略する。</p>
+</section>
+
+<!-- ============ 演習 ============ -->
+<section>
+  <h2>6. 演習: 2023 大問2 (癌検診) 完全攻略</h2>
+
+  <h3>問題の整理</h3>
+
+  <p><strong>Step 1: 事象を記号化</strong></p>
+
+  <ul>
+    <li>\(K\) = 癌である、\(K^c\) = 癌でない</li>
+    <li>\(A\) = 検査A で精密検査が必要と判断 (= 検査A 陽性)、\(A^c\) = 検査A で精密検査不要</li>
+    <li>\(B\) = 検査B 陽性、\(B^c\) = 検査B 陰性</li>
+  </ul>
+
+  <p><strong>Step 2: 既知の確率を全て書き下す</strong></p>
+
+  <table>
+    <tr><th>条件文</th><th>記号</th></tr>
+    <tr><td>「癌でない人を A で陽性と判断する確率は 0.2」</td><td>\(P(A|K^c) = 0.2\)</td></tr>
+    <tr><td>「癌の人を A で陰性と判断する確率は 0.15」</td><td>\(P(A^c|K) = 0.15\) ⇒ \(P(A|K) = 0.85\)</td></tr>
+    <tr><td>「B 陽性の人が癌である確率は 0.25」</td><td>\(P(K|B) = 0.25\)</td></tr>
+    <tr><td>「A 陽性の確率は 0.265」</td><td>\(P(A) = 0.265\)</td></tr>
+    <tr><td>「B 陽性の確率は 0.36」</td><td>\(P(B) = 0.36\)</td></tr>
+    <tr><td>「癌の人で A,B 両方陽性の確率は 0.8」</td><td>\(P(A \cap B|K) = 0.8\)</td></tr>
+    <tr><td>「癌でない人で A,B の判断は独立」</td><td>\(K^c\) の下で \(A, B\) 独立</td></tr>
+  </table>
+
+  <p><strong>まず自力で解いてから</strong>、下の「解答・解説を見る」を開いて確認する。</p>
+
+  <h3>(a) この集団で癌である人の割合</h3>
+  <div class="problem">\(P(K)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(P(K)\) は直接与えられていないが、<strong>「検査A 陽性の確率 \(P(A) = 0.265\)」が \(K\) で分けて表せる</strong>。全確率の公式で方程式を立てて \(P(K)\) を解く。</p>
+
+    <p><strong>ステップ1: 既知の確率を確認</strong></p>
+    <ul>
+      <li>\(P(A|K^c) = 0.2\) (癌でない人を A で陽性と判断)</li>
+      <li>\(P(A^c|K) = 0.15\) (癌の人を A で陰性と判断 = 見逃し)</li>
+      <li>\(P(A) = 0.265\) (集団全体での A 陽性率)</li>
+    </ul>
+
+    <p><strong>ステップ2: \(P(A|K)\) を補集合から</strong></p>
+    <p>「癌の人を陰性と判断」の余事象が「癌の人を陽性と判断」:</p>
+    \[
+    P(A|K) = 1 - P(A^c|K) = 1 - 0.15 = 0.85
+    \]
+
+    <p><strong>ステップ3: 全確率の公式 で \(P(A)\) を \(K\) と \(K^c\) で分割</strong></p>
+    <p>\(\Omega = K + K^c\) (癌か、癌でないかのどちらか) と分割すると:</p>
+    \[
+    P(A) = P(A|K)\,P(K) + P(A|K^c)\,P(K^c)
+    \]
+    <p>\(P(K^c) = 1 - P(K)\) なので、\(P(K) = p\) と置いて:</p>
+    \[
+    0.265 = 0.85 \cdot p + 0.2 \cdot (1 - p)
+    \]
+
+    <p><strong>ステップ4: 方程式を解く</strong></p>
+    \[
+    0.265 = 0.85 p + 0.2 - 0.2 p = 0.65 p + 0.2
+    \]
+    \[
+    0.65 p = 0.265 - 0.2 = 0.065
+    \]
+    \[
+    p = \frac{0.065}{0.65} = 0.1
+    \]
+
+    <p><strong>答: \(\boxed{P(K) = 0.1}\) (癌の人は集団の 10%)</strong></p>
+
+    <div class="caution">
+      <strong>パターン</strong>: 「周辺確率 \(P(A)\) と条件付確率 \(P(A|K), P(A|K^c)\) が与えられて、\(P(K)\) を求める」のは典型問題。全確率の公式を方程式として使う。
+    </div>
+  </details>
+
+  <h3>(b) 検査Bで、癌の人を陽性と判断する確率</h3>
+  <div class="problem">\(P(B|K)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 既知の \(P(K|B) = 0.25\) (B陽性の人が癌) と \(P(B|K)\) は <strong>条件の向きが逆</strong>。Bayes の定理で結ぶ。</p>
+
+    <p><strong>ステップ1: 既知の確率を確認</strong></p>
+    <ul>
+      <li>\(P(K|B) = 0.25\) (B 陽性の人が癌である確率)</li>
+      <li>\(P(B) = 0.36\) (B 陽性の確率)</li>
+      <li>\(P(K) = 0.1\) ((a) で求めた)</li>
+    </ul>
+
+    <p><strong>ステップ2: Bayes の定理 (基本形)</strong></p>
+    <p>\(P(K|B)\) を \(P(B|K)\) で表す式 (連鎖則 \(P(K \cap B) = P(K)P(B|K) = P(B)P(K|B)\) から):</p>
+    \[
+    P(K|B) = \frac{P(K)\,P(B|K)}{P(B)}
+    \]
+
+    <p><strong>ステップ3: \(P(B|K)\) について解く</strong></p>
+    \[
+    P(B|K) = \frac{P(K|B) \cdot P(B)}{P(K)} = \frac{0.25 \cdot 0.36}{0.1}
+    \]
+
+    <p><strong>ステップ4: 数値計算</strong></p>
+    \[
+    P(B|K) = \frac{0.09}{0.1} = \boxed{0.9}
+    \]
+
+    <p><strong>答: \(P(B|K) = 0.9\) (癌の人の 90% が B で陽性と判断される — 検査B の真陽性率が高い)</strong></p>
+
+    <div class="caution">
+      <strong>Bayes は条件の向きを逆転させる道具</strong>。「B陽性の人が癌」と「癌の人がB陽性」は別の確率。Bayes で両者を変換できる。
+    </div>
+  </details>
+
+  <h3>(c) 検査Bで、癌でない人を陽性と判断する確率</h3>
+  <div class="problem">\(P(B|K^c)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: (a) と同じく全確率の公式で \(P(B)\) を分割する。今度は \(P(B|K^c)\) を未知数として方程式を解く。</p>
+
+    <p><strong>ステップ1: 全確率の公式</strong></p>
+    \[
+    P(B) = P(B|K)\,P(K) + P(B|K^c)\,P(K^c)
+    \]
+
+    <p><strong>ステップ2: 既知の値を代入</strong></p>
+    <p>\(P(B) = 0.36\), \(P(B|K) = 0.9\) (b で求めた), \(P(K) = 0.1\), \(P(K^c) = 0.9\):</p>
+    \[
+    0.36 = 0.9 \cdot 0.1 + P(B|K^c) \cdot 0.9
+    \]
+
+    <p><strong>ステップ3: 方程式を解く</strong></p>
+    \[
+    0.36 = 0.09 + 0.9 \cdot P(B|K^c)
+    \]
+    \[
+    0.9 \cdot P(B|K^c) = 0.36 - 0.09 = 0.27
+    \]
+    \[
+    P(B|K^c) = \frac{0.27}{0.9} = \boxed{0.3}
+    \]
+
+    <p><strong>答: \(P(B|K^c) = 0.3\) (癌でない人でも 30% が B で陽性 — 偽陽性率が高い)</strong></p>
+
+    <div class="banner">
+      <strong>解釈</strong>: 検査B は真陽性率 90%、偽陽性率 30%。陽性なら癌の可能性が大幅に上がるが、特異度 (癌でない人を正しく陰性と判断する率 = \(P(B^c|K^c) = 0.7\)) はやや低い。
+    </div>
+  </details>
+
+  <h3>(d) 癌なのに検査AとB両方で陰性となる確率</h3>
+  <div class="problem">\(P(A^c \cap B^c | K)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 「両方陰性」を「両方陽性以外」と捉えると複雑。<strong>ド・モルガンで余事象に変換</strong>すると、「少なくとも片方陽性」の余事象になり、包除原理が使える。</p>
+
+    <p><strong>ステップ1: ド・モルガンの法則で書き換え</strong></p>
+    <p>ド・モルガン: \(A^c \cap B^c = (A \cup B)^c\)</p>
+    <p>「両方陰性」=「少なくとも片方陽性ではない」</p>
+    \[
+    P(A^c \cap B^c | K) = P((A \cup B)^c | K) = 1 - P(A \cup B | K)
+    \]
+
+    <p><strong>ステップ2: 包除原理で \(P(A \cup B | K)\) を計算</strong></p>
+    <p>包除原理: \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)。条件付確率でも同じ:</p>
+    \[
+    P(A \cup B | K) = P(A|K) + P(B|K) - P(A \cap B|K)
+    \]
+
+    <p><strong>ステップ3: 既知の値を代入</strong></p>
+    <ul>
+      <li>\(P(A|K) = 0.85\) ((a)で計算)</li>
+      <li>\(P(B|K) = 0.9\) ((b)で計算)</li>
+      <li>\(P(A \cap B|K) = 0.8\) (問題文で与えられている)</li>
+    </ul>
+    \[
+    P(A \cup B | K) = 0.85 + 0.9 - 0.8 = 0.95
+    \]
+
+    <p><strong>ステップ4: 余事象を取る</strong></p>
+    \[
+    P(A^c \cap B^c | K) = 1 - 0.95 = \boxed{0.05}
+    \]
+
+    <p><strong>答: \(P(A^c \cap B^c | K) = 0.05\) (癌でも両方の検査で見逃される確率は 5%)</strong></p>
+
+    <div class="caution">
+      <strong>ド・モルガンを使う動機</strong>: 「両方〜」は積事象。「少なくとも片方〜」は和事象。和事象の方が包除原理で扱いやすいので、ド・モルガンで和事象に直してから計算するのがセオリー。
+    </div>
+  </details>
+
+  <h3>(e) 検査AとB両方で陽性の人が癌である確率</h3>
+  <div class="problem">\(P(K | A \cap B)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 条件の向きを逆転させたい (\(P(K|A \cap B)\) を計算するために、既知の \(P(A \cap B|K)\) を使う) → <strong>Bayes 一般形</strong>。分母の \(P(A \cap B)\) は全確率の公式で展開、その際 <strong>\(K^c\) のもとで A,B 独立</strong> を使う。</p>
+
+    <p><strong>ステップ1: Bayes の定理 (基本形)</strong></p>
+    \[
+    P(K | A \cap B) = \frac{P(K)\,P(A \cap B | K)}{P(A \cap B)}
+    \]
+
+    <p>分子は既知: \(P(K) = 0.1\), \(P(A \cap B|K) = 0.8\) (問題文で与えられている)</p>
+    <p>\(\Rightarrow\) 分子 = \(0.1 \cdot 0.8 = 0.08\)</p>
+
+    <p><strong>ステップ2: 分母 \(P(A \cap B)\) を全確率の公式で分割</strong></p>
+    \[
+    P(A \cap B) = P(A \cap B | K)\,P(K) + P(A \cap B | K^c)\,P(K^c)
+    \]
+    <p>1項目は \(0.08\) (上で計算済み)。2項目には \(P(A \cap B | K^c)\) が必要。</p>
+
+    <p><strong>ステップ3: \(P(A \cap B | K^c)\) を条件付独立で計算</strong></p>
+    <p>問題文に「<strong>癌でない人に対して、検査A,Bでの判断結果は独立</strong>」とある。これは <strong>\(K^c\) のもとで A, B が条件付独立</strong> ということ。条件付独立の定義:</p>
+    \[
+    P(A \cap B | K^c) = P(A | K^c) \cdot P(B | K^c)
+    \]
+    <p>既知の値 \(P(A|K^c) = 0.2\), \(P(B|K^c) = 0.3\) ((c)で計算) を代入:</p>
+    \[
+    P(A \cap B | K^c) = 0.2 \cdot 0.3 = 0.06
+    \]
+
+    <p><strong>ステップ4: 分母を計算</strong></p>
+    \[
+    P(A \cap B) = 0.08 + 0.06 \cdot 0.9 = 0.08 + 0.054 = 0.134
+    \]
+
+    <p><strong>ステップ5: Bayes に代入</strong></p>
+    \[
+    P(K | A \cap B) = \frac{0.08}{0.134} \approx 0.5970
+    \]
+
+    <p><strong>答: \(\boxed{P(K | A \cap B) \approx 0.597}\) (両方陽性なら癌である確率は約 60%)</strong></p>
+
+    <div class="banner">
+      <strong>Bayes の威力</strong>:
+      <ul>
+        <li>事前確率 (検査前): \(P(K) = 0.1\) (10%)</li>
+        <li>事後確率 (A,B 両方陽性後): \(P(K|A \cap B) \approx 0.6\) (60%)</li>
+      </ul>
+      観測 (両方陽性) によって確率が <strong>6 倍に更新</strong>される。これが Bayes の本質。
+    </div>
+
+    <div class="caution">
+      <strong>K のもとでは A,B は独立ではない</strong>: 問題文の独立性は「\(K^c\) のもとで」だけ。\(K\) のもとでは \(P(A \cap B|K) = 0.8 \neq 0.85 \cdot 0.9 = 0.765\) なので独立ではない。これを混同しないように。
+    </div>
+  </details>
+
+  <h3>パターンまとめ</h3>
+
+  <table>
+    <tr><th>小問</th><th>使った道具</th></tr>
+    <tr><td>(a)</td><td>全確率の公式</td></tr>
+    <tr><td>(b)</td><td>Bayes (基本形)</td></tr>
+    <tr><td>(c)</td><td>全確率の公式</td></tr>
+    <tr><td>(d)</td><td>ド・モルガン + 包除原理</td></tr>
+    <tr><td>(e)</td><td>Bayes 一般形 + 条件付独立</td></tr>
+  </table>
+
+  <div class="banner">
+    全部 <strong>条件付確率の定義から派生する基本ツール</strong> だけで解ける。新しいテクニックは何もない。
+  </div>
+</section>
+
+<!-- ============ セルフチェック ============ -->
+<section>
+  <h2>セルフチェック</h2>
+
+  <ol>
+    <li>条件付確率の定義は?
+      <div class="example">→ \(P(B|A) = P(A \cap B)/P(A)\)</div>
+    </li>
+    <li>連鎖則は?
+      <div class="example">→ \(P(A \cap B) = P(A)P(B|A) = P(B)P(A|B)\)</div>
+    </li>
+    <li>全確率の公式は?
+      <div class="example">→ \(P(B) = \sum_k P(A_k)P(B|A_k)\)。\(\Omega\) を排反 \(A_k\) で分割</div>
+    </li>
+    <li>Bayes の定理 (基本形) を導出
+      <div class="example">→ 連鎖則 \(P(A)P(B|A) = P(B)P(A|B)\) を \(P(B)\) で割る</div>
+    </li>
+    <li>Bayes 一般形は?
+      <div class="example">→ 基本形の分母 \(P(B)\) を全確率の公式で展開</div>
+    </li>
+    <li>条件付独立とは?
+      <div class="example">→ \(P(A \cap B|C) = P(A|C)P(B|C)\)。\(C\) を与えた世界での独立性</div>
+    </li>
+    <li>文章題の必殺技 4 ステップは?
+      <div class="example">→ (1) 事象を記号化 (2) 既知の確率を書き下す (3) 求めたい確率を式で (4) 道具に当てはめる</div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>次のセッション</h2>
+  <p><strong>Session 6: 大問2 演習集中</strong></p>
+  <p>必殺技を 2024 (AI 3種) と 2025 (経営状態) の文章題で訓練する。題材は違うが、<strong>3 事象 + 条件付独立</strong> の構造は同じ。手順を体に染み込ませる。</p>
+</section>
+
+</body>
+</html>

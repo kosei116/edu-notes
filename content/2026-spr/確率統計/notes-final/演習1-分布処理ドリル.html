@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>演習1: 分布処理6ステップ・ドリル (大問1・2型)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.flowcard {
+  background: #f3e5f5;
+  border: 2px solid #8e24aa;
+  padding: 1em 1.2em;
+  margin: 1.2em 0;
+  border-radius: 6px;
+}
+.flowcard h3 { margin-top: 0; color: #6a1b9a; }
+.checklist {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em 0.8em 1em;
+  margin: 1em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.warn-big {
+  background: #fff3e0;
+  border: 2px solid #f9a825;
+  padding: 1em 1.2em;
+  margin: 1.5em 0;
+  border-radius: 6px;
+  font-size: 1.05em;
+}
+.prob {
+  background: #eef3fb;
+  border-left: 4px solid #3f51b5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>演習1: 分布処理6ステップ・ドリル (大問1・2型)</h1>
+
+<div class="warn-big">
+<strong>🎯 この演習の狙い</strong><br>
+大問1・2は毎年「分布が1つ与えられ、それを ①〜⑥ の順で処理させる」型。<strong>どの分布でも同じ手順で回せる筋肉</strong>を反復でつける。<br>
+過去問由来の6分布 (D-1〜D-6) + 基礎確認の新作 (D-7)。<strong>まず解答を隠して自力で解き</strong>、途中式まで一致するか採点する。
+</div>
+
+<div class="banner">
+<strong>本番の時間目安</strong>: 大問1・2は各 <strong>12〜15分</strong>。1ステップあたり2分前後。詰まったら飛ばして次のステップへ (規格化で止まっても平均以降は解けることが多い)。
+</div>
+
+<!-- ============ 6ステップの型 ============ -->
+<section>
+  <h2>0. 6ステップの型 (これを毎回回す)</h2>
+
+  <table>
+    <tr><th>#</th><th>項目</th><th>やること</th></tr>
+    <tr><td>①</td><td>規格化</td><td>\(\sum f = 1\) (離散) / \(\int f\,dx = 1\) (連続) から定数を決める</td></tr>
+    <tr><td>②</td><td>平均</td><td>\(E[X]=\sum x f\) / \(\int x f\,dx\)、または \(\phi'(0)/i\)</td></tr>
+    <tr><td>③</td><td>分散</td><td>\(\mathrm{Var}(X)=E[X^2]-(E[X])^2\)</td></tr>
+    <tr><td>④</td><td>特性関数</td><td>\(\phi(s)=E[e^{isX}]\) を定義通り (等比級数 / 指数積分)</td></tr>
+    <tr><td>⑤</td><td>Fisher情報量</td><td>\(I(\theta)=E\!\left[-\dfrac{\partial^2}{\partial\theta^2}\log f\right]\)</td></tr>
+    <tr><td>⑥</td><td>最尤推定量</td><td>\(\ell(\theta)=\sum\log f_\theta(X_i)\) を \(\theta\) で微分して \(=0\)</td></tr>
+  </table>
+
+  <div class="key-point">
+  <strong>道具箱 (これだけで大問1・2は回る)</strong>
+  \[
+  \begin{aligned}
+  \text{等比:}\quad & \sum_{x=0}^{\infty} r^x = \frac{1}{1-r},\qquad \sum_{x=0}^{\infty} x\,r^x = \frac{r}{(1-r)^2}\quad(|r|<1)\\
+  \text{指数級数:}\quad & \sum_{x=0}^{\infty}\frac{\lambda^x}{x!}=e^{\lambda}\\
+  \text{ガンマ積分:}\quad & \int_0^{\infty} y^{k} e^{-a y}\,dy = \frac{k!}{a^{k+1}}\quad(a>0)\\
+  \text{正規:}\quad & \int_{-\infty}^{\infty} e^{-u^2/2}\,du = \sqrt{2\pi}
+  \end{aligned}
+  \]
+  </div>
+
+  <p>以下、標本を \(X_1,\dots,X_n\) (i.i.d.)、標本平均を \(\bar{X}=\frac1n\sum X_i\) と書く。各問は独立に解いてよい。</p>
+</section>
+
+<!-- ============ D-1 Poisson ============ -->
+<section>
+  <h2>D-1 Poisson (2023 大問1型)</h2>
+
+  <div class="prob">
+  確率関数 \(\displaystyle f(x;\lambda)=\alpha\,\frac{\lambda^{x}}{x!}\quad(x=0,1,2,\dots,\ \lambda>0)\) について、
+  ① 規格化定数 \(\alpha\) ② 平均 ③ 分散 ④ 特性関数 ⑤ Fisher情報量 ⑥ 最尤推定量 を求めよ。
+  </div>
+
+  <details class="answer">
+  <summary>解答</summary>
+
+  <p><strong>① 規格化.</strong> \(\sum_x \lambda^x/x! = e^{\lambda}\) なので</p>
+  \[
+  \sum_{x=0}^{\infty}\alpha\frac{\lambda^x}{x!}=\alpha e^{\lambda}=1
+  \quad\Longrightarrow\quad \alpha=e^{-\lambda}.
+  \]
+
+  <p><strong>② 平均.</strong> \(x=0\) の項は消えるので \(x\ge1\) を \(x-1\) にずらす。</p>
+  \[
+  \begin{aligned}
+  E[X]&=\sum_{x=0}^{\infty}x\,e^{-\lambda}\frac{\lambda^x}{x!}
+  =e^{-\lambda}\sum_{x=1}^{\infty}\frac{\lambda^{x}}{(x-1)!}\\
+  &=e^{-\lambda}\lambda\sum_{k=0}^{\infty}\frac{\lambda^{k}}{k!}
+  =e^{-\lambda}\lambda\,e^{\lambda}=\lambda.
+  \end{aligned}
+  \]
+
+  <p><strong>③ 分散.</strong> \(E[X(X-1)]\) を同じ要領で。</p>
+  \[
+  E[X(X-1)]=e^{-\lambda}\lambda^2\sum_{k=0}^{\infty}\frac{\lambda^{k}}{k!}=\lambda^2,
+  \qquad E[X^2]=\lambda^2+\lambda.
+  \]
+  \[
+  \mathrm{Var}(X)=E[X^2]-(E[X])^2=\lambda^2+\lambda-\lambda^2=\lambda.
+  \]
+
+  <p><strong>④ 特性関数.</strong> \(e^{isx}\) を掛けて級数をまとめる。</p>
+  \[
+  \phi(s)=\sum_{x=0}^{\infty}e^{isx}e^{-\lambda}\frac{\lambda^x}{x!}
+  =e^{-\lambda}\sum_{x=0}^{\infty}\frac{(\lambda e^{is})^x}{x!}
+  =e^{-\lambda}e^{\lambda e^{is}}
+  =\exp\!\big(\lambda(e^{is}-1)\big).
+  \]
+
+  <p><strong>⑤ Fisher情報量.</strong> \(\log f=-\lambda+x\log\lambda-\log x!\) より</p>
+  \[
+  \frac{\partial}{\partial\lambda}\log f=-1+\frac{x}{\lambda},\qquad
+  \frac{\partial^2}{\partial\lambda^2}\log f=-\frac{x}{\lambda^2}.
+  \]
+  \[
+  I(\lambda)=E\!\left[-\frac{\partial^2}{\partial\lambda^2}\log f\right]
+  =\frac{E[X]}{\lambda^2}=\frac{\lambda}{\lambda^2}=\frac1\lambda.
+  \]
+
+  <p><strong>⑥ 最尤推定量.</strong> 対数尤度 \(\ell(\lambda)=\sum_i(-\lambda+X_i\log\lambda-\log X_i!)\)。</p>
+  \[
+  \ell'(\lambda)=-n+\frac{\sum_i X_i}{\lambda}=0
+  \quad\Longrightarrow\quad
+  \hat{\lambda}=\frac{1}{n}\sum_i X_i=\bar{X}.
+  \]
+  </details>
+</section>
+
+<!-- ============ D-2 ガンマ型 ============ -->
+<section>
+  <h2>D-2 ガンマ型 (2023 大問2型)</h2>
+
+  <div class="prob">
+  密度 \(\displaystyle g(y;\theta)=\beta\,y\,e^{-\theta y}\quad(y>0,\ \theta>0)\) について、① 規格化定数 \(\beta\) ② 平均 ③ 分散 ④ 特性関数 ⑤ Fisher情報量 ⑥ 最尤推定量 を求めよ。
+  </div>
+
+  <details class="answer">
+  <summary>解答</summary>
+
+  <p>ガンマ積分 \(\int_0^\infty y^k e^{-a y}dy=k!/a^{k+1}\) を繰り返し使う。</p>
+
+  <p><strong>① 規格化.</strong> \(\int_0^\infty y\,e^{-\theta y}dy=1/\theta^2\) なので</p>
+  \[
+  \beta\int_0^\infty y\,e^{-\theta y}dy=\frac{\beta}{\theta^2}=1
+  \quad\Longrightarrow\quad \beta=\theta^2.
+  \]
+
+  <p><strong>② 平均.</strong></p>
+  \[
+  E[Y]=\theta^2\int_0^\infty y^2 e^{-\theta y}dy=\theta^2\cdot\frac{2!}{\theta^3}=\frac{2}{\theta}.
+  \]
+
+  <p><strong>③ 分散.</strong></p>
+  \[
+  E[Y^2]=\theta^2\int_0^\infty y^3 e^{-\theta y}dy=\theta^2\cdot\frac{3!}{\theta^4}=\frac{6}{\theta^2},
+  \]
+  \[
+  \mathrm{Var}(Y)=\frac{6}{\theta^2}-\left(\frac{2}{\theta}\right)^2=\frac{6}{\theta^2}-\frac{4}{\theta^2}=\frac{2}{\theta^2}.
+  \]
+
+  <p><strong>④ 特性関数.</strong> 指数を1つにまとめ、\(a=\theta-is\) としてガンマ積分。</p>
+  \[
+  \phi(s)=\theta^2\int_0^\infty y\,e^{-(\theta-is)y}dy=\theta^2\cdot\frac{1}{(\theta-is)^2}
+  =\frac{\theta^2}{(\theta-is)^2}=\frac{1}{(1-is/\theta)^2}.
+  \]
+
+  <p><strong>⑤ Fisher情報量.</strong> \(\log g=2\log\theta+\log y-\theta y\)。\(\log y\) は \(\theta\) に無関係。</p>
+  \[
+  \frac{\partial}{\partial\theta}\log g=\frac{2}{\theta}-y,\qquad
+  \frac{\partial^2}{\partial\theta^2}\log g=-\frac{2}{\theta^2},
+  \]
+  \[
+  I(\theta)=E\!\left[-\frac{\partial^2}{\partial\theta^2}\log g\right]=\frac{2}{\theta^2}.
+  \]
+  <p>(\(y\) を含まないので期待値をとってもそのまま。)</p>
+
+  <p><strong>⑥ 最尤推定量.</strong> \(\ell(\theta)=\sum_i(2\log\theta+\log Y_i-\theta Y_i)\)。</p>
+  \[
+  \ell'(\theta)=\frac{2n}{\theta}-\sum_i Y_i=0
+  \quad\Longrightarrow\quad
+  \hat{\theta}=\frac{2n}{\sum_i Y_i}=\frac{2}{\bar{Y}}.
+  \]
+  </details>
+</section>
+
+<!-- ============ D-3 正規 N(μ,1) ============ -->
+<section>
+  <h2>D-3 正規 \(N(\mu,1)\) (2024 大問1型)</h2>
+
+  <div class="prob">
+  密度 \(\displaystyle f(x;\mu)=\frac{1}{\sqrt{2\pi}}e^{-(x-\mu)^2/2}\) について、
+  (a) 特性関数 \(\phi(s)\) (b) Fisher情報量 \(I(\mu)\) を求めよ。さらに \(X_1,X_2\sim N(\mu,1)\) が独立のとき、
+  \(X'=1-2X_1+3X_2\) の (c) 分散 (d) 特性関数 を求めよ。
+  </div>
+
+  <details class="answer">
+  <summary>解答</summary>
+
+  <p><strong>(a) 特性関数.</strong> \(x=\mu+u\) と置換し、指数を平方完成する。</p>
+  \[
+  \begin{aligned}
+  \phi(s)&=\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-(x-\mu)^2/2}e^{isx}dx
+  =e^{is\mu}\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-u^2/2}e^{isu}du.
+  \end{aligned}
+  \]
+  <p>指数部は \(-\dfrac{u^2}{2}+isu=-\dfrac{(u-is)^2}{2}-\dfrac{s^2}{2}\)。中央がずれたガウス積分は 1 になるので</p>
+  \[
+  \phi(s)=e^{is\mu}e^{-s^2/2}=e^{\,i\mu s-s^2/2}.
+  \]
+
+  <p><strong>(b) Fisher情報量.</strong> \(\log f=-\tfrac12\log(2\pi)-\tfrac12(x-\mu)^2\)。</p>
+  \[
+  \frac{\partial}{\partial\mu}\log f=(x-\mu),\qquad
+  \frac{\partial^2}{\partial\mu^2}\log f=-1,
+  \]
+  \[
+  I(\mu)=E[-(-1)]=1.
+  \]
+
+  <p><strong>(c) 分散.</strong> 定数は分散に効かず、独立なので分散は足し合わせ (係数は2乗して掛かる)。</p>
+  \[
+  \mathrm{Var}(X')=(-2)^2\mathrm{Var}(X_1)+3^2\mathrm{Var}(X_2)=4\cdot1+9\cdot1=13.
+  \]
+
+  <p><strong>(d) 特性関数.</strong> 独立和は積、定数倍 \(aX\) は \(\phi_X(as)\)。</p>
+  \[
+  \phi_{X'}(s)=e^{is\cdot1}\,\phi_X(-2s)\,\phi_X(3s).
+  \]
+  <p>ここで \(\phi_X(s)=e^{i\mu s-s^2/2}\) を代入。</p>
+  \[
+  \begin{aligned}
+  \phi_X(-2s)&=e^{-2i\mu s-2s^2},\qquad
+  \phi_X(3s)=e^{3i\mu s-9s^2/2},\\
+  \phi_{X'}(s)&=e^{is}\cdot e^{-2i\mu s-2s^2}\cdot e^{3i\mu s-9s^2/2}
+  =\exp\!\Big(i(1+\mu)s-\tfrac{13}{2}s^2\Big).
+  \end{aligned}
+  \]
+  <p>指数の形が \(N(1+\mu,\,13)\) の特性関数と一致し、平均 \(1+\mu\)・分散 \(13\) と整合する。</p>
+
+  <div class="caution">
+  <strong>符号に注意</strong>: \(-2X_1\) の特性関数は \(\phi_X(-2s)\)。\(a\) が負でも \(\phi_X(as)\) にそのまま入れる。分散では \((-2)^2=4\) と正になる。
+  </div>
+  </details>
+</section>
+
+<!-- ============ D-4 ベルヌーイ ============ -->
+<section>
+  <h2>D-4 ベルヌーイ (2024 大問2型)</h2>
+
+  <div class="prob">
+  確率関数 \(\displaystyle g(y;\theta)=\theta^{y}(1-\theta)^{1-y}\quad(y\in\{0,1\},\ 0<\theta<1)\) について、
+  ① 平均 ② 分散 ③ 特性関数 ④ Fisher情報量 ⑤ 最尤推定量 を求めよ。
+  </div>
+
+  <details class="answer">
+  <summary>解答</summary>
+
+  <p><strong>① 平均.</strong> \(y=1\) の確率が \(\theta\)、\(y=0\) が \(1-\theta\)。</p>
+  \[
+  E[Y]=0\cdot(1-\theta)+1\cdot\theta=\theta.
+  \]
+
+  <p><strong>② 分散.</strong> \(Y\in\{0,1\}\) では \(Y^2=Y\) なので \(E[Y^2]=\theta\)。</p>
+  \[
+  \mathrm{Var}(Y)=E[Y^2]-(E[Y])^2=\theta-\theta^2=\theta(1-\theta).
+  \]
+
+  <p><strong>③ 特性関数.</strong> 2値なので和は2項だけ。</p>
+  \[
+  \phi(s)=E[e^{isY}]=(1-\theta)e^{i\cdot0}+\theta e^{i\cdot1\cdot s}=(1-\theta)+\theta e^{is}.
+  \]
+
+  <p><strong>④ Fisher情報量.</strong> \(\log g=y\log\theta+(1-y)\log(1-\theta)\)。</p>
+  \[
+  \frac{\partial}{\partial\theta}\log g=\frac{y}{\theta}-\frac{1-y}{1-\theta},\qquad
+  \frac{\partial^2}{\partial\theta^2}\log g=-\frac{y}{\theta^2}-\frac{1-y}{(1-\theta)^2}.
+  \]
+  \[
+  \begin{aligned}
+  I(\theta)&=E\!\left[-\frac{\partial^2}{\partial\theta^2}\log g\right]
+  =\frac{E[Y]}{\theta^2}+\frac{E[1-Y]}{(1-\theta)^2}\\
+  &=\frac{\theta}{\theta^2}+\frac{1-\theta}{(1-\theta)^2}
+  =\frac1\theta+\frac1{1-\theta}=\frac{1}{\theta(1-\theta)}.
+  \end{aligned}
+  \]
+
+  <p><strong>⑤ 最尤推定量.</strong> \(S=\sum_i Y_i\) とおくと \(\ell(\theta)=S\log\theta+(n-S)\log(1-\theta)\)。</p>
+  \[
+  \ell'(\theta)=\frac{S}{\theta}-\frac{n-S}{1-\theta}=0
+  \;\Longrightarrow\; S(1-\theta)=(n-S)\theta
+  \;\Longrightarrow\; S=n\theta,
+  \]
+  \[
+  \hat{\theta}=\frac{S}{n}=\bar{Y}.
+  \]
+  </details>
+</section>
+
+<!-- ============ D-5 幾何 ============ -->
+<section>
+  <h2>D-5 幾何分布 (2025 大問1型)</h2>
+
+  <div class="prob">
+  確率関数 \(\displaystyle f(x;\lambda)=\alpha\,\lambda(1-\lambda)^{x}\quad(x=0,1,2,\dots,\ 0<\lambda\le1)\) について、
+  ① 規格化定数 \(\alpha\) ② 特性関数 \(\phi(s)\) ③ 平均を \(\phi\) の微分で求めよ ④ 平均を定義通りにも求めよ ⑤ Fisher情報量 ⑥ 最尤推定量 を求めよ。
+  </div>
+
+  <details class="answer">
+  <summary>解答</summary>
+
+  <p><strong>① 規格化.</strong> 公比 \(1-\lambda\) の等比級数。</p>
+  \[
+  \sum_{x=0}^{\infty}\alpha\lambda(1-\lambda)^x=\alpha\lambda\cdot\frac{1}{1-(1-\lambda)}
+  =\alpha\lambda\cdot\frac1\lambda=\alpha=1.
+  \]
+  <p>もともと総和が1なので \(\alpha=1\)、すなわち \(f(x;\lambda)=\lambda(1-\lambda)^x\)。</p>
+
+  <p><strong>② 特性関数.</strong> \(r=(1-\lambda)e^{is}\) の等比級数。</p>
+  \[
+  \phi(s)=\sum_{x=0}^{\infty}\lambda(1-\lambda)^x e^{isx}
+  =\lambda\sum_{x=0}^{\infty}\big((1-\lambda)e^{is}\big)^x
+  =\frac{\lambda}{1-(1-\lambda)e^{is}}.
+  \]
+
+  <p><strong>③ 平均 (\(\phi\) の微分).</strong> \(E[X]=\phi'(0)/i\)。分母を \(D(s)=1-(1-\lambda)e^{is}\) とおくと</p>
+  \[
+  \phi'(s)=\lambda\cdot\frac{-D'(s)}{D(s)^2},\qquad D'(s)=-(1-\lambda)i e^{is},
+  \]
+  \[
+  \phi'(s)=\frac{\lambda(1-\lambda)i e^{is}}{\big(1-(1-\lambda)e^{is}\big)^2}.
+  \]
+  <p>\(s=0\) で分母は \((1-(1-\lambda))^2=\lambda^2\) なので</p>
+  \[
+  \phi'(0)=\frac{\lambda(1-\lambda)i}{\lambda^2}=\frac{(1-\lambda)i}{\lambda},\qquad
+  E[X]=\frac{\phi'(0)}{i}=\frac{1-\lambda}{\lambda}.
+  \]
+
+  <p><strong>④ 平均 (定義通り).</strong> \(\sum_x x\,r^x=r/(1-r)^2\) で \(r=1-\lambda\)。</p>
+  \[
+  E[X]=\sum_{x=0}^{\infty}x\,\lambda(1-\lambda)^x
+  =\lambda\cdot\frac{1-\lambda}{\big(1-(1-\lambda)\big)^2}
+  =\lambda\cdot\frac{1-\lambda}{\lambda^2}=\frac{1-\lambda}{\lambda}.
+  \]
+  <p>③と一致する。</p>
+
+  <p><strong>⑤ Fisher情報量.</strong> \(\log f=\log\lambda+x\log(1-\lambda)\)。</p>
+  \[
+  \frac{\partial}{\partial\lambda}\log f=\frac1\lambda-\frac{x}{1-\lambda},\qquad
+  \frac{\partial^2}{\partial\lambda^2}\log f=-\frac{1}{\lambda^2}-\frac{x}{(1-\lambda)^2}.
+  \]
+  \[
+  \begin{aligned}
+  I(\lambda)&=\frac{1}{\lambda^2}+\frac{E[X]}{(1-\lambda)^2}
+  =\frac{1}{\lambda^2}+\frac{(1-\lambda)/\lambda}{(1-\lambda)^2}\\
+  &=\frac{1}{\lambda^2}+\frac{1}{\lambda(1-\lambda)}
+  =\frac{(1-\lambda)+\lambda}{\lambda^2(1-\lambda)}
+  =\frac{1}{\lambda^2(1-\lambda)}.
+  \end{aligned}
+  \]
+
+  <p><strong>⑥ 最尤推定量.</strong> \(\ell(\lambda)=n\log\lambda+\big(\textstyle\sum_i X_i\big)\log(1-\lambda)\)。</p>
+  \[
+  \ell'(\lambda)=\frac{n}{\lambda}-\frac{\sum_i X_i}{1-\lambda}=0
+  \;\Longrightarrow\; n(1-\lambda)=\lambda\sum_i X_i
+  \;\Longrightarrow\; n=\lambda\Big(n+\textstyle\sum_i X_i\Big),
+  \]
+  \[
+  \hat{\lambda}=\frac{n}{n+\sum_i X_i}=\frac{1}{1+\bar{X}}.
+  \]
+  </details>
+</section>
+
+<!-- ============ D-6 指数 ============ -->
+<section>
+  <h2>D-6 指数分布 (2025 大問2型)</h2>
+
+  <div class="prob">
+  密度 \(\displaystyle g(y;\theta)=\beta\,e^{-y/\theta}\quad(y>0,\ \theta>0)\) について、
+  ① 規格化定数 \(\beta\) ② 平均 ③ 分散 ④ 特性関数 ⑤ Fisher情報量 ⑥ 最尤推定量 を求めよ。
+  </div>
+
+  <details class="answer">
+  <summary>解答</summary>
+
+  <p>このパラメータ化では \(\theta\) が平均そのもの。ガンマ積分は \(a=1/\theta\) で使う。</p>
+
+  <p><strong>① 規格化.</strong></p>
+  \[
+  \int_0^\infty \beta e^{-y/\theta}dy=\beta\theta=1
+  \quad\Longrightarrow\quad \beta=\frac1\theta.
+  \]
+
+  <p><strong>② 平均.</strong> \(\int_0^\infty y\,e^{-y/\theta}dy=\theta^2\)。</p>
+  \[
+  E[Y]=\frac1\theta\int_0^\infty y\,e^{-y/\theta}dy=\frac1\theta\cdot\theta^2=\theta.
+  \]
+
+  <p><strong>③ 分散.</strong> \(\int_0^\infty y^2 e^{-y/\theta}dy=2\theta^3\)。</p>
+  \[
+  E[Y^2]=\frac1\theta\cdot2\theta^3=2\theta^2,\qquad
+  \mathrm{Var}(Y)=2\theta^2-\theta^2=\theta^2.
+  \]
+
+  <p><strong>④ 特性関数.</strong> 指数をまとめて \(a=\dfrac1\theta-is\)。</p>
+  \[
+  \phi(s)=\frac1\theta\int_0^\infty e^{-y(1/\theta-is)}dy
+  =\frac1\theta\cdot\frac{1}{\,1/\theta-is\,}=\frac{1}{1-i\theta s}.
+  \]
+
+  <p><strong>⑤ Fisher情報量.</strong> \(\log g=-\log\theta-y/\theta\)。</p>
+  \[
+  \frac{\partial}{\partial\theta}\log g=-\frac1\theta+\frac{y}{\theta^2},\qquad
+  \frac{\partial^2}{\partial\theta^2}\log g=\frac{1}{\theta^2}-\frac{2y}{\theta^3}.
+  \]
+  \[
+  I(\theta)=E\!\left[-\frac{\partial^2}{\partial\theta^2}\log g\right]
+  =-\frac{1}{\theta^2}+\frac{2E[Y]}{\theta^3}
+  =-\frac{1}{\theta^2}+\frac{2\theta}{\theta^3}=\frac{1}{\theta^2}.
+  \]
+
+  <p><strong>⑥ 最尤推定量.</strong> \(\ell(\theta)=-n\log\theta-\dfrac{1}{\theta}\sum_i Y_i\)。</p>
+  \[
+  \ell'(\theta)=-\frac{n}{\theta}+\frac{\sum_i Y_i}{\theta^2}=0
+  \quad\Longrightarrow\quad
+  \hat{\theta}=\frac{1}{n}\sum_i Y_i=\bar{Y}.
+  \]
+  </details>
+</section>
+
+<!-- ============ D-7 新作 一様 ============ -->
+<section>
+  <h2>D-7 連続一様分布 \(U(0,a)\) (新作・基礎確認)</h2>
+
+  <div class="prob">
+  密度 \(f(x)=c\ (0\lt x\lt a)\)、それ以外は0 とする (\(a\gt 0\))。① 規格化定数 \(c\) ② 平均 ③ 分散 ④ 特性関数 を求めよ。
+  </div>
+
+  <details class="answer">
+  <summary>解答</summary>
+
+  <p><strong>① 規格化.</strong> 定数密度を区間で積分。</p>
+  \[
+  \int_0^a c\,dx=ca=1\quad\Longrightarrow\quad c=\frac1a.
+  \]
+
+  <p><strong>② 平均.</strong></p>
+  \[
+  E[X]=\frac1a\int_0^a x\,dx=\frac1a\cdot\frac{a^2}{2}=\frac{a}{2}.
+  \]
+
+  <p><strong>③ 分散.</strong></p>
+  \[
+  E[X^2]=\frac1a\int_0^a x^2 dx=\frac1a\cdot\frac{a^3}{3}=\frac{a^2}{3},
+  \]
+  \[
+  \mathrm{Var}(X)=\frac{a^2}{3}-\left(\frac{a}{2}\right)^2=\frac{a^2}{3}-\frac{a^2}{4}=\frac{a^2}{12}.
+  \]
+
+  <p><strong>④ 特性関数.</strong></p>
+  \[
+  \phi(s)=\frac1a\int_0^a e^{isx}dx=\frac1a\left[\frac{e^{isx}}{is}\right]_0^a
+  =\frac{e^{ias}-1}{ias}.
+  \]
+  <p>(一般の \(U(a,b)\) なら \(\phi(s)=\dfrac{e^{ibs}-e^{ias}}{is(b-a)}\)。ここは \(a\to0,\ b\to a\)。)</p>
+  </details>
+</section>
+
+<!-- ============ まとめ表 ============ -->
+<section>
+  <h2>まとめ: 6分布の答え一覧 (自己採点用)</h2>
+
+  <div class="caution">
+  <strong>先に自力で解いてから</strong>見ること。値だけ暗記しても本番の誘導には乗れない。<strong>手順が体に入っているか</strong>を確認する表。
+  </div>
+
+  <table>
+  <tr><th>分布</th><th>規格化</th><th>平均</th><th>分散</th><th>\(\phi(s)\)</th><th>\(I(\theta)\)</th><th>MLE</th></tr>
+  <tr>
+    <td>Poisson</td><td>\(e^{-\lambda}\)</td><td>\(\lambda\)</td><td>\(\lambda\)</td>
+    <td>\(e^{\lambda(e^{is}-1)}\)</td><td>\(1/\lambda\)</td><td>\(\bar{X}\)</td>
+  </tr>
+  <tr>
+    <td>ガンマ型 \(\beta y e^{-\theta y}\)</td><td>\(\theta^2\)</td><td>\(2/\theta\)</td><td>\(2/\theta^2\)</td>
+    <td>\(1/(1-is/\theta)^2\)</td><td>\(2/\theta^2\)</td><td>\(2/\bar{Y}\)</td>
+  </tr>
+  <tr>
+    <td>正規 \(N(\mu,1)\)</td><td>—</td><td>\(\mu\)</td><td>\(1\)</td>
+    <td>\(e^{i\mu s-s^2/2}\)</td><td>\(1\)</td><td>\(\bar{X}\)</td>
+  </tr>
+  <tr>
+    <td>ベルヌーイ</td><td>—</td><td>\(\theta\)</td><td>\(\theta(1-\theta)\)</td>
+    <td>\((1-\theta)+\theta e^{is}\)</td><td>\(\dfrac{1}{\theta(1-\theta)}\)</td><td>\(\bar{Y}\)</td>
+  </tr>
+  <tr>
+    <td>幾何 \(\lambda(1-\lambda)^x\)</td><td>\(1\)</td><td>\(\dfrac{1-\lambda}{\lambda}\)</td><td>\(\dfrac{1-\lambda}{\lambda^2}\)</td>
+    <td>\(\dfrac{\lambda}{1-(1-\lambda)e^{is}}\)</td><td>\(\dfrac{1}{\lambda^2(1-\lambda)}\)</td><td>\(\dfrac{1}{1+\bar{X}}\)</td>
+  </tr>
+  <tr>
+    <td>指数 \(\beta e^{-y/\theta}\)</td><td>\(1/\theta\)</td><td>\(\theta\)</td><td>\(\theta^2\)</td>
+    <td>\(\dfrac{1}{1-i\theta s}\)</td><td>\(1/\theta^2\)</td><td>\(\bar{Y}\)</td>
+  </tr>
+  <tr>
+    <td>一様 \(U(0,a)\)</td><td>\(1/a\)</td><td>\(a/2\)</td><td>\(a^2/12\)</td>
+    <td>\(\dfrac{e^{ias}-1}{ias}\)</td><td>—</td><td>—</td>
+  </tr>
+  </table>
+
+  <div class="key-point">
+  <strong>MLE の落ちどころは2種類だけ</strong>: 平均型 (\(\hat\theta=\bar{X}\) や \(2/\bar{Y}\)) か、逆数型 (\(1/(1+\bar{X})\))。\(\ell'(\theta)=0\) を解くと必ずどちらかになる。分からなくなったら「\(\bar{X}\) が絡む形」を予想して整理する。
+  </div>
+
+  <div class="bridge">
+  ここで作った \(I(\theta)\) と MLE が、大問3の「漸近正規性 → 信頼区間 → Z検定」でそのまま道具になる。誤差分散は \(1/(nI(\hat\theta))\)、検定統計量は \(Z=\sqrt{nI(\theta_0)}\,(\hat\theta-\theta_0)\)。次は応用題材でその運用を練習する。
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>クラス1：抵抗回路・回路素子・キルヒホッフの法則</title>
+<script>
+MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  body { font-family: "游明朝","Yu Mincho",serif; font-size: 11pt; line-height: 1.75;
+         max-width: 760px; margin: 2em auto; padding: 0 1em; color: #000; }
+  h1, h2, h3, h4 { font-family: "游ゴシック","Yu Gothic",sans-serif; }
+  h1 { font-size: 15pt; }
+  h2 { font-size: 13pt; margin-top: 1.5em; border-left: 4px solid #888; padding-left: 0.6em; }
+  h3 { font-size: 12pt; margin-top: 1.2em; }
+  h4 { font-size: 11pt; margin: 0.8em 0 0.2em; color: #333; }
+  .q { margin: 1em 0; }
+  .sol { background: #fafafa; padding: 0.8em 1em; border-left: 3px solid #bbb; margin: 0.6em 0; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 1.5em 0; }
+  ul { padding-left: 1.5em; }
+  figure { text-align: center; margin: 1em auto; }
+  figcaption { font-size: 10pt; margin-top: 0.4em; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>クラス1：抵抗回路・回路素子・キルヒホッフの法則</h1>
+
+<h2>基本問題</h2>
+
+<div class="q">
+<strong>B1.</strong> $R_1 = 4\,\Omega$、$R_2 = 12\,\Omega$、$R_3 = 7\,\Omega$。$R_1$ と $R_2$ を並列、それに $R_3$ を直列接続。端子に $E = 20\,\mathrm{V}$ を加える。合成抵抗 $R_\mathrm{tot}$、全電流 $I$、$R_1$ と $R_2$ の電流を求めよ。
+</div>
+
+<div class="q">
+<strong>B2.</strong> 図1-2 のブリッジ回路で $R_1 = 10$、$R_2 = 20$、$R_3 = 15\,\Omega$ のとき、検流計 G に電流が流れないための $R_4$ を求めよ。
+
+<figure>
+<svg viewBox="0 0 360 220" width="360" height="220" xmlns="http://www.w3.org/2000/svg" stroke="black" fill="none" stroke-width="1.4" font-family="serif" font-size="12">
+  <circle cx="180" cy="30" r="2" fill="black"/><circle cx="180" cy="190" r="2" fill="black"/>
+  <circle cx="80" cy="110" r="2" fill="black"/><circle cx="280" cy="110" r="2" fill="black"/>
+  <path d="M180,30 L150,60"/><path d="M150,60 l-7,2 l4,12 l-12,4 l4,12 l-12,4 l4,12 l-7,2"/>
+  <path d="M112,108 L80,110"/><text x="125" y="55">R₁</text>
+  <path d="M180,30 L210,60"/><path d="M210,60 l7,2 l-4,12 l12,4 l-4,12 l12,4 l-4,12 l7,2"/>
+  <path d="M248,108 L280,110"/><text x="235" y="55">R₂</text>
+  <path d="M80,110 L110,140"/><path d="M110,140 l-2,7 l12,4 l-4,12 l12,4 l-4,12 l12,4 l-2,7"/>
+  <path d="M148,178 L180,190"/><text x="105" y="170">R₃</text>
+  <path d="M280,110 L250,140"/><path d="M250,140 l2,7 l-12,4 l4,12 l-12,4 l4,12 l-12,4 l2,7"/>
+  <path d="M212,178 L180,190"/><text x="245" y="170">R₄</text>
+  <line x1="80" y1="110" x2="160" y2="110"/><circle cx="180" cy="110" r="14"/>
+  <text x="180" y="115" text-anchor="middle">G</text><line x1="200" y1="110" x2="280" y2="110"/>
+  <line x1="180" y1="190" x2="180" y2="210"/><line x1="170" y1="210" x2="190" y2="210"/>
+  <line x1="180" y1="30" x2="180" y2="10"/><text x="165" y="15">E</text>
+</svg>
+<figcaption>図1-2 ホイートストン・ブリッジ</figcaption>
+</figure>
+</div>
+
+<div class="q">
+<strong>B3.</strong> 内部抵抗 $r_0 = 2\,\Omega$、起電力 $E = 12\,\mathrm{V}$ の電池に負荷 $R_L$ を接続。$P_L$ が最大となる $R_L$ と、そのときの $P_L$ を求めよ。
+</div>
+
+<div class="q">
+<strong>B4.</strong> 図1-4 で $E_1 = E_2 = 8\,\mathrm{V}$、$R_1 = 1\,\Omega$、$R_2 = 2\,\Omega$、$R_3 = 2\,\Omega$。$I_1, I_2, I_3$ を求めよ。
+
+<figure>
+<svg viewBox="0 0 420 200" width="420" height="200" xmlns="http://www.w3.org/2000/svg" stroke="black" fill="none" stroke-width="1.4" font-family="serif" font-size="12">
+  <line x1="40" y1="80" x2="40" y2="120"/><line x1="50" y1="90" x2="50" y2="110"/>
+  <text x="20" y="105">E₁</text>
+  <path d="M40,80 L40,30 L120,30"/>
+  <path d="M120,30 l5,-6 l10,12 l10,-12 l10,12 l10,-12 l5,6"/>
+  <text x="145" y="18" text-anchor="middle">R₁</text>
+  <path d="M170,30 L210,30"/>
+  <path d="M210,30 L210,60 l-6,5 l12,10 l-12,10 l12,10 l-6,5 L210,140"/>
+  <text x="185" y="100">R₃</text>
+  <path d="M210,140 L210,170 L40,170 L40,120"/>
+  <path d="M210,30 L260,30"/>
+  <path d="M260,30 l5,-6 l10,12 l10,-12 l10,12 l10,-12 l5,6"/>
+  <text x="285" y="18" text-anchor="middle">R₂</text>
+  <path d="M310,30 L380,30 L380,80"/>
+  <line x1="370" y1="80" x2="390" y2="80"/><line x1="375" y1="90" x2="385" y2="90"/>
+  <text x="395" y="100">E₂</text>
+  <path d="M380,90 L380,170 L210,170"/>
+  <text x="75" y="22">I₁→</text><text x="320" y="22">←I₂</text><text x="220" y="100">↓I₃</text>
+</svg>
+<figcaption>図1-4 二電源回路</figcaption>
+</figure>
+</div>
+
+<div class="q">
+<strong>B5.</strong> $R_1 = 3$、$R_2 = 6$、$R_3 = 11\,\Omega$ 直列。$E = 20\,\mathrm{V}$ のとき、$R_2$ の両端電圧を分圧式で求めよ。
+</div>
+
+<hr>
+
+<h2>応用問題</h2>
+
+<div class="q">
+<strong>A1.</strong> 内部抵抗 $r_0 = 4\,\Omega$、$E = 12\,\mathrm{V}$ の電源に、非線形負荷 $v_L = i^2$（$i\,[\mathrm{A}]$, $v_L\,[\mathrm{V}]$）を接続。電流 $i$ を求めよ。
+</div>
+
+<div class="q">
+<strong>A2.</strong> 図1-5 で A-B から見たテブナン等価 $V_\mathrm{th}$、$R_\mathrm{th}$ を求め、$R_L = 3\,\Omega$ を接続したときの $R_L$ の電流を求めよ。$E = 24\,\mathrm{V}$、$R_1 = 4$、$R_2 = 12$、$R_3 = 6\,\Omega$。
+
+<figure>
+<svg viewBox="0 0 420 200" width="420" height="200" xmlns="http://www.w3.org/2000/svg" stroke="black" fill="none" stroke-width="1.4" font-family="serif" font-size="12">
+  <line x1="40" y1="80" x2="40" y2="120"/><line x1="50" y1="90" x2="50" y2="110"/>
+  <text x="20" y="105">E</text>
+  <path d="M40,80 L40,30 L100,30"/>
+  <path d="M100,30 l5,-6 l10,12 l10,-12 l10,12 l10,-12 l5,6"/>
+  <text x="125" y="18" text-anchor="middle">R₁</text>
+  <path d="M150,30 L220,30"/><circle cx="220" cy="30" r="2" fill="black"/>
+  <path d="M220,30 L220,60 l-6,5 l12,10 l-12,10 l12,10 l-6,5 L220,140 L40,140 L40,120"/>
+  <text x="195" y="105">R₂</text>
+  <path d="M220,30 L260,30 l5,-6 l10,12 l10,-12 l10,12 l10,-12 l5,6 L320,30"/>
+  <text x="285" y="18" text-anchor="middle">R₃</text>
+  <circle cx="320" cy="30" r="3" fill="black"/><text x="328" y="35">A</text>
+  <circle cx="320" cy="140" r="3" fill="black"/><text x="328" y="145">B</text>
+  <path d="M220,140 L320,140"/>
+</svg>
+<figcaption>図1-5 テブナン等価</figcaption>
+</figure>
+</div>
+
+<hr>
+
+<h2>解答（基本）</h2>
+
+<h3>B1：直並列合成 + 分流</h3>
+<div class="sol">
+<h4>方針</h4>
+並列部の合成 → 直列を足す → 全電流 → 並列両端の電圧 → 各抵抗の電流。「全体を縮約してから内部に戻る」順序。
+
+<h4>立式</h4>
+並列合成（2素子は積／和）：$\,R_{12} = \dfrac{R_1 R_2}{R_1 + R_2}$。
+合成：$R_\mathrm{tot} = R_{12} + R_3$。全電流：$I = E/R_\mathrm{tot}$。並列両端：$V_p = I \cdot R_{12}$。各電流：$I_1 = V_p/R_1$、$I_2 = V_p/R_2$。
+
+<h4>計算</h4>
+$R_{12} = \dfrac{4 \times 12}{4 + 12} = \dfrac{48}{16} = 3\,\Omega$<br>
+$R_\mathrm{tot} = 3 + 7 = 10\,\Omega$<br>
+$I = 20/10 = 2\,\mathrm{A}$<br>
+$V_p = 2 \times 3 = 6\,\mathrm{V}$<br>
+$I_1 = 6/4 = 1.5\,\mathrm{A}$、$I_2 = 6/12 = 0.5\,\mathrm{A}$<br>
+検算：$I_1 + I_2 = 2\,\mathrm{A} = I$ ✓（KCL）
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>並列両端は<strong>同じ電圧</strong>。$V_p$ を出してから各電流を計算するのが王道。</li>
+<li>分流則 $I_k = (G_k/G_p) I$ を直接使う手もあるが、初めは「電圧経由」のほうが間違えにくい。</li>
+<li>$R_1 < R_2$ なら $I_1 > I_2$ になる（電流は抵抗の<strong>小さい側</strong>に多く流れる）→ 答えの大小チェックに使う。</li>
+</ul>
+</div>
+
+<h3>B2：ブリッジ平衡</h3>
+<div class="sol">
+<h4>方針</h4>
+平衡 = G に電流が流れない = G の両端の電位が等しい。$R_1$–$R_3$ の枝と $R_2$–$R_4$ の枝の分圧比が一致する条件。
+
+<h4>立式</h4>
+左枝（$R_1, R_3$）と右枝（$R_2, R_4$）で同じ電源電圧を分圧。
+中点電位が等しい：$\dfrac{R_3}{R_1 + R_3} = \dfrac{R_4}{R_2 + R_4}$。
+変形すると $\boxed{R_1 R_4 = R_2 R_3}$。
+
+<h4>計算</h4>
+$R_4 = \dfrac{R_2 R_3}{R_1} = \dfrac{20 \times 15}{10} = 30\,\Omega$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>「対角の積どうしが等しい」と覚える。位置を間違えやすい。</li>
+<li>平衡条件は<strong>電源電圧によらない</strong>。比だけの関係。</li>
+<li>AC ブリッジでも形は同じ（$\boldsymbol{Z}_1 \boldsymbol{Z}_4 = \boldsymbol{Z}_2 \boldsymbol{Z}_3$）→ クラス5 A3 と繋がる。</li>
+</ul>
+</div>
+
+<h3>B3：最大電力供給</h3>
+<div class="sol">
+<h4>方針</h4>
+$P_L(R_L)$ を $R_L$ の関数として書いて極値を取る。結果は $R_L = r_0$ の有名定理。
+
+<h4>立式</h4>
+$I = \dfrac{E}{r_0 + R_L}$、$P_L = I^2 R_L = \dfrac{E^2 R_L}{(r_0 + R_L)^2}$。
+
+<h4>計算（極値）</h4>
+$\dfrac{dP_L}{dR_L} = 0$ より $(r_0 + R_L)^2 - R_L \cdot 2(r_0 + R_L) = 0$ → $r_0 + R_L = 2 R_L$ → $R_L = r_0 = 2\,\Omega$。
+そのとき $I = E/(2 r_0) = 12/4 = 3\,\mathrm{A}$、$P_{L,\max} = 3^2 \cdot 2 = 18\,\mathrm{W}$。
+または公式 $P_{L,\max} = E^2/(4 r_0) = 144/8 = 18\,\mathrm{W}$。
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$R_L \to 0$（短絡）も $R_L \to \infty$（開放）も電力は 0。最大はその中間にある（直感）。</li>
+<li>$R_L = r_0$ のとき<strong>電源の半分のエネルギーが内部抵抗で消費される</strong>（効率は 50% しかない）。「最大電力 = 高効率」ではない。</li>
+<li>AC 版は共役整合 $\boldsymbol{Z}_L = \overline{\boldsymbol{Z}_s}$（クラス4 A3 と繋がる）。</li>
+</ul>
+</div>
+
+<h3>B4：二電源回路（KVL/KCL）</h3>
+<div class="sol">
+<h4>方針</h4>
+枝電流法：3 つの枝に $I_1, I_2, I_3$ を仮定 → 中央ノードで KCL → 左右ループで KVL → 連立で解く。
+
+<h4>立式</h4>
+KCL（中央上ノード、$I_1, I_2$ 流入、$I_3$ 流出）：
+$$I_1 + I_2 = I_3 \quad\text{...(1)}$$
+左ループ（時計回り、$E_1 \to R_1 \to R_3$）：
+$$E_1 = R_1 I_1 + R_3 I_3 \Rightarrow 8 = 1\cdot I_1 + 2\cdot I_3 \quad\text{...(2)}$$
+右ループ（反時計回り、$E_2 \to R_2 \to R_3$）：
+$$E_2 = R_2 I_2 + R_3 I_3 \Rightarrow 8 = 2\cdot I_2 + 2\cdot I_3 \quad\text{...(3)}$$
+
+<h4>計算</h4>
+(2) から $I_1 = 8 - 2 I_3$。(3) から $I_2 = (8 - 2 I_3)/2 = 4 - I_3$。
+(1) に代入：$(8 - 2 I_3) + (4 - I_3) = I_3$ → $12 - 3 I_3 = I_3$ → $I_3 = 3\,\mathrm{A}$。
+$\therefore I_1 = 8 - 6 = 2\,\mathrm{A}$、$I_2 = 4 - 3 = 1\,\mathrm{A}$。
+検算：$2 + 1 = 3 = I_3$ ✓
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>KVL の符号：電源の $+$ から $-$ に向かう方向は降下、抵抗を電流と同じ向きに横切るのも降下。</li>
+<li>仮定した向きが実際と逆なら、解は<strong>負</strong>になるだけ。電流値の符号で判断。</li>
+<li>もしループ電流法を使うと、KCL は自動的に満たされる（変数が減る）。慣れたらこちらが早い。</li>
+</ul>
+</div>
+
+<h3>B5：分圧</h3>
+<div class="sol">
+<h4>方針</h4>
+直列回路の分圧式：着目する抵抗にかかる電圧 = 全電圧 × （その抵抗 ÷ 直列合成）。
+
+<h4>計算</h4>
+$V_{R_2} = E \cdot \dfrac{R_2}{R_1 + R_2 + R_3} = 20 \cdot \dfrac{6}{3 + 6 + 11} = 20 \cdot \dfrac{6}{20} = 6\,\mathrm{V}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>直列なので各抵抗に同じ電流が流れる：$I = E/R_\mathrm{tot}$、$V_k = R_k I = R_k E/R_\mathrm{tot}$。</li>
+<li>分母には<strong>全直列抵抗</strong>を入れる。$R_2$ だけ忘れて分母にしないなどミスに注意。</li>
+</ul>
+</div>
+
+<h2>解答（応用）</h2>
+
+<h3>A1：非線形負荷</h3>
+<div class="sol">
+<h4>方針</h4>
+線形回路と非線形素子が混じる。電源側は「直線 $v = E - r_0 i$」、負荷側は「曲線 $v_L = i^2$」。
+両端の電圧が共通なので、両者の交点（$v = v_L$）が動作点。
+
+<h4>立式</h4>
+$v = E - r_0 i = 12 - 4 i$ … 電源直線（傾き $-r_0 = -4$、切片 $E = 12$）<br>
+$v_L = i^2$ … 負荷曲線<br>
+動作点：$12 - 4i = i^2$
+
+<h4>計算</h4>
+$i^2 + 4i - 12 = 0$<br>
+$(i + 6)(i - 2) = 0$<br>
+$\therefore i = 2\,\mathrm{A}$（$i = -6$ は物理的に却下）<br>
+そのとき $v = 12 - 8 = 4\,\mathrm{V}$、$v_L = 2^2 = 4\,\mathrm{V}$ ✓
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>非線形素子の特性 $v = f(i)$（または $i = g(v)$）と、電源の直線 $v = E - r_0 i$ の<strong>連立を解く</strong>のが核心。</li>
+<li>解析的に解けないときは図解（負荷直線法）。直線と曲線をグラフに描いて交点を読む。</li>
+<li>2 次方程式の解が複数あったら、物理的にあり得るほう（電流の向き・大きさ）だけを採用。</li>
+</ul>
+</div>
+
+<h3>A2：テブナン等価</h3>
+<div class="sol">
+<h4>方針</h4>
+テブナン等価は2段階：
+(1) <strong>A-B を開放</strong>して開放電圧 $V_\mathrm{th}$ を測る（負荷を外した出力電圧）<br>
+(2) <strong>電源を短絡</strong>して A-B から見た合成抵抗 $R_\mathrm{th}$ を測る<br>
+あとは $I_L = V_\mathrm{th}/(R_\mathrm{th} + R_L)$。
+
+<h4>$V_\mathrm{th}$ の計算（A-B 開放）</h4>
+A-B を開放すると $R_3$ には電流が流れない → $V_A = V_X$（$R_2$ の上端）。
+$R_1$ と $R_2$ の直列分圧：
+$$V_X = E \cdot \dfrac{R_2}{R_1 + R_2} = 24 \cdot \dfrac{12}{4 + 12} = 24 \cdot \dfrac{12}{16} = 18\,\mathrm{V}$$
+$\therefore V_\mathrm{th} = 18\,\mathrm{V}$。
+
+<h4>$R_\mathrm{th}$ の計算（電源を短絡）</h4>
+$E$ を 0 にして A から見ると、$R_3$ の先に $R_1$ と $R_2$ が並列で接続されている。
+$$R_1 \parallel R_2 = \dfrac{4 \cdot 12}{4 + 12} = 3\,\Omega$$
+$$R_\mathrm{th} = R_3 + (R_1 \parallel R_2) = 6 + 3 = 9\,\Omega$$
+
+<h4>負荷電流</h4>
+$$I_L = \dfrac{V_\mathrm{th}}{R_\mathrm{th} + R_L} = \dfrac{18}{9 + 3} = 1.5\,\mathrm{A}$$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li><strong>テブナンの意味</strong>：複雑な網を「電圧源 1 つ + 直列抵抗 1 つ」に縮約。負荷側から見ると同じふるまい。</li>
+<li>電源を「短絡」するのは、<strong>電圧源の影響を取り除いて、純粋に抵抗の構造を見る</strong>ため。電流源があるときは逆に「開放」する。</li>
+<li>$V_\mathrm{th}$ を求めるとき、開放した枝（$R_3$ の先）には電流が流れないので、その抵抗での電圧降下は 0。ここを忘れるとミス。</li>
+<li>負荷を変えるたびに全網を解き直す必要がない（テブナン等価さえ作っておけば即座に $I_L$ が出る）→ これがテブナンの実用価値。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>追加問題（弱点補強）</h2>
+
+<div class="q"><strong>追B6.</strong> フルスケール $50\,\mathrm{mV}$、内部抵抗 $1\,\mathrm{k\Omega}$ の電圧計を、$10\,\mathrm{V}$ までの測定に拡大したい。直列に入れる倍率器の抵抗値を求めよ。</div>
+
+<div class="q"><strong>追B7.</strong> ある LED の $v$-$i$ 特性は、近似的に「$v < 2\,\mathrm{V}$ で電流ゼロ、$v \geq 2\,\mathrm{V}$ で $i$ が急増し $v = 2.2\,\mathrm{V}$ で $i = 20\,\mathrm{mA}$」と直線近似できる。電源 $5\,\mathrm{V}$、直列抵抗 $R$ で LED を駆動して $i = 20\,\mathrm{mA}$ 流したい。$R$ を求めよ。負荷直線の発想で。</div>
+
+<div class="q"><strong>追B8.</strong> $L = 50\,\mathrm{mH}$ に $i(t) = 4\sin(1000 t)\,\mathrm{A}$ が流れる。蓄積エネルギー $W_L(t) = \frac{1}{2}Li^2$ の最大値・最小値・平均値を求めよ。瞬時電力 $p_L(t) = Li\,di/dt$ の最大値も。</div>
+
+<div class="q"><strong>追B9.</strong> 電圧源（$E = 12\,\mathrm{V}$、内部抵抗 $r = 2\,\Omega$）と等価な電流源を求めよ。続いて、両者に外部抵抗 $R = 4\,\Omega$ を接続したとき、$R$ に流れる電流が同じになることを両モデルで確認せよ。</div>
+
+<div class="q"><strong>追B10.</strong> $G_1 = 0.1\,\mathrm{S}$、$G_2 = 0.2\,\mathrm{S}$、$G_3 = 0.3\,\mathrm{S}$ が並列、全電流 $I = 12\,\mathrm{A}$。各枝の電流をコンダクタンス分流則 $i_k = (G_k/\sum G)\,I$ で求めよ。</div>
+
+<h3>追B6：電圧計の倍率器</h3>
+<div class="sol">
+<h4>方針</h4>
+電圧計は $50\,\mathrm{mV}$ までしか測れない → 残りの電圧を倍率器で「分圧」して落とす。電圧計＋倍率器が直列なので、フルスケール時、$10\,\mathrm{V}$ のうち $50\,\mathrm{mV}$ が電圧計に、$9.95\,\mathrm{V}$ が倍率器にかかる。
+
+<h4>立式</h4>
+$I_\text{fs} = V_\text{fs}/R_v = 50\,\mathrm{mV}/1\,\mathrm{k\Omega} = 50\,\mu\mathrm{A}$<br>
+$R_m = (V_\text{測定} - V_\text{fs})/I_\text{fs}$
+
+<h4>計算</h4>
+$R_m = (10 - 0.05)/(50 \times 10^{-6}) = 9.95/5 \times 10^{-5} = 199000\,\Omega = 199\,\mathrm{k\Omega}$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>倍率 $n = V_\text{測定}/V_\text{fs} = 200$ なら $R_m = (n-1)R_v = 199 \times 1\,\mathrm{k} = 199\,\mathrm{k\Omega}$。公式形で覚える。</li>
+<li>同じ発想で電流計には<strong>並列に分流器</strong>を入れる（双対）。</li>
+<li>電圧計の感度が高い（内部抵抗大）ほど測定対象への影響が小さい。</li>
+</ul>
+</div>
+
+<h3>追B7：LED の負荷直線</h3>
+<div class="sol">
+<h4>方針</h4>
+LED の動作点は素子の $v$-$i$ 特性曲線と回路の負荷直線 $i = (E - v)/R$ の交点。$v = 2.2\,\mathrm{V}$、$i = 20\,\mathrm{mA}$ を負荷直線に代入して $R$ を逆算。
+
+<h4>立式</h4>
+$i = (E - v_\text{LED})/R$
+
+<h4>計算</h4>
+$0.02 = (5 - 2.2)/R \Rightarrow R = 2.8/0.02 = 140\,\Omega$
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>非線形素子の解析は<strong>負荷直線法</strong>（グラフ的にも代数的にも使える）。</li>
+<li>LED の電圧降下を無視して $R = E/i$ にしない（$5/0.02 = 250\,\Omega$ で大きすぎ、過小電流）。</li>
+<li>電源電圧と LED 順電圧の差が小さいと、抵抗値の小さな誤差が電流に大きく響く。</li>
+</ul>
+</div>
+
+<h3>追B8：L のエネルギーと瞬時電力</h3>
+<div class="sol">
+<h4>方針</h4>
+$W_L(t) = \frac{1}{2}L i^2(t)$、$p_L(t) = v_L(t)i(t) = L (di/dt) \cdot i$。$i^2$ と $i \cdot di/dt$ の最大値を考える。
+
+<h4>計算</h4>
+$L = 0.05$、$i_\max = 4\,\mathrm{A}$<br>
+$W_{L,\max} = \frac{1}{2}\cdot 0.05 \cdot 16 = 0.4\,\mathrm{J}$<br>
+$W_{L,\min} = 0$（$i = 0$ の瞬間）<br>
+$W_{L,\text{avg}} = \frac{1}{2}L \langle i^2\rangle = \frac{1}{2}\cdot 0.05 \cdot 8 = 0.2\,\mathrm{J}$（$\langle\sin^2\rangle = 1/2$）<br>
+<br>
+$p_L = Li\,di/dt = 0.05 \cdot 4\sin\omega t \cdot 4000\cos\omega t = 800\sin\omega t\cos\omega t = 400\sin 2\omega t$<br>
+$p_{L,\max} = 400\,\mathrm{W}$、平均値は $0$（純リアクタンス）
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>$\frac{1}{2}Li^2$ は<strong>蓄積エネルギー</strong>、$Li\,di/dt$ は<strong>瞬時電力</strong>。混同しない（後者は前者の時間微分）。</li>
+<li>純 L の平均電力は 0 — 蓄えては放出を繰り返すだけ。</li>
+<li>C についても同じ：$W_C = \frac{1}{2}Cv^2$、$p_C = Cv\,dv/dt$。</li>
+</ul>
+</div>
+
+<h3>追B9：電圧源 ⇄ 電流源の等価変換</h3>
+<div class="sol">
+<h4>方針</h4>
+電圧源 $(E, r)$ ⇔ 電流源 $(I_s = E/r, r$ 並列$)$。外部端子から見たテブナン／ノートン等価。
+
+<h4>計算</h4>
+等価電流源：$I_s = 12/2 = 6\,\mathrm{A}$、並列抵抗 $r = 2\,\Omega$<br>
+<br>
+電圧源モデル：$I_R = E/(r + R) = 12/(2 + 4) = 2\,\mathrm{A}$<br>
+電流源モデル：分流 $I_R = I_s \cdot r/(r + R) = 6 \cdot 2/6 = 2\,\mathrm{A}$ ✓
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>変換式：$I_s = E/r$、内部抵抗は同じ $r$（直列 → 並列に置き換え）。</li>
+<li>「電圧源は短絡禁止、電流源は開放禁止」— 内部で無限電流／無限電圧になる。</li>
+<li>テブナン定理は電圧源等価、ノートン定理は電流源等価。互いに変換可能。</li>
+</ul>
+</div>
+
+<h3>追B10：コンダクタンス分流則</h3>
+<div class="sol">
+<h4>方針</h4>
+並列ではコンダクタンスの比で電流が分配される（電圧が共通だから $i_k = G_k v$、$v = I/\sum G$）。
+
+<h4>計算</h4>
+$\sum G = 0.1 + 0.2 + 0.3 = 0.6\,\mathrm{S}$<br>
+$i_1 = (0.1/0.6) \cdot 12 = 2\,\mathrm{A}$<br>
+$i_2 = (0.2/0.6) \cdot 12 = 4\,\mathrm{A}$<br>
+$i_3 = (0.3/0.6) \cdot 12 = 6\,\mathrm{A}$<br>
+検算：$2 + 4 + 6 = 12$ ✓
+
+<h4>なぜ／落とし穴</h4>
+<ul>
+<li>並列なので<strong>$G$ で割る</strong>（コンダクタンスが大きい枝ほど電流が多い）。$R$ で割るのは直列の分圧。</li>
+<li>「2素子の並列分流」では $i_1 = i \cdot R_2/(R_1 + R_2)$ という式が有名だが、これは「相手の抵抗 ÷ 合計抵抗」で、$G$ の比と同じことを言っている。</li>
+<li>多数並列では $G$ の比で表すと公式が綺麗。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>要点</h2>
+<ul>
+  <li>直列：$R_s = \sum R_k$、並列：$1/R_p = \sum 1/R_k$（2素子は積／和）</li>
+  <li>分圧：$v_k = (R_k/R_s) v$、分流：$i_k = (G_k/G_p) i$</li>
+  <li>KVL：閉ループ一周の電圧変化の合計 = 0、KCL：節点の電流和 = 0</li>
+  <li>ブリッジ平衡：$R_1 R_4 = R_2 R_3$（対角の積）</li>
+  <li>最大電力供給：$R_L = r_0$、$P_{L,\max} = E^2/(4 r_0)$</li>
+  <li>テブナン：開放電圧 $V_\mathrm{th}$ ＋ 電源短絡時の合成抵抗 $R_\mathrm{th}$</li>
+  <li>非線形負荷：電源直線と負荷曲線の交点を解く（解析 or 図解）</li>
+</ul>
+
+</body>
+</html>

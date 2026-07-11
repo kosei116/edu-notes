@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session 4: Taylor 展開で CLT が「必然」に見えてくる</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.step {
+  background: #f3e5f5;
+  border-left: 4px solid #8e24aa;
+  padding: 0.6em 1em;
+  margin: 0.6em 0;
+}
+.bigstep {
+  background: #e1f5fe;
+  border-left: 4px solid #0288d1;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-weight: bold;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.problem {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session 4: Taylor 展開で CLT が「必然」に見えてくる</h1>
+
+<div class="banner">
+<strong>このセッションの問い</strong>: なぜサンプルを集めると、もとの分布が何であれ正規分布になるのか?<br>
+答え: 標準化した和の特性関数を Taylor 展開すると <strong>分散の情報だけ残って</strong> 必ず \(\exp(-s^2/2)\) に収束する。それが \(N(0,1)\) の特性関数だから。
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>「道具を揃える → 特性関数を展開 → n 乗で潰す → 極限を取る」の順。これが CLT 証明の骨格。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. Taylor 展開の準備</strong> [前提]<br>
+      <span class="why">\(e^x\), \(\log(1+x)\), \((1+x/n)^n \to e^x\) を確認</span>
+    </li>
+    <li>
+      <strong>2. 特性関数の Taylor 展開 = モーメントが係数</strong> [★★]<br>
+      <span class="why">Session 0 で予告したつながりを使う</span>
+    </li>
+    <li>
+      <strong>3. 標準化された和 \(T_n\) の準備</strong> [★★★]<br>
+      <span class="why">\(Y_{nk} = (X_k - \mu)/(\sigma\sqrt{n})\) で平均0・分散1/n に揃える</span>
+    </li>
+    <li>
+      <strong>4. CLT 証明の5ステップ</strong> [★★★]<br>
+      <span class="why">このセッションの本丸</span>
+    </li>
+    <li>
+      <strong>5. なぜ「必然」なのか</strong> [★★]<br>
+      <span class="why">2次までしか残らない構造を直感で掴む</span>
+    </li>
+    <li>
+      <strong>6. 演習: 過去問 (i)(j) を3年分</strong> [★★★]<br>
+      <span class="why">手順を体に染み込ませる</span>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2>1. Taylor 展開の準備</h2>
+
+  <p>このセッションで使う Taylor 展開を最初に整理:</p>
+
+  <div class="key-point">
+\[
+e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots = \sum_{n=0}^\infty \frac{x^n}{n!}
+\]
+\[
+\log(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots
+\]
+\[
+\lim_{n \to \infty} \left(1 + \frac{x}{n}\right)^n = e^x
+\]
+  </div>
+
+  <p>最後の極限の式が CLT 証明の最終ステップで使われる。<strong>「1 + 小さい量 / n」の n 乗 = 指数関数</strong>、と覚えておく。</p>
+
+  <h3>少し一般化した形</h3>
+
+  <div class="key-point">
+    \(r_n(s) \to 0\) (\(n \to \infty\)) となる関数 \(r_n(s)\) について:
+\[
+\lim_{n \to \infty} \left(1 + \frac{a + r_n(s)}{n}\right)^n = e^a
+\]
+  </div>
+
+  <p>(過去問の「参考」欄でも与えられる) これも本質は同じ。<strong>n に反比例して 0 に近づく余分な項 \(r_n/n\) は、極限では消える</strong>。</p>
+
+  <p class="bridge">→ 次は特性関数の Taylor 展開。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2>2. 特性関数の Taylor 展開 = モーメントが係数</h2>
+
+  <p>Session 0・1 で見た通り、特性関数 \(\phi(s) = E[e^{isX}]\) を \(s = 0\) のまわりで Taylor 展開すると:</p>
+
+  <div class="derivation">
+  指数関数を展開:
+  \[
+  e^{isX} = 1 + (isX) + \frac{(isX)^2}{2!} + \frac{(isX)^3}{3!} + \cdots
+  \]
+  両辺の期待値を取る:
+  \[
+  \phi(s) = 1 + is\,E[X] + \frac{(is)^2}{2!}E[X^2] + \frac{(is)^3}{3!}E[X^3] + \cdots
+  \]
+  </div>
+
+  <p>整理すると:</p>
+
+  <div class="key-point">
+\[
+\phi(s) = 1 + is\,E[X] - \frac{s^2}{2}E[X^2] - i\frac{s^3}{6}E[X^3] + \cdots
+\]
+    係数を見るだけで <strong>各次のモーメント</strong> が分かる。
+  </div>
+
+  <h3>CLT で使う形 (2次まで)</h3>
+
+  <p>3次以降は \(O(s^3)\) としてまとめてしまう:</p>
+
+  <div class="key-point">
+\[
+\phi(s) = 1 + is\,E[X] - \frac{s^2}{2}E[X^2] + O(s^3)
+\]
+  </div>
+
+  <p>もし \(E[X] = 0\) なら 1 次の項は消えて:</p>
+
+  \[
+  \phi(s) = 1 - \frac{s^2}{2}E[X^2] + O(s^3) = 1 - \frac{s^2}{2}\mathrm{Var}(X) + O(s^3)
+  \]
+
+  <p>(\(E[X] = 0\) のとき \(\mathrm{Var}(X) = E[X^2]\)) <strong>平均が 0 なら、2 次の項は分散そのもの</strong>。</p>
+
+  <p class="bridge">→ CLT の主役 \(T_n\) を準備する。「平均 0、分散 1/n」になるように設計する。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2>3. 標準化された和 \(T_n\) の準備</h2>
+
+  <p>独立同分布 \(X_1, \ldots, X_n\) (平均 \(\mu\)、分散 \(\sigma^2\)) を考える。サンプル平均は:</p>
+
+  \[
+  \bar{X}_n = \frac{S_n}{n}, \quad S_n = X_1 + \cdots + X_n
+  \]
+
+  <p>大数の法則 (Session 0) で見たように \(\bar{X}_n \to \mu\) だが、もっと細かく <strong>「どんな分布で揺らぐか」</strong> を知りたい。</p>
+
+  <h3>標準化のスケーリング</h3>
+
+  <p>\(S_n\) は平均 \(n\mu\)、分散 \(n\sigma^2\)。これを <strong>平均 0、分散 1</strong> に揃えるには:</p>
+
+  <div class="key-point">
+\[
+T_n = \frac{S_n - n\mu}{\sigma\sqrt{n}} = \frac{\sqrt{n}\,(\bar{X}_n - \mu)}{\sigma}
+\]
+    <p>確認: \(E[T_n] = 0\), \(\mathrm{Var}(T_n) = \dfrac{n\sigma^2}{(\sigma\sqrt{n})^2} = 1\)</p>
+  </div>
+
+  <h3>個別項 \(Y_{nk}\) で書き直す</h3>
+
+  <p>\(T_n\) を「\(n\) 個の項の和」として書き直すと:</p>
+
+  \[
+  T_n = \sum_{k=1}^n \underbrace{\frac{X_k - \mu}{\sigma\sqrt{n}}}_{= Y_{nk}}
+  \]
+
+  <p>各項 \(Y_{nk}\) は:</p>
+
+  <div class="key-point">
+    \(E[Y_{nk}] = 0\), \(\mathrm{Var}(Y_{nk}) = \dfrac{1}{n}\)<br>
+    つまり \(E[Y_{nk}^2] = 1/n\) (平均が 0 だから分散がそのまま 2 次モーメント)
+  </div>
+
+  <div class="caution">
+    なぜ \(\sqrt{n}\) で割るのか? 普通に \(n\) で割ると \(\bar{X}_n \to \mu\) で潰れすぎる (大数の法則)。\(\sqrt{n}\) で割ると <strong>ちょうど分散が定数に保たれる</strong> ので、揺らぎの分布が見える。
+  </div>
+
+  <p class="bridge">→ ここから CLT の核心。Session 3 で見た「独立同分布の和 = 特性関数の n 乗」を使う。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4. CLT 証明の5ステップ</h2>
+
+  <p>結論はこれ:</p>
+
+  <div class="key-point">
+    <strong>中心極限定理 (CLT)</strong>: 独立同分布 \(X_k\) (平均 \(\mu\)、分散 \(\sigma^2\)) について
+\[
+T_n = \frac{S_n - n\mu}{\sigma\sqrt{n}} \xrightarrow{d} N(0, 1) \quad (n \to \infty)
+\]
+  </div>
+
+  <p>証明の流れは Session 0〜3 で積み上げた道具で全部つながる:</p>
+
+  <div class="bigstep">
+    Step 1: \(Y_{nk} = (X_k - \mu)/(\sigma\sqrt{n})\) と置く
+  </div>
+  <p>\(E[Y_{nk}] = 0\), \(\mathrm{Var}(Y_{nk}) = 1/n\)、つまり \(E[Y_{nk}^2] = 1/n\)。</p>
+
+  <div class="bigstep">
+    Step 2: \(T_n = \sum Y_{nk}\) の特性関数を独立和の積で書く
+  </div>
+  <div class="derivation">
+  独立同分布なので Session 3 の「\(\phi_{X+Y} = \phi_X \phi_Y\)」を n 回:
+  \[
+  \phi_{T_n}(s) = \prod_{k=1}^n \phi_{Y_{nk}}(s) = \bigl(\phi_{Y_{n1}}(s)\bigr)^n
+  \]
+  </div>
+
+  <div class="bigstep">
+    Step 3: \(\phi_{Y_{n1}}(s)\) を s=0 のまわりで Taylor 展開
+  </div>
+  <div class="derivation">
+  Session 2 の結果から:
+  \[
+  \phi_{Y_{n1}}(s) = 1 + is\,\underbrace{E[Y_{n1}]}_{=0} - \frac{s^2}{2}\underbrace{E[Y_{n1}^2]}_{=1/n} + O(s^3)
+  \]
+  \[
+  = 1 - \frac{s^2}{2n} + \frac{r_n(s)}{n}
+  \]
+  ただし \(r_n(s)\) は \(n \to \infty\) で 0 に近づく余り項。
+  </div>
+
+  <div class="bigstep">
+    Step 4: n 乗して極限を取る
+  </div>
+  <div class="derivation">
+  \[
+  \phi_{T_n}(s) = \left(1 - \frac{s^2}{2n} + \frac{r_n(s)}{n}\right)^n = \left(1 + \frac{-s^2/2 + r_n(s)}{n}\right)^n
+  \]
+  Step 1 で確認した \(\lim (1 + a/n + r_n/n)^n = e^a\) を適用 (\(a = -s^2/2\)):
+  \[
+  \lim_{n \to \infty} \phi_{T_n}(s) = e^{-s^2/2}
+  \]
+  </div>
+
+  <div class="bigstep">
+    Step 5: これは \(N(0,1)\) の特性関数なので、1対1対応で \(T_n \to N(0,1)\)
+  </div>
+  <p>Session 1 で導出した通り、\(\exp(-s^2/2) = \phi_N(s)\) (標準正規の特性関数)。Levy-Haviland の反転公式 (特性関数と分布は1対1対応) から、\(T_n\) の極限分布は \(N(0,1)\)。</p>
+
+  <div class="banner">
+    <strong>この証明はそのまま試験で書ける形</strong>。過去問の (i)(j) はこの Step 3〜4 をそのまま誘導する作りになっている。
+  </div>
+
+  <p class="bridge">→ 次は「なぜ必然なのか」を直感で掴む。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2>5. なぜ「必然」なのか</h2>
+
+  <p>CLT の不思議な点: <strong>もとの分布が何であれ</strong> 必ず正規分布になる。なぜ?</p>
+
+  <h3>1次の項は標準化で消える</h3>
+
+  <p>\(E[Y_{nk}] = 0\) になるように設計したので、Taylor 展開の 1 次の項は最初から消える。</p>
+
+  <h3>3次以降は n で潰れる</h3>
+
+  <p>3次モーメント \(E[Y_{nk}^3]\) は \(O(1/n^{3/2})\) のオーダーなので、\(s^3\) の項は \(O(s^3 / n^{3/2})\)。n 乗して取り出すと \(n \cdot O(1/n^{3/2}) = O(1/\sqrt{n}) \to 0\)。</p>
+
+  <h3>残るのは2次モーメント (分散) だけ</h3>
+
+  <div class="key-point">
+    Taylor 展開すると 1 次は標準化で消え、3 次以降は n で潰れる。<strong>残るのは 2 次の項 = 分散</strong> だけ。だから極限は「分散だけで決まる正規分布」になる。
+  </div>
+
+  <p>これが CLT の本質: <strong>分布の「形」の情報は失われ、「広がり (分散)」の情報だけが残る</strong>。だから元の分布が何でも正規分布に収束する。</p>
+
+  <h3>標準正規分布 \(N(0,1)\) の利用</h3>
+
+  <p>CLT を実用的に使うには、標準正規分布の確率値が必要。過去問 大問2 (検定) で使う形:</p>
+
+  <table>
+    <tr><th>区間</th><th>\(P(|Z| \leq a)\)</th></tr>
+    <tr><td>\(|Z| \leq 1\)</td><td>\(\approx 0.6827\)</td></tr>
+    <tr><td>\(|Z| \leq 1.96\)</td><td>\(\approx 0.95\) (95%信頼区間)</td></tr>
+    <tr><td>\(|Z| \leq 2\)</td><td>\(\approx 0.9545\)</td></tr>
+    <tr><td>\(|Z| \leq 2.58\)</td><td>\(\approx 0.99\) (99%信頼区間)</td></tr>
+    <tr><td>\(|Z| \leq 3\)</td><td>\(\approx 0.9973\)</td></tr>
+  </table>
+
+  <p>(試験では数表が「参考」欄に与えられる)</p>
+
+  <p class="bridge">→ 過去問で実践。</p>
+</section>
+
+<!-- ============ 演習 ============ -->
+<section>
+  <h2>6. 演習: 過去問 (i)(j) を3年分</h2>
+
+  <p><strong>まず自力で解いてから</strong>、下の「解答・解説を見る」を開いて確認する。</p>
+
+  <h3>2023 大問1 (i) — \(T_n\) の特性関数</h3>
+  <div class="problem">
+    \(Y = U_1 + U_2\) (\(U \sim U(-1, 1)\) の独立和)、独立な \(Y_1, \ldots, Y_n\) について
+    \(T_n = (Y_1 + Y_2 + \cdots + Y_n)/\sqrt{n}\)。
+    \(\phi_{T_n}(s) = E[e^{isT_n}]\) を求めよ。
+  </div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 標準化された変数を <strong>独立な n 個の変数の和</strong> と見て、Session 3 の「独立和 ⇒ 特性関数は積」を使う。</p>
+
+    <p><strong>ステップ1: \(T_n\) を「\(n\) 個の独立な変数の和」と書き直す</strong></p>
+    \[
+    T_n = \frac{Y_1 + Y_2 + \cdots + Y_n}{\sqrt{n}} = \frac{Y_1}{\sqrt{n}} + \frac{Y_2}{\sqrt{n}} + \cdots + \frac{Y_n}{\sqrt{n}}
+    \]
+    <p>各項 \(Y_k/\sqrt{n}\) は独立。</p>
+
+    <p><strong>ステップ2: 特性関数を積に分解</strong></p>
+    \[
+    \phi_{T_n}(s) = E[e^{isT_n}] = E\!\left[\exp\!\left(is \sum_{k=1}^n \frac{Y_k}{\sqrt{n}}\right)\right] = E\!\left[\prod_{k=1}^n e^{i(s/\sqrt{n}) Y_k}\right]
+    \]
+    <p>独立性から積に分解:</p>
+    \[
+    = \prod_{k=1}^n E[e^{i(s/\sqrt{n}) Y_k}] = \prod_{k=1}^n \phi_{Y_k}(s/\sqrt{n})
+    \]
+    <p>各 \(Y_k\) は同分布なので:</p>
+    \[
+    \phi_{T_n}(s) = \phi_Y(s/\sqrt{n})^n
+    \]
+
+    <p><strong>ステップ3: Session 3 の結果を代入</strong></p>
+    <p>2023(g) で求めた \(\phi_Y(s) = (\sin s / s)^2\) を使う:</p>
+    \[
+    \phi_Y(s/\sqrt{n}) = \left(\frac{\sin(s/\sqrt{n})}{s/\sqrt{n}}\right)^2
+    \]
+    \[
+    \boxed{\phi_{T_n}(s) = \left(\frac{\sin(s/\sqrt{n})}{s/\sqrt{n}}\right)^{2n}}
+    \]
+
+    <div class="caution">
+      <strong>重要な操作</strong>: 「\(T_n = (\sum Y_k)/\sqrt{n}\)」を「\(\sum (Y_k/\sqrt{n})\)」と書き直すと、独立同分布の和の形になり、Session 3 の積公式が使える。試験で必ず行う準備ステップ。
+    </div>
+  </details>
+
+  <h3>2023 大問1 (j) — \(\phi_{T_n}(s)\) の \(n \to \infty\) 極限</h3>
+  <div class="problem">\(\lim_{n \to \infty} \phi_{T_n}(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: \(\phi_Y(s/\sqrt{n})\) を Taylor 展開して 2 次まで取り、n 乗の極限を計算する。</p>
+
+    <p><strong>ステップ1: \(\sin x / x\) の Taylor 展開</strong></p>
+    <p>\(\sin x = x - x^3/6 + x^5/120 - \cdots\) なので</p>
+    \[
+    \frac{\sin x}{x} = 1 - \frac{x^2}{6} + \frac{x^4}{120} - \cdots = 1 - \frac{x^2}{6} + O(x^4)
+    \]
+
+    <p><strong>ステップ2: \(x = s/\sqrt{n}\) を代入</strong></p>
+    \[
+    \frac{\sin(s/\sqrt{n})}{s/\sqrt{n}} = 1 - \frac{(s/\sqrt{n})^2}{6} + O(1/n^2) = 1 - \frac{s^2}{6n} + O(1/n^2)
+    \]
+    <p>(\(O(x^4) = O((s/\sqrt{n})^4) = O(s^4/n^2)\))</p>
+
+    <p><strong>ステップ3: 2 乗する (\(\phi_Y\) のため)</strong></p>
+    <p>\((1 + a)^2 = 1 + 2a + a^2\) なので \(a = -s^2/(6n) + O(1/n^2)\) として:</p>
+    \[
+    \phi_Y(s/\sqrt{n}) = \left(1 - \frac{s^2}{6n} + O(1/n^2)\right)^2 = 1 - \frac{2s^2}{6n} + O(1/n^2) = 1 - \frac{s^2}{3n} + O(1/n^2)
+    \]
+    <p>(\(a^2\) は \(O(1/n^2)\) なので余り項に吸収される)</p>
+
+    <p><strong>ステップ4: n 乗して極限</strong></p>
+    \[
+    \phi_{T_n}(s) = \phi_Y(s/\sqrt{n})^n = \left(1 - \frac{s^2}{3n} + O(1/n^2)\right)^n
+    \]
+    <p>公式 \(\lim_{n \to \infty}(1 + a/n + r_n/n)^n = e^a\) (\(r_n \to 0\)) で、\(a = -s^2/3\):</p>
+    \[
+    \lim_{n \to \infty} \phi_{T_n}(s) = \boxed{e^{-s^2/3}}
+    \]
+
+    <p><strong>ステップ5: 結果の解釈</strong></p>
+    <p>\(e^{-s^2/3}\) を \(N(0, \sigma^2)\) の特性関数 \(\exp(-\sigma^2 s^2/2)\) と比較すると \(\sigma^2 s^2/2 = s^2/3\)、つまり <strong>\(\sigma^2 = 2/3\)</strong>。</p>
+    <p>これは <strong>\(T_n \to N(0, 2/3)\)</strong> を意味する。</p>
+    <p>Session 3 で \(\mathrm{Var}(Y) = 2/3\) と求めたので、CLT の主張「\(T_n\) は分散 \(\mathrm{Var}(Y)\) の正規分布に収束」と一致 ✓</p>
+
+    <div class="caution">
+      <strong>厳密な標準化</strong>: 教科書的な CLT では \(T_n = (S_n - n\mu)/(\sigma\sqrt{n})\) で <strong>分散 1</strong> に揃えるので極限が \(N(0, 1)\) (\(e^{-s^2/2}\)) になる。本問題は \(T_n = S_n/\sqrt{n}\) のスケーリングなので、極限は分散 \(\mathrm{Var}(Y)\) の正規分布になる。
+    </div>
+  </details>
+
+  <h3>2024 大問1 (h) — \(T_n\) の特性関数を \(\phi^Y\) で表す</h3>
+  <div class="problem">\(Y = U_1 - U_2\) (\(U \sim U(0, 1)\))、\(T_n = (Y_1 + \cdots + Y_n)/\sqrt{n}\)。\(\phi_{T_n}(s)\) を \(\phi_Y\) で表せ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p>2023(i) と同じ手順。\(T_n = \sum (Y_k / \sqrt{n})\) と書き直して独立和の積に分解:</p>
+    \[
+    \phi_{T_n}(s) = E\!\left[\prod_{k=1}^n e^{i(s/\sqrt{n})Y_k}\right] = \prod_{k=1}^n \phi_{Y_k}(s/\sqrt{n})
+    \]
+    <p>同分布なので:</p>
+    \[
+    \boxed{\phi_{T_n}(s) = \phi_Y(s/\sqrt{n})^n}
+    \]
+  </details>
+
+  <h3>2024 大問1 (i) — \(\phi_Y\) の \(s = 0\) まわり Taylor 展開 (2次まで)</h3>
+  <div class="problem">\(\phi_Y(s)\) の \(s = 0\) まわりの Taylor 展開を 2 次の項まで求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: Session 3 (2024 g) の結果を取り出す</strong></p>
+    <p>\(\phi_Y(s) = (2 - 2\cos s)/s^2\)</p>
+
+    <p><strong>ステップ2: \(\cos s\) を Taylor 展開</strong></p>
+    \[
+    \cos s = 1 - \frac{s^2}{2!} + \frac{s^4}{4!} - \cdots = 1 - \frac{s^2}{2} + \frac{s^4}{24} - O(s^6)
+    \]
+
+    <p><strong>ステップ3: 分子を整理</strong></p>
+    \[
+    2 - 2\cos s = 2 - 2\left(1 - \frac{s^2}{2} + \frac{s^4}{24} - \cdots\right) = 2 - 2 + s^2 - \frac{s^4}{12} + \cdots = s^2 - \frac{s^4}{12} + O(s^6)
+    \]
+
+    <p><strong>ステップ4: \(s^2\) で割る</strong></p>
+    \[
+    \phi_Y(s) = \frac{s^2 - s^4/12 + O(s^6)}{s^2} = 1 - \frac{s^2}{12} + O(s^4)
+    \]
+
+    \[
+    \boxed{\phi_Y(s) = 1 - \frac{s^2}{12} + O(s^4)}
+    \]
+
+    <p><strong>確認</strong>: 2次の係数は \(-E[Y^2]/2 = -1/12\) なので \(E[Y^2] = 1/6\)。\(E[Y] = 0\) (\(U_1 - U_2\) は対称) なので \(\mathrm{Var}(Y) = E[Y^2] = 1/6\)。Session 3 (2024 f) で求めた分散と一致 ✓</p>
+  </details>
+
+  <h3>2024 大問1 (j) — \(\phi_{T_n}(s)\) の \(n \to \infty\) 極限</h3>
+  <div class="problem">\(\lim_{n \to \infty} \phi_{T_n}(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: (i) の Taylor 展開で \(s \to s/\sqrt{n}\)</strong></p>
+    \[
+    \phi_Y(s/\sqrt{n}) = 1 - \frac{(s/\sqrt{n})^2}{12} + O(1/n^2) = 1 - \frac{s^2}{12n} + O(1/n^2)
+    \]
+
+    <p><strong>ステップ2: n 乗して極限</strong></p>
+    \[
+    \phi_{T_n}(s) = \phi_Y(s/\sqrt{n})^n = \left(1 - \frac{s^2}{12n} + O(1/n^2)\right)^n
+    \]
+    <p>\(\lim(1 + a/n + r_n/n)^n = e^a\) で \(a = -s^2/12\):</p>
+    \[
+    \lim_{n \to \infty} \phi_{T_n}(s) = \boxed{e^{-s^2/12}}
+    \]
+
+    <p><strong>ステップ3: 解釈</strong></p>
+    <p>\(\exp(-\sigma^2 s^2/2) = \exp(-s^2/12)\) と比較すると \(\sigma^2 = 1/6\)。これは <strong>\(T_n \to N(0, 1/6)\)</strong>。Session 3 で \(\mathrm{Var}(Y) = 1/6\) と一致 ✓</p>
+  </details>
+
+  <h3>2025 大問1 (h) — \(T_n\) の特性関数を \(\phi^Z\) で表す</h3>
+  <div class="problem">\(Z = Y_1 - Y_2\) (\(Y = \log(1/U)\))、\(T_n = (Z_1 + \cdots + Z_n)/\sqrt{n}\)。\(\phi_{T_n}(s)\) を \(\phi_Z\) で表せ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p>2023(i)・2024(h) と同じパターン:</p>
+    \[
+    T_n = \sum_{k=1}^n \frac{Z_k}{\sqrt{n}}
+    \]
+    <p>独立同分布なので:</p>
+    \[
+    \boxed{\phi_{T_n}(s) = \phi_Z(s/\sqrt{n})^n}
+    \]
+  </details>
+
+  <h3>2025 大問1 (i) — \(\phi_Z\) の Taylor 展開</h3>
+  <div class="problem">\(\phi_Z(s)\) の \(s = 0\) まわりの Taylor 展開を 2 次まで求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: Session 3 (2025 g) の結果</strong></p>
+    <p>\(\phi_Z(s) = 1/(1 + s^2)\)</p>
+
+    <p><strong>ステップ2: 等比級数の展開</strong></p>
+    <p>\(1/(1 - r) = 1 + r + r^2 + \cdots\) (\(|r| < 1\)) で \(r = -s^2\) と置く:</p>
+    \[
+    \frac{1}{1 + s^2} = \frac{1}{1 - (-s^2)} = 1 + (-s^2) + (-s^2)^2 + \cdots = 1 - s^2 + s^4 - O(s^6)
+    \]
+
+    <p>2次まで:</p>
+    \[
+    \boxed{\phi_Z(s) = 1 - s^2 + O(s^4)}
+    \]
+
+    <p><strong>確認</strong>: 2次の係数は \(-E[Z^2]/2 = -1\) なので \(E[Z^2] = 2\)。\(Z = Y_1 - Y_2\) は対称分布で \(E[Z] = 0\)、\(\mathrm{Var}(Z) = E[Z^2] = 2\)。Session 3 で \(\mathrm{Var}(Z) = 2\) と一致 ✓</p>
+  </details>
+
+  <h3>2025 大問1 (j) — \(\phi_{T_n}(s)\) の \(n \to \infty\) 極限</h3>
+  <div class="problem">\(\lim_{n \to \infty} \phi_{T_n}(s)\) を求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: \(s \to s/\sqrt{n}\) を代入</strong></p>
+    \[
+    \phi_Z(s/\sqrt{n}) = 1 - (s/\sqrt{n})^2 + O(1/n^2) = 1 - \frac{s^2}{n} + O(1/n^2)
+    \]
+
+    <p><strong>ステップ2: n 乗して極限</strong></p>
+    \[
+    \phi_{T_n}(s) = \left(1 - \frac{s^2}{n} + O(1/n^2)\right)^n
+    \]
+    <p>\(a = -s^2\):</p>
+    \[
+    \lim_{n \to \infty} \phi_{T_n}(s) = \boxed{e^{-s^2}}
+    \]
+
+    <p><strong>ステップ3: 解釈</strong></p>
+    <p>\(\sigma^2 s^2/2 = s^2\) より \(\sigma^2 = 2\)。<strong>\(T_n \to N(0, 2)\)</strong>。Session 3 の分散と一致 ✓</p>
+
+    <div class="banner">
+      <strong>3年分共通の構造</strong>: \(\phi_Y\) を Taylor 展開して 2 次の項の係数 (= \(-\mathrm{Var}(Y)/2\)) を見つけ、それを \(n\) 乗の極限に持ち込んで \(\exp(-\mathrm{Var}(Y) s^2/2)\) を得る。出題されている \(Y\) の分布が違うだけで、解法は完全に同じ。
+    </div>
+  </details>
+
+  <div class="banner">
+    <strong>過去問 (i)(j) の本質</strong>:
+    <ol>
+      <li>\(\phi_Y\) を Taylor 展開して2次の項を見つける (= 分散)</li>
+      <li>\(\phi_{T_n}(s) = \phi_Y(s/\sqrt{n})^n\) に代入</li>
+      <li>\((1 + a/n + r_n/n)^n \to e^a\) を使って極限</li>
+    </ol>
+    流れさえ覚えていれば、どんな \(Y\) でも同じ手順で解ける。
+  </div>
+</section>
+
+<!-- ============ セルフチェック ============ -->
+<section>
+  <h2>セルフチェック</h2>
+
+  <ol>
+    <li>\(\lim (1 + a/n)^n = ?\)
+      <div class="example">→ \(e^a\)。CLT 証明の最終ステップで使う</div>
+    </li>
+    <li>特性関数の Taylor 展開 (2次まで) は?
+      <div class="example">→ \(\phi(s) = 1 + isE[X] - \dfrac{s^2}{2}E[X^2] + O(s^3)\)</div>
+    </li>
+    <li>標準化 \(T_n\) の作り方は?
+      <div class="example">→ \(T_n = (S_n - n\mu)/(\sigma\sqrt{n})\)。これで平均 0・分散 1</div>
+    </li>
+    <li>なぜ \(\sqrt{n}\) で割る?
+      <div class="example">→ 分散を定数に保つため。\(n\) で割ると潰れすぎ (大数の法則)、定数だと発散</div>
+    </li>
+    <li>CLT 証明の流れを 5 ステップで
+      <div class="example">→ (1) \(Y_{nk}\) で標準化 (2) \(\phi_{T_n} = \phi_Y^n\) (3) Taylor 展開 (4) n 乗の極限で \(e^{-s^2/2}\) (5) 1対1対応で \(N(0,1)\)</div>
+    </li>
+    <li>なぜ正規分布になる (元の分布に依らない)?
+      <div class="example">→ 1次は標準化で消え、3次以降は n で潰れる。残るのは2次モーメント (分散) だけ</div>
+    </li>
+    <li>2 次までで止める理由は?
+      <div class="example">→ それより高次は \(n \to \infty\) で 0 になるから (寄与しない)</div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>次のセッション</h2>
+  <p><strong>Session 5: 条件付確率 → Bayes の自然な導出</strong></p>
+  <p>大問1 を全て押さえた。次は大問2 の世界。Bayes の定理は暗記するのではなく、<strong>条件付確率の定義 1 行から 3 行で導出</strong> できる。3 事象が絡む文章題 (癌検診・AI・経営状態) を解く必殺技も整理する。</p>
+</section>
+
+</body>
+</html>

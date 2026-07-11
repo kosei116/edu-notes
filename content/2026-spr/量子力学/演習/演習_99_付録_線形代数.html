@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 中間試験 — 付録: 線形代数関連 演習6問</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.75;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.55em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.2em;margin-top:2.5em;color:#fff;background:#1565c0;padding:.4em .7em;border-radius:4px;}
+h3{font-size:1.05em;margin-top:1.5em;color:#1565c0;border-left:4px solid #1565c0;padding-left:.5em;}
+ol,ul{padding-left:1.5em;}li{margin:.35em 0;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.problem{background:#e3f2fd;border:2px solid #1565c0;padding:1em 1.2em;margin:1.2em 0;border-radius:6px;}
+.problem strong{color:#0d47a1;}
+.answer{background:#fafafa;border-left:4px solid #555;padding:1em 1.2em;margin:1em 0;}
+.checklist-box{background:#fff3e0;border:1px dashed #f57c00;padding:.8em 1em;margin:1em 0;border-radius:4px;}
+.checklist{list-style:none;padding-left:0;}
+.checklist li{margin:.35em 0;padding-left:1.6em;position:relative;}
+.checklist li::before{content:"\2610";position:absolute;left:0;color:#f57c00;font-size:1.05em;}
+.step{margin:.6em 0;}
+.step .label{display:inline-block;background:#1565c0;color:#fff;padding:.05em .5em;border-radius:3px;font-size:.85em;margin-right:.4em;}
+.nav{display:flex;justify-content:space-between;margin:0 0 1.5em;padding:.5em 0;border-bottom:1px solid #ddd;}
+.nav a{color:#1565c0;text-decoration:none;padding:.3em .6em;border-radius:3px;background:#f5f5f5;}
+.comment{color:#555;font-size:.95em;margin-left:.5em;}
+hr{border:none;border-top:1px dashed #ccc;margin:2em 0;}
+@media print{h2{color:#000;background:#eee;}.problem{page-break-inside:avoid;}.answer{page-break-inside:avoid;}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+<a href="演習_00_使い方と1日プラン.html">使い方と1日プラン</a>
+<a href="演習_05_模擬試験B.html">← 模擬試験B</a>
+</nav>
+
+<h1>付録 — 線形代数関連 演習6問</h1>
+
+<div class="key-point">
+<strong>使い方:</strong> この付録は「行列を書いて対角化」型ではなく、<u>範囲内 (§0〜§3.1.2) に潜む線形代数の構造</u> を引き出す6問。エルミート性 / 固有値問題 / 重ね合わせ / 直交性 / 交換子 / パリティ分解 を1問ずつ揃えた。
+<ol style="margin:.6em 0 0;">
+<li>白紙再現ドリル5本 (Born / 連続の式 / Ehrenfest / 標準井戸 / 対称井戸) を一周してからこれを開く。あちらは「物理の必出パターン」、こちらは「数学構造側の補完」。</li>
+<li>各問は5〜15分。最初は <strong>流れの骨組み</strong> だけ読んで自力で解く。詰まったらヒントを上から順に開ける。</li>
+<li>本番では行列計算は出ない。全て微分・積分・部分積分の言葉で完結する。</li>
+</ol>
+<p style="margin:.6em 0 0;"><strong>範囲厳守:</strong> §3.2 以降 (角運動量合成、スピン合成、摂動論、ディラック記法、行列対角化、Pauli、δポテンシャル束縛状態) は一切扱わない。</p>
+</div>
+
+<!-- =============================== 問1 =============================== -->
+<h2>問1 — 運動量演算子 \(\hat p\) のエルミート性</h2>
+
+<div class="problem">
+<strong>問題:</strong> 規格化された波動関数 \(\psi(x,t)\) (\(|x|\to\infty\) で \(\psi\to 0\)) に対して、運動量演算子 \(\hat p=\frac{\hbar}{i}\partial_x\) (式 (2.8)) の期待値が実数になること、すなわち
+\[ \langle\hat p\rangle = \langle\hat p\rangle^* \quad \text{(式 (2.75)(2.76))} \]
+が成り立つことを部分積分によって示せ。
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> 「物理量 = 実期待値」が要請されるから「対応する演算子はエルミート」という流れを 1 回部分積分だけで再現する。線形代数で言えば \(\langle\psi|\hat p\psi\rangle=\langle\hat p\psi|\psi\rangle\) を関数空間で書き下した形。
+</div>
+
+<div class="example">
+<strong>流れの骨組み:</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>定義を書き下す</strong>: \(\langle\hat p\rangle=\int\psi^*\hat p\psi\,dx\) と \(\langle\hat p\rangle^*=\int\psi(\hat p\psi)^*\,dx\)。</li>
+<li><strong>共役側を計算</strong>: \(\hat p^*=-\frac{\hbar}{i}\partial_x\) なので \((\hat p\psi)^*=-\frac{\hbar}{i}\partial_x\psi^*\)。</li>
+<li><strong>片方を部分積分</strong>: 境界項は \(\psi(\pm\infty)=0\) で消える。1回で符号が反転して両者が一致する。</li>
+</ol>
+<p style="margin-top:.6em;"><strong>暗記を減らす視点:</strong> \(\partial_x\) は単体だと反エルミート (\(\partial_x^\dagger=-\partial_x\))、それに \(\hbar/i\) を掛けると \((\hbar/i)^*=-\hbar/i\) で符号がもう1回ひっくり返ってエルミートになる、と覚えると \(\hat E=i\hbar\partial_t\) のときも同じ理屈で済む。</p>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント (クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1:</strong> 実数条件 \(\langle\hat p\rangle=\langle\hat p\rangle^*\) を積分で書き出す。複素共役は積分の中に入れてよい。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2:</strong> \(\langle\hat p\rangle^*=\int\psi\cdot\overline{\hat p\psi}\,dx=\int\psi\cdot\left(-\frac{\hbar}{i}\partial_x\psi^*\right)dx\)。これを部分積分で \(\psi^*\) 側に微分を移す。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3:</strong> 境界項 \([\psi\psi^*]_{-\infty}^{\infty}=0\) (規格化可能性)。残った積分が \(\int\psi^*\frac{\hbar}{i}\partial_x\psi\,dx=\langle\hat p\rangle\) と一致する。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答</h3>
+
+<div class="step">
+<span class="label">Step 1</span> 期待値の定義 (式 (2.55)) から
+\[ \langle\hat p\rangle = \int_{-\infty}^{\infty}\psi^*\,\hat p\,\psi\,dx = \int_{-\infty}^{\infty}\psi^*\,\frac{\hbar}{i}\frac{\partial\psi}{\partial x}\,dx. \tag{1}\]
+複素共役を取ると
+\[ \langle\hat p\rangle^* = \int_{-\infty}^{\infty}\psi\,\overline{\frac{\hbar}{i}\frac{\partial\psi}{\partial x}}\,dx = \int_{-\infty}^{\infty}\psi\,\left(-\frac{\hbar}{i}\right)\frac{\partial\psi^*}{\partial x}\,dx. \tag{2}\]
+<span class="comment">\(\overline{\hbar/i}=-\hbar/i\)、\(\overline{\partial_x\psi}=\partial_x\psi^*\)。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 2</span> (2) を部分積分する。\(u=\psi\)、\(dv=\partial_x\psi^*\,dx\) として
+\[ \int_{-\infty}^{\infty}\psi\,\partial_x\psi^*\,dx = \Big[\psi\,\psi^*\Big]_{-\infty}^{\infty} - \int_{-\infty}^{\infty}\partial_x\psi\cdot\psi^*\,dx. \tag{3}\]
+規格化可能な \(\psi\) は \(\psi(\pm\infty)=0\) を満たすので境界項は 0:
+\[ \int_{-\infty}^{\infty}\psi\,\partial_x\psi^*\,dx = -\int_{-\infty}^{\infty}\psi^*\,\partial_x\psi\,dx. \tag{4}\]
+</div>
+
+<div class="step">
+<span class="label">Step 3</span> (4) を (2) に戻すと
+\[ \langle\hat p\rangle^* = -\frac{\hbar}{i}\cdot\left(-\int_{-\infty}^{\infty}\psi^*\,\partial_x\psi\,dx\right) = \frac{\hbar}{i}\int_{-\infty}^{\infty}\psi^*\,\partial_x\psi\,dx = \langle\hat p\rangle. \tag{5}\]
+よって \(\langle\hat p\rangle\in\mathbb R\)、すなわち \(\hat p\) はエルミートである (式 (2.78))。<span style="font-weight:bold;">∎</span>
+</div>
+
+<div class="example">
+<strong>線形代数構造としての見方:</strong> \(\hat p\) がエルミート \(\Leftrightarrow\) 任意の規格化可能な \(\psi\) で内積 \(\langle\psi,\hat p\psi\rangle\) が実数 \(\Leftrightarrow\) 固有値がすべて実数。これが「測定で実数値が出る」根拠になっている。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト:</strong>
+<ul class="checklist">
+<li>\(\langle\hat p\rangle=\int\psi^*\hat p\psi\,dx\) を書いた</li>
+<li>共役を取って \(-\hbar/i\) と \(\partial_x\psi^*\) を出した</li>
+<li>部分積分の境界項が \(\psi(\pm\infty)=0\) で消えると明記した</li>
+<li>符号が2回反転して元の \(\langle\hat p\rangle\) と一致することを示した</li>
+<li>結論として \(\hat p\) がエルミートだと書いた</li>
+</ul>
+</div>
+
+<hr>
+
+<!-- =============================== 問2 =============================== -->
+<h2>問2 — 時間に依存しないSEと定常状態 \(\Delta E=0\)</h2>
+
+<div class="problem">
+<strong>問題:</strong> 一般のSEから変数分離で時間に依存しないSE
+\[ \hat H\psi_E(x) = E\,\psi_E(x) \quad \text{(式 (2.90))} \]
+が出る論理を簡潔に書き、\(\psi_E\) を定常状態としたとき、エネルギーのゆらぎが
+\[ \Delta E = \sqrt{\langle\hat E^2\rangle - \langle\hat E\rangle^2} = 0 \quad \text{(式 (2.91))} \]
+となることを示せ。
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> 「固有状態 \(\Leftrightarrow\) 測定値が確定する」という線形代数の基本ドグマを、波動関数の言葉で言い切る。逆に重ね合わせ状態では \(\Delta E\ne 0\) となること (問3への伏線) を引き出す。
+</div>
+
+<div class="example">
+<strong>流れの骨組み:</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>変数分離</strong>: \(\psi(x,t)=\psi_E(x)T(t)\) を SE に入れ、両辺を \(\psi_E T\) で割る。左辺は \(t\) のみ、右辺は \(x\) のみ。両者が等しいから定数 (=分離定数 \(E\)) になる。</li>
+<li><strong>固有値方程式</strong>: 空間側が \(\hat H\psi_E=E\psi_E\)、時間側が \(T(t)=e^{-iEt/\hbar}\) (式 (2.88))。</li>
+<li><strong>\(\Delta E=0\) の計算</strong>: \(\hat E\) を \(\psi_E e^{-iEt/\hbar}\) に作用させると \(E\) 倍。\(\hat E^2\) なら \(E^2\) 倍。\(\langle\hat E^2\rangle-\langle\hat E\rangle^2=E^2-E^2=0\)。</li>
+</ol>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント (クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1:</strong> \(\psi=\psi_E(x)T(t)\) を \(i\hbar\partial_t\psi=\hat H\psi\) に代入。両辺を \(\psi_E T\) で割ると \(\frac{i\hbar}{T}\frac{dT}{dt}=\frac{\hat H\psi_E}{\psi_E}\)。左は \(t\) のみ、右は \(x\) のみ \(\Rightarrow\) 両者は定数。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2:</strong> 定常状態 \(\psi(x,t)=\psi_E(x)e^{-iEt/\hbar}\) に \(\hat E=i\hbar\partial_t\) を作用させると \(\hat E\psi=E\psi\)。よって \(\hat E^2\psi=E^2\psi\)。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3:</strong> \(\langle\hat E\rangle=\int\psi^*(E\psi)dx=E\), \(\langle\hat E^2\rangle=E^2\)。引き算してルートで \(\Delta E=0\)。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答</h3>
+
+<div class="step">
+<span class="label">Step 1</span> 変数分離。\(\psi(x,t)=\psi_E(x)T(t)\) を SE \(i\hbar\partial_t\psi=\hat H\psi\) に代入し \(\psi_E T\) で割ると
+\[ \frac{i\hbar}{T(t)}\frac{dT}{dt} = \frac{\hat H\psi_E(x)}{\psi_E(x)}. \tag{1}\]
+左辺は \(t\) のみ、右辺は \(x\) のみに依存する。両辺が任意の \((x,t)\) で等しいから定数でなければならない。その定数を \(E\) と置く (式 (2.86))。
+</div>
+
+<div class="step">
+<span class="label">Step 2</span> 空間側が時間に依存しないSE (式 (2.90)):
+\[ \hat H\psi_E(x) = E\,\psi_E(x). \tag{2}\]
+時間側は \(i\hbar\,dT/dt=ET\) より \(T(t)=e^{-iEt/\hbar}\) (式 (2.88))。よって定常状態は
+\[ \psi(x,t) = \psi_E(x)\,e^{-iEt/\hbar} \quad \text{(式 (2.89))}. \tag{3}\]
+</div>
+
+<div class="step">
+<span class="label">Step 3</span> 定常状態 (3) に \(\hat E=i\hbar\partial_t\) を作用させる:
+\[ \hat E\,\psi = i\hbar\,\psi_E\cdot\left(-\frac{iE}{\hbar}\right)e^{-iEt/\hbar} = E\,\psi. \tag{4}\]
+すなわち \(\psi\) は \(\hat E\) の固有値 \(E\) の固有関数。続けて
+\[ \hat E^2\,\psi = \hat E(E\psi) = E\,\hat E\psi = E^2\,\psi. \tag{5}\]
+</div>
+
+<div class="step">
+<span class="label">Step 4</span> 期待値を計算する。\(\psi\) が規格化されているとすると
+\[ \langle\hat E\rangle = \int\psi^*\,\hat E\,\psi\,dx = E\int|\psi|^2 dx = E, \tag{6}\]
+\[ \langle\hat E^2\rangle = \int\psi^*\,\hat E^2\,\psi\,dx = E^2\int|\psi|^2 dx = E^2. \tag{7}\]
+</div>
+
+<div class="step">
+<span class="label">Step 5</span> ゆえに
+\[ \Delta E = \sqrt{\langle\hat E^2\rangle - \langle\hat E\rangle^2} = \sqrt{E^2 - E^2} = \boxed{\,0\,}. \tag{8}\]
+定常状態では測定するたびに必ずエネルギー \(E\) が得られる (式 (2.91))。<span style="font-weight:bold;">∎</span>
+</div>
+
+<div class="caution">
+<strong>定常 \(\ne\) 静止:</strong> \(|\psi|^2=|\psi_E|^2\) は時間に依らないが、\(\psi\) 自身は \(e^{-iEt/\hbar}\) で回り続けている。確率密度が動かないだけで「波動関数がフリーズしている」わけではない。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト:</strong>
+<ul class="checklist">
+<li>\(\psi=\psi_E(x)T(t)\) を代入して両辺を \(\psi_E T\) で割った</li>
+<li>「左辺は \(t\) のみ、右辺は \(x\) のみだから定数」の論証を書いた</li>
+<li>分離定数を \(E\) と置き、固有値方程式 (2.90) を出した</li>
+<li>\(T(t)=e^{-iEt/\hbar}\) を書いた</li>
+<li>\(\hat E\psi=E\psi\) と \(\hat E^2\psi=E^2\psi\) を確認した</li>
+<li>\(\langle\hat E\rangle=E\), \(\langle\hat E^2\rangle=E^2\) から \(\Delta E=0\) を導いた</li>
+</ul>
+</div>
+
+<hr>
+
+<!-- =============================== 問3 =============================== -->
+<h2>問3 — 2状態の重ね合わせと干渉項</h2>
+
+<div class="problem">
+<strong>問題:</strong> 規格化された 2 つのエネルギー固有関数 \(\psi_{E_1}, \psi_{E_2}\) (固有エネルギー \(E_1\ne E_2\)、実関数でかつ直交 \(\int\psi_{E_1}\psi_{E_2}dx=0\)) を等しい重みで重ね合わせた状態
+\[ \psi(x,t) = \frac{1}{\sqrt 2}\left[\psi_{E_1}(x)e^{-iE_1 t/\hbar} + \psi_{E_2}(x)e^{-iE_2 t/\hbar}\right] \]
+について、確率密度 \(P(x,t)=|\psi|^2\) を計算し、時間依存する干渉項が現れることを示せ。続いてこの状態でのエネルギーゆらぎ \(\Delta E\) を求めよ (式 (2.99)(2.101)(2.102))。
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> 「重ね合わせ状態 \(=\) 固有関数の線形結合」が、確率密度に <em>干渉項</em> という形で物理的に現れることを実感する。問2 の \(\Delta E=0\) と対比して、重ね合わせでは \(\Delta E\ne 0\) になるという <strong>固有状態と一般状態の本質的な違い</strong> を引き出す。
+</div>
+
+<div class="example">
+<strong>流れの骨組み:</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>\(P=\psi^*\psi\) を展開</strong>: 4項のうち 2 つは \(|\psi_{E_1}|^2,|\psi_{E_2}|^2\) で時間に依らない。残り 2 つが交差項。</li>
+<li><strong>交差項をまとめる</strong>: \(e^{i(E_1-E_2)t/\hbar}+\text{c.c.}=2\cos\frac{(E_1-E_2)t}{\hbar}\)。これが干渉項 (時間振動する)。</li>
+<li><strong>\(\Delta E\) の計算</strong>: 各固有関数で \(\hat E\) は \(E_i\) の固有値。\(\langle\hat E\rangle=(E_1+E_2)/2\), \(\langle\hat E^2\rangle=(E_1^2+E_2^2)/2\)。引き算して \(\Delta E=|E_1-E_2|/2\)。</li>
+</ol>
+<p style="margin-top:.6em;"><strong>暗記を減らす視点:</strong> 干渉項の振動数 \(\omega_{12}=(E_1-E_2)/\hbar\) は「2 準位系のラビ振動」「分子の発光線の振動数」とつながる量。式の見た目を覚えるより「2 つの位相が \(e^{-iE_j t/\hbar}\) で違う速さで回る \(\Rightarrow\) ビート」と理解する。</p>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント (クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1:</strong> \(|\psi|^2=\frac{1}{2}\left[\psi_{E_1}e^{-iE_1 t/\hbar}+\psi_{E_2}e^{-iE_2 t/\hbar}\right]^*\left[\psi_{E_1}e^{-iE_1 t/\hbar}+\psi_{E_2}e^{-iE_2 t/\hbar}\right]\) を全展開。\(\psi_{E_j}\) は実なので \(\psi_{E_j}^*=\psi_{E_j}\)。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2:</strong> 4 項のうち対角項は時間消失。交差項は \(\psi_{E_1}\psi_{E_2}\left[e^{i(E_1-E_2)t/\hbar}+e^{-i(E_1-E_2)t/\hbar}\right]=2\psi_{E_1}\psi_{E_2}\cos\frac{(E_1-E_2)t}{\hbar}\)。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3:</strong> \(\langle\hat E\rangle\) は \(\hat E\psi=\frac{1}{\sqrt 2}(E_1\psi_{E_1}e^{-iE_1 t/\hbar}+E_2\psi_{E_2}e^{-iE_2 t/\hbar})\) を内積。直交性で交差項は消える。同様に \(\langle\hat E^2\rangle\)。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答</h3>
+
+<div class="step">
+<span class="label">Step 1</span> 確率密度を展開する。\(\psi_{E_j}\) が実関数なので
+\[ P = \psi^*\psi = \frac{1}{2}\left[\psi_{E_1}e^{iE_1 t/\hbar}+\psi_{E_2}e^{iE_2 t/\hbar}\right]\left[\psi_{E_1}e^{-iE_1 t/\hbar}+\psi_{E_2}e^{-iE_2 t/\hbar}\right]. \tag{1}\]
+4 項に展開:
+\[ P = \frac{1}{2}\left[\psi_{E_1}^2 + \psi_{E_2}^2 + \psi_{E_1}\psi_{E_2}\left(e^{i(E_1-E_2)t/\hbar}+e^{-i(E_1-E_2)t/\hbar}\right)\right]. \tag{2}\]
+</div>
+
+<div class="step">
+<span class="label">Step 2</span> 指数和は Euler の公式で
+\[ e^{i\theta}+e^{-i\theta} = 2\cos\theta. \tag{3}\]
+代入して整理 (式 (2.102)):
+\[ \boxed{\,P(x,t) = \frac{1}{2}\!\left[\psi_{E_1}^2(x) + \psi_{E_2}^2(x)\right] + \psi_{E_1}(x)\psi_{E_2}(x)\,\cos\!\frac{(E_1-E_2)t}{\hbar}.\,} \]
+右辺第 2 項が <strong>干渉項</strong>。振動数 \(\omega_{12}=|E_1-E_2|/\hbar\) で時間振動する。
+</div>
+
+<div class="step">
+<span class="label">Step 3</span> エネルギー期待値を求める。\(\hat E\) を \(\psi\) に作用させると
+\[ \hat E\,\psi = \frac{1}{\sqrt 2}\!\left[E_1\psi_{E_1}e^{-iE_1 t/\hbar} + E_2\psi_{E_2}e^{-iE_2 t/\hbar}\right]. \tag{4}\]
+内積 \(\langle\hat E\rangle=\int\psi^*\hat E\psi\,dx\) を展開すると 4 項のうち交差項 \(\int\psi_{E_1}\psi_{E_2}dx\) は直交性で 0。残る対角項は時間因子が \(e^{iE_j t/\hbar}\cdot e^{-iE_j t/\hbar}=1\) で消える:
+\[ \langle\hat E\rangle = \frac{1}{2}\!\left[E_1\!\int\psi_{E_1}^2 dx + E_2\!\int\psi_{E_2}^2 dx\right] = \frac{E_1+E_2}{2}. \tag{5}\]
+</div>
+
+<div class="step">
+<span class="label">Step 4</span> 同様に \(\hat E^2\psi=\frac{1}{\sqrt 2}\!\left[E_1^2\psi_{E_1}e^{-iE_1 t/\hbar}+E_2^2\psi_{E_2}e^{-iE_2 t/\hbar}\right]\) より
+\[ \langle\hat E^2\rangle = \frac{E_1^2+E_2^2}{2}. \tag{6}\]
+ゆらぎを計算 (式 (2.101)):
+\[ (\Delta E)^2 = \langle\hat E^2\rangle - \langle\hat E\rangle^2 = \frac{E_1^2+E_2^2}{2} - \left(\frac{E_1+E_2}{2}\right)^2 = \frac{(E_1-E_2)^2}{4}. \tag{7}\]
+よって
+\[ \boxed{\,\Delta E = \frac{|E_1-E_2|}{2} \ne 0.\,} \]
+</div>
+
+<div class="example">
+<strong>定常状態との対比:</strong> 単一の固有状態 \(\psi_{E_j}\) なら \(\Delta E=0\) で確率密度も時間に依らない (問2)。重ね合わせると \(\Delta E\ne 0\) で確率密度に振動する干渉項が湧く。「固有値が確定する \(\Leftrightarrow\) 固有関数」という線形代数の関係が、波動関数の振る舞いとしてここに現れる。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト:</strong>
+<ul class="checklist">
+<li>\(|\psi|^2\) を 4 項に展開した</li>
+<li>\(e^{i\theta}+e^{-i\theta}=2\cos\theta\) で交差項をまとめた</li>
+<li>確率密度の式 (2.102) を box で書いた</li>
+<li>直交性 \(\int\psi_{E_1}\psi_{E_2}dx=0\) を使って \(\langle\hat E\rangle\) の交差項を消した</li>
+<li>\(\langle\hat E\rangle=(E_1+E_2)/2\), \(\langle\hat E^2\rangle=(E_1^2+E_2^2)/2\) を出した</li>
+<li>\(\Delta E=|E_1-E_2|/2\) を box で書いた</li>
+<li>定常状態 \(\Delta E=0\) と対比した</li>
+</ul>
+</div>
+
+<hr>
+
+<!-- =============================== 問4 =============================== -->
+<h2>問4 — 三角関数の直交性とフーリエ係数の抽出</h2>
+
+<div class="problem">
+<strong>問題:</strong> 区間 \([-L,L]\) で
+\[ \int_{-L}^{L}\sin\!\frac{n\pi x}{L}\,\sin\!\frac{m\pi x}{L}\,dx = L\,\delta_{nm} \quad (n,m=1,2,\dots) \quad \text{(式 (1.20))} \]
+が成り立つことを積和公式で示せ。さらに、関数 \(f(x)\) のフーリエ正弦級数展開
+\[ f(x) = \sum_{n=1}^{\infty} b_n\sin\!\frac{n\pi x}{L} \]
+を仮定したとき、係数 \(b_n\) が
+\[ b_n = \frac{1}{L}\int_{-L}^{L} f(x)\sin\!\frac{n\pi x}{L}\,dx \quad \text{(式 (1.23) と同型)} \]
+で取り出せることを直交性を用いて導け。
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> 関数空間の正規直交基底 \(\{u_n\}\) を内積で「射影」して係数を抜く操作は線形代数の核心。井戸の固有関数 \(u_n=\sqrt{2/a}\sin(n\pi x/a)\) を任意関数で展開するときも全く同じ式変形が出る。試験で「直交性を使ってフーリエ係数を出せ」と問われたら本問の論法で書ける。
+</div>
+
+<div class="example">
+<strong>流れの骨組み:</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>積和公式</strong> \(\sin A\sin B=\frac{1}{2}[\cos(A-B)-\cos(A+B)]\) で積を和に直す。</li>
+<li><strong>場合分け</strong>: \(n=m\) なら \(\cos(A-B)=1\) で積分=\(L\)、\(\cos(A+B)\) は \(2L\) 周期の整数倍で積分=0 \(\Rightarrow\) 全体 \(L\)。\(n\ne m\) なら両方が \([-L,L]\) で完全周期積分となり 0。</li>
+<li><strong>係数抽出</strong>: 展開式の両辺に \(\sin(m\pi x/L)\) を掛けて \([-L,L]\) で積分。直交性で右辺の和は \(n=m\) の項だけ残り、\(b_m\cdot L\)。両辺を \(L\) で割って完了。</li>
+</ol>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント (クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1:</strong> 積和公式 \(\sin A\sin B=\frac{1}{2}[\cos(A-B)-\cos(A+B)]\) を使う。\(A=n\pi x/L,\ B=m\pi x/L\)。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2:</strong> \(\int_{-L}^L\cos(k\pi x/L)dx\) は \(k=0\) なら \(2L\)、\(k\) が 0 でない整数なら 0 (周期 \(2L/|k|\) で 1 周期以上)。\(n=m\) なら \(A-B=0\) で \(\cos=1\)、\(A+B=2n\pi x/L\) で積分 0。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3:</strong> 展開式 \(f=\sum_n b_n\sin(n\pi x/L)\) の両辺に \(\sin(m\pi x/L)\) を掛けて項別積分。直交性で \(n=m\) 以外は消滅。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答</h3>
+
+<div class="step">
+<span class="label">Step 1</span> 積和公式
+\[ \sin\!\frac{n\pi x}{L}\sin\!\frac{m\pi x}{L} = \frac{1}{2}\!\left[\cos\!\frac{(n-m)\pi x}{L} - \cos\!\frac{(n+m)\pi x}{L}\right]. \tag{1}\]
+両辺を \([-L,L]\) で積分する。
+</div>
+
+<div class="step">
+<span class="label">Step 2</span> 補助公式 \((k\in\mathbb Z)\):
+\[ \int_{-L}^{L}\cos\!\frac{k\pi x}{L}\,dx = \begin{cases} 2L & (k=0) \\ \left[\dfrac{L}{k\pi}\sin\!\dfrac{k\pi x}{L}\right]_{-L}^{L} = 0 & (k\ne 0). \end{cases} \tag{2}\]
+<span class="comment">\(\sin k\pi=0\) のため \(k\ne 0\) の場合は 0。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 3</span> 場合分け。
+<br><strong>(i) \(n=m\) のとき:</strong> \(n-m=0\), \(n+m=2n\ne 0\)。よって
+\[ \int_{-L}^{L}\sin^2\!\frac{n\pi x}{L}dx = \frac{1}{2}\!\left[\int_{-L}^{L}1\,dx - \int_{-L}^{L}\cos\!\frac{2n\pi x}{L}dx\right] = \frac{1}{2}\,[\,2L - 0\,] = L. \tag{3}\]
+<br><strong>(ii) \(n\ne m\) のとき:</strong> \(n-m\ne 0\) かつ \(n+m\ne 0\)。両 cos の積分はともに 0:
+\[ \int_{-L}^{L}\sin\!\frac{n\pi x}{L}\sin\!\frac{m\pi x}{L}dx = \frac{1}{2}\,[\,0 - 0\,] = 0. \tag{4}\]
+まとめて
+\[ \boxed{\,\int_{-L}^{L}\sin\!\frac{n\pi x}{L}\sin\!\frac{m\pi x}{L}\,dx = L\,\delta_{nm}.\,} \]
+</div>
+
+<div class="step">
+<span class="label">Step 4</span> 係数の抽出。展開式の両辺に \(\sin(m\pi x/L)\) を掛けて \([-L,L]\) で積分:
+\[ \int_{-L}^{L} f(x)\sin\!\frac{m\pi x}{L}\,dx = \sum_{n=1}^{\infty} b_n\int_{-L}^{L}\sin\!\frac{n\pi x}{L}\sin\!\frac{m\pi x}{L}\,dx = \sum_{n=1}^{\infty} b_n\cdot L\,\delta_{nm} = L\,b_m. \tag{5}\]
+両辺を \(L\) で割って
+\[ \boxed{\,b_m = \frac{1}{L}\int_{-L}^{L} f(x)\sin\!\frac{m\pi x}{L}\,dx.\,} \]
+<span class="comment">直交基底に対する射影で係数が一発で取り出せる。これが「内積を取る」操作の関数空間版。</span>
+</div>
+
+<div class="example">
+<strong>井戸の固有関数とのつながり:</strong> 標準井戸 \(u_n=\sqrt{2/a}\sin(n\pi x/a)\) は区間 \([0,a]\) で直交正規 \(\int_0^a u_n u_m dx=\delta_{nm}\)。任意の初期状態 \(\psi(x,0)\) を \(\psi=\sum c_n u_n\) と展開するとき、\(c_n=\int_0^a u_n\psi\,dx\) も全く同じ論法。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト:</strong>
+<ul class="checklist">
+<li>積和公式を書いた</li>
+<li>補助公式 \(\int_{-L}^L\cos(k\pi x/L)dx\) の \(k=0\) と \(k\ne 0\) を分けた</li>
+<li>\(n=m\) で \(L\)、\(n\ne m\) で 0 を場合分けして示した</li>
+<li>直交関係を box で書いた</li>
+<li>展開式に \(\sin(m\pi x/L)\) を掛けて積分する操作を書いた</li>
+<li>直交性で和が 1 項だけ残ることを示し \(b_m=\frac{1}{L}\int f\sin\,dx\) を出した</li>
+</ul>
+</div>
+
+<hr>
+
+<!-- =============================== 問5 =============================== -->
+<h2>問5 — 交換子 \([\hat x,\hat p]=i\hbar\) と \([\hat x,\hat p^2]=2i\hbar\hat p\)</h2>
+
+<div class="problem">
+<strong>問題:</strong> 座標演算子 \(\hat x=x\) と運動量演算子 \(\hat p=\frac{\hbar}{i}\partial_x\) について、交換子の定義 \([\hat A,\hat B]=\hat A\hat B-\hat B\hat A\) (式 (2.109)) を用いて
+\[ [\hat x,\hat p] = i\hbar \quad \text{(式 (2.108))} \]
+をテスト関数 \(\psi(x)\) に作用させて示せ。さらにこれを使って
+\[ [\hat x,\hat p^2] = 2 i\hbar\,\hat p \]
+を導け。
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> 「演算子は順序が大事」を 1 行の積の微分で具現する。\([\hat x,\hat p^2]=2i\hbar\hat p\) は Ehrenfest \(d\langle\hat p\rangle/dt=-\langle\partial_x V\rangle\) の導出で本当に出てくるので、機械的に計算できるようにしておくと得点に直結する。
+</div>
+
+<div class="example">
+<strong>流れの骨組み:</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>テスト関数に作用</strong>: \([\hat x,\hat p]\psi=\hat x\hat p\psi-\hat p\hat x\psi\) を書き出し、\(\hat p(x\psi)\) を積の微分で展開。</li>
+<li><strong>共通項相殺</strong>: \(x\partial_x\psi\) の項が消えて \((\hbar/i)\psi=-i\hbar\psi\) と \(\hat x\partial_x\) の項。慎重に符号を追うと \(i\hbar\psi\)。テスト関数を外して \([\hat x,\hat p]=i\hbar\)。</li>
+<li><strong>2 乗版は恒等式</strong>: \([\hat x,\hat p^2]=\hat p[\hat x,\hat p]+[\hat x,\hat p]\hat p=\hat p(i\hbar)+(i\hbar)\hat p=2i\hbar\hat p\)。</li>
+</ol>
+<p style="margin-top:.6em;"><strong>暗記を減らす視点:</strong> 交換子は「ライプニッツ則」を満たす: \([\hat A,\hat B\hat C]=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]\)。これさえ覚えれば \([\hat x,\hat p^n]=ni\hbar\hat p^{n-1}\) も瞬時。</p>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント (クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1:</strong> \(\hat p(x\psi)=\frac{\hbar}{i}\partial_x(x\psi)=\frac{\hbar}{i}(\psi+x\partial_x\psi)\)。一方 \(\hat x(\hat p\psi)=x\cdot\frac{\hbar}{i}\partial_x\psi\)。引き算する。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2:</strong> \([\hat x,\hat p]\psi=x\cdot\frac{\hbar}{i}\partial_x\psi-\frac{\hbar}{i}(\psi+x\partial_x\psi)=-\frac{\hbar}{i}\psi=i\hbar\psi\)。\(\psi\) を外す。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3:</strong> \([\hat x,\hat p^2]\) は積のライプニッツ則 \([\hat A,\hat B\hat C]=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]\) を使う。両方の \([\hat x,\hat p]\) は \(i\hbar\) (定数なのでどちらの順番でも同じ)。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答</h3>
+
+<div class="step">
+<span class="label">Step 1</span> テスト関数 \(\psi(x)\) を用意して \([\hat x,\hat p]\psi\) を計算する。\(\hat x=x\)、\(\hat p=\frac{\hbar}{i}\partial_x\) を順番に作用させる。
+\[ \hat p(\hat x\,\psi) = \frac{\hbar}{i}\partial_x(x\psi) = \frac{\hbar}{i}\left(\psi + x\,\partial_x\psi\right). \tag{1}\]
+\[ \hat x(\hat p\,\psi) = x\cdot\frac{\hbar}{i}\partial_x\psi = \frac{\hbar}{i}\,x\,\partial_x\psi. \tag{2}\]
+</div>
+
+<div class="step">
+<span class="label">Step 2</span> 差を取る:
+\[ [\hat x,\hat p]\,\psi = \hat x\hat p\,\psi - \hat p\hat x\,\psi = \frac{\hbar}{i}\,x\,\partial_x\psi - \frac{\hbar}{i}\,(\psi + x\,\partial_x\psi) = -\frac{\hbar}{i}\,\psi. \tag{3}\]
+\(-\hbar/i = -\hbar\cdot(-i) = i\hbar\) より
+\[ [\hat x,\hat p]\,\psi = i\hbar\,\psi. \tag{4}\]
+\(\psi\) は任意なので
+\[ \boxed{\,[\hat x,\hat p] = i\hbar.\,} \quad \text{(式 (2.108))} \]
+</div>
+
+<div class="step">
+<span class="label">Step 3</span> \([\hat x,\hat p^2]\) を導く。交換子のライプニッツ則
+\[ [\hat A,\hat B\hat C] = [\hat A,\hat B]\hat C + \hat B[\hat A,\hat C] \tag{5}\]
+で \(\hat B=\hat C=\hat p\) とおく:
+\[ [\hat x,\hat p^2] = [\hat x,\hat p]\hat p + \hat p[\hat x,\hat p] = i\hbar\,\hat p + \hat p\cdot i\hbar = 2i\hbar\,\hat p. \tag{6}\]
+\(i\hbar\) は定数 (任意の演算子と交換) なので外に出せる。
+\[ \boxed{\,[\hat x,\hat p^2] = 2i\hbar\,\hat p.\,} \]
+</div>
+
+<div class="example">
+<strong>使いどころ:</strong> ハミルトニアン \(\hat H=\hat p^2/(2m)+V(\hat x)\) で \([\hat x,\hat H]=[\hat x,\hat p^2]/(2m)=i\hbar\hat p/m\)。これを Ehrenfest 型 \(\frac{d}{dt}\langle\hat x\rangle=\frac{i}{\hbar}\langle[\hat H,\hat x]\rangle\) に入れると \(\langle\hat p\rangle/m\) が出る (本問はこの正準計算の <em>線形代数側の道具</em> を整備している)。
+</div>
+
+<div class="caution">
+<strong>テスト関数を必ず添えること:</strong> \(\hat p(x\psi)\) を「\(\hat p x\psi=x\hat p\psi+(\hbar/i)\psi\)」と省略してしまうと、初学者は積の微分を忘れて符号や項を落としやすい。本番では <em>\(\psi\) に作用させた式</em> を 1 行は書いた方が安全。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト:</strong>
+<ul class="checklist">
+<li>テスト関数 \(\psi\) に作用させて積の微分で展開した</li>
+<li>\(x\partial_x\psi\) の項が引き算で消えると明示した</li>
+<li>\(-\hbar/i=i\hbar\) の符号変換を書いた</li>
+<li>\([\hat x,\hat p]=i\hbar\) を box で書いた</li>
+<li>ライプニッツ則 \([\hat A,\hat B\hat C]=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]\) を使った</li>
+<li>係数 2 を落とさず \([\hat x,\hat p^2]=2i\hbar\hat p\) を box で書いた</li>
+</ul>
+</div>
+
+<hr>
+
+<!-- =============================== 問6 =============================== -->
+<h2>問6 — パリティ演算子と対称井戸の偶奇分解</h2>
+
+<div class="problem">
+<strong>問題:</strong> パリティ演算子 \(\hat P\) を \((\hat P\psi)(x)=\psi(-x)\) で定義する。対称無限井戸 (\(V(-x)=V(x)\)) のハミルトニアン \(\hat H=\hat p^2/(2m)+V(\hat x)\) に対して、\(\hat H\) と \(\hat P\) が交換すること \([\hat H,\hat P]=0\) を示し、これより \(\hat H\) の固有関数が <strong>偶関数か奇関数のどちらか</strong> として選べることを論証せよ。さらに対称井戸 \([-a,a]\) の固有関数 \(u_n^{(+)}\) (偶), \(u_n^{(-)}\) (奇) が実際にこの分解と一致することを示せ (式 (3.40)(3.43))。
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> 「対称井戸の解が偶/奇に分かれる」のは計算で発見したのではなく <strong>対称性からの必然</strong>。\([\hat H,\hat P]=0\) \(\Rightarrow\) 同時固有関数が選べる、という線形代数の基本定理を波動関数の言葉で書く。試験で「なぜ偶奇に分けてよいか」と問われたらこの論法。
+</div>
+
+<div class="example">
+<strong>流れの骨組み:</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>\(\hat P\) の性質</strong>: \(\hat P^2=\hat 1\) (2 回反転で元に戻る)、固有値は \(\pm 1\) のみ。固有値 \(+1\) の固有関数 \(\Leftrightarrow\) 偶関数、\(-1\) \(\Leftrightarrow\) 奇関数。</li>
+<li><strong>\([\hat H,\hat P]=0\) の証明</strong>: \(\hat p^2\) は 2 階微分なので \(x\to -x\) で不変、\(V(-x)=V(x)\) より \(V\) も不変。テスト関数で確認。</li>
+<li><strong>同時固有関数の選択可能性</strong>: 縮退がない場合は固有関数が自動でパリティ固有関数になる。縮退があっても線形結合で偶/奇に組み替えられる。</li>
+<li><strong>井戸の解との整合</strong>: \(u_n^{(+)}(x)=\frac{1}{\sqrt a}\cos\frac{(2n-1)\pi x}{2a}\) は \(\cos(-\theta)=\cos\theta\) より偶。\(u_n^{(-)}(x)=\frac{1}{\sqrt a}\sin\frac{n\pi x}{a}\) は \(\sin\) より奇。固有値はそれぞれ \(\hat P u_n^{(\pm)}=\pm u_n^{(\pm)}\)。</li>
+</ol>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント (クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1:</strong> \(\hat P^2\psi(x)=\hat P\psi(-x)=\psi(x)\) なので \(\hat P^2=\hat 1\)。固有値方程式 \(\hat P\phi=\lambda\phi\) より \(\lambda^2=1\), \(\lambda=\pm 1\)。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2:</strong> \(\hat H\hat P\psi(x)=\hat H\psi(-x)\)、\(\hat P\hat H\psi(x)=(\hat H\psi)(-x)\)。両者が等しいことを示すには \(\hat p^2\) と \(V\) を別々に確かめる。\(\partial_x^2\) は \(x\to -x\) で不変 (chain rule で符号 2 個分が相殺)、\(V(-x)=V(x)\) は仮定。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3:</strong> 縮退がない場合: \(\hat H\psi_E=E\psi_E\) なら \(\hat H(\hat P\psi_E)=\hat P\hat H\psi_E=E(\hat P\psi_E)\) より \(\hat P\psi_E\) も同じ固有値の固有関数。縮退無しなら定数倍 \(\hat P\psi_E=c\psi_E\)、\(\hat P^2=1\) より \(c=\pm 1\)。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答</h3>
+
+<div class="step">
+<span class="label">Step 1</span> パリティ演算子の固有値。任意の \(\psi\) について
+\[ (\hat P^2\psi)(x) = \hat P\,\psi(-x) = \psi(x). \tag{1}\]
+よって \(\hat P^2=\hat 1\)。固有値方程式 \(\hat P\phi=\lambda\phi\) の両辺に再度 \(\hat P\) を作用させると \(\phi=\lambda^2\phi\) より \(\lambda^2=1\), \(\lambda=\pm 1\)。
+固有関数は
+\[ \lambda=+1: \phi(-x)=\phi(x) \;\; (\text{偶関数}), \qquad \lambda=-1: \phi(-x)=-\phi(x) \;\; (\text{奇関数}). \tag{2}\]
+</div>
+
+<div class="step">
+<span class="label">Step 2</span> \([\hat H,\hat P]=0\) の証明。テスト関数 \(\psi(x)\) に作用させる:
+\[ (\hat P\hat H\psi)(x) = (\hat H\psi)(-x) = -\frac{\hbar^2}{2m}\partial_x^2\psi(-x)\Big|_{x\to -x} + V(-x)\psi(-x). \tag{3}\]
+ここで \(\partial_x^2\psi(-x)=(\partial_x^2\psi)(-x)\) を確認する。\(g(x)=\psi(-x)\) と置くと連鎖則で \(g'(x)=-\psi'(-x)\), \(g''(x)=\psi''(-x)\) (符号 2 個分が相殺)。
+\[ (\hat P\hat H\psi)(x) = -\frac{\hbar^2}{2m}\psi''(-x) + V(-x)\psi(-x). \tag{4}\]
+一方
+\[ (\hat H\hat P\psi)(x) = \hat H\,\psi(-x) = -\frac{\hbar^2}{2m}\partial_x^2[\psi(-x)] + V(x)\psi(-x) = -\frac{\hbar^2}{2m}\psi''(-x) + V(x)\psi(-x). \tag{5}\]
+\(V(-x)=V(x)\) より (4) と (5) は一致するので
+\[ \boxed{\,[\hat H,\hat P] = 0.\,} \]
+</div>
+
+<div class="step">
+<span class="label">Step 3</span> 同時固有関数が選べる論証。\(\hat H\psi_E=E\psi_E\) とする。\(\hat P\) を作用させると
+\[ \hat H(\hat P\psi_E) = \hat P(\hat H\psi_E) = E\,(\hat P\psi_E). \tag{6}\]
+よって \(\hat P\psi_E\) も同じ固有値 \(E\) の \(\hat H\) の固有関数。
+<br><br>
+<strong>(i) 縮退がない場合:</strong> 固有値 \(E\) の固有空間が 1 次元なので \(\hat P\psi_E=c\,\psi_E\)。\(\hat P^2=\hat 1\) より \(c^2=1\), \(c=\pm 1\)。すなわち \(\psi_E\) 自身がパリティ固有関数 (偶か奇)。
+<br>
+<strong>(ii) 縮退がある場合:</strong> 同じ固有値の固有関数 2 つを \(\psi_E,\hat P\psi_E\) として
+\[ \psi_E^{(+)} = \tfrac{1}{2}(\psi_E + \hat P\psi_E), \quad \psi_E^{(-)} = \tfrac{1}{2}(\psi_E - \hat P\psi_E) \tag{7}\]
+を作れば \(\hat P\psi_E^{(\pm)}=\pm\psi_E^{(\pm)}\)。いずれの場合も <u>固有関数を偶/奇の組として選び直せる</u>。
+</div>
+
+<div class="step">
+<span class="label">Step 4</span> 対称井戸の解との整合。式 (3.40)(3.43) を確認する。
+<br>偶系列:
+\[ u_n^{(+)}(-x) = \frac{1}{\sqrt a}\cos\!\frac{(2n-1)\pi(-x)}{2a} = \frac{1}{\sqrt a}\cos\!\frac{(2n-1)\pi x}{2a} = u_n^{(+)}(x). \tag{8}\]
+よって \(\hat P u_n^{(+)} = +u_n^{(+)}\)。
+<br>奇系列:
+\[ u_n^{(-)}(-x) = \frac{1}{\sqrt a}\sin\!\frac{n\pi(-x)}{a} = -\frac{1}{\sqrt a}\sin\!\frac{n\pi x}{a} = -u_n^{(-)}(x). \tag{9}\]
+よって \(\hat P u_n^{(-)} = -u_n^{(-)}\)。
+<br>白紙再現ドリル 5 で導いた偶/奇の分解は、まさにこのパリティ固有関数による分解になっている。
+</div>
+
+<div class="example">
+<strong>一般化:</strong> 「\(\hat H\) と可換なエルミート演算子 \(\hat O\) があれば、両者の同時固有関数を基底に取れる」は線形代数 (可換な行列は同時対角化できる) の関数空間版。本問は \(\hat O=\hat P\) の例で、回転対称性なら角運動量、並進対称性なら運動量、と同じ構図が続く (こちらは範囲外なので今日は深入りしない)。
+</div>
+
+<div class="caution">
+<strong>標準井戸 \([0,a]\) ではこの議論は使えない:</strong> ポテンシャルが原点対称ではない (\(V(-x)\ne V(x)\)) ので \([\hat H,\hat P]\ne 0\)。固有関数 \(u_n=\sqrt{2/a}\sin(n\pi x/a)\) は \(x=a/2\) を中心にした偶/奇のような構造を持つが、原点 \(\hat P\) でのパリティで分類するものではない。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト:</strong>
+<ul class="checklist">
+<li>\(\hat P^2=\hat 1\) を示して固有値 \(\pm 1\) を出した</li>
+<li>固有値 \(+1\) が偶関数、\(-1\) が奇関数と対応づけた</li>
+<li>\(\partial_x^2\) が \(x\to -x\) で不変 (chain rule で符号 2 個分相殺) を確認した</li>
+<li>\(V(-x)=V(x)\) を仮定として使った</li>
+<li>\([\hat H,\hat P]=0\) を box で書いた</li>
+<li>\(\hat H\psi_E=E\psi_E\) なら \(\hat H(\hat P\psi_E)=E(\hat P\psi_E)\) を導いた</li>
+<li>縮退無/有の両ケースで偶/奇の組に直せることを示した</li>
+<li>\(u_n^{(+)}\) は偶、\(u_n^{(-)}\) は奇と確認した</li>
+</ul>
+</div>
+
+<hr>
+
+<nav class="nav" style="margin:3em 0 0;border-top:1px solid #ddd;border-bottom:none;padding-top:.8em;">
+<a href="演習_00_使い方と1日プラン.html">使い方と1日プラン</a>
+<a href="演習_05_模擬試験B.html">← 模擬試験B</a>
+</nav>
+
+</body>
+</html>

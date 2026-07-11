@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session 0: 周辺概念の存在意義</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session 0: 周辺概念の存在意義</h1>
+
+<div class="banner">
+このセッションは <strong>過去問ゼロ出題</strong> の範囲。深入りせず、<strong>「なぜそんな道具が必要だったのか」</strong> という存在理由だけ掴む。
+試験で用語が出てきたとき「あ、あの話か」と思える状態がゴール。
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>「有限試行は素朴に扱える → 無限試行で困る → 数学的に補強する」という流れに沿って一気に下る。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. 有限試行の素朴な確率</strong> [前提]<br>
+      <span class="why">出発点。骰子レベル。これが無限になると破綻する</span>
+    </li>
+    <li>
+      <strong>2. 無限試行で起きる矛盾</strong> [★]<br>
+      <span class="why">σ加法族が必要になる動機。ここを理解すれば後は自然に流れる</span>
+    </li>
+    <li>
+      <strong>3. σ加法族・Lebesgue 測度</strong> [★]<br>
+      <span class="why">矛盾の解決策。連続値の確率を「区間の長さ」で測る</span>
+    </li>
+    <li>
+      <strong>4. 零集合と "ほとんど確実 a.s."</strong> [★]<br>
+      <span class="why">「確率 0 でも起こりうる」のからくり</span>
+    </li>
+    <li>
+      <strong>5. Riemann 積分 vs Lebesgue 積分</strong> [補足]<br>
+      <span class="why">確率密度は Lebesgue 積分で扱う。違いは一言だけ押さえる</span>
+    </li>
+    <li>
+      <strong>6. Čebyšëv の不等式 → 大数の法則</strong> [★]<br>
+      <span class="why">「サンプル平均が真の平均に近づく」ことの保証。CLT の前段</span>
+    </li>
+    <li>
+      <strong>7. モーメント</strong> [補足]<br>
+      <span class="why">分散の一般化。Session 4 (CLT) で特性関数の Taylor 展開と結びつく</span>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2>1. 有限試行の素朴な確率</h2>
+
+  <div class="key-point">
+    <strong>出発点:</strong> 標本空間 \(\Omega\) が有限なら、確率は <strong>「事象に属する標本点の数 / 全部」</strong> で定義できる。
+  </div>
+
+  <p>骰子振りなら \(\Omega = \{1,2,3,4,5,6\}\)、事象 \(A = \{2,4,6\}\)(偶数) として \(P(A) = 3/6 = 1/2\)。</p>
+
+  <p>確率測度 \(P\) が満たすべき性質は3つだけ:</p>
+
+  <div class="key-point">
+\[
+\begin{aligned}
+\text{(P.1)} \quad & P(A) \geq 0 \\
+\text{(P.2)} \quad & P(A+B) = P(A) + P(B) \quad (A, B \text{ が排反のとき}) \\
+\text{(P.3)} \quad & P(\Omega) = 1
+\end{aligned}
+\]
+  </div>
+
+  <p>(P.2) は <strong>有限個の排反事象の和</strong> についての加法性。これでうまくいくのは \(\Omega\) が有限の場合だけ。</p>
+
+  <p class="bridge">→ 次は、これが無限試行で破綻する様子を見る。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2>2. 無限試行で起きる矛盾</h2>
+
+  <p><strong>「区間 \((0,1]\) から1点を無作為に選ぶ」</strong> 試行を考える。標本点が無限個 (非可算) ある。</p>
+
+  <p>1点 \(\{a\}\) の確率を考えてみる:</p>
+
+  <div class="example">
+    <p><strong>ケース1: \(P(\{a\}) = \varepsilon &gt; 0\) とする</strong></p>
+    <p>全標本点が同様に起こりやすいなら、可算個の点 \(\{1, 1/2, 1/3, \ldots\}\) の和の確率は無限大に発散:</p>
+    \[
+    \sum_{n=1}^\infty P\left(\left\{\tfrac{1}{n}\right\}\right) = \sum_{n=1}^\infty \varepsilon \to \infty
+    \]
+    <p>これは \(P(\Omega) = 1\) と矛盾する。</p>
+
+    <p><strong>ケース2: \(P(\{a\}) = 0\) とする</strong></p>
+    <p>0 をいくら足しても 0 なので、可算和では \(P(\Omega) = 0\) になってしまう。これも (P.3) と矛盾。</p>
+  </div>
+
+  <div class="key-point">
+    <strong>結論:</strong> 有限和の加法性 (P.2) だけでは無限試行を扱えない。<strong>加法性を可算和に拡張</strong> する必要がある。
+  </div>
+
+  <p class="bridge">→ 次は、どう拡張するかを見る。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2>3. σ加法族と Lebesgue 測度</h2>
+
+  <h3>σ加法族 = 「測れる事象の集まり」</h3>
+
+  <p>確率測度 \(P\) で確率の値を計算できる対象 (= 関数 \(P\) の定義域) を \(\mathcal{F}\) と書く。これは事象の集合の集まりで、以下を満たす必要がある:</p>
+
+  <div class="key-point">
+\[
+\begin{aligned}
+(\sigma.1) \quad & \Omega \in \mathcal{F} \\
+(\sigma.2) \quad & A \in \mathcal{F} \Rightarrow A^c \in \mathcal{F} \\
+(\sigma.3) \quad & A_n \in \mathcal{F}\ (n=1,2,\ldots) \Rightarrow \bigcup_{n=1}^\infty A_n \in \mathcal{F}
+\end{aligned}
+\]
+  </div>
+
+  <p>意味は素朴:</p>
+  <ul>
+    <li>\((\sigma.1)\): 全事象は測れる</li>
+    <li>\((\sigma.2)\): 測れる事象の余事象も測れる</li>
+    <li>\((\sigma.3)\): <strong>可算個</strong>の測れる事象の和も測れる ← ここが鍵</li>
+  </ul>
+
+  <p>そして (P.2) を可算版に拡張:</p>
+
+  <div class="key-point">
+    <strong>σ-加法性:</strong>
+\[
+P\left(\sum_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty P(A_n) \quad (A_n \text{ が排反})
+\]
+  </div>
+
+  <h3>Lebesgue 測度 = 「区間の長さ」を測度として採用</h3>
+
+  <p>\((0,1]\) から1点を取る試行で、区間 \([a,b]\) の確率を素朴に <strong>長さ \(b-a\)</strong> と定義する。これを <strong>Lebesgue 測度</strong> と呼ぶ。</p>
+
+  <div class="example">
+    <p>区間 \([0.2, 0.5]\) の確率 = \(0.5 - 0.2 = 0.3\)</p>
+    <p>1点 \(\{0.3\}\) の確率 = \(0.3 - 0.3 = 0\) (連続値では各点の確率は 0)</p>
+  </div>
+
+  <p>Lebesgue 測度の定義域となる σ加法族を <strong>Borel 集合族</strong> という。可算個の区間の和・差・交・余で作れる集合全体。</p>
+
+  <p class="bridge">→ 次は「確率0なのに起こる」というパラドックスを処理する用語。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4. 零集合と "ほとんど確実 a.s."</h2>
+
+  <div class="key-point">
+    <strong>零集合:</strong> 空集合ではないのに、確率が 0 となる事象。<br>
+    例: \((0,1]\) 上の Lebesgue 測度における1点 \(\{0.5\}\)、または有理数全体 \(\mathbb{Q} \cap (0,1]\)。
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい:</strong> 「\(P(A) = 0\)」と「事象 \(A\) が決して起こらない」は<strong>別</strong>。<br>
+    1点 \(\{0.5\}\) の確率は 0 だが、ルーレットを回せば実際にその点に止まり得る。
+  </div>
+
+  <p>確率 1 で成り立つ条件を表す言い回しが <strong>"ほとんど確実に (almost surely, a.s.)"</strong>。</p>
+
+  <div class="example">
+    <p>「ルーレットの目盛りは無理数である a.s.」</p>
+    <p>= 有理数になる事象 (零集合) の余事象が確率 1</p>
+    <p>= 有理数になる "可能性" はあるが、その確率は 0</p>
+  </div>
+
+  <p class="bridge">→ 次は積分の話。確率密度は Lebesgue 積分で表現される。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2>5. Riemann 積分 vs Lebesgue 積分</h2>
+
+  <p>確率密度を扱うとき登場する2種類の積分。違いは <strong>「どの軸で区分するか」</strong>。</p>
+
+  <table>
+    <tr><th>項目</th><th>Riemann 積分</th><th>Lebesgue 積分</th></tr>
+    <tr><td>区分する軸</td><td>x軸 (定義域)</td><td>y軸 (値域)</td></tr>
+    <tr><td>イメージ</td><td>縦の短冊で区切って足す</td><td>横の短冊で区切って足す</td></tr>
+    <tr><td>得意</td><td>連続関数</td><td>かなり病的な関数まで OK</td></tr>
+  </table>
+
+  <div class="example">
+    <p><strong>Dirichlet 関数</strong>: \(f(x) = 1\) (\(x\) が有理数), \(f(x) = 0\) (無理数)</p>
+    <p>Riemann 積分: どの短冊にも有理数と無理数が混在 → 上和 1、下和 0 で収束しない → <strong>積分不可能</strong></p>
+    <p>Lebesgue 積分: 有理数全体は零集合 (測度 0) なので \(\int f \, d\mu = 1 \cdot 0 + 0 \cdot 1 = 0\) → <strong>積分可能</strong></p>
+  </div>
+
+  <div class="banner">
+    試験では「普通の連続関数」しか出てこないので、両者の値は一致する。<strong>記法上 \(\int f(x)\,dx\) で書ければよい</strong>。違いを意識する必要はほぼない。
+  </div>
+
+  <p class="bridge">→ 次は確率の評価ツール。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <h2>6. Čebyšëv の不等式 → 大数の法則</h2>
+
+  <h3>Čebyšëv の不等式: 「平均から大きく外れる確率」を分散で抑える</h3>
+
+  <div class="key-point">
+    任意の確率変数 \(X\) と任意の \(a &gt; 0\) に対して
+\[
+P(|X - E[X]| &gt; a) \leq \frac{\mathrm{Var}(X)}{a^2}
+\]
+  </div>
+
+  <p>意味: <strong>分散が小さい変数は、平均から大きく外れる確率も小さい</strong>。</p>
+
+  <div class="example">
+    <p>\(E[X] = 50\), \(\sigma = \sqrt{\mathrm{Var}(X)} = 10\) のとき:</p>
+    <ul>
+      <li>\(P(|X-50| &gt; 10) \leq 100/100 = 1\) (意味のある評価ではない)</li>
+      <li>\(P(|X-50| &gt; 20) \leq 100/400 = 0.25\)</li>
+      <li>\(P(|X-50| &gt; 30) \leq 100/900 \approx 0.111\)</li>
+    </ul>
+    <p>外れ幅 \(a\) を大きくするほど、確率の上限は \(1/a^2\) のオーダーで小さくなる。</p>
+  </div>
+
+  <h3>大数の法則: 「サンプル平均は真の平均に近づく」</h3>
+
+  <p>独立な確率変数列 \(X_1, X_2, \ldots\) (有界な分散) を考え、サンプル平均 \(\bar{X}_n = S_n / n\) を定義。</p>
+
+  <div class="key-point">
+    <strong>弱法則:</strong> 任意の \(\varepsilon &gt; 0\) に対して
+\[
+\lim_{n\to\infty} P\left(\left|\frac{S_n}{n} - \mu\right| &gt; \varepsilon\right) = 0
+\]
+    (確率収束)
+  </div>
+
+  <p><strong>なぜ成り立つか</strong> (Čebyšëv からすぐ出る):</p>
+
+  \[
+  P\left(\left|\frac{S_n}{n} - \mu\right| &gt; \varepsilon\right)
+  \;\overset{\text{Čebyšëv}}{\leq}\; \frac{\mathrm{Var}(S_n/n)}{\varepsilon^2}
+  \;=\; \frac{\mathrm{Var}(S_n)}{n^2 \varepsilon^2}
+  \;\overset{\text{独立}}{=}\; \frac{n \cdot \sigma^2}{n^2 \varepsilon^2}
+  \;=\; \frac{\sigma^2}{n \varepsilon^2} \to 0
+  \]
+
+  <p>つまり <strong>分散が \(n\) で割られて消えていく</strong> ことが本質。</p>
+
+  <div class="caution">
+    <strong>強法則と弱法則の違い</strong>:
+    <ul>
+      <li>弱法則: 確率収束 (各 \(n\) で確率を評価)</li>
+      <li>強法則 (Kolmogorov): 概収束 (a.s. で収束)</li>
+    </ul>
+    試験では区別を厳密に問わないことが多いが、「強い方が概収束」と覚える。
+  </div>
+
+  <p class="bridge">→ Session 4 で扱う <strong>中心極限定理 (CLT)</strong> は「サンプル平均が \(\sigma/\sqrt{n}\) のスケールで正規分布になる」というより強い主張。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+  <h2>7. モーメント</h2>
+
+  <h3>2つの表記から</h3>
+
+  <p>確率変数 \(X\) を「数値で要約」する道具がモーメント。表記は2種類ある:</p>
+
+  <div class="key-point">
+    <strong>原点まわりの \(k\) 次モーメント</strong> (単に「\(k\) 次モーメント」とも):
+\[
+m_k = E[X^k]
+\]
+    <strong>平均まわりの \(k\) 次中心モーメント</strong>:
+\[
+\mu_k = E\bigl[(X - E[X])^k\bigr]
+\]
+  </div>
+
+  <h3>記号の読み方</h3>
+
+  <ul>
+    <li><strong>\(m\)</strong>: <code>moment</code> の頭文字</li>
+    <li><strong>\(\mu\)</strong> (ミュー): ギリシャ文字。<strong>「中心」</strong>モーメントを表すのに使う慣習</li>
+    <li><strong>添字 \(k\)</strong>: 何乗するか (1次・2次・3次・…)</li>
+    <li><strong>\(E[\,\cdot\,]\)</strong>: 期待値 (平均) を取る操作</li>
+    <li><strong>\(X - E[X]\)</strong>: 「平均からのずれ」</li>
+  </ul>
+
+  <p>つまり \(m_k\) は <strong>「\(X\) を \(k\) 乗してから平均を取る」</strong>、\(\mu_k\) は <strong>「平均からのずれを \(k\) 乗してから平均を取る」</strong>。</p>
+
+  <h3>各次数が何を表すか</h3>
+
+  <table>
+    <tr><th>次数</th><th>原点まわり \(m_k\)</th><th>中心モーメント \(\mu_k\)</th><th>意味</th></tr>
+    <tr><td>1</td><td>\(m_1 = E[X]\)</td><td>\(\mu_1 = 0\) (定義より常に)</td><td>分布の <strong>中心の位置</strong></td></tr>
+    <tr><td>2</td><td>\(m_2 = E[X^2]\)</td><td>\(\mu_2 = \mathrm{Var}(X)\)</td><td>分布の <strong>広がり (分散)</strong></td></tr>
+    <tr><td>3</td><td>\(m_3 = E[X^3]\)</td><td>\(\mu_3\)</td><td>左右の <strong>非対称性 (歪度)</strong></td></tr>
+    <tr><td>4</td><td>\(m_4 = E[X^4]\)</td><td>\(\mu_4\)</td><td>裾の重さ・<strong>尖り具合 (尖度)</strong></td></tr>
+  </table>
+
+  <p>つまりモーメントは <strong>分布の形を次数を上げながら細かく要約していく</strong> 道具。次数を増やすほど分布についてより細かい情報が取れる。</p>
+
+  <div class="key-point">
+    特に <strong>2次中心モーメントが分散</strong>:
+\[
+\mathrm{Var}(X) = E[(X - E[X])^2] = \mu_2
+\]
+    1次中心モーメント \(\mu_1\) は常にゼロ (平均からのずれの平均はゼロ) なので情報がない → 分散から先が意味を持つ。
+  </div>
+
+  <h3>なぜ「モーメント」と呼ぶ?</h3>
+
+  <p>物理の <strong>「力のモーメント」「慣性モーメント」と同じ語源</strong>。質量分布と確率分布が数学的に同型なので:</p>
+
+  <table>
+    <tr><th>物理 (質量分布)</th><th>確率 (分布)</th></tr>
+    <tr><td>質点の質量 \(m_i\)</td><td>確率 \(P(x)\) または密度 \(f(x)\)</td></tr>
+    <tr><td>重心 \(= \sum m_i x_i / \sum m_i\)</td><td>平均 \(E[X] = \int x f(x)\,dx\)</td></tr>
+    <tr><td>慣性モーメント \(= \sum m_i (x_i - \bar{x})^2\)</td><td>分散 \(= E[(X - E[X])^2]\)</td></tr>
+  </table>
+
+  <p>「<strong>確率の重心が平均、確率の慣性モーメントが分散</strong>」と思えば直感的。</p>
+
+  <h3>\(m_k\) と \(\mu_k\) は互いに書き換えられる</h3>
+
+  <p>二項展開で繋がる。例えば \(\mu_2\) は:</p>
+
+  \[
+  \mu_2 = E[(X - E[X])^2] = E[X^2] - 2 E[X]\,E[X] + (E[X])^2 = m_2 - m_1^2
+  \]
+
+  <p>これは見慣れた式「\(\mathrm{Var}(X) = E[X^2] - (E[X])^2\)」そのもの。同様に \(\mu_3, \mu_4\) も \(m_1, m_2, \ldots\) で書ける。</p>
+
+  <h3>具体例: 標準正規分布 \(N(0,1)\)</h3>
+
+  <div class="example">
+    <ul>
+      <li>\(m_1 = E[X] = 0\) (中心が 0)</li>
+      <li>\(m_2 = E[X^2] = 1\) (分散がそのまま)</li>
+      <li>\(\mu_2 = m_2 - m_1^2 = 1\) (分散)</li>
+      <li>\(\mu_3 = 0\) (左右対称な分布だから歪度ゼロ)</li>
+      <li>\(\mu_4 = 3\) (正規分布の尖度の基準値)</li>
+    </ul>
+  </div>
+
+  <h3>特性関数とのつながり (本題)</h3>
+
+  <p>Session 4 で扱う <strong>特性関数</strong> \(\phi(s) = E[e^{isX}]\) を Taylor 展開する。指数関数の展開を使うと:</p>
+
+  \[
+  e^{isX} = 1 + (isX) + \frac{(isX)^2}{2!} + \frac{(isX)^3}{3!} + \cdots
+  \]
+
+  <p>両辺の期待値を取って(線形性):</p>
+
+  \[
+  \phi(s) = 1 + is\,\underbrace{E[X]}_{m_1} + \frac{(is)^2}{2!}\,\underbrace{E[X^2]}_{m_2} + \frac{(is)^3}{3!}\,\underbrace{E[X^3]}_{m_3} + \cdots
+  \]
+
+  <div class="key-point">
+    <strong>結論</strong>: 特性関数を Taylor 展開すると、各次数の係数に <strong>\(k\) 次モーメント \(m_k\)</strong> がそのまま現れる。
+\[
+\phi(s) = \sum_{k=0}^\infty \frac{(is)^k}{k!} m_k
+\]
+  </div>
+
+  <p>これが <strong>「特性関数 1 つで分布の全情報が決まる」</strong> ことの正体。モーメントを全部知れば分布が決まり、それを1つの関数にパッケージしたものが特性関数。</p>
+
+  <div class="banner">
+    <strong>Session 4 (CLT) で 2 次までで止める理由</strong>:<br>
+    標準化された変数 \(Y_{nk} = (X_k - \mu)/(\sigma\sqrt{n})\) では \(E[Y] = 0\)、\(E[Y^2] = 1/n\) なので、特性関数の Taylor 展開は
+\[
+\phi_{Y_{nk}}(s) = 1 + is \cdot 0 - \frac{s^2}{2}\cdot \frac{1}{n} + O(s^3) = 1 - \frac{s^2}{2n} + \frac{r_n(s)}{n}
+\]
+    となる。1 次は消え、3 次以降は \(n\to\infty\) で潰れる。<strong>残るのは 2 次モーメント (分散) の情報だけ</strong> → だから CLT は分布の形に依らず、分散だけで決まる正規分布に収束する。
+  </div>
+
+  <div class="caution">
+    <strong>注意:</strong> \(m_k\) と \(\mu_k\) の混同に気をつける。
+    <ul>
+      <li>「\(k\) 次モーメント」と単に言われたら通常 \(m_k = E[X^k]\) (原点まわり)</li>
+      <li>「\(k\) 次中心モーメント」または「平均まわりの \(k\) 次モーメント」なら \(\mu_k\)</li>
+      <li>分散は \(\mu_2\) であって \(m_2\) ではない (ただし \(E[X]=0\) なら一致)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ セルフチェック ============ -->
+<section>
+  <h2>セルフチェック</h2>
+
+  <p>口頭で答えられるか確認 (流れを掴めていれば全部すぐ出るはず):</p>
+
+  <ol>
+    <li>なぜ σ加法族 が必要なのか?
+      <div class="example">→ 無限試行で素朴な加法性が破綻するから。可算和まで拡張すれば矛盾しない</div>
+    </li>
+    <li>Lebesgue 測度って何?
+      <div class="example">→ 区間の長さに対応する確率の測り方。連続値の確率を矛盾なく扱える</div>
+    </li>
+    <li>"a.s." は何の略で何を意味する?
+      <div class="example">→ almost surely。余事象が零集合 (= 確率 0)、つまり確率 1 で成り立つ</div>
+    </li>
+    <li>Čebyšëv の不等式は何を主張?
+      <div class="example">→ 平均から \(a\) 以上外れる確率は \(\mathrm{Var}/a^2\) で抑えられる</div>
+    </li>
+    <li>大数の法則はなぜ成り立つ?
+      <div class="example">→ サンプル平均の分散が \(\sigma^2/n\) で 0 に近づくから (Čebyšëv で評価)</div>
+    </li>
+    <li>モーメントって何で、分散とどう関係する?
+      <div class="example">→ \(m_k = E[X^k]\)。分散は平均のまわりの 2次中心モーメント</div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>次のセッション</h2>
+  <p><strong>Session 1: 特性関数とは何か・なぜ便利か</strong></p>
+  <p>確率変数を「複素数の指数関数の平均」として変換する道具 \(\phi(s) = E[e^{isX}]\) を導入。一様分布と正規分布で実際に導出して、何が嬉しいのかを掴む。</p>
+</section>
+
+</body>
+</html>

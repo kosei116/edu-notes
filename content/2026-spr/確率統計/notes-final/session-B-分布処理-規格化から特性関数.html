@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session B: 分布処理6ステップ ①〜④</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.flowcard {
+  background: #f3e5f5;
+  border: 2px solid #8e24aa;
+  padding: 1em 1.2em;
+  margin: 1.2em 0;
+  border-radius: 6px;
+}
+.flowcard h3 { margin-top: 0; color: #6a1b9a; }
+.checklist {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em 0.8em 1em;
+  margin: 1em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.warn-big {
+  background: #fff3e0;
+  border: 2px solid #f9a825;
+  padding: 1em 1.2em;
+  margin: 1.5em 0;
+  border-radius: 6px;
+  font-size: 1.05em;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.step-table td.now { background: #fff8e1; font-weight: bold; }
+.step-table td.later { background: #f0f0f0; color: #888; }
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session B: 分布処理6ステップ ①〜④（規格化・平均・分散・特性関数）</h1>
+
+<div class="warn-big">
+<strong>🎯 このセッションの狙い</strong><br>
+未知の分布が問題に出ても慌てない。<strong>「規格化 → 平均 → 分散 → 特性関数」を機械的に回す筋肉</strong>を作る。<br>
+大問1・2は3年連続でこの形。誘導に乗れば必ず取れる得点源。
+</div>
+
+<!-- ============ 全体像 ============ -->
+<section>
+  <h2>まず全体像：6ステップとは</h2>
+
+  <p>どんな分布 \(f(x;\theta)\) が来ても、同じ順番で処理する。今回はこの前半 ①〜④。⑤⑥ は Session C（Fisher情報量・最尤推定量）で扱う。</p>
+
+  <table class="step-table">
+    <tr><th>ステップ</th><th>やること</th><th>使う道具</th></tr>
+    <tr><td class="now">① 規格化</td><td>\(\sum f=1\) / \(\int f=1\) から定数を決める</td><td>等比級数 / ガンマ積分</td></tr>
+    <tr><td class="now">② 平均</td><td>\(E[X]=\sum x f\) / \(\int x f\,dx\)</td><td>ガンマ積分・部分積分</td></tr>
+    <tr><td class="now">③ 分散</td><td>\(\mathrm{Var}(X)=E[X^2]-(E[X])^2\)</td><td>2次モーメント</td></tr>
+    <tr><td class="now">④ 特性関数</td><td>\(\phi(s)=E[e^{isX}]\)</td><td>等比級数 / 指数合成・平方完成</td></tr>
+    <tr><td class="later">⑤ Fisher情報量</td><td>\(I(\theta)=E[-\partial_\theta^2 \log f]\)</td><td>→ Session C</td></tr>
+    <tr><td class="later">⑥ 最尤推定量</td><td>\(\ell'(\theta)=0\) を解く</td><td>→ Session C</td></tr>
+  </table>
+
+  <div class="banner">
+    ①〜④ は「分布そのものの性質」。⑤⑥ は「その分布から母数 \(\theta\) を推定する話」。①〜④ で計算した特性関数や分散が、⑤⑥ や大問3（信頼区間・検定）でそのまま再利用される。<strong>ここは全ての土台。</strong>
+  </div>
+</section>
+
+<!-- ============ ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>①〜④ は前のステップの結果を次で使うので、素直に順番通りに進める。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. ① 規格化 [★★★]</strong> — 定数を \(\sum f=1\) / \(\int f=1\) で決める。全ての出発点<br>
+      <span class="why">なぜ最初：規格化しないと平均も分散も計算できない</span>
+    </li>
+    <li>
+      <strong>2. ②平均・③分散 [★★★]</strong> — \(E[X]\) と \(E[X^2]-(E[X])^2\)<br>
+      <span class="why">なぜここ：①の道具（ガンマ積分・級数）をそのまま高次に流用する</span>
+    </li>
+    <li>
+      <strong>3. ④ 特性関数 [★★★]</strong> — \(\phi(s)=E[e^{isX}]\)。毎年必出の得点源<br>
+      <span class="why">なぜここ：中間で鍛えた計算が統計でもそのまま効く。大問1・2でほぼ確実に問われる</span>
+    </li>
+    <li>
+      <strong>4. ④の応用：特性関数 → モーメント [★★]</strong> — \(E[X]=\phi'(0)/i\)<br>
+      <span class="why">なぜここ：2025大問1(c)で実際に出た。④が解けた後の上乗せ</span>
+    </li>
+    <li>
+      <strong>5. 分布別まとめ（6分布）[★★★]</strong> — Poisson・幾何・ベルヌーイ・指数・ガンマ型・正規<br>
+      <span class="why">なぜ最後：①〜④の道具が揃ってから、過去問の分布で一気に反復する</span>
+    </li>
+  </ol>
+
+  <h3>出題予測（大問1・2）</h3>
+  <ul>
+    <li><strong>計算問題</strong>：規格化定数・平均・分散・特性関数（①〜④すべて毎年）</li>
+    <li><strong>計算問題</strong>：特性関数の微分から平均を出す（2025(c)型 → 要点4）</li>
+    <li><strong>定義問題</strong>：特性関数の定義 \(\phi(s)=E[e^{isX}]\)（参考欄に印字されるので暗記不要、使えることが大事）</li>
+  </ul>
+</section>
+
+<!-- ============ 1. 規格化 ============ -->
+<section>
+  <h2>1. ① 規格化 — 定数を確率の総和=1 で決める</h2>
+
+  <div class="key-point">
+    <strong>やること：</strong>密度/確率に付いた未知定数を、<br>
+    離散なら \(\displaystyle\sum_x f(x)=1\)、連続なら \(\displaystyle\int f(x)\,dx=1\)<br>
+    に代入して解く。これだけ。
+  </div>
+
+  <p>ここで詰まらないための道具が2つ。離散は<strong>等比級数</strong>、連続は<strong>ガンマ積分</strong>。</p>
+
+  <div class="key-point">
+    <strong>離散の道具（級数）</strong>
+    \[
+    \sum_{x=0}^{\infty} r^x = \frac{1}{1-r}\quad(|r|<1),
+    \qquad
+    \sum_{x=0}^{\infty} \frac{\lambda^x}{x!} = e^{\lambda}
+    \]
+    <strong>連続の道具（ガンマ積分）</strong>
+    \[
+    \int_{0}^{\infty} x^{k} e^{-ax}\,dx = \frac{k!}{a^{k+1}}\quad(a>0,\; k=0,1,2,\dots)
+    \]
+  </div>
+
+  <p>ガンマ積分は \(k\) を変えるだけで平均（\(k{=}1\)）や2次モーメント（\(k{=}2\)）にそのまま使える。1本覚えれば ①②③ を貫通する。</p>
+
+  <div class="example">
+    <strong>3つの実例（数値は<a href="#table">分布別表</a>と一致）</strong>
+    <ul>
+      <li><strong>Poisson</strong> \(f=\alpha\lambda^x/x!\)：\(\sum \alpha\lambda^x/x! = \alpha e^{\lambda}=1\) より \(\alpha=e^{-\lambda}\)</li>
+      <li><strong>指数</strong> \(g=\beta e^{-y/\theta}\)：\(\int_0^\infty \beta e^{-y/\theta}dy=\beta\theta=1\)（\(a=1/\theta,\,k=0\)）より \(\beta=1/\theta\)</li>
+      <li><strong>ガンマ型</strong> \(g=\beta\,y\,e^{-\theta y}\)：\(\int_0^\infty \beta\,y\,e^{-\theta y}dy=\beta/\theta^2=1\)（\(a=\theta,\,k=1\)）より \(\beta=\theta^2\)</li>
+    </ul>
+  </div>
+
+  <div class="caution">
+    <strong>つまずきポイント</strong>
+    <ul>
+      <li>級数の \(|r|<1\) を確認しない。幾何分布 \(\lambda(1-\lambda)^x\) は \(r=1-\lambda\) なので \(0<\lambda\le 1\) で収束。</li>
+      <li>積分範囲。連続分布はたいてい \(y>0\)（\(0\to\infty\)）。正規だけ \(-\infty\to\infty\)。</li>
+      <li>幾何・ベルヌーイ・正規は<strong>もともと規格化済み</strong>（定数が式に入っていない）。「①は不要」と気づくのも正解。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 規格化で分布が確定したら、同じ級数・ガンマ積分を \(x\) 倍・\(x^2\) 倍して平均と分散へ。</p>
+</section>
+
+<!-- ============ 2. 平均・分散 ============ -->
+<section>
+  <h2>2. ②平均・③分散 — 同じ積分を高次にするだけ</h2>
+
+  <div class="key-point">
+    <strong>平均</strong>：\(\displaystyle E[X]=\sum_x x\,f(x)\) または \(\displaystyle\int x\,f(x)\,dx\)<br>
+    <strong>分散</strong>：\(\mathrm{Var}(X)=E[X^2]-(E[X])^2\)（定義 \(E[(X-E[X])^2]\) より計算が速い）
+  </div>
+
+  <p>連続分布ではガンマ積分の \(k\) を上げるだけ。\(E[X]\) なら \(k{=}1\)、\(E[X^2]\) なら \(k{=}2\)。部分積分をわざわざ展開しなくても公式一発で終わる。</p>
+
+  <div class="example">
+    <strong>指数分布</strong> \(g=\tfrac{1}{\theta}e^{-y/\theta}\)（規格化後）
+    \[
+    \begin{aligned}
+    E[Y] &= \frac{1}{\theta}\int_0^\infty y\,e^{-y/\theta}dy = \frac{1}{\theta}\cdot\frac{1!}{(1/\theta)^2}=\theta \\
+    E[Y^2] &= \frac{1}{\theta}\int_0^\infty y^2 e^{-y/\theta}dy = \frac{1}{\theta}\cdot\frac{2!}{(1/\theta)^3}=2\theta^2 \\
+    \mathrm{Var}(Y) &= 2\theta^2-\theta^2=\theta^2
+    \end{aligned}
+    \]
+  </div>
+
+  <div class="example">
+    <strong>ガンマ型</strong> \(g=\theta^2\,y\,e^{-\theta y}\)（規格化後）
+    \[
+    \begin{aligned}
+    E[Y] &= \theta^2\int_0^\infty y\cdot y\,e^{-\theta y}dy = \theta^2\cdot\frac{2!}{\theta^3}=\frac{2}{\theta} \\
+    E[Y^2] &= \theta^2\int_0^\infty y^2\cdot y\,e^{-\theta y}dy = \theta^2\cdot\frac{3!}{\theta^4}=\frac{6}{\theta^2} \\
+    \mathrm{Var}(Y) &= \frac{6}{\theta^2}-\left(\frac{2}{\theta}\right)^2=\frac{2}{\theta^2}
+    \end{aligned}
+    \]
+  </div>
+
+  <div class="caution">
+    <strong>つまずきポイント</strong>
+    <ul>
+      <li>\(E[X^2]\ne(E[X])^2\)。分散の式では<strong>2乗の平均</strong>から<strong>平均の2乗</strong>を引く。順番を混同しない。</li>
+      <li>ガンマ型で \(y\cdot y\,e^{-\theta y}\) の指数は \(y^2\) 分になる → 積分は \(k{=}2\)。密度の \(y\) を数え忘れると次数がずれる。</li>
+      <li>離散（Poisson・幾何）は級数の微分で出すのが速いが、答えは<a href="#table">表</a>の値。無理に導出せず結果を使ってよい。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 平均・分散が出たら、いよいよ毎年必出の④。指数を1つにまとめる／級数に持ち込むのがコツ。</p>
+</section>
+
+<!-- ============ 3. 特性関数 ============ -->
+<section>
+  <h2>3. ④ 特性関数 — 離散は級数、連続は指数合成</h2>
+
+  <div class="key-point">
+    <strong>定義：</strong>\(\displaystyle \phi(s)=E[e^{isX}]=\sum_x e^{isx}f(x)\ \text{（離散）},\quad \int e^{isx}f(x)\,dx\ \text{（連続）}\)<br>
+    \(i\) は虚数単位、\(s\) は実の引数。
+  </div>
+
+  <h3>離散：\(e^{isx}\) を掛けて等比級数へ</h3>
+  <p>\(e^{isx}\) を確率に掛けると、ちょうど①で使った級数の形に戻る。①の道具の再利用そのもの。</p>
+
+  <div class="derivation">
+    <strong>Poisson</strong>：\(\;\phi(s)=\displaystyle\sum_{x=0}^\infty e^{isx}e^{-\lambda}\frac{\lambda^x}{x!}
+    = e^{-\lambda}\sum_{x=0}^\infty \frac{(\lambda e^{is})^x}{x!}
+    = e^{-\lambda}e^{\lambda e^{is}} = \exp\!\big(\lambda(e^{is}-1)\big)\)
+    <br>（\(\sum r^x/x!=e^r\) に \(r=\lambda e^{is}\) を入れただけ）
+  </div>
+
+  <div class="derivation">
+    <strong>幾何</strong> \(h=\theta(1-\theta)^z\)：\(\;\phi(s)=\displaystyle\sum_{z=0}^\infty \theta\big((1-\theta)e^{is}\big)^z
+    = \frac{\theta}{1-(1-\theta)e^{is}}\)
+    <br>（\(\sum r^z=1/(1-r)\) に \(r=(1-\theta)e^{is}\)。\(|r|<1\) なので収束）
+  </div>
+
+  <h3>連続：指数を1つに合成する（or 平方完成）</h3>
+
+  <div class="derivation">
+    <strong>指数分布</strong> \(g=\tfrac1\theta e^{-y/\theta}\)：\(e^{isy}\) と \(e^{-y/\theta}\) を1つの指数に束ねる。
+    \[
+    \phi(s)=\frac{1}{\theta}\int_0^\infty e^{-y(1/\theta-is)}dy
+    =\frac{1}{\theta}\cdot\frac{1}{1/\theta-is}
+    =\frac{1}{1-i\theta s}
+    \]
+    （ガンマ積分 \(k{=}0,\ a=1/\theta-is\)。\(a\) が複素でも同じ形が使える）
+  </div>
+
+  <div class="derivation">
+    <strong>ガンマ型</strong> \(g=\theta^2 y\,e^{-\theta y}\)：指数を束ねて \(k{=}1\) のガンマ積分。
+    \[
+    \phi(s)=\theta^2\int_0^\infty y\,e^{-(\theta-is)y}dy
+    =\theta^2\cdot\frac{1}{(\theta-is)^2}
+    =\frac{\theta^2}{(\theta-is)^2}=\frac{1}{(1-is/\theta)^2}
+    \]
+  </div>
+
+  <div class="derivation">
+    <strong>正規</strong> \(f=\tfrac{1}{\sqrt{2\pi}}e^{-(x-\mu)^2/2}\)：指数の肩を<strong>平方完成</strong>する。\(u=x-\mu\) とおくと
+    \[
+    \begin{aligned}
+    \phi(s) &= e^{i\mu s}\int \frac{1}{\sqrt{2\pi}}e^{isu-u^2/2}\,du,\qquad
+    isu-\frac{u^2}{2}=-\frac{(u-is)^2}{2}-\frac{s^2}{2} \\
+    &= e^{i\mu s}e^{-s^2/2}\underbrace{\int \frac{1}{\sqrt{2\pi}}e^{-(u-is)^2/2}\,du}_{=\,1}
+    = e^{\,i\mu s-s^2/2}
+    \end{aligned}
+    \]
+    中心が \(is\) ずれた正規分布の全積分は 1。だから \(e^{-s^2/2}\) だけ外に残る。
+  </div>
+
+  <div class="caution">
+    <strong>つまずきポイント</strong>
+    <ul>
+      <li>離散の級数は \(|(1-\theta)e^{is}|=|1-\theta|<1\) で収束。ここを一言添えると論証が締まる。</li>
+      <li>連続で「指数を1つにまとめる」ときの符号。\(e^{isy}e^{-y/\theta}=e^{-y(1/\theta-is)}\)。\(is\) の符号ミスに注意。</li>
+      <li>正規は平方完成が全て。\(-\tfrac{s^2}{2}\) を積分の外に出せれば勝ち。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 特性関数が出れば、平均・分散は「微分」でも取り出せる。次はその応用。</p>
+</section>
+
+<!-- ============ 4. 特性関数からモーメント ============ -->
+<section>
+  <h2>4. ④の応用 — 特性関数の微分でモーメントを出す</h2>
+
+  <div class="key-point">
+    Taylor展開 \(\phi(s)=1+iE[X]\,s-\dfrac{E[X^2]}{2}s^2+\cdots\) の係数がモーメント。だから
+    \[
+    E[X]=\frac{\phi'(0)}{i},\qquad E[X^2]=-\,\phi''(0)
+    \]
+    （\(\phi'(0)=iE[X]\)、\(\phi''(0)=-E[X^2]\)）
+  </div>
+
+  <p>平均を直接 \(\sum x f\) で計算しづらいとき、先に④で求めた \(\phi\) を微分する方が速い。2025大問1(c) はまさにこれを問うた。</p>
+
+  <div class="example">
+    <strong>2025大問1(c)型：幾何 \(f=\lambda(1-\lambda)^x\) の平均を特性関数で</strong><br>
+    \(\phi(s)=\dfrac{\lambda}{1-(1-\lambda)e^{is}}\) を微分する。
+    \[
+    \phi'(s)=\frac{\lambda(1-\lambda)\,i\,e^{is}}{\big(1-(1-\lambda)e^{is}\big)^2}
+    \]
+    \(s=0\) を代入すると分母は \((1-(1-\lambda))^2=\lambda^2\)、分子は \(\lambda(1-\lambda)i\)。
+    \[
+    \phi'(0)=\frac{\lambda(1-\lambda)i}{\lambda^2}=\frac{(1-\lambda)i}{\lambda}
+    \quad\Rightarrow\quad
+    E[X]=\frac{\phi'(0)}{i}=\frac{1-\lambda}{\lambda}
+    \]
+    直接 \(\sum x\,\lambda(1-\lambda)^x\) を計算した結果と一致する。
+  </div>
+
+  <div class="caution">
+    <strong>つまずきポイント</strong>
+    <ul>
+      <li><strong>\(/i\) を忘れる</strong>のが最頻ミス。\(\phi'(0)\) は純虚数、それを \(i\) で割って実の平均になる。</li>
+      <li>微分してから \(s=0\) を代入する順番。先に \(s=0\) にすると \(\phi(0)=1\) で終わってしまう。</li>
+      <li>分散を出すなら \(E[X^2]=-\phi''(0)\) と \(\mathrm{Var}=E[X^2]-(E[X])^2\) を組み合わせる。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 道具は揃った。あとは過去問の6分布で①〜④を回すだけ。次の表で全部まとめる。</p>
+</section>
+
+<!-- ============ 5. 分布別まとめ ============ -->
+<section>
+  <h2>5. 分布別①〜④まとめ（過去問6分布）</h2>
+
+  <p>大問1・2で登場した分布はこの6つ。値は検算済みのソースに一致。<strong>特性関数の列がとくに毎年狙われる。</strong></p>
+
+  <div id="table"></div>
+  <table>
+    <tr>
+      <th>分布</th><th>確率/密度</th><th>① 規格化</th><th>② 平均</th><th>③ 分散</th><th>④ 特性関数 \(\phi(s)\)</th>
+    </tr>
+    <tr>
+      <td>Poisson</td><td>\(\alpha\lambda^x/x!\)</td><td>\(\alpha=e^{-\lambda}\)</td>
+      <td>\(\lambda\)</td><td>\(\lambda\)</td><td>\(\exp(\lambda(e^{is}-1))\)</td>
+    </tr>
+    <tr>
+      <td>幾何（2024形）</td><td>\(\theta(1-\theta)^z\)</td><td>済</td>
+      <td>\(\dfrac{1-\theta}{\theta}\)</td><td>\(\dfrac{1-\theta}{\theta^2}\)</td><td>\(\dfrac{\theta}{1-(1-\theta)e^{is}}\)</td>
+    </tr>
+    <tr>
+      <td>幾何（2025形）</td><td>\(\alpha\lambda(1-\lambda)^x\)</td><td>\(\alpha=1\)</td>
+      <td>\(\dfrac{1-\lambda}{\lambda}\)</td><td>\(\dfrac{1-\lambda}{\lambda^2}\)</td><td>\(\dfrac{\lambda}{1-(1-\lambda)e^{is}}\)</td>
+    </tr>
+    <tr>
+      <td>ベルヌーイ</td><td>\(\theta^y(1-\theta)^{1-y}\)</td><td>済</td>
+      <td>\(\theta\)</td><td>\(\theta(1-\theta)\)</td><td>\((1-\theta)+\theta e^{is}\)</td>
+    </tr>
+    <tr>
+      <td>指数（平均\(\theta\)）</td><td>\(\beta e^{-y/\theta}\)</td><td>\(\beta=1/\theta\)</td>
+      <td>\(\theta\)</td><td>\(\theta^2\)</td><td>\(\dfrac{1}{1-i\theta s}\)</td>
+    </tr>
+    <tr>
+      <td>ガンマ型（形状2）</td><td>\(\beta\,y\,e^{-\theta y}\)</td><td>\(\beta=\theta^2\)</td>
+      <td>\(\dfrac{2}{\theta}\)</td><td>\(\dfrac{2}{\theta^2}\)</td><td>\(\dfrac{\theta^2}{(\theta-is)^2}\)</td>
+    </tr>
+    <tr>
+      <td>正規 \(N(\mu,1)\)</td><td>\(\tfrac{1}{\sqrt{2\pi}}e^{-(x-\mu)^2/2}\)</td><td>済</td>
+      <td>\(\mu\)</td><td>\(1\)</td><td>\(e^{\,i\mu s-s^2/2}\)</td>
+    </tr>
+  </table>
+
+  <div class="banner">
+    幾何の2形は \(\theta\leftrightarrow\lambda\) と読み替えれば同じ分布。2025形は最初から規格化済み（\(\alpha=1\)）なので「規格化定数は1」と答えるのが正解。
+  </div>
+
+  <h3>各分布の練習（自分で手を動かす → 答えを開く）</h3>
+  <p>まず何も見ずに解いてから開く。詰まったら上の該当セクションに戻る。</p>
+
+  <h4>Poisson</h4>
+  <p>特性関数 \(\phi(s)=\exp(\lambda(e^{is}-1))\) を微分して \(E[X]=\lambda\) を確かめよ。</p>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(\phi'(s)=\exp(\lambda(e^{is}-1))\cdot\lambda i e^{is}\)。\(s=0\) で \(\phi'(0)=e^{0}\cdot\lambda i=\lambda i\)。よって \(E[X]=\phi'(0)/i=\lambda\)。分散の \(\lambda\) と平均が一致するのが Poisson の特徴。</p>
+  </details>
+
+  <h4>幾何</h4>
+  <p>\(h(z;\theta)=\theta(1-\theta)^z\) の特性関数を定義から導け。</p>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(\phi(s)=\sum_{z=0}^\infty \theta(1-\theta)^z e^{isz}=\theta\sum_{z=0}^\infty\big((1-\theta)e^{is}\big)^z\)。公比 \(r=(1-\theta)e^{is}\) は \(|r|=1-\theta<1\) なので収束し、\(\sum r^z=1/(1-r)\)。よって</p>
+    \[\phi(s)=\frac{\theta}{1-(1-\theta)e^{is}}\]
+    <p>2025形なら \(\theta\to\lambda\) と置き換えるだけ。</p>
+  </details>
+
+  <h4>ベルヌーイ</h4>
+  <p>\(g(y;\theta)=\theta^y(1-\theta)^{1-y}\)（\(y\in\{0,1\}\)）の分散を \(E[Y^2]-(E[Y])^2\) から示せ。</p>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(E[Y]=0\cdot(1-\theta)+1\cdot\theta=\theta\)。\(E[Y^2]=0^2(1-\theta)+1^2\theta=\theta\)（\(y\in\{0,1\}\) では \(Y^2=Y\)）。したがって</p>
+    \[\mathrm{Var}(Y)=\theta-\theta^2=\theta(1-\theta)\]
+  </details>
+
+  <h4>指数</h4>
+  <p>\(g(y;\theta)=\tfrac1\theta e^{-y/\theta}\)（\(y>0\)）の特性関数を導け。</p>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>指数を1つにまとめて \(\phi(s)=\tfrac1\theta\int_0^\infty e^{-y(1/\theta-is)}dy=\tfrac1\theta\cdot\dfrac{1}{1/\theta-is}\)。分母分子に \(\theta\) を掛けて</p>
+    \[\phi(s)=\frac{1}{1-i\theta s}\]
+  </details>
+
+  <h4>ガンマ型</h4>
+  <p>\(g(y;\theta)=\theta^2 y\,e^{-\theta y}\)（\(y>0\)）の2次モーメント \(E[Y^2]\) を求め、\(\mathrm{Var}(Y)=2/\theta^2\) を示せ。</p>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(E[Y^2]=\theta^2\int_0^\infty y^2\cdot y\,e^{-\theta y}dy=\theta^2\int_0^\infty y^3 e^{-\theta y}dy=\theta^2\cdot\dfrac{3!}{\theta^4}=\dfrac{6}{\theta^2}\)。平均 \(E[Y]=2/\theta\) を使って</p>
+    \[\mathrm{Var}(Y)=\frac{6}{\theta^2}-\left(\frac{2}{\theta}\right)^2=\frac{2}{\theta^2}\]
+  </details>
+
+  <h4>正規（2024大問1型）</h4>
+  <p>\(X_1,X_2\sim N(\mu,1)\) が独立、\(X'=1-2X_1+3X_2\) とする。\(\mathrm{Var}(X')\) と特性関数 \(\phi_{X'}(s)\) を求めよ。</p>
+  <details class="answer">
+    <summary>答え</summary>
+    <p><strong>分散</strong>：定数は分散に効かず、係数は2乗で効く。独立なので和の分散は各項の和。</p>
+    \[\mathrm{Var}(X')=(-2)^2\cdot 1+3^2\cdot 1=4+9=13\]
+    <p><strong>特性関数</strong>：定数は \(e^{is}\)、係数 \(a\) 倍は引数を \(a\) 倍する（\(\phi_{aX}(s)=\phi_X(as)\)）。独立和は積。</p>
+    \[
+    \begin{aligned}
+    \phi_{X'}(s)&=e^{is}\,\phi_X(-2s)\,\phi_X(3s)\\
+    &=e^{is}\,e^{-2i\mu s-2s^2}\,e^{3i\mu s-\frac{9}{2}s^2}
+    =\exp\!\Big(i(1+\mu)s-\frac{13}{2}s^2\Big)
+    \end{aligned}
+    \]
+    <p>肩の \(s^2\) 係数 \(13/2\) が分散 \(13\) と対応している（\(N(1+\mu,\,13)\) の特性関数）。</p>
+  </details>
+</section>
+
+<!-- ============ まとめ ============ -->
+<section>
+  <h2>このセッションのまとめ</h2>
+  <div class="checklist">
+    <ul>
+      <li><strong>①規格化</strong>：離散=等比級数、連続=ガンマ積分 \(\int_0^\infty x^k e^{-ax}dx=k!/a^{k+1}\)</li>
+      <li><strong>②③平均・分散</strong>：ガンマ積分の \(k\) を上げるだけ。分散は \(E[X^2]-(E[X])^2\)</li>
+      <li><strong>④特性関数</strong>：離散は \(e^{isx}\) を掛けて級数へ、連続は指数を合成 or 正規は平方完成</li>
+      <li><strong>④応用</strong>：\(E[X]=\phi'(0)/i\)。\(/i\) を忘れない</li>
+    </ul>
+  </div>
+  <p class="bridge">→ 次は Session C（⑤ Fisher情報量・⑥ 最尤推定量）。ここで求めた \(\log f\) の形と特性関数が、\(I(\theta)\) の計算や漸近正規性（Session D の信頼区間・検定）にそのまま繋がる。</p>
+</section>
+
+</body>
+</html>

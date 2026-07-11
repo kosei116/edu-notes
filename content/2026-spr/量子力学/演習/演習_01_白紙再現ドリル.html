@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 中間試験 — 白紙再現ドリル 5本</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.75;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.55em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.2em;margin-top:2.5em;color:#fff;background:#1565c0;padding:.4em .7em;border-radius:4px;}
+h3{font-size:1.05em;margin-top:1.5em;color:#1565c0;border-left:4px solid #1565c0;padding-left:.5em;}
+ol,ul{padding-left:1.5em;}li{margin:.35em 0;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.problem{background:#e3f2fd;border:2px solid #1565c0;padding:1em 1.2em;margin:1.2em 0;border-radius:6px;}
+.problem strong{color:#0d47a1;}
+.answer{background:#fafafa;border-left:4px solid #555;padding:1em 1.2em;margin:1em 0;}
+.checklist-box{background:#fff3e0;border:1px dashed #f57c00;padding:.8em 1em;margin:1em 0;border-radius:4px;}
+.checklist{list-style:none;padding-left:0;}
+.checklist li{margin:.35em 0;padding-left:1.6em;position:relative;}
+.checklist li::before{content:"\2610";position:absolute;left:0;color:#f57c00;font-size:1.05em;}
+.step{margin:.6em 0;}
+.step .label{display:inline-block;background:#1565c0;color:#fff;padding:.05em .5em;border-radius:3px;font-size:.85em;margin-right:.4em;}
+.nav{display:flex;justify-content:space-between;margin:0 0 1.5em;padding:.5em 0;border-bottom:1px solid #ddd;}
+.nav a{color:#1565c0;text-decoration:none;padding:.3em .6em;border-radius:3px;background:#f5f5f5;}
+.comment{color:#555;font-size:.95em;margin-left:.5em;}
+hr{border:none;border-top:1px dashed #ccc;margin:2em 0;}
+@media print{h2{color:#000;background:#eee;}.problem{page-break-inside:avoid;}.answer{page-break-inside:avoid;}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+<a href="演習_00_使い方と1日プラン.html">← 使い方と1日プラン</a>
+<a href="演習_02_コア演習.html">次: コア演習17問 →</a>
+</nav>
+
+<h1>白紙再現ドリル 5本</h1>
+
+<div class="key-point">
+<strong>使い方(改訂版):</strong> 暗記ではなく流れで覚えるため、各ドリルは次の順で回す。
+<ol style="margin:.4em 0 0;">
+<li><strong>ねらい</strong> と <strong>流れの骨組み</strong> を読む(1〜2分、数式なしの方針だけを頭に入れる)</li>
+<li>白紙で再現を試みる</li>
+<li>詰まったら <strong>段階ヒント</strong> を上から1つずつ開く(全部開かないで止まれるなら止まる)</li>
+<li>完全解答と照合 → チェックリストで抜けを確認</li>
+<li>試験までに2周</li>
+</ol>
+</div>
+
+<!-- =============================== Drill 1 =============================== -->
+<h2>ドリル 1 — Born解釈と3つの制約</h2>
+
+<div class="problem">
+<strong>問題:</strong> 波動関数 \(\psi(x,t)\) に対する Born の解釈を述べ、それが \(\psi(x,t)\) に課す制約を3つ挙げて、それぞれが必要となる理由を説明せよ。(目安: 4〜6行で書ける形)
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> 「\(|\psi|^2\) を確率密度として扱いたい」と宣言し、その宣言が <em>必然的に</em> 要求する3つの当たり前を述べる。暗記ではなく演繹。
+</div>
+
+<div class="example">
+<strong>流れの骨組み (数式なし・暗唱用):</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>宣言:</strong> ψ は粒子そのものではなく「観測確率を計算する道具」。\(|\psi|^2\) が確率密度。区間 \([a,b]\) の確率は \(\int_a^b|\psi|^2 dx\)。</li>
+<li><strong>「確率」と呼ぶ以上、3つは当然成立する必要がある:</strong>
+  <ul>
+    <li>確率の総和は1 → 全空間積分=1(<em>規格化可能性</em>)</li>
+    <li>その積分が有限値に収まる → ψ は遠方で 0(<em>消失</em>)</li>
+    <li>確率密度 \(|\psi|^2\) と確率流 \(j\) が一意に決まる → ψ と ψ' が連続</li>
+  </ul>
+</li>
+<li><strong>念押し:</strong> これらは SE ではなく <em>確率解釈</em> が課す制約。SE 自身は規格化できない平面波も解として持つ。</li>
+</ol>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント(クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1 (出発):</strong> \(P(x,t)=|\psi|^2=\psi^*\psi\) を式で書く。区間確率を積分で書く。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2 (中継):</strong> 制約は「総和=1 / 遠方で0 / 連続」の順。最後の連続は ψ と ψ' の<strong>両方</strong>必要(なぜ?)。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3 (落とし所):</strong> \(j=\frac{\hbar}{2mi}(\psi^*\partial_x\psi - \partial_x\psi^*\,\psi)\) が一意に決まるには \(\partial_x\psi\) の連続が必須。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答 (3分テンプレ)</h3>
+
+<p><strong>Born解釈:</strong> 波動関数 \(\psi(x,t)\) の絶対値の二乗 \(|\psi(x,t)|^2 = \psi^*\psi\) は、時刻 \(t\) に粒子を位置 \(x\) のまわりの微小区間 \([x, x+dx]\) に見出す確率密度を与える (式 (2.35))。すなわち、区間 \([a,b]\) で粒子を観測する確率は</p>
+\[ \mathrm{Prob}(a\le x\le b) = \int_a^b |\psi(x,t)|^2 \, dx. \]
+
+<p><strong>これが課す3つの制約:</strong></p>
+
+<div class="step">
+<span class="label">制約1</span> <strong>規格化可能性 (可積分性):</strong> 全空間で粒子は必ず1つ見つかるので
+\[ \int_{-\infty}^{\infty} |\psi(x,t)|^2\, dx = 1 \quad \text{(式 (2.37))}. \]
+<span class="comment">(理由: 確率の総和は1。これが有限値に収まらない関数は確率解釈の対象にならない。)</span>
+</div>
+
+<div class="step">
+<span class="label">制約2</span> <strong>遠方での消失:</strong> 規格化可能であるためには
+\[ \lim_{|x|\to\infty} \psi(x,t) = 0. \]
+<span class="comment">(理由: そうでないと積分が有限値に収まらない。平面波 \(e^{ipx/\hbar}\) はこの条件を満たさないので「単独では」物理状態にならず、波束に組まないといけない。)</span>
+</div>
+
+<div class="step">
+<span class="label">制約3</span> <strong>連続性 (\(\psi\) と \(\psi'\) の連続):</strong> 確率密度 \(|\psi|^2\) と確率流 \(j = \frac{\hbar}{2mi}(\psi^*\partial_x\psi - \partial_x\psi^*\,\psi)\) が物理量として一意に定義できるよう、\(\psi\) と \(\partial_x\psi\) はともに連続でなければならない。
+<span class="comment">(理由: \(\psi\) が不連続だと \(|\psi|^2\) が二重定義になり確率密度が決まらない。\(\partial_x\psi\) が不連続だと確率流 \(j\) が決まらない。)</span>
+</div>
+
+<div class="caution">
+<strong>重要な要点:</strong> これらの制約はシュレーディンガー方程式が課すのではなく、<u>確率解釈 (可積分性)</u> が課す。SE は線形偏微分方程式として平面波 \(e^{i(px-Et)/\hbar}\) も解として持つが、これは規格化できないので物理状態としては許されない。SE は必要条件、確率解釈の制約は十分条件と理解する。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト (再現時に押さえるべきステップ):</strong>
+<ul class="checklist">
+<li>\(P(x,t) = |\psi|^2 = \psi^*\psi\) を式で書いた</li>
+<li>区間確率 \(\int_a^b |\psi|^2 dx\) を書いた</li>
+<li>制約1: 規格化 \(\int|\psi|^2 dx = 1\) を書いた</li>
+<li>制約2: \(\psi(\pm\infty) = 0\) を書いた</li>
+<li>制約3: \(\psi\) と \(\psi'\) の連続性を書いた</li>
+<li>「これらはSEではなく確率解釈が課す」と一言入れた</li>
+</ul>
+</div>
+
+<hr>
+
+<!-- =============================== Drill 2 =============================== -->
+<h2>ドリル 2 — 確率の連続の式と確率流 \(j\) の導出</h2>
+
+<div class="problem">
+<strong>問題:</strong> Schrödinger 方程式 \(i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\partial_x^2\psi + V\psi\) (式 (2.17)) を出発点に、確率の連続の式 \(\partial_t P + \partial_x j = 0\) と確率流 \(j\) の式を導け。さらに、全空間積分すると \(dP/dt = 0\) (規格化の時間保存) になることを示せ。
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> 「全確率は時間に依らず1」を <em>局所</em> の保存則 \(\partial_t P+\partial_x j=0\)(電磁気の電荷保存と同型)に翻訳する。\(j\) は天下りに与えるのではなく、SE から自然に湧き出してくる。
+</div>
+
+<div class="example">
+<strong>流れの骨組み:</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>\(P=|\psi|^2\) を時間微分</strong> → SE と共役 SE を代入。時間微分が空間微分(2階)に翻訳される。</li>
+<li><strong>ポテンシャル項は \(V^*=V\) で相殺消滅</strong> → 残るのは2階空間微分の項だけ。</li>
+<li><strong>残った項を \(\partial_x(\cdots)\) の全微分形に書き直す</strong>。恒等式 \(\partial_x(\psi^*\partial_x\psi-\partial_x\psi^*\,\psi)\) で交差項が相殺し、ちょうど欲しい形になる。中身を <strong>\(j\) と命名</strong>。</li>
+<li><strong>全空間積分</strong> + \(\psi(\pm\infty)=0\) ⇒ \(j(\pm\infty)=0\) ⇒ \(\frac{d}{dt}\int|\psi|^2 dx=0\)(規格化の時間保存)。</li>
+</ol>
+<p style="margin-top:.6em;"><strong>暗記を減らす視点:</strong> \(j\) の式を「覚える」のではなく、「2階微分を全微分の形に書き直すための補助関数」と考える。書き直しの恒等式さえ思いつけば \(j\) は自動的に湧く。</p>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント(クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1:</strong> \(P=\psi^*\psi\) を時間微分(積の微分)。SE を \(i\hbar\) で割って \(\partial_t\psi\) を取り出す。共役は \(i\to -i\)、\(V\to V^*\)。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2:</strong> \(V^*=V\) で \(V\) 項を相殺後、残るのは \(\frac{i\hbar}{2m}(\psi^*\partial_x^2\psi-\partial_x^2\psi^*\,\psi)\)。これを \(\partial_x(\cdots)\) で括れないか考える。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3:</strong> \(\partial_x(\psi^*\partial_x\psi-\partial_x\psi^*\,\psi)\) を展開すると交差項 \(\partial_x\psi^*\,\partial_x\psi\) が相殺。符号を調整して \(j=\frac{\hbar}{2mi}(\psi^*\partial_x\psi-\partial_x\psi^*\,\psi)\) と定義。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答</h3>
+
+<div class="step">
+<span class="label">Step 1</span> 確率密度 \(P = \psi^*\psi\) (式 (2.35)) を時間で微分する:
+\[ \frac{\partial P}{\partial t} = \frac{\partial \psi^*}{\partial t}\psi + \psi^*\frac{\partial \psi}{\partial t}. \tag{1}\]
+<span class="comment">積の微分。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 2</span> SE から \(\partial_t\psi\) を、その複素共役から \(\partial_t\psi^*\) を取り出す:
+\[ \frac{\partial \psi}{\partial t} = \frac{i\hbar}{2m}\partial_x^2\psi - \frac{i}{\hbar}V\psi, \tag{2}\]
+\[ \frac{\partial \psi^*}{\partial t} = -\frac{i\hbar}{2m}\partial_x^2\psi^* + \frac{i}{\hbar}V^*\psi^*. \tag{3}\]
+<span class="comment">(2.17) を \(i\hbar\) で割って符号を確認。共役は \(i\to -i\)、\(V\to V^*\)。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 3</span> (1) に (2)(3) を代入:
+\[ \frac{\partial P}{\partial t} = \left(-\frac{i\hbar}{2m}\partial_x^2\psi^* + \frac{i}{\hbar}V^*\psi^*\right)\psi + \psi^*\left(\frac{i\hbar}{2m}\partial_x^2\psi - \frac{i}{\hbar}V\psi\right). \tag{4}\]
+整理すると (式 (2.43)):
+\[ \frac{\partial P}{\partial t} = \frac{i\hbar}{2m}\left(\psi^*\partial_x^2\psi - \partial_x^2\psi^*\,\psi\right) + \frac{i}{\hbar}(V^* - V)|\psi|^2. \tag{5}\]
+</div>
+
+<div class="step">
+<span class="label">Step 4</span> ポテンシャルが実数 \(V^* = V\) (式 (2.44)) なので第2項が消える:
+\[ \frac{\partial P}{\partial t} = \frac{i\hbar}{2m}\left(\psi^*\partial_x^2\psi - \partial_x^2\psi^*\,\psi\right). \tag{6}\]
+</div>
+
+<div class="step">
+<span class="label">Step 5</span> 恒等式 (交差項相殺):
+\[ \partial_x\!\left(\psi^*\partial_x\psi - \partial_x\psi^*\,\psi\right) = \psi^*\partial_x^2\psi + \partial_x\psi^*\,\partial_x\psi - \partial_x^2\psi^*\,\psi - \partial_x\psi^*\,\partial_x\psi = \psi^*\partial_x^2\psi - \partial_x^2\psi^*\,\psi. \tag{7}\]
+<span class="comment">交差項 \(\partial_x\psi^*\,\partial_x\psi\) が±で相殺する。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 6</span> (6) は全微分形になり (式 (2.45)):
+\[ \frac{\partial P}{\partial t} = \frac{i\hbar}{2m}\partial_x\!\left(\psi^*\partial_x\psi - \partial_x\psi^*\,\psi\right) = -\partial_x\!\left[\frac{\hbar}{2mi}\!\left(\psi^*\partial_x\psi - \partial_x\psi^*\,\psi\right)\right]. \tag{8}\]
+<span class="comment">\(i\hbar/2m = -\hbar/(2mi)\) で符号を反転して \(-\partial_x\) の前にマイナスを出す。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 7</span> 確率流 \(j\) を以下で定義 (式 (2.46)):
+\[ \boxed{\,j(x,t) = \frac{\hbar}{2mi}\!\left(\psi^*\partial_x\psi - \partial_x\psi^*\,\psi\right).\,} \]
+すると (8) は確率の連続の式 (式 (2.47)) となる:
+\[ \boxed{\,\frac{\partial P}{\partial t} + \frac{\partial j}{\partial x} = 0.\,} \]
+</div>
+
+<div class="step">
+<span class="label">Step 8</span> 全空間積分:
+\[ \frac{d}{dt}\int_{-\infty}^{\infty} P\, dx = -\int_{-\infty}^{\infty}\partial_x j\, dx = -\Big[j(x,t)\Big]_{-\infty}^{\infty}. \tag{9}\]
+規格化可能な \(\psi\) は \(\psi(\pm\infty)=0\) を満たすので \(j(\pm\infty)=0\) (式 (2.49))。よって
+\[ \frac{d}{dt}\int_{-\infty}^{\infty}|\psi|^2 dx = 0. \tag{10}\]
+規格化が全 \(t\) で保たれることが示された (式 (2.50))。
+</div>
+
+<div class="example">
+<strong>物理的意味:</strong> これは電磁気の電荷保存 \(\partial_t\rho + \nabla\cdot\mathbf J = 0\) と完全に同じ形。確率も「湧き出しなく流れていく量」として保存される。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト:</strong>
+<ul class="checklist">
+<li>\(P=\psi^*\psi\) を時間微分した</li>
+<li>SE と共役 SE の両方を書いた</li>
+<li>共役側の符号反転 (\(i\to -i\)、\(V\to V^*\)) を正しく書いた</li>
+<li>\(V^*=V\) を明示してポテンシャル項を消した</li>
+<li>交差項相殺の恒等式 (7) を書いた</li>
+<li>\(j\) の定義を box で囲って書いた</li>
+<li>連続の式 \(\partial_t P + \partial_x j = 0\) を box で囲んだ</li>
+<li>全空間積分で \(j(\pm\infty)=0\) を使って \(dP/dt=0\) を出した</li>
+</ul>
+</div>
+
+<hr>
+
+<!-- =============================== Drill 3 =============================== -->
+<h2>ドリル 3 — Ehrenfest型 \(d\langle x\rangle/dt = \langle\hat p\rangle/m\) の導出</h2>
+
+<div class="problem">
+<strong>問題:</strong> Schrödinger 方程式に従う規格化された波動関数 \(\psi(x,t)\) に対し、座標期待値 \(\langle x\rangle = \int\psi^* x\,\psi\, dx\) (式 (2.52')) の時間微分が
+\[ \frac{d\langle x\rangle}{dt} = \frac{\langle\hat p\rangle}{m} \quad (\hat p = \frac{\hbar}{i}\partial_x) \]
+となることを示せ。
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> 古典の「速度 = 運動量/質量」が量子で <em>期待値の関係として</em> 復活することを示す。同時にこれが「\(\hat p=(\hbar/i)\partial_x\) を運動量演算子と呼んでよい根拠」になる。
+</div>
+
+<div class="example">
+<strong>流れの骨組み:</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>\(\langle x\rangle\) を時間微分</strong> → \(x\) は時間に依らないので積分内のみが動く。SE と共役 SE を代入。</li>
+<li><strong>\(V\) 項は \(x\) と掛け算で交換するので相殺</strong> → 残るのは2階微分の運動エネルギー項。</li>
+<li><strong>部分積分2回</strong>で2階微分を1階微分に下げる。境界項は \(\psi(\pm\infty)=0\) で全て消える。</li>
+<li><strong>整理すると \(\frac{1}{m}\int\psi^*[(\hbar/i)\partial_x]\psi\, dx = \langle\hat p\rangle/m\)</strong>。\(\hat p\) と呼ぶ根拠が出来る。</li>
+</ol>
+<p style="margin-top:.6em;"><strong>暗記を減らす視点:</strong> 「8ステップ」ではなく「\(V\) 項消去 → 部分積分で空間微分を1階に → 出てきた演算子に名前を付ける」の3局面。</p>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント(クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1:</strong> \(\frac{d\langle x\rangle}{dt}=\int(\partial_t\psi^*\cdot x\psi + \psi^*\cdot x\cdot\partial_t\psi)\,dx\)。SE 代入後、\(V\) 項は \((Vx - xV)|\psi|^2\) で消える。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2:</strong> 残った \(\frac{i\hbar}{2m}\int(\psi^*x\partial_x^2\psi - \partial_x^2\psi^*\,x\psi)\,dx\) を各々部分積分。境界項は0。共通項 \(\int x\,\partial_x\psi^*\,\partial_x\psi\,dx\) が引き算で消える。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3:</strong> もう1回部分積分で \(\int\partial_x\psi^*\,\psi\,dx = -\int\psi^*\partial_x\psi\,dx\) を使うと \(-\frac{i\hbar}{m}\int\psi^*\partial_x\psi\,dx\)。\(\hat p=(\hbar/i)\partial_x\) より \(-i\hbar\partial_x=\hat p\)、よって \(\langle\hat p\rangle/m\)。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答</h3>
+
+<div class="step">
+<span class="label">Step 1</span> 期待値 (2.52') を時間微分する。\(x\) は時間に依らないので
+\[ \frac{d\langle x\rangle}{dt} = \int\!\left[\partial_t\psi^*\,x\,\psi + \psi^*\,x\,\partial_t\psi\right] dx. \tag{1}\]
+</div>
+
+<div class="step">
+<span class="label">Step 2</span> SE (2.17) と共役 SE から \(\partial_t\psi, \partial_t\psi^*\) を代入:
+\[ \partial_t\psi = \frac{i\hbar}{2m}\partial_x^2\psi - \frac{i}{\hbar}V\psi, \quad \partial_t\psi^* = -\frac{i\hbar}{2m}\partial_x^2\psi^* + \frac{i}{\hbar}V\psi^*. \tag{2}\]
+<span class="comment">\(V\) は実数なので共役側もそのまま。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 3</span> ポテンシャル項の相殺。(1) に (2) を代入して \(V\) を含む項を集めると
+\[ \int\!\left[\frac{i}{\hbar}V\psi^*\cdot x\psi + \psi^*\cdot x\cdot\!\left(-\frac{i}{\hbar}V\psi\right)\right] dx = 0. \tag{3}\]
+<span class="comment">\(V\) と \(x\) はかけ算で交換するので符号反対の同じ項が引き合い消える。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 4</span> 残る運動エネルギー部分:
+\[ \frac{d\langle x\rangle}{dt} = \int\!\left[-\frac{i\hbar}{2m}\partial_x^2\psi^*\cdot x\,\psi + \psi^*\,x\cdot\frac{i\hbar}{2m}\partial_x^2\psi\right] dx = \frac{i\hbar}{2m}\!\int\!\left[\psi^*\,x\,\partial_x^2\psi - \partial_x^2\psi^*\,x\,\psi\right] dx. \tag{4}\]
+</div>
+
+<div class="step">
+<span class="label">Step 5</span> 各項を部分積分する。\(\psi, \psi^*\) は \(|x|\to\infty\) で 0 (規格化可能性) なので境界項は全て消える。
+\[ \int\psi^*\,x\,\partial_x^2\psi\,dx = \Big[\psi^* x\,\partial_x\psi\Big]_{-\infty}^{\infty} - \int\partial_x(\psi^* x)\,\partial_x\psi\, dx = -\int(\partial_x\psi^*\cdot x + \psi^*)\,\partial_x\psi\, dx. \tag{5}\]
+\[ \int\partial_x^2\psi^*\,x\,\psi\,dx = \Big[\partial_x\psi^*\,x\,\psi\Big]_{-\infty}^{\infty} - \int\partial_x\psi^*\,\partial_x(x\psi)\, dx = -\int\partial_x\psi^*\,(\psi + x\partial_x\psi)\, dx. \tag{6}\]
+</div>
+
+<div class="step">
+<span class="label">Step 6</span> (4) に (5)(6) を代入。共通項 \(-\int x\,\partial_x\psi^*\,\partial_x\psi\, dx\) が引き算で消え:
+\[ \frac{d\langle x\rangle}{dt} = \frac{i\hbar}{2m}\!\int\!\left[-\psi^*\partial_x\psi - (-\partial_x\psi^*\cdot\psi)\right] dx = \frac{i\hbar}{2m}\!\int\!\left[-\psi^*\partial_x\psi + \partial_x\psi^*\,\psi\right] dx. \tag{7}\]
+</div>
+
+<div class="step">
+<span class="label">Step 7</span> もう一度部分積分で \(\partial_x\psi^*\,\psi\) を \(-\psi^*\partial_x\psi\) に直す:
+\[ \int\partial_x\psi^*\,\psi\, dx = -\int\psi^*\partial_x\psi\, dx. \tag{8}\]
+<span class="comment">境界項ゼロ。</span>
+これを (7) に入れると:
+\[ \frac{d\langle x\rangle}{dt} = \frac{i\hbar}{2m}\!\int\!(-2\psi^*\partial_x\psi)\,dx = -\frac{i\hbar}{m}\!\int\psi^*\partial_x\psi\, dx. \tag{9}\]
+</div>
+
+<div class="step">
+<span class="label">Step 8</span> \(\hat p = \frac{\hbar}{i}\partial_x\) (式 (2.8)) なので \(-i\hbar\partial_x = \hat p\)。よって
+\[ \frac{d\langle x\rangle}{dt} = \frac{1}{m}\!\int\psi^*\,\hat p\,\psi\, dx = \boxed{\,\frac{\langle\hat p\rangle}{m}\,}\quad \text{(式 (2.61))}. \]
+</div>
+
+<div class="example">
+<strong>物理的意味:</strong> 古典力学の \(dx/dt = p/m\) (運動量を質量で割ると速度) が量子力学で期待値の関係として再現される。これが「\(\hat p\) を運動量演算子と呼んでよい根拠」になっている。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト:</strong>
+<ul class="checklist">
+<li>(2.52') を時間微分して2項に分けた</li>
+<li>SE と共役SEを代入</li>
+<li>ポテンシャル項が \(V\) と \(x\) の交換で相殺することを明示</li>
+<li>各 \(\partial_x^2\) 項を部分積分し境界項=0を明記</li>
+<li>もう1回部分積分で \(\partial_x\psi^*\psi = -\psi^*\partial_x\psi\) を使った</li>
+<li>\(\hat p = (\hbar/i)\partial_x\) の置き換えで \(\langle\hat p\rangle/m\) と書けた</li>
+</ul>
+</div>
+
+<hr>
+
+<!-- =============================== Drill 4 =============================== -->
+<h2>ドリル 4 — 標準無限井戸 [0, a] の完全解</h2>
+
+<div class="problem">
+<strong>問題:</strong> ポテンシャル
+\[ V(x) = \begin{cases} 0 & (0 < x < a) \\ \infty & (\text{それ以外}) \end{cases} \]
+の中に閉じ込められた質量 \(m\) の粒子について、時間に依存しない Schrödinger 方程式から固有エネルギー \(E_n\) と規格化された固有関数 \(u_n(x)\) を導出せよ。
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> <strong>弦の固定端と完全同型</strong>。中で波動方程式 + 端でゼロ、これだけで離散化(量子化)が出る。新規概念ではなく、第1章の弦の話を粒子に貼り直しただけ。
+</div>
+
+<div class="example">
+<strong>流れの骨組み:</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>中(\(V=0\))で時間に依らない SE</strong>: \(\psi'' = -k^2\psi\)(単振動と同形)、一般解 \(\psi = A\sin kx + B\cos kx\)。</li>
+<li><strong>端でゼロの境界条件</strong> \(\psi(0)=\psi(a)=0\):
+  <ul>
+    <li>\(\psi(0)=0\) ⇒ \(B=0\)(cos 成分が消える)</li>
+    <li>\(\psi(a)=A\sin ka=0\) ⇒ \(\sin ka=0\) ⇒ <strong>\(k_n = n\pi/a\)</strong>(離散化発生)</li>
+  </ul>
+</li>
+<li><strong>\(k_n\) を \(E=\hbar^2 k^2/(2m)\) に戻す</strong> ⇒ \(E_n = \hbar^2 n^2\pi^2/(2ma^2)\)。規格化 \(\int_0^a \sin^2 dx = a/2\) から \(A=\sqrt{2/a}\)。</li>
+</ol>
+<p style="margin-top:.6em;"><strong>暗記を減らす視点:</strong> 弦の \(\sin kL=0 \Rightarrow k_n=n\pi/L\) と <em>同じ式</em>。\(a\) と \(L\) を入れ替えただけ。「量子化」は新発見ではなく「弦と同じ計算をしたら同じ結果が出ただけ」。</p>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント(クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1:</strong> \(V=0\) の中で時間に依らない SE は \(-\frac{\hbar^2}{2m}\psi'' = E\psi\)。\(k=\sqrt{2mE}/\hbar\) と置くと \(\psi''=-k^2\psi\)。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2:</strong> 一般解 \(A\sin kx + B\cos kx\)。\(\psi(0)=0\) で \(B=0\)。\(\psi(a)=0\) で \(\sin ka=0\) ⇒ \(k_n=n\pi/a\)(\(n=1,2,\dots\))。\(n=0\) は \(\psi\equiv0\) なので除外。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3:</strong> \(E_n=\hbar^2 n^2\pi^2/(2ma^2)\)。規格化は倍角公式 \(\sin^2\theta=(1-\cos2\theta)/2\) で \(\int_0^a \sin^2(n\pi x/a)\,dx = a/2\)、よって \(A=\sqrt{2/a}\)。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答</h3>
+
+<div class="step">
+<span class="label">Step 1</span> 井戸の内部 (\(0 &lt; x &lt; a\)、\(V = 0\)) で時間に依存しない SE (式 (3.24)):
+\[ -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} = E\psi. \tag{1}\]
+\(k = \sqrt{2mE}/\hbar\) とおくと (式 (3.25)):
+\[ \frac{d^2\psi}{dx^2} = -k^2\psi. \tag{2}\]
+<span class="comment">単振動と同じ形。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 2</span> 一般解 (式 (3.27)):
+\[ \psi(x) = A\sin kx + B\cos kx. \tag{3}\]
+</div>
+
+<div class="step">
+<span class="label">Step 3</span> 境界条件 (式 (3.26)): 井戸の壁 \(V=\infty\) では波動関数はゼロでなければならない (壁内に侵入できない=確率密度ゼロ)。よって
+\[ \psi(0) = 0, \quad \psi(a) = 0. \tag{4}\]
+</div>
+
+<div class="step">
+<span class="label">Step 4</span> \(\psi(0) = B = 0\) より \(B = 0\)。したがって
+\[ \psi(x) = A\sin kx. \tag{5}\]
+</div>
+
+<div class="step">
+<span class="label">Step 5</span> \(\psi(a) = A\sin ka = 0\)。自明解 \(A=0\) を除くと (式 (3.28)):
+\[ \sin ka = 0 \;\Rightarrow\; ka = n\pi \;\;(n = 1, 2, 3, \dots). \tag{6}\]
+<span class="comment">\(n=0\) は \(\psi\equiv 0\) になるので除外。\(n&lt;0\) は同じ関数の符号違いなので独立解にならない。</span>
+よって
+\[ k_n = \frac{n\pi}{a}. \tag{7}\]
+</div>
+
+<div class="step">
+<span class="label">Step 6</span> 固有エネルギー (式 (3.30)): \(k = \sqrt{2mE}/\hbar\) を \(E\) について解いて (7) を代入:
+\[ \boxed{\,E_n = \frac{\hbar^2 k_n^2}{2m} = \frac{\hbar^2 n^2\pi^2}{2ma^2} \;\;(n=1,2,3,\dots).\,} \]
+<span class="comment">エネルギーが離散値を取る (量子化される)。最小値 \(E_1 = \hbar^2\pi^2/(2ma^2) > 0\) はゼロ点エネルギー。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 7</span> 規格化:
+\[ \int_0^a |A\sin k_n x|^2 dx = |A|^2 \int_0^a \sin^2\!\frac{n\pi x}{a}\, dx = |A|^2 \cdot \frac{a}{2} = 1 \;\Rightarrow\; A = \sqrt{\frac{2}{a}}. \tag{8}\]
+<span class="comment">\(\int_0^a \sin^2(n\pi x/a) dx = a/2\) (倍角公式 \(\sin^2\theta = (1-\cos 2\theta)/2\) で\(\cos\)項は\([0,a]\)で積分 = 0)。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 8</span> 規格化された固有関数 (式 (3.31)):
+\[ \boxed{\,u_n(x) = \sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a} \;\;(0 \le x \le a, \; n=1,2,3,\dots).\,} \]
+時間込みの定常状態 (式 (3.32)):
+\[ \psi_n(x,t) = u_n(x)\, e^{-iE_n t/\hbar}. \]
+</div>
+
+<div class="example">
+<strong>第1章の弦との対応:</strong> 弦の固定端 \(\sin kL=0\Rightarrow k_n=n\pi/L\) と全く同じ計算。「波の境界条件が離散化を生む」原理は弦も粒子も同じ。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト:</strong>
+<ul class="checklist">
+<li>時間に依存しないSEを書いた</li>
+<li>\(k=\sqrt{2mE}/\hbar\) と置いた</li>
+<li>一般解 \(A\sin kx + B\cos kx\) を書いた</li>
+<li>境界条件 \(\psi(0)=\psi(a)=0\) を書いた</li>
+<li>\(\psi(0)=0 \Rightarrow B=0\) を明記</li>
+<li>\(\sin ka = 0 \Rightarrow k_n = n\pi/a\) (\(n=1,2,\dots\)、\(n=0\)除外) を明記</li>
+<li>\(E_n = \hbar^2 n^2\pi^2/(2ma^2)\) を box で書いた</li>
+<li>規格化で \(\int_0^a \sin^2 = a/2\) を計算した</li>
+<li>\(u_n = \sqrt{2/a}\sin(n\pi x/a)\) を box で書いた</li>
+</ul>
+</div>
+
+<hr>
+
+<!-- =============================== Drill 5 =============================== -->
+<h2>ドリル 5 — 対称無限井戸 [-a, a] の完全解</h2>
+
+<div class="problem">
+<strong>問題:</strong> ポテンシャル
+\[ V(x) = \begin{cases} 0 & (-a < x < a) \\ \infty & (\text{それ以外}) \end{cases} \]
+の中に閉じ込められた質量 \(m\) の粒子について、時間に依存しない SE から偶パリティと奇パリティの固有エネルギー \(E_n^{(\pm)}\) と規格化固有関数 \(u_n^{(\pm)}(x)\) を導出せよ。
+</div>
+
+<div class="key-point">
+<strong>ねらい:</strong> 標準井戸 [0,a] と <strong>同じ計算</strong>を区間 [−a,a] でやり直す。違いはポテンシャルが <em>偶関数</em> なので、固有関数が偶/奇の2系列に自然に分かれること。
+</div>
+
+<div class="example">
+<strong>流れの骨組み:</strong>
+<ol style="margin:.4em 0 0;">
+<li><strong>中で同じ SE</strong>: \(\psi = A\sin kx + B\cos kx\)。</li>
+<li><strong>境界条件 \(\psi(\pm a)=0\) の2本を足し引き</strong>:
+  <ul>
+    <li>足す ⇒ \(2B\cos ka=0\)</li>
+    <li>引く ⇒ \(2A\sin ka=0\)</li>
+  </ul>
+  両方=0 は自明解 \(\psi\equiv0\)。よって必ず <strong>偶パリティ(A=0, cos 解)</strong> か <strong>奇パリティ(B=0, sin 解)</strong> のどちらか。
+</li>
+<li><strong>偶系列:</strong> \(\cos ka=0\) ⇒ \(k=(2n-1)\pi/(2a)\)、\(E^{(+)}=\hbar^2(2n-1)^2\pi^2/(8ma^2)\)。<br>
+<strong>奇系列:</strong> \(\sin ka=0\) ⇒ \(k=n\pi/a\)、\(E^{(-)}=\hbar^2 n^2\pi^2/(2ma^2)\)。<br>
+規格化は区間幅 \(2a\) で \(\int_{-a}^a\cos^2=\int_{-a}^a\sin^2=a\)、両方 \(1/\sqrt{a}\)。</li>
+</ol>
+<p style="margin-top:.6em;"><strong>暗記を減らす視点:</strong> 「偶奇に分かれる」のは \(V(-x)=V(x)\) ⇒ ハミルトニアンがパリティ演算子と交換 ⇒ 同時固有関数として偶/奇が選べる、という<strong>対称性からの必然</strong>。標準井戸との混同を防ぐコツは「規格化定数(\(\sqrt{2/a}\) vs \(1/\sqrt{a}\))は区間幅で決まる」と覚えること。</p>
+</div>
+
+<details class="checklist-box">
+<summary style="cursor:pointer;font-weight:bold;color:#e65100;">詰まったら段階ヒント(クリックで開く)</summary>
+<p style="margin:.6em 0 0;"><strong>Hint 1:</strong> \(\psi(\pm a)=0\) を \(\pm A\sin ka + B\cos ka=0\) の2本で書く。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 2:</strong> 足し引きで \(A\sin ka=0\) と \(B\cos ka=0\)。同時に両方=0 は自明解 \(\psi\equiv0\)、よって偶か奇のどちらかの場合に分かれる。</p>
+<p style="margin:.4em 0 0;"><strong>Hint 3:</strong> 偶系列: \(\cos ka=0\) ⇒ \(ka=(n-1/2)\pi=(2n-1)\pi/2\)。奇系列: \(\sin ka=0\) ⇒ \(ka=n\pi\)。規格化は \(\int_{-a}^a\cos^2=\int_{-a}^a\sin^2=a\) より両方 \(1/\sqrt{a}\)。</p>
+</details>
+
+<div class="answer">
+<h3>完全解答</h3>
+
+<div class="step">
+<span class="label">Step 1</span> 内部 (\(-a&lt;x&lt;a\)) で \(V=0\) なので
+\[ \frac{d^2\psi}{dx^2} = -k^2\psi, \quad k = \frac{\sqrt{2mE}}{\hbar}. \tag{1}\]
+一般解
+\[ \psi(x) = A\sin kx + B\cos kx. \tag{2}\]
+</div>
+
+<div class="step">
+<span class="label">Step 2</span> 境界条件 (式 (3.33)):
+\[ \psi(+a) = A\sin ka + B\cos ka = 0, \tag{3}\]
+\[ \psi(-a) = -A\sin ka + B\cos ka = 0. \tag{4}\]
+</div>
+
+<div class="step">
+<span class="label">Step 3</span> (3)+(4) と (3)-(4):
+\[ (3)+(4): \quad 2B\cos ka = 0, \tag{5}\]
+\[ (3)-(4): \quad 2A\sin ka = 0. \tag{6}\]
+よって
+\[ A\sin ka = 0 \;\;\text{かつ}\;\; B\cos ka = 0. \tag{7}\]
+</div>
+
+<div class="step">
+<span class="label">Step 4</span> 排反な2つの場合に分かれる。
+<br><strong>ケース I (偶パリティ):</strong> \(A=0\) かつ \(\cos ka = 0\)。
+<br><strong>ケース II (奇パリティ):</strong> \(B=0\) かつ \(\sin ka = 0\)。
+<span class="comment">両方=0 (\(A=B=0\)) は自明解 \(\psi\equiv 0\) なので物理状態でない。一方、\(\sin ka=0\) と \(\cos ka=0\) は同時に成り立たないので、必ずどちらかの場合になる。</span>
+</div>
+
+<div class="step">
+<span class="label">Step 5 (偶)</span> \(\cos ka = 0\) より (式 (3.38)):
+\[ ka = (n - \tfrac{1}{2})\pi \;\;(n=1,2,3,\dots), \;\;\; k_n^{(+)} = \frac{(n-\tfrac12)\pi}{a} = \frac{(2n-1)\pi}{2a}. \tag{8}\]
+固有エネルギー (式 (3.39)):
+\[ \boxed{\,E_n^{(+)} = \frac{\hbar^2 (2n-1)^2 \pi^2}{8 m a^2}.\,} \]
+固有関数 \(\psi = B\cos k_n^{(+)} x\) を規格化:
+\[ \int_{-a}^{a} |B|^2 \cos^2\!\frac{(2n-1)\pi x}{2a}\, dx = |B|^2\cdot a = 1 \;\Rightarrow\; B = \frac{1}{\sqrt{a}}. \tag{9}\]
+<span class="comment">区間幅は \(2a\)、\(\int_{-a}^{a}\cos^2 = a\)。</span>
+\[ \boxed{\,u_n^{(+)}(x) = \frac{1}{\sqrt{a}}\cos\frac{(2n-1)\pi x}{2a}.\,} \quad \text{(式 (3.40))} \]
+</div>
+
+<div class="step">
+<span class="label">Step 6 (奇)</span> \(\sin ka = 0\) より (式 (3.41)):
+\[ ka = n\pi \;\;(n=1,2,3,\dots), \;\;\; k_n^{(-)} = \frac{n\pi}{a}. \tag{10}\]
+固有エネルギー (式 (3.42)):
+\[ \boxed{\,E_n^{(-)} = \frac{\hbar^2 n^2 \pi^2}{2 m a^2}.\,} \]
+固有関数 \(\psi = A\sin k_n^{(-)} x\) を規格化:
+\[ \int_{-a}^{a}|A|^2\sin^2\!\frac{n\pi x}{a}\,dx = |A|^2\cdot a = 1 \;\Rightarrow\; A = \frac{1}{\sqrt{a}}. \tag{11}\]
+\[ \boxed{\,u_n^{(-)}(x) = \frac{1}{\sqrt{a}}\sin\frac{n\pi x}{a}.\,} \quad \text{(式 (3.43))} \]
+</div>
+
+<div class="step">
+<span class="label">Step 7</span> エネルギー準位の並び順 (低い順):
+\[ E_1^{(+)} < E_1^{(-)} < E_2^{(+)} < E_2^{(-)} < \cdots \]
+具体的に書くと \(E_1^{(+)} = \frac{\hbar^2\pi^2}{8ma^2}\)、\(E_1^{(-)} = \frac{\hbar^2\pi^2}{2ma^2} = 4 E_1^{(+)}\) など。
+</div>
+
+<div class="example">
+<strong>偶奇分けが出る理由:</strong> ポテンシャルが \(V(-x)=V(x)\) で対称なので、ハミルトニアン \(\hat H\) はパリティ演算子 \(\hat P:\psi(x)\to\psi(-x)\) と交換する。よって \(\hat H\) の固有関数は同時に \(\hat P\) の固有関数 (\(\pm 1\)) でもある。これが偶系列 (cos解) と奇系列 (sin解) に分かれる理由。
+</div>
+
+<div class="caution">
+<strong>標準井戸と対称井戸の違い (混同注意):</strong>
+<ul>
+<li>標準 [0,a]: 系列1本のみ、\(E_n = \hbar^2 n^2\pi^2/(2ma^2)\)、規格化 \(\sqrt{2/a}\)</li>
+<li>対称 [-a,a]: 偶 \((2n-1)^2\) と奇 \(n^2\) の2系列、規格化 \(1/\sqrt{a}\)</li>
+</ul>
+区間幅が \(a\) vs \(2a\) なので規格化定数が違う。係数を間違えやすい。
+</div>
+</div>
+
+<div class="checklist-box">
+<strong>チェックリスト:</strong>
+<ul class="checklist">
+<li>境界条件 \(\psi(\pm a) = 0\) の2本の式を書いた</li>
+<li>2式を足し引きして \(B\cos ka=0\) と \(A\sin ka=0\) を出した</li>
+<li>偶パリティ (A=0, cos解) と奇パリティ (B=0, sin解) の2ケースに分けた</li>
+<li>偶: \(k_n^{(+)} = (2n-1)\pi/(2a)\)、\(E_n^{(+)} = \hbar^2(2n-1)^2\pi^2/(8ma^2)\)</li>
+<li>奇: \(k_n^{(-)} = n\pi/a\)、\(E_n^{(-)} = \hbar^2 n^2\pi^2/(2ma^2)\)</li>
+<li>規格化定数 \(1/\sqrt{a}\) を両方で示した</li>
+<li>規格化積分が区間 \([-a,a]\) で \(a\) になることを書いた</li>
+</ul>
+</div>
+
+<nav class="nav" style="margin:3em 0 0;border-top:1px solid #ddd;border-bottom:none;padding-top:.8em;">
+<a href="演習_00_使い方と1日プラン.html">← 使い方と1日プラン</a>
+<a href="演習_02_コア演習.html">次: コア演習17問 →</a>
+</nav>
+
+</body>
+</html>

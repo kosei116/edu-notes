@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 - Session D: 漸近正規性 → 信頼区間・Z検定</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.flowcard {
+  background: #f3e5f5;
+  border: 2px solid #8e24aa;
+  padding: 1em 1.2em;
+  margin: 1.2em 0;
+  border-radius: 6px;
+}
+.flowcard h3 { margin-top: 0; color: #6a1b9a; }
+.checklist {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em 0.8em 1em;
+  margin: 1em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.warn-big {
+  background: #fff3e0;
+  border: 2px solid #f9a825;
+  padding: 1em 1.2em;
+  margin: 1.5em 0;
+  border-radius: 6px;
+  font-size: 1.05em;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>Session D: 漸近正規性 → 信頼区間・Z検定 <span style="font-size:0.7em;color:#c62828;">★大問3の本丸</span></h1>
+
+<div class="warn-big">
+<strong>このセッションのゴール</strong><br>
+最尤推定量 (MLE) の <strong>漸近正規性</strong> \(\sqrt{n}(\hat\theta-\theta_0)\to N(0,\,1/I(\theta_0))\) を1本の武器にする。ここから <strong>信頼区間</strong>も <strong>Z検定</strong>も、同じ「標準化」の作法で機械的に出せる。過去問の大問3は毎年この型。
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>前提依存と試験ウェイトでこの順に進める。1→2→4 が本線、3・5・6 は道具の補強。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>漸近正規性 [★★★]</strong> — \(\hat\theta\) は大標本で \(N(\theta_0,\,1/(nI(\theta_0)))\) に従う<br>
+      <span class="why">なぜ最初: 信頼区間・検定の両方がこれ1つから出る土台</span>
+    </li>
+    <li>
+      <strong>漸近信頼区間 [★★★]</strong> — \([\hat\theta \pm z_{1-\alpha/2}/\sqrt{nI(\hat\theta)}]\)<br>
+      <span class="why">なぜここ: 漸近正規性の最初の応用。大問3 (a)(b) 直結</span>
+    </li>
+    <li>
+      <strong>検定の枠組み (復習) [★★]</strong> — \(H_0/H_1\)・過誤・有意水準・p値・片側/両側<br>
+      <span class="why">なぜここ: Z検定を組む前に用語と棄却域の形を固める</span>
+    </li>
+    <li>
+      <strong>Z検定 [★★★]</strong> — \(Z=\sqrt{nI(\theta_0)}\,(\hat\theta-\theta_0)\sim N(0,1)\)<br>
+      <span class="why">なぜここ: 大問3 (c)(d) の中心。標準化の作法がキモ</span>
+    </li>
+    <li>
+      <strong>2標本・プールMLE [★★]</strong> — \(H_0\) の下で全データをまとめて \(\hat\theta_0\)<br>
+      <span class="why">なぜここ: 2標本比較で毎年出る。Z検定の拡張</span>
+    </li>
+    <li>
+      <strong>数表と臨界値 [★★★]</strong> — 上側確率 \(b\) から分位点を逆引き<br>
+      <span class="why">なぜここ: 数値解答に必須。持ち込み不可だが問題に印字される</span>
+    </li>
+    <li>
+      <strong>総合例題 2問 [★★★]</strong> — 2024 知事選 (信頼区間) / 2023 熱中症 (検定)<br>
+      <span class="why">なぜ最後: 1〜6 を1本の流れで通す</span>
+    </li>
+  </ol>
+  <h3>出題予測</h3>
+  <ul>
+    <li>計算問題 (信頼区間): 要点1・2・6 — \(\hat\theta\) と \(I(\hat\theta)\) を入れて数値化</li>
+    <li>計算問題 (検定): 要点3・4・6 — 統計量を標準化 → 臨界値と比較 → 判定</li>
+    <li>計算問題 (2標本): 要点5 — プールMLE を作ってから検定統計量</li>
+    <li>記述問題: 要点1 (漸近正規性の主張)、要点3 (過誤・有意水準・p値の定義)</li>
+  </ul>
+</section>
+
+<!-- ============ 1. 漸近正規性 ============ -->
+<section>
+  <h2>1. 漸近正規性 — MLE は大標本で正規に化ける</h2>
+
+  <div class="key-point">
+    <strong>主張:</strong> 真の母数を \(\theta_0\)、MLE を \(\hat\theta\) とすると、標本数 \(n\to\infty\) で
+    \[ \sqrt{n}\,(\hat\theta - \theta_0) \;\xrightarrow{d}\; N\!\left(0,\; \frac{1}{I(\theta_0)}\right). \]
+    言い換えると、大標本では
+    \[ \hat\theta \;\approx\; N\!\left(\theta_0,\; \frac{1}{nI(\theta_0)}\right),\qquad E[\hat\theta]=\theta_0,\quad \mathrm{Var}(\hat\theta)=\frac{1}{nI(\theta_0)}. \]
+    ここで \(I(\theta_0)\) は1観測あたりの Fisher 情報量。
+  </div>
+
+  <p>覚えることは2つだけ。<strong>中心は真値 \(\theta_0\)</strong>、<strong>散らばりは \(1/(nI(\theta_0))\)</strong>。\(n\) が増えれば分散が \(1/n\) で縮み、\(\hat\theta\) は \(\theta_0\) に寄っていく (一致性)。</p>
+
+  <h3>なぜ CLT から出るか (一言)</h3>
+  <div class="derivation">
+    対数尤度の微分 (スコア関数) \(\ell'(\theta)=\sum_i \partial_\theta \log f(X_i;\theta)\) は <strong>i.i.d. の和</strong>。各項は平均 0、分散 \(I(\theta_0)\) を持つ。だから CLT でスコアが正規に近づく。MLE の条件 \(\ell'(\hat\theta)=0\) を \(\theta_0\) のまわりで1次 Taylor 展開すると、この「スコアの正規性」がそのまま \(\hat\theta\) に移り、上の形になる。<br>
+    要するに <strong>「和 → CLT → 正規」を \(\hat\theta\) に翻訳しただけ</strong>。証明の細部は試験では問われない。主張が書ければよい。
+  </div>
+
+  <div class="example">
+    <strong>具体例 (指数分布, 平均 \(\theta\)):</strong> Session C で出した通り \(\hat\theta=\bar Y\)、\(I(\theta)=1/\theta^2\)。よって
+    \[ \mathrm{Var}(\hat\theta)=\frac{1}{nI(\theta_0)}=\frac{\theta_0^2}{n}. \]
+    平均 \(\theta_0\)、標準誤差 \(\theta_0/\sqrt{n}\) の正規分布で \(\bar Y\) が揺れる、と読める。
+  </div>
+
+  <div class="caution">
+    <strong>誤差分散 = Cramér-Rao 下界。</strong> 漸近分散 \(1/(nI(\theta_0))\) は、不偏推定量が到達できる分散の下限 (CR下界) にちょうど一致する。だから MLE は大標本で <strong>これ以上分散を小さくできない最良の推定量 (漸近有効)</strong>。「分散が下界に等しい」がキーワード。
+  </div>
+
+  <p class="bridge">→ 「\(\hat\theta\) が正規に散らばる幅」がわかった。次はこの幅を使って区間で言い切る = 信頼区間。</p>
+</section>
+
+<!-- ============ 2. 漸近信頼区間 ============ -->
+<section>
+  <h2>2. 漸近信頼区間 — 正規の幅を ±z 倍する</h2>
+
+  <div class="key-point">
+    <strong>MLE の漸近信頼区間 (信頼度 \(1-\alpha\)):</strong>
+    \[ \left[\; \hat\theta \pm z_{1-\alpha/2}\cdot \frac{1}{\sqrt{nI(\hat\theta)}} \;\right]. \]
+    標本平均を推定量に使う場合は
+    \[ \left[\; \bar X \pm z_{1-\alpha/2}\cdot \frac{\hat\sigma}{\sqrt{n}} \;\right] \]
+    (\(\hat\sigma\) は標準偏差の一致推定量)。
+  </div>
+
+  <p>作り方は機械的。標準誤差 \(\mathrm{SE}=1/\sqrt{nI(\hat\theta)}\) を出して、\(\hat\theta\) の左右に \(z_{1-\alpha/2}\) 個ぶん広げるだけ。真値 \(\theta_0\) は未知なので、\(I\) の中身には <strong>推定値 \(\hat\theta\) を代入</strong>する (一致性で正当化)。</p>
+
+  <div class="derivation">
+    <strong>なぜこの形か:</strong> 漸近正規性から \(\dfrac{\hat\theta-\theta_0}{1/\sqrt{nI}}\sim N(0,1)\)。標準正規が \([-z_{1-\alpha/2},\,z_{1-\alpha/2}]\) に入る確率が \(1-\alpha\) なので、
+    \[ P\!\left(-z_{1-\alpha/2}\le \frac{\hat\theta-\theta_0}{1/\sqrt{nI}}\le z_{1-\alpha/2}\right)=1-\alpha. \]
+    中の不等式を \(\theta_0\) について解くと上の区間になる。
+  </div>
+
+  <h3>下側・上側信頼限界の言い方</h3>
+  <p>両側区間 \([\,L,\,U\,]\) の下端 \(L=\hat\theta - z_{1-\alpha/2}\cdot\mathrm{SE}\) を <strong>下側信頼限界</strong>、上端 \(U=\hat\theta + z_{1-\alpha/2}\cdot\mathrm{SE}\) を <strong>上側信頼限界</strong>と呼ぶ。過去問で「95%信頼区間の下側限界を求めよ」と問われたら、区間の下端の値を書けばよい (例: 2025 大問3 は \(\lambda\) の下側限界 \(\hat\lambda-1.96\,\hat\lambda\sqrt{(1-\hat\lambda)/m}\))。</p>
+
+  <div class="caution">
+    <strong>片側の分位点との混同に注意。</strong> 両側 \(1-\alpha\) 区間は \(z_{1-\alpha/2}\) (95%なら 1.96)。一方、「下限だけ保証する片側信頼下限」を作るときは \(z_{1-\alpha}\) (95%なら 1.64) を使う。過去問の「下側限界」は<strong>両側区間の下端</strong>を指しているので 1.96 系を使う。問題文の 95%/99% と両側/片側を必ず確認。
+  </div>
+
+  <p class="bridge">→ 区間で「どこにあるか」を言えた。次は「ある値と違うか」を判定する = 検定。まず枠組みを復習する。</p>
+</section>
+
+<!-- ============ 3. 検定の枠組み ============ -->
+<section>
+  <h2>3. 検定の枠組み (復習) — 用語と棄却域の形</h2>
+
+  <div class="key-point">
+    <strong>手続き4段階:</strong> ①仮説を立てる \(\to\) ②\(H_0\) の下での統計量の分布 (帰無分布) を調べる \(\to\) ③データから統計量を計算 \(\to\) ④棄却域に入れば \(H_0\) を棄却。
+  </div>
+
+  <table>
+    <tr><th>用語</th><th>意味</th></tr>
+    <tr><td>帰無仮説 \(H_0\)</td><td>「差がない・変化がない」の基準。例 \(\theta=\theta_0\)</td></tr>
+    <tr><td>対立仮説 \(H_1\)</td><td>主張したい方。片側 \((\theta&gt;\theta_0,\ \theta&lt;\theta_0)\) か両側 \((\theta\neq\theta_0)\)</td></tr>
+    <tr><td>第一種過誤</td><td><strong>正しい \(H_0\) を棄却</strong>してしまう誤り。確率 = 有意水準 \(\alpha\)</td></tr>
+    <tr><td>第二種過誤</td><td><strong>誤った \(H_0\) を受容</strong>してしまう誤り。確率 \(\beta\)、検出力 \(=1-\beta\)</td></tr>
+    <tr><td>有意水準 \(\alpha\)</td><td>第一種過誤の許容上限 (= サイズ)。試験では 0.01 が多い</td></tr>
+    <tr><td>p値</td><td>\(H_0\) の下で観測値以上に極端な統計量が出る確率。\(p&lt;\alpha\) で棄却</td></tr>
+  </table>
+
+  <h3>棄却域の形は \(H_1\) が決める</h3>
+  <table>
+    <tr><th>\(H_1\)</th><th>片側/両側</th><th>棄却域 (\(Z\sim N(0,1)\))</th><th>臨界値</th></tr>
+    <tr><td>\(\theta&gt;\theta_0\)</td><td>右片側</td><td>\(Z&gt;z_{1-\alpha}\)</td><td>\(z_{0.99}=2.33\ (\alpha=0.01)\)</td></tr>
+    <tr><td>\(\theta&lt;\theta_0\)</td><td>左片側</td><td>\(Z&lt;-z_{1-\alpha}\)</td><td>\(-2.33\ (\alpha=0.01)\)</td></tr>
+    <tr><td>\(\theta\neq\theta_0\)</td><td>両側</td><td>\(\lvert Z\rvert&gt;z_{1-\alpha/2}\)</td><td>\(z_{0.995}=2.58\ (\alpha=0.01)\)</td></tr>
+  </table>
+
+  <div class="caution">
+    <strong>片側と両側で臨界値が変わる。</strong> 同じ \(\alpha=0.01\) でも、片側は 2.33、両側は 2.58。両側は \(\alpha\) を左右に半分ずつ配るので裾がより外側になる。「\(&gt;\) や \(&lt;\)」なら片側 \(z_{1-\alpha}\)、「\(\neq\)」なら両側 \(z_{1-\alpha/2}\)。
+  </div>
+
+  <p class="bridge">→ 枠組みが揃った。あとは統計量を \(N(0,1)\) に化けさせるだけ。それが Z検定。</p>
+</section>
+
+<!-- ============ 4. Z検定 ============ -->
+<section>
+  <h2>4. Z検定 — 標準化して標準正規に載せる ★</h2>
+
+  <div class="key-point">
+    <strong>MLE の漸近 Z検定:</strong> \(H_0:\theta=\theta_0\) の下で
+    \[ Z=\sqrt{nI(\theta_0)}\,(\hat\theta-\theta_0)\;\sim\;N(0,1). \]
+    これを臨界値と比べて \(H_0\) を棄却するか決める。
+  </div>
+
+  <h3>標準化の作法 (これが全て)</h3>
+  <p>標準化 = <strong>(推定量 \(-\) 帰無平均) \(\div\) 標準偏差</strong>。平均を引いて 0 に、標準偏差で割って分散 1 にする。中間で CLT をやったときと同じ動きで、測定信号を平均 0・分散 1 に正規化してから基準と比べる感覚。</p>
+  <div class="derivation">
+    \(H_0\) の下では \(\hat\theta\approx N(\theta_0,\,1/(nI(\theta_0)))\)。標準偏差は
+    \[ \sqrt{\mathrm{Var}(\hat\theta)}=\sqrt{\frac{1}{nI(\theta_0)}}=\frac{1}{\sqrt{nI(\theta_0)}}. \]
+    平均 \(\theta_0\) を引いて標準偏差で割ると
+    \[ Z=\frac{\hat\theta-\theta_0}{1/\sqrt{nI(\theta_0)}}=\sqrt{nI(\theta_0)}\,(\hat\theta-\theta_0). \]
+  </div>
+
+  <div class="caution">
+    <strong>\(I\) をどの値で評価するかが信頼区間と違う。</strong>
+    <ul>
+      <li><strong>信頼区間</strong>: 真値が未知だから \(I(\hat\theta)\) (推定値で評価)</li>
+      <li><strong>検定</strong>: \(H_0\) が「\(\theta=\theta_0\)」と値を指定するので \(I(\theta_0)\) (仮定した値で評価)</li>
+    </ul>
+    ここを取り違えると分母がずれる。検定は「\(H_0\) が正しいと仮定した世界」で標準化する、と覚える。
+  </div>
+
+  <div class="example">
+    <strong>具体例 (Poisson, \(\hat\lambda=\bar X\)):</strong> \(I(\lambda)=1/\lambda\) なので、\(H_0:\lambda=\lambda_0\) の下で
+    \[ Z=\sqrt{n\cdot\tfrac{1}{\lambda_0}}\,(\bar X-\lambda_0)=\frac{\bar X-\lambda_0}{\sqrt{\lambda_0/n}}. \]
+    分母 \(\sqrt{\lambda_0/n}\) が標準誤差。これは要点7の熱中症の例でそのまま使う。
+  </div>
+
+  <p class="bridge">→ 1標本はこれで完成。次は2群を比べるとき、\(\theta_0\) が未知でも検定できるようにする。</p>
+</section>
+
+<!-- ============ 5. 2標本・プールMLE ============ -->
+<section>
+  <h2>5. 2標本 — 共通母数のプールMLE</h2>
+
+  <div class="key-point">
+    <strong>設定:</strong> 2群が同じ母数 \(\theta\) を持つか調べる。\(H_0:\theta_1=\theta_2=\theta_0\) (共通値だが未知)。<br>
+    <strong>作法:</strong> \(H_0\) が正しいなら2群は同じ分布 → <strong>全データをまとめて1つの MLE \(\hat\theta_0\)</strong> を作る (プールMLE)。この \(\hat\theta_0\) を標準誤差の中に使う。
+  </div>
+
+  <p>ポイントは「\(H_0\) の下では2群を区別する理由がない」こと。だから全部混ぜて母数を推定する。標準化の分母 (標準誤差) にこの共通推定値を入れる。</p>
+
+  <div class="example">
+    <strong>指数分布の場合 (2025 大問3):</strong> 指数の MLE は標本平均そのもの。だからプールMLE = 全データの標本平均 = 群ごとの加重平均。
+    \[ \hat\theta_0=\frac{n_1\bar Z_1+n_2\bar Z_2}{n_1+n_2}. \]
+    検定統計量は2群の平均差を標準化して
+    \[ T=\frac{\bar Z_1-\bar Z_2}{\hat\theta_0\sqrt{\dfrac{1}{n_1}+\dfrac{1}{n_2}}}\;\sim\;N(0,1). \]
+  </div>
+
+  <div class="derivation">
+    <strong>分母の出どころ:</strong> \(\mathrm{Var}(\bar Z_i)=\theta_0^2/n_i\) (指数: \(I(\theta)=1/\theta^2\))。独立なので
+    \[ \mathrm{Var}(\bar Z_1-\bar Z_2)=\frac{\theta_0^2}{n_1}+\frac{\theta_0^2}{n_2}=\theta_0^2\!\left(\frac{1}{n_1}+\frac{1}{n_2}\right). \]
+    標準偏差は \(\theta_0\sqrt{1/n_1+1/n_2}\)。未知の \(\theta_0\) をプールMLE \(\hat\theta_0\) で置き換えたのが上の \(T\)。
+  </div>
+
+  <div class="caution">
+    <strong>「片方の群だけの平均」を分母に使わない。</strong> \(H_0\) の下では共通値なので、必ず<strong>両群をまとめた \(\hat\theta_0\)</strong> を使う。群ごとにバラバラの推定値を入れると帰無分布が \(N(0,1)\) にならない。
+  </div>
+
+  <div class="banner">
+    <strong>2025 大問3(f) の数値:</strong> \(n_1=16,\ n_2=9,\ \bar Z_1=24,\ \bar Z_2=36\)。\(\hat\theta_0=(16\cdot24+9\cdot36)/25=708/25=28.32\)、\(\sqrt{1/16+1/9}=0.4167\)、分母 \(=28.32\times0.4167=11.8\)。よって \(T=(24-36)/11.8=-1.02\)。\(\alpha=0.01\) 片側 \(z=2.33\) と比べ \(|{-1.02}|&lt;2.33\) → <strong>受容</strong> (夕食時が長いとは言えない)。
+  </div>
+
+  <p class="bridge">→ 統計量は組めた。最後の壁は「臨界値をどう読むか」。数表の引き方を固める。</p>
+</section>
+
+<!-- ============ 6. 数表と臨界値 ============ -->
+<section>
+  <h2>6. 数表と臨界値 — 上側確率からの逆引き</h2>
+
+  <div class="key-point">
+    数表は <strong>上側確率</strong> \(b=\displaystyle\int_a^\infty \varphi(x)\,dx\) の対応表 (\(\varphi\) は標準正規密度)。<br>
+    分位点 \(z_{1-b}\) が欲しければ、その上側確率 \(b\) を数表で探して対応する \(a\) を読む。これが臨界値。
+  </div>
+
+  <p>使う値は事実上4つ。片側は \(\alpha\) をそのまま上側に、両側は \(\alpha/2\) を片裾に置くのがコツ。</p>
+
+  <table>
+    <tr><th>用途</th><th>分位点</th><th>値</th><th>上側確率 \(b\)</th></tr>
+    <tr><td>\(\alpha=0.05\) 片側</td><td>\(z_{0.95}\)</td><td>1.64</td><td>0.05</td></tr>
+    <tr><td>\(\alpha=0.05\) 両側 / 95%信頼区間</td><td>\(z_{0.975}\)</td><td>1.96</td><td>0.025</td></tr>
+    <tr><td>\(\alpha=0.01\) 片側</td><td>\(z_{0.99}\)</td><td>2.33</td><td>0.01</td></tr>
+    <tr><td>\(\alpha=0.01\) 両側 / 99%信頼区間</td><td>\(z_{0.995}\)</td><td>2.58</td><td>0.005</td></tr>
+  </table>
+
+  <div class="banner">
+    <strong>持ち込みは不可。</strong> ただし試験の「参考」欄には、標準正規上側確率の<strong>数表</strong>と、特性関数・Fisher情報量 \(I(\theta)=E[(\partial_\theta\log f)^2]=E[-\partial_\theta^2\log f]\)・漸近正規性 \(E[\hat\theta]=\theta_0,\ \mathrm{Var}(\hat\theta)=1/(nI(\theta_0))\) の<strong>定義が印字される</strong>。丸暗記は不要で、<strong>引き方と使い方</strong>を練習しておけばよい。上の4値は目安として頭に入れておくと速い。</div>
+
+  <div class="caution">
+    <strong>両側で \(\alpha/2\) を忘れがち。</strong> \(\alpha=0.01\) 両側なら片裾は \(0.005\) → \(z_{0.995}=2.58\)。うっかり \(b=0.01\) を引いて 2.33 を使うと片側の値になってしまう。両側は「半分にしてから引く」。
+  </div>
+
+  <p class="bridge">→ 道具が全部揃った。1〜6 を1本の流れで通す総合例題を2つ解く。</p>
+</section>
+
+<!-- ============ 7. 総合例題 ============ -->
+<section>
+  <h2>7. 総合例題 — 信頼区間と検定を1問ずつ</h2>
+
+  <h3>例題A: 2024 大問4(b) — 信頼区間 (ベルヌーイ)</h3>
+  <div class="example">
+    <strong>設定:</strong> 知事選で候補者への支持を \(1\)/不支持を \(0\) とするベルヌーイモデル、母比率 \(\theta\)。MLE は \(\hat\theta=\bar X\)、Fisher 情報量 \(I(\theta)=1/(\theta(1-\theta))\) より \(\mathrm{Var}(\hat\theta)=\theta(1-\theta)/N\)。よって 95% 信頼区間は
+    \[ \bar X \pm 1.96\sqrt{\frac{\bar X(1-\bar X)}{N}}. \]
+    <strong>数値:</strong> \(N=10000,\ \bar X=0.36\)。
+    \[ \mathrm{SE}=\sqrt{\frac{0.36\cdot0.64}{10000}}=\sqrt{\frac{0.2304}{10000}}=0.0048. \]
+    \[ 1.96\times0.0048=0.0094. \]
+    \[ 0.36\pm0.0094=[\,0.351,\ 0.369\,]. \]
+    (有効数字3桁) 支持率は約 35〜37% の範囲。
+  </div>
+
+  <h3>例題B: 2023 大問3(b)(c) — 片側検定 (Poisson)</h3>
+  <div class="example">
+    <strong>設定:</strong> 1日の熱中症搬送数を Poisson とし平均 \(\lambda\)。例年値 \(\eta=575\)。今年 \(m=23\) 日で計 13501 件 → \(\bar X=13501/23=587\)。「今年は例年より多いか」を \(\alpha=0.01\) で検定。<br>
+    <strong>仮説:</strong> \(H_0:\lambda=575,\quad H_1:\lambda&gt;575\) (右片側)。<br>
+    <strong>統計量:</strong> Poisson は \(I(\lambda)=1/\lambda\) なので、\(H_0\) の下で
+    \[ T_1=\sqrt{m\cdot\tfrac{1}{\eta}}\,(\bar X-\eta)=\frac{\bar X-\eta}{\sqrt{\eta/m}}. \]
+    \[ \sqrt{\eta/m}=\sqrt{575/23}=\sqrt{25}=5,\qquad T_1=\frac{587-575}{5}=\frac{12}{5}=2.4. \]
+    <strong>判定:</strong> \(\alpha=0.01\) 片側なので臨界値 \(z_{0.99}=2.33\)。棄却域は \(T_1&gt;2.33\)。
+    \[ T_1=2.4 \;&gt;\; 2.33 \;\Rightarrow\; H_0 \text{ を棄却}. \]
+    今年は例年より搬送が多いと言える。
+  </div>
+
+  <div class="caution">
+    <strong>片側だから 2.33。</strong> ここで両側の 2.58 を使うと \(2.4&lt;2.58\) で受容になり、結論が逆転する。\(H_1\) が「\(&gt;\)」の片側なので \(z_{0.99}=2.33\) が正しい。仮説の向きを最初に確定させること。
+  </div>
+</section>
+
+<!-- ============ 8. self-check ============ -->
+<section>
+  <h2>8. 理解確認 (self-check)</h2>
+  <p>見ずに答えられるかチェック。詰まったら該当要点に戻る。</p>
+
+  <h3>Q1. 漸近正規性の主張を式で書け。(要点1)</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(\sqrt{n}(\hat\theta-\theta_0)\xrightarrow{d}N(0,\,1/I(\theta_0))\)。大標本で \(\hat\theta\approx N(\theta_0,\,1/(nI(\theta_0)))\)。分散はCramér-Rao下界に一致する。</p>
+  </details>
+
+  <h3>Q2. 信頼度 \(1-\alpha\) の漸近信頼区間は? (要点2)</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\([\hat\theta \pm z_{1-\alpha/2}/\sqrt{nI(\hat\theta)}]\)。標準誤差 \(1/\sqrt{nI(\hat\theta)}\) を両側に \(z_{1-\alpha/2}\) 倍。\(I\) の中身は \(\hat\theta\) で評価。</p>
+  </details>
+
+  <h3>Q3. MLE の Z検定統計量と、その帰無分布は? (要点4)</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(Z=\sqrt{nI(\theta_0)}(\hat\theta-\theta_0)\)、\(H_0:\theta=\theta_0\) の下で \(N(0,1)\)。標準化 = (推定量 − 帰無平均) ÷ 標準偏差。\(I\) は \(\theta_0\) で評価する (信頼区間との違い)。</p>
+  </details>
+
+  <h3>Q4. \(\alpha=0.01\) の臨界値は、片側と両側で? (要点6)</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>片側 \(z_{0.99}=2.33\)、両側 \(z_{0.995}=2.58\)。両側は \(\alpha\) を半分にして片裾に置くので外側になる。</p>
+  </details>
+
+  <h3>Q5. 第一種・第二種過誤の定義は? (要点3)</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>第一種 = 正しい \(H_0\) を棄却 (確率 \(\alpha\))。第二種 = 誤った \(H_0\) を受容 (確率 \(\beta\))。検出力 \(=1-\beta\)。</p>
+  </details>
+
+  <h3>Q6. 指数分布2標本の共通母数プールMLEと検定統計量は? (要点5)</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>プールMLE \(\hat\theta_0=(n_1\bar Z_1+n_2\bar Z_2)/(n_1+n_2)\) (全データの標本平均)。検定統計量 \(T=(\bar Z_1-\bar Z_2)/(\hat\theta_0\sqrt{1/n_1+1/n_2})\sim N(0,1)\)。</p>
+  </details>
+
+  <h3>Q7. 例題B で片側 2.33 を両側 2.58 に取り違えるとどうなる? (要点7)</h3>
+  <details class="answer">
+    <summary>答え</summary>
+    <p>\(T_1=2.4\) は \(2.58\) より小さいので「受容」になり、正しい結論 (棄却) と逆になる。\(H_1\) が「\(&gt;\)」の片側なので \(z_{0.99}=2.33\) が正しく、棄却が正解。</p>
+  </details>
+</section>
+
+<div class="banner">
+  <p>Session D はここまで。漸近正規性 \(\to\) 標準化という1本の流れで、信頼区間も検定も同じ手つきで出せる。大問3は「(a) 記号で構成 \(\to\) (b) 数値 \(\to\) (c)(d) 検定」の誘導に乗るだけ。使う分布ごとの \(I(\theta)\) と \(\hat\theta\) は Session C の反復ドリルで固めておく。</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第3回演習問題レポート</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<style>
+  @page { size: A4; margin: 25mm; }
+  body {
+    font-family: "游明朝", "Yu Mincho", "ＭＳ 明朝", serif;
+    font-size: 10.5pt;
+    line-height: 1.6;
+    color: #000;
+    max-width: 160mm;
+    margin: 20mm auto;
+    padding: 0 10mm;
+    background: #fafafa;
+  }
+  h1, h2 {
+    font-family: "游ゴシック", "Yu Gothic", "ＭＳ ゴシック", sans-serif;
+    font-weight: bold;
+  }
+  h1 { font-size: 14pt; text-align: center; margin: 1.5em 0 1em; }
+  h2 { font-size: 11.5pt; margin: 1.4em 0 0.4em; }
+  p  { margin: 0 0 0.6em; }
+  .cover {
+    min-height: calc(297mm - 50mm);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    page-break-after: always;
+  }
+  .cover p { margin: 0.4em 0; }
+  .cover h1 { margin: 1em 0 2em; }
+  .katex-display { margin: 0.6em 0; }
+  @media print {
+    body { background: #fff; max-width: none; margin: 0; padding: 0; }
+    h1, h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p>量子力学</p>
+  <h1>第3回演習問題レポート</h1>
+  <p>学籍番号：1Y25F098</p>
+  <p>氏名：土井 康生</p>
+  <p>提出日：2026年5月6日</p>
+</div>
+
+<h2>1. 式(2.2)が式(2.1)を満たすときの分散関係</h2>
+<p>$\phi(x,t)=A e^{i(kx-\omega t)}$ を波動方程式 $\partial_t^2\phi=c^2\partial_x^2\phi$ に代入する。各偏微分は</p>
+$$\frac{\partial^2\phi}{\partial t^2}=(-i\omega)^2\phi=-\omega^2\phi,\qquad \frac{\partial^2\phi}{\partial x^2}=(ik)^2\phi=-k^2\phi.$$
+<p>これを代入すると $-\omega^2\phi=-c^2 k^2\phi$ となり、$\phi\not\equiv 0$ より</p>
+$$\omega^2=c^2 k^2\quad(\omega=c|k|).$$
+
+<h2>2. 位相速度</h2>
+<p>$\omega=ck$（$k>0$ とする）から</p>
+$$v_p=\frac{\omega}{k}=c.$$
+<p>位相速度は光速に一致する。</p>
+
+<h2>3. 式(2.2)から式(2.5)の導出</h2>
+<p>de Broglie 関係 $p=\hbar k$ と Einstein 関係 $E=\hbar\omega$ を指数の中身に入れる。</p>
+$$kx-\omega t=\frac{p}{\hbar}x-\frac{E}{\hbar}t=\frac{1}{\hbar}(px-Et).$$
+<p>よって</p>
+$$\phi(x,t)=A\,e^{i(px-Et)/\hbar}.\qquad(2.5)$$
+
+<h2>4. 式(2.5)を式(2.1)に代入して式(2.6)を得る</h2>
+<p>$\phi=A\,e^{i(px-Et)/\hbar}$ の偏微分は</p>
+$$\frac{\partial\phi}{\partial t}=-\frac{iE}{\hbar}\phi,\qquad \frac{\partial^2\phi}{\partial t^2}=-\frac{E^2}{\hbar^2}\phi,$$
+$$\frac{\partial\phi}{\partial x}=\frac{ip}{\hbar}\phi,\qquad \frac{\partial^2\phi}{\partial x^2}=-\frac{p^2}{\hbar^2}\phi.$$
+<p>これを (2.1) に入れると</p>
+$$-\frac{E^2}{\hbar^2}\phi=c^2\!\left(-\frac{p^2}{\hbar^2}\right)\!\phi.$$
+<p>両辺に $-\hbar^2$ をかけて</p>
+$$E^2\phi(x,t)=(pc)^2\phi(x,t).\qquad(2.6)$$
+
+<h2>5. 式(2.6)から式(2.7)が出る根拠</h2>
+<p>(2.6) は任意の $(x,t)$ で成り立つ恒等式である。$\phi(x,t)$ は自明解 $0$ ではないので、両辺を $\phi$ で割れて</p>
+$$E^2=(pc)^2.\qquad(2.7)$$
+<p>関数についての等式が定数の関係式に帰着した形である。</p>
+
+<h2>6. 演算子(2.8)を平面波解(2.5)に作用させる</h2>
+<p>運動量演算子 $\hat p=(\hbar/i)\partial_x$ を作用させると</p>
+$$\hat p\,\phi=\frac{\hbar}{i}\cdot\frac{ip}{\hbar}\phi=p\,\phi.$$
+<p>エネルギー演算子 $\hat E=i\hbar\,\partial_t$ では</p>
+$$\hat E\,\phi=i\hbar\cdot\!\left(-\frac{iE}{\hbar}\right)\!\phi=E\,\phi.$$
+<p>平面波は $\hat p,\hat E$ の同時固有関数で、その固有値が古典的な $p,E$ になる。演算子の置き換え (2.8) は、平面波の上で粒子描像と波動描像をつなぐ規則になっている。</p>
+
+<h2>7. 非相対論的極限での E と p の関係</h2>
+<p>相対論的なエネルギー－運動量関係</p>
+$$E=\sqrt{(pc)^2+(mc^2)^2}=mc^2\sqrt{1+\frac{p^2}{m^2c^2}}$$
+<p>を $p/(mc)\ll 1$ で展開する。$\sqrt{1+x}\simeq 1+x/2-x^2/8$ より</p>
+$$E\simeq mc^2\!\left(1+\frac{1}{2}\frac{p^2}{m^2c^2}-\frac{1}{8}\frac{p^4}{m^4c^4}+\cdots\right).$$
+<p>$p^2$ のオーダーまで残すと</p>
+$$E\simeq mc^2+\frac{p^2}{2m}.$$
+<p>第1項は静止エネルギーで定数なので、ダイナミクスを論じるときは落としてよく、$E=p^2/(2m)$ となる。</p>
+
+<h2>8. 式(2.15)の導出</h2>
+<p>非相対論的関係 $E=p^2/(2m)$ に演算子置換 (2.8) を適用する。</p>
+$$\hat E\,\psi=\frac{\hat p^{\,2}}{2m}\psi.$$
+<p>$\hat p=(\hbar/i)\partial_x$ なので $\hat p^{\,2}=-\hbar^2\partial_x^2$。これを書き下すと</p>
+$$i\hbar\frac{\partial}{\partial t}\psi(x,t)=-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\psi(x,t).\qquad(2.15)$$
+
+<h2>9. ばねの問題</h2>
+<p>自然長から壁に向かって $x$ だけ押し込んだ状況を考える。座標は壁から離れる向きを正にとる。</p>
+<p>① 質点に働く力。フックの法則より、変位と逆向きに大きさ $Kx$ の復元力。座標を正にとると</p>
+$$F=Kx.$$
+<p>② 弾性エネルギー。$F$ を $0$ から $x$ まで押し込む仕事として</p>
+$$V=\int_0^{x}\!Kx'\,dx'=\tfrac{1}{2}Kx^2.$$
+<p>③ $F$ と $V$ の関係。$V=\tfrac12 Kx^2$ を微分すると $dV/dx=Kx=F$ なので</p>
+$$F=\frac{dV}{dx}.$$
+<p>「自然長からの伸び」を座標にとり直すと符号が入れ替わって、教科書の $F=-\partial V/\partial x$ と同じ形になる。</p>
+
+<h2>10. 式(2.18)が式(2.15)を満たすこと</h2>
+<p>$\psi_p(x,t)=\exp\!\big[i(px-(p^2/2m)t)/\hbar\big]$ について時間微分は</p>
+$$i\hbar\frac{\partial\psi_p}{\partial t}=i\hbar\cdot\!\left(-\frac{ip^2}{2m\hbar}\right)\!\psi_p=\frac{p^2}{2m}\psi_p.$$
+<p>空間二階微分は</p>
+$$-\frac{\hbar^2}{2m}\frac{\partial^2\psi_p}{\partial x^2}=-\frac{\hbar^2}{2m}\!\left(\frac{ip}{\hbar}\right)^{2}\!\psi_p=\frac{p^2}{2m}\psi_p.$$
+<p>両辺が一致するので、$\psi_p$ は (2.15) の解になっている。</p>
+
+<h2>11. (2.18)が平面波解であることの確認</h2>
+<p>(2.18) の指数部は</p>
+$$\frac{1}{\hbar}\!\left(px-\frac{p^2}{2m}t\right)=\frac{1}{\hbar}(px-Et),\qquad E=\frac{p^2}{2m}.$$
+<p>ここで $p=\hbar k,\;E=\hbar\omega$ を入れると指数は $i(kx-\omega t)$ となり、$\psi_p=A\,e^{i(kx-\omega t)}$ という平面波の形に書き直せる。$E=p^2/(2m)$ は非相対論的自由粒子のエネルギー－運動量関係なので、(2.18) は波動量 $(k,\omega)$ と粒子量 $(p,E)$ を de Broglie・Einstein 関係で結んだ平面波になっている。</p>
+
+<h2>12. 式(2.33)で ℏ→0 をとった式の解釈</h2>
+<p>(2.33) は不確定性関係</p>
+$$\Delta x\,\Delta p\gtrsim \hbar$$
+<p>の形で、座標と運動量を同時に確定できる精度に下限があることを表す。形式的に $\hbar\to 0$ とすると</p>
+$$\Delta x\,\Delta p\gtrsim 0$$
+<p>となり、位置と運動量を同時に任意精度で決められることになる。これは古典力学そのもので、粒子の位置と速度が独立に観測できるという日常的な描像が回復する極限である。</p>
+<p>式(2.32) からも同じことが確認できる。$\Delta x_0$ を固定すると $t_0\propto m\Delta x_0^2/\hbar$ なので、$\hbar\to 0$ で $t_0\to\infty$、すなわち波束はいつまでも広がらない。$\hbar\to 0$ は波動性が消えて Newton 力学に戻る極限と読める。</p>
+
+</body>
+</html>

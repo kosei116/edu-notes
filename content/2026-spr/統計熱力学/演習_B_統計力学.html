@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>基礎統計熱力学 — 演習セットB(統計力学・第9〜13回)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fafafa;
+}
+h1 {
+  font-size: 1.55em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.2em;
+  margin-top: 2em;
+  color: #333;
+}
+.intro {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin-bottom: 2em;
+}
+.intro h2 { margin-top: 0.4em; font-size: 1.1em; }
+.intro ul { padding-left: 1.4em; }
+.intro li { margin: 0.3em 0; font-size: 0.95em; }
+
+/* ミニ辞典 */
+.glossary {
+  background: #fff8e1;
+  border: 1px solid #f6c453;
+  border-left: 5px solid #f9a825;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin-bottom: 2em;
+}
+.glossary h2 {
+  margin-top: 0.2em;
+  font-size: 1.1em;
+  color: #7a5a00;
+}
+.glossary dl { margin: 0.4em 0; }
+.glossary dt {
+  font-weight: 700;
+  margin-top: 0.7em;
+  color: #5a3d00;
+}
+.glossary dd {
+  margin: 0.15em 0 0 0;
+  padding-left: 1em;
+  font-size: 0.95em;
+}
+
+/* 問題ブロック */
+.q {
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-left: 5px solid #1565c0;
+  border-radius: 6px;
+  margin: 1.6em 0;
+  padding: 1em 1.3em 0.6em;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.q-head {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #0d3b66;
+  margin-bottom: 0.4em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+.q-head .num { margin-right: 0.4em; }
+.q-body { margin: 0.5em 0 0.8em; }
+.q-body p { margin: 0.5em 0; }
+
+/* タグ */
+.tag {
+  display: inline-block;
+  font-size: 0.72em;
+  font-weight: 600;
+  padding: 0.12em 0.6em;
+  border-radius: 10px;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+.tag.type-def { background: #6a1b9a; }
+.tag.type-calc { background: #0288d1; }
+.tag.type-arg { background: #ef6c00; }
+.tag.lv.l1 { background: #66bb6a; }
+.tag.lv.l2 { background: #fb8c00; }
+.tag.lv.l3 { background: #c62828; }
+
+/* 解答トグル */
+details.ans {
+  margin-top: 0.6em;
+  border-top: 1px dashed #ccc;
+  padding-top: 0.4em;
+}
+details.ans > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.55em 0.9em;
+  background: #eef4fb;
+  border: 1px solid #b6cee6;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95em;
+  color: #0d3b66;
+  user-select: none;
+  transition: background 0.15s;
+}
+details.ans > summary:hover { background: #dcebf9; }
+details.ans > summary::-webkit-details-marker { display: none; }
+details.ans > summary::before {
+  content: "▶ ";
+  display: inline-block;
+  margin-right: 0.3em;
+  transition: transform 0.15s;
+}
+details.ans[open] > summary::before { content: "▼ "; }
+details.ans[open] > summary {
+  background: #d8e9f8;
+  border-color: #7fa9d0;
+}
+details.ans .ans-body {
+  padding: 0.8em 1em 0.4em;
+  background: #fbfcfe;
+  border: 1px solid #e3ecf5;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+}
+.ans-body h4 {
+  font-size: 0.98em;
+  margin: 1em 0 0.4em;
+  color: #0d3b66;
+  border-bottom: 1px solid #e0e6ed;
+  padding-bottom: 0.2em;
+}
+.ans-body h4:first-child { margin-top: 0; }
+.ans-body p { margin: 0.4em 0; }
+
+/* 高校生向け補足ボックス */
+.hs-note {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.6em 0.9em;
+  margin: 0.7em 0;
+  font-size: 0.93em;
+  border-radius: 0 4px 4px 0;
+}
+.hs-note .label {
+  display: inline-block;
+  font-weight: 700;
+  color: #1b5e20;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  margin-right: 0.4em;
+}
+.hs-note p { margin: 0.3em 0; }
+
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>演習セットB — 統計力学(第9〜13回)</h1>
+
+<div class="intro">
+<h2>使い方</h2>
+<ul>
+<li>全12問。内訳は <strong>定義3・計算7・論証2</strong>。計算問題(とくに分配関数 \(Z\) の計算)が最重点。</li>
+<li>難易度は L1(基礎)→ L2(標準)→ L3(本番)の順。試験の得点源は L2 なので厚めに配置。</li>
+<li><strong>まず自分で解く</strong>。ノートに手を動かして書ききってから、トグル「解答・解説を見る」を開く。</li>
+<li>不正解や曖昧な答えは <code>mistakes.md</code> に追記し、直前見直しで再チェック。</li>
+<li>\(k_B \approx 1.38\times 10^{-23}\,\mathrm{J/K}\)、\(\hbar \approx 1.05\times 10^{-34}\,\mathrm{J\cdot s}\)、\(h = 2\pi\hbar\)。必要ならガウス積分 \(\int_{-\infty}^{\infty}e^{-\alpha x^2}dx = \sqrt{\pi/\alpha}\) を使う。</li>
+</ul>
+</div>
+
+<!-- ================= ミニ辞典 ================= -->
+<div class="glossary">
+<h2>この演習で使う大学の記号・用語ミニ辞典(高校生向け)</h2>
+<p style="font-size:0.9em; color:#5a3d00; margin-top:0.2em;">統計力学は高校未習の概念が一気に増える。ここではまず用語だけまとめる。各問の中でも初出時に短く再説明する。セットA(熱力学)と重複する偏微分・自然対数などは簡潔に、統計力学特有の項目を丁寧に。</p>
+
+<dl>
+  <dt>ボルツマン定数 \(k_B\) と逆温度 \(\beta = 1/(k_B T)\)</dt>
+  <dd>\(k_B \approx 1.38\times 10^{-23}\,\mathrm{J/K}\) は「温度をエネルギーに換算する定数」。気体定数 \(R\) との関係は \(R = N_A k_B\)(\(N_A\) はアボガドロ数)。<br>
+  \(\beta\) は温度の逆数を \(k_B\) で割ったもので、統計力学では「低温 = \(\beta\) 大」「高温 = \(\beta\) 小」と読む。\(k_B T\) が「熱ゆらぎのエネルギースケール」を表す量なので、\(\beta E = E/(k_B T)\) は「エネルギー \(E\) を熱ゆらぎで割った無次元量」と読める。</dd>
+
+  <dt>ミクロ状態 / エネルギー固有状態 \(i\)、エネルギー固有値 \(E_i\)</dt>
+  <dd>量子力学ではエネルギーは連続でなく、いくつかの決まった値(\(E_1, E_2, \ldots\))しか取れない。この一つひとつを「エネルギー固有状態」、その値を「エネルギー固有値」と呼ぶ。統計力学ではこの離散状態に対して「どれがどれだけの確率で現れるか」を計算する。</dd>
+
+  <dt>等重率の原理・ミクロカノニカル分布</dt>
+  <dd>孤立系(外とエネルギーをやり取りしない系)を考えると、<strong>エネルギーがほぼ同じミクロ状態はすべて等確率で現れる</strong>、という仮定。これに従う確率モデルを「ミクロカノニカル分布」と呼ぶ。統計力学の出発点(公理)。</dd>
+
+  <dt>カノニカル分布 \(p_i = e^{-\beta E_i}/Z\)</dt>
+  <dd>温度 \(T\) の <strong>熱浴</strong>(系よりずっと大きな環境で温度が一定)と接触した系の状態 \(i\) が現れる確率。低いエネルギー \(E_i\) の状態ほど確率が大きい(重み \(e^{-\beta E_i}\) が大きい)。実験室で普通に扱う「温度が決まった系」はこの分布に従う。</dd>
+
+  <dt>ボルツマン因子 \(e^{-\beta E_i}\)</dt>
+  <dd>状態 \(i\) の「重み」。\(\beta E_i\) が大きい(= 低温で高エネルギー)状態はほとんど現れない。温度が上がると重みの差が縮み、いろんな状態が現れやすくなる。</dd>
+
+  <dt>分配関数 \(Z(\beta) = \sum_i e^{-\beta E_i}\)</dt>
+  <dd>統計力学の <strong>主役の量</strong>。すべてのエネルギー固有状態についてボルツマン因子を足したもの。名前は「確率を分配するために正規化する量」の意。\(Z\) が計算できれば、そこから <strong>あらゆる熱力学量(内部エネルギー・自由エネルギー・圧力・エントロピー)</strong> が微分で取り出せる。</dd>
+
+  <dt>期待値 \(\langle A\rangle = \sum_i A_i p_i\)</dt>
+  <dd>物理量 \(A\) が状態 \(i\) で値 \(A_i\) を取るとき、確率 \(p_i\) で重み付けた平均。統計力学で「実験で測る値」に対応するもの。「山カッコ」\(\langle \cdots \rangle\) が期待値記号。</dd>
+
+  <dt>読み出し公式(全部 \(\log Z\) の微分)</dt>
+  <dd>
+    エネルギー期待値: \(\langle \hat H\rangle = -\dfrac{\partial \log Z}{\partial \beta}\)<br>
+    ヘルムホルツ自由エネルギー: \(F = -\dfrac{1}{\beta}\log Z\)<br>
+    圧力: \(P = \dfrac{1}{\beta}\dfrac{\partial \log Z}{\partial V}\)<br>
+    ここは <strong>丸ごと覚えてよい</strong>。「\(Z\) が分かれば全部出る」というのが統計力学の核心。
+  </dd>
+
+  <dt>相空間・位相空間 (\(x, p\)) 空間</dt>
+  <dd>古典力学では、粒子の状態は「位置 \(x\) と運動量 \(p\)」の組で指定される。この \((x,p)\) を並べた空間を <strong>相空間(=位相空間)</strong> と呼ぶ。3次元 \(N\) 粒子だと \(6N\) 次元。古典近似では、量子和 \(\sum_i\) の代わりに相空間の積分 \(\int d^{3N}r\,d^{3N}p\) を使う。</dd>
+
+  <dt>因子 \(1/(N! h^{3N})\)</dt>
+  <dd>古典分配関数の頭に付く2つの補正。<br>
+  \(1/N!\): \(N\) 個の同種粒子を入れ替えても物理的に同じ状態なので、二重に数えないための除算。<br>
+  \(1/h^{3N}\): 位相空間の <strong>体積を量子的な最小単位 \(h\)</strong>(1自由度あたり)で刻んで無次元化するため。\(h = 2\pi\hbar\) はプランク定数。</dd>
+
+  <dt>偏微分 \(\partial/\partial \beta\), \(\partial/\partial V\)</dt>
+  <dd>2変数以上の関数について、他の変数を定数扱いして片方だけで微分すること。計算は高校の微分と同じで、他の変数を「ただの定数」と見なして微分するだけ。</dd>
+
+  <dt>ヘルムホルツ自由エネルギー \(F\) と統計力学の橋渡し</dt>
+  <dd>セットA・要点整理で扱った \(F = U - TS\)(取り出せる仕事の親関数)は、統計力学では \(F = -\dfrac{1}{\beta}\log Z\) と書ける。<strong>これがミクロ(ハミルトニアン)からマクロ(熱力学)への橋</strong>。試験では両方の \(F\) を行き来する場面がある。</dd>
+
+  <dt>スピン変数 \(\sigma = \pm 1\) と磁気モーメント \(\mu_0\)</dt>
+  <dd>2準位系(電子スピン系)を扱うときの記号。スピンの向きを \(\sigma = +1\)(上向き)・\(\sigma = -1\)(下向き)の2値で表す。\(\mu_0\) は1個のスピンが持つ <strong>磁気モーメントの大きさ</strong>(ボーア磁子相当、\(\approx 9.28\times 10^{-24}\,\mathrm{J/T}\))。磁場 \(H\) 中でのエネルギーは \(E_\sigma = -\mu_0 H\sigma\)(向きが揃うほど低エネルギー)。</dd>
+
+  <dt>零点エネルギー \(\hbar\omega/2\)</dt>
+  <dd>量子調和振動子は絶対零度でもエネルギー0にならない。「量子ゆらぎ」で最低でも \(\hbar\omega/2\) の分は残る。これは高校の古典力学では出てこない量子効果。</dd>
+
+  <dt>ガウス積分公式 \(\int_{-\infty}^{\infty} e^{-\alpha x^2} dx = \sqrt{\pi/\alpha}\)</dt>
+  <dd>古典近似の計算で最頻出の公式(\(\alpha \gt 0\))。運動量積分・位置積分の両方で使う。この演習でも必要。</dd>
+
+  <dt>符号の流儀</dt>
+  <dd>セットAと同じで、系が吸収する熱・系が外にする仕事を正に取る。統計力学では、あるべき量が計算で自然と符号込みで出るので、あまり悩まなくてよい。</dd>
+</dl>
+</div>
+
+<!-- ================= 問1 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問1</span><span class="tag type-def">定義</span><span class="tag lv l1">L1</span> 等重率の原理とミクロカノニカル分布</div>
+  <div class="q-body">
+    <p>(a) 等重率の原理を1〜2文で述べよ。</p>
+    <p>(b) ミクロカノニカル分布における状態 \(i\) の出現確率 \(p_i\) を、許される量子状態数 \(\Omega(U)\) を用いて書け。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>「等重率」は「等しい重み(確率)」の意味。<strong>孤立系(エネルギー \(U\) 固定)</strong> の中で、エネルギーが \(U\) の付近になっている量子状態(=許される状態)がいくつもあるとき、その全部を <strong>同じ確率で扱う</strong> と決める、というのが等重率の原理。<br>
+        これは実験で導かれる原理ではなく、統計力学の出発点となる <strong>公理(仮定)</strong>。「区別できないなら等確率にしよう」という開き直りだが、結果として熱力学が全部再現されるので正しいと信じられている。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 孤立系(全エネルギー \(U\) がほぼ固定された系)においては、エネルギーが \(U\) にほぼ等しい許される量子状態の全てが <strong>等しい確率で現れる</strong>。これが等重率の原理。</p>
+      <p>(b) 許される量子状態の数を \(\Omega(U)\) とすると</p>
+      \[
+        p_i = \frac{1}{\Omega(U)} \quad (E_i \simeq U \text{ を満たす状態 } i \text{ について}).
+      \]
+      <p>これに従う確率モデルを <strong>ミクロカノニカル分布</strong> と呼ぶ。</p>
+      <h4>つまずきポイント</h4>
+      <p>「あらゆる量子状態が等確率」ではなく、<strong>エネルギーが \(U\) にほぼ等しい状態</strong> のみが等確率。エネルギーが違う状態は最初から除外されている。</p>
+      <p>ミクロカノニカル(エネルギー固定・孤立系)と次のカノニカル(温度固定・熱浴接続)は別物。混同しない。ボルツマンの関係式 \(S = k_B\log\Omega\) はミクロカノニカルの枠組みで出る。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問2 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問2</span><span class="tag type-def">定義</span><span class="tag lv l1">L1</span> カノニカル分布・分配関数・ボルツマン因子</div>
+  <div class="q-body">
+    <p>次の3つを式と一言の説明で答えよ。</p>
+    <ol>
+      <li>カノニカル分布(状態 \(i\) の確率 \(p_i\))</li>
+      <li>分配関数 \(Z(\beta)\)</li>
+      <li>ボルツマン因子</li>
+    </ol>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>ミクロカノニカルは「エネルギーが固定」の状況、カノニカルは「温度が固定」の状況。実験室では温度計で温度を測って調節するのが普通なので、カノニカルの方が使いやすい。<br>
+        温度 \(T\) の <strong>熱浴</strong>(桁違いに大きい環境。温度を一定に保つ役目)と系が接触していると、系のエネルギーは自由にゆらぐが、平均としては温度 \(T\) に対応する値に落ち着く。このときの状態出現確率がカノニカル分布。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><strong>1. カノニカル分布:</strong></p>
+      \[
+        p_i = \frac{e^{-\beta E_i}}{Z(\beta)}, \quad \beta = \frac{1}{k_B T}.
+      \]
+      <p>温度 \(T\) の熱浴と接触した系のエネルギー固有状態 \(i\)(エネルギー \(E_i\))が現れる確率。低エネルギーの状態ほど出現しやすい。</p>
+      <p><strong>2. 分配関数:</strong></p>
+      \[
+        Z(\beta) = \sum_i e^{-\beta E_i}.
+      \]
+      <p>全ての状態について重み \(e^{-\beta E_i}\) を足したもの。\(p_i\) を規格化(\(\sum_i p_i = 1\))するための分母であり、同時に熱力学量を全部読み出せる「親関数」。</p>
+      <p><strong>3. ボルツマン因子:</strong> \(e^{-\beta E_i}\)。状態 \(i\) の <strong>統計的な重み</strong>。エネルギーが高いほど重みが指数的に小さくなる。</p>
+      <h4>つまずきポイント</h4>
+      <p>和 \(\sum_i\) は <strong>全ての量子状態</strong> について取る(エネルギーが同じ状態=縮退がある場合はそれぞれ数える)。エネルギー準位 \(E_n\) ごとに \(g_n\) 個の縮退があるなら \(Z = \sum_n g_n e^{-\beta E_n}\)。</p>
+      <p>\(\beta\) は温度そのものではなく <strong>温度の逆数を \(k_B\) で割ったもの</strong>。「\(\beta \to 0\) は高温(熱ゆらぎ大)」「\(\beta \to \infty\) は低温(基底状態が支配)」の対応を覚える。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問3 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問3</span><span class="tag type-calc">計算</span><span class="tag lv l1">L1</span> 2準位系(スピン1個)の \(Z\) と \(\langle\hat\sigma\rangle\)</div>
+  <div class="q-body">
+    <p>大きさ \(\mu_0\) の磁気モーメントを持つスピン(スピン変数 \(\sigma = \pm 1\))が磁場 \(H\) 中にあり、エネルギーは \(E_\sigma = -\mu_0 H\sigma\)。</p>
+    <p>(a) 1個のスピンの分配関数 \(Z_1(\beta, H)\) を求めよ。</p>
+    <p>(b) スピン変数の期待値 \(\langle\hat\sigma\rangle\) を \(\tanh\) を使って書け。</p>
+    <p>(c) 高温 \((\beta\mu_0 H \ll 1)\) と低温 \((\beta\mu_0 H \gg 1)\) の極限で \(\langle\hat\sigma\rangle\) はどうなるか、物理的意味とともに述べよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>状態は \(\sigma = +1\)(上向き、エネルギー \(-\mu_0 H\))と \(\sigma = -1\)(下向き、エネルギー \(+\mu_0 H\))の2つだけ。だから分配関数の和は2項でおしまい。<br>
+        \(\cosh x = (e^x + e^{-x})/2\)、\(\tanh x = \sinh x/\cosh x = (e^x - e^{-x})/(e^x + e^{-x})\)(高校数学の指数の定義から機械的に出せる)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 状態は2つ。ボルツマン因子を足すと</p>
+      \[
+        Z_1(\beta, H) = e^{-\beta(-\mu_0 H)} + e^{-\beta(+\mu_0 H)} = e^{\beta\mu_0 H} + e^{-\beta\mu_0 H} = 2\cosh(\beta\mu_0 H).
+      \]
+      <p>(b) 期待値は</p>
+      \[
+        \langle\hat\sigma\rangle = \frac{(+1)e^{\beta\mu_0 H} + (-1)e^{-\beta\mu_0 H}}{2\cosh(\beta\mu_0 H)} = \frac{2\sinh(\beta\mu_0 H)}{2\cosh(\beta\mu_0 H)} = \tanh(\beta\mu_0 H).
+      \]
+      <p>(c) 極限:</p>
+      <ul>
+        <li><strong>高温 \((\beta\mu_0 H \ll 1)\)</strong>: \(\tanh x \approx x\) なので \(\langle\hat\sigma\rangle \approx \beta\mu_0 H\)。熱ゆらぎが大きく、スピンはほぼランダムだが、磁場に比例したわずかな偏り(磁化)が生じる。</li>
+        <li><strong>低温 \((\beta\mu_0 H \gg 1)\)</strong>: \(\tanh x \to 1\) なので \(\langle\hat\sigma\rangle \to +1\)。全てのスピンが磁場方向に <strong>凍結・飽和</strong> する。</li>
+      </ul>
+      <h4>つまずきポイント</h4>
+      <p>ボルツマン因子は \(e^{-\beta E}\) で、指数の中は \(-\beta E_\sigma = -\beta(-\mu_0 H\sigma) = +\beta\mu_0 H\sigma\)。<strong>符号を2回反転</strong> するのでミスしやすい。\(\sigma = +1\)(上向き)がエネルギー低=重み大、と考えれば符号ミスに気づける。</p>
+      <p>\(\langle\hat\sigma\rangle\) は無次元(-1から+1の間)。磁気モーメントの期待値 \(\langle\hat m\rangle = \mu_0\langle\hat\sigma\rangle\) と混同しない。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問4 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問4</span><span class="tag type-def">定義</span><span class="tag lv l2">L2</span> 古典近似での分配関数と \(1/(N!h^{3N})\) の意味</div>
+  <div class="q-body">
+    <p>質量 \(m\) の同種粒子 \(N\) 個からなる古典系のハミルトニアンを \(H(\{\boldsymbol r,\boldsymbol p\})\) とする。</p>
+    <p>(a) 古典近似のもとで、この系のカノニカル分布による分配関数 \(Z(\beta)\) を相空間積分の形で書け。</p>
+    <p>(b) その前に付く因子 \(1/(N!\,h^{3N})\) について、\(1/N!\) と \(1/h^{3N}\) の <strong>それぞれの物理的意味</strong> を1文ずつ説明せよ。</p>
+    <p>(c) 古典近似が妥当となる条件を(定性的に)述べよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>量子系の分配関数 \(Z = \sum_i e^{-\beta E_i}\) は「離散状態の和」。古典力学ではエネルギーが連続なので「和 → 積分」に置き換える必要がある。位置 \(\boldsymbol r\) と運動量 \(\boldsymbol p\) の両方について積分する:これが「相空間積分」。<br>
+        1粒子3次元なら \(d^3 r\,d^3 p\) の6次元積分、\(N\) 粒子なら \(6N\) 次元積分。ぞっとする次元数だが、粒子が独立ならば分離できる(後の問で実際にやる)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 古典分配関数は</p>
+      \[
+        Z(\beta) = \frac{1}{N!\,h^{3N}} \int e^{-\beta H(\{\boldsymbol r,\boldsymbol p\})}\, d^{3N}r\, d^{3N}p.
+      \]
+      <p>積分は各粒子の位置 \(\boldsymbol r_i\) を系の体積 \(V\) 内、運動量 \(\boldsymbol p_i\) を \(-\infty\) から \(+\infty\) まで取る。</p>
+      <p>(b)</p>
+      <ul>
+        <li><strong>\(1/N!\)</strong>: 同種粒子は量子論的に区別できない(不可弁別性)。粒子ラベルを入れ替えただけの相空間の点は物理的に同じ状態なので、\(N!\) 通りの並べ替えで <strong>二重(多重)に数えている</strong> ぶんを割って戻す因子。</li>
+        <li><strong>\(1/h^{3N}\)</strong>: 位相空間の体積を <strong>量子的な最小単位 \(h\)</strong>(1自由度あたり)で刻んで「状態数」に変換する因子。これで \(Z\) が無次元になり、量子系の離散和 \(\sum_i\) と直接比較できる。</li>
+      </ul>
+      <p>(c) 古典近似が妥当なのは、量子効果(離散準位・波動性)が無視できるとき。具体的には <strong>粒子の質量が十分大きい</strong> か <strong>系の温度が十分高い</strong> とき。定量的にはド・ブロイ波長 \(\lambda_{\mathrm{dB}} = h/\sqrt{2\pi m k_B T}\) が粒子間距離より短い、というのが判定条件。</p>
+      <h4>つまずきポイント</h4>
+      <p>「\(h\)」は普通のプランク定数(\(\hbar = h/(2\pi)\) ではない)。1自由度 \((x,p)\) の位相空間ボリュームを \(h\) で刻む。\(\hbar\) と混同しやすいので注意。</p>
+      <p>古典近似は「\(\hbar \to 0\)」の極限ではなく、「熱ゆらぎ \(k_B T\) がエネルギー準位の間隔を大きく上回る」極限。この違いを問われたら「後者」と答える。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問5 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問5</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 期待値公式 \(\langle\hat H\rangle = -\partial_\beta \log Z\)</div>
+  <div class="q-body">
+    <p>カノニカル分布 \(p_i = e^{-\beta E_i}/Z(\beta)\)、\(Z(\beta) = \sum_i e^{-\beta E_i}\) について、以下を示せ。</p>
+    <p>(a) エネルギーの期待値が</p>
+    \[
+      \langle\hat H\rangle \equiv \sum_i E_i \, p_i = -\frac{\partial}{\partial\beta}\log Z(\beta)
+    \]
+    <p>と書けること。</p>
+    <p>(b) エネルギーの2乗の期待値との差(分散)が</p>
+    \[
+      \langle\hat H^2\rangle - \langle\hat H\rangle^2 = \frac{\partial^2}{\partial\beta^2}\log Z(\beta) = -\frac{\partial\langle\hat H\rangle}{\partial\beta}
+    \]
+    <p>となること。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>合成関数の微分 \((\log Z)' = Z'/Z\) がキー。\(\beta\) について微分するとき、\(E_i\) は \(\beta\) に依らない定数として扱う(\(E_i\) は量子力学で決まる固有値で、温度に依らない)。<br>
+        分散(ゆらぎの大きさの2乗)は \(\langle A^2\rangle - \langle A\rangle^2\) が定義。これが正であることは「値がある確率でばらつく」ことの表現。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(Z(\beta) = \sum_i e^{-\beta E_i}\) を \(\beta\) で微分する。</p>
+      \[
+        \frac{\partial Z}{\partial \beta} = \sum_i (-E_i) e^{-\beta E_i} = -\sum_i E_i e^{-\beta E_i} = -Z\langle\hat H\rangle.
+      \]
+      <p>両辺を \(Z\) で割ると</p>
+      \[
+        \frac{1}{Z}\frac{\partial Z}{\partial \beta} = \frac{\partial \log Z}{\partial \beta} = -\langle\hat H\rangle,
+      \]
+      <p>すなわち \(\langle\hat H\rangle = -\partial_\beta \log Z\)。</p>
+      <p>(b) さらに \(\beta\) で微分する。まず</p>
+      \[
+        \frac{\partial^2 Z}{\partial\beta^2} = \sum_i E_i^2\, e^{-\beta E_i} = Z\langle\hat H^2\rangle.
+      \]
+      <p>いっぽう、\(\log Z\) の2階微分は</p>
+      \[
+        \frac{\partial^2 \log Z}{\partial\beta^2} = \frac{\partial}{\partial \beta}\left(\frac{1}{Z}\frac{\partial Z}{\partial\beta}\right)
+        = \frac{1}{Z}\frac{\partial^2 Z}{\partial \beta^2} - \left(\frac{1}{Z}\frac{\partial Z}{\partial\beta}\right)^2
+        = \langle\hat H^2\rangle - \langle\hat H\rangle^2.
+      \]
+      <p>また \(\langle\hat H\rangle = -\partial_\beta \log Z\) を \(\beta\) で微分すれば \(\partial\langle\hat H\rangle/\partial\beta = -\partial^2\log Z/\partial\beta^2 = -(\langle\hat H^2\rangle - \langle\hat H\rangle^2)\)。以上を並べて結論。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(\log Z\) の微分に切り替えるところが要。「\(Z\) の微分 → \(\log Z\) の微分」の切替は \((\log Z)' = Z'/Z\) の1行だが、これで \(\sum E_i p_i\) の形が自然に現れる。</p>
+      <p>(b) の分散公式は <strong>比熱の統計力学的表現</strong> の入り口。\(C_V = \partial\langle\hat H\rangle/\partial T = k_B\beta^2(\langle\hat H^2\rangle - \langle\hat H\rangle^2)\) となり、「エネルギーゆらぎが比熱」というゆらぎ-応答関係が読める。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問6 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問6</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 2準位系のエネルギー期待値と比熱</div>
+  <div class="q-body">
+    <p>問3と同じ設定(スピン1個、\(E_\sigma = -\mu_0 H\sigma\), \(\sigma = \pm 1\))を考える。</p>
+    <p>(a) 前問の公式 \(\langle\hat H\rangle = -\partial_\beta \log Z_1\) を用いて、エネルギー期待値 \(\langle\hat H\rangle\) を求めよ。</p>
+    <p>(b) 比熱 \(C(T) \equiv \partial\langle\hat H\rangle/\partial T\) を計算せよ(\(H\) 一定)。</p>
+    <p>(c) 得られた \(C(T)\) について、高温 \((k_B T \gg \mu_0 H)\) と低温 \((k_B T \ll \mu_0 H)\) の極限をそれぞれ評価し、<strong>低温での凍結</strong> と <strong>高温での消失</strong> のメカニズムを1〜2文で説明せよ(<strong>ショットキー比熱</strong>)。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>ここは典型的な「\(Z\) を計算 → \(\log Z\) を \(\beta\) で微分」の流れ。<br>
+        <strong>比熱 \(C\)</strong> は「温度を1度上げるのに必要なエネルギー」で、単位は J/K。系のエネルギー吸収能力の指標。温度で微分するときは連鎖律 \(\partial/\partial T = (d\beta/dT)\cdot\partial/\partial\beta = -k_B\beta^2 \partial/\partial\beta\) が便利(\(\beta = 1/(k_B T)\) だから)。<br>
+        <strong>ショットキー比熱</strong>: 2準位系(離散的なエネルギーギャップのある系)特有の <strong>山型</strong> の比熱。低温でも高温でも0に落ちる。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(Z_1 = 2\cosh(\beta\mu_0 H)\) より \(\log Z_1 = \log 2 + \log\cosh(\beta\mu_0 H)\)。\(\beta\) で微分すると</p>
+      \[
+        \frac{\partial \log Z_1}{\partial\beta} = \mu_0 H \cdot \frac{\sinh(\beta\mu_0 H)}{\cosh(\beta\mu_0 H)} = \mu_0 H \tanh(\beta\mu_0 H).
+      \]
+      <p>したがって</p>
+      \[
+        \langle\hat H\rangle = -\mu_0 H\tanh(\beta\mu_0 H).
+      \]
+      <p>期待値は負(スピンが磁場方向に揃うほどエネルギーが低い)、\(\beta \to \infty\) で \(\to -\mu_0 H\)(基底状態)、\(\beta \to 0\) で \(\to 0\)(ランダム)。物理的に合っている。</p>
+      <p>(b) \(T\) 微分は連鎖律 \(\partial/\partial T = -k_B\beta^2 \partial/\partial\beta\)(\(d\beta/dT = -1/(k_B T^2) = -k_B\beta^2\))を使う。\(\tanh\) の導関数は \(1/\cosh^2\)、\(y \equiv \beta\mu_0 H\) と置くと</p>
+      \[
+        \frac{\partial \langle\hat H\rangle}{\partial \beta} = -\mu_0 H \cdot \mu_0 H \cdot \frac{1}{\cosh^2 y} = -\frac{(\mu_0 H)^2}{\cosh^2(\beta\mu_0 H)}.
+      \]
+      <p>したがって</p>
+      \[
+        C(T) = -k_B\beta^2 \cdot \frac{\partial\langle\hat H\rangle}{\partial \beta} = k_B\beta^2\cdot \frac{(\mu_0 H)^2}{\cosh^2(\beta\mu_0 H)} = k_B\left(\frac{\mu_0 H}{k_B T}\right)^2 \frac{1}{\cosh^2(\mu_0 H/k_B T)}.
+      \]
+      <p>(c) 極限:</p>
+      <ul>
+        <li><strong>低温 \((\beta\mu_0 H \gg 1)\)</strong>: \(\cosh(\beta\mu_0 H) \approx e^{\beta\mu_0 H}/2\) で \(1/\cosh^2 \approx 4 e^{-2\beta\mu_0 H}\)。\(C(T) \approx 4 k_B(\beta\mu_0 H)^2 e^{-2\beta\mu_0 H} \to 0\)(<strong>指数的にゼロ</strong>)。基底状態と励起状態のエネルギーギャップ \(2\mu_0 H\) を熱ゆらぎ \(k_B T\) が越えられず、励起がまったく起きないので比熱がゼロになる(<strong>凍結</strong>)。</li>
+        <li><strong>高温 \((\beta\mu_0 H \ll 1)\)</strong>: \(\cosh \approx 1\)、\(C(T) \approx k_B(\beta\mu_0 H)^2 \to 0\)(\(1/T^2\) で落ちる)。熱ゆらぎが十分大きくて、上下2状態がほぼ等確率になり、それ以上温度を上げてもエネルギーが上がらない(2準位のエネルギーが有限なので吸収余地がない)。</li>
+      </ul>
+      <p>合わせて \(C(T)\) は \(k_B T \sim \mu_0 H\) 付近にピークを持つ <strong>山型</strong>(ショットキー比熱)になる。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(\partial/\partial T\) と \(\partial/\partial\beta\) の変換で符号ミスしやすい:\(d\beta/dT = -1/(k_B T^2) = -k_B\beta^2\)。マイナスを忘れると \(C \lt 0\) という物理的にあり得ない結果になる。</p>
+      <p>「低温で比熱0」は <strong>離散エネルギー準位を持つ系</strong> の一般的特徴(この後の量子調和振動子でも出る)。<strong>2準位系だけ特殊なのは「高温でも0」</strong> の部分(準位が有限個しかないから飽和する)。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問7 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問7</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 常磁性体のキュリー則 \(\chi = \mu_0^2/(k_B T)\)</div>
+  <div class="q-body">
+    <p>問3の設定でスピン1個の磁化(磁気モーメントの期待値)を \(\langle\hat m\rangle \equiv \mu_0\langle\hat\sigma\rangle = \mu_0\tanh(\beta\mu_0 H)\) と定義する。</p>
+    <p>(a) 磁化率 \(\chi(T) \equiv \left.\partial\langle\hat m\rangle/\partial H\right|_{H=0}\) を計算し、キュリー則</p>
+    \[
+      \chi(T) = \frac{\mu_0^2}{k_B T}
+    \]
+    <p>を導け。</p>
+    <p>(b) キュリー則が「\(\chi \propto 1/T\)」となることの物理的意味を1〜2文で述べよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>「磁化率 \(\chi\)」は「弱い磁場をかけたときに、どれだけ磁化が生じるか」の応答係数。数式では \(H = 0\) 付近の \(\langle\hat m\rangle\) の傾き。\(\langle\hat m\rangle \approx \chi H\)(\(H\) が小さいとき)。<br>
+        \(\tanh x\) の微分は \(1/\cosh^2 x = \mathrm{sech}^2 x\)。\(x = 0\) では \(\cosh 0 = 1\) なので \(\tanh'(0) = 1\)。<br>
+        「キュリー」はフランスの物理学者 P. Curie(妻マリー・キュリーの夫)の名。1895年に実験的に発見した経験則が、統計力学で綺麗に導ける。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(\langle\hat m\rangle = \mu_0\tanh(\beta\mu_0 H)\) を \(H\) で微分:</p>
+      \[
+        \frac{\partial \langle\hat m\rangle}{\partial H} = \mu_0 \cdot \beta\mu_0 \cdot \frac{1}{\cosh^2(\beta\mu_0 H)} = \frac{\mu_0^2 \beta}{\cosh^2(\beta\mu_0 H)}.
+      \]
+      <p>\(H = 0\) で \(\cosh(0) = 1\) だから</p>
+      \[
+        \chi(T) = \mu_0^2 \beta = \frac{\mu_0^2}{k_B T}.
+      \]
+      <p>(b) 温度が低いほど熱ゆらぎ \(k_B T\) が小さく、同じ磁場をかけてもスピンが磁場方向に揃いやすい(応答が大きい)。だから \(\chi\) は温度の逆数に比例して大きくなる。<br>
+      逆に高温では熱ゆらぎがスピンをかき乱すので、磁場に対する応答は小さい(\(\chi \to 0\))。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(\chi\) の定義には <strong>\(H = 0\) での傾き</strong> を取る点に注意。\(H \ne 0\) では飽和が始まるので \(\tanh\) の傾きが小さくなる(\(\cosh\) が1より大きくなる)。試験では「\(H \to 0\) 極限で」と明記する。</p>
+      <p>「\(\chi\) は \(H\) について微分」「\(C\) は \(T\) について微分」。<strong>何で微分するかを間違えない</strong>。両方とも「応答係数」だが対応する外場が違う。</p>
+      <p>キュリー則 \(1/T\) は <strong>相互作用のない常磁性体</strong> だけの結果。強磁性体では相互作用 \(J\) が加わり、キュリー-ワイス則 \(\chi = C/(T - T_C)\) に修正され、\(T = T_C\) で発散する(第14回・セットCの相転移で扱う)。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問8 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問8</span><span class="tag type-arg">論証</span><span class="tag lv l2">L2</span> カノニカル分布の導出(熱浴と微小系)</div>
+  <div class="q-body">
+    <p>大きな熱浴 R と接触した小さな注目系 S を考える(全体は孤立系でエネルギー \(U_\mathrm{tot}\) 固定)。全体をミクロカノニカル(等重率)で扱う。</p>
+    <p>系 S が固有状態 \(i\)(エネルギー \(E_i\))にあるとき、その出現確率が</p>
+    \[
+      p_i \propto e^{-\beta E_i}, \quad \beta \equiv \left.\frac{\partial \log \Omega_R(U_R)}{\partial U_R}\right|_{U_R = U_\mathrm{tot}}
+    \]
+    <p>となることを、熱浴の状態数 \(\Omega_R(U_R)\) の対数を \(E_i\) について1次までテイラー展開することで示せ。\(\Omega_R\) が急激に大きくなる関数であることを踏まえ、\(E_i \ll U_\mathrm{tot}\) を使ってよい。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>アイデアは「注目系 + 熱浴 = 巨大孤立系」と見なす。孤立系はミクロカノニカル(等重率)で扱えるので、注目系が状態 \(i\) にある確率は、そのときの熱浴側の状態数 \(\Omega_R\) に比例する(<strong>熱浴側の場合の数が多いほど、その組み合わせは起こりやすい</strong>)。<br>
+        テイラー展開 \(f(a+x) \approx f(a) + f'(a)x + \cdots\) は高校3年生の内容。ここでは \(x = -E_i\)(小さい)、\(f = \log\Omega_R\) について1次まで取る。\(\log\Omega_R\) は \(\Omega_R\) 自身と違って穏やかに変化するので、1次展開が使える。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><em>ステップ1(全体をミクロカノニカルで扱う)。</em> 全体は孤立系で、等重率の原理から、全エネルギー \(U_\mathrm{tot}\) に整合するミクロ状態はすべて等確率。系 S が固有状態 \(i\) にあるとき、熱浴 R のエネルギーは \(U_R = U_\mathrm{tot} - E_i\) に固定される。R がそのエネルギーで取り得る状態数を \(\Omega_R(U_R)\) とすると、「S が \(i\) にある」ミクロ状態の総数は \(\Omega_R(U_\mathrm{tot} - E_i)\) 通り。等確率原理から</p>
+      \[
+        p_i \propto \Omega_R(U_\mathrm{tot} - E_i).
+      \]
+      <p><em>ステップ2(\(\log\Omega_R\) の展開)。</em> \(E_i\) は微小(\(E_i \ll U_\mathrm{tot}\))。\(\log\Omega_R\) を \(E_i\) について1次テイラー展開すると</p>
+      \[
+        \log\Omega_R(U_\mathrm{tot} - E_i) \approx \log\Omega_R(U_\mathrm{tot}) - E_i \cdot \left.\frac{\partial \log\Omega_R}{\partial U_R}\right|_{U_R = U_\mathrm{tot}}.
+      \]
+      <p>右辺2項目の係数を \(\beta \equiv \partial \log\Omega_R/\partial U_R\) と定義すると</p>
+      \[
+        \log\Omega_R(U_\mathrm{tot} - E_i) \approx \log\Omega_R(U_\mathrm{tot}) - \beta E_i.
+      \]
+      <p><em>ステップ3(指数を戻す)。</em> 両辺の指数を取ると</p>
+      \[
+        \Omega_R(U_\mathrm{tot} - E_i) \approx \Omega_R(U_\mathrm{tot})\, e^{-\beta E_i}.
+      \]
+      <p>\(\Omega_R(U_\mathrm{tot})\) は \(i\) に依らない定数なので、\(p_i \propto e^{-\beta E_i}\)。規格化 \(\sum_i p_i = 1\) から</p>
+      \[
+        p_i = \frac{e^{-\beta E_i}}{Z(\beta)}, \quad Z(\beta) = \sum_i e^{-\beta E_i}.
+      \]
+      <p>これがカノニカル分布。定義した \(\beta = \partial\log\Omega_R/\partial U_R\) は熱浴側で決まる量であり、\(S_R = k_B\log\Omega_R\) を使うとエントロピー定義 \(1/T = \partial S/\partial U\) と合わせて \(\beta = 1/(k_B T)\) の物理的意味が確定する。</p>
+      <h4>つまずきポイント</h4>
+      <p>「\(\log\Omega_R\) の1次展開」がキーポイント。<strong>\(\Omega_R\) そのもの</strong>(急激に増える指数関数)を展開してはダメ。\(\log\Omega_R\) は \(U_R\) に対してほぼ線形なので1次展開が有効。</p>
+      <p>\(\beta\) が熱浴のみで決まる量として現れる、というのが本質:注目系のミクロな詳細に依らない。だからいろんな系を同じ温度に置ける。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問9 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問9</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 量子調和振動子の \(Z\) と \(\langle\hat H\rangle\)</div>
+  <div class="q-body">
+    <p>角振動数 \(\omega\) の1次元量子調和振動子のエネルギー準位は \(E_n = (n + 1/2)\hbar\omega\)(\(n = 0, 1, 2, \ldots\))。</p>
+    <p>(a) 分配関数 \(Z(\beta)\) を等比級数の和として計算せよ。</p>
+    <p>(b) エネルギー期待値 \(\langle\hat H\rangle\) を求めよ。</p>
+    <p>(c) 高温 \((k_B T \gg \hbar\omega)\) と低温 \((k_B T \ll \hbar\omega)\) の極限で \(\langle\hat H\rangle\) を評価し、それぞれの物理的意味を述べよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>ここで使う道具は <strong>等比級数の公式</strong> \(\sum_{n=0}^{\infty} r^n = 1/(1 - r)\)(\(|r| \lt 1\))。高校数B・数IIIの内容そのまま。\(r = e^{-\beta\hbar\omega}\) は \(\beta \gt 0\) で必ず \(0 \lt r \lt 1\) なので使える。<br>
+        <strong>\(\hbar\omega/2\)</strong> は <strong>零点エネルギー</strong>。量子力学で「絶対零度でも振動が完全には止まらない」ことに対応。古典力学では \(E \to 0\) だが、量子論では最低でも \(\hbar\omega/2\) のエネルギーが残る。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(E_n\) を代入して等比級数にする:</p>
+      \[
+        Z(\beta) = \sum_{n=0}^{\infty} e^{-\beta(n+1/2)\hbar\omega} = e^{-\beta\hbar\omega/2}\sum_{n=0}^{\infty}(e^{-\beta\hbar\omega})^n = \frac{e^{-\beta\hbar\omega/2}}{1 - e^{-\beta\hbar\omega}}.
+      \]
+      <p>(b) \(\log Z = -\beta\hbar\omega/2 - \log(1 - e^{-\beta\hbar\omega})\)。\(\beta\) 微分:</p>
+      \[
+        \frac{\partial\log Z}{\partial\beta} = -\frac{\hbar\omega}{2} - \frac{\hbar\omega\, e^{-\beta\hbar\omega}}{1 - e^{-\beta\hbar\omega}}
+          = -\frac{\hbar\omega}{2} - \frac{\hbar\omega}{e^{\beta\hbar\omega} - 1}.
+      \]
+      <p>したがって</p>
+      \[
+        \langle\hat H\rangle = -\frac{\partial\log Z}{\partial\beta} = \frac{\hbar\omega}{2} + \frac{\hbar\omega}{e^{\beta\hbar\omega} - 1}.
+      \]
+      <p>右辺第1項は零点エネルギー、第2項は熱励起されたフォノンの寄与(<strong>プランク分布</strong>)。</p>
+      <p>(c)</p>
+      <ul>
+        <li><strong>高温 \((\beta\hbar\omega \ll 1)\)</strong>: \(e^{\beta\hbar\omega} \approx 1 + \beta\hbar\omega\)、\(e^{\beta\hbar\omega} - 1 \approx \beta\hbar\omega\)。\(\hbar\omega/(e^{\beta\hbar\omega} - 1) \approx 1/\beta = k_B T\)。零点エネルギーは \(k_B T\) より遥かに小さくて無視できるから
+          \[ \langle\hat H\rangle \approx k_B T. \]
+          <strong>古典等分配則</strong>(1自由度あたり \(k_B T\))が回復する。</li>
+        <li><strong>低温 \((\beta\hbar\omega \gg 1)\)</strong>: \(e^{\beta\hbar\omega}\) が非常に大きく、\(\hbar\omega/(e^{\beta\hbar\omega} - 1) \approx \hbar\omega\, e^{-\beta\hbar\omega} \to 0\)。従って
+          \[ \langle\hat H\rangle \approx \frac{\hbar\omega}{2}. \]
+          <strong>零点エネルギーだけが残る</strong>(基底状態への凍結)。比熱は指数的にゼロに向かい、これが <strong>比熱の凍結</strong>(問12で詳しく議論する)。</li>
+      </ul>
+      <h4>つまずきポイント</h4>
+      <p>零点エネルギー \(\hbar\omega/2\) を落とさない。\(n = 0\) から始まる和なので \(e^{-\beta\hbar\omega/2}\) の因子が常に付く。</p>
+      <p>等比級数の初項が \(e^{-\beta\hbar\omega/2}\)(\(n=0\) の項)、公比が \(e^{-\beta\hbar\omega}\)。<strong>初項と公比を混同しない</strong>。</p>
+      <p>高温で古典に落ちるのは、量子準位の刻み \(\hbar\omega\) が熱ゆらぎ \(k_B T\) より小さくなり、離散性が見えなくなるから。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問10 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問10</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 古典1次元調和振動子(相空間積分)</div>
+  <div class="q-body">
+    <p>ハミルトニアン \(H(x, p) = p^2/(2m) + m\omega^2 x^2/2\) の1次元古典調和振動子(1個)を考える。</p>
+    <p>(a) 古典近似の分配関数</p>
+    \[
+      Z(\beta) = \frac{1}{h}\int_{-\infty}^{\infty}dx\int_{-\infty}^{\infty}dp\, e^{-\beta H(x, p)}
+    \]
+    <p>を計算し、\(Z(\beta) = 1/(\hbar\beta\omega)\) となることを示せ。ガウス積分 \(\int_{-\infty}^{\infty}e^{-\alpha u^2}du = \sqrt{\pi/\alpha}\)(\(\alpha \gt 0\))を用いてよい。</p>
+    <p>(b) エネルギー期待値 \(\langle H\rangle = k_B T\) を導け。</p>
+    <p>(c) 前問(問9)の量子調和振動子の結果と、高温極限で一致することを確認せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>ハミルトニアンが \(x^2\) と \(p^2\) の <strong>和(独立な項)</strong> なので、指数関数 \(e^{-\beta H} = e^{-\beta p^2/(2m)}\cdot e^{-\beta m\omega^2 x^2/2}\) と積に分離できる。よって2重積分が1次元積分2つの積になる。<br>
+        エネルギー等分配則:「エネルギーが2次形式(\(\propto x^2\) や \(\propto p^2\))の各自由度に \(\frac{1}{2}k_B T\) ずつ配分される」。1次元調和振動子は2つの2次形式(運動エネルギーと弾性エネルギー)を持つので合計 \(k_B T\)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 指数を分離:</p>
+      \[
+        Z(\beta) = \frac{1}{h}\int_{-\infty}^{\infty}e^{-\beta p^2/(2m)}dp\cdot \int_{-\infty}^{\infty}e^{-\beta m\omega^2 x^2/2}dx.
+      \]
+      <p>ガウス積分を \(\alpha_p = \beta/(2m)\) と \(\alpha_x = \beta m\omega^2/2\) で適用:</p>
+      \[
+        \int_{-\infty}^{\infty}e^{-\alpha_p p^2}dp = \sqrt{\frac{2\pi m}{\beta}}, \quad
+        \int_{-\infty}^{\infty}e^{-\alpha_x x^2}dx = \sqrt{\frac{2\pi}{\beta m\omega^2}}.
+      \]
+      <p>2つを掛けると</p>
+      \[
+        Z(\beta) = \frac{1}{h}\sqrt{\frac{2\pi m}{\beta}}\sqrt{\frac{2\pi}{\beta m\omega^2}} = \frac{1}{h}\cdot \frac{2\pi}{\beta\omega} = \frac{1}{\hbar\beta\omega}.
+      \]
+      <p>ここで \(h = 2\pi\hbar\) を使った。</p>
+      <p>(b) \(\log Z = -\log(\hbar\omega) - \log\beta\) を \(\beta\) で微分:</p>
+      \[
+        \langle H\rangle = -\frac{\partial\log Z}{\partial\beta} = -\left(-\frac{1}{\beta}\right) = \frac{1}{\beta} = k_B T.
+      \]
+      <p>(c) 問9の量子調和振動子で高温 \((\beta\hbar\omega \ll 1)\) 極限を取ると \(\langle\hat H\rangle \approx k_B T\)。<strong>まさに古典近似の結果と一致</strong>。<br>
+      \(Z\) も同じで、量子の \(Z_\mathrm{q} = e^{-\beta\hbar\omega/2}/(1 - e^{-\beta\hbar\omega}) \approx 1/(\beta\hbar\omega)\)(高温展開 \(1 - e^{-\beta\hbar\omega} \approx \beta\hbar\omega\)、零点因子 \(e^{-\beta\hbar\omega/2} \approx 1\))となり、古典 \(Z = 1/(\hbar\beta\omega)\) に一致。<strong>古典近似が高温で正当化される</strong>。</p>
+      <h4>つまずきポイント</h4>
+      <p>ガウス積分の \(\alpha\) の抜き出しでよく間違える。\(e^{-\beta p^2/(2m)}\) の指数は \(-(\beta/2m)p^2\) だから \(\alpha_p = \beta/(2m)\)。\(\int e^{-\alpha p^2}dp = \sqrt{\pi/\alpha} = \sqrt{2\pi m/\beta}\) と正しく置く。</p>
+      <p>\(h\) と \(\hbar\) の使い分け:分配関数の頭は \(1/h\)、答えを整理する段階で \(h = 2\pi\hbar\) を代入して \(1/(\hbar\beta\omega)\) の形にする。</p>
+      <p>零点エネルギーが答えに現れないのは古典近似の帰結。量子的にはあった \(\hbar\omega/2\) が消える。\(\langle H\rangle \to 0\)(\(T \to 0\))と古典的な予言をするが、これは実際は誤り(量子効果が支配的になる領域)。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問11 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問11</span><span class="tag type-calc">計算</span><span class="tag lv l3">L3</span> 箱の中の理想気体 → \(PV = Nk_B T\)</div>
+  <div class="q-body">
+    <p>一辺 \(L\)(体積 \(V = L^3\))の立方体の箱に閉じ込められた質量 \(m\) の同種粒子 \(N\) 個の系(相互作用なし)を考える。1粒子のエネルギー固有値は</p>
+    \[
+      E_{n_x, n_y, n_z} = \frac{\pi^2\hbar^2}{2mL^2}(n_x^2 + n_y^2 + n_z^2), \quad n_x, n_y, n_z = 1, 2, \ldots
+    \]
+    <p>(a) \(\beta E_0 \ll 1\)(\(E_0 = \pi^2\hbar^2/(2mL^2)\))の連続近似(\(\sum_{n=1}^{\infty} \to \int_0^{\infty}dn\))を用いて、1粒子の分配関数 \(Z_1\) を求めよ。</p>
+    <p>(b) 同種粒子の不可弁別性を考慮して、\(N\) 粒子系の分配関数</p>
+    \[
+      Z_{V, N}(\beta) = \frac{V^N}{N!}\left(\frac{m}{2\pi\hbar^2\beta}\right)^{3N/2}
+    \]
+    <p>を書き下し、\(V\) 依存の因子だけ取り出せ。</p>
+    <p>(c) 圧力の読み出し公式 \(P = (1/\beta)\partial\log Z_{V,N}/\partial V\) を用いて状態方程式 \(PV = Nk_B T\) を導け。</p>
+    <p>(d) エネルギー期待値 \(\langle\hat H\rangle = (3/2)N k_B T\) を導き、エネルギー等分配則(1自由度あたり \(k_B T/2\))と整合することを確認せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>この問題は <strong>ミクロな量子力学からマクロな状態方程式が導出できる</strong> ことを示す、統計力学の看板計算。ガウス積分ができれば道具立てはそれだけ。<br>
+        <strong>連続近似</strong>: マクロな箱では \(L\) が十分大きく、隣り合う \(n\) の状態のエネルギー差 \(\Delta E \sim E_0\) が熱ゆらぎ \(k_B T\) に比べて桁違いに小さい。だから和 \(\sum_n\) を積分 \(\int dn\) に置き換えても誤差が無視できる。<br>
+        <strong>\(V\) だけに注目</strong> するのは、圧力が \(V\) 微分で得られるから。他の項(\(m, \hbar, \beta\))は \(V\) 微分で消える。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 3方向は独立なので \(Z_1 = (Z_{1D})^3\)。1次元では</p>
+      \[
+        Z_{1D} = \sum_{n=1}^{\infty}e^{-\beta E_0 n^2} \approx \int_0^{\infty}e^{-\beta E_0 n^2}\,dn = \frac{1}{2}\sqrt{\frac{\pi}{\beta E_0}} = \sqrt{\frac{\pi m L^2}{2\pi^2\hbar^2\beta}} = L\sqrt{\frac{m}{2\pi\hbar^2\beta}}.
+      \]
+      <p>(ガウス積分 \(\int_0^{\infty}e^{-\alpha n^2}dn = (1/2)\sqrt{\pi/\alpha}\) を \(\alpha = \beta E_0\) に適用。) したがって</p>
+      \[
+        Z_1 = (Z_{1D})^3 = L^3\left(\frac{m}{2\pi\hbar^2\beta}\right)^{3/2} = V\left(\frac{m}{2\pi\hbar^2\beta}\right)^{3/2}.
+      \]
+      <p>(b) \(N\) 個は独立だから \(Z_1^N\)、同種粒子の入れ替えで重複するので \(N!\) で割って</p>
+      \[
+        Z_{V, N}(\beta) = \frac{V^N}{N!}\left(\frac{m}{2\pi\hbar^2\beta}\right)^{3N/2}.
+      \]
+      <p>対数を取ると</p>
+      \[
+        \log Z_{V, N} = N\log V - \log N! + \frac{3N}{2}\log\left(\frac{m}{2\pi\hbar^2\beta}\right).
+      \]
+      <p>\(V\) 依存は最初の項だけ。</p>
+      <p>(c) \(V\) 微分:</p>
+      \[
+        \frac{\partial\log Z_{V, N}}{\partial V} = \frac{N}{V}.
+      \]
+      <p>圧力公式に代入:</p>
+      \[
+        P = \frac{1}{\beta}\cdot\frac{N}{V} = \frac{N k_B T}{V}, \quad \text{すなわち} \quad PV = N k_B T.
+      \]
+      <p>ミクロなシュレディンガー方程式(波動関数の境界条件から準位が決まる)から、マクロな状態方程式が導出された。式に \(m\) も \(\hbar\) も現れないところが美しい。</p>
+      <p>(d) \(\beta\) 依存は \(-(3N/2)\log\beta\) だけ(他は \(\beta\) に依らない)。</p>
+      \[
+        \langle\hat H\rangle = -\frac{\partial\log Z_{V, N}}{\partial\beta} = -\left(-\frac{3N}{2}\cdot\frac{1}{\beta}\right) = \frac{3N}{2\beta} = \frac{3}{2}N k_B T.
+      \]
+      <p>1粒子あたり \((3/2)k_B T\)。運動エネルギーは3方向 \((p_x^2 + p_y^2 + p_z^2)/(2m)\) で3つの2次形式を持つので、等分配則から \(3\times (1/2)k_B T\) が正解。整合。</p>
+      <h4>つまずきポイント</h4>
+      <p>連続近似 \(\sum_{n=1}^{\infty} \to \int_0^{\infty}dn\) で下限を \(n = 0\) にすることが心配になるが、\(\beta E_0 \ll 1\) では \(n\) が大きい領域が主寄与なので、下限が1か0かでは誤差にならない(たかだか有限)。</p>
+      <p>\(1/N!\) は物理的意味を問われやすい。「\(N\) 個の同種粒子の入れ替えで同じ物理状態を \(N!\) 通り数えているから」と説明する。これはギブスのパラドックス(混合エントロピー)の解決にも直結。</p>
+      <p>状態方程式に \(N\)(粒子数)が現れて \(N\)(モル数)ではない点に注意。モル数で書くなら \(N/N_A\) と \(R = N_A k_B\) を使って \(PV = nRT\)(高校版)。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問12 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問12</span><span class="tag type-arg">論証</span><span class="tag lv l3">L3</span> 量子調和振動子の比熱の凍結</div>
+  <div class="q-body">
+    <p>問9で求めた量子調和振動子のエネルギー期待値 \(\langle\hat H\rangle = \hbar\omega/2 + \hbar\omega/(e^{\beta\hbar\omega} - 1)\) を用いて、以下を論ぜよ。</p>
+    <p>(a) 比熱 \(C(T) = \partial\langle\hat H\rangle/\partial T\) を求めよ。</p>
+    <p>(b) 低温 \((k_B T \ll \hbar\omega)\) で \(C(T)\) が <strong>指数的にゼロ</strong> に向かうことを、支配的な項を明示して示せ。この現象がなぜ「比熱の凍結」と呼ばれるか物理的に説明せよ。</p>
+    <p>(c) 高温 \((k_B T \gg \hbar\omega)\) で \(C(T) \to k_B\) となる(古典等分配則)ことを示せ。</p>
+    <p>(d) この2つの極限を比較し、「量子効果は低温で顕著」という一般則がなぜ成り立つかを1〜2文で述べよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>「凍結」の直感イメージ:量子系の準位の刻み \(\hbar\omega\) を <strong>階段の一段</strong>、熱ゆらぎ \(k_B T\) を <strong>ジャンプ力</strong> と考える。低温では階段一段より小さい高さしかジャンプできず、次の準位に上れない。だから熱を入れてもエネルギーが上がらず、比熱がゼロ = <strong>凍結</strong>。<br>
+        高温ではジャンプ力が階段の何段分もあり、離散階段が滑らかな坂に見えてくる。これが古典近似の世界。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(\partial/\partial T = -k_B\beta^2\partial/\partial\beta\)(\(d\beta/dT = -k_B\beta^2\))を使う。零点エネルギーは温度依存しないから微分で消え、</p>
+      \[
+        C(T) = \frac{\partial}{\partial T}\left(\frac{\hbar\omega}{e^{\beta\hbar\omega} - 1}\right)
+              = -k_B\beta^2\cdot\frac{\partial}{\partial\beta}\left(\frac{\hbar\omega}{e^{\beta\hbar\omega} - 1}\right).
+      \]
+      <p>中身の \(\beta\) 微分:</p>
+      \[
+        \frac{\partial}{\partial\beta}\left(\frac{\hbar\omega}{e^{\beta\hbar\omega} - 1}\right)
+          = -\frac{(\hbar\omega)^2 e^{\beta\hbar\omega}}{(e^{\beta\hbar\omega} - 1)^2}.
+      \]
+      <p>したがって(マイナスが打ち消す)</p>
+      \[
+        C(T) = k_B(\beta\hbar\omega)^2\cdot \frac{e^{\beta\hbar\omega}}{(e^{\beta\hbar\omega} - 1)^2}.
+      \]
+      <p>これが <strong>アインシュタイン比熱</strong>(1個の振動子版)。</p>
+      <p>(b) 低温 \((\beta\hbar\omega \gg 1)\) では分母の \(e^{\beta\hbar\omega} - 1 \approx e^{\beta\hbar\omega}\) と近似できて</p>
+      \[
+        C(T) \approx k_B(\beta\hbar\omega)^2\cdot \frac{e^{\beta\hbar\omega}}{e^{2\beta\hbar\omega}} = k_B(\beta\hbar\omega)^2 e^{-\beta\hbar\omega}.
+      \]
+      <p>\(e^{-\beta\hbar\omega}\) の <strong>指数減衰因子</strong> が支配的で、\((\beta\hbar\omega)^2\) の冪よりも遥かに速く0に落ちる。すなわち \(C(T) \to 0\) が指数的。<br>
+      <em>物理的意味:</em> 基底状態 \(E_0 = \hbar\omega/2\) から第1励起 \(E_1 = 3\hbar\omega/2\) に上るには \(\hbar\omega\) のエネルギーが必要。\(k_B T \ll \hbar\omega\) では熱ゆらぎがこのギャップを越えるのに全く足りず、励起はボルツマン因子 \(e^{-\hbar\omega/(k_B T)}\) で指数的に抑えられる。だから温度をわずかに上げても \(\langle\hat H\rangle\) が上がらず、比熱がゼロ = <strong>凍結</strong>。</p>
+      <p>(c) 高温 \((\beta\hbar\omega \ll 1)\) では \(e^{\beta\hbar\omega} \approx 1 + \beta\hbar\omega + (\beta\hbar\omega)^2/2\)、\(e^{\beta\hbar\omega} - 1 \approx \beta\hbar\omega\)。したがって</p>
+      \[
+        C(T) \approx k_B(\beta\hbar\omega)^2\cdot \frac{1 + \beta\hbar\omega}{(\beta\hbar\omega)^2} \approx k_B(1 + \beta\hbar\omega) \to k_B.
+      \]
+      <p>これは <strong>古典等分配則</strong> の結論(1自由度 \(k_B T\) → 比熱 \(k_B\))と一致。</p>
+      <p>(d) 「量子効果が顕著」= 「エネルギー準位の離散性が見える」状態。準位の刻み \(\hbar\omega\) と熱ゆらぎ \(k_B T\) の大小関係で決まり、<strong>\(k_B T \ll \hbar\omega\)(低温)</strong> で刻みが目立ち、<strong>\(k_B T \gg \hbar\omega\)(高温)</strong> で刻みが埋もれる。したがって「量子効果は低温で顕著」となる。同じ論理で、質量が大きくなると \(\omega = \sqrt{\kappa/m}\) が小さくなり刻みが縮む → 古典近似が高温側から早く始まる、という感覚も出る(問4(c)の判定条件と整合)。</p>
+      <h4>つまずきポイント</h4>
+      <p>低温極限の展開で分母の近似を間違えない。\(e^{\beta\hbar\omega} - 1\) は \(\beta\hbar\omega\) が大きいときは \(e^{\beta\hbar\omega}\) と近似(\(-1\) は無視)、小さいときは \(\beta\hbar\omega\) と近似(1次項を残す)。<strong>大小関係が逆になる</strong> ので混同しない。</p>
+      <p>「凍結」の説明で「準位が離散的で熱ゆらぎが越えられない」を必ず入れる。式だけ書いて物理的意味を書き逃すと減点対象。</p>
+      <p>二原子分子の比熱で「低温:並進のみで \(3R/2\)、中温:回転が起きて \(5R/2\)、高温:振動も起きて \(7R/2\)」の階段状の温度依存も、この凍結のメカニズムの一種。試験で問われたら例示できるとよい。</p>
+    </div>
+  </details>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>第2回演習問題レポート</title>
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <style>
+    body {
+      font-family: "MS Mincho", "Yu Mincho", "Hiragino Mincho ProN", "游明朝", serif;
+      font-size: 10.5pt;
+      line-height: 2.0;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 30px 50px;
+      color: #000;
+    }
+    #cover {
+      text-align: center;
+      padding-top: 160px;
+      padding-bottom: 60px;
+      border-bottom: none;
+      margin-bottom: 60px;
+      page-break-after: always;
+      break-after: page;
+    }
+    #cover h1 {
+      font-size: 18pt;
+      font-weight: bold;
+      margin-bottom: 0.8em;
+      letter-spacing: 0.1em;
+    }
+    #cover .subject {
+      font-size: 13pt;
+      margin: 0.4em 0 2em 0;
+    }
+    #cover table {
+      margin: 60px auto 0;
+      font-size: 11pt;
+      border-collapse: collapse;
+    }
+    #cover table td {
+      padding: 5px 18px;
+      text-align: left;
+    }
+    h2 {
+      font-size: 11pt;
+      font-weight: bold;
+      margin-top: 2.2em;
+      margin-bottom: 0.4em;
+      border-bottom: none;
+    }
+    p {
+      margin: 0.5em 0;
+      text-indent: 1em;
+    }
+    p.no-indent {
+      text-indent: 0;
+    }
+    @media print {
+      body { max-width: none; margin: 25mm 30mm; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cover">
+  <h1>第２回演習問題　レポート</h1>
+  <p class="subject">量子力学基礎</p>
+  <table>
+    <tr><td>提出日：</td><td>2026年4月29日</td></tr>
+    <tr><td>学籍番号：</td><td>1Y25F098</td></tr>
+    <tr><td>氏名：</td><td>土井　康生</td></tr>
+  </table>
+</div>
+
+<!-- 問1 -->
+<h2>【問1】</h2>
+
+<p>$A(k) = \frac{1}{\sqrt{2K}}$（$|k| \le K$）、$A(k) = 0$（$|k| > K$）とおく。フーリエ変換の定義式に代入すると、</p>
+
+$$f(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} A(k)\, e^{ikx}\, dk = \frac{1}{\sqrt{2\pi}} \cdot \frac{1}{\sqrt{2K}} \int_{-K}^{K} e^{ikx}\, dk$$
+
+<p>$x \neq 0$ の場合、積分を実行する。</p>
+
+$$\int_{-K}^{K} e^{ikx}\, dk = \left[ \frac{e^{ikx}}{ix} \right]_{-K}^{K} = \frac{e^{iKx} - e^{-iKx}}{ix} = \frac{2\sin(Kx)}{x}$$
+
+<p>これを上の式に代入すると、</p>
+
+$$f(x) = \frac{1}{\sqrt{4\pi K}} \cdot \frac{2\sin(Kx)}{x} = \frac{\sin(Kx)}{x\sqrt{\pi K}} = \sqrt{\frac{K}{\pi}}\, \frac{\sin(Kx)}{Kx}$$
+
+
+<!-- 問2 -->
+<h2>【問2】</h2>
+
+<p>$A(k) = \frac{1}{\sqrt{K}} e^{-|k|/K}$ とする。$|k|$ があるので $k < 0$ と $k > 0$ に場合分けして積分を行う。</p>
+
+$$f(x) = \frac{1}{\sqrt{2\pi K}} \left[ \int_{-\infty}^{0} e^{k/K} e^{ikx}\, dk + \int_{0}^{\infty} e^{-k/K} e^{ikx}\, dk \right]$$
+
+<p>それぞれ計算する。</p>
+
+$$\int_{-\infty}^{0} e^{k(1/K + ix)}\, dk = \frac{1}{1/K + ix} = \frac{K}{1+iKx}$$
+
+$$\int_{0}^{\infty} e^{k(-1/K + ix)}\, dk = \frac{1}{1/K - ix} = \frac{K}{1-iKx}$$
+
+<p>2つを足し合わせると、</p>
+
+$$\frac{K}{1+iKx} + \frac{K}{1-iKx} = K \cdot \frac{(1-iKx)+(1+iKx)}{1+(Kx)^2} = \frac{2K}{1+(Kx)^2}$$
+
+<p>よって、</p>
+
+$$f(x) = \frac{1}{\sqrt{2\pi K}} \cdot \frac{2K}{1+(Kx)^2} = \sqrt{\frac{2K}{\pi}}\, \frac{1}{1+(Kx)^2}$$
+
+
+<!-- 問3 -->
+<h2>【問3】</h2>
+
+<p>式(1.39)において $k' = 0$ とおくと</p>
+
+$$\delta(k) = \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{ikx}\, dx$$
+
+<p>（i）$k = 0$ のとき：$e^{i \cdot 0 \cdot x} = 1$ なので、</p>
+
+$$\delta(0) = \frac{1}{2\pi} \int_{-\infty}^{\infty} 1\, dx \to \infty$$
+
+<p>となる。</p>
+
+<p>（ii）$k \neq 0$ のとき：有限区間 $[-L, L]$ で考えると、</p>
+
+$$\frac{1}{2\pi} \int_{-L}^{L} e^{ikx}\, dx = \frac{1}{2\pi} \cdot \frac{2\sin(kL)}{k} = \frac{\sin(kL)}{\pi k}$$
+
+<p>$k \neq 0$ のとき $\pi k \neq 0$ であり、$|\sin(kL)| \le 1$ で有界だから、$L \to \infty$ の極限では振動が打ち消し合い</p>
+
+$$\lim_{L\to\infty} \frac{\sin(kL)}{\pi k} = 0$$
+
+<p>以上から、$\delta(k=0) = \infty$、$\delta(k \neq 0) = 0$ となり、デルタ関数の性質と一致していることが確認できた。</p>
+
+
+<!-- 問4 -->
+<h2>【問4】</h2>
+
+$$\delta_\epsilon(k) = \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{-\epsilon x^2} e^{ikx}\, dx$$
+
+<p>指数部分を $x$ についてまとめて平方完成する。</p>
+
+$$-\epsilon x^2 + ikx = -\epsilon \left( x - \frac{ik}{2\epsilon} \right)^2 - \frac{k^2}{4\epsilon}$$
+
+<p>これを利用すると、</p>
+
+$$\delta_\epsilon(k) = \frac{e^{-k^2/4\epsilon}}{2\pi} \int_{-\infty}^{\infty} e^{-\epsilon\left(x - \frac{ik}{2\epsilon}\right)^2}\, dx$$
+
+<p>ここで $u = \sqrt{\epsilon}\!\left(x - \frac{ik}{2\epsilon}\right)$ と変数変換する。被積分関数は十分速く減衰する正則関数なので、コーシーの積分定理より積分路を実軸上にずらすことができる。ガウス積分 $\int_{-\infty}^{\infty} e^{-u^2}\, du = \sqrt{\pi}$ を使うと、</p>
+
+$$\int_{-\infty}^{\infty} e^{-\epsilon\left(x-\frac{ik}{2\epsilon}\right)^2}\, dx = \frac{1}{\sqrt{\epsilon}} \sqrt{\pi} = \sqrt{\frac{\pi}{\epsilon}}$$
+
+<p>したがって、</p>
+
+$$\delta_\epsilon(k) = \frac{1}{2\pi} \sqrt{\frac{\pi}{\epsilon}}\, e^{-k^2/4\epsilon}$$
+
+
+<!-- 問5 -->
+<h2>【問5】</h2>
+
+<p>問4の結果を用いて $\epsilon \to 0$ の極限を調べる。</p>
+
+<p>（i）$k = 0$ のとき：</p>
+
+$$\delta_\epsilon(0) = \frac{1}{2\pi}\sqrt{\frac{\pi}{\epsilon}} = \frac{1}{2\sqrt{\pi\epsilon}} \xrightarrow{\epsilon \to 0} \infty$$
+
+<p>（ii）$k \neq 0$ のとき：$\sqrt{\pi/\epsilon}$ は $\epsilon \to 0$ で発散するが、指数関数 $e^{-k^2/4\epsilon}$ の減衰の方が十分速いので、</p>
+
+$$\lim_{\epsilon \to 0} \frac{1}{2\pi}\sqrt{\frac{\pi}{\epsilon}}\, e^{-k^2/4\epsilon} = 0$$
+
+<p>以上より、$\delta(k=0) = \infty$、$\delta(k \neq 0) = 0$ が示され、$\delta_\epsilon(k)$ が $\epsilon \to 0$ でデルタ関数に近づくことが確認できた。</p>
+
+
+<!-- 問6 -->
+<h2>【問6】</h2>
+
+<p>問4の結果を全区間で積分する。</p>
+
+$$\int_{-\infty}^{\infty} \delta_\epsilon(k)\, dk = \frac{1}{2\pi}\sqrt{\frac{\pi}{\epsilon}} \int_{-\infty}^{\infty} e^{-k^2/4\epsilon}\, dk$$
+
+<p>$u = \frac{k}{2\sqrt{\epsilon}}$ と置換すると $dk = 2\sqrt{\epsilon}\, du$ なので、</p>
+
+$$= \frac{1}{2\pi}\sqrt{\frac{\pi}{\epsilon}} \cdot 2\sqrt{\epsilon} \int_{-\infty}^{\infty} e^{-u^2}\, du = \frac{1}{2\pi} \cdot \frac{\sqrt{\pi}}{\sqrt{\epsilon}} \cdot 2\sqrt{\epsilon} \cdot \sqrt{\pi} = \frac{2\pi}{2\pi} = 1$$
+
+<p>よって $\delta_\epsilon(k)$ の積分値（面積）は 1 である。</p>
+
+
+<!-- 問7 -->
+<h2>【問7】</h2>
+
+<p>$f(x)$ のフーリエ変換を $A(k)$ とすると、</p>
+
+$$f(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} A(k)\, e^{ikx}\, dk$$
+
+<p>$\int_{-\infty}^{\infty} |f(x)|^2\, dx$ を計算する。</p>
+
+$$\int_{-\infty}^{\infty} |f(x)|^2\, dx = \int_{-\infty}^{\infty} f^*(x)\, f(x)\, dx$$
+
+<p>$f(x)$ と $f^*(x)$ にそれぞれの表示式を代入すると、</p>
+
+$$= \frac{1}{2\pi} \int\!\!\int\!\!\int A^*(k')\, A(k)\, e^{i(k-k')x}\, dk\, dk'\, dx$$
+
+<p>まず $x$ について積分すると $\frac{1}{2\pi}\int e^{i(k-k')x}\, dx = \delta(k - k')$ なので、</p>
+
+$$= \int\!\!\int A^*(k')\, A(k)\, \delta(k - k')\, dk\, dk'$$
+
+<p>デルタ関数により $k'$ の積分が実行されて $k' = k$ となるから、</p>
+
+$$= \int_{-\infty}^{\infty} |A(k)|^2\, dk$$
+
+<p>以上より Parseval の等式 $\int |f(x)|^2\, dx = \int |A(k)|^2\, dk$ が示された。</p>
+
+
+<!-- 問8 -->
+<h2>【問8】</h2>
+
+<p>Heaviside の階段関数を以下で定義する。</p>
+
+$$\theta(x) = \int_{-\infty}^{x} \delta(x')\, dx'$$
+
+<p>デルタ関数を「$x' = 0$ のごく近傍に集中した、面積 1 の関数」と考えて場合分けする。</p>
+
+<p>（i）$x < 0$ のとき：積分範囲 $(-\infty, x)$ には $x' = 0$ のピーク部分が含まれないので、積分値は 0 となる。</p>
+
+$$\theta(x) = 0 \quad (x < 0)$$
+
+<p>（ii）$x > 0$ のとき：積分範囲 $(-\infty, x)$ はピーク部分を完全に含んでいるので、デルタ関数の面積 1 をすべて拾い、積分値は 1 となる。</p>
+
+$$\theta(x) = 1 \quad (x > 0)$$
+
+<p>これは Heaviside の階段関数（ステップ関数）の定義と一致する。</p>
+
+
+<!-- 問9 -->
+<h2>【問9】</h2>
+
+<p>次の重ね合わせを考える。</p>
+
+$$\phi(x,t) = A\cos(k_1 x - \omega_1 t) + A\cos(k_2 x - \omega_2 t)$$
+
+<p>和積の公式 $\cos\alpha + \cos\beta = 2\cos\dfrac{\alpha+\beta}{2}\cos\dfrac{\alpha-\beta}{2}$ を用いる。$\alpha = k_1 x - \omega_1 t$、$\beta = k_2 x - \omega_2 t$ とおくと、</p>
+
+$$\frac{\alpha + \beta}{2} = \frac{(k_1+k_2)}{2}x - \frac{(\omega_1+\omega_2)}{2}t \equiv \bar{k}x - \bar{\omega}t$$
+
+$$\frac{\alpha - \beta}{2} = \frac{(k_1-k_2)}{2}x - \frac{(\omega_1-\omega_2)}{2}t \equiv \Delta k \cdot x - \Delta\omega \cdot t$$
+
+<p>したがって、</p>
+
+$$\phi(x,t) = 2A\cos(\Delta k \cdot x - \Delta\omega \cdot t)\cos(\bar{k}x - \bar{\omega}t)$$
+
+<p>ここで $A_{\text{eff}}(x,t) = 2A\cos(\Delta k \cdot x - \Delta\omega \cdot t)$ とおくと、</p>
+
+$$\phi(x,t) = A_{\text{eff}}(x,t)\cos(\bar{k}x - \bar{\omega}t)$$
+
+<p>と書ける。これは搬送波 $\cos(\bar{k}x - \bar{\omega}t)$ を包絡線 $A_{\text{eff}}$ で変調した形になっている。</p>
+
+
+<!-- 問10 -->
+<h2>【問10】</h2>
+
+<p>包絡線 $A_{\text{eff}}(x,t) = 2A\cos(\Delta k \cdot x - \Delta\omega \cdot t)$ の等位相条件は、</p>
+
+$$\Delta k \cdot x - \Delta\omega \cdot t = \text{const.}$$
+
+<p>両辺を $t$ で微分すると $\Delta k \dfrac{dx}{dt} - \Delta\omega = 0$ となるから、包絡線の移動速度は</p>
+
+$$v = \frac{\Delta\omega}{\Delta k} = \frac{\omega_1 - \omega_2}{k_1 - k_2}$$
+
+<p>$k_1 \to k_2$ の極限をとると、</p>
+
+$$v_g = \lim_{k_1 \to k_2} \frac{\omega_1 - \omega_2}{k_1 - k_2} = \frac{d\omega}{dk}$$
+
+<p>これが群速度（group velocity）である。</p>
+
+</body>
+</html>

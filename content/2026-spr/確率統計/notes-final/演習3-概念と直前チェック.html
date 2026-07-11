@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>確率統計 期末 - 演習3: 概念記述 + 直前チェック</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+.derivation {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+.flowcard {
+  background: #f3e5f5;
+  border: 2px solid #8e24aa;
+  padding: 1em 1.2em;
+  margin: 1.2em 0;
+  border-radius: 6px;
+}
+.flowcard h3 { margin-top: 0; color: #6a1b9a; }
+.checklist {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em 0.8em 1em;
+  margin: 1em 0;
+}
+details.answer {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.warn-big {
+  background: #fff3e0;
+  border: 2px solid #f9a825;
+  padding: 1em 1.2em;
+  margin: 1.5em 0;
+  border-radius: 6px;
+  font-size: 1.05em;
+}
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: {
+    menuOptions: { settings: { texHints: true, semantics: true } }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>演習3: 概念記述 + 直前チェック</h1>
+
+<div class="warn-big">
+<strong>🎯 ねらい: 記述・概念問題と最終確認 [強度: 中]</strong><br>
+大問1〜3 の計算はできても、<strong>言葉で定義を書け</strong>と言われて詰まると小問を落とす。ここでは「用語を自分の言葉で言えるか」を潰す。<br>
+使い方は <strong>問いを読む → 30 秒で口頭で答える → 解答を開いて答え合わせ</strong>。書けなかった項目だけ繰り返す。
+</div>
+
+<div class="banner">
+試験 2026/07/21 (火) / 範囲 スライド07〜12 (推定・検定)。分布ドリルは <strong>演習1</strong>、信頼区間・検定の応用題は <strong>演習2</strong> と対。この演習3 はその2つの土台になる用語を固める。
+</div>
+
+<!-- ============ このカードの構成 ============ -->
+<section>
+  <h2>この演習の構成</h2>
+  <ol>
+    <li><strong>概念一問一答</strong> — 推定パート6問 + 検定パート6問。定義 → 具体例 → 要点で答える</li>
+    <li><strong>直前チェックリスト</strong> — 口頭30秒で答える形式で再掲</li>
+    <li><strong>暗記対象 / 非対象の切り分け</strong> — 参考欄に何が印字されるか</li>
+    <li><strong>試験当日の時間配分と心構え</strong></li>
+  </ol>
+</section>
+
+<!-- ============ 1. 概念一問一答: 推定パート ============ -->
+<section>
+  <h2>1. 概念一問一答 — 推定パート</h2>
+
+  <h3>Q1. 推定量と推定値はどう違う?</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    <p><strong>推定量</strong> \(\hat\theta=\hat\theta(X_1,\dots,X_n)\) はデータの関数、つまり<strong>確率変数</strong>。実験をやり直せば値がばらつく。<strong>推定値</strong> \(\hat\theta(x_1,\dots,x_n)\) は観測された実現値を入れた後の<strong>1つの定数</strong>。</p>
+    <p class="example" style="margin:0.6em 0;">例: 標本平均 \(\bar X=\frac1n\sum X_i\) は推定量。3 回測って \(\bar x=3.1,\,2.9,\,3.2\) とばらつくのが推定量の姿で、今回得た \(3.1\) が推定値。</p>
+    <p>要点: <strong>大文字 \(X\) = 確率変数 = 推定量、小文字 \(x\) = 実現値 = 推定値</strong>。「不偏か」「分散はいくらか」を語れるのは確率変数である推定量の方。</p>
+  </details>
+
+  <h3>Q2. 不偏性を定義せよ</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    <p>すべての \(\theta\) について \(E[\hat\theta]=\theta\) が成り立つとき、\(\hat\theta\) は<strong>不偏</strong>。「平均すると的の中心に当たる」性質でバイアスがゼロ。</p>
+    <p class="example" style="margin:0.6em 0;">例: 不偏分散 \(s^2=\dfrac1{n-1}\sum(X_i-\bar X)^2\) は分母が \(n-1\) だから \(E[s^2]=\sigma^2\)。分母を \(n\) にすると \(E=\frac{n-1}{n}\sigma^2\) で過小評価になる。この \(n-1\) が不偏性の鍵。</p>
+    <p>要点: 不偏性は「偏りゼロ」の基準。「分散が小さい (効率が良い)」はまた別の基準で、両方が揃った不偏推定量が UMVUE。</p>
+  </details>
+
+  <h3>Q3. i.i.d. とは?</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    <p><strong>independent and identically distributed</strong> (独立同分布)。2 つの条件から成る。</p>
+    <ul>
+      <li><strong>独立</strong>: 同時分布が周辺分布の積 \(f(x_1,\dots,x_n)=\prod_i f(x_i)\)</li>
+      <li><strong>同分布</strong>: すべての \(X_i\) が同じ分布 \(f\) に従う</li>
+    </ul>
+    <p class="example" style="margin:0.6em 0;">例: 加法的雑音モデル \(X_i=\theta+\varepsilon_i\)。誤差 \(\varepsilon_i\) が独立・同分布で \(E[\varepsilon_i]=0,\ E[\varepsilon_i^2]<\infty\)。</p>
+    <p>要点: <strong>独立 = 積に分解できる</strong>(尤度も特性関数も積になる根拠)、<strong>同分布 = 1 つの \(f\) で全部書ける</strong>。観測データを i.i.d. と見なす所から統計が始まる。</p>
+  </details>
+
+  <h3>Q4. Fisher 情報量の 2 つの式を書け</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    \[ I(\theta)=E\!\left[\left(\frac{\partial}{\partial\theta}\log f\right)^{2}\right]=E\!\left[-\frac{\partial^{2}}{\partial\theta^{2}}\log f\right] \]
+    <p>1 観測あたりの「\(\theta\) についての情報の多さ」。右の式 (スコアの 2 階微分の \(-\)期待値) の方が計算が楽なことが多い。</p>
+    <p class="example" style="margin:0.6em 0;">例 (指数分布, 平均 \(\theta\)): \(\log g=-\log\theta-y/\theta\)、\(\partial_\theta^2\log g=\dfrac1{\theta^2}-\dfrac{2y}{\theta^3}\)、\(-E[\cdot]=-\dfrac1{\theta^2}+\dfrac{2\theta}{\theta^3}=\dfrac1{\theta^2}\)。よって \(I(\theta)=1/\theta^2\)。</p>
+    <p>要点: 逆数 \(1/(nI(\theta))\) が<strong>漸近分散 = Cramér–Rao 下界</strong>。定義式は参考欄に印字されるが、\(\log f\) を作って 2 階微分する作業は自分でやる。</p>
+  </details>
+
+  <h3>Q5. 最尤推定量の出し方は?</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    <p>尤度 \(L(\theta)=\prod_i f_\theta(X_i)\) を最大化する \(\theta\) が MLE。実際は対数尤度を微分して 0 とおく。</p>
+    \[ \ell(\theta)=\sum_i \log f_\theta(X_i),\qquad \ell'(\theta)=0 \ \text{を解く} \]
+    <p>\(\log\) を取ると積が和になり、微分が一気に楽になる。</p>
+    <p class="example" style="margin:0.6em 0;">例 (Poisson): \(\ell'(\lambda)=-n+\dfrac{\sum X_i}{\lambda}=0\) より \(\hat\lambda=\bar X\)。多くの分布で \(\hat\theta=\bar X\) か \(1/\bar X\) 型に落ちる。</p>
+    <p>要点: <strong>① \(\log\) を取る → ② \(\sum\) で和 → ③ \(\theta\) で微分 → ④ \(=0\) を解く</strong>。この 4 手が体に入っていれば分布が変わっても同じ。</p>
+  </details>
+
+  <h3>Q6. 漸近正規性の主張を書け</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    \[ \sqrt{n}\,(\hat\theta-\theta_0)\ \xrightarrow{\ d\ }\ N\!\left(0,\ \frac{1}{I(\theta_0)}\right)\quad(n\to\infty) \]
+    <p>MLE は大標本で正規分布に近づき、その分散は Cramér–Rao 下界 \(1/(nI)\) にちょうど一致する (漸近有効)。同じことを近似で書けば</p>
+    \[ \hat\theta \ \approx\ N\!\left(\theta_0,\ \frac{1}{nI(\theta_0)}\right). \]
+    <p>要点: 根拠は<strong>中心極限定理</strong>(スコアの和が正規に寄る)。参考欄には \(E[\hat\theta]=\theta_0,\ \mathrm{Var}(\hat\theta)=1/(nI(\theta_0))\) が印字される。これ 1 本から信頼区間も Z 検定も出てくる。</p>
+  </details>
+</section>
+
+<!-- ============ 2. 概念一問一答: 検定・区間パート ============ -->
+<section>
+  <h2>2. 概念一問一答 — 区間推定・検定パート</h2>
+
+  <h3>Q7. 漸近信頼区間の式は?</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    \[ \left[\ \hat\theta \ \pm\ z_{1-\alpha/2}\cdot\frac{1}{\sqrt{nI(\hat\theta)}}\ \right] \]
+    <p>標準誤差 \(\mathrm{SE}=1/\sqrt{nI(\hat\theta)}\) に両側臨界値をかける。95% なら \(z_{0.975}=1.96\)。</p>
+    <p class="example" style="margin:0.6em 0;">例 (指数): \(\hat\theta=\bar Z,\ I=1/\theta^2\) なので \(\mathrm{SE}=\hat\theta/\sqrt n\)、CI \(=\bar Z\pm 1.96\,\bar Z/\sqrt n\)。標本平均型なら \([\bar X\pm z_{1-\alpha/2}\,\hat\sigma/\sqrt n]\)。</p>
+    <p>要点: <strong>下側信頼限界</strong>だけ問われたら \(-\) 側 \(\hat\theta-z_{1-\alpha/2}\,\mathrm{SE}\) だけ書く。「区間」か「片側限界」かを問題文で読み分ける。</p>
+  </details>
+
+  <h3>Q8. Z 検定統計量の作り方は?</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    <p>帰無仮説 \(H_0:\theta=\theta_0\) の下で標準化する。</p>
+    \[ Z=\sqrt{nI(\theta_0)}\,(\hat\theta-\theta_0)\ \sim\ N(0,1)\quad(H_0\ \text{の下で}) \]
+    <p>「\(\dfrac{\text{推定量}-\text{帰無値}}{H_0\ \text{の下での標準偏差}}\)」の形。分母には \(\hat\theta\) ではなく <strong>\(\theta_0\) を代入</strong>する点に注意。</p>
+    <p class="example" style="margin:0.6em 0;">例 (Poisson, \(\eta=575,\ m=23\)): \(I=1/\lambda\) なので分母 \(=\sqrt{\eta/m}\)、\(T=(\bar X-\eta)/\sqrt{\eta/m}\)。数値では \(\mathrm{SE}=\sqrt{575/23}=5\)、\(T=(587-575)/5=2.4\)。</p>
+    <p>要点: 平均 0・分散 1 になるように割れば帰無分布が標準正規になる。あとは棄却域と比べるだけ。</p>
+  </details>
+
+  <h3>Q9. 第一種過誤・第二種過誤とは?</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    <table>
+      <tr><th></th><th>\(H_0\) が真</th><th>\(H_0\) が偽</th></tr>
+      <tr><th>\(H_0\) を棄却</th><td style="background:#ffebee;"><strong>第一種過誤</strong> (確率 \(\alpha\))</td><td>正しい判定 (検出力 \(1-\beta\))</td></tr>
+      <tr><th>\(H_0\) を受容</th><td>正しい判定</td><td style="background:#ffebee;"><strong>第二種過誤</strong> (確率 \(\beta\))</td></tr>
+    </table>
+    <p><strong>第一種過誤 = 正しい \(H_0\) を棄却</strong>(慌て者)。<strong>第二種過誤 = 誤った \(H_0\) を受容</strong>(ぼんやり者)。</p>
+    <p>要点: 第一種の確率をサイズ = 有意水準 \(\alpha\) で抑える。\(\alpha\) を小さくすると \(\beta\) は大きくなる (トレードオフ)。「どちらがどちら」を取り違えやすいので表で覚える。</p>
+  </details>
+
+  <h3>Q10. 有意水準・p 値・検出力の定義は?</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    <ul>
+      <li><strong>サイズ</strong> \(=P(T\in R\mid H_0)\) — 帰無が真なのに棄却する確率</li>
+      <li><strong>有意水準</strong> \(\alpha\) — サイズの許容上限 (0.05, 0.01 など)</li>
+      <li><strong>p 値</strong> \(=\min\{\alpha \mid T\in R_\alpha\}\) — 棄却できる最小の \(\alpha\)。\(p<\alpha\) なら棄却</li>
+      <li><strong>検出力</strong> \(=P(T\in R\mid H_1)=1-\beta\) — 対立が真のとき正しく棄却する確率</li>
+    </ul>
+    <p>要点: p 値は「\(H_0\) の下で、観測値と同じかそれ以上に極端な値が出る確率」。小さいほど \(H_0\) に不利。検出力を上げたければ \(n\) を増やす。</p>
+  </details>
+
+  <h3>Q11. 片側検定と両側検定はどう使い分ける?</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    <p>対立仮説 \(H_1\) の向きで決める。</p>
+    <ul>
+      <li>\(H_1:\theta>\theta_0\) または \(\theta<\theta_0\) (向きあり) → <strong>片側</strong>、臨界値 \(z_{1-\alpha}\)、棄却域は片裾</li>
+      <li>\(H_1:\theta\neq\theta_0\) (向きなし) → <strong>両側</strong>、臨界値 \(z_{1-\alpha/2}\)、棄却域は両裾</li>
+    </ul>
+    <div style="text-align:center;margin:1em 0;">
+      <svg viewBox="0 0 320 150" width="100%" style="max-width:420px">
+        <line x1="15" y1="110" x2="305" y2="110" stroke="#333" stroke-width="1"/>
+        <path d="M20,110 C90,110 110,20 160,20 C210,20 230,110 300,110" fill="none" stroke="#1e88e5" stroke-width="2"/>
+        <path d="M20,110 L42,109 L54,107 L64,104 L70,100 L70,110 Z" fill="#e53935" opacity="0.55"/>
+        <path d="M300,110 L278,109 L266,107 L256,104 L250,100 L250,110 Z" fill="#e53935" opacity="0.55"/>
+        <line x1="70" y1="110" x2="70" y2="96" stroke="#e53935" stroke-width="1" stroke-dasharray="3,2"/>
+        <line x1="250" y1="110" x2="250" y2="96" stroke="#e53935" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="60" y="128" font-size="11" fill="#c62828">−z</text>
+        <text x="243" y="128" font-size="11" fill="#c62828">+z</text>
+        <text x="130" y="130" font-size="11" fill="#333">受容域</text>
+        <text x="18" y="92" font-size="10" fill="#c62828">棄却</text>
+        <text x="270" y="92" font-size="10" fill="#c62828">棄却</text>
+      </svg>
+      <div style="font-size:0.85em;color:#555;">両側 (\(\neq\)): 両裾を \(\alpha/2\) ずつ棄却。片側 (\(>\) や \(<\)) は片方の裾だけを \(\alpha\) で棄却。</div>
+    </div>
+    <p class="example" style="margin:0.6em 0;">例:「今年は例年より<strong>多い</strong>か」→ 片側 (\(>\))。「全国平均と<strong>異なる</strong>か」→ 両側 (\(\neq\))。</p>
+    <p>要点: 同じ \(\alpha\) でも両側の方が臨界値が大きい。\(\alpha=0.01\) なら片側 \(2.33\) / 両側 \(2.58\)。</p>
+  </details>
+
+  <h3>Q12. (保険) 分散未知の平均検定はどうする?</h3>
+  <details class="answer">
+    <summary>解答</summary>
+    <p>正規母集団で \(\sigma^2\) が未知のとき、\(\sigma\) を不偏標準偏差 \(s\) で置き換えると <strong>t 検定</strong>になる。</p>
+    \[ T=\frac{\sqrt{n}\,(\bar X-\mu)}{s}\ \sim\ t(n-1) \]
+    <p>自由度は \(n-1\)。\(\sigma\) が既知なら \(Z=\sqrt{n}(\bar X-\mu)/\sigma\sim N(0,1)\)。</p>
+    <p>要点: 標本サイズが小さいと t、大きくなると正規に近づく。過去問 3 年では計算問題として未出なので、<strong>統計量の形と「分散未知 → t」の対応だけ</strong>押さえる保険レベルで十分。\(\chi^2\)・F は棄却域が<strong>左右非対称</strong>になる点だけ確認しておく。</p>
+  </details>
+</section>
+
+<!-- ============ 3. 直前チェックリスト ============ -->
+<section>
+  <h2>3. 直前チェックリスト — 口頭 30 秒</h2>
+  <p>見ずに 30 秒で答えられるか。詰まった項目は上の一問一答に戻る。</p>
+
+  <div class="checklist">
+  <h3>推定量と推定値の違いは?</h3>
+  <details class="answer"><summary>答え</summary><p>推定量 = 確率変数 (データの関数)、推定値 = 代入後の定数。</p></details>
+
+  <h3>未知の分布が来たら?</h3>
+  <details class="answer"><summary>答え</summary><p>規格化 → 平均 → 分散 → 特性関数 → Fisher → MLE の 6 ステップ。</p></details>
+
+  <h3>Fisher 情報量の 2 つの式は?</h3>
+  <details class="answer"><summary>答え</summary><p>\(E[(\partial_\theta\log f)^2]=E[-\partial_\theta^2\log f]\)。右の式が楽なことが多い。</p></details>
+
+  <h3>最尤推定量の出し方は?</h3>
+  <details class="answer"><summary>答え</summary><p>対数尤度 \(\sum\log f\) を \(\theta\) で微分して \(0\)。</p></details>
+
+  <h3>漸近正規性の主張は?</h3>
+  <details class="answer"><summary>答え</summary><p>\(\sqrt n(\hat\theta-\theta_0)\to N(0,\,1/I(\theta_0))\)。分散は Cramér–Rao 下界に一致。</p></details>
+
+  <h3>漸近信頼区間の式は?</h3>
+  <details class="answer"><summary>答え</summary><p>\(\hat\theta\pm z_{1-\alpha/2}\big/\sqrt{nI(\hat\theta)}\)。</p></details>
+
+  <h3>Z 検定統計量の作り方は?</h3>
+  <details class="answer"><summary>答え</summary><p>\(Z=\sqrt{nI(\theta_0)}\,(\hat\theta-\theta_0)\)、帰無分布は \(N(0,1)\)。分母は \(\theta_0\) を代入。</p></details>
+
+  <h3>片側と両側で使う分位点は?</h3>
+  <details class="answer"><summary>答え</summary><p>片側 \(z_{1-\alpha}\)、両側 \(z_{1-\alpha/2}\)。</p></details>
+
+  <h3>\(\alpha=0.01\) 両側の臨界値は?</h3>
+  <details class="answer"><summary>答え</summary><p>\(z_{0.995}=2.58\)(\(\alpha=0.05\) 両側なら \(1.96\))。</p></details>
+
+  <h3>第一種・第二種過誤は?</h3>
+  <details class="answer"><summary>答え</summary><p>第一種 = 正しい \(H_0\) を棄却、第二種 = 誤った \(H_0\) を受容。</p></details>
+
+  <h3>(保険) 分散未知の平均検定は?</h3>
+  <details class="answer"><summary>答え</summary><p>t 検定。\(T=\sqrt n(\bar X-\mu)/s\sim t(n-1)\)。</p></details>
+  </div>
+</section>
+
+<!-- ============ 4. 暗記対象 / 非対象の切り分け ============ -->
+<section>
+  <h2>4. 暗記対象 / 非対象の切り分け</h2>
+
+  <div class="caution">
+    試験は<strong>持ち込み不可</strong>。ただし問題の「参考」欄に定義と数表が印字される。<strong>印字されるものは丸暗記しなくてよい</strong>。代わりに<strong>使う作業 (手続き) を練習</strong>する。
+  </div>
+
+  <table>
+    <tr><th>参考欄に印字される (暗記不要)</th><th>印字されない (手が動くように習得)</th></tr>
+    <tr>
+      <td>
+        <ul>
+          <li>特性関数の定義 \(\phi(s)=E[e^{isX}]\)</li>
+          <li>Taylor 展開</li>
+          <li>Fisher 情報量の定義 \(I(\theta)=E[(\partial_\theta\log f)^2]=E[-\partial_\theta^2\log f]\)</li>
+          <li>MLE の漸近正規性 \(E[\hat\theta]=\theta_0,\ \mathrm{Var}(\hat\theta)=1/(nI(\theta_0))\)</li>
+          <li>標準正規上側確率の数表 \(b=\int_a^\infty \varphi\)</li>
+        </ul>
+      </td>
+      <td>
+        <ul>
+          <li>6 ステップの実行 (規格化・平均・分散・特性関数・Fisher・MLE を実際に計算)</li>
+          <li>\(\log f\) を作り 2 階微分して \(I(\theta)\) を出す作業</li>
+          <li>対数尤度を微分して \(\hat\theta\) を解く作業</li>
+          <li>信頼区間・Z 検定の組み立て (SE の作り方・標準化)</li>
+          <li>数表から臨界値を読む手順、片側/両側の判断、棄却/受容の結論</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <div class="key-point">
+    数表は印字されるが「引き方」は練習対象。上側確率 \(b=0.025\) を探すと \(a=1.96\)、\(b=0.005\) なら \(a=2.58\)。この対応で臨界値を拾う。
+  </div>
+
+  <table>
+    <tr><th>用途</th><th>分位点</th><th>値</th></tr>
+    <tr><td>\(\alpha=0.05\) 片側</td><td>\(z_{0.95}\)</td><td>1.64</td></tr>
+    <tr><td>\(\alpha=0.05\) 両側 / 95%CI</td><td>\(z_{0.975}\)</td><td>1.96</td></tr>
+    <tr><td>\(\alpha=0.01\) 片側</td><td>\(z_{0.99}\)</td><td>2.33</td></tr>
+    <tr><td>\(\alpha=0.01\) 両側 / 99%CI</td><td>\(z_{0.995}\)</td><td>2.58</td></tr>
+  </table>
+</section>
+
+<!-- ============ 5. 試験当日の時間配分と心構え ============ -->
+<section>
+  <h2>5. 試験当日の時間配分と心構え</h2>
+
+  <p>大問 3〜4 問、90 分想定 (試験時間は未確認なので目安)。<strong>得点源の大問1・2 を先に確実に取り、大問3 は整理から入る</strong>。</p>
+
+  <table>
+    <tr><th>パート</th><th>時間</th><th>方針</th></tr>
+    <tr><td>大問1 (離散分布 × 6 ステップ)</td><td>20 分</td><td>誘導 (a)(b)… に従えば流れる。特性関数・Fisher・MLE は必出</td></tr>
+    <tr><td>大問2 (連続分布 × 6 ステップ)</td><td>20 分</td><td>規格化 → 平均 → 分散 → 特性関数 の順で機械的に</td></tr>
+    <tr><td>大問3 (信頼区間 + 検定)</td><td>25 分</td><td>母数・仮説の整理 → 標準化 → 数表 → 判定</td></tr>
+    <tr><td>大問4 (ある年)</td><td>15 分</td><td>無ければ大問3 に回す</td></tr>
+    <tr><td>見直し</td><td>10 分</td><td>符号ミス・数値代入・有効数字</td></tr>
+  </table>
+
+  <div class="key-point">
+    <strong>大問3 は「事象・母数の整理」から。</strong> 焦って統計量を書き出す前に、余白に次を一覧化する:
+    <ul>
+      <li>\(H_0\) と \(H_1\)(向きで片側/両側が決まる)</li>
+      <li>母数 \(\theta\) と推定量 \(\hat\theta\)、標本サイズ \(n\)</li>
+      <li>与えられた数値 (\(\bar X,\ n,\ \theta_0,\ \alpha\)) を全部書く</li>
+    </ul>
+    ここまで書けば、あとは \(Z=\sqrt{nI(\theta_0)}(\hat\theta-\theta_0)\) に当てはめて数表を引くだけ。
+  </div>
+
+  <div class="checklist">
+    <ul>
+      <li>片側/両側は問題文の言い回しで判断 (「多いか」= 片側、「異なるか」= 両側)</li>
+      <li>各ステップで何を求めたか一言書く (部分点を拾う)</li>
+      <li>2 標本は共通母数のプール MLE を作る (帰無仮説の下で全データをまとめる)</li>
+      <li>分母に入れるのは \(\theta_0\)(帰無値)。\(\hat\theta\) を入れない</li>
+      <li>詰まったら飛ばして次へ。大問1・2 を落とさないのが最優先</li>
+    </ul>
+  </div>
+
+  <div class="banner">
+    暗記より手続き。分布が来たら 6 ステップ、応用が来たら「整理 → 標準化 → 数表 → 判定」。この 2 本のレールに乗せれば、初見の分布や題材でも同じように処理できる。落ち着いて誘導に乗る。
+  </div>
+</section>
+
+</body>
+</html>

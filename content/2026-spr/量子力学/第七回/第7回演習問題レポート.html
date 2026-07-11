@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第7回演習問題レポート</title>
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  @page { size: A4; margin: 25mm; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "游明朝", "Yu Mincho", "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", serif;
+    font-size: 11pt;
+    line-height: 1.8;
+    color: #000;
+    max-width: 160mm;
+    margin: 0 auto;
+  }
+  .cover {
+    width: 160mm;
+    height: 247mm;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+  }
+  .course { font-size: 14pt; margin-bottom: 1.5em; }
+  .title  { font-size: 22pt; font-weight: bold; margin: 1em 0 3em; letter-spacing: 0.1em; }
+  .info   { font-size: 14pt; line-height: 2.4; }
+  h1, h2 {
+    font-family: "游ゴシック", "Yu Gothic", "ＭＳ ゴシック", sans-serif;
+    font-weight: bold;
+  }
+  h1 { font-size: 14pt; text-align: center; margin: 1em 0 1.5em; }
+  h2 { font-size: 12pt; margin: 1.2em 0 0.3em; }
+  p  { text-indent: 0; margin: 0 0 0.4em; }
+  mjx-container { margin: 0.4em 0; }
+  @media print {
+    h1, h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="course">量子力学</p>
+  <p class="title">第7回演習問題レポート</p>
+  <div class="info">
+    <p>提出日:2026年6月3日</p>
+    <p>学籍番号:1Y25F098</p>
+    <p>氏名:土井 康生</p>
+  </div>
+</div>
+
+<h1>第七回演習問題 解答</h1>
+
+<h2>1.</h2>
+<p>井戸内部 $-a &lt; x &lt; a$ ではポテンシャル $V(x)=0$ なので、エネルギー保存則は $E=\dfrac{1}{2}mv_0^{2}$。これを $v_0$ について解くと</p>
+\[ v_0 = \sqrt{\frac{2E}{m}} \]
+<p>古典粒子は壁にぶつかると弾性的に向きを変えるだけで速さは変わらないので、井戸内を $-a\to a\to -a$ と往復する1周期 $\tau$ の間に距離 $4a$ を進む。よって</p>
+\[ \tau = \frac{4a}{v_0} = 4a\sqrt{\frac{m}{2E}} \]
+
+<h2>2.</h2>
+<p>井戸内の古典確率密度は等確率 $P_{CL}(x)=C$。規格化条件は</p>
+\[ \int_{-a}^{a} P_{CL}(x)\,dx = C\cdot 2a = 1 \quad\Longrightarrow\quad C = \frac{1}{2a} \]
+<p>平均値は $P_{CL}(x)$ が偶関数で $x$ が奇関数なので</p>
+\[ \langle x\rangle_{CL} = \int_{-a}^{a} x\cdot\frac{1}{2a}\,dx = 0 \]
+<p>2乗平均は</p>
+\[ \langle x^{2}\rangle_{CL} = \int_{-a}^{a} x^{2}\cdot\frac{1}{2a}\,dx = \frac{1}{2a}\cdot\frac{2a^{3}}{3} = \frac{a^{2}}{3} \]
+<p>分散の平方根が標準偏差なので</p>
+\[ \Delta x_{CL} = \sqrt{\langle x^{2}\rangle_{CL}-\langle x\rangle_{CL}^{2}} = \sqrt{\frac{a^{2}}{3}} = \frac{a}{\sqrt{3}} \]
+
+<h2>3.</h2>
+<p>古典粒子は速さ一定で左右に動くだけなので、運動量は $+p_0$ と $-p_0$ の値を半々の確率でとる。</p>
+\[ P_{CL}(p) = \frac{1}{2}\big[\delta(p-p_0)+\delta(p+p_0)\big] \]
+<p>$\delta$ 関数の定義 $\int f(p)\delta(p-p_0)dp=f(p_0)$ を使って期待値と2乗平均を出す。</p>
+\[ \langle p\rangle_{CL} = \int p\,P_{CL}(p)\,dp = \frac{1}{2}(p_0 + (-p_0)) = 0 \]
+\[ \langle p^{2}\rangle_{CL} = \int p^{2}\,P_{CL}(p)\,dp = \frac{1}{2}(p_0^{2} + p_0^{2}) = p_0^{2} \]
+<p>したがって</p>
+\[ \Delta p_{CL} = \sqrt{\langle p^{2}\rangle_{CL}-\langle p\rangle_{CL}^{2}} = p_0 \]
+
+<h2>4.</h2>
+<p>一般の1次元古典系では、粒子が位置 $x$ にいる確率は滞在時間に比例する。速さ $v(x)=\sqrt{2(E-V(x))/m}$ で位置 $x$ 付近の微小区間 $dx$ を通過する時間は $dt=dx/v(x)$、1周期 $\tau$ の間に同じ場所を2回(左行きと右行き)通るので</p>
+\[ P_{CL}(x)\,dx = \frac{2\,dt}{\tau} = \frac{2}{\tau}\frac{dx}{v(x)} = \frac{2}{\tau}\sqrt{\frac{m}{2(E-V(x))}}\,dx \]
+<p>無限障壁井戸の内部 $-a &lt; x &lt; a$ では $V(x)=0$ なので</p>
+\[ P_{CL}(x) = \frac{2}{\tau}\sqrt{\frac{m}{2E}} = \frac{2}{\tau\,v_0} \]
+<p>問1の $\tau = 4a/v_0$ を代入すると</p>
+\[ P_{CL}(x) = \frac{2}{(4a/v_0)\,v_0} = \frac{1}{2a} \]
+<p>問2で求めた $C=1/(2a)$ と一致する。</p>
+
+<h2>5.</h2>
+<p>調和ポテンシャル $V(x)=Kx^{2}/2$ の下での運動方程式は</p>
+\[ m\ddot{x} = -\frac{dV}{dx} = -Kx \quad\Longrightarrow\quad \ddot{x} = -\frac{K}{m}\,x \]
+<p>これは角振動数 $\omega=\sqrt{K/m}$ の単振動。一般解は $x(t)=A\cos(\omega t+\varphi)$ で、周期は $\omega\tau=2\pi$ から</p>
+\[ \tau = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{m}{K}} \]
+
+<h2>6.</h2>
+<p>調和振動子のエネルギー保存則は $E=\dfrac{1}{2}mv^{2}+\dfrac{1}{2}Kx^{2}$。速さは</p>
+\[ v(x) = \sqrt{\frac{2}{m}\left(E-\frac{Kx^{2}}{2}\right)} = \sqrt{\frac{K}{m}}\sqrt{A^{2}-x^{2}} = \omega\sqrt{A^{2}-x^{2}} \]
+<p>ここで振幅は $E=KA^{2}/2$ から $A=\sqrt{2E/K}$。問4で導いた一般式</p>
+\[ P_{CL}(x) = \frac{2}{\tau\,v(x)} \]
+<p>に $\tau=2\pi/\omega$ と $v(x)=\omega\sqrt{A^{2}-x^{2}}$ を代入すると</p>
+\[ P_{CL}(x) = \frac{2}{(2\pi/\omega)\cdot\omega\sqrt{A^{2}-x^{2}}} = \frac{1}{\pi}\frac{1}{\sqrt{A^{2}-x^{2}}} \]
+<p>規格化も確かめておく。$x=A\sin\theta$ で置換すると $dx=A\cos\theta\,d\theta$、$\sqrt{A^{2}-x^{2}}=A\cos\theta$ なので</p>
+\[ \int_{-A}^{A} P_{CL}(x)\,dx = \frac{1}{\pi}\int_{-\pi/2}^{\pi/2} \frac{A\cos\theta}{A\cos\theta}\,d\theta = \frac{1}{\pi}\cdot\pi = 1 \]
+<p>確率密度は折り返し点 $x=\pm A$ で発散する。これは古典粒子が両端で瞬間的に止まり、滞在時間が長くなるからだ。</p>
+
+<h2>7.</h2>
+<p>標準井戸 $0\leq x\leq a$ の中で $\psi''=-k^{2}\psi$、$k=\sqrt{2mE}/\hbar$ を解く。指数関数解の重ね合わせ $\psi(x)=Ae^{ikx}+Be^{-ikx}$ を境界条件に当てる。</p>
+<p>$\psi(0)=0$ から</p>
+\[ A+B = 0 \quad\Longrightarrow\quad B = -A \]
+<p>したがって</p>
+\[ \psi(x) = A(e^{ikx}-e^{-ikx}) = 2iA\sin(kx) \]
+<p>$\psi(a)=0$ から $\sin(ka)=0$、すなわち</p>
+\[ k_n a = n\pi \quad (n=1,2,3,\ldots) \quad\Longrightarrow\quad k_n = \frac{n\pi}{a} \]
+<p>エネルギー固有値は $E_n=\hbar^{2}k_n^{2}/(2m)$ より</p>
+\[ E_n = \frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}} \]
+<p>規格化定数を $2iA=C$ として $\int_0^{a}|C|^{2}\sin^{2}(k_n x)\,dx=|C|^{2}\cdot a/2=1$ から $|C|=\sqrt{2/a}$。</p>
+\[ \psi_n(x) = \sqrt{\frac{2}{a}}\sin\!\frac{n\pi x}{a} \]
+<p>仮定した $e^{ikx}$ と $e^{-ikx}$ はそれぞれ右向き・左向きに進む平面波を表す。井戸の中では壁で完全反射しているので、左右に進む平面波が重なって定在波になり、エネルギー固有状態として $\sin$ が出てくる、と読める。境界条件が許す波数だけが許されるので、エネルギーは離散化される。</p>
+
+<h2>8.</h2>
+<p>対称井戸 $-a\leq x\leq a$ で $\psi(x)=Ae^{ikx}+Be^{-ikx}$ を仮定する。境界条件 $\psi(\pm a)=0$ から</p>
+\[ Ae^{ika}+Be^{-ika} = 0,\qquad Ae^{-ika}+Be^{ika} = 0 \]
+<p>2式を足したものと引いたものを作ると</p>
+\[ (A+B)\cos(ka) = 0,\qquad (A-B)\sin(ka) = 0 \]
+<p>同時に満たすには2系列の解が出る。</p>
+<p><strong>偶パリティ系列:</strong> $A=B$ のとき $\sin(ka)=0$ は満たさないので、$\cos(ka)=0$ が必要。</p>
+\[ k_n a = \left(n-\tfrac{1}{2}\right)\pi \quad (n=1,2,\ldots),\qquad \psi(x)=2A\cos(k_n x) \]
+<p>これは $x\to-x$ で不変、つまり偶関数。</p>
+<p><strong>奇パリティ系列:</strong> $A=-B$ のとき $\cos(ka)=0$ は不要で、$\sin(ka)=0$ が条件。</p>
+\[ k_n a = n\pi \quad (n=1,2,\ldots),\qquad \psi(x)=2iA\sin(k_n x) \]
+<p>これは奇関数。</p>
+<p>両者をまとめて $k_n a = n\pi/2$($n=1,2,3,\ldots$)、奇 $n$ が偶パリティ、偶 $n$ が奇パリティ、と書ける。エネルギー固有値は</p>
+\[ E_n = \frac{\hbar^{2}k_n^{2}}{2m} = \frac{n^{2}\pi^{2}\hbar^{2}}{8ma^{2}} \]
+<p>規格化条件 $\int_{-a}^{a}|\psi|^{2}dx=1$ から偶系列は $u_n^{(+)}(x)=\dfrac{1}{\sqrt{a}}\cos\dfrac{(n-1/2)\pi x}{a}$、奇系列は $u_n^{(-)}(x)=\dfrac{1}{\sqrt{a}}\sin\dfrac{n\pi x}{a}$ となる。井戸が反転対称なので、固有関数も偶・奇に分かれる。</p>
+
+<h2>9.</h2>
+<p>偶パリティ固有関数 $u_n^{(+)}(x)=\dfrac{1}{\sqrt{a}}\cos\dfrac{(n-1/2)\pi x}{a}$ を、$p_0=(n-1/2)\pi\hbar/a$ と書き直すと $u_n^{(+)}(x)=\dfrac{1}{\sqrt{a}}\cos(p_0 x/\hbar)$。Fourier 変換は</p>
+\[ \phi_n^{(+)}(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-a}^{a} u_n^{(+)}(x)\,e^{-ipx/\hbar}\,dx \]
+<p>$\cos\theta=(e^{i\theta}+e^{-i\theta})/2$ を使って $\cos(p_0 x/\hbar)$ を分解すると</p>
+\[ \phi_n^{(+)}(p) = \frac{1}{\sqrt{2\pi\hbar}}\cdot\frac{1}{\sqrt{a}}\cdot\frac{1}{2}\int_{-a}^{a}\!\left(e^{ip_0 x/\hbar}+e^{-ip_0 x/\hbar}\right)e^{-ipx/\hbar}\,dx \]
+<p>2つの積分に分けて指数をまとめる。</p>
+\[ \int_{-a}^{a} e^{-i(p-p_0)x/\hbar}\,dx + \int_{-a}^{a} e^{-i(p+p_0)x/\hbar}\,dx \]
+<p>一般に</p>
+\[ \int_{-a}^{a} e^{-iqx/\hbar}\,dx = \left[\frac{e^{-iqx/\hbar}}{-iq/\hbar}\right]_{-a}^{a} = \frac{2\hbar\sin(qa/\hbar)}{q} \]
+<p>を使う。$q=p-p_0$ と $q=p+p_0$ に当てはめると、$qa/\hbar$ は $\Delta p=\hbar/a$ を使って $q/\Delta p$ と書けるから</p>
+\[ \int_{-a}^{a} e^{-i(p\mp p_0)x/\hbar}\,dx = \frac{2\hbar\sin((p\mp p_0)/\Delta p)}{p\mp p_0} \]
+<p>これらを戻して整理する。$\sin$ は奇関数なので $\sin((p-p_0)/\Delta p)/(p-p_0)=\sin((p_0-p)/\Delta p)/(p_0-p)$ と書き換えられる(分子・分母の符号が同時に変わって不変)。</p>
+\[ \phi_n^{(+)}(p) = \frac{1}{\sqrt{2\pi\hbar}}\cdot\frac{1}{\sqrt{a}}\cdot\frac{1}{2}\cdot 2\hbar\!\left[\frac{\sin((p_0-p)/\Delta p)}{p_0-p}+\frac{\sin((p_0+p)/\Delta p)}{p_0+p}\right] \]
+<p>係数は $\dfrac{\hbar}{\sqrt{2\pi\hbar\,a}}=\sqrt{\dfrac{\hbar}{2\pi a}}=\sqrt{\dfrac{\Delta p}{2\pi}}$ なので</p>
+\[ \phi_n^{(+)}(p) = \sqrt{\frac{\Delta p}{2\pi}}\left[\frac{\sin((p_0-p)/\Delta p)}{p_0-p}+\frac{\sin((p_0+p)/\Delta p)}{p_0+p}\right] \]
+
+<h2>10.</h2>
+<p>$\Delta p=\hbar/a$ は運動量分布の幅を表す。これがゼロに向かうことは、量子数 $n$ を固定したまま井戸幅 $a$ を大きくする(あるいは $\hbar\to0$ と読む)ことに相当し、運動量のゆらぎ $\Delta p$ がいくらでも小さくなる極限を意味する。</p>
+<p>同時に位置の不確定性 $\Delta x\sim a$ は大きくなるが、運動量側に注目すれば $p=\pm p_0$ という2つの値だけに分布が局在していき、$\delta(p-p_0)+\delta(p+p_0)$ という和に近づく。これは古典的に「速さ $|p_0|/m$ で左右に往復する粒子」を運動量空間で見たときの分布そのものなので、$\Delta p\to 0$ は運動量が確定値をとる古典極限とみなせる。$\hbar$ が量子効果の尺度になっていて、$\hbar/a\to 0$ は実質的に古典的な状況へ移行する操作になっている。</p>
+
+<h2>11.</h2>
+<p>任意のテスト関数 $f(x)$ に対して $\int f(x)\delta(ax)\,dx$ を変数変換で評価する。$y=ax$ と置くと $dy=a\,dx$、すなわち $dx=dy/a$。</p>
+<p>$a>0$ の場合、積分区間の向きは変わらず</p>
+\[ \int_{-\infty}^{\infty} f(x)\delta(ax)\,dx = \int_{-\infty}^{\infty} f(y/a)\delta(y)\,\frac{dy}{a} = \frac{1}{a}f(0) \]
+<p>$a&lt;0$ の場合、$y=ax$ で積分区間の向きが反転し符号が出るが、$dy/a$ の $a$ も負なので合わせると</p>
+\[ \int_{-\infty}^{\infty} f(x)\delta(ax)\,dx = -\frac{1}{a}f(0) = \frac{1}{|a|}f(0) \]
+<p>$a>0$ のときも $1/a=1/|a|$ なので、まとめて</p>
+\[ \int f(x)\delta(ax)\,dx = \frac{1}{|a|}f(0) = \int f(x)\cdot\frac{1}{|a|}\delta(x)\,dx \]
+<p>テスト関数は任意だから、$\delta$ 関数として</p>
+\[ \delta(ax) = \frac{1}{|a|}\delta(x) \]
+
+<h2>12.</h2>
+<p>$x^{2}-a^{2}=(x-a)(x+a)$ なので $\delta(x^{2}-a^{2})$ は $x=\pm a$ の2点でだけ寄与する。一般公式</p>
+\[ \delta(g(x)) = \sum_{x_i:\,g(x_i)=0}\frac{1}{|g'(x_i)|}\delta(x-x_i) \]
+<p>を使うのが速いが、ここでは直接展開で確かめる。</p>
+<p>$x=a$ 近傍では $x+a\approx 2a$ なので $(x-a)(x+a)\approx 2a(x-a)$。問11より</p>
+\[ \delta\big(2a(x-a)\big) = \frac{1}{|2a|}\delta(x-a) \]
+<p>同様に $x=-a$ 近傍では $x-a\approx -2a$ なので $(x-a)(x+a)\approx -2a(x+a)$、よって</p>
+\[ \delta\big(-2a(x+a)\big) = \frac{1}{|-2a|}\delta(x+a) = \frac{1}{|2a|}\delta(x+a) \]
+<p>$x=\pm a$ 以外では $\delta$ はゼロなので、両者を足し合わせて</p>
+\[ \delta(x^{2}-a^{2}) = \frac{1}{|2a|}\big[\delta(x-a)+\delta(x+a)\big] \]
+<p>一般公式で確かめると、$g(x)=x^{2}-a^{2}$、$g'(x)=2x$、零点 $x=\pm a$ で $|g'(\pm a)|=2|a|$ なので同じ式になる。</p>
+
+</body>
+</html>

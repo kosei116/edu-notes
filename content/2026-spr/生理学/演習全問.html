@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 演習問題 全108問（第1〜6回）</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:15px;line-height:1.7;max-width:880px;margin:1.5em auto;padding:0 1em 4em;color:#222;background:#fff;}
+h1{font-size:1.5em;border-bottom:2px solid #1565c0;padding-bottom:.3em;color:#0d47a1;}
+h2{font-size:1.2em;margin-top:2em;padding:.3em .5em;background:#e3f2fd;border-left:5px solid #1565c0;color:#0d47a1;}
+.note{font-size:.92em;color:#555;padding:.6em .9em;background:#fff8e1;border-left:3px solid #f9a825;margin:1em 0;}
+.controls{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #ccc;padding:.5em 0;margin-bottom:.5em;}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:.4em 0;border-bottom:2px solid #1565c0;margin-bottom:.6em;}
+.tab{padding:.4em .9em;background:#e3f2fd;border:1px solid #90caf9;color:#1565c0;cursor:pointer;font-size:.9em;font-weight:600;border-radius:3px 3px 0 0;}
+.tab:hover{background:#bbdefb;}
+.tab.active{background:#1565c0;color:#fff;border-color:#1565c0;}
+.lec.hidden{display:none;}
+.btn{display:inline-block;background:#1565c0;color:#fff;border:none;padding:.45em 1em;font-size:.9em;cursor:pointer;border-radius:3px;margin:.2em .2em 0 0;font-weight:600;}
+.btn:hover{background:#0d47a1;}
+.btn.reset{background:#757575;}
+.btn.show{background:#2e7d32;}
+.btn.fold{background:#fb8c00;}
+.q{border:1px solid #ddd;border-left:4px solid #1565c0;padding:.6em 1em;margin:.6em 0;background:#fff;border-radius:3px;}
+.q.fill{border-left-color:#fb8c00;}
+.qno{font-size:.85em;color:#666;font-weight:600;}
+.qtxt{margin:.2em 0 .5em;}
+.choices{margin:.3em 0;padding-left:0;list-style:none;}
+.choices li{margin:.2em 0;padding:.1em 0;}
+.choices label{cursor:pointer;padding:.1em .3em;border-radius:2px;display:inline-block;}
+.choices label:hover{background:#f5f5f5;}
+.choices input{margin-right:.4em;}
+.choices li.ok label{background:#c8e6c9;font-weight:600;color:#1b5e20;}
+.choices li.ng label{background:#ffcdd2;color:#b71c1c;}
+.choices li.miss label{background:#fff9c4;font-weight:600;}
+.explanation{display:none;margin-top:.5em;padding:.5em .8em;background:#fffde7;border:1px solid #fdd835;border-radius:3px;font-size:.92em;}
+.explanation.show{display:block;}
+.explanation .ans{font-weight:700;color:#c62828;margin-bottom:.2em;}
+.explanation .exp{color:#555;}
+.score{position:fixed;bottom:10px;right:10px;background:#fb8c00;color:#fff;padding:8px 14px;border-radius:6px;font-weight:700;display:none;z-index:200;box-shadow:0 2px 6px rgba(0,0,0,.2);}
+.score.show{display:block;}
+.summary{background:#e8f5e9;border:1px solid #43a047;padding:.7em 1em;margin:1em 0;display:none;border-radius:4px;}
+.summary.show{display:block;}
+.summary table{border-collapse:collapse;margin:.5em 0;}
+.summary td{padding:2px 10px;border:1px solid #999;}
+.fillans{padding:.4em .7em;background:#fff3e0;border-left:3px solid #fb8c00;margin:.4em 0;font-size:.92em;display:none;}
+.fillans.show{display:block;}
+</style>
+</head>
+<body>
+
+<h1>生理学 演習問題 全108問（第1〜6回）</h1>
+
+<p class="note">教員配布の理解確認問題（4択）と一部の穴埋めを統合したもの。回ごとに区切ってある。<br>
+選択肢をクリックして選び、最後に「全採点」で正誤チェック。各問の「解説を見る」で個別に答え合わせもできる。<br>
+穴埋め問題（橙枠）は「解答を見る」で正解表示。</p>
+
+<div class="controls">
+<div class="tabs" id="tabs"></div>
+<button class="btn" onclick="gradeAll()">全採点</button>
+<button class="btn show" onclick="revealAll()">解説を全開</button>
+<button class="btn fold" onclick="foldAll()">解説を全閉</button>
+<button class="btn reset" onclick="resetAll()">リセット</button>
+</div>
+
+<div class="summary" id="summary"></div>
+
+<div id="container"></div>
+
+<div class="score" id="floatScore"></div>
+
+<script>
+const DATA=[
+  {lec:1,title:"第1回 生理学ガイダンスと生命科学AB復習（15問）",qs:[
+    {n:1,q:"生理学の説明として正しいものはどれか。",c:["生物の進化の歴史を研究する学問","生物が正常に機能する仕組みを理解する学問","生物の分類を行う学問","化学反応のみを扱う学問"],a:1,exp:"生理学=Physiology。Physis(自然)+logos(学問)。「正常に機能する仕組み」を理解する学問。"},
+    {n:2,q:"Physiology の語源の組み合わせとして正しいものはどれか。",c:["Physis(人工)+logos(技術)","Physis(自然)+logos(学問)","Physis(生命)+logos(言語)","Physis(物質)+logos(理論)"],a:1,exp:"Physis=自然・起源、logos=学問。"},
+    {n:3,q:"シュレディンガーの生命観として正しいものはどれか。",c:["生命は完全な平衡状態である","生命はエネルギーを持たない","生命は平衡状態になることを免れている","生命はエントロピーを持たない"],a:2,exp:"平衡＝エントロピー最大＝崩壊。生命はエネルギー流入で平衡を免れる。"},
+    {n:4,q:"散逸構造の説明として正しいものはどれか。",c:["エネルギーが存在しない状態","エネルギーの流れの中で形成される秩序構造","完全に静止した構造","ランダムに崩壊する構造"],a:1,exp:"プリゴジン。生命の本質的特徴。"},
+    {n:5,q:"機械と生物の共通点はどれか？",c:["自己増殖する","外部からエネルギーを取り入れて動く","有機物で構成される","構造を保つためにエネルギーを必要とする"],a:1,exp:"両者とも外部エネルギー必要。Dは生物のみ（相違点）。"},
+    {n:6,q:"機械と生物の違いとして正しいものはどれか。",c:["機械はエネルギーを必要としない","生物はエネルギーを必要としない","生物は構造維持にエネルギーが必要","機械は構造維持に常にエネルギーが必要"],a:2,exp:"生物は止まれば崩壊する。"},
+    {n:7,q:"生物において発熱が問題となる理由として正しいものはどれか。",c:["エネルギーが不足するから","細胞が変性して機能が失われるから","酸素がなくなるから","遺伝子が消失するから"],a:1,exp:"タンパク質が熱で変性するため、生物は燃焼を使えない。"},
+    {n:8,q:"生物のエネルギー利用として正しいものはどれか。",c:["爆発的な反応による利用","小さな反応の積み重ねによる利用","熱のみを利用する","一箇所でまとめて消費する"],a:1,exp:"発熱を避けるため小分け。"},
+    {n:9,q:"機械と生物の違いとして適切なのはどれか。",c:["材料の違いのみ","システムデザインの違い","大きさの違い","色の違い"],a:1,exp:"反応の組み立て方そのものが違う。"},
+    {n:10,q:"正しい階層構造はどれか。",c:["分子→器官→細胞→個体","細胞→分子→組織→個体","分子→細胞→組織→器官→個体","個体→器官→分子→細胞"],a:2,exp:"小→大の順。"},
+    {n:11,q:"生理学で重視されるものはどれか。",c:["各階層のみ","階層間の関係のみ","各階層の原理と階層間の基本原理","分子レベルのみ"],a:2,exp:"両方を扱う。"},
+    {n:12,q:"遺伝子が決めるものとして正しいものはどれか。（PDFのQ11と被るが別問）",c:["温度","重さ","身体の形や特徴（形質）","年齢"],a:2,exp:"遺伝子=形質を規定。"},
+    {n:13,q:"遺伝子の定義として正しいものはどれか。",c:["細胞の膜構造","タンパク質そのもの","タンパク質やRNAを作る情報を持つDNA","エネルギー源"],a:2,exp:""},
+    {n:14,q:"ヒトの細胞の種類はおよそ何種類ある？",c:["40","200","500","1000"],a:1,exp:"約200種。"},
+  ],fills:[
+    {n:"13(穴埋め)",q:"セントラルドグマを順に記載：( ) → ( ) → ( )",ans:"DNA → RNA → タンパク質"},
+    {n:"15(穴埋め)",q:"タンパク質の発現量をコントロールできるステップ7つを記載",ans:"①転写　②RNAスプライシング/プロセシング　③mRNAの核外輸送　④mRNAの分解　⑤mRNAのタンパク質翻訳　⑥タンパク質の分解　⑦タンパク質の活性調節"},
+  ]},
+  {lec:2,title:"第2回 細胞の構造と機能（23問）",qs:[
+    {n:1,q:"細胞について正しい説明はどれか。",c:["細胞は無機物を含まない","細胞は生命の最小単位である","細胞はすべて同じ形をしている","細胞は単独では生きられない"],a:1,exp:""},
+    {n:2,q:"単細胞生物の説明として正しいものはどれか。",c:["多数の細胞からなる生物","細胞1個では生きられない生物","細胞1個で生命活動を行う生物","必ずヒトのような構造を持つ生物"],a:2,exp:"ゾウリムシ、クラミドモナスなど。"},
+    {n:3,q:"多細胞生物の特徴として正しいものはどれか。",c:["すべての細胞が同じ機能を持つ","細胞は特化せず均一である","細胞は異なる機能・構造に分化する","細胞は1つしか存在しない"],a:2,exp:""},
+    {n:4,q:"核の役割として正しいものはどれか。",c:["エネルギーを作る","タンパク質を分解する","遺伝情報を保持する","細胞外と内を仕切る"],a:2,exp:""},
+    {n:5,q:"ミトコンドリアの主な役割はどれか。",c:["DNAの保存","ATPの産生","タンパク質の分解","細胞膜の形成"],a:1,exp:""},
+    {n:6,q:"細胞膜の役割として正しいものはどれか。",c:["核を作る","細胞の外と内を仕切る","遺伝子を合成する","酵素を分解する"],a:1,exp:""},
+    {n:7,q:"細胞膜の主な機能として誤っているものはどれか。",c:["情報を受け取る","栄養の取り込み","老廃物の排出","DNAの複製"],a:3,exp:"DNAの複製は核内で行う。"},
+    {n:8,q:"純粋な脂質二重膜を自由に通過しやすい物質はどれか。",c:["イオン","大型極性分子","非極性小分子","タンパク質"],a:2,exp:"O₂、CO₂、ステロイドなど。"},
+    {n:9,q:"膜タンパク質の役割として正しいものはどれか。",c:["DNAを複製する","物質輸送やシグナル伝達を担う","細胞を分裂させる","エネルギーを直接生成する"],a:1,exp:"3役：輸送/構造安定化/シグナル。"},
+    {n:10,q:"チャネルやトランスポーターの役割はどれか。",c:["遺伝子発現","細胞分裂","物質の輸送","DNA修復"],a:2,exp:""},
+    {n:11,q:"膜タンパク質の構造として正しいものはどれか。",c:["すべて水に溶ける","膜に結合しない","膜を貫通する構造を持つものがある","脂質のみでできている"],a:2,exp:""},
+    {n:12,q:"脂質分子の特徴として正しいものはどれか。",c:["全体が親水性","全体が疎水性","親水性部分と疎水性部分を持つ両親媒性","水に完全に溶けない"],a:2,exp:"頭=親水、尾=疎水。"},
+    {n:13,q:"膜タンパク質が存在しない場合に起こることとして正しいものはどれか。",c:["すべての物質が自由に通過する","特定の物質の輸送ができなくなる","細胞膜が消失する","DNAが外に漏れる"],a:1,exp:""},
+    {n:14,q:"ミトコンドリアの主な役割はどれか。",c:["光合成を行う","エネルギーを熱として放出するだけ","食物からエネルギーを取り出しATPを合成する","DNAを分解する"],a:2,exp:""},
+    {n:15,q:"ミトコンドリア電子伝達系を使った場合、ATPはグルコース1分子あたり何個できるか。",c:["2","10","30","100"],a:2,exp:"解糖だけなら2、電子伝達系まで行くと30。"},
+    {n:16,q:"ミトコンドリアが特に多く存在する細胞はどれか。",c:["活動しない細胞","エネルギーをあまり使わない細胞","エネルギー消費の多い細胞（筋肉など）","核を持たない細胞"],a:2,exp:""},
+    {n:17,q:"ミトコンドリアの構造として正しいものはどれか。",c:["一重膜構造","二重膜構造","膜を持たない","三重膜構造"],a:1,exp:"外膜と内膜。"},
+    {n:18,q:"ミトコンドリアの内膜の特徴として正しいものはどれか。",c:["平坦で構造がない","外膜より厚いだけ","ひだ状（クリステ）構造を持つ","DNAのみで構成される"],a:2,exp:""},
+    {n:21,q:"ミトコンドリアが機能しなくなるとどうなるか。",c:["DNAが増える","ATP産生が低下する","細胞膜が厚くなる","タンパク質合成が増加する"],a:1,exp:""},
+    {n:22,q:"なぜミトコンドリアは生命にとって重要か。",c:["細胞の形を決めるから","エネルギー供給の中心だから","遺伝子をすべて保存しているから","物質輸送のみを行うから"],a:1,exp:""},
+    {n:23,q:"次のうち正しい説明はどれか。",c:["ミトコンドリアは不要な器官である","ミトコンドリアはATPを生み出すことで生命活動を支える","ミトコンドリアは細胞外に存在する","ミトコンドリアは1つの細胞に1個しかない"],a:1,exp:""},
+  ],fills:[]},
+  {lec:3,title:"第3回 細胞骨格と細胞運動（17問）",qs:[
+    {n:1,q:"細胞骨格の主な役割として誤っているものはどれか。",c:["細胞の構造を支える","物質輸送のレールとなる","遺伝情報を直接保存する","細胞運動を生み出す"],a:2,exp:"遺伝情報の保存は核の役割。"},
+    {n:2,q:"細胞骨格を構成する3種類の要素として正しい組み合わせはどれか。",c:["アクチン、DNA、RNA","アクチンフィラメント、微小管、中間径フィラメント","ミトコンドリア、リボソーム、ゴルジ体","微小管、リソソーム、核膜"],a:1,exp:""},
+    {n:3,q:"モータータンパク質の特徴として正しいものはどれか。",c:["DNAを複製する酵素である","ATPを使って細胞骨格上を移動する","細胞膜を構成する主要成分である","細胞核内でのみ働く"],a:1,exp:""},
+    {n:4,q:"アクチンフィラメントについて正しい記述はどれか。",c:["チューブリンから構成される","中空の構造をもつ","アクチン単量体が重合してできる","細胞内で最も硬い構造である"],a:2,exp:"チューブリン=微小管、中空=微小管。"},
+    {n:5,q:"アクチンフィラメントの特徴として正しいものはどれか。",c:["直径約25 nm である","極性（プラス端・マイナス端）を持たない","柔軟で細い構造である","常に安定で分解されない"],a:2,exp:"7-9nm、極性あり、動的。"},
+    {n:6,q:"アクチンフィラメントの「トレッドミル現象」とは何か。",c:["フィラメントが完全に分解される現象","プラス端で伸長し、マイナス端で縮小する現象","細胞外へ分泌される現象","DNAと結合する現象"],a:1,exp:""},
+    {n:7,q:"アクチンフィラメントの重合に関与するエネルギー源はどれか。",c:["GTP","ATP","NADH","FAD"],a:1,exp:"微小管=GTP、アクチン=ATP。"},
+    {n:8,q:"微小管の構成タンパク質はどれか。",c:["アクチン","チューブリン","ケラチン","ミオシン"],a:1,exp:""},
+    {n:9,q:"中間径フィラメントの特徴として最も適切なものはどれか。",c:["非常に硬く、伸びない","柔軟で引っ張りに強い","ATPを使って運動する","中空構造である"],a:1,exp:"ロープ状、支持専門。"},
+    {n:10,q:"細胞内でアクチンフィラメントが特に多く存在する場所はどれか。",c:["核内","細胞質、特に細胞膜直下","ミトコンドリア内部","ゴルジ体内部"],a:1,exp:""},
+    {n:11,q:"アクチンと相互作用して運動を生み出すモータータンパク質はどれか。",c:["ダイニン","キネシン","ミオシン","チューブリン"],a:2,exp:"ダイニン・キネシンは微小管。"},
+    {n:12,q:"微小管上を移動するモータータンパク質の組み合わせで正しいものはどれか。",c:["ミオシンのみ","ダイニンとキネシン","アクチンとミオシン","ケラチンとビメンチン"],a:1,exp:""},
+    {n:13,q:"ダイニンの働きとして正しいものはどれか。",c:["アクチンフィラメントを重合させる","微小管を分解する","微小管上を移動し、繊毛や鞭毛の運動に関与する","DNAを修復する"],a:2,exp:""},
+    {n:14,q:"筋収縮の基本原理として正しいものはどれか。",c:["微小管が伸縮することで起こる","アクチンとミオシンが滑り合うことで起こる","DNAの複製により起こる","細胞膜の融合によって起こる"],a:1,exp:"滑り説。フィラメント自体は縮まない。"},
+    {n:15,q:"筋収縮においてエネルギー源として直接使われる分子はどれか。",c:["GTP","ATP","NAD⁺","グルコース"],a:1,exp:""},
+    {n:16,q:"筋収縮における Ca²⁺ の役割として正しいものはどれか。",c:["コフィリンに結合し、アクチン分解を促進する","トロポニン複合体に結合し、アクチンのミオシン結合部位を露出する","DNAポリメラーゼに結合し、DNAを合成する","微小管の重合を促進する"],a:1,exp:"Ca²⁺→トロポニン→トロポミオシンずれ。"},
+    {n:17,q:"繊毛や鞭毛の屈曲運動の原因として正しいものはどれか。",c:["アクチンの分解","微小管同士の滑り運動（ダイニンによる）","DNAの伸長","中間径フィラメントの収縮"],a:1,exp:"9+2構造。"},
+  ],fills:[]},
+  {lec:4,title:"第4回 細胞内シグナル（18問）",qs:[
+    {n:1,q:"多細胞生物における細胞間情報伝達の主な手段はどれか。",c:["熱エネルギー","化学的シグナル","重力変化","磁場変化"],a:1,exp:""},
+    {n:2,q:"内分泌型シグナル伝達の特徴として正しいものはどれか。",c:["隣接細胞にのみ作用する","シナプスを介して伝達する","血流を介して全身へ伝達される","細胞膜接触のみで伝達する"],a:2,exp:""},
+    {n:3,q:"パラクリン型シグナル伝達の説明として適切なものはどれか。",c:["血液を通って遠距離へ作用する","近隣細胞に局所的に作用する","神経軸索を介して伝達する","DNAを直接変化させる"],a:1,exp:""},
+    {n:4,q:"神経型シグナル伝達において放出される化学物質はどれか。",c:["ステロイドホルモン","神経伝達物質","DNAポリメラーゼ","コレステロール"],a:1,exp:""},
+    {n:5,q:"Notch-Delta シグナルの結果として誘導されるものはどれか。",c:["DNA複製","神経分化促進遺伝子","神経分化抑制遺伝子","ATP合成"],a:2,exp:"NICD→Hes→分化抑制。"},
+    {n:6,q:"脂質二重膜を透過しやすいシグナル分子はどれか。",c:["親水性分子","疎水性分子","イオン","グルコース"],a:1,exp:"ステロイドホルモンなど。"},
+    {n:7,q:"疎水性シグナル分子の受容体として代表的なものはどれか。",c:["細胞内受容体","イオンチャネル","GPCRのみ","リボソーム"],a:0,exp:"核移行→転写調節。"},
+    {n:8,q:"ステロイドホルモン受容体が活性化された後に起こることはどれか。",c:["細胞膜が分解される","核へ移行し転写を調節する","ATPが放出される","微小管が形成される"],a:1,exp:""},
+    {n:9,q:"細胞内受容体のDNA結合モチーフに結合するイオンは何か？",c:["Ca²⁺","Mg²⁺","Zn²⁺","Fe²⁺"],a:2,exp:"ジンクフィンガー構造。"},
+    {n:10,q:"親水性シグナル分子について正しいものはどれか。",c:["細胞膜を自由に通過する","主に細胞表面受容体を利用する","核内で直接DNAと結合する","必ずステロイドホルモンである"],a:1,exp:""},
+    {n:11,q:"細胞応答が速い場合の特徴として適切なものはどれか。",c:["新たな遺伝子発現が必須","新規タンパク質合成が必要","既存タンパク質の活性変化で応答する","必ず核内受容体を介する"],a:2,exp:"既存タンパクのリン酸化など。"},
+    {n:12,q:"Gタンパク質共役型受容体（GPCR）の特徴として最も適切なものはどれか。",c:["シグナル分子結合後、DNAに直接結合する","イオンを直接通過させる孔を形成する","Gタンパク質を介して細胞内シグナルを活性化する","細胞膜を透過したホルモンのみ認識する"],a:2,exp:"7回膜貫通。"},
+    {n:13,q:"GPCRに結合するGタンパク質の特徴で間違っているものはどれか。",c:["α、β、γから成る3量体である","ATPと結合する","活性化されるとcAMPの産生を促進することができるものがある","活性化されるとcAMPの産生を抑制することができるものがある"],a:1,exp:"αはGTP/GDPと結合（ATPではない）。"},
+    {n:14,q:"リガンド結合型のGPCRにGタンパク質が結合するのはなぜか。",c:["ATP加水分解を行いエネルギーが得られるから","酵素が回転してATPを合成するから","構造変化をおこしてイオンを透過するから","GPCRが構造変化をしてGタンパク質との相互作用部位ができるから"],a:3,exp:"情報伝達の本質=タンパク質の構造変化。"},
+    {n:15,q:"10⁻⁹ M から 10⁻¹¹ M という低濃度のリガンドでも作用するのはどれか。",c:["イオンチャネル","酵素共役型受容体","GPCR","細胞内受容体"],a:1,exp:"成長因子など（RTK）。"},
+    {n:16,q:"イオンチャネルが反応する時間はどれか。",c:["µs（マイクロ秒）","ms（ミリ秒）","s（秒）","m（分）"],a:1,exp:"最速。"},
+    {n:17,q:"イオンチャネルの構造として正しいものはどれか。",c:["9+2構造","二重膜構造","7回膜貫通構造","4〜5個のサブユニットからなる構造"],a:3,exp:""},
+    {n:18,q:"イオンチャネルの特徴として誤っているものはどれか。",c:["イオンならばなんでも通過することができる","細胞内外のイオン濃度勾配に従い、イオンを通過する","膜貫通領域にチャネル孔が形成される","リガンドが結合するとタンパク質構造変化がおこる"],a:0,exp:"選択フィルターで通すイオンが決まる。"},
+  ],fills:[]},
+  {lec:5,title:"第5回 神経伝達の基本原理（15問）",qs:[
+    {n:1,q:"興奮性細胞（excitable cells）の特徴として正しいものはどれか。",c:["DNAを高速で複製できる細胞","刺激に応じて膜電位を変化させ、活動電位を生じる細胞","必ず筋細胞だけを指す","細胞膜を持たない細胞"],a:1,exp:""},
+    {n:2,q:"興奮性細胞の例として適切でないものはどれか。",c:["ニューロン","内耳の有毛細胞","骨格筋細胞","赤血球"],a:3,exp:"赤血球は興奮性ではない。"},
+    {n:3,q:"ニューロンにおいて、他のニューロンからの入力を主に受け取る部位はどれか。",c:["軸索","樹状突起","ミエリン鞘","ランヴィエ絞輪"],a:1,exp:""},
+    {n:4,q:"ミエリン鞘の役割として最も適切なものはどれか。",c:["DNAを保存する","活動電位伝導を速める","ATPを産生する","神経伝達物質を分解する"],a:1,exp:"跳躍伝導。"},
+    {n:5,q:"神経細胞膜を電気回路として考えた場合、脂質二重膜に相当するものはどれか。",c:["抵抗","電池","コンデンサ（キャパシタ）","発電機"],a:2,exp:"電荷を貯める。"},
+    {n:6,q:"神経細胞膜のイオンチャネルは、等価回路では何に相当するか。",c:["コンデンサ","抵抗","コイル","電源"],a:1,exp:"電流を流す。"},
+    {n:7,q:"静止膜電位について正しいものはどれか。",c:["細胞内が外側より正に帯電している","細胞内外に電位差はない","細胞内が外側より負に帯電している","常に0 mVである"],a:2,exp:""},
+    {n:8,q:"授業で示された典型的な静止膜電位に最も近い値はどれか。",c:["+65 mV","0 mV","−65 mV","−200 mV"],a:2,exp:""},
+    {n:9,q:"膜電位が静止膜電位よりも正方向へ変化することを何というか。",c:["再分極","過分極","脱分極","興奮停止"],a:2,exp:""},
+    {n:10,q:"膜電位が静止膜電位よりさらに負方向へ変化することを何というか。",c:["脱分極","過分極","活動電位","伝導遮断"],a:1,exp:""},
+    {n:11,q:"神経細胞内の膜電位を測定する際に用いられる方法として正しいものはどれか。",c:["細胞外に電極1本だけ置く","細胞内に微小電極を刺入し不関電極との電位差を計測する","DNA染色を行い蛍光を測定する","光のみで直接測定する"],a:1,exp:""},
+    {n:12,q:"活動電位の特徴として最も適切なものはどれか。",c:["距離とともに急速に弱くなる","長距離でも減衰しにくく伝導する","必ず樹状突起から始まる","細胞核内のみで起こる"],a:1,exp:"全か無か。"},
+    {n:13,q:"活動電位が発生し始める（急速な脱分極）段階で最初に起こる現象として正しいものはどれか。",c:["電位依存性K⁺チャネルが開き、K⁺が流入する","電位依存性Na⁺チャネルが開き、Na⁺が流入する","Na⁺チャネルとK⁺チャネルが同時に完全開口する","K⁺チャネルが閉じ、膜電位が0 mVで固定される"],a:1,exp:"Na先。"},
+    {n:14,q:"活動電位のピーク後に膜電位が元へ戻る（再分極）主な原因として正しいものはどれか。",c:["Na⁺チャネルがさらに開く","Na⁺流入が増加する","K⁺チャネルが遅れて開き、K⁺が流出する","ATP合成が停止する"],a:2,exp:"K後。"},
+    {n:15,q:"活動電位中の Na⁺チャネルとK⁺チャネルの開口タイミングを正しく表しているものはどれか。",c:["K⁺チャネル→Na⁺チャネルの順で開く","Na⁺チャネルのみ開く","Na⁺チャネルが先に開き、その後K⁺チャネルが遅れて開く","両者は完全に同時に開く"],a:2,exp:""},
+  ],fills:[]},
+  {lec:6,title:"第6回 シナプス伝達と記憶・学習（20問）",qs:[
+    {n:1,q:"活動電位を発生させるために必要な膜電位に達する境界を何というか。",c:["平衡電位","閾値","静止電位","過分極"],a:1,exp:""},
+    {n:2,q:"活動電位の発生と終了に直接関与するイオンチャネルとして正しい組み合わせはどれか。",c:["リガンド依存性Na⁺チャネルとCl⁻チャネル","電位依存性Na⁺チャネルとK⁺チャネル","機械刺激依存チャネルのみ","Ca²⁺リークチャネルのみ"],a:1,exp:""},
+    {n:3,q:"リガンド依存性イオンチャネルの特徴として正しいものはどれか。",c:["膜電位変化によって開く","機械刺激によって開く","特定の物質（リガンド）の結合によって開く","ATP濃度のみで開く"],a:2,exp:""},
+    {n:4,q:"神経筋接合部で代表的なリガンド依存性チャネル型受容体はどれか。",c:["GABA_A受容体","NMDA受容体","ニコチン性アセチルコリン受容体","グリシン受容体"],a:2,exp:"5サブユニット、陽イオン通す。"},
+    {n:5,q:"ニコチン性アセチルコリン受容体の特徴として正しいものはどれか。",c:["Cl⁻のみを通す","1つのサブユニットからなる","アセチルコリン結合で開口し陽イオンを通す","GPCRに分類される"],a:2,exp:""},
+    {n:6,q:"NMDA 受容体の特徴として最も適切なものはどれか。",c:["Cl⁻のみ透過する","Na⁺やCa²⁺を透過する","GABAによって活性化される","5つのサブユニットのみからなる"],a:1,exp:"Ca²⁺も通すのが特徴。"},
+    {n:7,q:"抑制性シナプスに関わる神経伝達物質として適切なのはどれか。",c:["グルタミン酸","アセチルコリン","GABA","ドーパミンのみ"],a:2,exp:"GABA・グリシンが抑制性。"},
+    {n:8,q:"GABA_A 受容体について正しいものはどれか。",c:["GPCRである","Cl⁻チャネル型受容体である","Na⁺チャネルである","興奮性シナプスのみで働く"],a:1,exp:"イオンチャネル型。速い。"},
+    {n:9,q:"GABA_B 受容体について正しいものはどれか。",c:["イオンチャネル型受容体","電位依存性チャネル","GPCRに分類される","Na⁺のみ透過する"],a:2,exp:"遅い、GPCR。"},
+    {n:10,q:"興奮性シナプスで主に起こる現象として正しいものはどれか。",c:["Cl⁻流入による膜電位低下","Na⁺やCa²⁺流入による脱分極","K⁺のみ流出する","常に過分極する"],a:1,exp:""},
+    {n:11,q:"抑制性シナプスで主に見られる現象として正しいものはどれか。",c:["Na⁺流入","Ca²⁺流入","Cl⁻流入による膜電位低下","ATP産生増加"],a:2,exp:""},
+    {n:12,q:"活動電位が神経終末に到達した際、神経伝達物質放出の引き金となるのはどれか。",c:["電位依存性Cl⁻チャネル開口","電位依存性Ca²⁺チャネル開口","K⁺チャネル閉鎖","DNA転写開始"],a:1,exp:"Ca²⁺がトリガー。"},
+    {n:13,q:"シナプスで起こる情報変換として正しいものはどれか。",c:["化学信号→化学信号のみ","電気信号→化学信号→電気信号","光信号→電気信号","熱信号→化学信号"],a:1,exp:""},
+    {n:14,q:"シナプスの役割として最も適切なものはどれか。",c:["DNAを保存する構造","神経細胞同士の情報伝達を行う接触構造","ATPのみを産生する構造","細胞分裂専用構造"],a:1,exp:""},
+    {n:15,q:"GABA_A 受容体異常との関連が授業で説明された疾患として適切なのはどれか。",c:["糖尿病","白血病","てんかん・自閉症","骨粗鬆症"],a:2,exp:"興奮抑制バランスの破綻。"},
+    {n:16,q:"長期増強（LTP）の説明として、最も適切なものはどれか。",c:["シナプス伝達効率が長期間低下する現象","シナプス伝達効率が長期間増強される現象","神経細胞が分裂して増える現象","神経伝達物質が完全に枯渇する現象"],a:1,exp:""},
+    {n:17,q:"LTPが記憶・学習の基盤と考えられる理由として最も適切なものはどれか。",c:["一度起きるとDNAが消失するため","神経細胞数が急増するため","活動電位が消失するため","神経細胞間の結合強度が変化するため"],a:3,exp:""},
+    {n:18,q:"LTPが起こるとシナプス後膜で起こる変化として最も適切なものはどれか。",c:["AMPA受容体が増加する","Na⁺チャネルが消失する","シナプスが必ず消滅する","Cl⁻流入が増える"],a:0,exp:"スパインも拡大。"},
+    {n:19,q:"次のうち、興奮性シナプスに最も関与する神経伝達物質はどれか。",c:["GABA","グリシン","グルタミン酸","セロトニンのみ"],a:2,exp:""},
+    {n:20,q:"シナプス可塑性の説明として正しいものはどれか。",c:["シナプス構造や強さが経験によって変化する性質","シナプス数が絶対に変化しない性質","DNAのみ変化する現象","神経伝達が停止する現象"],a:0,exp:"LTP/LTDの基盤概念。"},
+  ],fills:[]},
+];
+
+function render(){
+  // タブ生成
+  const tabs=document.getElementById('tabs');
+  let tabsHtml='<div class="tab active" data-lec="all" onclick="showTab(\'all\')">全表示</div>';
+  DATA.forEach(lec=>{
+    tabsHtml+='<div class="tab" data-lec="'+lec.lec+'" onclick="showTab(\''+lec.lec+'\')">第'+lec.lec+'回</div>';
+  });
+  tabs.innerHTML=tabsHtml;
+  // 問題本体
+  const c=document.getElementById('container');
+  let html='';
+  DATA.forEach((lec,li)=>{
+    html+='<div class="lec" data-lec="'+lec.lec+'">';
+    html+='<h2>'+lec.title+'</h2>';
+    lec.qs.forEach((qq,qi)=>{
+      const qid='q_'+lec.lec+'_'+qq.n;
+      html+='<div class="q" id="'+qid+'"><div class="qno">第'+lec.lec+'回 Q'+qq.n+'</div>';
+      html+='<div class="qtxt">'+qq.q+'</div>';
+      html+='<ul class="choices">';
+      qq.c.forEach((ch,ci)=>{
+        const cid=qid+'_'+ci;
+        html+='<li data-i="'+ci+'"><label><input type="radio" name="'+qid+'" value="'+ci+'" id="'+cid+'" onchange="reveal(\''+qid+'\')">'+String.fromCharCode(65+ci)+'. '+ch+'</label></li>';
+      });
+      html+='</ul>';
+      html+='<button class="btn show" onclick="reveal(\''+qid+'\')">解説を見る</button>';
+      html+='<div class="explanation" id="exp_'+qid+'"><div class="ans">正解：'+String.fromCharCode(65+qq.a)+'. '+qq.c[qq.a]+'</div>';
+      if(qq.exp)html+='<div class="exp">'+qq.exp+'</div>';
+      html+='</div></div>';
+    });
+    if(lec.fills && lec.fills.length){
+      lec.fills.forEach(f=>{
+        html+='<div class="q fill"><div class="qno">第'+lec.lec+'回 Q'+f.n+'</div>';
+        html+='<div class="qtxt">'+f.q+'</div>';
+        const fid='fill_'+lec.lec+'_'+(typeof f.n==='string'?f.n.replace(/[^0-9]/g,''):f.n);
+        html+='<button class="btn show" onclick="toggleFill(\''+fid+'\')">解答を見る</button>';
+        html+='<div class="fillans" id="'+fid+'">'+f.ans+'</div>';
+        html+='</div>';
+      });
+    }
+    html+='</div>';
+  });
+  c.innerHTML=html;
+}
+render();
+
+function showTab(lec){
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.classList.toggle('active', t.dataset.lec===lec);
+  });
+  document.querySelectorAll('.lec').forEach(el=>{
+    el.classList.toggle('hidden', lec!=='all' && el.dataset.lec!==lec);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function reveal(qid){
+  const exp=document.getElementById('exp_'+qid);
+  exp.classList.add('show');
+  const q=document.getElementById(qid);
+  const li=q.querySelectorAll('.choices li');
+  // 正解index
+  const lec=q.querySelector('.qno').textContent.match(/第(\d+)回 Q(.+)/);
+  const lecNum=parseInt(lec[1]);
+  const qn=lec[2];
+  const lecData=DATA.find(d=>d.lec===lecNum);
+  const qData=lecData.qs.find(x=>String(x.n)===String(qn));
+  if(qData){
+    const sel=q.querySelector('input[type="radio"]:checked');
+    li.forEach((l,i)=>{
+      l.classList.remove('ok','ng','miss');
+      if(i===qData.a){l.classList.add(sel && parseInt(sel.value)===qData.a?'ok':'miss');}
+      else if(sel && parseInt(sel.value)===i){l.classList.add('ng');}
+    });
+  }
+}
+function toggleFill(id){document.getElementById(id).classList.toggle('show');}
+
+function gradeAll(){
+  let total=0,correct=0;
+  const byLec={};
+  DATA.forEach(lec=>{
+    byLec[lec.lec]={ok:0,t:0};
+    lec.qs.forEach(qq=>{
+      total++;byLec[lec.lec].t++;
+      const qid='q_'+lec.lec+'_'+qq.n;
+      const sel=document.querySelector('input[name="'+qid+'"]:checked');
+      const li=document.getElementById(qid).querySelectorAll('.choices li');
+      li.forEach((l,i)=>{
+        l.classList.remove('ok','ng','miss');
+        if(i===qq.a){l.classList.add(sel && parseInt(sel.value)===qq.a?'ok':'miss');}
+        else if(sel && parseInt(sel.value)===i){l.classList.add('ng');}
+      });
+      if(sel && parseInt(sel.value)===qq.a){correct++;byLec[lec.lec].ok++;}
+    });
+  });
+  const sum=document.getElementById('summary');
+  let html='<b>採点結果：'+correct+' / '+total+' 正解（'+Math.round(correct/total*100)+'%）</b><table>';
+  Object.keys(byLec).forEach(k=>{
+    html+='<tr><td>第'+k+'回</td><td>'+byLec[k].ok+' / '+byLec[k].t+'</td><td>'+Math.round(byLec[k].ok/byLec[k].t*100)+'%</td></tr>';
+  });
+  html+='</table>';
+  sum.innerHTML=html;
+  sum.classList.add('show');
+  const fs=document.getElementById('floatScore');
+  fs.textContent=correct+' / '+total+' （'+Math.round(correct/total*100)+'%）';
+  fs.classList.add('show');
+  sum.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function revealAll(){document.querySelectorAll('.explanation, .fillans').forEach(e=>e.classList.add('show'));}
+function foldAll(){document.querySelectorAll('.explanation, .fillans').forEach(e=>e.classList.remove('show'));}
+function resetAll(){
+  document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+  document.querySelectorAll('.choices li').forEach(l=>l.classList.remove('ok','ng','miss'));
+  document.querySelectorAll('.explanation,.fillans').forEach(e=>e.classList.remove('show'));
+  document.getElementById('summary').classList.remove('show');
+  document.getElementById('floatScore').classList.remove('show');
+}
+</script>
+
+</body>
+</html>

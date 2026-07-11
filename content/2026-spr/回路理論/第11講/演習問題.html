@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>第11・13講:相互インダクタンスと変成器 - 試験対策演習</title>
+<script>
+MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  body { font-family: "游明朝","Yu Mincho",serif; font-size: 11pt; line-height: 1.75;
+         max-width: 760px; margin: 2em auto; padding: 0 1em; color: #000; }
+  h1, h2, h3, h4 { font-family: "游ゴシック","Yu Gothic",sans-serif; }
+  h1 { font-size: 15pt; }
+  h2 { font-size: 13pt; margin-top: 1.5em; border-left: 4px solid #888; padding-left: 0.6em; }
+  h3 { font-size: 12pt; margin-top: 1.2em; }
+  h4 { font-size: 11pt; margin: 0.8em 0 0.2em; color: #333; }
+  .q { margin: 1em 0; }
+  .sol { background: #fafafa; padding: 0.8em 1em; border-left: 3px solid #bbb; margin: 0.6em 0; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 1.5em 0; }
+  ul { padding-left: 1.5em; }
+  figure { text-align: center; margin: 1em auto; }
+  figcaption { font-size: 10pt; margin-top: 0.4em; color: #555; }
+  .roadmap { background: #f6f6ee; border: 1px solid #ccc; padding: 0.8em 1.2em; margin: 1em 0; }
+  .roadmap ul, .roadmap ol { margin: 0.3em 0; }
+  table.predict { border-collapse: collapse; margin: 0.5em 0; }
+  table.predict th, table.predict td { border: 1px solid #999; padding: 0.3em 0.7em; font-size: 10.5pt; }
+  table.predict th { background: #eee; }
+</style>
+</head>
+<body>
+
+<h1>第11・13講:相互インダクタンスと変成器 - 試験対策演習</h1>
+
+<div class="roadmap">
+<h3 style="margin-top:0">出題予測と要点ロードマップ</h3>
+
+<p>スライドに記載の四つの例題(巻数とインダクタンスの関係、変成器の電圧方程式、瞬時電力とエネルギー、二段理想変成器による同相条件)に対応する出題が中心になる。例題2)、例題4)は「自分で式を立てて解く」型で、ここを軸に類題を用意した。</p>
+
+<h4>出題タイプ別の重み</h4>
+<table class="predict">
+<tr><th>タイプ</th><th>対応要点</th><th>重み</th></tr>
+<tr><td>定義・論証</td><td>結合係数 $k$、有効/漏れ/相互インダクタンスの関係 $M = k\sqrt{L_1 L_2}$</td><td>★★</td></tr>
+<tr><td>電圧方程式の図示・記述</td><td>● ドットの向きに応じた符号、和動/差動接続</td><td>★★★</td></tr>
+<tr><td>計算(等価回路)</td><td>T 型等価、一次側換算インピーダンス、巻数比 $n$ による換算</td><td>★★★</td></tr>
+<tr><td>計算(エネルギー)</td><td>磁気エネルギー $\frac12 L_1 i_1^2 + \frac12 L_2 i_2^2 + M i_1 i_2$、抵抗以外の平均電力 0</td><td>★★</td></tr>
+<tr><td>応用(理想変成器の接続)</td><td>二段変成器による共振条件、$Z_L/n^2$ 換算で電源側に縮約</td><td>★★</td></tr>
+</table>
+
+<h4>核心要点(暗記)</h4>
+<ol>
+<li>自己インダクタンス $L = \dfrac{\mu A N^2}{L_c}$ ($L$ は $N^2$ に比例)</li>
+<li>結合係数 $k\,(0 \le k \le 1)$、有効インダクタンス $L_0 = kL$、漏れインダクタンス $l = (1-k)L$、$L = L_0 + l$</li>
+<li>相互インダクタンス $M = k\sqrt{L_1 L_2}$、$L_1/L_2 = (N_1/N_2)^2$</li>
+<li>電圧方程式(同極性): $v_1 = L_1\,di_1/dt + M\,di_2/dt$、$v_2 = L_2\,di_2/dt + M\,di_1/dt$</li>
+<li>和動接続 $L_+ = L_1 + L_2 + 2M$、差動接続 $L_- = L_1 + L_2 - 2M$</li>
+<li>T 型等価: 一次 $L_1 - M$、二次 $L_2 - M$、中央枝 $M$。$k=1$ かつ $N_1 \neq N_2$ なら必ず一方が負の素子になる</li>
+<li>一次から見た入力インピーダンス $Z_1 = j\omega L_1 + \dfrac{\omega^2 M^2}{j\omega L_2 + Z_2}$ ($k=1$ なら並列等価 $j\omega L_1 \parallel (N_1/N_2)^2 Z_2$)</li>
+<li>理想変成器($k=1$、$\mu \to \infty$、抵抗 0): $v_2 = n v_1$、$i_1 = -n i_2$、$n = N_2/N_1$。負荷 $Z_L$ は一次側で $Z_L/n^2$</li>
+</ol>
+</div>
+
+<h2>基本問題</h2>
+
+<div class="q">
+<strong>B1.</strong> 鉄心断面積 $A = 4\,\mathrm{cm^2}$、平均磁路長 $L_c = 0.2\,\mathrm{m}$、透磁率 $\mu = 5\times10^{-3}\,\mathrm{H/m}$ の鉄心に $N = 200$ 回コイルを巻いた。自己インダクタンス $L$ を求めよ。さらに、巻数を $N' = 600$ 回に増やしたとき、$L'$ は何倍になるか答えよ。
+</div>
+
+<div class="q">
+<strong>B2.</strong> 自己インダクタンス $L_1 = 0.4\,\mathrm{H}$、$L_2 = 0.1\,\mathrm{H}$ の二つのコイルを磁気的に結合させたところ、相互インダクタンスが $M = 0.16\,\mathrm{H}$ になった。結合係数 $k$ と、コイル 1 の漏れインダクタンス $l_1$、有効インダクタンス $L_{01}$ を求めよ。
+</div>
+
+<div class="q">
+<strong>B3.</strong> 下の変成器について、図示した電流 $i_1$、$i_2$ と電圧 $v_1$、$v_2$ の方向を基準に、電圧方程式を $L_1$、$L_2$、$M$ を使って書け。● ドットの位置に注意。
+
+<figure>
+<svg viewBox="0 0 320 180" width="320" height="180" xmlns="http://www.w3.org/2000/svg" stroke="black" fill="none" stroke-width="1.4" font-family="serif" font-size="12">
+  <!-- core (gray rectangle) -->
+  <rect x="110" y="35" width="100" height="110" fill="#eee" stroke="#888"/>
+  <!-- left coil (windings on inner edge x=110) -->
+  <path d="M105,55 q-10,5 0,10 q-10,5 0,10 q-10,5 0,10 q-10,5 0,10 q-10,5 0,10 q-10,5 0,10"/>
+  <!-- right coil -->
+  <path d="M215,55 q10,5 0,10 q10,5 0,10 q10,5 0,10 q10,5 0,10 q10,5 0,10 q10,5 0,10"/>
+  <!-- dots: both at top (same polarity) -->
+  <circle cx="100" cy="48" r="3" fill="black"/>
+  <circle cx="220" cy="48" r="3" fill="black"/>
+  <!-- terminals left -->
+  <line x1="60" y1="48" x2="100" y2="48"/>
+  <line x1="60" y1="130" x2="105" y2="130"/>
+  <text x="55" y="44" text-anchor="end">i₁ →</text>
+  <text x="40" y="92">v₁</text>
+  <line x1="50" y1="55" x2="50" y2="125"/>
+  <path d="M48,55 l4,0 M48,125 l4,0"/>
+  <text x="44" y="60">+</text>
+  <text x="44" y="135">-</text>
+  <!-- terminals right -->
+  <line x1="220" y1="48" x2="270" y2="48"/>
+  <line x1="215" y1="130" x2="270" y2="130"/>
+  <text x="285" y="44">← i₂</text>
+  <text x="278" y="92">v₂</text>
+  <line x1="280" y1="55" x2="280" y2="125"/>
+  <path d="M278,55 l4,0 M278,125 l4,0"/>
+  <text x="285" y="60">+</text>
+  <text x="285" y="135">-</text>
+  <text x="155" y="170" text-anchor="middle">変成器(両 ● 上端、$i_1$ 流入、$i_2$ 流入)</text>
+</svg>
+<figcaption>図B3 同極性結合の変成器</figcaption>
+</figure>
+</div>
+
+<div class="q">
+<strong>B4.</strong> 自己インダクタンス $L_1 = 2\,\mathrm{H}$、$L_2 = 8\,\mathrm{H}$ の二つのコイルを直列に接続したところ、和動接続(両 ● が同じ向き)では合成インダクタンスが $L_+ = 18\,\mathrm{H}$ となった。
+<br>(a) 相互インダクタンス $M$ と結合係数 $k$ を求めよ。
+<br>(b) 片方の巻方を逆にして差動接続にしたときの合成インダクタンス $L_-$ を求めよ。
+</div>
+
+<div class="q">
+<strong>B5.</strong> 結合係数 $k = 1$(密結合)、$L_1 = 4\,\mathrm{H}$、$L_2 = 1\,\mathrm{H}$ の変成器について、T 型等価回路の三つの素子 $L_1 - M$、$L_2 - M$、$M$ の値を求めよ。負の値が出る場合はそれを明示せよ。
+</div>
+
+<div class="q">
+<strong>B6.</strong> 角周波数 $\omega = 100\,\mathrm{rad/s}$、$L_1 = 0.5\,\mathrm{H}$、$L_2 = 0.2\,\mathrm{H}$、$M = 0.2\,\mathrm{H}$ の変成器の二次側に純抵抗負荷 $Z_2 = R_L = 10\,\Omega$ を接続した。一次側から見た入力インピーダンス $Z_1$ を求めよ。
+</div>
+
+<div class="q">
+<strong>B7.</strong> 巻数比 $n = N_2/N_1 = 4$ の理想変成器の二次側に $Z_L = 32\,\Omega$ の抵抗負荷を接続した。一次側から見た入力インピーダンスを求めよ。さらに、一次側に実効値 $V_1 = 10\,\mathrm{V}$ の電源を接続したとき、一次電流 $I_1$ と二次電流 $I_2$ を求めよ(向きはスライド 7.4 の規約に従う)。
+</div>
+
+<hr>
+
+<h2>応用問題</h2>
+
+<div class="q">
+<strong>A1.</strong> $R_1 = 2\,\Omega$、$R_2 = 3\,\Omega$、$L_1$、$L_2$、$M$ の変成器の一次側に $v_1$、二次側に $v_2$ を接続し、定常正弦波で $i_1(t) = \sqrt{2}I_1\sin(\omega t + \theta_1)$、$i_2(t) = \sqrt{2}I_2\sin(\omega t + \theta_2)$ が流れている。スライドの例題 3) と同じ規約で、一周期 $T = 2\pi/\omega$ の間に二つの電源から供給される全エネルギー $w$ は $w = (R_1 I_1^2 + R_2 I_2^2) T$ となることを示せ。
+</div>
+
+<div class="q">
+<strong>A2.</strong> 下図のように、巻数比 $1{:}n_a$($n_a = N_2/N_1$)の理想変成器の二次側に直列 $R_L, L_L$、巻数比 $1{:}n_b$($n_b = N_3/N_1$)の理想変成器の二次側に容量 $C_c$ がそれぞれ接続されている。一次側電圧 $V_1$ と一次側電流 $I_1$ が同相になる角周波数 $\omega_0$、および $V_1 = V e^{j0}$ のときの $I_1$ を求めよ。
+
+<figure>
+<svg viewBox="0 0 480 280" width="460" height="270" xmlns="http://www.w3.org/2000/svg" stroke="black" fill="none" stroke-width="1.4" font-family="serif" font-size="12">
+  <!-- primary main wire -->
+  <line x1="50" y1="40" x2="50" y2="240"/>
+  <line x1="50" y1="40" x2="120" y2="40"/>
+  <line x1="50" y1="240" x2="120" y2="240"/>
+  <text x="35" y="145">V₁</text>
+  <line x1="40" y1="100" x2="40" y2="180"/>
+  <text x="20" y="105">+</text>
+  <text x="20" y="190">-</text>
+  <line x1="38" y1="100" x2="42" y2="100"/>
+  <line x1="38" y1="180" x2="42" y2="180"/>
+  <text x="75" y="35">I₁→</text>
+
+  <!-- primary coil of transformer A (upper) -->
+  <path d="M120,40 q-5,8 0,16 q-5,8 0,16 q-5,8 0,16 q-5,8 0,16"/>
+  <line x1="120" y1="40" x2="120" y2="120"/>
+  <text x="108" y="55">N₁</text>
+  <circle cx="125" cy="48" r="2.5" fill="black"/>
+
+  <!-- secondary coil of transformer A -->
+  <path d="M180,40 q5,8 0,16 q5,8 0,16 q5,8 0,16 q5,8 0,16"/>
+  <line x1="180" y1="40" x2="180" y2="120"/>
+  <text x="188" y="55">N₂</text>
+  <circle cx="175" cy="48" r="2.5" fill="black"/>
+
+  <!-- core hint (between coils) -->
+  <line x1="150" y1="38" x2="150" y2="122" stroke-dasharray="3,3"/>
+
+  <!-- secondary side load A: R_L and L_L -->
+  <line x1="180" y1="40" x2="260" y2="40"/>
+  <line x1="260" y1="40" x2="260" y2="60"/>
+  <!-- R_L resistor zigzag -->
+  <path d="M260,60 l-5,5 l10,10 l-10,10 l10,10 l-10,10 l5,5"/>
+  <text x="275" y="85">R_L</text>
+  <line x1="260" y1="100" x2="260" y2="115"/>
+  <!-- L_L inductor (loops) -->
+  <path d="M260,115 q5,5 0,10 q5,5 0,10 q5,5 0,10 q5,5 0,10"/>
+  <text x="275" y="145">L_L</text>
+  <line x1="260" y1="155" x2="260" y2="180"/>
+  <line x1="180" y1="120" x2="260" y2="120"/>
+  <line x1="180" y1="120" x2="180" y2="180"/>
+  <!-- hmm: connect bottom of secondary to bottom of load -->
+  <line x1="260" y1="180" x2="180" y2="180"/>
+  <text x="195" y="38">-I₂→</text>
+
+  <!-- primary coil of transformer B (lower) -->
+  <path d="M120,160 q-5,8 0,16 q-5,8 0,16 q-5,8 0,16 q-5,8 0,16"/>
+  <line x1="120" y1="160" x2="120" y2="240"/>
+  <text x="108" y="175">N₁</text>
+  <circle cx="125" cy="168" r="2.5" fill="black"/>
+
+  <!-- secondary coil of B -->
+  <path d="M180,160 q5,8 0,16 q5,8 0,16 q5,8 0,16 q5,8 0,16"/>
+  <line x1="180" y1="160" x2="180" y2="240"/>
+  <text x="188" y="175">N₃</text>
+  <circle cx="175" cy="168" r="2.5" fill="black"/>
+
+  <line x1="150" y1="158" x2="150" y2="242" stroke-dasharray="3,3"/>
+
+  <!-- secondary side load B: capacitor C_c -->
+  <line x1="180" y1="160" x2="280" y2="160"/>
+  <line x1="280" y1="160" x2="280" y2="190"/>
+  <!-- capacitor plates -->
+  <line x1="265" y1="190" x2="295" y2="190"/>
+  <line x1="265" y1="200" x2="295" y2="200"/>
+  <text x="300" y="200">C_c</text>
+  <line x1="280" y1="200" x2="280" y2="240"/>
+  <line x1="180" y1="240" x2="280" y2="240"/>
+  <text x="195" y="158">-I₃→</text>
+
+  <!-- connect transformer primaries: top to top, mid common -->
+  <text x="350" y="270" font-style="italic" font-size="10">一次側 ($N_1$) は共通電源 V₁ に接続</text>
+</svg>
+<figcaption>図A2 二段理想変成器</figcaption>
+</figure>
+</div>
+
+<div class="q">
+<strong>A3.</strong> 角周波数 $\omega$、$L_1$、$L_2$、$M$ の変成器(密結合 $k=1$ ではない、$M^2 < L_1 L_2$)の二次側にインピーダンス $Z_2$ を接続する。一次から見た入力インピーダンスが
+$$Z_1 = j\omega L_1 + \frac{\omega^2 M^2}{j\omega L_2 + Z_2}$$
+となることを、(7.34a)(7.34b)(7.34c)から導け。
+</div>
+
+<hr>
+
+<h2>解答(基本)</h2>
+
+<h3>B1: 自己インダクタンスと巻数依存性</h3>
+<div class="sol">
+<h4>方針</h4>
+スライド (7.9) の $L = \mu A N^2 / L_c$ に代入。巻数を変えた比較は $L \propto N^2$ を使う。
+
+<h4>計算</h4>
+$A = 4\times 10^{-4}\,\mathrm{m^2}$、$N = 200$ を入れて
+$$L = \frac{5\times 10^{-3} \times 4\times 10^{-4} \times 200^2}{0.2} = \frac{5\times 10^{-3} \times 4\times 10^{-4} \times 4\times 10^4}{0.2} = \frac{8\times 10^{-2}}{0.2} = 0.4\,\mathrm{H}$$
+
+$N' = 600 = 3N$ なので $L'/L = 3^2 = 9$、すなわち $L' = 3.6\,\mathrm{H}$。
+
+<h4>確認のポイント</h4>
+<ul>
+<li>$\phi \propto N$、$e \propto N\,d\phi/dt \propto N^2$、これがインダクタンスを $N^2$ に比例させる。</li>
+<li>スライド例題 1) の結果(磁束 $m$ 倍、起電力 $m^2$ 倍)と整合。</li>
+</ul>
+</div>
+
+<h3>B2: 結合係数と漏れ/有効インダクタンス</h3>
+<div class="sol">
+<h4>方針</h4>
+$M = k\sqrt{L_1 L_2}$ から $k$ を逆算。$L_{01} = kL_1$、$l_1 = (1-k)L_1$。
+
+<h4>計算</h4>
+$\sqrt{L_1 L_2} = \sqrt{0.4 \times 0.1} = \sqrt{0.04} = 0.2\,\mathrm{H}$<br>
+$k = M/\sqrt{L_1 L_2} = 0.16/0.2 = 0.8$<br>
+$L_{01} = 0.8 \times 0.4 = 0.32\,\mathrm{H}$、$l_1 = 0.2 \times 0.4 = 0.08\,\mathrm{H}$<br>
+検算: $L_{01} + l_1 = 0.32 + 0.08 = 0.4 = L_1$。
+
+<h4>落とし穴</h4>
+<ul>
+<li>$L_{01}$ は「コイル 1 の有効インダクタンス」で、$L_1$ そのものではない。$L_{01} = kL_1$ であって $L_1$ より小さい。</li>
+<li>$k \le 1$ なので $M \le \sqrt{L_1 L_2}$ を満たすこと。今回は $0.16 \le 0.2$ で OK。</li>
+</ul>
+</div>
+
+<h3>B3: 電圧方程式(同極性)</h3>
+<div class="sol">
+<h4>方針</h4>
+両方の ● が同じ側(上端)で、両電流 $i_1, i_2$ が ● から流入する向きなら、スライド (7.28a)(7.28b) の形がそのまま成り立つ。電圧の正端も ● 側で取る。
+
+<h4>結果</h4>
+$$v_1 = L_1\frac{di_1}{dt} + M\frac{di_2}{dt}$$
+$$v_2 = L_2\frac{di_2}{dt} + M\frac{di_1}{dt}$$
+
+<h4>覚え方</h4>
+<ul>
+<li>「両方が ● 流入」なら $M$ の項は <strong>プラス</strong>。これを基準形と覚える。</li>
+<li>片方の ● を反対端に置き換える(あるいは電流の向きを逆に取る)と、$M$ の項の符号だけが反転する。$L$ の項は自分自身なので変わらない。</li>
+<li>スライド例題 2) の変成器 2 はドットが上下に分かれているように見えるが、極性と電流方向を同時に反転させているので、結局符号は変わらず (7.29a)(7.29b) になっている。</li>
+</ul>
+</div>
+
+<h3>B4: 和動・差動接続</h3>
+<div class="sol">
+<h4>方針</h4>
+和動 $L_+ = L_1 + L_2 + 2M$ から $M$ を求め、$k = M/\sqrt{L_1 L_2}$。差動は $L_- = L_1 + L_2 - 2M$。
+
+<h4>計算</h4>
+(a) $18 = 2 + 8 + 2M$ より $M = 4\,\mathrm{H}$。<br>
+$\sqrt{L_1 L_2} = \sqrt{16} = 4\,\mathrm{H}$、$k = 4/4 = 1$ (密結合)。<br>
+(b) $L_- = 2 + 8 - 8 = 2\,\mathrm{H}$。
+
+<h4>落とし穴</h4>
+<ul>
+<li>「同じ向きに磁束を作る」のが和動。●が同じ側にあって電流も同じ向きに流れる接続。</li>
+<li>$L_- \ge 0$ でなければならない($M \le (L_1+L_2)/2$)が、これは $k \le 1$ の条件と等価ではない。$M = k\sqrt{L_1 L_2} \le \sqrt{L_1 L_2} \le (L_1 + L_2)/2$ (AM-GM) で自動的に成り立つ。</li>
+<li>和動 $L_+$ と差動 $L_-$ を実測すれば、$M = (L_+ - L_-)/4$ で相互インダクタンスを測定できる。</li>
+</ul>
+</div>
+
+<h3>B5: T 型等価の素子値</h3>
+<div class="sol">
+<h4>方針</h4>
+スライド (7.31)(7.32) より $L_1 - M$、$L_2 - M$、$M$。$k=1$ なら $M = \sqrt{L_1 L_2}$。
+
+<h4>計算</h4>
+$M = \sqrt{4 \times 1} = 2\,\mathrm{H}$<br>
+$L_1 - M = 4 - 2 = 2\,\mathrm{H}$<br>
+$L_2 - M = 1 - 2 = \boxed{-1\,\mathrm{H}}$ (負)<br>
+中央枝 $M = 2\,\mathrm{H}$
+
+<h4>意味</h4>
+<ul>
+<li>負のインダクタンスは現実の素子としては存在しないが、等価回路上では合法。回路全体の電圧電流関係を再現することだけが目的。</li>
+<li>スライドにある通り、$k = 1$ かつ $N_1 \neq N_2$ なら $L_1 - M$ と $L_2 - M$ のどちらかは必ず負。$L_1 \neq L_2$ なので $\sqrt{L_1} \neq \sqrt{L_2}$、(7.33) より差の符号が逆転するからである。</li>
+<li>$L_1 = L_2$ なら両方とも 0 になる(完全な同一巻数の理想結合)。</li>
+</ul>
+</div>
+
+<h3>B6: 一次側入力インピーダンス</h3>
+<div class="sol">
+<h4>方針</h4>
+スライド (7.37): $Z_1 = j\omega L_1 + \dfrac{\omega^2 M^2}{j\omega L_2 + Z_2}$。
+
+<h4>計算</h4>
+$j\omega L_1 = j\cdot 100 \cdot 0.5 = j50\,\Omega$<br>
+$j\omega L_2 = j\cdot 100 \cdot 0.2 = j20\,\Omega$<br>
+$\omega^2 M^2 = 100^2 \times 0.2^2 = 10000 \times 0.04 = 400$<br>
+$j\omega L_2 + Z_2 = 10 + j20$<br>
+
+$$\frac{400}{10 + j20} = \frac{400(10 - j20)}{10^2 + 20^2} = \frac{400(10 - j20)}{500} = 8 - j16$$
+
+$$Z_1 = j50 + (8 - j16) = 8 + j34\,\Omega$$
+
+絶対値 $|Z_1| = \sqrt{64 + 1156} = \sqrt{1220} \approx 34.93\,\Omega$、位相 $\arg Z_1 = \tan^{-1}(34/8) \approx 76.7°$。
+
+<h4>確認</h4>
+<ul>
+<li>第 1 項 $j\omega L_1$ は一次コイル単体の寄与。第 2 項は二次回路の影響(反射インピーダンス)。</li>
+<li>二次側に何もつながない($Z_2 \to \infty$)なら反射項が 0 になり、$Z_1 = j\omega L_1$ に戻る。</li>
+<li>$Z_2$ に実抵抗が入ると反射項の実部が現れ、一次側でも有効電力を消費するように見える(エネルギーは二次抵抗に流れている)。</li>
+</ul>
+</div>
+
+<h3>B7: 理想変成器の換算</h3>
+<div class="sol">
+<h4>方針</h4>
+スライド (7.53): 巻数比 $1{:}n$ の理想変成器は二次インピーダンス $Z_L$ を一次側で $Z_L/n^2$ に換算する。
+
+<h4>計算</h4>
+一次から見た入力インピーダンス: $Z_\text{in} = Z_L/n^2 = 32/16 = 2\,\Omega$<br>
+一次電流: $I_1 = V_1/Z_\text{in} = 10/2 = 5\,\mathrm{A}$<br>
+二次電流: $i_1 = -n i_2$ より $i_2 = -i_1/n = -5/4 = -1.25\,\mathrm{A}$<br>
+(符号はスライドの規約: $i_1$ が ● 側に流入し、$i_2$ も ● 側に流入する向きを正とすると、エネルギー保存と励磁電流ゼロから $i_1 = -n i_2$。実際には二次電流は ● から流れ出す。)
+
+<h4>覚え方</h4>
+<ul>
+<li>「$1{:}n$ で電圧が $n$ 倍、電流が $1/n$ 倍、インピーダンスが $n^2$ 倍」。インピーダンスは電圧/電流なので二乗の関係。</li>
+<li>一次側で見れば負荷が小さく見える(降圧変成器)、または大きく見える(昇圧変成器)。整合のために巻数比を選ぶのが応用の基本。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>解答(応用)</h2>
+
+<h3>A1: 一周期あたりの消費エネルギー</h3>
+<div class="sol">
+<h4>方針</h4>
+スライドの例題 3)(参考) と同じ計算を、抵抗付きの場合に確かめる。瞬時電力 $p = v_1 i_1 + v_2 i_2$ を一周期積分し、定常正弦波の平均で残るのは抵抗項のみであることを示す。
+
+<h4>立式</h4>
+電圧方程式は、抵抗を含めて
+$$v_1 = R_1 i_1 + L_1\frac{di_1}{dt} + M\frac{di_2}{dt},\quad v_2 = R_2 i_2 + L_2\frac{di_2}{dt} + M\frac{di_1}{dt}$$
+
+両者から
+$$p = v_1 i_1 + v_2 i_2 = R_1 i_1^2 + R_2 i_2^2 + \frac{d}{dt}\!\left(\tfrac12 L_1 i_1^2 + \tfrac12 L_2 i_2^2 + M i_1 i_2\right)$$
+
+($i_1 L_1\,di_1/dt = \frac{d}{dt}\!\left(\frac12 L_1 i_1^2\right)$、$i_1 M\,di_2/dt + i_2 M\,di_1/dt = \frac{d}{dt}(M i_1 i_2)$ を使った。)
+
+<h4>一周期積分</h4>
+中括弧の中はすべて二次の三角関数の積か二乗。$i_1, i_2$ が同じ周期 $T$ の正弦波で、$i_1^2$、$i_2^2$ は周期 $T/2$、$i_1 i_2$ は和差の形で周期 $T/2$ と DC 成分の和になる。
+ともに $T$ 経過後には元の値に戻るので、$d/dt$ 項の周期積分はゼロ。残るのは
+$$w = \int_0^T (R_1 i_1^2 + R_2 i_2^2)\,dt$$
+
+$i_1^2 = 2 I_1^2 \sin^2(\omega t + \theta_1)$ の平均は $I_1^2$ なので
+$$\int_0^T R_1 i_1^2\,dt = R_1 I_1^2 T$$
+同様に $\int_0^T R_2 i_2^2\,dt = R_2 I_2^2 T$。
+
+$$\therefore w = (R_1 I_1^2 + R_2 I_2^2)\,T$$
+
+<h4>解釈</h4>
+<ul>
+<li>磁気エネルギー $W_m = \frac12 L_1 i_1^2 + \frac12 L_2 i_2^2 + M i_1 i_2$ は変成器内部に蓄えられたり、一次・二次の間でやり取りされたりするだけで、一周期を見ると正味の消費はゼロ。</li>
+<li>外部の電源から供給されるエネルギーは、$R_1$ と $R_2$ で熱になる分のみ。$R_1 = R_2 = 0$ なら $w = 0$、つまり理想的に密結合された変成器は電源側から見て純粋にエネルギーを伝達するだけで消費はない。</li>
+<li>$M i_1 i_2$ 項は二つの電流が同位相($\theta_1 = \theta_2$)なら正、逆位相なら負で、一次側と二次側のエネルギーの流れ方向を支配する。</li>
+</ul>
+</div>
+
+<h3>A2: 二段理想変成器の同相条件</h3>
+<div class="sol">
+<h4>方針</h4>
+スライド例題 4) と同じ枠組み。それぞれの理想変成器について
+$$V_1 = \frac{1}{n_a}V_2 = \frac{1}{n_b}V_3,\quad I_1 = -n_a I_2 = -n_b I_3$$
+が成り立つ(向きは図に従う)。二次側の素子方程式 $V_2 = (R_L + j\omega L_L)(-I_2)$、$V_3 = -\dfrac{1}{j\omega C_c}I_3$ を使い、$V_1$ を $I_1$ で表す。
+
+<h4>立式</h4>
+$V_2 = n_a V_1$、$I_2 = -\dfrac{1}{n_a}I_1$ を $V_2 = -(R_L + j\omega L_L)I_2$ に代入すると
+$$n_a V_1 = (R_L + j\omega L_L)\cdot \frac{1}{n_a}I_1 \;\Longrightarrow\; V_1\Big|_a = \frac{1}{n_a^2}(R_L + j\omega L_L)I_1$$
+
+同様に
+$$V_1\Big|_b = \frac{1}{n_b^2}\cdot\frac{1}{j\omega C_c}I_1$$
+
+上と下の理想変成器は同じ一次電圧 $V_1$ を共有しているので、一次側から見ると二つの換算インピーダンスが並列…ではなく、図では一次が直列に接続されている。電流は同じ $I_1$ で電圧の和が $V_1$ になる(スライドの図はそうなっている)。よって
+$$V_1 = \frac{1}{n_a^2}(R_L + j\omega L_L)I_1 + \frac{1}{n_b^2}\cdot\frac{1}{j\omega C_c}I_1$$
+
+<h4>同相条件</h4>
+$V_1$ と $I_1$ が同相 $\Leftrightarrow$ $V_1/I_1$ の虚部が 0。
+$$\mathrm{Im}\!\left[\frac{1}{n_a^2}j\omega L_L + \frac{1}{n_b^2}\cdot\frac{1}{j\omega C_c}\right] = \frac{\omega L_L}{n_a^2} - \frac{1}{n_b^2 \omega C_c} = 0$$
+
+$$\omega_0^2 = \frac{n_a^2}{n_b^2 L_L C_c}\;\Longrightarrow\; \omega_0 = \frac{n_a}{n_b}\frac{1}{\sqrt{L_L C_c}} = \frac{N_2}{N_3}\frac{1}{\sqrt{L_L C_c}}$$
+
+<h4>一次電流</h4>
+同相時の $V_1/I_1$ は実部だけ:
+$$\frac{V_1}{I_1} = \frac{R_L}{n_a^2} = \left(\frac{N_1}{N_2}\right)^2 R_L$$
+$V_1 = Ve^{j0}$ なので
+$$I_1 = \left(\frac{N_2}{N_1}\right)^2 \frac{V}{R_L}$$
+
+<h4>確認</h4>
+<ul>
+<li>結果はスライド例題 4) と一致。二段の理想変成器を使うと、L と C をそれぞれ別の巻数比で一次側に換算でき、LC 共振の角周波数を巻数比で調整できる。</li>
+<li>$n_a = n_b$ ならただの並列(直列)LC と同じ。</li>
+</ul>
+</div>
+
+<h3>A3: 一次入力インピーダンスの導出</h3>
+<div class="sol">
+<h4>方針</h4>
+連立 (7.34a)(7.34b)(7.34c) から $V_2, I_2$ を消去して $V_1/I_1$ を出す。
+
+<h4>導出</h4>
+(7.34c) $V_2 = -Z_2 I_2$ を (7.34b) $V_2 = j\omega M I_1 + j\omega L_2 I_2$ に代入:
+$$-Z_2 I_2 = j\omega M I_1 + j\omega L_2 I_2$$
+$$0 = j\omega M I_1 + (j\omega L_2 + Z_2)I_2$$
+$$\therefore I_2 = -\frac{j\omega M}{j\omega L_2 + Z_2}I_1$$
+
+これを (7.34a) $V_1 = j\omega L_1 I_1 + j\omega M I_2$ に代入:
+$$V_1 = j\omega L_1 I_1 + j\omega M\cdot\left(-\frac{j\omega M}{j\omega L_2 + Z_2}\right)I_1$$
+$$= j\omega L_1 I_1 + \frac{\omega^2 M^2}{j\omega L_2 + Z_2}I_1$$
+
+$$\therefore Z_1 = \frac{V_1}{I_1} = j\omega L_1 + \frac{\omega^2 M^2}{j\omega L_2 + Z_2}\quad\square$$
+
+<h4>注釈</h4>
+<ul>
+<li>第 1 項は一次コイル単独のインピーダンス。第 2 項は二次回路が一次に反射してくる成分(反射インピーダンス)。</li>
+<li>$M \to 0$ なら反射項が消え、一次と二次は完全に独立。$k = 1$ かつ $L_1 L_2 = M^2$ なら (7.38) の並列等価形に変形できる。</li>
+<li>二次の抵抗成分は反射項の実部となって一次に現れる。これが「変成器を介して負荷側の抵抗が電源側に見える」原理。</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>要点(暗記用)</h2>
+<ul>
+  <li><strong>インダクタンス</strong>: $L = \mu A N^2 / L_c$。巻数の <strong>二乗</strong>に比例。</li>
+  <li><strong>結合係数</strong>: $0 \le k \le 1$、$k=1$ で密結合。$L_0 = kL$(有効)、$l = (1-k)L$(漏れ)、$L = L_0 + l$。</li>
+  <li><strong>相互インダクタンス</strong>: $M = k\sqrt{L_1 L_2}$、$L_1/L_2 = (N_1/N_2)^2$。</li>
+  <li><strong>電圧方程式(同極性・両 ● 流入)</strong>: $v_1 = L_1\,di_1/dt + M\,di_2/dt$、$v_2 = L_2\,di_2/dt + M\,di_1/dt$。極性または電流向きの片方を反転 → $M$ の項のみ符号反転。</li>
+  <li><strong>和動・差動</strong>: $L_\pm = L_1 + L_2 \pm 2M$。実測から $M = (L_+ - L_-)/4$。</li>
+  <li><strong>T 型等価</strong>: 一次 $L_1 - M$、二次 $L_2 - M$、中央 $M$。$k=1$ かつ $N_1 \neq N_2$ ならどちらかは負。</li>
+  <li><strong>反射インピーダンス</strong>: $Z_1 = j\omega L_1 + \dfrac{\omega^2 M^2}{j\omega L_2 + Z_2}$。$k=1$ なら $j\omega L_1 \parallel (N_1/N_2)^2 Z_2$。</li>
+  <li><strong>磁気エネルギー</strong>: $W_m = \tfrac12 L_1 i_1^2 + \tfrac12 L_2 i_2^2 + M i_1 i_2$。一周期の平均でこの項の消費はゼロ、外部から供給されるのは抵抗で熱になる分だけ。</li>
+  <li><strong>理想変成器</strong>: $k=1$、$\mu \to \infty$、抵抗 0 の極限。$v_2 = n v_1$、$i_1 = -n i_2$、$n = N_2/N_1$。負荷 $Z_L$ は一次側で $Z_L/n^2$。</li>
+</ul>
+
+</body>
+</html>

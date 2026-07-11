@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>基礎統計熱力学 — 演習セットA(熱力学・第1〜8回)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fafafa;
+}
+h1 {
+  font-size: 1.55em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.2em;
+  margin-top: 2em;
+  color: #333;
+}
+.intro {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin-bottom: 2em;
+}
+.intro h2 { margin-top: 0.4em; font-size: 1.1em; }
+.intro ul { padding-left: 1.4em; }
+.intro li { margin: 0.3em 0; font-size: 0.95em; }
+
+/* ミニ辞典 */
+.glossary {
+  background: #fff8e1;
+  border: 1px solid #f6c453;
+  border-left: 5px solid #f9a825;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin-bottom: 2em;
+}
+.glossary h2 {
+  margin-top: 0.2em;
+  font-size: 1.1em;
+  color: #7a5a00;
+}
+.glossary dl { margin: 0.4em 0; }
+.glossary dt {
+  font-weight: 700;
+  margin-top: 0.7em;
+  color: #5a3d00;
+}
+.glossary dd {
+  margin: 0.15em 0 0 0;
+  padding-left: 1em;
+  font-size: 0.95em;
+}
+
+/* 問題ブロック */
+.q {
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-left: 5px solid #1565c0;
+  border-radius: 6px;
+  margin: 1.6em 0;
+  padding: 1em 1.3em 0.6em;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.q-head {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #0d3b66;
+  margin-bottom: 0.4em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+.q-head .num { margin-right: 0.4em; }
+.q-body { margin: 0.5em 0 0.8em; }
+.q-body p { margin: 0.5em 0; }
+
+/* タグ */
+.tag {
+  display: inline-block;
+  font-size: 0.72em;
+  font-weight: 600;
+  padding: 0.12em 0.6em;
+  border-radius: 10px;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+.tag.type-def { background: #6a1b9a; }
+.tag.type-calc { background: #0288d1; }
+.tag.type-arg { background: #ef6c00; }
+.tag.lv.l1 { background: #66bb6a; }
+.tag.lv.l2 { background: #fb8c00; }
+.tag.lv.l3 { background: #c62828; }
+
+/* 解答トグル */
+details.ans {
+  margin-top: 0.6em;
+  border-top: 1px dashed #ccc;
+  padding-top: 0.4em;
+}
+details.ans > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.55em 0.9em;
+  background: #eef4fb;
+  border: 1px solid #b6cee6;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95em;
+  color: #0d3b66;
+  user-select: none;
+  transition: background 0.15s;
+}
+details.ans > summary:hover { background: #dcebf9; }
+details.ans > summary::-webkit-details-marker { display: none; }
+details.ans > summary::before {
+  content: "▶ ";
+  display: inline-block;
+  margin-right: 0.3em;
+  transition: transform 0.15s;
+}
+details.ans[open] > summary::before { content: "▼ "; }
+details.ans[open] > summary {
+  background: #d8e9f8;
+  border-color: #7fa9d0;
+}
+details.ans .ans-body {
+  padding: 0.8em 1em 0.4em;
+  background: #fbfcfe;
+  border: 1px solid #e3ecf5;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+}
+.ans-body h4 {
+  font-size: 0.98em;
+  margin: 1em 0 0.4em;
+  color: #0d3b66;
+  border-bottom: 1px solid #e0e6ed;
+  padding-bottom: 0.2em;
+}
+.ans-body h4:first-child { margin-top: 0; }
+.ans-body p { margin: 0.4em 0; }
+
+/* 高校生向け補足ボックス */
+.hs-note {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.6em 0.9em;
+  margin: 0.7em 0;
+  font-size: 0.93em;
+  border-radius: 0 4px 4px 0;
+}
+.hs-note .label {
+  display: inline-block;
+  font-weight: 700;
+  color: #1b5e20;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  margin-right: 0.4em;
+}
+.hs-note p { margin: 0.3em 0; }
+
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>演習セットA — 熱力学(第1〜8回)</h1>
+
+<div class="intro">
+<h2>使い方</h2>
+<ul>
+<li>全12問。内訳は <strong>定義4・計算4・論証4</strong>。</li>
+<li>難易度は L1(基礎)→ L2(標準)→ L3(本番)の順。試験の得点源は L2 なので厚めに配置。</li>
+<li><strong>まず自分で解く</strong>。ノートに手を動かして書ききってから、トグル「解答・解説を見る」を開く。</li>
+<li>不正解や曖昧な答えは <code>mistakes.md</code> に追記し、直前見直しで再チェック。</li>
+<li>絶対温度は K、\(R=8.31\,\mathrm{J/(mol\cdot K)}\)、必要なら \(c\)(単原子理想気体で \(c=3/2\))を用いる。</li>
+</ul>
+</div>
+
+<!-- ================= ミニ辞典 ================= -->
+<div class="glossary">
+<h2>この演習で使う大学の記号・用語ミニ辞典(高校生向け)</h2>
+<p style="font-size:0.9em; color:#5a3d00; margin-top:0.2em;">大学の熱力学・統計力学が初めての読者向けに、解説文中で頻出する記号と用語をまとめる。各問の中でも初出時に短く再説明する。</p>
+
+<dl>
+  <dt>偏微分 \(\partial f/\partial T\) など</dt>
+  <dd>2変数以上の関数 \(f(T,V)\) について、<strong>片方(ここでは \(V\))を一定に固定して、もう一方(\(T\))だけで微分する</strong> こと。高校の \(df/dx\) と同じ計算だが、他の変数は定数扱いする、という点だけが違う。文脈で \(\left(\partial f/\partial T\right)_V\) のように「固定する変数」を下付きで書くこともある。</dd>
+
+  <dt>全微分 \(dF = \cdots\,dT + \cdots\,dV\)</dt>
+  <dd>\(T\) と \(V\) が両方少しずつ動いたときの \(F\) の変化量。「\(T\) 方向の傾き × \(dT\)」+「\(V\) 方向の傾き × \(dV\)」の合計。</dd>
+
+  <dt>ボルツマン定数 \(k_B\)、\(\beta = 1/(k_B T)\)</dt>
+  <dd>\(k_B\) は「温度をエネルギーに換算する定数」\(k_B \approx 1.38\times 10^{-23}\,\mathrm{J/K}\)。気体定数 \(R\) は \(k_B\) にアボガドロ数を掛けたもの(\(R = N_A k_B\))。\(\beta\) はその逆数で「温度の逆数」を扱いやすい形にした量。この演習セットA(熱力学)ではあまり出ないが、統計力学に移った瞬間に主役になる。</dd>
+
+  <dt>エントロピー \(S\)</dt>
+  <dd>ざっくりは「乱雑さ」の量。熱力学では <strong>可逆・等温で系が吸収した熱を温度で割った量の和</strong> として定義される: \(dS = dQ_\mathrm{max}/T\)。単位は \(\mathrm{J/K}\)。孤立系(外と熱を交換しない系)では \(S\) は決して減らない(エントロピー増大則)。</dd>
+
+  <dt>ヘルムホルツ自由エネルギー \(F = U - TS\)</dt>
+  <dd>「温度一定の環境で系から取り出せる仕事の上限」を測る量。定義は \(F \equiv U - TS\)。等温操作で系が外にする仕事は \(W \le -\Delta F\)(等号は準静のとき)。</dd>
+
+  <dt>準静操作 / 断熱操作 / 等温操作</dt>
+  <dd>
+    <strong>準静操作</strong>: 系が常に平衡状態を保つほどゆっくり進める理想化された過程。逆向きにも辿れる(可逆)。<br>
+    <strong>断熱操作</strong>: 系と外界が <strong>熱をやり取りしない</strong> 過程(壁を熱の通らない材質で作るイメージ)。仕事だけをやり取りする。<br>
+    <strong>等温操作</strong>: 始状態と終状態の <strong>温度が同じ</strong> 操作。始・終さえ同じ \(T\) なら途中は温度が揺れてもよい(高校の「等温変化」より少し広い言い方)。
+  </dd>
+
+  <dt>\(U(T;V,N)\) のセミコロン記法</dt>
+  <dd>大学熱力学(原山流)では、独立変数を「\(;\)」で区切って書くことがある。\((T;V,N)\) は「温度 \(T\) の平衡状態で、体積 \(V\)、粒子数 \(N\)」を意味するラベル。要は状態を指す名前で、深い意味はない。同じ意味で単に \(U(T,V,N)\) と書く教科書もある。</dd>
+
+  <dt>\(W_\mathrm{ad}\) / \(Q_\mathrm{max}\) / \(W_\mathrm{max}\)</dt>
+  <dd>
+    \(W_\mathrm{ad}\): 断熱操作で系が外界にする仕事(adiabatic = 断熱)。<br>
+    \(Q_\mathrm{max}\): 等温準静(可逆)で系が吸収する熱の最大値。<br>
+    \(W_\mathrm{max}\): 等温準静(可逆)で系が外界に取り出せる仕事の最大値。<br>
+    どれも「可逆・理想化された過程での値」で、実際の不可逆過程はこれより仕事が少なく・熱がぶれる。
+  </dd>
+
+  <dt>期待値 \(\langle A \rangle\)、分配関数 \(Z\)、等重率、カノニカル分布</dt>
+  <dd>統計力学の言葉。\(\langle A \rangle\) は「量 \(A\) の平均値」。\(Z = \sum e^{-\beta E}\) は状態の重み付き和(統計力学の主役)。<strong>等重率</strong>=孤立系ではエネルギーが等しい状態は同じ確率で現れる、<strong>カノニカル分布</strong>=温度 \(T\) の熱浴と接した系の状態は \(e^{-\beta E}\) に比例する確率で現れる、という原理。この演習セットA(熱力学)ではまだ表に出ないが、B以降で使う。</dd>
+
+  <dt>周回積分 \(\oint\)</dt>
+  <dd>「ぐるっと一周する経路に沿った積分」。熱力学ではサイクル(元の状態に戻る過程)1周分の量を計算するのに使う。周回して0になるなら、その量は状態量(経路によらない量)である証拠になる。</dd>
+
+  <dt>対数を含む積分 \(\int dV/V = \log V\)</dt>
+  <dd>\(\int_{V_0}^{V_1} dV/V = \log(V_1/V_0)\)。ここでの \(\log\) は自然対数 \(\ln\)(底が \(e\))。大学の物理では \(\log\) は通常 \(\ln\) を指す。高校で言う「常用対数 \(\log_{10}\)」ではないことに注意。</dd>
+
+  <dt>符号の流儀</dt>
+  <dd>この講義(原山流)では、<strong>系が吸収した熱 \(Q\) を正</strong>、<strong>系が外界にした仕事 \(W\) を正</strong> にとる。第一法則は \(\Delta U = Q - W\) の形になる(教科書によっては符号が逆なので注意)。</dd>
+</dl>
+</div>
+
+<!-- ================= 問1 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問1</span><span class="tag type-def">定義</span><span class="tag lv l1">L1</span> 断熱操作・等温操作・準静操作</div>
+  <div class="q-body">
+    <p>次の3つの操作の定義を、それぞれ1〜2文で述べよ。</p>
+    <ol>
+      <li>断熱操作</li>
+      <li>等温操作</li>
+      <li>準静操作</li>
+    </ol>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>高校では「等温変化=温度が終始一定」「断熱変化=熱の出入りなし」と教わるが、大学では区別がもう少し細かい。<strong>始・終だけを見て決めるのが等温「操作」</strong>、<strong>途中も含めてゆっくり平衡を保つのが準静</strong>、と分けて考える。「準静」+「等温」の両方を課すと初めて高校で言う「等温変化」に近くなる。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><strong>断熱操作:</strong> 系を熱を通さない壁で囲み、外界と熱のやり取りをせずに始状態から終状態へ移す操作。系にできるのは仕事のみ。</p>
+      <p><strong>等温操作:</strong> 系を温度 \(T\) の熱浴に接触させ、始状態と終状態がいずれも温度 \(T\) の平衡状態であるように行う操作。途中の系は必ずしも \(T\) の平衡状態にある必要はない。</p>
+      <p><strong>準静操作:</strong> 系が常に平衡状態を保ちながらゆっくり進める理想化された操作。等温準静なら途中も \(T\) の平衡、断熱準静なら途中も平衡状態を辿る。</p>
+      <h4>つまずきポイント</h4>
+      <p>「等温 = 途中もずっと \(T\) 一定」と覚えてしまうと誤り。等温は始・終の温度が \(T\) であればよく、途中は非平衡でよい。「途中も平衡」を課すのが準静。この違いが最大仕事の原理の要になる。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問2 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問2</span><span class="tag type-def">定義</span><span class="tag lv l1">L1</span> 内部エネルギーと熱</div>
+  <div class="q-body">
+    <p>(a) 内部エネルギー \(U(T;V,N)\) の定義を、断熱仕事を用いて書け。</p>
+    <p>(b) 熱 \(Q\) の定義を、等温操作 \((T;V,N)\to(T;V',N)\) における仕事 \(W\) と内部エネルギー変化を用いて書け。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">記号の読み方</span>
+        <p>\(U(T;V,N)\) の「\(;\)」は区切りで、「温度 \(T\)、体積 \(V\)、粒子数 \(N\) の平衡状態での内部エネルギー」を表すだけ。\(W_\mathrm{ad}\) は adiabatic(断熱)の略で、断熱操作のときの仕事。</p>
+        <p>高校では「\(U\) は分子運動のエネルギーの合計」と習うが、大学では「<strong>断熱で系が外に取り出せる仕事の量</strong>」で定義するのが本流。理由は「熱」より「仕事」の方が力学的に測りやすいから。両者の見方は理想気体で一致する。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 基準状態 \((T^*;V^*,N)\) を固定し、状態 \((T;V,N)\) から \((T^*;V^*,N)\) への断熱操作で系が外界にする仕事を \(W_\mathrm{ad}\) とすると、</p>
+      \[
+        U(T;V,N) \equiv W_\mathrm{ad}\bigl((T;V,N)\to(T^*;V^*,N)\bigr).
+      \]
+      <p>断熱仕事が経路によらないという第一法則がこの定義を保証する。</p>
+      <p>(b) 等温操作 \((T;V,N)\to(T;V',N)\) で系が外界にする仕事を \(W\)、内部エネルギー変化を \(\Delta U = U(T;V',N) - U(T;V,N)\) とすると、熱は</p>
+      \[
+        Q \equiv \Delta U + W.
+      \]
+      <p>符号は「系が吸収する熱を正、系が外界にする仕事を正」の原山流儀に統一。</p>
+      <div class="hs-note">
+        <span class="label">補足: 状態量とは</span>
+        <p>「状態量」= 始状態と終状態だけで値が決まる量(経路によらない)。\(U\) は状態量。一方 \(Q\)(熱)や \(W\)(仕事)は「どんな経路で行くか」で値が変わるので状態量ではない。しかし両者の和 \(\Delta U = Q - W\)(または符号違いで \(Q + W\))は状態量。これが第一法則の中身。</p>
+      </div>
+      <h4>つまずきポイント</h4>
+      <p>\(U\) は基準点の取り方に依存する加算定数を持ち、絶対値には物理的意味がない。差 \(\Delta U\) だけが物理量。\(Q\) と \(W\) はどちらも状態量ではないが、その和 \(\Delta U\) は状態量。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問3 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問3</span><span class="tag type-def">定義</span><span class="tag lv l2">L2</span> ケルビンの原理</div>
+  <div class="q-body">
+    <p>ケルビンの原理を、等温サイクル・仕事の総和・等号成立条件に触れて述べよ。あわせて、この原理がなぜ「第二種永久機関の禁止」と等価なのか、1〜2文で説明せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">用語の意味</span>
+        <p><strong>サイクル</strong>: 系が変化して <strong>元の状態に戻る</strong> 一連の過程。始 = 終なので \(\Delta U = 0\)。<br>
+        <strong>等温サイクル</strong>: 全過程が同じ温度 \(T\) の熱源(1つだけ)を使って回るサイクル。<br>
+        <strong>第二種永久機関</strong>: <strong>1つの熱源だけ</strong> から熱をもらい、それを100%仕事に変える装置(第一種と違って、エネルギー保存は守っているが「熱→仕事」の変換率が異常に高い)。もし作れたら海水を冷やして船を動かせてしまう。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>温度 \(T\) の環境で行われる等温サイクルにおいて、系が外界にする仕事の総和 \(W_\mathrm{cyc}\) は</p>
+      \[
+        W_\mathrm{cyc} \le 0.
+      \]
+      <p>等号は等温準静サイクルの場合に限る。</p>
+      <p>第一法則からサイクルでは \(\Delta U = 0\) なので \(W_\mathrm{cyc} = Q_\mathrm{cyc}\)。もし \(W_\mathrm{cyc}\gt 0\) が可能なら、単一温度の熱源から正の熱を取ってそのまま仕事に変換して周期的に運転できる装置(第二種永久機関)ができてしまう。ケルビン原理はこれを禁止する。</p>
+      <h4>つまずきポイント</h4>
+      <p>「単一温度」であることが本質。2温度なら正の仕事を継続的に取り出せる(カルノー熱機関)。等号「\(=0\)」は準静のみで、一般には狭義の \(\lt 0\)。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問4 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問4</span><span class="tag type-def">定義</span><span class="tag lv l2">L2</span> ヘルムホルツ自由エネルギー</div>
+  <div class="q-body">
+    <p>(a) ヘルムホルツ自由エネルギー \(F(T;V,N)\) を、\(U\) と \(S\) を用いて定義せよ。</p>
+    <p>(b) 温度 \(T\) の熱浴に接した系を等温操作で \((T;V,N)\to(T;V',N)\) に変えるとき、系が取り出せる仕事の最大値を \(F\) を用いて書け。等号成立条件も述べよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">\(F\) の直感イメージ</span>
+        <p>系の全エネルギー \(U\) のうち、\(TS\) の部分は「熱として乱雑に散らばっている分」で仕事に変換できない。残りの \(U - TS = F\) が「温度 \(T\) の環境で自由に仕事として取り出せる分」。これが「<strong>自由</strong>エネルギー」の名前の由来。温度が高いほど \(TS\) が大きく、取り出せる \(F\) は目減りする。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(F(T;V,N) \equiv U(T;V,N) - T\,S(T;V,N)\)。</p>
+      <p>(b) 系が外界にする仕事の最大値 \(W_\mathrm{max}\) は</p>
+      \[
+        W_\mathrm{max} \le -\Delta F = -\bigl[F(T;V',N) - F(T;V,N)\bigr].
+      \]
+      <p>等号は等温準静(可逆)のときに限る。「取り出せる最大仕事 = 自由エネルギーの減少 \(-\Delta F\)」。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(-\Delta F\) が仕事の上限になるのは <strong>等温</strong> 操作でだけ。断熱では上限は \(-\Delta U\)。「自由」は「自由に仕事として取り出せる」の意味で、\(F\) の絶対値そのものではなく差 \(\Delta F\) が効く。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問5 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問5</span><span class="tag type-calc">計算</span><span class="tag lv l1">L1</span> カルノー効率(数値代入)</div>
+  <div class="q-body">
+    <p>(a) 高温熱源 \(T_\mathrm{H} = 600\,\mathrm{K}\)、低温熱源 \(T_\mathrm{L} = 300\,\mathrm{K}\) で動作するカルノーサイクルの効率 \(\eta_0\) を求めよ。</p>
+    <p>(b) 別の熱機関が同じ \(T_\mathrm{H}, T_\mathrm{L}\) で効率 \(\eta = 0.6\) を実現できると主張している。可能か、理由とともに答えよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">用語補足</span>
+        <p><strong>カルノーサイクル</strong>: 「等温準静膨張 → 断熱準静膨張 → 等温準静圧縮 → 断熱準静圧縮」の4過程からなる理想化された可逆熱機関。<br>
+        <strong>効率</strong> \(\eta\): 熱機関が高温熱源から吸った熱 \(Q_\mathrm{H}\) のうち、実際に仕事として取り出せた割合。\(\eta = W/Q_\mathrm{H}\)。<br>
+        <strong>カルノーの定理</strong>: 同じ2つの温度で動くどんな熱機関も、カルノー効率 \(\eta_0 = 1 - T_\mathrm{L}/T_\mathrm{H}\) を超えられない。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(\eta_0 = 1 - T_\mathrm{L}/T_\mathrm{H} = 1 - 300/600 = 0.5\)。すなわち \(50\%\)。</p>
+      <p>(b) カルノーの定理より、同じ2温度で動く任意の熱機関の効率は \(\eta_0\) 以下。\(\eta = 0.6 \gt \eta_0 = 0.5\) なので不可能。</p>
+      <h4>つまずきポイント</h4>
+      <p>絶対温度(K)で代入する。摂氏を入れると答えが狂う。カルノー効率は「同じ温度差でも \(T_\mathrm{H}\) が高いほど大きい」(例: 400→300 では \(\eta_0=0.25\) だが 600→500 でも \(\eta_0\approx 0.167\) にはならず 0.167、逆に 400→100 なら 0.75)。分母の \(T_\mathrm{H}\) が効く。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問6 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問6</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> 理想気体の等温準静膨張</div>
+  <div class="q-body">
+    <p>単原子理想気体 \(N = 2.0\,\mathrm{mol}\) を、温度 \(T = 300\,\mathrm{K}\) に保ったまま体積 \(V_0 = 10\,\mathrm{L}\) から \(V_1 = 30\,\mathrm{L}\) に準静的に等温膨張させた。</p>
+    <p>(a) 系が外界にした仕事 \(W_\mathrm{max}\) を求めよ。</p>
+    <p>(b) この過程で系が吸収した熱 \(Q_\mathrm{max}\) を求めよ。</p>
+    <p>(c) 系のエントロピー変化 \(\Delta S\) を求めよ。\(R = 8.31\,\mathrm{J/(mol\cdot K)}\) とする。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">高校範囲との橋渡し</span>
+        <p>気体がした仕事 \(W = \int P\,dV\) は高校範囲。等温では \(PV = NRT\)(状態方程式)から \(P = NRT/V\) と書け、\(\int dV/V = \log(V_1/V_0)\) の対数積分に落ちる。ここでの \(\log\) は自然対数 \(\ln\)(底 \(e\))。<br>
+        \(Q_\mathrm{max}\) の下付きの「max」は「準静(可逆)で最大まで熱を取り込んだ値」の意味。<br>
+        \(\Delta S = Q_\mathrm{max}/T\) は、エントロピーの熱力学的定義 \(dS = dQ_\mathrm{max}/T\) を等温(\(T\) 一定)の下で積分したもの。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 準静等温では毎瞬間で \(P = NRT/V\) が成り立つ。</p>
+      \[
+        W_\mathrm{max} = \int_{V_0}^{V_1} P\,dV = NRT \int_{V_0}^{V_1} \frac{dV}{V} = NRT\,\log\frac{V_1}{V_0}.
+      \]
+      <p>数値を入れると</p>
+      \[
+        W_\mathrm{max} = 2.0 \times 8.31 \times 300 \times \log 3 = 4986 \times 1.0986 \approx 5.48\times 10^3\,\mathrm{J}.
+      \]
+      <p>(b) 等温では \(\Delta U = 0\)(理想気体では \(U\) は \(V\) によらない)なので、第一法則 \(Q = \Delta U + W\) から</p>
+      \[
+        Q_\mathrm{max} = W_\mathrm{max} \approx 5.48\times 10^3\,\mathrm{J}.
+      \]
+      <p>(c) 等温準静だから \(\Delta S = Q_\mathrm{max}/T\)。</p>
+      \[
+        \Delta S = \frac{NRT\log(V_1/V_0)}{T} = NR\log\frac{V_1}{V_0} = 2.0 \times 8.31 \times \log 3 \approx 18.3\,\mathrm{J/K}.
+      \]
+      <h4>つまずきポイント</h4>
+      <p>体積比だけが効く(絶対体積は不要)。単位:\(V_0, V_1\) はどちらもLでよく、比が同じなのでSI変換不要。</p>
+      <p>(c) を「\(\Delta U = 0\) だから \(\Delta S = 0\)」としない。\(\Delta S\) の分子は熱 \(Q_\mathrm{max}\) であって \(\Delta U\) ではない。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問7 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問7</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> ポアソンの関係式と断熱膨張</div>
+  <div class="q-body">
+    <p>単原子理想気体(\(c = 3/2\))を初期状態 \(T_0 = 300\,\mathrm{K}, V_0 = 1.0\,\mathrm{L}\) から断熱準静的に膨張させ、体積を \(V_1 = 8.0\,\mathrm{L}\) にした。</p>
+    <p>(a) ポアソンの関係式 \(T^c V = \)一定 を、第一法則と \(U = cNRT\) から導け。</p>
+    <p>(b) 膨張後の温度 \(T_1\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">用語と流れ</span>
+        <p><strong>ポアソンの関係式</strong>: 断熱準静で成り立つ「\(T\) と \(V\) の関係式」。高校の「\(PV^\gamma = \)一定」と同じもので、変数を \(T,V\) で書き直しただけ。<br>
+        <strong>\(c\)</strong>: 定積比熱を \(R\) で割った無次元量(単原子理想気体で \(c=3/2\))。高校の \(\gamma\)(比熱比)とは \(\gamma = (c+1)/c\) の関係。<br>
+        <strong>微小変化 \(dU, dV\)</strong>: ちょっとだけ変化させたときの量。積分すればトータルの変化になる。<br>
+        変数分離: \(dT/T\) と \(dV/V\) のように \(T\) だけ・\(V\) だけの形に分けて、両辺を積分する高校範囲の手法。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 断熱準静で微小変化を考える。断熱なので \(dQ = 0\)、第一法則から \(dU = -P\,dV\)。\(U = cNRT + Nu\) より \(dU = cNR\,dT\)、状態方程式から \(P = NRT/V\)。両者を等置して</p>
+      \[
+        cNR\,dT = -\frac{NRT}{V}\,dV.
+      \]
+      <p>\(NR\) で割り両辺を \(T\) と \(V\) の項に分離すると</p>
+      \[
+        c\,\frac{dT}{T} = -\frac{dV}{V}.
+      \]
+      <p>積分して \(c\log T + \log V = \)一定、指数を戻して</p>
+      \[
+        T^c V = \text{一定}.
+      \]
+      <p>(b) \(T_0^c V_0 = T_1^c V_1\) より</p>
+      \[
+        T_1 = T_0 \left(\frac{V_0}{V_1}\right)^{1/c} = 300 \times \left(\frac{1}{8}\right)^{2/3}.
+      \]
+      <p>\((1/8)^{2/3} = ((1/8)^{1/3})^2 = (1/2)^2 = 1/4\)。よって</p>
+      \[
+        T_1 = 300 \times \frac{1}{4} = 75\,\mathrm{K}.
+      \]
+      <h4>つまずきポイント</h4>
+      <p>\(c\) は無次元の熱容量パラメータ(単原子で \(3/2\)、2原子で \(5/2\))。教科書によく出る比熱比 \(\gamma = (c+1)/c\) と混同しない。単原子なら \(\gamma = 5/3\) だが、ここでは使わない。</p>
+      <p>指数 \(1/c = 2/3\) の逆にしない。\(V\) が増える → \(T\) は下がる、を検算に使う。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問8 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問8</span><span class="tag type-calc">計算</span><span class="tag lv l3">L3</span> 自由エネルギーからの \(S\) と \(P\)</div>
+  <div class="q-body">
+    <p>1モルの理想気体(\(c = 3/2\))のヘルムホルツ自由エネルギーが</p>
+    \[
+      F(T,V) = -RT\left(\tfrac{3}{2}\log T + \log V\right) + a\,T + b
+    \]
+    <p>と与えられている(\(a, b\) は基準に依存する定数)。</p>
+    <p>(a) \(P = -(\partial F/\partial V)_T\) を計算し、状態方程式と一致することを示せ。</p>
+    <p>(b) \(S = -(\partial F/\partial T)_V\) を計算せよ。</p>
+    <p>(c) 上の (a)(b) と \(F = U - TS\) を用いて \(U\) を求め、\(U = \tfrac{3}{2}RT + \text{定数}\) となることを確認せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">偏微分の読み方</span>
+        <p>\(\left(\partial F/\partial V\right)_T\) は「<strong>\(T\) を一定に固定して、\(V\) だけで \(F\) を微分</strong>」の意味。計算自体は高校の微分と全く同じで、\(T\) を「ただの定数」と見なして微分するだけ。\(\left(\partial F/\partial T\right)_V\) はその逆で「\(V\) を定数扱いして \(T\) で微分」。</p>
+        <p>公式 \(P = -(\partial F/\partial V)_T\) と \(S = -(\partial F/\partial T)_V\) は、\(F\) が分かればそこから \(P\) と \(S\) が全部読み出せることを意味する(\(F\) を「熱力学の親関数」と呼ぶ理由)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) \(V\) 依存項は \(-RT\log V\) だけ。</p>
+      \[
+        P = -\left(\frac{\partial F}{\partial V}\right)_T = -\left(-\frac{RT}{V}\right) = \frac{RT}{V}.
+      \]
+      <p>1モルなので \(N=1\) を含めて書くと \(PV = RT\)、状態方程式に一致。</p>
+      <p>(b) \(T\) 微分は3項に効く。</p>
+      \[
+        \frac{\partial F}{\partial T} = -R\left(\tfrac{3}{2}\log T + \log V\right) - RT\cdot\frac{3}{2}\cdot\frac{1}{T} + a
+                 = -R\left(\tfrac{3}{2}\log T + \log V\right) - \tfrac{3}{2}R + a.
+      \]
+      <p>符号を反転して</p>
+      \[
+        S = -\frac{\partial F}{\partial T} = R\left(\tfrac{3}{2}\log T + \log V\right) + \tfrac{3}{2}R - a.
+      \]
+      <p>(c) \(U = F + TS\)。\(F\) と \(TS\) を並べる。</p>
+      \[
+        TS = RT\left(\tfrac{3}{2}\log T + \log V\right) + \tfrac{3}{2}RT - aT.
+      \]
+      \[
+        F + TS = \bigl[-RT(\cdots) + aT + b\bigr] + \bigl[RT(\cdots) + \tfrac{3}{2}RT - aT\bigr]
+              = \tfrac{3}{2}RT + b.
+      \]
+      <p>したがって \(U = \tfrac{3}{2}RT + b\) となり、単原子理想気体 \(U = cNRT + \text{定数}\)(\(c=3/2, N=1\))と一致する。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(-RT\log V\) の \(T\) 微分で \(-R\log V\) が残ることを忘れがち。積の微分をきちんと。</p>
+      <p>\(T\log T\) の微分は \(\log T + 1\)、これも積の微分で漏らしやすい。</p>
+      <p>整理の最終段で \(\log\) の項がきれいに消えること、定数 \(a\) も消えることが検算のカギ。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問9 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問9</span><span class="tag type-arg">論証</span><span class="tag lv l2">L2</span> 最大仕事の原理</div>
+  <div class="q-body">
+    <p>ケルビンの原理を用いて、等温操作 \((T;V,N)\to(T;V',N)\) における仕事 \(W\) が、同じ始状態・終状態を結ぶ等温準静操作の仕事 \(W'\) を超えないこと、すなわち</p>
+    \[
+      W \le W'
+    \]
+    <p>を示せ。あわせて、準静操作の仕事 \(W'\) が経路に依らず一意に定まることも論じよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">論法の型</span>
+        <p>「往路(任意)+ 復路(準静を逆回し)= サイクル → ケルビン原理で不等号」というのが定番の型。準静だけが「逆に辿っても仕事の符号だけ反転」できるので、復路として使える。任意操作は逆に辿れない(不可逆)ので同じ論法は使えない、というのがポイント。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><em>ステップ1(サイクルを作る)。</em> 状態 A=\((T;V,N)\)、B=\((T;V',N)\) とし、任意の等温操作で A→B へ進み、仕事 \(W\) を得る。続けて等温準静操作で B→A へ戻し、その逆操作の仕事 \(-W'\) を得る(準静なので可逆で、往復の仕事は逆符号)。これで A→B→A の等温サイクルが1周した。</p>
+      <p><em>ステップ2(ケルビン原理の適用)。</em> サイクル全体で系が外界にする仕事の総和は \(W_\mathrm{cyc} = W - W'\)。ケルビン原理より \(W_\mathrm{cyc} \le 0\)、すなわち</p>
+      \[
+        W \le W'.
+      \]
+      <p>これで最大仕事の原理が示された。等号は往路も準静のとき。</p>
+      <p><em>ステップ3(準静仕事の経路独立性)。</em> 2つの異なる準静経路の仕事を \(W'_1, W'_2\) とする。\(W_1'\) を上の議論の「任意経路」に、\(W_2'\) を「準静経路」に採ると \(W_1' \le W_2'\)。逆に取ると \(W_2' \le W_1'\)。両立するので \(W_1' = W_2'\)。よって等温準静仕事は経路によらず一意で、これを \(W_\mathrm{max}\) と定める。</p>
+      <h4>つまずきポイント</h4>
+      <p>「準静だから逆回しできる」がポイント。任意操作は逆回し不能なので同じ論法は使えない。</p>
+      <p>「サイクルを作って第一法則 → ケルビン原理」の順序は他の論証(カルノー定理・エントロピー原理)でも同じパターンなので暗記より論理の型として覚える。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問10 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問10</span><span class="tag type-arg">論証</span><span class="tag lv l2">L2</span> カルノーの定理</div>
+  <div class="q-body">
+    <p>カルノーの定理:「同じ2温度 \(T, T'\) の間で動く準静熱機関の最大吸熱量の比 \(Q_\mathrm{max}(T')/Q_\mathrm{max}(T)\) は作業物質(系の種類)によらず \(T, T'\) だけの関数である」を、2つの異なる作業物質のカルノーサイクルを合成することで示せ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">用語補足</span>
+        <p><strong>作業物質</strong>: 熱機関のシリンダーの中に入れる物質(理想気体でも、水蒸気でも、光でも)。カルノーの定理は「中身が何であっても効率は同じ」という主張。<br>
+        <strong>\(\alpha\) 倍にスケール</strong>: サイズや粒子数を \(\alpha\) 倍にすること。仕事も熱も \(\alpha\) 倍になる。「Yを \(\alpha\) 個並列で動かす」と考えれば直感的。<br>
+        <strong>カルノー関数</strong>: \(f(T,T') = Q_\mathrm{max}(T')/Q_\mathrm{max}(T)\)。実は理想気体で計算すると \(T'/T\) になり、これが「熱力学的絶対温度」の定義になる(温度計に依存しない普遍的な温度スケール)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><em>設定。</em> 作業物質 X と Y を用意し、それぞれ温度 \(T\) と \(T'\)(\(T' \gt T\))の間でカルノーサイクル(等温準静+断熱準静)を動かす。系Xは順方向、系Yは逆方向で回す。系Yのスケールを</p>
+      \[
+        \alpha \equiv \frac{Q_\mathrm{max}^{(X)}(T')}{Q_\mathrm{max}^{(Y)}(T')}
+      \]
+      <p>倍にしておく(Yを \(\alpha\) 個並列に動かすイメージ)。</p>
+      <p><em>ステップ1(高温熱源で熱が打ち消す)。</em> 高温 \(T'\) で Xは \(Q_\mathrm{max}^{(X)}(T')\) を吸熱、Yは逆回しで同じ量 \(\alpha \cdot Q_\mathrm{max}^{(Y)}(T') = Q_\mathrm{max}^{(X)}(T')\) を放熱する。だから合成系は高温熱源とは正味で熱をやり取りしない。</p>
+      <p><em>ステップ2(等温サイクルへの帰着)。</em> 合成サイクルは1周して元に戻り(それぞれ準静なので可逆に閉じる)、高温熱源とのやり取りがゼロだから、実質は「低温熱源 \(T\) だけを使う等温サイクル」。ケルビン原理より \(W_\mathrm{cyc}^\mathrm{total} \le 0\)。</p>
+      <p><em>ステップ3(逆向きにも成立)。</em> XとYを入れ替えて同じ議論をすると \(W_\mathrm{cyc}^\mathrm{total} \ge 0\)。両立するのは等号のみ、すなわち \(W_\mathrm{cyc}^\mathrm{total} = 0\)。これは低温側でも熱が \(\alpha\) 倍でぴったり打ち消すことを意味し、</p>
+      \[
+        \frac{Q_\mathrm{max}^{(X)}(T)}{Q_\mathrm{max}^{(Y)}(T)} = \alpha = \frac{Q_\mathrm{max}^{(X)}(T')}{Q_\mathrm{max}^{(Y)}(T')}.
+      \]
+      <p>変形すると</p>
+      \[
+        \frac{Q_\mathrm{max}^{(X)}(T')}{Q_\mathrm{max}^{(X)}(T)} = \frac{Q_\mathrm{max}^{(Y)}(T')}{Q_\mathrm{max}^{(Y)}(T)}.
+      \]
+      <p>比が作業物質によらず一致するから、これは \(T, T'\) だけの関数 \(f(T,T')\)(カルノー関数)。とくに理想気体で計算すると \(f(T,T') = T'/T\) となり、絶対温度の熱力学的定義に繋がる。</p>
+      <h4>つまずきポイント</h4>
+      <p>Yを \(\alpha\) 倍にスケールする理由は「高温側の熱を完全に打ち消して等温サイクルに帰着させる」ため。ここが証明の急所。</p>
+      <p>「順方向・逆方向で2度使う」ことで両向きの不等号が出て等号に潰れる、というのが可逆準静を扱うときの常套手段。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問11 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問11</span><span class="tag type-arg">論証</span><span class="tag lv l3">L3</span> エントロピー原理と断熱到達可能性</div>
+  <div class="q-body">
+    <p>状態量 \(S(T;V,N)\) が \(dS = dQ_\mathrm{max}/T\) で定義される。</p>
+    <p>(a) 可逆カルノーサイクルで \(\oint dQ_\mathrm{max}/T = 0\) が成り立つことを、\(Q_\mathrm{H}/T_\mathrm{H} = Q_\mathrm{L}/T_\mathrm{L}\) から示せ。</p>
+    <p>(b) エントロピー原理:「断熱操作 \((T;X)\to(T';X')\) が可能である必要十分条件は \(S(T;X) \le S(T';X')\)」を、\(dQ = 0\) の場合と可逆・不可逆の区別に触れて説明せよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">記号と概念の補足</span>
+        <p><strong>\(\oint\)</strong>: 「サイクル1周分の積分」の記号。閉じた経路を1周ぐるっと辿る。<br>
+        <strong>状態量の全微分</strong>: \(dS = dQ_\mathrm{max}/T\) が「ある \(S\) の変化量」として書けるのは、\(\oint dQ_\mathrm{max}/T = 0\) が成り立つとき(元に戻ると値も戻る=状態量)。<br>
+        <strong>クラウジウス不等式</strong>: 一般のサイクルでは \(\oint dQ/T \le 0\)、可逆なら \(=0\)、不可逆なら \(\lt 0\)。<br>
+        <strong>孤立系</strong>: 外と熱も物質もエネルギーもやり取りしない系。この場合だけ「\(S\) は増えるだけで減らない」という有名なエントロピー増大則が成り立つ。熱浴に接した系の \(S\) は普通に減る(その代わり熱浴の \(S\) が増える)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p>(a) 可逆カルノーサイクルは高温 \(T_\mathrm{H}\) での等温吸熱 \(Q_\mathrm{H}\)、断熱、低温 \(T_\mathrm{L}\) での等温放熱 \(-Q_\mathrm{L}\)、断熱の4過程からなる。断熱過程では \(dQ_\mathrm{max} = 0\) なので寄与しない。等温過程では \(T\) 一定だから積分は分母に定数として外に出せて、</p>
+      \[
+        \oint \frac{dQ_\mathrm{max}}{T} = \frac{Q_\mathrm{H}}{T_\mathrm{H}} - \frac{Q_\mathrm{L}}{T_\mathrm{L}}.
+      \]
+      <p>カルノー効率の関係 \(Q_\mathrm{L}/Q_\mathrm{H} = T_\mathrm{L}/T_\mathrm{H}\) から \(Q_\mathrm{H}/T_\mathrm{H} = Q_\mathrm{L}/T_\mathrm{L}\)。よって</p>
+      \[
+        \oint \frac{dQ_\mathrm{max}}{T} = 0.
+      \]
+      <p>線積分がサイクル1周で0だから、\(dQ_\mathrm{max}/T\) はある状態量の全微分。これを \(dS\) とおくと \(S\) が状態量として定義できる。</p>
+      <p>(b) 断熱操作では \(dQ = 0\)。可逆(準静)なら \(dS = dQ_\mathrm{max}/T = 0\) で \(S\) は保存、両状態のエントロピーは等しい。不可逆な断熱操作ではクラウジウス不等式 \(dS \gt dQ/T = 0\) より \(S\) は増える。したがって断熱到達可能なら必ず \(S(T';X') \ge S(T;X)\)。</p>
+      <p>逆に \(S(T;X) \le S(T';X')\) なら、両状態を等エントロピー面上に射影する準静断熱経路と、エントロピーを増やす不可逆過程を組み合わせて到達できる。よって条件は必要十分。</p>
+      <h4>つまずきポイント</h4>
+      <p>「可逆で \(\oint dQ/T = 0\)、不可逆で \(\oint dQ/T \lt 0\)」がクラウジウスの不等式。この違いをはっきりさせないと断熱一方向性の説明が曖昧になる。</p>
+      <p>「エントロピー増大則」は <strong>孤立系(断熱系)</strong> でのみ成り立つ。温度環境と接触した系のエントロピーは減ることもある(その分、環境側で増える)。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 問12 ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">問12</span><span class="tag type-arg">論証</span><span class="tag lv l3">L3</span> 取り出せる最大仕事 \(-\Delta F\)</div>
+  <div class="q-body">
+    <p>温度 \(T\) の熱浴に接した系を等温操作 \((T;V,N)\to(T;V',N)\) で変化させる。可逆(等温準静)の場合を考えて、系が外界にする仕事の最大値が</p>
+    \[
+      W_\mathrm{max} = -\Delta F, \qquad F \equiv U - TS
+    \]
+    <p>と書けることを、第一法則と \(dQ_\mathrm{max} = T\,dS\) から示せ。あわせて、不可逆な等温操作では \(W \lt -\Delta F\) となる理由を述べよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <div class="hs-note">
+        <span class="label">式変形のポイント</span>
+        <p>\(dQ_\mathrm{max} = T\,dS\) はエントロピー定義 \(dS = dQ_\mathrm{max}/T\) を書き直したもの。等温(\(T\) 一定)なら積分して \(Q_\mathrm{max} = T\,\Delta S\) になる(定数 \(T\) を積分の外に出せる)。<br>
+        \(\Delta(TS) = T\,\Delta S\) が使えるのも「\(T\) が定数」だからで、非等温では \(S\,\Delta T\) の項が加わって崩れる。<br>
+        「不可逆」とは、逆再生ができない現実の過程のこと。摩擦・非平衡拡散・急激な圧縮などが典型例で、必ずエントロピー生成を伴う。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><em>可逆等温の場合。</em> 第一法則から系が外界にする仕事は \(W = -\Delta U + Q\)。可逆等温では \(Q = Q_\mathrm{max} = T\,\Delta S\)(\(T\) 一定なので \(\int T\,dS = T\,\Delta S\))。両者を合わせて</p>
+      \[
+        W_\mathrm{max} = -\Delta U + T\,\Delta S = -\bigl(\Delta U - T\,\Delta S\bigr) = -\Delta(U - TS) = -\Delta F.
+      \]
+      <p>ここで \(T\) が定数だから \(\Delta(TS) = T\,\Delta S\) と書けることを使った。</p>
+      <p><em>不可逆等温の場合。</em> 最大仕事の原理から任意の等温仕事は準静仕事以下:\(W \le W_\mathrm{max} = -\Delta F\)。等号は準静のみ、不可逆では狭義の \(W \lt -\Delta F\)。物理的には、不可逆過程では吸収した熱の一部が「秩序ある仕事」に化けきらず、系のエントロピー生成に食われるため、取り出せる仕事が減る。</p>
+      <p><em>まとめ。</em> \(-\Delta F\) は等温環境における仕事取り出しの理論上限。実際の装置(電池・燃料電池・化学反応)ではこの上限に達しないので、\(W \lt -\Delta F\) が実用上の現実。</p>
+      <h4>つまずきポイント</h4>
+      <p>\(T\) が定数だから \(\Delta(TS) = T\Delta S\) が使えることを一度明示する。非等温では \(\Delta(TS) = T\Delta S + S\Delta T\) になり、この関係は崩れる。</p>
+      <p>\(-\Delta F\) の「マイナス」を落とさない。系が仕事を <strong>取り出す</strong> 側、\(F\) は減る側なので \(\Delta F \lt 0\) が普通。\(-\Delta F \gt 0\) が取り出す仕事。</p>
+      <p>「自由エネルギー」の「自由」は「\(U\) のうち仕事に自由に変換できる部分」の意味。\(TS\) の分は熱として逃げる。</p>
+    </div>
+  </details>
+</section>
+
+</body>
+</html>

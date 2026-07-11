@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>回路理論A 理解度確認2 — 重点練習問題（出題予測順）</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.6em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.25em;margin-top:2em;color:#333;border-left:5px solid #1565c0;padding-left:.5em;}
+h3{font-size:1.08em;margin-top:0;color:#333;}
+ol,ul{padding-left:1.5em;}li{margin:.35em 0;}
+.story{background:#e3f2fd;border-left:4px solid #1e88e5;padding:.8em 1em;margin:1em 0;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.6em 1em;margin:.8em 0;}
+.nav{display:flex;justify-content:space-between;margin:0 0 1.5em;padding:.5em 0;border-bottom:1px solid #ddd;}
+.nav a{color:#1565c0;text-decoration:none;padding:.3em .6em;border-radius:3px;background:#f5f5f5;}
+.problem{border:1px solid #ddd;border-left:4px solid #1565c0;border-radius:6px;padding:.9em 1.2em;margin:1.5em 0;background:#fff;}
+.tag{display:inline-block;font-size:.82em;color:#e65100;font-weight:bold;margin-left:.4em;}
+.qmeta{font-size:.9em;color:#666;margin:.2em 0 .8em;}
+.circuit{background:#f5f5f5;border:1px dashed #aaa;border-radius:4px;padding:.6em .9em;margin:.6em 0;font-size:.96em;}
+details{margin:1em 0 .3em;border:1px solid #ddd;border-radius:6px;padding:.4em 1em;background:#fafafa;}
+summary{cursor:pointer;font-weight:600;color:#1565c0;padding:.3em 0;}
+details[open]{padding-bottom:1em;}
+.ans-step{margin:.5em 0;}
+.box{background:#e8f5e9;border-left:4px solid #43a047;padding:.4em .8em;margin:.5em 0;}
+table{border-collapse:collapse;margin:.5em 0;font-size:.94em;}
+th,td{border:1px solid #bbb;padding:.3em .7em;}th{background:#f0f0f0;}
+code{background:#f0f0f0;padding:.05em .3em;border-radius:3px;font-size:.92em;}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="演習_06_演習問題_諸定理編.html">← 演習06 諸定理編</a>
+  <a href="演習_00_使い方と1日プラン.html">演習トップ</a>
+</nav>
+
+<h1>重点練習問題 — 出題予測順</h1>
+
+<div class="story">
+<p><strong>試験:</strong> 2026-06-19(金) 理解度確認2 ／ <strong>範囲:</strong> 相互インダクタンス・変成器／回路の方程式・二端子対網／回路の諸定理</p>
+<p>実際の課題・EX 8本の分析で<strong>出題されやすいと判定したパターンを重要度順</strong>に並べた6問。各問の下に解答を折りたたんである。<strong>まず自力で解いてから</strong>解答を開くこと。問1（相互結合の共振）と問2（複数定理）は最頻出なので最優先。</p>
+</div>
+
+<!-- ===== 問1 ===== -->
+<div class="problem">
+<h3>問1 相互インダクタンス結合回路の共振・位相条件 <span class="tag">★★★ 最頻出</span></h3>
+<p class="qmeta">「位相差・共振 → 数学条件（虚部=0／純虚数）への翻訳」が問われる定番。</p>
+<div class="circuit">電圧源 \(E=100\angle 0^\circ\,\mathrm{V}\)（角周波数 \(\omega\)）→ \(R_1=10\,\Omega\) → \(L_1=20\,\mathrm{mH}\) の直列で1次ループ。\(L_1\) は2次の \(L_2=5\,\mathrm{mH}\) と相互インダクタンス \(M=8\,\mathrm{mH}\) で<strong>和動結合</strong>。2次ループは \(L_2\) → \(R_2=4\,\Omega\) → \(C_2=25\,\mu\mathrm{F}\) の直列閉回路。</div>
+<div style="text-align:center;margin:.6em 0;"><svg viewBox="0 0 480 240" width="440" font-size="14" xmlns="http://www.w3.org/2000/svg">
+<circle cx="40" cy="130" r="14" fill="#fff" stroke="#333"/><text x="33" y="135">E</text>
+<line x1="40" y1="116" x2="40" y2="70" stroke="#333"/><line x1="40" y1="70" x2="92" y2="70" stroke="#333"/>
+<rect x="92" y="60" width="48" height="20" fill="#fff" stroke="#333"/><text x="100" y="75">R₁</text>
+<line x1="140" y1="70" x2="200" y2="70" stroke="#333"/>
+<line x1="40" y1="144" x2="40" y2="195" stroke="#333"/><line x1="40" y1="195" x2="200" y2="195" stroke="#333"/>
+<line x1="200" y1="70" x2="200" y2="100" stroke="#333"/>
+<rect x="188" y="100" width="24" height="65" fill="#fff" stroke="#333"/><text x="193" y="138">L₁</text>
+<line x1="200" y1="165" x2="200" y2="195" stroke="#333"/><circle cx="218" cy="98" r="3" fill="#000"/>
+<line x1="232" y1="80" x2="232" y2="185" stroke="#999"/><line x1="248" y1="80" x2="248" y2="185" stroke="#999"/><text x="234" y="60">M</text>
+<line x1="280" y1="70" x2="280" y2="100" stroke="#333"/>
+<rect x="268" y="100" width="24" height="65" fill="#fff" stroke="#333"/><text x="273" y="138">L₂</text>
+<line x1="280" y1="165" x2="280" y2="195" stroke="#333"/><circle cx="262" cy="98" r="3" fill="#000"/>
+<line x1="280" y1="70" x2="320" y2="70" stroke="#333"/>
+<rect x="320" y="60" width="44" height="20" fill="#fff" stroke="#333"/><text x="328" y="75">R₂</text>
+<line x1="364" y1="70" x2="392" y2="70" stroke="#333"/>
+<rect x="392" y="60" width="44" height="20" fill="#fff" stroke="#333"/><text x="400" y="75">C₂</text>
+<line x1="436" y1="70" x2="440" y2="70" stroke="#333"/><line x1="440" y1="70" x2="440" y2="195" stroke="#333"/>
+<line x1="280" y1="195" x2="440" y2="195" stroke="#333"/>
+</svg></div>
+<ol>
+<li>1次電流 \(\boldsymbol I_1\) と2次電流 \(\boldsymbol I_2\) の結合方程式（フェーザ連立）を書け。</li>
+<li>2次ループの共振角周波数 \(\omega_2\)（2次のリアクタンス=0）を求めよ。</li>
+<li>\(\omega=\omega_2\) のとき \(\boldsymbol I_1\) と \(E\) の位相差を求めよ。</li>
+</ol>
+<details><summary>解答・採点のポイント</summary>
+
+<p><strong>【方針】</strong> 相互インダクタンスで結びついた2つのループの問題。流れは3段階。①各ループでキルヒホッフの電圧則(KVL)を立てて連立にする。②「2次ループだけ」を見て、リアクタンス=0となる共振角周波数を出す。③2次の影響を1次に映した<strong>反映インピーダンス</strong>を使い、1次から見た合成インピーダンスの偏角＝電圧と電流の位相差を求める。</p>
+
+<div class="ans-step"><strong>(a) 結合方程式を立てる</strong></div>
+<p>フェーザ表示では時間微分 \(d/dt\) が \(j\omega\) に置き換わる。だから自己インダクタンス \(L\) は \(j\omega L\)、相互インダクタンス \(M\) による誘導電圧は \(j\omega M\times(\text{相手のループの電流})\) となる。ドットが同じ側＝<strong>和動結合</strong>なので、相互項の符号は <strong>プラス</strong>。</p>
+<p>まず1次ループ(電源 \(E\) を含む側)。自分のインピーダンス \(R_1+j\omega L_1\) による電圧降下に、2次電流 \(\boldsymbol I_2\) が \(M\) を通して誘導する電圧 \(j\omega M\boldsymbol I_2\) が加わって、電源電圧 \(E\) とつり合う：</p>
+\[ E=(R_1+j\omega L_1)\boldsymbol I_1 + j\omega M\,\boldsymbol I_2 \]
+<p>次に2次ループ(電源が無いので右辺は \(0\))。自分のインピーダンス \(R_2+j\omega L_2+\dfrac{1}{j\omega C_2}\) に、1次電流 \(\boldsymbol I_1\) が誘導する \(j\omega M\boldsymbol I_1\) が加わる：</p>
+\[ 0=j\omega M\,\boldsymbol I_1+\left(R_2+j\omega L_2+\tfrac{1}{j\omega C_2}\right)\boldsymbol I_2 \]
+<p>(キャパシタの項 \(\dfrac{1}{j\omega C_2}\) は「容量性リアクタンス」。\(\dfrac{1}{j\omega C_2}=-\dfrac{j}{\omega C_2}\) なので、虚部にマイナスで効く)</p>
+
+<div class="ans-step"><strong>(b) 2次ループの共振角周波数 \(\omega_2\)</strong></div>
+<p>「共振」とは、リアクタンス(インピーダンスの虚部)が \(0\) になり、回路が<strong>純抵抗だけに見える</strong>状態のこと。このとき電圧と電流が同相になり、直列回路では電流が最大になる。2次ループのインピーダンスは</p>
+\[ R_2+j\!\left(\omega L_2-\frac{1}{\omega C_2}\right) \]
+<p>なので、虚部 \(=0\) とおく。これが「誘導性 \(\omega L_2\) と容量性 \(\dfrac{1}{\omega C_2}\) がちょうど打ち消し合う」条件：</p>
+\[ \omega L_2-\frac{1}{\omega C_2}=0 \;\Rightarrow\; \omega^2=\frac{1}{L_2C_2} \;\Rightarrow\; \omega_2=\frac{1}{\sqrt{L_2C_2}} \]
+<p>数値を SI 単位で代入(mH は \(10^{-3}\)、μF は \(10^{-6}\))：</p>
+\[ L_2C_2=(5\times10^{-3})(25\times10^{-6})=1.25\times10^{-7},\qquad \sqrt{1.25\times10^{-7}}\approx3.54\times10^{-4} \]
+<div class="box">\(\omega_2=\dfrac{1}{3.54\times10^{-4}}\approx \mathbf{2.83\times10^{3}\ rad/s}\)</div>
+
+<div class="ans-step"><strong>(c) 1次から見た位相差</strong></div>
+<p>2次の式を \(\boldsymbol I_2\) について解くと \(\boldsymbol I_2=-\dfrac{j\omega M}{\,R_2+j\omega L_2+1/(j\omega C_2)\,}\boldsymbol I_1\)。これを1次の式に代入して \(\boldsymbol I_2\) を消すと、1次から見た入力インピーダンス \(\boldsymbol Z_\mathrm{in}=E/\boldsymbol I_1\) は次の形になる：</p>
+\[ \boldsymbol Z_\mathrm{in}=R_1+j\omega L_1+\underbrace{\frac{(\omega M)^2}{R_2+j\omega L_2+\frac{1}{j\omega C_2}}}_{\text{反映インピーダンス}} \]
+<p>第3項が<strong>反映(反射)インピーダンス</strong>＝「2次の負荷が1次側にこう化けて見える」量。\(j\omega M\times(-j\omega M)=-j^2(\omega M)^2=+(\omega M)^2\) と、係数が実数になるのがポイント。</p>
+<p>\(\omega=\omega_2\) では(b)より2次の分母が純抵抗 \(R_2\) になるので、反映分も実数 \((\omega_2 M)^2/R_2\) になる：</p>
+\[ \boldsymbol Z_\mathrm{in}=\underbrace{R_1+\frac{(\omega_2 M)^2}{R_2}}_{\text{実部}}+\underbrace{\,j\omega_2 L_1\,}_{\text{虚部}} \]
+<p>数値：\(\omega_2 M=2828\times8\times10^{-3}\approx22.6\)、\((\omega_2 M)^2\approx511\)、\(\dfrac{511}{R_2}=\dfrac{511}{4}\approx128\)。実部 \(=10+128=138\)。虚部 \(=\omega_2 L_1=2828\times20\times10^{-3}\approx56.6\)。よって \(\boldsymbol Z_\mathrm{in}\approx138+j56.6\)。</p>
+<div class="box">位相差 \(\theta=\angle\boldsymbol Z_\mathrm{in}=\arctan\dfrac{56.6}{138}\approx \mathbf{22.3^\circ}\)。\(\boldsymbol Z_\mathrm{in}\) は虚部が正＝<strong>誘導性</strong>なので、電流 \(\boldsymbol I_1=E/\boldsymbol Z_\mathrm{in}\) は電圧 \(E\) より <strong>22.3° 遅れる</strong>。</div>
+
+<div class="caution"><strong>つまずきポイント:</strong><br>① 2次の共振は「2次ループ自身のリアクタンス=0」で決まり、\(M\) も \(L_1\) も関係しない。<br>② 反映インピーダンスを足し忘れて \(\boldsymbol Z_\mathrm{in}=R_1+j\omega L_1\) としない。2次の存在が1次に効いてくる。<br>③ 1次の \(j\omega_2 L_1\) は反映分とは別に、そのまま虚部に残る。<br><strong>部分点:</strong> (a)の連立2式で4割／(b)の \(\omega_2\) で+3割／(c)で反映インピーダンスの形まで+2割／数値の位相まで出して満点。</div>
+</details>
+</div>
+
+<!-- ===== 問2 ===== -->
+<div class="problem">
+<h3>問2 同一回路の枝電流を複数定理で <span class="tag">★★★</span></h3>
+<p class="qmeta">第16・17講で頻出の「1つの量を複数定理で解いて一致確認」型。</p>
+<div class="circuit">\(E_1=12\,\mathrm{V}\) → \(R_1=2\,\Omega\) → ノードA。Aからグランドへ \(R_3=4\,\Omega\)。Aから \(R_2=3\,\Omega\) でノードB。Bから \(E_2=6\,\mathrm{V}\)（プラスが下＝グランド側）でグランド。求めるのは <strong>\(R_3\) を流れる電流 \(I_3\)</strong>（A→グランド向きを正）。</div>
+<div style="text-align:center;margin:.6em 0;"><svg viewBox="0 0 460 200" width="420" font-size="14" xmlns="http://www.w3.org/2000/svg">
+<circle cx="45" cy="80" r="15" fill="#fff" stroke="#333"/><text x="36" y="85">E₁</text>
+<line x1="45" y1="65" x2="45" y2="40" stroke="#333"/><line x1="45" y1="40" x2="100" y2="40" stroke="#333"/>
+<rect x="100" y="30" width="44" height="20" fill="#fff" stroke="#333"/><text x="108" y="45">R₁</text>
+<line x1="144" y1="40" x2="180" y2="40" stroke="#333"/><circle cx="180" cy="40" r="3.5" fill="#000"/><text x="172" y="32">A</text>
+<line x1="180" y1="40" x2="180" y2="80" stroke="#333"/>
+<rect x="168" y="80" width="24" height="44" fill="#fff" stroke="#333"/><text x="173" y="106">R₃</text>
+<line x1="180" y1="124" x2="180" y2="170" stroke="#333"/>
+<line x1="180" y1="40" x2="250" y2="40" stroke="#333"/>
+<rect x="250" y="30" width="44" height="20" fill="#fff" stroke="#333"/><text x="258" y="45">R₂</text>
+<line x1="294" y1="40" x2="330" y2="40" stroke="#333"/><circle cx="330" cy="40" r="3.5" fill="#000"/><text x="336" y="32">B</text>
+<line x1="330" y1="40" x2="330" y2="65" stroke="#333"/>
+<circle cx="330" cy="80" r="15" fill="#fff" stroke="#333"/><text x="321" y="85">E₂</text><text x="347" y="73">+</text>
+<line x1="330" y1="95" x2="330" y2="170" stroke="#333"/>
+<line x1="45" y1="95" x2="45" y2="170" stroke="#333"/><line x1="45" y1="170" x2="330" y2="170" stroke="#333"/>
+<line x1="172" y1="180" x2="188" y2="180" stroke="#333"/><line x1="176" y1="185" x2="184" y2="185" stroke="#333"/>
+</svg></div>
+<ol>
+<li>鳳-テブナンで（開放電圧 \(V_{oc}\)・内部抵抗 \(R_{th}\) → \(I_3\)）。</li>
+<li>重ね合わせの理で同じ \(I_3\) を求め、一致を示せ。</li>
+</ol>
+<details><summary>解答・採点のポイント</summary>
+
+<p><strong>【方針】</strong> 「ある1本の枝の電流」を求めるときの王道がテブナンの定理。求めたい枝 \(R_3\) を<strong>負荷とみなして外し</strong>、残りの回路を「電源1個 \(V_{oc}\) ＋内部抵抗1個 \(R_{th}\)」に潰す。最後に \(R_3\) を戻せば電流は1本の割り算で出る。重ね合わせは「電源を1個ずつ生かして足す」別ルートで、検算に使う。</p>
+
+<div class="ans-step"><strong>(a) 鳳-テブナンの定理</strong></div>
+<p><u>手順1：開放電圧 \(V_{oc}\) を求める。</u> 求めたい \(R_3\) を取り外す。すると残りは \(E_1\to R_1\to(\text{A})\to R_2\to(\text{B})\to E_2\to\) グランドという<strong>1つの輪</strong>だけになる。この輪を回る電流 \(i\) は、2つの電源の差を全抵抗で割った値：</p>
+\[ i=\frac{E_1-E_2}{R_1+R_2}=\frac{12-6}{2+3}=1.2\,\mathrm{A} \]
+<p>(\(E_2\) はプラスが下＝\(E_1\) とは逆向きに輪を押すので、引き算 \(E_1-E_2\) になる)。外した A 点の電位(＝開放電圧)は、\(E_1\) から \(R_1\) ぶんの電圧降下を引いた値：</p>
+\[ V_{oc}=E_1-R_1\,i=12-2\times1.2=9.6\,\mathrm{V} \]
+<p><u>手順2：内部抵抗 \(R_{th}\) を求める。</u> 電源を殺す。電圧源は<strong>短絡</strong>(電流源なら開放)。すると A 点から見て、\(R_1\)(左、短絡でグランドへ)と \(R_2\)(右、短絡でグランドへ)が<strong>並列</strong>になる：</p>
+\[ R_{th}=R_1\parallel R_2=\frac{R_1R_2}{R_1+R_2}=\frac{2\times3}{2+3}=1.2\,\Omega \]
+<p><u>手順3：負荷 \(R_3\) を戻す。</u> いまや回路は「\(V_{oc}\) と \(R_{th}\) の直列に \(R_3\) をつないだだけ」の単純な直列回路。電流はオームの法則で：</p>
+<div class="box">\(I_3=\dfrac{V_{oc}}{R_{th}+R_3}=\dfrac{9.6}{1.2+4}=\dfrac{9.6}{5.2}\approx \mathbf{1.85\,A}\)</div>
+
+<div class="ans-step"><strong>(b) 重ね合わせの理で検算</strong></div>
+<p>線形回路では「各電源を1個ずつ生かし(他は殺す)、それぞれが作る電流を足す」と全体になる。電圧源を殺す＝短絡。</p>
+<p><u>\(E_1\) のみ(\(E_2\) を短絡)：</u> A から見ると \(R_2\) と \(R_3\) が並列 \(=\dfrac{3\times4}{3+4}=\dfrac{12}{7}\,\Omega\)。これと \(R_1\) が直列。A 点の電位は分圧で \(V_A=E_1\cdot\dfrac{12/7}{2+12/7}=12\cdot\dfrac{12}{26}\approx5.54\,\mathrm V\)。よって \(I_3'=\dfrac{V_A}{R_3}\approx\dfrac{5.54}{4}\approx1.385\,\mathrm A\)。</p>
+<p><u>\(E_2\) のみ(\(E_1\) を短絡)：</u> 同様に分流して \(I_3''\approx0.462\,\mathrm A\)。</p>
+<div class="box">\(I_3=I_3'+I_3''\approx1.385+0.462\approx\mathbf{1.85\,A}\) … (a) と一致 ✓</div>
+
+<div class="caution"><strong>つまずきポイント:</strong><br>① \(E_2\) の極性(プラスが下)。輪を押す向きが \(E_1\) と逆なので \(V_{oc}\) は引き算。極性を逆に取ると符号が狂う。<br>② 内部抵抗は「電源を殺してから」端子側を見た抵抗。電圧源は短絡・電流源は開放(逆にしない)。<br>③ テブナンと重ね合わせで答えが食い違ったら、まず電源の向きを疑う。<br><strong>部分点:</strong> \(V_{oc}\) と \(R_{th}\) が両方出れば6割／\(I_3\) まで7割／別解一致まで書けて満点。</div>
+</details>
+</div>
+
+<!-- ===== 問3 ===== -->
+<div class="problem">
+<h3>問3 ドット規約と和動・差動接続 <span class="tag">★★</span></h3>
+<div class="circuit">\(L_1=30\,\mathrm{mH}\)、\(L_2=20\,\mathrm{mH}\)、結合係数 \(k=0.5\)、\(M=k\sqrt{L_1L_2}\)。直列接続（ドットが同じ側＝和動）。</div>
+<div style="text-align:center;margin:.6em 0;"><svg viewBox="0 0 380 130" width="360" font-size="14" xmlns="http://www.w3.org/2000/svg">
+<circle cx="30" cy="70" r="3.5" fill="#000"/><text x="22" y="64">a</text>
+<line x1="30" y1="70" x2="95" y2="70" stroke="#333"/>
+<rect x="95" y="55" width="55" height="30" fill="#fff" stroke="#333"/><text x="113" y="74">L₁</text>
+<circle cx="103" cy="49" r="3" fill="#000"/>
+<line x1="150" y1="70" x2="210" y2="70" stroke="#333"/>
+<rect x="210" y="55" width="55" height="30" fill="#fff" stroke="#333"/><text x="228" y="74">L₂</text>
+<circle cx="218" cy="49" r="3" fill="#000"/>
+<line x1="265" y1="70" x2="345" y2="70" stroke="#333"/><circle cx="345" cy="70" r="3.5" fill="#000"/><text x="352" y="64">b</text>
+</svg></div>
+<ol>
+<li>\(M\) を求めよ。</li>
+<li>直列接続の和動・差動それぞれの合成インダクタンス。</li>
+<li>2次開放で \(i_1(t)=I_m\sin\omega t\) を流したときの \(v_2(t)\)。</li>
+</ol>
+<details><summary>解答・採点のポイント</summary>
+
+<p><strong>【方針】</strong> (a)は結合係数の定義式に代入するだけ。(b)は「直列2コイルでは相互インダクタンスが<strong>2回</strong>効く」ことを、各コイルの電圧を足して導く。(c)は「2次が開いていても相互誘導で電圧は出る」という、トランスの本質を押さえる問い。</p>
+
+<div class="ans-step"><strong>(a) 相互インダクタンス \(M\)</strong></div>
+<p>結合係数 \(k\) は「2つのコイルがどれだけ磁気的に結びついているか」を \(0\le k\le1\) で表す量(\(k=1\) で完全結合)。定義式は \(M=k\sqrt{L_1L_2}\)＝\(L_1,L_2\) の幾何平均に \(k\) を掛けたもの。代入すると：</p>
+\[ M=0.5\sqrt{30\times20}=0.5\sqrt{600}=0.5\times24.49\approx\mathbf{12.25\,mH} \]
+<p>(\(\sqrt{600}=\sqrt{100\times6}=10\sqrt6=10\times2.449\))</p>
+
+<div class="ans-step"><strong>(b) 和動・差動の合成インダクタンス</strong></div>
+<p>2つのコイルを直列にして同じ電流 \(i\) を流す。各コイルの電圧は「自分の自己誘導＋相手からの相互誘導」の和になる：</p>
+\[ v_1=L_1\frac{di}{dt}+M\frac{di}{dt},\qquad v_2=L_2\frac{di}{dt}+M\frac{di}{dt} \]
+<p>全体の電圧は \(v=v_1+v_2\) なので：</p>
+\[ v=(L_1+L_2+2M)\frac{di}{dt}\;\Rightarrow\; L_{\text{合成}}=L_1+L_2+2M \]
+<p>相互項が <strong>\(2M\)</strong>(2回)現れるのは、コイル1がコイル2へ、コイル2がコイル1へ、と<strong>双方向</strong>に誘導しあうから。ドットが同じ側＝両者の磁束が強め合う＝<strong>和動(\(+2M\))</strong>、ドットが逆側＝磁束が打ち消し合う＝<strong>差動(\(-2M\))</strong>：</p>
+<div class="box">和動 \(L=30+20+2(12.25)=\mathbf{74.5\,mH}\)<br>差動 \(L=30+20-2(12.25)=\mathbf{25.5\,mH}\)</div>
+
+<div class="ans-step"><strong>(c) 2次開放での誘導電圧</strong></div>
+<p>2次を開放すると \(I_2=0\)。しかし1次電流 \(i_1\) が作る磁束は2次コイルにも鎖交しているので、相互誘導で電圧が現れる(2次自身の自己誘導項は \(I_2=0\) なので消える)。よって2次電圧は相互誘導項だけ：</p>
+\[ v_2(t)=M\frac{di_1}{dt}=M\frac{d}{dt}\bigl(I_m\sin\omega t\bigr)=\mathbf{M I_m\omega\cos\omega t} \]
+<p>(\(\sin\omega t\) を時間微分すると \(\omega\cos\omega t\)。振幅は \(M I_m\omega\)、位相は \(i_1\) より \(90^\circ\) 進む)</p>
+
+<div class="caution"><strong>つまずきポイント:</strong><br>① 「2次開放だから \(v_2=0\)」は誤り。開放は<strong>電流</strong>が0なだけで、相互誘導<strong>電圧</strong>はちゃんと出る。これがトランスで電圧を取り出せる原理そのもの。<br>② 和動 \(+2M\)・差動 \(-2M\) の符号は、ドットの位置(磁束を強め合うか打ち消すか)で決まる。<br><strong>部分点:</strong> (a)(b) で各3割／(c)で \(M\,di_1/dt\) の形と微分の実行まで書けて満点。</div>
+</details>
+</div>
+
+<!-- ===== 問4 ===== -->
+<div class="problem">
+<h3>問4 理想変成器のインピーダンス換算＋共振 <span class="tag">★★★</span></h3>
+<div class="circuit">\(E=50\angle 0^\circ\,\mathrm{V}\)（角周波数 \(\omega\)）→ \(R_1=5\,\Omega\) → 理想変成器（巻数比 \(n_1:n_2=1:2\)）→ 2次に \(R_2=20\,\Omega,\ L_2=10\,\mathrm{mH},\ C_2=4\,\mu\mathrm{F}\) の直列。</div>
+<div style="text-align:center;margin:.6em 0;"><svg viewBox="0 0 480 220" width="440" font-size="14" xmlns="http://www.w3.org/2000/svg">
+<circle cx="38" cy="110" r="14" fill="#fff" stroke="#333"/><text x="33" y="115">E</text>
+<line x1="38" y1="96" x2="38" y2="55" stroke="#333"/><line x1="38" y1="55" x2="80" y2="55" stroke="#333"/>
+<rect x="80" y="45" width="44" height="20" fill="#fff" stroke="#333"/><text x="88" y="60">R₁</text>
+<line x1="124" y1="55" x2="185" y2="55" stroke="#333"/>
+<line x1="185" y1="55" x2="185" y2="85" stroke="#333"/>
+<rect x="173" y="85" width="24" height="50" fill="#fff" stroke="#333"/><text x="179" y="114">n₁</text>
+<line x1="185" y1="135" x2="185" y2="165" stroke="#333"/>
+<line x1="38" y1="124" x2="38" y2="165" stroke="#333"/><line x1="38" y1="165" x2="185" y2="165" stroke="#333"/>
+<line x1="205" y1="70" x2="205" y2="150" stroke="#999"/><line x1="221" y1="70" x2="221" y2="150" stroke="#999"/><text x="198" y="48">1:2</text>
+<line x1="241" y1="55" x2="241" y2="85" stroke="#333"/>
+<rect x="229" y="85" width="24" height="50" fill="#fff" stroke="#333"/><text x="235" y="114">n₂</text>
+<line x1="241" y1="135" x2="241" y2="165" stroke="#333"/>
+<line x1="241" y1="55" x2="278" y2="55" stroke="#333"/>
+<rect x="278" y="45" width="40" height="20" fill="#fff" stroke="#333"/><text x="284" y="60">R₂</text>
+<line x1="318" y1="55" x2="346" y2="55" stroke="#333"/>
+<rect x="346" y="45" width="40" height="20" fill="#fff" stroke="#333"/><text x="352" y="60">L₂</text>
+<line x1="386" y1="55" x2="414" y2="55" stroke="#333"/>
+<rect x="414" y="45" width="40" height="20" fill="#fff" stroke="#333"/><text x="420" y="60">C₂</text>
+<line x1="454" y1="55" x2="458" y2="55" stroke="#333"/><line x1="458" y1="55" x2="458" y2="165" stroke="#333"/>
+<line x1="241" y1="165" x2="458" y2="165" stroke="#333"/>
+</svg></div>
+<ol>
+<li>2次を1次に換算した等価インピーダンス \(\boldsymbol Z_1'(\omega)\)。</li>
+<li>共振角周波数 \(\omega_0\)（\(\boldsymbol Z_1'\) が純抵抗になる \(\omega\)）。</li>
+<li>\(\omega=\omega_0\) での1次電流 \(\boldsymbol I_1\) の振幅。</li>
+</ol>
+<details><summary>解答・採点のポイント</summary>
+
+<p><strong>【方針】</strong> 理想変成器があると、2次側の素子を「1次側から見た値」に換算できる(インピーダンスは巻数比の2乗倍)。換算して1つの合成インピーダンスにまとめ、その虚部=0で共振を求める。共振時は純抵抗なので電流はオームの法則で一発。</p>
+
+<div class="ans-step"><strong>(a) 2次を1次へ換算</strong></div>
+<p>巻数比を \(a=n_1/n_2=1/2\) とおく。理想変成器では \(V_1=aV_2\)、\(I_1=I_2/a\)(電圧は \(a\) 倍、電流は \(1/a\) 倍)。よって1次から見たインピーダンスは</p>
+\[ \boldsymbol Z_1=\frac{V_1}{I_1}=\frac{aV_2}{I_2/a}=a^2\frac{V_2}{I_2}=a^2\boldsymbol Z_2 \]
+<p>＝<strong>2次インピーダンスの \(a^2\) 倍</strong>。これに1次側の \(R_1\) を足したものが全体のインピーダンス：</p>
+\[ \boldsymbol Z_1'=R_1+a^2\!\left(R_2+j\omega L_2+\frac{1}{j\omega C_2}\right)=5+\frac14\!\left(20+j\omega L_2+\frac{1}{j\omega C_2}\right) \]
+\[ =\underbrace{5+5}_{=\,10}+\frac14\,j\!\left(\omega L_2-\frac{1}{\omega C_2}\right) \]
+<p>(\(a^2=1/4\)。\(R_2=20\) の換算分が \(20/4=5\) なので、実部は \(5+5=10\,\Omega\))</p>
+
+<div class="ans-step"><strong>(b) 共振角周波数</strong></div>
+<p>共振＝虚部 \(0\)。係数 \(1/4\) が掛かっていても、\(0\) になる条件は中身が \(0\) かどうかなので影響しない：</p>
+\[ \omega L_2-\frac{1}{\omega C_2}=0\;\Rightarrow\;\omega_0=\frac{1}{\sqrt{L_2C_2}}=\frac{1}{\sqrt{(10\times10^{-3})(4\times10^{-6})}} \]
+\[ L_2C_2=4\times10^{-8},\quad\sqrt{4\times10^{-8}}=2\times10^{-4}\;\Rightarrow\;\omega_0=\mathbf{5000\ rad/s} \]
+<p>(変成器を挟んでも \(L_2C_2\) の積は換算で変わらない。だから共振は2次の素子値だけで決まる)</p>
+
+<div class="ans-step"><strong>(c) 共振時の1次電流</strong></div>
+<p>\(\omega=\omega_0\) では虚部が消え \(\boldsymbol Z_1'=10\,\Omega\)(純抵抗)。オームの法則で：</p>
+<div class="box">\(\boldsymbol I_1=\dfrac{E}{\boldsymbol Z_1'}=\dfrac{50}{10}=\mathbf{5\,A}\)</div>
+
+<div class="caution"><strong>つまずきポイント:</strong><br>① \(a=n_1/n_2\) の向き。\(V_1=aV_2,\ I_1=I_2/a\) から \(Z_1=a^2Z_2\)＝2次を1次に「縮めて」見る。<br>② インピーダンス換算では \(R,L\) は \(a^2\) 倍だが、容量 \(C\) は \(1/(j\omega C)\) の形で換算するため「等価容量」としては \(C/a^2\)(逆向き)になる。本問は \(\omega_0\) を出すだけなので積 \(L_2C_2\) 不変が効く。<br><strong>部分点:</strong> \(a^2\) 換算で4割／\(\omega_0\) で+3割／\(I_1\) まで出して満点。</div>
+</details>
+</div>
+
+<!-- ===== 問5 ===== -->
+<div class="problem">
+<h3>問5 最大供給電力（共役整合） <span class="tag">★★★</span></h3>
+<div class="circuit">正弦波電源：開放電圧 \(E=20\angle 0^\circ\,\mathrm{V}\)、内部インピーダンス \(\boldsymbol Z_0=3+j4\,\Omega\)。負荷 \(\boldsymbol Z_L\) を接続。</div>
+<div style="text-align:center;margin:.6em 0;"><svg viewBox="0 0 420 180" width="400" font-size="14" xmlns="http://www.w3.org/2000/svg">
+<rect x="25" y="35" width="200" height="110" fill="none" stroke="#aaa" stroke-dasharray="4 3"/>
+<text x="30" y="30" font-size="12" fill="#888">電源</text>
+<circle cx="70" cy="90" r="15" fill="#fff" stroke="#333"/><text x="63" y="95">E</text>
+<line x1="70" y1="75" x2="70" y2="55" stroke="#333"/><line x1="70" y1="55" x2="120" y2="55" stroke="#333"/>
+<rect x="120" y="45" width="60" height="20" fill="#fff" stroke="#333"/><text x="128" y="60">Z₀</text>
+<line x1="180" y1="55" x2="240" y2="55" stroke="#333"/><circle cx="240" cy="55" r="3.5" fill="#000"/><text x="232" y="48">a</text>
+<line x1="70" y1="105" x2="70" y2="125" stroke="#333"/><line x1="70" y1="125" x2="240" y2="125" stroke="#333"/>
+<circle cx="240" cy="125" r="3.5" fill="#000"/><text x="232" y="142">b</text>
+<line x1="240" y1="55" x2="320" y2="55" stroke="#333"/><line x1="320" y1="55" x2="320" y2="70" stroke="#333"/>
+<rect x="300" y="70" width="40" height="40" fill="#fff" stroke="#333"/><text x="305" y="94">Z_L</text>
+<line x1="320" y1="110" x2="320" y2="125" stroke="#333"/><line x1="240" y1="125" x2="320" y2="125" stroke="#333"/>
+</svg></div>
+<ol>
+<li>共役整合条件と \(\boldsymbol Z_L\) の値。</li>
+<li>最大電力 \(P_{\max}\)（\(P_{\max}=E^2/(4R_0)\) を導出して代入）。</li>
+<li>負荷が純抵抗 \(R\) のみのとき、\(P\) を最大化する \(R\) と そのときの \(P\)。</li>
+</ol>
+<details><summary>解答・採点のポイント</summary>
+
+<p><strong>【方針】</strong> 電源(内部 \(\boldsymbol Z_0\))から負荷 \(\boldsymbol Z_L\) に送る電力を最大にする問題。負荷を自由に選べるなら<strong>共役整合</strong> \(\boldsymbol Z_L=\boldsymbol Z_0^{*}\)。抵抗しか選べないときは別途 \(dP/dR=0\) で最適 \(R\) を出す。</p>
+
+<div class="ans-step"><strong>(a) 共役整合条件</strong></div>
+<p>負荷の<strong>リアクタンスで電源側のリアクタンスを打ち消し</strong>(\(X_L=-X_0\))、かつ<strong>抵抗を一致</strong>させる(\(R_L=R_0\))と、負荷の消費電力が最大になる。この2つをまとめると「負荷＝内部インピーダンスの複素共役」：</p>
+<div class="box">\(\boldsymbol Z_L=\boldsymbol Z_0^{*}=\mathbf{3-j4\,\Omega}\)</div>
+
+<div class="ans-step"><strong>(b) 最大電力 \(P_{\max}\) の導出</strong></div>
+<p>このとき合成インピーダンスは \(\boldsymbol Z_0+\boldsymbol Z_L=(3+j4)+(3-j4)=6\,\Omega\)(虚部が消えて純抵抗 \(2R_0\))。回路を流れる電流の大きさは</p>
+\[ |I|=\frac{|E|}{|\boldsymbol Z_0+\boldsymbol Z_L|}=\frac{|E|}{2R_0} \]
+<p>負荷で消費される電力は \(P=|I|^2R_L\)。\(R_L=R_0\) を代入すると：</p>
+\[ P=\left(\frac{|E|}{2R_0}\right)^2 R_0=\frac{|E|^2}{4R_0^2}\cdot R_0=\frac{|E|^2}{4R_0} \]
+<div class="box">\(P_{\max}=\dfrac{|E|^2}{4R_0}=\dfrac{20^2}{4\times3}=\dfrac{400}{12}\approx \mathbf{33.3\,W}\)</div>
+
+<div class="ans-step"><strong>(c) 負荷が純抵抗 \(R\) のみのとき</strong></div>
+<p>リアクタンスを持てないので、合成は \((R_0+R)+jX_0\)。\(X_0\) を打ち消せない点が(a)との違い。電力は</p>
+\[ P=|I|^2R=\frac{|E|^2\,R}{(R_0+R)^2+X_0^2} \]
+<p>\(R\) で微分して \(0\) とおく(分子・分母の微分)。分子が \(0\) になる条件は：</p>
+\[ (R_0+R)^2+X_0^2-R\cdot2(R_0+R)=0 \]
+<p>展開すると \(R_0^2+2R_0R+R^2+X_0^2-2R_0R-2R^2=0\)、整理して \(R_0^2-R^2+X_0^2=0\)。したがって：</p>
+\[ R=\sqrt{R_0^2+X_0^2}=|\boldsymbol Z_0|=\sqrt{9+16}=\mathbf{5\,\Omega} \]
+<div class="box">\(P=\dfrac{400\times5}{(3+5)^2+16}=\dfrac{2000}{80}=\mathbf{25\,W}\)(共役整合の \(33.3\,\mathrm W\) より小さい＝整合できる方が有利)</div>
+
+<div class="caution"><strong>つまずきポイント:</strong><br>① \(P_{\max}=E^2/(4R_0)\) の \(R_0\) は内部インピーダンスの<strong>実部</strong>であって \(|\boldsymbol Z_0|\) ではない。<br>② (c)の答え \(R=|\boldsymbol Z_0|\) と、共役整合(a)の \(R_L=R_0\) を混同しない。リアクタンスを打ち消せないぶん、(c)は \(R\) を \(|\boldsymbol Z_0|\) まで上げて妥協する形。<br><strong>部分点:</strong> (a)(b)で7割／(c)の \(R=|\boldsymbol Z_0|\) と \(P\) まで出して満点。</div>
+</details>
+</div>
+
+<!-- ===== 問6 ===== -->
+<div class="problem">
+<h3>問6 二端子対網の Z 行列・Y 行列 <span class="tag">★★</span></h3>
+<div class="circuit">T型回路：ポート1の正端子 → \(R_a=2\,\Omega\) → 中央ノードC → \(R_b=3\,\Omega\) → ポート2の正端子。中央Cからグランドへ \(R_c=6\,\Omega\)。両ポートの負端子は共通グランド。</div>
+<div style="text-align:center;margin:.6em 0;">
+<svg viewBox="0 0 360 150" width="360" height="150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<line x1="20" y1="40" x2="120" y2="40" stroke="#333" stroke-width="1.5"/>
+<rect x="120" y="30" width="40" height="20" fill="#fff" stroke="#333"/><text x="140" y="44" text-anchor="middle">Rₐ2Ω</text>
+<line x1="160" y1="40" x2="200" y2="40" stroke="#333" stroke-width="1.5"/>
+<rect x="200" y="30" width="40" height="20" fill="#fff" stroke="#333"/><text x="220" y="44" text-anchor="middle">R_b3Ω</text>
+<line x1="240" y1="40" x2="340" y2="40" stroke="#333" stroke-width="1.5"/>
+<line x1="180" y1="40" x2="180" y2="70" stroke="#333" stroke-width="1.5"/>
+<rect x="160" y="70" width="40" height="20" fill="#fff" stroke="#333"/><text x="180" y="84" text-anchor="middle">R_c6Ω</text>
+<line x1="180" y1="90" x2="180" y2="120" stroke="#333" stroke-width="1.5"/>
+<line x1="20" y1="120" x2="340" y2="120" stroke="#333" stroke-width="1.5"/>
+<circle cx="20" cy="40" r="3"/><circle cx="20" cy="120" r="3"/><circle cx="340" cy="40" r="3"/><circle cx="340" cy="120" r="3"/>
+<text x="10" y="35">1</text><text x="345" y="35">2</text>
+</svg>
+</div>
+<ol>
+<li>開放条件から \(z_{11},z_{12},z_{21},z_{22}\) を導出。</li>
+<li>相反性 \(z_{12}=z_{21}\) を確認。</li>
+<li>\(\boldsymbol Y=\boldsymbol Z^{-1}\) を計算。</li>
+</ol>
+<details><summary>解答・採点のポイント</summary>
+
+<p><strong>【方針】</strong> Zパラメータは「片方のポートを<strong>開放</strong>(電流0)にして電圧を測る」と定義から直接出る。4つの要素を開放条件で求め、相反性(\(z_{12}=z_{21}\))を確認し、最後に \(\boldsymbol Y=\boldsymbol Z^{-1}\) を2×2逆行列で計算する。</p>
+
+<div class="ans-step"><strong>(a) Zパラメータを開放条件で導出</strong></div>
+<p>定義は \(z_{ij}=\dfrac{V_i}{I_j}\Big|_{\text{他ポート開放}}\)。「ポート2開放＝\(I_2=0\)」「ポート1開放＝\(I_1=0\)」を切り替えて測る。T型回路(\(R_a\)→中央C→\(R_b\)、Cから \(R_c\) でグランド)で考える。</p>
+<p><u>\(I_2=0\)(ポート2を開放)：</u> \(R_b\) の先が開いているので \(R_b\) には電流が流れない。\(I_1\) は \(R_a\to R_c\) と流れてグランドへ。</p>
+<ul>
+<li>\(z_{11}=\dfrac{V_1}{I_1}=R_a+R_c=2+6=\mathbf{8\,\Omega}\)(1次から見ると \(R_a\) と \(R_c\) の直列)</li>
+<li>\(z_{21}=\dfrac{V_2}{I_1}\)：ポート2の電位は中央ノードCの電位に等しい(\(R_b\) に電流が無く電圧降下が0だから)。Cの電位は \(R_c\) の電圧降下 \(R_c I_1\)。よって \(z_{21}=R_c=\mathbf{6\,\Omega}\)</li>
+</ul>
+<p><u>\(I_1=0\)(ポート1を開放)：</u> 対称的に \(R_a\) に電流が流れない。</p>
+<ul>
+<li>\(z_{22}=\dfrac{V_2}{I_2}=R_b+R_c=3+6=\mathbf{9\,\Omega}\)</li>
+<li>\(z_{12}=\dfrac{V_1}{I_2}=R_c=\mathbf{6\,\Omega}\)(同じく中央Cの電位 \(R_c I_2\) がそのままポート1に現れる)</li>
+</ul>
+
+<div class="ans-step"><strong>(b) 相反性の確認</strong></div>
+<p>\(z_{12}=z_{21}=6\,\Omega\)。これは受動・線形・相反素子(R, L, C)だけの回路では必ず成り立つ性質(相反定理)。共通枝 \(R_c\) が非対角項 \(z_{12},z_{21}\) を作っている。</p>
+
+<div class="ans-step"><strong>(c) アドミタンス行列 \(\boldsymbol Y=\boldsymbol Z^{-1}\)</strong></div>
+<p>\(\boldsymbol Z=\begin{pmatrix}8&6\\6&9\end{pmatrix}\)。2×2の逆行列は「対角を入れ替え、非対角の符号を反転、行列式で割る」：</p>
+\[ \det\boldsymbol Z=8\times9-6\times6=72-36=36 \]
+\[ \boldsymbol Y=\frac{1}{36}\begin{pmatrix}9&-6\\-6&8\end{pmatrix}=\begin{pmatrix}0.25&-\tfrac16\\[2pt]-\tfrac16&\tfrac29\end{pmatrix}\,\mathrm{S} \]
+<div class="box">\(y_{11}=0.25\,\mathrm S,\quad y_{12}=y_{21}=-\tfrac16\,\mathrm S,\quad y_{22}=\tfrac29\,\mathrm S\)</div>
+
+<div class="caution"><strong>つまずきポイント:</strong><br>① \(z_{ij}=V_i/I_j\) の添字の順(どちらの電流で割るか、どちらを開放するか)を取り違えない。<br>② \(\boldsymbol Y\) の非対角は符号がマイナスになる(Z行列と対称的)。<br>③ \(\boldsymbol Y\) を直接「短絡条件」で求めてもよいが、Zを出してから逆行列の方が速いことが多い。<br><strong>部分点:</strong> Zの4要素で6割／相反確認で+1割／逆行列まで出して満点。</div>
+</details>
+</div>
+
+<h2>試験当日の優先順位</h2>
+<div class="key-point">
+<ul>
+<li><strong>必ず取る:</strong> 問1（相互結合の共振・位相条件）、問2（複数定理での解析）</li>
+<li><strong>公式を確実に:</strong> 問4（変成器換算、\(L_2C_2\) 不変）、問5（共役整合 \(P_{\max}=E^2/4R_0\)）</li>
+<li><strong>落ち着いて処理:</strong> 問3（開放でも相互誘導）、問6（開放→Z、逆行列→Y）</li>
+</ul>
+</div>
+
+<nav class="nav" style="margin:3em 0 0;border-top:1px solid #ddd;border-bottom:none;padding-top:.8em;">
+<a href="演習_06_演習問題_諸定理編.html">← 演習06</a>
+<a href="演習_00_使い方と1日プラン.html">演習トップへ →</a>
+</nav>
+
+</body>
+</html>

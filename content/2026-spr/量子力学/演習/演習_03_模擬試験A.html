@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>量子力学 中間試験 — 模擬試験 A</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.75;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.55em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.2em;margin-top:2em;color:#fff;background:#0d47a1;padding:.4em .7em;border-radius:4px;}
+h3{font-size:1.05em;margin-top:1.5em;color:#0d47a1;border-left:4px solid #0d47a1;padding-left:.5em;}
+ol,ul{padding-left:1.5em;}li{margin:.35em 0;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.story{background:#e3f2fd;border-left:4px solid #1e88e5;padding:.8em 1em;margin:1em 0;}
+.problem-only{background:#fff;border:2px solid #0d47a1;padding:1em 1.3em;margin:1em 0;border-radius:6px;}
+.problem-only .qnum{font-weight:bold;color:#0d47a1;font-size:1.05em;}
+.problem-only .pts{float:right;background:#0d47a1;color:#fff;padding:.05em .55em;border-radius:3px;font-size:.85em;}
+.answer-block{background:#fafafa;border-left:4px solid #555;padding:.9em 1.2em;margin:1em 0;}
+.criteria{background:#f3e5f5;border-left:4px solid #8e24aa;padding:.7em 1em;margin:.8em 0;font-size:.95em;}
+.criteria strong{color:#4a148c;}
+.criteria ul{margin:.3em 0;}
+.linkback{background:#e0f7fa;border-left:4px solid #00838f;padding:.5em .9em;margin:.7em 0;font-size:.93em;}
+.linkback a{color:#006064;font-weight:600;}
+.nav{display:flex;justify-content:space-between;margin:0 0 1.5em;padding:.5em 0;border-bottom:1px solid #ddd;}
+.nav a{color:#1565c0;text-decoration:none;padding:.3em .6em;border-radius:3px;background:#f5f5f5;}
+.pagebreak{page-break-before:always;border-top:3px double #888;margin:3em 0 1em;padding-top:1em;}
+.step{margin:.5em 0;}
+.step .label{display:inline-block;background:#0d47a1;color:#fff;padding:.05em .5em;border-radius:3px;font-size:.85em;margin-right:.4em;}
+.timer{background:#0d47a1;color:#fff;padding:.6em 1em;border-radius:4px;font-weight:600;text-align:center;margin:1em 0;}
+@media print{h2{color:#000;background:#eee;}.problem-only,.answer-block{page-break-inside:avoid;}.pagebreak{page-break-before:always;}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+<a href="演習_02_コア演習.html">← コア演習17問</a>
+<a href="演習_04_模擬試験B.html">次: 模擬試験B →</a>
+</nav>
+
+<h1>模擬試験 A (典型構成)</h1>
+
+<div class="timer">制限時間 90分 / 配点 100点満点 (問1: 20 + 問2: 25 + 問3: 25 + 問4: 15 + 問5: 15)</div>
+
+<div class="story">
+<p><strong>使い方:</strong> 「問題のみ」のページ (Section 1) を印刷して時間を測って解く。終わったら「解答と採点基準」(Section 2) で自己採点。失点したテーマには末尾の「再演習リンク」から戻って復習する。</p>
+</div>
+
+<!-- ===================================================================== -->
+<!-- Section 1: Problem only                                                -->
+<!-- ===================================================================== -->
+
+<h2>Section 1: 問題 (印刷推奨)</h2>
+
+<div class="problem-only">
+<span class="qnum">問1.</span> <span class="pts">20点</span>
+<p>波動関数 \(\psi(x,t)\) に対する Born の解釈を述べ、その解釈が \(\psi(x,t)\) に課す制約を3つ挙げて、それぞれが必要となる理由を簡潔に説明せよ。</p>
+</div>
+
+<div class="problem-only">
+<span class="qnum">問2.</span> <span class="pts">25点</span>
+<p>1次元の Schrödinger 方程式</p>
+\[ i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} + V(x,t)\psi \]
+<p>に従う波動関数 \(\psi(x,t)\) について、以下に答えよ。</p>
+<ol>
+<li>\(P(x,t) = |\psi|^2\) の時間微分を計算し、確率の連続の式 \(\partial_t P + \partial_x j = 0\) を導け。また確率流 \(j\) の表式を示せ。導出にポテンシャル \(V\) が実数であることをどこで使ったかを明記すること。</li>
+<li>全空間で積分することにより、\(\dfrac{d}{dt}\int_{-\infty}^{\infty}|\psi|^2 dx = 0\) を示せ。境界項がゼロになる根拠を明記すること。</li>
+</ol>
+</div>
+
+<div class="problem-only">
+<span class="qnum">問3.</span> <span class="pts">25点</span>
+<p>無限障壁井戸ポテンシャル</p>
+\[ V(x) = \begin{cases} 0 & (0 < x < a) \\ \infty & (\text{それ以外}) \end{cases} \]
+<p>の中に閉じ込められた質量 \(m\) の粒子について、以下に答えよ。</p>
+<ol>
+<li>時間に依存しない Schrödinger 方程式 \(\hat H\psi = E\psi\) を書き、境界条件を明示せよ。</li>
+<li>固有エネルギー \(E_n\) と規格化された固有関数 \(u_n(x)\) を導出せよ。規格化定数の計算過程も示すこと。</li>
+<li>基底状態 (\(n=1\)) のエネルギーが \(E_1 > 0\) (ゼロ点エネルギー) であることが、不確定性原理から必然であることを説明せよ。</li>
+</ol>
+</div>
+
+<div class="problem-only">
+<span class="qnum">問4.</span> <span class="pts">15点</span>
+<p>Schrödinger 方程式に従い規格化されている波動関数 \(\psi(x,t)\) に対し、座標期待値 \(\langle x\rangle = \int\psi^* x\psi\, dx\) が運動量期待値 \(\langle\hat p\rangle\) と</p>
+\[ \frac{d\langle x\rangle}{dt} = \frac{\langle\hat p\rangle}{m} \quad \left(\hat p = \frac{\hbar}{i}\partial_x\right) \]
+<p>を満たすことを示せ。途中で行う部分積分の境界項がゼロになる理由を明記すること。</p>
+</div>
+
+<div class="problem-only">
+<span class="qnum">問5.</span> <span class="pts">15点</span>
+<p>交換子 \([\hat A,\hat B] = \hat A\hat B - \hat B\hat A\) について、テスト関数 \(\psi(x)\) を用いて以下を示せ。</p>
+<ol>
+<li>\([x, \hat p] = i\hbar\) (\(\hat p = (\hbar/i)\partial_x\))</li>
+<li>\([x, \hat p^2] = 2i\hbar\,\hat p\)</li>
+</ol>
+</div>
+
+<!-- ===================================================================== -->
+<!-- Section 2: Answers and grading                                          -->
+<!-- ===================================================================== -->
+
+<div class="pagebreak"></div>
+
+<h2>Section 2: 解答と採点基準</h2>
+
+<div class="caution">
+<strong>採点ルール:</strong> 最終結果が合っていても導出過程が抜けていれば部分点。逆に最終形が違っても考え方が合っていれば部分点。各問の採点基準を見て、どこで何点取れたかを確認する。
+</div>
+
+<!-- ============== 問1 解答 ============== -->
+<h3>問1 解答 (20点)</h3>
+
+<div class="answer-block">
+<p><strong>Born の解釈:</strong> 波動関数の絶対値の二乗 \(|\psi(x,t)|^2 = \psi^*\psi\) を、時刻 \(t\) において位置 \(x\) のまわりの微小区間 \([x, x+dx]\) に粒子を見出す確率密度と解釈する。区間 \([a,b]\) で粒子が観測される確率は</p>
+\[ \mathrm{Prob}(a\le x\le b) = \int_a^b |\psi(x,t)|^2\, dx. \]
+<p><strong>3つの制約:</strong></p>
+<ol>
+<li><strong>規格化可能性:</strong> 粒子は全空間で必ず存在するので \(\int_{-\infty}^{\infty}|\psi|^2 dx = 1\)。これを満たすには \(\psi\) は二乗可積分でなければならない。</li>
+<li><strong>遠方での消失:</strong> 規格化可能なら必然的に \(\lim_{|x|\to\infty}\psi(x,t)=0\)。平面波 \(e^{ipx/\hbar}\) は満たさないので単独では物理状態ではない。</li>
+<li><strong>連続性:</strong> 確率密度 \(|\psi|^2\) と確率流 \(j\) が一意に定まるよう、\(\psi\) と \(\partial_x\psi\) はともに連続。</li>
+</ol>
+<p>これらは Schrödinger 方程式ではなく確率解釈 (可積分性) が課す制約である。</p>
+</div>
+
+<div class="criteria">
+<strong>採点基準 (20点):</strong>
+<ul>
+<li>$|\psi|^2 = $ 確率密度 と書いた: 4点</li>
+<li>規格化条件 \(\int|\psi|^2=1\): 4点</li>
+<li>遠方消失 \(\psi(\pm\infty)=0\): 4点</li>
+<li>連続性 ($\psi$ と $\psi'$ 両方): 4点 (片方だけは2点)</li>
+<li>「SEではなく確率解釈が課す」一言: 2点</li>
+<li>区間確率の式 \(\int_a^b|\psi|^2 dx\): 2点</li>
+</ul>
+</div>
+
+<div class="linkback">外したテーマ → <a href="演習_01_白紙再現ドリル.html#">ドリル1: Born解釈</a> で再演習</div>
+
+<!-- ============== 問2 解答 ============== -->
+<h3>問2 解答 (25点)</h3>
+
+<div class="answer-block">
+<p><strong>(1) 連続の式の導出:</strong></p>
+
+<div class="step"><span class="label">Step 1</span> \(P=\psi^*\psi\) を時間微分:
+\[ \partial_t P = (\partial_t\psi^*)\psi + \psi^*(\partial_t\psi). \]
+</div>
+
+<div class="step"><span class="label">Step 2</span> SE と複素共役:
+\[ \partial_t\psi = \frac{i\hbar}{2m}\partial_x^2\psi - \frac{i}{\hbar}V\psi, \quad \partial_t\psi^* = -\frac{i\hbar}{2m}\partial_x^2\psi^* + \frac{i}{\hbar}V^*\psi^*. \]
+</div>
+
+<div class="step"><span class="label">Step 3</span> 代入して整理:
+\[ \partial_t P = \frac{i\hbar}{2m}(\psi^*\partial_x^2\psi - \partial_x^2\psi^*\psi) + \frac{i}{\hbar}(V^* - V)|\psi|^2. \]
+<strong>ここで \(V^*=V\) を用いて第2項を消す。</strong>
+</div>
+
+<div class="step"><span class="label">Step 4</span> 恒等式 \(\partial_x(\psi^*\partial_x\psi - \partial_x\psi^*\psi) = \psi^*\partial_x^2\psi - \partial_x^2\psi^*\psi\) (交差項相殺):
+\[ \partial_t P = -\partial_x\!\left[\frac{\hbar}{2mi}(\psi^*\partial_x\psi - \partial_x\psi^*\psi)\right]. \]
+</div>
+
+<div class="step"><span class="label">Step 5</span> 確率流を
+\[ \boxed{\,j = \frac{\hbar}{2mi}(\psi^*\partial_x\psi - \partial_x\psi^*\psi)\,} \]
+と定義すると
+\[ \boxed{\,\partial_t P + \partial_x j = 0.\,} \]
+</div>
+
+<p><strong>(2) 全空間積分:</strong></p>
+\[ \frac{d}{dt}\int_{-\infty}^{\infty}|\psi|^2 dx = -\int_{-\infty}^{\infty}\partial_x j\, dx = -[j]_{-\infty}^{\infty}. \]
+規格化可能な \(\psi\) は \(\psi(\pm\infty)=0\) を満たすので \(j(\pm\infty)=0\)。よって
+\[ \frac{d}{dt}\int|\psi|^2 dx = 0. \]
+</div>
+
+<div class="criteria">
+<strong>採点基準 (25点):</strong>
+<ul>
+<li>$P=\psi^*\psi$ の時間微分を正しく書いた: 3点</li>
+<li>SEと共役SEの両方を書いた: 3点</li>
+<li>$V^*=V$ を明示してV項消去: 4点</li>
+<li>交差項相殺の恒等式: 3点</li>
+<li>$j$ の式を正しく書いた (符号・係数): 4点</li>
+<li>連続の式を正しく書いた: 3点</li>
+<li>全空間積分の手順: 3点</li>
+<li>境界項=0の根拠 ($\psi(\pm\infty)=0$): 2点</li>
+</ul>
+</div>
+
+<div class="linkback">外したテーマ → <a href="演習_01_白紙再現ドリル.html">ドリル2: 連続の式と $j$</a> で再演習</div>
+
+<!-- ============== 問3 解答 ============== -->
+<h3>問3 解答 (25点)</h3>
+
+<div class="answer-block">
+<p><strong>(1) 時間に依存しないSEと境界条件:</strong></p>
+\[ -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} = E\psi \quad (0<x<a). \]
+<p>壁の外で \(V=\infty\) なので \(\psi=0\)、連続性から境界条件</p>
+\[ \psi(0) = 0, \quad \psi(a) = 0. \]
+
+<p><strong>(2) 固有エネルギーと固有関数:</strong></p>
+\(k = \sqrt{2mE}/\hbar\) として \(\psi'' = -k^2\psi\)。一般解
+\[ \psi = A\sin kx + B\cos kx. \]
+\(\psi(0)=B=0\)、\(\psi(a)=A\sin ka=0\)。自明解 \(A=0\) を除き \(\sin ka=0\Rightarrow k_n=n\pi/a\;(n=1,2,\dots)\)。
+\[ \boxed{\,E_n = \frac{\hbar^2 n^2\pi^2}{2ma^2}.\,} \]
+規格化:
+\[ \int_0^a|A|^2\sin^2(n\pi x/a)dx = |A|^2\cdot a/2 = 1 \Rightarrow A = \sqrt{2/a}. \]
+\[ \boxed{\,u_n(x) = \sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a}.\,} \]
+
+<p><strong>(3) ゼロ点エネルギーの不確定性原理からの説明:</strong></p>
+仮に \(E_1=0\) なら \(\langle\hat p^2\rangle = 2m E_1 = 0\)、よって \(\Delta p = 0\)。一方、粒子は \([0,a]\) に閉じ込められているので \(\Delta x \le a/2\) 程度に有限。これは \(\Delta x\Delta p = 0\) を意味し、不確定性原理 \(\Delta x\Delta p \ge \hbar/2\) に反する。したがって \(E_1 > 0\) が必然。
+</div>
+
+<div class="criteria">
+<strong>採点基準 (25点):</strong>
+<ul>
+<li>(1) SE と境界条件 ($\psi(0)=\psi(a)=0$): 4点</li>
+<li>(2) 一般解 $A\sin+B\cos$: 3点</li>
+<li>(2) $B=0$ の論証: 3点</li>
+<li>(2) $\sin ka=0\Rightarrow k_n=n\pi/a$ ($n=1,2,\dots$): 4点</li>
+<li>(2) $E_n$ の式: 3点</li>
+<li>(2) 規格化計算 ($\int\sin^2=a/2$): 3点</li>
+<li>(2) $u_n=\sqrt{2/a}\sin$ の最終形: 2点</li>
+<li>(3) 不確定性原理からの3段論法 ($\Delta p=0$→$\Delta x$有限→矛盾): 3点</li>
+</ul>
+</div>
+
+<div class="linkback">外したテーマ → <a href="演習_01_白紙再現ドリル.html">ドリル4: 標準無限井戸</a> + <a href="演習_02_コア演習.html">Q9: ゼロ点エネルギー</a></div>
+
+<!-- ============== 問4 解答 ============== -->
+<h3>問4 解答 (15点)</h3>
+
+<div class="answer-block">
+<p>\(\langle x\rangle = \int\psi^* x\psi\, dx\) を時間微分:</p>
+\[ \frac{d\langle x\rangle}{dt} = \int[(\partial_t\psi^*)x\psi + \psi^* x(\partial_t\psi)]dx. \]
+<p>SE と共役 SE を代入。\(V\) は実数なので \(V\) と \(x\) の積の差から \(V\) 項は相殺し、残るのは</p>
+\[ \frac{d\langle x\rangle}{dt} = \frac{i\hbar}{2m}\int(\psi^* x\partial_x^2\psi - \partial_x^2\psi^* x\psi)dx. \]
+<p>各項を1回部分積分。\(\psi(\pm\infty)=0\) より境界項ゼロ:</p>
+\[ \int\psi^* x\partial_x^2\psi\,dx = -\int\partial_x(\psi^* x)\partial_x\psi\,dx = -\int(\partial_x\psi^*\cdot x+\psi^*)\partial_x\psi\,dx, \]
+\[ \int\partial_x^2\psi^* x\psi\,dx = -\int\partial_x\psi^*\partial_x(x\psi)\,dx = -\int\partial_x\psi^*(\psi+x\partial_x\psi)\,dx. \]
+差を取ると \(-\int x\partial_x\psi^*\partial_x\psi\,dx\) が相殺:
+\[ \frac{d\langle x\rangle}{dt} = \frac{i\hbar}{2m}\int[-\psi^*\partial_x\psi + \partial_x\psi^*\,\psi]dx. \]
+\(\int\partial_x\psi^*\psi\,dx = -\int\psi^*\partial_x\psi\,dx\) (もう1回部分積分、境界項ゼロ) を使うと
+\[ \frac{d\langle x\rangle}{dt} = -\frac{i\hbar}{m}\int\psi^*\partial_x\psi\,dx = \frac{1}{m}\int\psi^*\!\left(\frac{\hbar}{i}\partial_x\right)\!\psi\,dx = \boxed{\,\frac{\langle\hat p\rangle}{m}.\,} \]
+<p><strong>境界項=0 の根拠:</strong> 規格化可能性から \(\psi(\pm\infty)=0\)、よって部分積分で生じる \([\psi^*\cdot(\cdots)]_{-\infty}^{\infty}\) はすべてゼロ。</p>
+</div>
+
+<div class="criteria">
+<strong>採点基準 (15点):</strong>
+<ul>
+<li>$\langle x\rangle$ を時間微分: 2点</li>
+<li>SEと共役SEを正しく代入: 3点</li>
+<li>$V$項相殺の指摘: 2点</li>
+<li>部分積分2回 (各段階で境界項=0を明記): 4点</li>
+<li>$\hat p=(\hbar/i)\partial_x$ への置き換え: 2点</li>
+<li>最終形 $\langle\hat p\rangle/m$: 2点</li>
+</ul>
+</div>
+
+<div class="linkback">外したテーマ → <a href="演習_01_白紙再現ドリル.html">ドリル3: Ehrenfest型</a> で再演習</div>
+
+<!-- ============== 問5 解答 ============== -->
+<h3>問5 解答 (15点)</h3>
+
+<div class="answer-block">
+<p><strong>(1) \([x,\hat p]=i\hbar\):</strong></p>
+\[ \hat p(x\psi) = \frac{\hbar}{i}\partial_x(x\psi) = \frac{\hbar}{i}(\psi+x\partial_x\psi) = \frac{\hbar}{i}\psi + x\hat p\psi. \]
+\[ [x,\hat p]\psi = x\hat p\psi - \hat p(x\psi) = -\frac{\hbar}{i}\psi = i\hbar\psi. \]
+よって \([x,\hat p] = i\hbar\)。
+<p><strong>(2) \([x,\hat p^2]=2i\hbar\hat p\):</strong></p>
+積の交換公式 \([\hat A,\hat B\hat C] = [\hat A,\hat B]\hat C + \hat B[\hat A,\hat C]\) を使って
+\[ [x,\hat p^2] = [x,\hat p]\hat p + \hat p[x,\hat p] = i\hbar\hat p + \hat p\cdot i\hbar = 2i\hbar\hat p. \]
+直接でも示せる: \(\hat p^2(x\psi) = -\hbar^2\partial_x^2(x\psi) = -\hbar^2(2\partial_x\psi + x\partial_x^2\psi)\)、\(x\hat p^2\psi = -\hbar^2 x\partial_x^2\psi\)、差を取って
+\[ [x,\hat p^2]\psi = x\hat p^2\psi - \hat p^2(x\psi) = 2\hbar^2\partial_x\psi = 2\hbar^2\cdot\frac{i}{\hbar}\!\left(\frac{\hbar}{i}\partial_x\right)\!\psi = 2i\hbar\hat p\psi. \]
+</div>
+
+<div class="criteria">
+<strong>採点基準 (15点):</strong>
+<ul>
+<li>(1) テスト関数に作用させる発想: 2点</li>
+<li>(1) $\hat p(x\psi)$ の積の微分: 3点</li>
+<li>(1) $[x,\hat p]=i\hbar$ の最終形: 2点</li>
+<li>(2) 積の交換公式 (or 直接計算): 4点</li>
+<li>(2) $[x,\hat p^2]=2i\hbar\hat p$ の最終形: 2点</li>
+<li>(2) 係数 $2$ の根拠を明示: 2点</li>
+</ul>
+</div>
+
+<div class="linkback">外したテーマ → <a href="演習_02_コア演習.html">Q12: 交換子</a> で再演習</div>
+
+<h3>合計と振り返り</h3>
+<div class="key-point">
+<ul>
+<li>80点以上: 本番でも合格圏。残り時間は誤りやすい計算 (Q8, Q14) と論述の語彙固めに使う。</li>
+<li>60〜79点: 失点したテーマをドリルで2周。特に問2 (連続の式) と問3 (無限井戸) は配点が大きいので最優先。</li>
+<li>60点未満: 模試Bに進む前にドリル5本を白紙再現で全部書き直す。</li>
+</ul>
+</div>
+
+<nav class="nav" style="margin:3em 0 0;border-top:1px solid #ddd;border-bottom:none;padding-top:.8em;">
+<a href="演習_02_コア演習.html">← コア演習17問</a>
+<a href="演習_04_模擬試験B.html">次: 模擬試験B →</a>
+</nav>
+
+</body>
+</html>
