@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物有機化学 第11回: 核酸III</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 880px;
+  margin: 2em auto;
+  padding: 0 1.2em 4em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 0.3em;
+}
+h1 .sub { display:block; font-size:0.6em; color:#666; font-weight:normal; margin-top:0.4em; }
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #0d47a1;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.08em; margin-top: 1.6em; color:#333; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point { background:#fff8e1; border-left:4px solid #f9a825; padding:0.8em 1em; margin:1.1em 0; }
+.example   { background:#e8f5e9; border-left:4px solid #43a047; padding:0.8em 1em; margin:1.1em 0; }
+.caution   { background:#ffebee; border-left:4px solid #e53935; padding:0.8em 1em; margin:1.1em 0; }
+.roadmap-section { background:#f5f7fa; border:1px solid #d5dde5; padding:1em 1.5em; margin:1.4em 0 2.4em; border-radius:6px; }
+.roadmap { padding-left:1.2em; }
+.roadmap li { margin:0.7em 0; }
+.roadmap .why { font-size:0.88em; color:#667; display:inline-block; margin-top:0.15em; }
+.badge { font-size:0.78em; font-weight:bold; color:#fff; background:#1565c0; border-radius:4px; padding:0.05em 0.45em; margin-left:0.3em; }
+.badge.b3 { background:#c62828; }
+.badge.b2 { background:#ef6c00; }
+.bridge { font-size:0.95em; color:#555; margin-top:1.4em; padding-top:0.5em; border-top:1px dashed #ccc; }
+figure { margin:1.3em 0; text-align:center; }
+figure img { max-width:100%; border:1px solid #cfd8dc; border-radius:6px; box-shadow:0 1px 8px rgba(0,0,0,0.13); }
+figcaption { font-size:0.82em; color:#789; margin-top:0.45em; }
+table { border-collapse:collapse; margin:1.2em 0; width:100%; }
+th, td { border:1px solid #b0bec5; padding:0.5em 0.8em; text-align:left; vertical-align:top; }
+th { background:#eceff1; }
+.tag { color:#c2185b; font-weight:bold; }
+.rs { font-style:italic; }
+</style>
+</head>
+<body>
+
+<h1>生物有機化学 第11回: 核酸III
+<span class="sub">教科書 第12章 / RNA→蛋白質への翻訳と翻訳後修飾。スライド画像は講義資料から抜粋(下部に元スライド番号)</span></h1>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;color:#0d47a1;">学習ロードマップ</h2>
+  <p>この回は「セントラルドグマの<strong>翻訳</strong>から先」+「<strong>翻訳後修飾</strong>」で構成される。前半は<em>コドン→tRNA→リボソーム</em>という道具立て、後半はできた蛋白質を<em>後から化学修飾</em>してさらに機能を制御する話。前提が薄い後半のトピック(エピゲノム)ほど言葉が耳慣れないので、最初に道具を固めてから後半に入る。</p>
+  <ol class="roadmap">
+    <li><strong>セントラルドグマの復習と翻訳の位置づけ</strong><span class="badge b2">★★</span> — DNA→mRNA→蛋白質のどこを今日やるか。<br>
+      <span class="why">なぜ最初: 今日の話が全体像のどこに刺さるかを地図で押さえる</span></li>
+    <li><strong>遺伝暗号(コドン)と暗号表の読み方</strong><span class="badge b3">★★★</span> — 3塩基=1アミノ酸、開始/終止コドン。<br>
+      <span class="why">なぜここ: 翻訳の入力(mRNAの文字列)を出力(アミノ酸列)にどう変換するかの規則そのもの。定義・計算問題の宝庫</span></li>
+    <li><strong>tRNAの構造と役割(アンチコドン + アミノ酸運搬)</strong><span class="badge b3">★★★</span> — mRNAとアミノ酸を橋渡しする"変換器"。<br>
+      <span class="why">なぜここ: コドンは"符号表"、tRNAは"実際に符号を読む物質"。表と実物のペア</span></li>
+    <li><strong>リボソーム/rRNAでのペプチド結合形成</strong><span class="badge b3">★★★</span> — 2つのtRNAを並べてアミド結合を作り、mRNAを1コドンずらす反応装置。<br>
+      <span class="why">なぜここ: tRNAが揃ったら次は"組み立て工場"。翻訳の主反応(=アミド結合形成)まで一気通貫</span></li>
+    <li><strong>mRNAワクチンの原理</strong><span class="badge b2">★★</span> — 翻訳の仕組みを応用した実用例。<br>
+      <span class="why">なぜここ: 翻訳をひと通り理解した直後が、mRNAワクチンの"何が新しいか"を腹落ちさせる好機。時事的トピックで出題されやすい</span></li>
+    <li><strong>翻訳後修飾①:リン酸化・グリコシル化</strong><span class="badge b3">★★★</span> — Ser/Thr/Tyr の-OHとAsnの-NH₂に付加する共有結合修飾。<br>
+      <span class="why">なぜここ: 翻訳後修飾の最頻出。標的アミノ酸と付加基の対応がそのまま試験ネタになる</span></li>
+    <li><strong>翻訳後修飾②:メチル化・アセチル化(特にLys)</strong><span class="badge b3">★★★</span> — 電荷が変わる/変わらないの違いと、ヒストン修飾による転写制御。<br>
+      <span class="why">なぜここ: リン酸化と対比すると理解が深まる。エピゲノムの中心原理でもある</span></li>
+    <li><strong>ゲノムとエピゲノム</strong><span class="badge b2">★★</span> — 塩基配列(不変)と化学修飾(可変)の2階建て。<br>
+      <span class="why">なぜ最後: すべての修飾を"生体機能への効き方"の観点で束ねる総まとめ</span></li>
+  </ol>
+  <h3>この回の出題予測</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当トピック</th></tr>
+    <tr><td>与えられたmRNA配列を翻訳してアミノ酸列を書け</td><td>要点2(暗号表を使う)</td></tr>
+    <tr><td>開始コドン・終止コドンを答えよ</td><td>要点2</td></tr>
+    <tr><td>tRNAのアンチコドンからコドン(または逆)を求めよ</td><td>要点3</td></tr>
+    <tr><td>tRNA・rRNA・mRNAの役割の違いを述べよ</td><td>要点3・4</td></tr>
+    <tr><td>リボソームで起きる化学反応(結合の種類)を答えよ</td><td>要点4(=アミド結合形成)</td></tr>
+    <tr><td>Ser/Thr/Tyr/Asn/Lys の側鎖と受ける修飾の対応を答えよ</td><td>要点6・7</td></tr>
+    <tr><td>アセチル化とメチル化の違い(電荷変化の有無)</td><td>要点7</td></tr>
+    <tr><td>ヒストンのアセチル化が転写を上げる理由を説明せよ</td><td>要点7(電荷相互作用)</td></tr>
+    <tr><td>ゲノムとエピゲノムの違いを述べよ</td><td>要点8</td></tr>
+    <tr><td>mRNAワクチンが従来型ワクチンと違う点</td><td>要点5</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+<h2>1. セントラルドグマの復習と翻訳の位置づけ</h2>
+
+<div class="key-point">
+<strong>核心:</strong> 遺伝情報は <strong>DNA → mRNA(転写) → 蛋白質(翻訳)</strong> の一方向に流れる。第11回の主題はこのうち<strong>翻訳の段階</strong>と、翻訳が終わった後の<strong>翻訳後修飾</strong>。DNA自体の複製・修復や転写(前回まで)は今日の主役ではない。
+</div>
+
+<figure>
+  <img src="slides/lec11/p-02.png" alt="セントラルドグマと遺伝情報">
+  <figcaption>▶ 第11回スライド p2:セントラルドグマ(復習)。今日は「翻訳」ステップ(mRNA→タンパク質)と、その後の翻訳後修飾を扱う。tRNA・rRNAは翻訳の"道具"</figcaption>
+</figure>
+
+<div class="example">
+<strong>アナロジー(情報系):</strong> DNAは<span class="tag">ROM(書き換わらない設計図)</span>、mRNAは<span class="tag">RAMに読み出された作業用コピー</span>、蛋白質は<span class="tag">実装された回路そのもの</span>。第11回はこの「RAMから回路を組み立てる工程(=翻訳)」を化学の目で見る回。
+</div>
+
+<p class="bridge">→ まず翻訳の"入力"であるmRNAの文字が、どう"出力"のアミノ酸に化けるのか(=暗号のルール)から入る。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+<h2>2. 遺伝暗号(コドン)と暗号表の読み方</h2>
+
+<div class="key-point">
+<strong>コドン:</strong> mRNAを<strong>5'端から3塩基ずつ</strong>区切った1単位。<br>
+・塩基は4種類(A・U・G・C)なので、3塩基の組合せは <strong>4³ = 64通り</strong>。<br>
+・一方でアミノ酸は20種類。→ <strong>1つのアミノ酸に複数のコドンが対応する</strong>(遺伝暗号の<span class="tag">縮重</span>=redundancy)。
+</div>
+
+<figure>
+  <img src="slides/lec11/p-04.png" alt="コドンの導入">
+  <figcaption>▶ p4:mRNAを5'側から3塩基ずつ切ると1つのコドン。4³=64通りある。1コドン=1アミノ酸に対応</figcaption>
+</figure>
+
+<h3>暗号表(コドン表)の読み方</h3>
+<p>スライドの表は<strong>1文字目=行(5'端)</strong>、<strong>2文字目=列</strong>、<strong>3文字目=右端の副列(3'端)</strong>で引く。例: <code>AUG</code> なら A の行 → U の列 → G の副列 → <strong>Met(メチオニン)</strong>。</p>
+
+<figure>
+  <img src="slides/lec11/p-05.png" alt="遺伝暗号表">
+  <figcaption>▶ p5:遺伝暗号表(全64コドン)。5'側から順に3塩基でアミノ酸を決める</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>絶対に覚える2種類の特別なコドン:</strong><br>
+・<strong>開始コドン</strong> = <code>AUG</code>(<span class="tag">Met</span>)。翻訳はここから始まる。<br>
+・<strong>終止コドン</strong> = <code>UAA</code>, <code>UAG</code>, <code>UGA</code> の3つ。ここではアミノ酸が入らず、翻訳が終わる。
+</div>
+
+<figure>
+  <img src="slides/lec11/p-06.png" alt="開始コドン">
+  <figcaption>▶ p6:AUG = Met = 開始コドン。すべての翻訳は Met から始まる(後で切られることも多いが最初は必ず Met)</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-07.png" alt="終止コドン">
+  <figcaption>▶ p7:終止コドン UAA/UAG/UGA。この3つはアミノ酸をコードせず、翻訳終了の合図</figcaption>
+</figure>
+
+<h3>典型問題と解き方</h3>
+<p>「以下のmRNAを翻訳せよ:<code>5'-AUGCCAUGGGAUUAA-3'</code>」というタイプ。手順は次の通り。</p>
+<ol>
+<li><strong>5'端から</strong> AUG を探す(必ず AUG がスタート)。</li>
+<li>そこから<strong>3塩基ずつ区切る</strong>。「区切りをずらす」のは禁止(<span class="tag">読み枠</span>=reading frame は AUG で固定)。</li>
+<li>各3塩基を暗号表で引き、次の終止コドンが出た所で止める。</li>
+</ol>
+<p>この例なら <code>AUG | CCA | UGG | GAU | UAA</code> → <strong>Met - Pro - Trp - Asp - (終止)</strong>。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong><br>
+① <strong>DNAコード鎖とmRNAを混同しない</strong>。mRNA上では <code>T</code> ではなく <code>U</code>。DNA配列で与えられた場合は T→U に読み替えてから表を引く。<br>
+② <strong>読み枠を勝手にずらさない</strong>。開始コドン AUG から3塩基刻みで進む。1塩基ずれると全アミノ酸が変わる(=フレームシフト)。<br>
+③ 「縮重があるから、1つのアミノ酸を書き戻すと1通りに決まる」わけではない。<strong>コドン→アミノ酸は一意</strong>だが、<strong>アミノ酸→コドンは複数</strong>ある。
+</div>
+
+<p class="bridge">→ 暗号表はあくまで"辞書"。実際にmRNAを読んでアミノ酸につなぐ物質が tRNA。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+<h2>3. tRNAの構造と役割</h2>
+
+<figure>
+  <img src="slides/lec11/p-08.png" alt="tRNAクローバー構造">
+  <figcaption>▶ p8:tRNAはおよそ76塩基。分子内の塩基対で二次構造をつくり、クローバー(三つ葉)状になる</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>tRNA(トランスファーRNA)= mRNAコドンと特定アミノ酸を1対1で結ぶ"変換器"。</strong><br>
+・約76塩基の短いRNA。分子内で塩基対を作りクローバー状に折りたたむ。<br>
+・<strong>5'末端はリン酸化</strong>されている。<br>
+・<strong>3'末端(CCA末端)にアミノ酸が結合</strong>する(→ アミノアシル-tRNA)。<br>
+・クローバーの下端ループには<strong>アンチコドン</strong>(mRNAコドンと相補的な3塩基)がある。
+</div>
+
+<figure>
+  <img src="slides/lec11/p-10.png" alt="tRNAの3'末端にアミノ酸が結合">
+  <figcaption>▶ p10:tRNAの3'末端のリボースの水酸基にアミノ酸のカルボキシ基がエステル結合する。この状態を<strong>アミノアシル-tRNA</strong>と呼ぶ</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-11.png" alt="tRNAのアンチコドンがmRNAコドンと塩基対">
+  <figcaption>▶ p11:mRNA上のコドン <code>AUG</code> に対し、tRNAのアンチコドン <code>UAC</code> がワトソン=クリック型の塩基対で相補的にはまる。tRNAが運んできたアミノ酸(この場合Met)がその位置に置かれる</figcaption>
+</figure>
+
+<h3>コドンとアンチコドンの向き(超・出題ポイント)</h3>
+<div class="key-point">
+mRNAは <strong>5'→3'</strong> 方向で読まれる。tRNAのアンチコドンはそれに<strong>逆平行(3'→5')</strong>で対を組む。<br>
+つまりコドンが <code>5'-A U G-3'</code> なら、アンチコドンは書き並べる向きに注意して<br>
+<code>3'-U A C-5'</code>(= 頭から書けば <code>5'-C A U-3'</code>)。
+</div>
+
+<div class="example">
+<strong>典型問題:</strong> 「コドン <code>5'-CCA-3'</code> に対応するアンチコドンを答えよ」<br>
+まず各塩基を相補に置き換える(C→G, C→G, A→U)と、3文字自体は <code>GGU</code> で正しい。問題はこの3文字をどの向きで書くか。<br>
+逆平行なので、コドンの5'端(C)に対応するのはアンチコドンの3'端(G)。向きまで添えると <code>3'-GGU-5'</code>、頭から書き直せば <strong><code>5'-UGG-3'</code></strong> になる。<br>
+つまり <code>GGU</code> という文字列は合っているが、向き指定なしのまま <code>5'-GGU-3'</code> と取られると誤り。<strong>アンチコドンには向き(5'/3')を必ず添える</strong>。
+</div>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong><br>
+① <strong>t</strong>RNA・<strong>r</strong>RNA・<strong>m</strong>RNAの役割を混同しない。<span class="tag">m</span>RNA=設計図、<span class="tag">t</span>RNA=アミノ酸の運び屋、<span class="tag">r</span>RNA=リボソームの本体。<br>
+② tRNAは<strong>コドンごとに専用のものが存在する</strong>(=正しいアミノ酸を運ぶ)。ランダムに来るのではない。
+</div>
+
+<p class="bridge">→ tRNAがアミノ酸を運んでくるだけでは、隣同士のアミノ酸はまだつながらない。実際にアミド結合を作る舞台がリボソーム。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+<h2>4. リボソーム/rRNAでのペプチド結合形成</h2>
+
+<figure>
+  <img src="slides/lec11/p-12.png" alt="リボソームの導入">
+  <figcaption>▶ p12:リボソームはmRNAに乗り、tRNAが運ぶアミノ酸を並べてペプチド鎖を伸ばす。rRNA(リボソームRNA)を含む蛋白質-RNA複合体</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>リボソームは"翻訳の反応装置"。</strong><br>
+・大小2つのサブユニット(=ユニット)からなる蛋白質-RNA複合体。<br>
+・その中に<strong>rRNA(リボソームRNA)</strong>が含まれる。実際にペプチド結合を作る触媒活性はrRNAが担う。<br>
+・リボソームは<strong>tRNAを同時に2つ収容できるスロット(左と右)</strong>を持ち、mRNA上を5'→3'に1コドンずつ移動する。
+</div>
+
+<figure>
+  <img src="slides/lec11/p-13.png" alt="リボソーム内で2つのtRNAが並ぶ">
+  <figcaption>▶ p13:リボソームは2つのtRNAを並べる。左のスロットには既に鎖につながったペプチド、右には次に加わるアミノ酸を持ったtRNAが入る</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-14.png" alt="アミド結合形成">
+  <figcaption>▶ p14:【翻訳の本反応】新しく入ったアミノ酸の <strong>NH₂</strong> が、既存のペプチド末端のカルボニルC(エステル結合しているアミノ酸)を求核攻撃 → <strong>アミド(ペプチド)結合</strong>ができる。ペプチド鎖が右側のtRNAに乗り移る</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-15.png" alt="リボソーム移動と次のコドン">
+  <figcaption>▶ p15:反応後、リボソームは1コドン分右にずれる(<strong>トランスロケーション</strong>)。左スロットが空き、右スロットに次のtRNAが入る。これをコドンごとに繰り返してペプチドが伸長する</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>翻訳の主反応 = アミド(ペプチド)結合の形成。</strong> tRNAの3'末端にエステルで結ばれているアミノ酸のカルボニル炭素に、隣のtRNAが持つアミノ酸のアミノ基が求核攻撃してアミドを作る。<strong>エステル → アミド</strong>への置き換わりと見ると、有機化学的に一貫している。
+</div>
+
+<div class="example">
+<strong>アナロジー(情報系):</strong> リボソームは<span class="tag">シリアル通信の受信バッファ</span>のようなもの。mRNAという入力ストリームから3bitずつ読み(=1コドン)、内部で2ワード(=2つのtRNA)をバッファリングして結合させ、1つ進んで次を受け取る。ストリーム処理器の物質版。
+</div>
+
+<div class="caution">
+<strong>試験で聞かれやすい点:</strong><br>
+① 「リボソーム内で作られる化学結合は?」→ <strong>アミド(ペプチド)結合</strong>。<br>
+② rRNAが触媒本体という点(蛋白質酵素ではなくRNAが酵素として働く=<span class="tag">リボザイム</span>の代表例)。<br>
+③ ペプチド鎖は常に<strong>N末端→C末端の順に伸長</strong>する。開始のMetがN末端。
+</div>
+
+<p class="bridge">→ ここまでで「mRNAの配列 → 蛋白質」の全経路が繋がった。次は、この仕組みを応用した実用例:mRNAワクチン。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+<h2>5. mRNAワクチンの原理</h2>
+
+<figure>
+  <img src="slides/lec11/p-19.png" alt="従来のワクチン">
+  <figcaption>▶ p19:従来のワクチンは不活性化した病原体、または病原体タンパク質の一部を製造して接種する。前者は病原体を増やす手間、後者は培養細胞で作る工程とコストが必要</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-21.png" alt="mRNAワクチンの仕組み">
+  <figcaption>▶ p21:mRNAワクチンは「病原体タンパク質を作る指示書(mRNA)」を脂質膜(脂質ナノ粒子)に包んで注射する。細胞内で<strong>接種者自身のリボソームが翻訳</strong>し、病原体タンパク質を作らせて免疫反応を誘導</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>mRNAワクチンの新しさは"合成の場所を体外→体内に移した"こと。</strong><br>
+・従来:病原体タンパク質を工場(培養細胞など)で作って接種 → 工程が多い・コスト高。<br>
+・mRNA:設計図(mRNA)を接種、翻訳は接種者の体内(第11回で学んだ翻訳機構)で行う。<br>
+・利点1:製造は<strong>RNA配列を変えるだけ</strong>で新しい病原体に対応できる → 開発が速い。<br>
+・利点2:大量の病原体を扱わなくてよい → 安全性・生産性が高い。<br>
+・欠点:mRNAは分解されやすく、脂質膜で包む必要があり、<strong>-78℃で保存</strong>など取扱いが厳しい。
+</div>
+
+<div class="example">
+<strong>アナロジー(情報系):</strong> 従来ワクチン=「完成品バイナリを配布」、mRNAワクチン=「<span class="tag">ソースコードを配布して各端末でコンパイル</span>」。標的が変わったらソースを差し替えるだけで済むので、更新が速い。
+</div>
+
+<div class="caution">
+<strong>試験で聞かれやすい点:</strong><br>
+・「mRNAワクチンが従来型と違う点を述べよ」→ <strong>抗原(タンパク質)を体外で作らず、mRNAを送り込み体内で翻訳させる</strong>点。<br>
+・<strong>(発展/講義スライド外)</strong>DNAワクチンとの違い:mRNAは核に入らず、細胞質でリボソームに直接読まれるため、ゲノムに組み込まれるリスクが低いとされる。
+</div>
+
+<p class="bridge">→ ここから後半。翻訳で生まれた蛋白質は、そのまま働くとは限らない。<strong>後から化学修飾</strong>して機能を切り替える。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+<h2>6. 翻訳後修飾①:リン酸化・グリコシル化</h2>
+
+<figure>
+  <img src="slides/lec11/p-26.png" alt="セントラルドグマと翻訳後修飾">
+  <figcaption>▶ p26:できたタンパク質はさらに<strong>翻訳後修飾</strong>を受ける。同じアミノ酸配列でも、修飾の有無で機能・寿命・局在が変わる</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>翻訳後修飾(PTM):</strong> アミノ酸側鎖の特定の官能基に、後から化学基(リン酸・糖・メチル・アセチル etc.)を共有結合で付け足す反応。<strong>DNA配列は変えずにタンパク質の機能を制御</strong>できる仕組み。
+</div>
+
+<figure>
+  <img src="slides/lec11/p-28.png" alt="リン酸化とグリコシル化 Ser/Thr">
+  <figcaption>▶ p28:Ser/Thr の側鎖-OHにリン酸が付く=<strong>リン酸化</strong>。Ser/Thr の-OHに糖(N-アセチルグルコサミン等)が付く=<strong>O-グリコシル化</strong></figcaption>
+</figure>
+
+<div class="key-point">
+<strong>標的アミノ酸と修飾の対応(表で覚える):</strong>
+</div>
+
+<table>
+<tr><th>アミノ酸</th><th>反応する側鎖</th><th>受ける修飾</th></tr>
+<tr><td><strong>Ser(セリン)</strong></td><td>-CH₂-<strong>OH</strong></td><td>リン酸化 / O-グリコシル化</td></tr>
+<tr><td><strong>Thr(スレオニン)</strong></td><td>-CH(OH)-CH₃(<strong>OH</strong>)</td><td>リン酸化 / O-グリコシル化</td></tr>
+<tr><td><strong>Tyr(チロシン)</strong></td><td>芳香環の<strong>-OH</strong></td><td>リン酸化</td></tr>
+<tr><td><strong>Asn(アスパラギン)</strong></td><td>側鎖アミド <strong>-CONH₂</strong> の-NH</td><td>N-グリコシル化</td></tr>
+</table>
+
+<figure>
+  <img src="slides/lec11/p-29.png" alt="Tyrのリン酸化">
+  <figcaption>▶ p29:チロシンの芳香環-OHもリン酸化される(=<strong>Tyrリン酸化</strong>)。がん化に関わる重要な修飾</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-30.png" alt="Asnのグリコシル化">
+  <figcaption>▶ p30:Asn側鎖のアミドNHに糖鎖が付く=<strong>N-グリコシル化</strong>。分泌タンパク質・膜タンパク質でよく見られる</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-31.png" alt="リン酸化と細胞増殖・がん">
+  <figcaption>▶ p31:リン酸化はキナーゼ(リン酸化酵素)が触媒。細胞外シグナル→キナーゼ活性化→標的タンパク質のリン酸化→相互作用強化→転写活性化→細胞増殖…という信号伝達の柱。<strong>キナーゼは抗がん剤の主要標的</strong></figcaption>
+</figure>
+
+<div class="example">
+<strong>アナロジー(電気系):</strong> リン酸化は<span class="tag">タンパク質にネガティブな電荷を1個(または2個)スイッチONで載せる</span>操作。相手との静電的相互作用が変わり、"どのタンパク質と繋がるか"のトポロジーが切り替わる。ATP由来なので<strong>エネルギーを使って書き込む書き換え可能フラグ</strong>と見ると腹落ちしやすい。
+</div>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong><br>
+① <strong>Ser/Thr/Tyr</strong>(-OHを持つ)がリン酸化される3大アミノ酸。Lys や Asn は<strong>リン酸化されない</strong>。<br>
+② グリコシル化には <strong>O-結合型(Ser/Thr の-OH経由)</strong>と <strong>N-結合型(Asn の-NH経由)</strong>があり、付く場所が違う。<br>
+③ 「リン酸化=活性化」と機械的に覚えない。<strong>不活性化される場合もある</strong>(標的タンパク質による)。
+</div>
+
+<p class="bridge">→ リン酸化は"電荷を足す"修飾。次のメチル化・アセチル化は特にLysで対比が鮮やかになる。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+<h2>7. 翻訳後修飾②:メチル化・アセチル化</h2>
+
+<figure>
+  <img src="slides/lec11/p-32.png" alt="Lysのメチル化">
+  <figcaption>▶ p32:リシン(Lys)側鎖の末端-NH₂(生理pHで-NH₃⁺、プラス電荷)にメチル基(CH₃)が付く=<strong>メチル化</strong>。モノ・ジ・トリ(1〜3個)まで段階的に付く</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-33.png" alt="Lysのアセチル化とメチル化の比較">
+  <figcaption>▶ p33:同じ Lys 側鎖-NH₂ に対し、アセチル基(CH₃CO-)が付く=<strong>アセチル化</strong>。ここでプラス電荷が中性のアミドになる(<strong>電荷が消える</strong>)。メチル化ではプラス電荷が保たれるのと対照的</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>Lys側鎖-NH₃⁺ に対する2種類の修飾の違い:</strong>
+</div>
+
+<table>
+<tr><th>修飾</th><th>付加基</th><th>電荷の変化</th><th>主な生物的意味</th></tr>
+<tr><td><strong>メチル化</strong></td><td>-CH₃(×1〜3)</td><td><strong>+のまま</strong>(第4級アンモニウムでもプラス保持)</td><td>ヒストンコード。付く数と場所でON/OFFのシグナル</td></tr>
+<tr><td><strong>アセチル化</strong></td><td>-COCH₃(アシル)</td><td><strong>+ → 0(中性)</strong> ★大変化</td><td>ヒストンで転写を大きく活性化</td></tr>
+</table>
+
+<h3>なぜ電荷変化が効くのか:ヒストンとDNAの静電引力</h3>
+
+<figure>
+  <img src="slides/lec11/p-34.png" alt="ヒストンとDNA">
+  <figcaption>▶ p34:真核細胞のDNAは<strong>ヒストン</strong>という球状タンパク質に巻き付いてコンパクトに折り畳まれている(染色体)</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-35.png" alt="DNA(-)とヒストン(+)の静電結合">
+  <figcaption>▶ p35:DNAはリン酸骨格でマイナス電荷、ヒストン表面はLysが多くプラス電荷。<strong>正負の静電引力</strong>で強く結合し、DNAが巻き付いている</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-36.png" alt="ヒストンアセチル化と転写">
+  <figcaption>▶ p36:ヒストンLysが<strong>アセチル化</strong>されるとプラス電荷が消える → DNAとの静電引力が弱まる → 巻きが緩む → その部位のDNAが露出しやすくなり<strong>転写が活性化</strong>する</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>ヒストンアセチル化の効き方(重要):</strong><br>
+Lys-NH₃⁺(+) の状態:DNA(-)と強く結合 → コンパクト巻き付き → 転写しにくい。<br>
+Lys-NHCOCH₃(0) の状態:DNAとの引力が弱まる → 部分的にほどける → 転写しやすい。<br>
+つまり<strong>アセチル化スイッチONで転写がONになる</strong>。逆に脱アセチル化で転写を抑える。
+</div>
+
+<div class="example">
+<strong>アナロジー(電気系):</strong> ヒストンとDNAの結合は<span class="tag">クーロン力で貼り合わせた2枚の帯電板</span>。アセチル化は「片方の板の電荷を中和する」操作なので、貼り付き力が弱まって板が離れる。メチル化は電荷は保つがサイズと立体的性質だけ変える(スイッチというより<strong>タグ</strong>で、他のタンパク質が読み取ってON/OFFを決める)。
+</div>
+
+<div class="caution">
+<strong>試験の頻出ポイント:</strong><br>
+① 「アセチル化とメチル化の違いは?」→ <strong>電荷が変わるか変わらないか</strong>。アセチル化=+→0、メチル化=+のまま。<br>
+② 「ヒストンアセチル化はなぜ転写を上げるのか?」→ <strong>DNA(-)とヒストン(+)の静電相互作用を弱めて、DNAの巻きを緩めるから</strong>。<br>
+③ アセチル化・メチル化はどちらも <strong>Lys の側鎖-NH₂(-NH₃⁺)</strong> が主な標的。この点でリン酸化(Ser/Thr/Tyrの-OH)と場所が違う。
+</div>
+
+<p class="bridge">→ 修飾は蛋白質だけでなくDNA自体にも起こる。塩基配列(不変)と修飾(可変)を区別する概念がゲノム/エピゲノム。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+<h2>8. ゲノムとエピゲノム</h2>
+
+<figure>
+  <img src="slides/lec11/p-25.png" alt="双子の遺伝情報と環境要因">
+  <figcaption>▶ p25:一卵性双生児はDNA配列が同じでも、成長すると差が出る。食習慣・運動・睡眠などの環境要因が影響 → 何がその差を"記録"しているか?</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec11/p-37.png" alt="ゲノムとエピゲノム">
+  <figcaption>▶ p37:<strong>ゲノム</strong>=DNAの塩基配列(基本的に生まれつき不変)。<strong>エピゲノム</strong>=DNA/RNA/ヒストンへの化学修飾で作られる後天的情報。DNAのシトシン(C)のメチル化はその代表例</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>2つの遺伝情報の階層:</strong>
+</div>
+
+<table>
+<tr><th>用語</th><th>実体</th><th>可変性</th><th>担う情報</th></tr>
+<tr><td><strong>ゲノム(Genome)</strong></td><td>DNA塩基配列 A/T/G/C の並び</td><td>基本的に<strong>不変</strong>(生まれつき決まる)</td><td>タンパク質の設計図・種の設計図</td></tr>
+<tr><td><strong>エピゲノム(Epigenome)</strong></td><td>DNAのCのメチル化、ヒストンのアセチル化・メチル化 など化学修飾のパターン</td><td><strong>可変</strong>(環境・生活習慣で書き換わる)</td><td>「どの遺伝子を今ONにするか」の後天的スイッチ状態</td></tr>
+</table>
+
+<div class="example">
+<strong>アナロジー(情報系):</strong> ゲノム=<span class="tag">ROMに焼かれたアプリのソースコード</span>、エピゲノム=<span class="tag">実行時のフラグ設定・環境変数</span>。ソースは同じでも実行時の設定次第で挙動が違う。双子=同じソース、育ち方=違うフラグ、結果=違う表現型。
+</div>
+
+<div class="caution">
+<strong>試験で聞かれやすい点:</strong><br>
+① 「ゲノムとエピゲノムの違い」→ <strong>塩基配列そのもの vs 化学修飾による付加情報</strong>。<br>
+② エピゲノムは <strong>DNA(シトシンのメチル化)・ヒストン(アセチル化/メチル化)・RNA自身</strong> の3層に及ぶ。ヒストン修飾だけの話ではない。<br>
+③ エピゲノムは<strong>環境要因で変化する</strong>のが基本。<strong>(発展/講義スライド外)</strong>一部には世代を超えて伝わる例も報告されている。
+</div>
+
+<p class="bridge">→ ここまでで第11回(核酸III)の全体像:「翻訳の機構」→「翻訳後修飾」→「ゲノム/エピゲノム」まで一続きに繋がった。翻訳で作った蛋白質を後から編集し、その編集情報自体が第二の遺伝情報として働く、という2階建て構造が今日の核。</p>
+</section>
+
+<hr style="margin:3em 0 1.5em;border:none;border-top:1px solid #ddd;">
+<p style="font-size:0.85em;color:#789;">元資料: 生物有機化学 第11回講義資料「核酸III」(どど 孝介 先生, 2026.6.30)/ スライド画像は <code>notes/slides/lec11/</code> に格納。</p>
+
+</body>
+</html>

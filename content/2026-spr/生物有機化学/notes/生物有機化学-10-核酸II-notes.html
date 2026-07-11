@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物有機化学 第10回: 核酸II</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 880px;
+  margin: 2em auto;
+  padding: 0 1.2em 4em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 0.3em;
+}
+h1 .sub { display:block; font-size:0.6em; color:#666; font-weight:normal; margin-top:0.4em; }
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #0d47a1;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.08em; margin-top: 1.6em; color:#333; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point { background:#fff8e1; border-left:4px solid #f9a825; padding:0.8em 1em; margin:1.1em 0; }
+.example   { background:#e8f5e9; border-left:4px solid #43a047; padding:0.8em 1em; margin:1.1em 0; }
+.caution   { background:#ffebee; border-left:4px solid #e53935; padding:0.8em 1em; margin:1.1em 0; }
+.roadmap-section { background:#f5f7fa; border:1px solid #d5dde5; padding:1em 1.5em; margin:1.4em 0 2.4em; border-radius:6px; }
+.roadmap { padding-left:1.2em; }
+.roadmap li { margin:0.7em 0; }
+.roadmap .why { font-size:0.88em; color:#667; display:inline-block; margin-top:0.15em; }
+.badge { font-size:0.78em; font-weight:bold; color:#fff; background:#1565c0; border-radius:4px; padding:0.05em 0.45em; margin-left:0.3em; }
+.badge.b3 { background:#c62828; }
+.badge.b2 { background:#ef6c00; }
+.bridge { font-size:0.95em; color:#555; margin-top:1.4em; padding-top:0.5em; border-top:1px dashed #ccc; }
+figure { margin:1.3em 0; text-align:center; }
+figure img { max-width:100%; border:1px solid #cfd8dc; border-radius:6px; box-shadow:0 1px 8px rgba(0,0,0,0.13); }
+figcaption { font-size:0.82em; color:#789; margin-top:0.45em; }
+table { border-collapse:collapse; margin:1.2em 0; width:100%; }
+th, td { border:1px solid #b0bec5; padding:0.5em 0.8em; text-align:left; vertical-align:top; }
+th { background:#eceff1; }
+.tag { color:#c2185b; font-weight:bold; }
+.rs { font-style:italic; }
+</style>
+</head>
+<body>
+
+<h1>生物有機化学 第10回: 核酸II
+<span class="sub">教科書 第11章・第12章 / DNAの複製・変異と修復・DNAからRNAへの転写</span></h1>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;color:#0d47a1;">学習ロードマップ</h2>
+  <p>核酸IIは「遺伝情報がどう保たれ、どう使われるか」の化学。<strong>セントラルドグマ</strong>を骨組みに、複製 → 修復 → 転写 の順で追う。この順序は講義スライドとも一致し、後半ほど後の章(翻訳)の前提になる。</p>
+  <ol class="roadmap">
+    <li><strong>セントラルドグマ(全体地図)</strong><span class="badge b3">★★★</span> — DNA → (転写) → RNA → (翻訳) → タンパク質。複製・修復はDNAの自己維持。<br>
+      <span class="why">なぜ最初: 今日扱う全プロセスの位置関係が分かる。用語の混同を防ぐ</span></li>
+    <li><strong>半保存的複製</strong><span class="badge b3">★★★</span> — 2本鎖をほどいて片方を鋳型に相補鎖を作る。娘DNAは「元の1本 + 新しい1本」。<br>
+      <span class="why">なぜここ: DNA複製の大原則。次のリーディング/ラギングもこの上に載る</span></li>
+    <li><strong>複製フォークとリーディング/ラギング鎖・岡崎フラグメント</strong><span class="badge b3">★★★</span> — DNAポリメラーゼは5'→3'にしか合成できない、という「化学的な非対称性」から生まれる仕組み。<br>
+      <span class="why">なぜここ: 半保存的複製の中身。試験で図と方向を問う定番</span></li>
+    <li><strong>DNAリガーゼ</strong><span class="badge b2">★★</span> — 岡崎フラグメントをつなぐ酵素。ATPで活性化しリン酸ジエステル結合を形成。<br>
+      <span class="why">なぜここ: 複製の締めくくり。修復でも再登場する</span></li>
+    <li><strong>DNA損傷と修復の一般スキーム</strong><span class="badge b3">★★★</span> — 塩基修飾 → 変異部の切除(ヌクレアーゼ) → 相補鎖から再合成(ポリメラーゼ) → 連結(リガーゼ)。<br>
+      <span class="why">なぜここ: 修復は「複製で使った道具」を組み合わせるだけ。ここで4のリガーゼが効いてくる</span></li>
+    <li><strong>紫外線によるチミンダイマー形成</strong><span class="badge b3">★★★</span> — 隣り合うTのC=C同士が[2+2]付加で四員環を作りDNAを歪める。色素性乾皮症の原因。<br>
+      <span class="why">なぜここ: 修飾反応の代表例1。有機化学の反応機構と病態が直結する</span></li>
+    <li><strong>亜硝酸(HNO₂)による脱アミノ化</strong><span class="badge b3">★★★</span> — C→U、A→ヒポキサンチン(スライドの2反応)。塩基対の相手が変わり点突然変異になる。<br>
+      <span class="why">なぜここ: 修飾反応の代表例2。ハム・ソーセージの発色剤という身近な題材。反応機構が試験に出やすい</span></li>
+    <li><strong>DNAからRNAへの転写</strong><span class="badge b3">★★★</span> — RNAポリメラーゼが鋳型鎖を読んで相補的なRNAを1本鎖で合成。TはUに置換わる。<br>
+      <span class="why">なぜここ: 複製と対比すると「1本鎖 vs 2本鎖」「T vs U」の違いが浮かぶ</span></li>
+    <li><strong>mRNAの転写後修飾(キャップ・ポリA・スプライシング)</strong><span class="badge b3">★★★</span> — 真核生物特有。エキソンだけ残してイントロンを投げ縄状に切り出す。<br>
+      <span class="why">なぜ最後: 転写の応用編。原核と真核の違いが中心。<strong>(発展)</strong>RNAの2'-OHが自己触媒(リボザイム)に効く点はスライド外の追加知識</span></li>
+  </ol>
+  <h3>この回の出題予測</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当トピック</th></tr>
+    <tr><td>「半保存的複製とは何か」を図で説明せよ</td><td>要点2</td></tr>
+    <tr><td>リーディング鎖とラギング鎖の違い・合成方向を答えよ</td><td>要点3</td></tr>
+    <tr><td>岡崎フラグメントの説明と、それをつなぐ酵素名を答えよ</td><td>要点3, 4</td></tr>
+    <tr><td>DNA修復の4ステップを順に答えよ</td><td>要点5</td></tr>
+    <tr><td>紫外線で生じるチミンダイマーの構造式を描け(四員環)</td><td>要点6</td></tr>
+    <tr><td>亜硝酸によるシトシンからウラシルへの脱アミノ化機構を書け</td><td>要点7</td></tr>
+    <tr><td>C→U変化後の塩基対の相手が何に変わるか</td><td>要点7</td></tr>
+    <tr><td>DNAとRNAの化学構造上の違いを2つ挙げよ</td><td>要点8(2'-OHとU)</td></tr>
+    <tr><td>キャップ構造・ポリA構造の役割を答えよ</td><td>要点9</td></tr>
+    <tr><td>スプライシングでイントロンを切り出す求核種は何か <strong>(発展)</strong></td><td>要点9(アデノシンの2'-OH)</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+<h2>1. セントラルドグマ(全体地図)</h2>
+
+<div class="key-point">
+<strong>核心:</strong> <span class="tag">DNA → 転写 → RNA → 翻訳 → タンパク質</span>、そしてタンパク質が生体機能を担う。この一方向の情報流を <span class="tag">セントラルドグマ</span> という。DNA自身は「複製」で子細胞に受け渡され、「修復」で品質が維持される。
+</div>
+
+<figure>
+  <img src="slides/lec10/p-02.png" alt="セントラルドグマ">
+  <figcaption>▶ 第10回スライド p02: DNA→RNA→タンパク質。「複製・修復」はDNAが自分を維持するループ</figcaption>
+</figure>
+
+<p>今日扱う内容は、この図の3つの矢印すべてに対応する。</p>
+
+<div class="example">
+<strong>電気・情報系のアナロジー:</strong>
+<ul>
+<li><strong>DNA</strong> = <span class="tag">ROM(不揮発性の設計図)</span>。細胞のマスターコピー</li>
+<li><strong>RNA(mRNA)</strong> = <span class="tag">RAMに展開された作業コピー</span>。必要な部分だけ読み出す</li>
+<li><strong>タンパク質</strong> = <span class="tag">実行されたプログラム</span>。実際の仕事(酵素・構造・シグナル伝達など)</li>
+<li><strong>複製</strong> = ROMのバックアップ、<strong>修復</strong> = ROMのECC(誤り訂正)</li>
+</ul>
+</div>
+
+<h3>例外: 逆転写</h3>
+<figure>
+  <img src="slides/lec10/p-03.png" alt="逆転写とレトロウイルス">
+  <figcaption>▶ p03: HIVなどのRNAウイルスはRNAを鋳型にDNAを作り、宿主のDNAに組み込む(逆転写)</figcaption>
+</figure>
+<p>「DNA→RNA」の一方向という原則にも例外がある。<span class="tag">レトロウイルス(HIV等)</span> は逆転写酵素で RNA→DNA を行い、宿主染色体に潜り込む。これがエイズ治療薬(逆転写酵素阻害剤)の攻めどころ。</p>
+
+<div class="caution">
+<strong>用語の混同注意:</strong> <br>
+・<strong>複製 (replication)</strong>: DNA → DNA(2本になる)<br>
+・<strong>転写 (transcription)</strong>: DNA → RNA(片方の鎖を鋳型に1本鎖RNAを作る)<br>
+・<strong>翻訳 (translation)</strong>: mRNA → タンパク質(コドン→アミノ酸)<br>
+今日は上2つが範囲。翻訳は次回以降。
+</div>
+
+<p class="bridge">→ まず「複製」から。細胞分裂の前にDNAが2倍にコピーされる仕組みを見る。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+<h2>2. 半保存的複製</h2>
+
+<figure>
+  <img src="slides/lec10/p-05.png" alt="半保存的複製">
+  <figcaption>▶ p05: 2本鎖DNAをほどき、それぞれを鋳型に相補鎖を新しく合成。娘DNA2本には「元の1本」が残る</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>半保存的複製 (semiconservative replication):</strong> 元の2本鎖DNAをほどいて<strong>1本鎖に分離</strong>し、それぞれの鎖に対して<strong>相補的な塩基対 (A-T, G-C) を持つ新しい鎖を合成</strong>する。結果、できあがった2本の娘DNAは「<strong>元の鎖1本 + 新しい鎖1本</strong>」というハイブリッド構成になる。
+</div>
+
+<p>「半保存的」の "半" は、元の情報が半分残るという意味。もし全部新しく作り直したら、コピーミスの検出手段がなくなる。片方を鋳型として残すからこそ、相補的塩基対規則で正しさが担保される。</p>
+
+<div class="example">
+<strong>情報系アナロジー:</strong> RAID 1(ミラーリング)に似ている。片方の鎖が正本、もう片方が写し。片方が壊れても、もう片方から復元できる — この性質が次章の「修復」の前提。
+</div>
+
+<div class="caution">
+<strong>試験で問われるポイント:</strong> 「半保存的」を「元の分子がそのまま保存される保存的複製」や「元の情報が完全に混ざり合う分散的複製」と区別できるか。答えは <strong>Meselson-Stahl実験</strong> によって半保存的だと確定した(15N/14N標識で娘世代の密度が中間値になる)。
+</div>
+
+<p class="bridge">→ 「ほどいて相補鎖を作る」と言葉では単純だが、実際のDNAポリメラーゼには方向の制約がある。次にそこを見る。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+<h2>3. 複製フォークとリーディング/ラギング鎖・岡崎フラグメント</h2>
+
+<figure>
+  <img src="slides/lec10/p-06.png" alt="複製フォーク">
+  <figcaption>▶ p06: 2本鎖がほどける分岐点を「複製フォーク」と呼ぶ。フォークの進行方向に向かって新鎖が伸びる</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>化学的な制約:</strong> DNA合成酵素 <span class="tag">DNAポリメラーゼ</span> は、既存鎖の <strong>3'-OH</strong> にヌクレオチド三リン酸(dNTP)の5'-リン酸をつなげる形でしか働けない。つまり <strong>5'→3' 方向にしか合成できない</strong>。
+</div>
+
+<figure>
+  <img src="slides/lec10/p-07.png" alt="リーディング鎖とラギング鎖">
+  <figcaption>▶ p07: 2本の鎖は逆平行なので、片方はフォーク進行方向に連続合成(リーディング鎖)、もう片方は逆向きの断片(岡崎フラグメント)を作ってつなぐ(ラギング鎖)</figcaption>
+</figure>
+
+<h3>なぜ2種類の鎖ができるのか</h3>
+<p>2本鎖DNAは<strong>逆平行</strong>(片方が 5'→3' なら相方は 3'→5')。この上で、フォークがある方向に進むと、片方の鎖ではフォークの進行方向と<strong>合成方向が一致</strong>し、もう片方の鎖では<strong>逆</strong>になる。</p>
+
+<table>
+<tr><th>鎖</th><th>合成の様子</th><th>結果</th></tr>
+<tr><td><strong>リーディング鎖(先行鎖)</strong></td><td>フォーク進行方向に <strong>連続的に</strong> 5'→3' で伸長</td><td>1本の長い鎖</td></tr>
+<tr><td><strong>ラギング鎖(遅行鎖)</strong></td><td>フォーク進行と <strong>逆向き</strong> に、短い断片(岡崎フラグメント)を <strong>不連続に</strong> 合成</td><td>断片が並ぶ → リガーゼで連結</td></tr>
+</table>
+
+<div class="example">
+<strong>アナロジー(電車の線路のイメージ):</strong> 進行方向に向かって前方に線路を敷いていくのがリーディング鎖(スムーズ)。ラギング鎖の側は、進行方向とは逆向きにしか線路を敷けない道具しか持っていないので、「短く敷いてはジャンプして戻り、また短く敷く」を繰り返して岡崎フラグメントを作る。断片同士は後で継ぎ目(リガーゼ)で繋ぐ。
+</div>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> リーディング鎖もラギング鎖も、<strong>合成方向は必ず 5'→3'</strong>。「ラギング鎖は 3'→5' に合成される」ではない。合成方向は同じで、<strong>フォーク進行方向と一致するか逆向きか</strong>だけが違う。
+</div>
+
+<p class="bridge">→ ラギング鎖の断片を1本につなぐ酵素がDNAリガーゼ。反応機構まで見ておく(修復でも同じ酵素が使われる)。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+<h2>4. DNAリガーゼ</h2>
+
+<figure>
+  <img src="slides/lec10/p-08.png" alt="DNAリガーゼの反応機構">
+  <figcaption>▶ p08: 岡崎フラグメントの隙間(ニック)を、DNAリガーゼがATPを使ってリン酸ジエステル結合で埋める</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>DNAリガーゼ:</strong> 3'-OH と 5'-リン酸の間にリン酸ジエステル結合を作って、切れ目(<strong>ニック</strong>)を1本の鎖につなぐ酵素。反応にはATP(細菌ではNAD⁺の場合もある)を使う。
+</div>
+
+<h3>反応機構の3段階</h3>
+<ol>
+<li><strong>ATPによる活性化</strong> — リガーゼのアミノ基(リジン残基のN)がATPのα-リン酸を攻撃し、<strong>リガーゼ-AMP</strong>(酵素にAMPが共有結合した高エネルギー中間体)ができる。副生成物はピロリン酸(PPi)。</li>
+<li><strong>DNAへのAMP転移</strong> — この AMP が、ニックの<strong>5'-リン酸</strong>に移る(=リン酸無水物として活性化される)。</li>
+<li><strong>ジエステル形成</strong> — 相補鎖側の<strong>3'-OH</strong>が、活性化された5'-リン酸を求核攻撃 → リン酸ジエステル結合が完成し、AMPが遊離する。</li>
+</ol>
+
+<div class="example">
+<strong>要点だけ言うと:</strong> ATP→AMPの高エネルギー結合を、リン酸ジエステル結合の形成に振り替える「活性化 → 転移 → 結合」の典型パターン。有機化学で言えば、カルボン酸をアシル-リン酸(混合無水物)に変えてから求核置換するのと同じ発想。
+</div>
+
+<div class="caution">
+<strong>ここが試験で好まれる:</strong> 「なぜATPが必要か」と聞かれたら、<strong>リン酸ジエステル結合の形成は熱力学的に不利なので、ATP加水分解と共役させる</strong>と答える。単に「エネルギー源」ではなく、活性化中間体を作る点まで書けると強い。
+</div>
+
+<p class="bridge">→ ここまでで「複製」が完成。DNAは複製の途中でも、複製後でも、化学的なダメージを受ける。次はその修復。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+<h2>5. DNA損傷と修復の一般スキーム</h2>
+
+<figure>
+  <img src="slides/lec10/p-10.png" alt="DNAの修復">
+  <figcaption>▶ p10: 塩基修飾 → ヌクレアーゼで切断 → 変異部除去 → DNAポリメラーゼで再合成 → DNAリガーゼで連結</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>ヌクレオチド除去修復の4ステップ:</strong>
+<ol>
+<li><strong>認識・切断</strong> — 修飾された塩基を含む部分を <span class="tag">ヌクレアーゼ</span> が両側から切り出す</li>
+<li><strong>除去</strong> — 変異を含む短い1本鎖領域が取り除かれる</li>
+<li><strong>再合成</strong> — <span class="tag">DNAポリメラーゼ</span> が、無傷の相補鎖を鋳型にして正しい配列を埋め直す</li>
+<li><strong>連結</strong> — <span class="tag">DNAリガーゼ</span> が最後のニックをつなぐ</li>
+</ol>
+</div>
+
+<p>複製で使う酵素(ポリメラーゼ・リガーゼ)がそのまま修復にも登場するのがミソ。「壊れたら、無傷の相方から書き直す」— これができるのは、DNAが2本鎖で相補的にコピーを持っているから(半保存性の恩恵)。</p>
+
+<div class="example">
+<strong>情報系アナロジー:</strong> RAID 1で片方が壊れたら、もう片方から書き戻すのと同じ。DNAは<strong>ハードウェアレベルで冗長化されたストレージ</strong>。
+</div>
+
+<div class="caution">
+<strong>修復失敗のリスク:</strong> スライドにあるとおり、修復されないままDNA複製が起きると<strong>突然変異</strong>が固定される。細胞のがん化のトリガーになるため、修復系の遺伝的欠損は発がんリスクを大きく上げる(例: 色素性乾皮症)。
+</div>
+
+<p class="bridge">→ 具体的にどんな損傷が起きるのか。代表的な2つ(紫外線と亜硝酸)を見る。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+<h2>6. 紫外線によるチミンダイマー形成</h2>
+
+<figure>
+  <img src="slides/lec10/p-11.png" alt="チミンダイマー">
+  <figcaption>▶ p11: 隣接する2つのチミンが紫外線でつながり、四員環(シクロブタン環)を作る。DNA構造が歪む</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>反応:</strong> 隣り合う2つのチミン塩基それぞれの <strong>C5=C6 二重結合</strong> が、紫外線のエネルギーで <strong>[2+2] 光環化付加</strong>を起こし、<strong>シクロブタン環(四員環)</strong>を形成する。これが <span class="tag">チミンダイマー</span>(シクロブタン型ピリミジンダイマー、CPD)。
+</div>
+
+<h3>なぜ問題になるのか</h3>
+<ul>
+<li>四員環でTとTがガッチリ固定されると、その部分でDNAの二重らせんが<strong>歪む</strong></li>
+<li>DNAポリメラーゼが通過できず、複製・転写が止まる</li>
+<li>強引に読み飛ばすと配列を間違え、突然変異になる</li>
+</ul>
+
+<div class="example">
+<strong>[2+2] 環化の有機化学的な理由:</strong> 熱では[2+2]は禁制(HOMO-LUMOの対称性が合わない)。だが光で片方の分子を励起状態にすると対称性が反転し、許容になる。日光の紫外線でしか進まないのはこのため。光化学(Woodward-Hoffmann則)の教科書的な例。
+</div>
+
+<div class="caution">
+<strong>色素性乾皮症 (xeroderma pigmentosum):</strong> チミンダイマーを除去するヌクレオチド除去修復系の遺伝的欠損。日光にあたるだけで皮膚がんの発症率が跳ね上がる。「1つの反応の修復ができないだけで、これだけの疾患が生まれる」— 修復系の重要性を象徴する例。
+</div>
+
+<p class="bridge">→ もう1つの代表的な塩基修飾。今度はDNA複製をブロックするのではなく、塩基対の相手を書き換える。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+<h2>7. 亜硝酸(HNO₂)による脱アミノ化</h2>
+
+<figure>
+  <img src="slides/lec10/p-12.png" alt="亜硝酸によるシトシンからウラシルへの脱アミノ化">
+  <figcaption>▶ p12: シトシンのアミノ基が亜硝酸で脱アミノ化されウラシルになる。反応機構全体</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>亜硝酸による脱アミノ化:</strong> 塩基の <strong>外側アミノ基 (−NH₂)</strong> が、亜硝酸(HNO₂ / NaNO₂)によって <strong>ジアゾニウム塩を経由して −OH(=カルボニル)</strong> に置き換わる反応。結果、塩基のアイデンティティが変わってしまう。
+</div>
+
+<h3>反応機構(シトシン C → ウラシル U の例)</h3>
+<ol>
+<li>シトシンの4-アミノ基が HO-N=O を求核攻撃 → <strong>N-ニトロソアミン</strong>を形成</li>
+<li>互変異性で <strong>ジアゾ ヒドロキシド (N=N-OH)</strong> に</li>
+<li>プロトン化・脱水で <strong>ジアゾニウム塩 (N₂⁺)</strong> が生成 — ここが反応の駆動点</li>
+<li>H₂Oが求核攻撃し、<strong>N₂が脱離</strong> → 4位に-OHが入る</li>
+<li>ケト-エノール互変異性で C=O 型に落ち着く = <strong>ウラシル (U)</strong></li>
+</ol>
+
+<h3>変換パターンの一覧</h3>
+<table>
+<tr><th>元の塩基</th><th>脱アミノ化後</th><th>塩基対の変化</th></tr>
+<tr><td>シトシン (C)</td><td>ウラシル (U)</td><td>G と対 → <strong>A と対</strong></td></tr>
+<tr><td>アデニン (A)</td><td>ヒポキサンチン(H, プリンのまま)</td><td>T と対 → <strong>C と対</strong></td></tr>
+</table>
+<p style="font-size:0.9em;color:#555;">※ スライドp13/p14が示すのはこの2反応(C→U と A→ヒポキサンチン)。ヒポキサンチンはプリン塩基として正しく描かれており、U(ピリミジン)への変換ではない。<strong>(発展)</strong> グアニンも亜硝酸で脱アミノ化されキサンチンになるが(キサンチンもCと対合)、これはスライドにない教科書の追加知識。</p>
+
+<figure>
+  <img src="slides/lec10/p-14.png" alt="脱アミノ化による塩基対のずれ">
+  <figcaption>▶ p14: A→ヒポキサンチン(Cと誤対合)、G-C対のC→U(Aと誤対合)。水素結合の相手がずれ、次の複製で点突然変異が固定される</figcaption>
+</figure>
+
+<div class="example">
+<strong>身近な話題:</strong> 亜硝酸ナトリウム NaNO₂ はハム・ソーセージの<strong>発色剤</strong>(ミオグロビンを鮮赤色のニトロソミオグロビンに変える)兼<strong>ボツリヌス菌の増殖抑制剤</strong>として食品添加物に使われている。過剰摂取が発がんリスクとされるのはこの脱アミノ化反応が背景。「亜硝酸=変異原」という視点で見ると、化学構造式が食生活と直結する。
+</div>
+
+<div class="caution">
+<strong>C→U 変換のもう一つの脅威:</strong> ウラシルは本来RNAの塩基。DNA中にUが現れた瞬間、細胞は「これは異物」と検知して修復できる(<strong>ウラシルDNAグリコシラーゼ</strong>による塩基除去修復)。逆に言えば <strong>DNAがチミン(T=5-メチルウラシル)を使う理由</strong>の一つがここ: メチル基があることで「元からのT」と「Cの脱アミノ化で生じたU」を区別できる。この視点で問われることがある。
+</div>
+
+<h3>反応機構を暗記するコツ</h3>
+<p>細部よりも「アミノ基 → ジアゾニウム塩 → N₂脱離 → OH置換」の骨格を押さえる。有機化学でアニリンから塩化ジアゾニウムを作る反応(サンドマイヤー反応の第一段階)とまったく同じロジック。芳香族アミンの N がジアゾ化されて N₂ として抜けるところは共通の型。</p>
+
+<p class="bridge">→ ここまでで「DNAをどう守るか」を見た。ここからは「DNAをどう使うか」= 転写と翻訳の入り口。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+<h2>8. DNAからRNAへの転写</h2>
+
+<figure>
+  <img src="slides/lec10/p-16.png" alt="DNAとRNAの化学構造の違い">
+  <figcaption>▶ p16(復習): DNAとRNAの違いは 2箇所。①糖の2'位にOHがあるか、②TかUか</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>DNAとRNAの構造上の違いは2つ:</strong>
+<ol>
+<li>糖: DNAは<strong>2'-デオキシリボース</strong>(2'位がH)、RNAは<strong>リボース</strong>(2'位が-OH)</li>
+<li>塩基: DNAは<strong>チミン (T)</strong>、RNAは<strong>ウラシル (U)</strong>(Tからメチル基がない)</li>
+</ol>
+その他(A, G, C, リン酸ジエステル骨格)は共通。
+</div>
+
+<figure>
+  <img src="slides/lec10/p-17.png" alt="転写のしくみ">
+  <figcaption>▶ p17: RNAポリメラーゼが2本鎖DNAをほどき、片方の鎖(鋳型鎖)を読んで相補的なRNAを1本鎖で合成。塩基対は A-U / G-C</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>転写 (transcription):</strong> <span class="tag">RNAポリメラーゼ</span>が2本鎖DNAをほどき、片方の鎖(<span class="tag">鋳型鎖 / template strand</span>)に相補的な塩基を持つ RNA を <strong>5'→3' 方向に</strong>1本鎖で合成する。塩基対規則は <strong>A(DNA)-U(RNA)</strong>、<strong>T(DNA)-A(RNA)</strong>、<strong>G-C</strong>、<strong>C-G</strong>。
+</div>
+
+<h3>RNAの3つの種類</h3>
+<table>
+<tr><th>RNA</th><th>役割</th></tr>
+<tr><td><strong>mRNA(メッセンジャーRNA)</strong></td><td>タンパク質のアミノ酸配列情報を運ぶ翻訳の鋳型。今日の主役</td></tr>
+<tr><td><strong>tRNA(トランスファーRNA)</strong></td><td>翻訳時にアミノ酸をリボソームまで運ぶ</td></tr>
+<tr><td><strong>rRNA(リボソームRNA)</strong></td><td>リボソームの構成成分。翻訳の触媒本体</td></tr>
+</table>
+
+<div class="example">
+<strong>複製との対比で覚える:</strong>
+<ul>
+<li>複製: DNA 2本鎖 → DNA 2本鎖(両方の鎖を鋳型に使い、2本鎖のまま)</li>
+<li>転写: DNA 2本鎖 → RNA 1本鎖(<strong>片方の鎖だけ</strong>鋳型として使い、生成物も1本)</li>
+<li>共通: どちらも <strong>5'→3'</strong> 合成、相補的塩基対で正確性を担保</li>
+</ul>
+</div>
+
+<div class="caution">
+<strong>「鋳型鎖」と「センス鎖」で混乱しがち:</strong><br>
+・<strong>鋳型鎖 (template)</strong> = RNAポリメラーゼが実際に読む鎖(3'→5'方向に読まれる)<br>
+・<strong>センス鎖 (coding strand)</strong> = 鋳型鎖の相方。配列は生成RNAとほぼ同じ(TがUに変わるだけ)<br>
+教科書によっては「アンチセンス鎖 = 鋳型鎖」と書く場合もある。試験ではどちらの用語が使われているか、文脈を確認する。
+</div>
+
+<p class="bridge">→ 原核生物ではここで作ったRNAをそのままタンパク質合成の鋳型にする。真核生物は違う。加工が入る。</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section>
+<h2>9. mRNAの転写後修飾: キャップ・ポリA・スプライシング</h2>
+
+<figure>
+  <img src="slides/lec10/p-18.png" alt="原核と真核のmRNA">
+  <figcaption>▶ p18: 原核生物は転写RNAをほぼそのまま翻訳。真核生物は転写後修飾を挟む</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>真核生物のmRNA成熟には3つの修飾が入る:</strong>
+<ol>
+<li><strong>5'キャップ構造</strong> — 5'末端に <span class="tag">7-メチルグアノシン (m⁷G)</span> を「逆向きの3リン酸結合」でつける。翻訳開始の目印、およびエキソヌクレアーゼからの保護</li>
+<li><strong>3'ポリA構造</strong> — 3'末端に 20〜50個(スライド値。実際のヒトでは100〜250個程度)の <strong>A</strong> を数珠状につける。mRNAの安定化と核外輸送</li>
+<li><strong>スプライシング</strong> — タンパク質にならない <span class="tag">イントロン</span>を切り出し、翻訳される <span class="tag">エキソン</span> だけを繋ぐ</li>
+</ol>
+</div>
+
+<figure>
+  <img src="slides/lec10/p-19.png" alt="キャップ構造とポリA構造">
+  <figcaption>▶ p19: キャップは 7-メチルグアノシンが5'-5'三リン酸結合(向きが「逆さ」)で付く独特の構造。ポリAは20〜50(教科書によっては〜250)のAが並ぶ</figcaption>
+</figure>
+
+<h3>キャップ構造の要点</h3>
+<ul>
+<li>普通のRNAは 5'→3' 方向に -PO-O-5'-Sugar-3'-O-PO- がつながる</li>
+<li>キャップだけは <strong>5'-5' 三リン酸結合</strong> — つまりRNAの5'末端に、逆向きにグアノシンがくっつく</li>
+<li>そのグアニンのN7が<strong>メチル化</strong>されている(だから m⁷G)</li>
+<li>翻訳装置(リボソーム)がこのキャップを目印にmRNAを認識する</li>
+</ul>
+
+<figure>
+  <img src="slides/lec10/p-20.png" alt="スプライシング機構">
+  <figcaption>▶ p20: スプライシングは2回のエステル交換で進む。アデノシンの2'-OHが求核種として働き、イントロンを「投げ縄状」に切り出す</figcaption>
+</figure>
+
+<h3>スプライシングの反応機構</h3>
+<ol>
+<li><strong>1回目のエステル交換:</strong> イントロン内にある<strong>アデノシンの 2'-OH</strong> が、上流のエキソン-イントロン境界のリン酸ジエステルを求核攻撃。イントロンの5'端が このアデノシンの2'位に結合 → <strong>投げ縄(lariat)構造</strong>ができる</li>
+<li><strong>2回目のエステル交換:</strong> 遊離したエキソン3'-OHが、イントロン-下流エキソン境界を求核攻撃。<strong>エキソン同士が連結</strong>し、投げ縄型のイントロンが切り出される</li>
+</ol>
+
+<div class="example">
+<strong>RNAならではの反応:</strong> DNAには 2'-OH がない(要点8参照)ので、この機構は成立しない。<strong>RNAが2'-OHを持つ</strong>ことが、①スプライシングの求核種、②リボザイム(RNAが酵素として働く)、③リボースの反応性(RNAの化学的不安定さ) の全てにつながる。「なぜDNAは長期保存に向き、RNAは短時間の作業コピーなのか」の化学的な理由もここ。
+</div>
+
+<div class="caution">
+<strong>ここは細かい点で問われやすい:</strong><br>
+・スプライシングを担うのは <strong>スプライソソーム</strong>(snRNAとタンパク質の複合体)。「酵素」ではなく<strong>リボヌクレオタンパク質複合体</strong>。<br>
+・切り出されるイントロンは<strong>直線状ではなく投げ縄状</strong>(アデノシンの2'-OHと5'-リン酸の間に分岐)。この形が試験でよく問われる。<br>
+・エキソン (exon) とイントロン (intron) は名前で混同しやすい。<strong>ex</strong>on = expressed(発現する)、<strong>in</strong>tron = intervening(間に入る)で覚える。
+</div>
+
+<h3>まとめ表: 原核 vs 真核</h3>
+<table>
+<tr><th></th><th>原核生物(細菌)</th><th>真核生物(ヒトなど)</th></tr>
+<tr><td>転写と翻訳の場所</td><td>同じ細胞質で同時進行</td><td>転写は核内、翻訳は細胞質(分離)</td></tr>
+<tr><td>キャップ・ポリA</td><td>なし</td><td>あり</td></tr>
+<tr><td>イントロン</td><td>基本的になし</td><td>あり(スプライシング必須)</td></tr>
+<tr><td>mRNAの寿命</td><td>短い(数分)</td><td>比較的長い(数時間〜)</td></tr>
+</table>
+
+<p class="bridge">→ 次回以降は、この成熟mRNAが実際にタンパク質になる過程(翻訳)。tRNA・rRNA・遺伝暗号(コドン表)がその舞台。</p>
+</section>
+
+<hr style="margin:3em 0 1.5em;border:none;border-top:1px solid #ddd;">
+<p style="font-size:0.85em;color:#789;">元資料: 生物有機化学 第10回講義資料(どど 孝介先生, 2026.6.23)/ スライド画像は <code>notes/slides/lec10/</code> に格納。</p>
+
+</body>
+</html>

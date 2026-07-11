@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>数値解析 第1回 - 本講義の概要(数値計算基礎)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.2em;
+  color: #333;
+  border-left: 6px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.05em;
+  margin-top: 1.5em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.9em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; }
+.meta {
+  font-size: 0.9em;
+  color: #666;
+  margin-top: -0.5em;
+}
+.stars { color: #f57c00; letter-spacing: 0.1em; }
+.small { font-size: 0.9em; color: #555; }
+.slide-cut{margin:1em 0;text-align:center}
+.slide-cut img{max-width:100%;border:1px solid #ccc;border-radius:4px}
+.slide-cut figcaption{font-size:.85em;color:#666;margin-top:.3em}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 第1回: 本講義の概要(数値計算基礎)</h1>
+<p class="meta">担当: 若尾真治 / 電気・情報生命工学科 / 2026-04-14</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border-left:none;padding-left:0;margin-top:0.5em;">学習ロードマップ</h2>
+  <p>第1回はガイダンス回で、講義全体を貫く <strong>「なぜ数値解析が必要か」</strong> の動機付けが中心。誤差論(丸め誤差・打切り誤差など)は第13回で本格的に扱う。第1回で押さえるべきは <em>問題意識の枠組み</em> と <em>これから何を学ぶかの地図</em> の2点。</p>
+  <p>下の順序は<strong>前提依存</strong>(A→B)で並べた。①シミュレーションの定義 → ②理論式vs数値計算の対比 → ③解析解の限界 → ④離散化 → ⑤テーマ地図、という流れ。</p>
+
+  <ol class="roadmap">
+    <li>
+      <strong>シミュレーションと数値解析の位置づけ <span class="stars">[★★★]</span></strong> — 実験の補助手段 → コンピュータの発達で「本格的な数値実験」に格上げ。<br>
+      <span class="why">なぜ最初: 講義全体の動機。これが分かっていないと個々の手法が浮く。試験の論述で問われる可能性。</span>
+    </li>
+    <li>
+      <strong>物理現象を再現する2つのアプローチ:理論的な式 と 数値的な計算 <span class="stars">[★★★]</span></strong> — 定性的理解には解析解、定量的解析には数値解。RL回路が典型例。<br>
+      <span class="why">なぜここ: シミュレーションを実装するときの2本柱。これ自体が到達目標「コンピュータを解析の道具として使える」の骨格。</span>
+    </li>
+    <li>
+      <strong>解析解が存在しない/使えない状況 <span class="stars">[★★★]</span></strong> — 現実の問題では解析解は「希」。シラバスにも明記された講義の出発点。<br>
+      <span class="why">なぜここ: 数値解析が必要になる理由。要点2の「なぜ数値計算するのか」への答え。</span>
+    </li>
+    <li>
+      <strong>連続値と離散値のギャップ(補間の必要性) <span class="stars">[★★]</span></strong> — 対象は連続、計算機は離散。間を「補う」必要が生じる。<br>
+      <span class="why">なぜここ: 第2回「補間」の直接の伏線。第1回でも例(棒の温度分布)として登場。</span>
+    </li>
+    <li>
+      <strong>講義全11テーマの分類地図 <span class="stars">[★★]</span></strong> — 補間 / 数値積分 / 非線形方程式 / 偏微分方程式 / 常微分方程式 / 連立一次方程式 / 誤差。数学的分類ごとに計算機向きアルゴリズムを学ぶ。<br>
+      <span class="why">なぜここ: これから何を学ぶかの俯瞰。試験範囲の全体像。</span>
+    </li>
+    <li>
+      <strong>成績評価と第1回課題 <span class="stars">[★]</span></strong> — 試験80% + レポート20%。第1回課題は「電磁気学の理論式から現実適用時の難点を考える」A4一枚、Moodle提出。<br>
+      <span class="why">なぜ最後: 内容理解と直接関係ないが、締切・提出形式は絶対に外せない実務情報。</span>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 深掘り 1 ============ -->
+<section>
+  <h2>1. シミュレーションと数値解析の位置づけ</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> <em>シミュレーション</em>とは、本格的な実験に伴うコスト(費用・期間)や危険を軽減するための<strong>模擬実験</strong>。<em>数値解析</em>はそのシミュレーションを計算機上で行うための技術体系。
+  </div>
+
+  <h3>具体例(スライドから)</h3>
+  <div class="example">
+    <ul>
+      <li>ミニチュア模型を使った部屋の模様替え</li>
+      <li>模型飛行機を用いた風洞実験</li>
+    </ul>
+    <p>これらは <strong>物理的な</strong>模擬実験。数値解析はこれを <strong>コンピュータの中の</strong>模擬実験にする。</p>
+    <p><strong>電気系の実例(担当教員の専門):</strong> 電磁界シミュレーション、エネルギーマネジメントシステム、電気回路の過渡応答解析。実機を作らず、CAE (Computer Aided Engineering) で設計検証する。</p>
+  </div>
+
+  <h3>「補助手段」から「本格的な数値実験」への格上げ</h3>
+  <p>資料の流れを要約すると:</p>
+  <table>
+    <tr><th>段階</th><th>位置づけ</th><th>理由</th></tr>
+    <tr><td>従来</td><td>実験の<strong>補助手段</strong></td><td>計算機が非力で、粗い近似しかできなかった</td></tr>
+    <tr><td>現在</td><td><strong>本格的な数値実験</strong>/未知領域を開拓する先駆的役割</td><td>計算機性能の飛躍的向上により、物理現象を忠実に再現できるようになった</td></tr>
+  </table>
+  <p class="small">資料5ページ目に「コンピュータ(計算機)の性能の飛躍的向上」の具体例が空欄になっている(講義中に口頭で埋める設計)。文脈的には CPU / GPU / メモリ / ストレージ / 並列計算 などが入る想定。</p>
+
+  <h3>典型問題と解法パターン</h3>
+  <p><strong>Q:「数値解析(シミュレーション)は何のために行うか、簡潔に述べよ。」</strong></p>
+  <p>A: 本格的な実験に伴うコスト(費用・期間)と危険を軽減する補助手段として発展したが、計算機性能の向上により、現在は本格的な数値実験として物理現象を計算機内で忠実に再現し、未知の領域を開拓する役割も果たす。<em>(キーワード: コスト・危険・忠実に再現・未知領域)</em></p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 「シミュレーション = 近似・妥協」ではない。<strong>本格的な数値実験</strong>という位置づけを外すと、この講義の狙いを外す。「解析的に解けない現実問題を扱う唯一の手段」というニュアンスを押さえる。
+  </div>
+
+  <p class="bridge">→ 次: では計算機の中で物理現象をどう再現するか。手段は2つある。</p>
+</section>
+
+<!-- ============ 深掘り 2 ============ -->
+<section>
+  <h2>2. 物理現象を再現する2つのアプローチ: 理論式 と 数値計算</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> コンピュータの中で物理現象を再現する方法は
+    <ol style="margin:0.4em 0;">
+      <li><strong>理論的な式</strong> — 支配方程式の <em>解析解</em>を使う(定性的理解に有効)</li>
+      <li><strong>数値的な計算</strong> — 支配方程式を <em>数値的に</em>解く(定量的解析に必要)</li>
+    </ol>
+    である。両者は排他ではなく補完関係。
+  </div>
+
+  <h3>資料の例題: RL回路の過渡現象</h3>
+  <div class="example">
+    <p>スイッチを \(t=0\) で閉じた後の電流 \(i(t)\) の振る舞いを知りたい。支配方程式は</p>
+    \[
+    L \frac{di(t)}{dt} + R\, i(t) = E \tag{1}
+    \]
+    <p>ここで \(L\) [H] はインダクタンス、\(R\) [\(\Omega\)] は抵抗、\(E\) [V] は起電力。</p>
+
+    <p><strong>アプローチ1: 理論的な式(解析解)</strong>。式(1)を積分すると</p>
+    \[
+    i(t) = \frac{E}{R}\!\left(1 - e^{-\frac{R}{L}t}\right) \tag{2}
+    \]
+    <p>これを見れば <em>「初期は0で、時定数 \(L/R\) で \(E/R\) に漸近する」</em> という定性的性質が一目で読める。</p>
+
+    <p><strong>回路の等価図と解析解のグラフ(\(E=R=L=1\) のとき):</strong></p>
+    <figure class="slide-cut"><img src="slides/p06.png" alt="RL回路の等価図と、i(t)がE/Rに漸近する解析解の曲線"><figcaption>講義スライド p.6(第1回)</figcaption></figure>
+  </div>
+
+  <h3>2つのアプローチの比較</h3>
+  <table>
+    <tr><th></th><th>理論的な式(解析解)</th><th>数値的な計算</th></tr>
+    <tr><td>形式</td><td>\(i(t)=\frac{E}{R}(1-e^{-Rt/L})\) のような閉じた式</td><td>離散時刻 \(t=0.00,\,0.05,\,0.10,\dots\) での数値の並び(表)</td></tr>
+    <tr><td>強み</td><td><strong>定性的</strong>な理解に有効(時定数・漸近値がすぐ読める)</td><td><strong>定量的</strong>な解析に必要(現実問題で唯一の道)</td></tr>
+    <tr><td>限界</td><td>複雑な現実問題では式が導出できない</td><td>離散化に伴う誤差が入る(→第13回)</td></tr>
+    <tr><td>ゴール</td><td>「なぜそうなるか」を掴む</td><td>「実際にいくつになるか」を出す</td></tr>
+  </table>
+
+  <h3>典型問題と解法パターン</h3>
+  <p><strong>Q:「解析解と数値解の役割の違いを、RL回路の例で述べよ。」</strong></p>
+  <p>A: RL回路の式(1)の解析解(2)は、時定数 \(L/R\) と定常値 \(E/R\) という定性的な性質を式の形から直接読み取れる。一方、\(R\) や \(L\) が時間や電流に依存するような現実の非線形回路では解析解が得られず、時刻を離散化して \(i(t)\) の数値を表として順次求める必要がある。前者は現象理解、後者は具体的な値の予測に用いる。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>「数値計算 = 精度が高い」ではない。<strong>解析解が使えるなら解析解の方が正確</strong>(誤差ゼロ)。数値計算は「解析解が得られない/使いにくい問題で仕方なく使う」のが基本姿勢。ただし現実の工学問題ではその「仕方なく」の方が圧倒的多数、というのが本講義の出発点。
+  </div>
+
+  <p class="bridge">→ 次: なぜ現実問題では解析解が使えなくなるのか。</p>
+</section>
+
+<!-- ============ 深掘り 3 ============ -->
+<section>
+  <h2>3. 解析解が存在しない/使えない状況</h2>
+
+  <div class="key-point">
+    <strong>シラバスの核となる主張(資料10ページ):</strong> 工学における現実の諸問題では、モデル化 → 定式化 → 解の導出 という過程を経るが、この時<strong>解析的な解が存在することは希</strong>である。従ってコンピュータを用いて数値的に解を求めることになる。
+  </div>
+
+  <h3>解析解が使えなくなる典型パターン</h3>
+  <div class="example">
+    <p>資料7ページの示唆(空欄になっているブロックの文脈)から読み取れる代表的な事情:</p>
+    <ul>
+      <li><strong>係数が定数でない</strong>: RL回路で \(R\), \(L\) が電流や温度に依存する場合、式(1)は非線形になり式(2)のような閉形式は書けない</li>
+      <li><strong>形状が複雑</strong>: 単純な矩形領域ではない実機の電磁界(モーター、変圧器)</li>
+      <li><strong>境界条件が単純でない</strong>: 一様でない境界温度、時間変動する電圧源</li>
+      <li><strong>方程式が非線形</strong>: 磁性体の飽和、半導体の非線形特性</li>
+    </ul>
+    <p>これらの場合、支配方程式は書けても解析解が得られない。→ <strong>コンピュータを用いて定量的に解析する</strong>ことが必要になる。</p>
+  </div>
+
+  <h3>離散化された解の見た目</h3>
+  <p>数値計算の結果は、資料7ページ右の表のように、離散時刻での値の並びとして得られる:</p>
+  <table style="width:auto;">
+    <tr><th>\(t\)</th><th>\(i(t)\)</th></tr>
+    <tr><td>0.00</td><td>0</td></tr>
+    <tr><td>0.05</td><td>\(\cdots\)</td></tr>
+    <tr><td>0.10</td><td>\(\cdots\)</td></tr>
+    <tr><td>\(\vdots\)</td><td>\(\vdots\)</td></tr>
+    <tr><td>4.00</td><td>\(\cdots\)</td></tr>
+  </table>
+  <p>解析解のような「式」ではなく、「数値の表」として答えが得られるのが数値解析の特徴。</p>
+
+  <h3>典型問題と解法パターン</h3>
+  <p><strong>Q:「なぜ数値解析が必要か、シラバスの言葉に即して述べよ。」</strong></p>
+  <p>A: 工学の現実問題を解く場合、物理現象のモデル化・定式化・解の導出という過程を経るが、解析的な解が存在することは希である。そのためコンピュータを用いて数値的に解を求める必要がある。本講義では工学上の諸問題を数学的に分類し、その主なものについて計算機向きのアルゴリズムを学ぶ。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>「解析的に解ける」= 変数分離とかで求まる、ではない。特殊関数(Bessel, Legendre など)で書けても、実用上は数値評価が必要になる場合が多い。「解の <em>値</em> を得るのに結局計算機を使う」ケースまで含めて「数値的に解く」と考える方が講義の趣旨に合う。
+  </div>
+
+  <p class="bridge">→ 次: 計算機で解くには連続な対象を離散化する必要がある。その最も基本的な操作が「補間」。</p>
+</section>
+
+<!-- ============ 深掘り 4 ============ -->
+<section>
+  <h2>4. 連続値と離散値のギャップ(補間の必要性)</h2>
+
+  <div class="key-point">
+    <strong>核となる非対称性:</strong> <em>計算する対象</em>(物理現象)は<strong>連続値</strong>であることが多い。しかし<em>計算機が扱える</em>のは<strong>離散的(飛び飛び)</strong>な値。この隙間を埋める操作の一つが<strong>補間</strong>。
+  </div>
+
+  <h3>資料の例: 棒の温度分布</h3>
+  <div class="example">
+    <p>棒の温度 \(y\) は場所 \(x\) の連続関数だが、計算機で扱えるのは \(x_0, x_1, x_2, \dots, x_5\) のような離散点での値だけ。<strong>\(x_1\) と \(x_2\) の間の値を知りたければ、既知点から補間する</strong>必要がある。</p>
+
+    <figure class="slide-cut"><img src="slides/p11.png" alt="棒の温度分布: 左は連続関数、右は離散点x0-x5の値と、x1とx2の間を補間する様子"><figcaption>講義スライド p.11(第1回)</figcaption></figure>
+    <p class="small">左: 実際の温度分布は連続関数。右: 計算機の中では離散点 \(x_0, x_1, \dots, x_5\) の値だけを持つ。\(x_1\)と\(x_2\)の間の値を求めたければ、隣接点の値から <strong>補間</strong> する。</p>
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <p><strong>Q:「補間はなぜ必要か、一行で答えよ。」</strong></p>
+  <p>A: 物理現象の対象量は連続値だが、計算機が扱えるのは離散点での値のみで、離散点<em>間</em>の値は与えられていないため、既知の前後の値から間の値を推定する必要があるから。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 補間(interpolation)と外挿(extrapolation)は違う。<strong>補間は「与えられた点の内側」を推定</strong>する操作で、「外側」を推定するのは外挿。第2回で補間の具体手法(線形・多項式・スプラインなど)を扱うが、その前提として <em>離散化された対象しか計算機は持てない</em> という事実が今回の第1回の主張。
+  </div>
+
+  <p class="bridge">→ 次: 補間以外にも、講義では6種類の数学的問題を数値的に扱う。全体地図を確認する。</p>
+</section>
+
+<!-- ============ 深掘り 5 ============ -->
+<section>
+  <h2>5. 講義全11テーマの分類地図</h2>
+
+  <div class="key-point">
+    <strong>本講義の設計思想:</strong> 工学上の諸問題を <em>数学的に分類</em> し、それぞれについて <strong>計算機向きのアルゴリズム</strong> を学ぶ。分類は「補間・数値積分・非線形方程式・偏微分方程式・常微分方程式・連立一次方程式」+「誤差」。
+  </div>
+
+  <h3>授業計画(資料11ページ)</h3>
+  <table>
+    <tr><th>回</th><th>テーマ</th><th>数学的問題タイプ</th><th>典型例</th></tr>
+    <tr><td>1</td><td>オリエンテーション(数値計算の基礎)</td><td>—</td><td>本回</td></tr>
+    <tr><td>2</td><td>補間</td><td>離散→連続の推定</td><td>棒の温度分布の中間点</td></tr>
+    <tr><td>3-4</td><td>数値積分(その1・その2)</td><td>定積分の近似</td><td>\(\int_{-1}^{1}\frac{2}{1+x^2+e^{1/(x+2)}}dx\)</td></tr>
+    <tr><td>5</td><td>非線形方程式</td><td>\(f(x)=0\) の根</td><td>Newton法など</td></tr>
+    <tr><td>6</td><td>偏微分方程式(差分法の基礎)</td><td>PDE 離散化の入口</td><td>—</td></tr>
+    <tr><td>7</td><td>偏微分方程式(ポアソン方程式)</td><td>楕円型 PDE</td><td>\(\nabla^2 V = 0\) 静電界</td></tr>
+    <tr><td>8</td><td>偏微分方程式(波動方程式,拡散方程式)</td><td>双曲型/放物型 PDE</td><td>1次元熱伝導 \(\partial_t u = k^2 \partial_x^2 u\)</td></tr>
+    <tr><td>9-10</td><td>常微分方程式(その1・その2)</td><td>ODE 初期値問題</td><td>RL回路(式(1))</td></tr>
+    <tr><td>11</td><td>連立一次方程式(直接法)</td><td>\(A\mathbf{x}=\mathbf{b}\)</td><td>Gauss消去法など</td></tr>
+    <tr><td>12</td><td>連立一次方程式(反復法)</td><td>同上</td><td>Jacobi, Gauss-Seidel など</td></tr>
+    <tr><td>13</td><td>数値計算における誤差</td><td>誤差論(丸め/打切り/桁落ち)</td><td>—</td></tr>
+    <tr><td>14</td><td>理解度確認(筆記試験)</td><td>—</td><td>配点80%</td></tr>
+  </table>
+
+  <h3>第1回で言及された具体例と後続テーマの対応</h3>
+  <ul>
+    <li><strong>RL回路(スライド p6-7)</strong> → 第9-10回「常微分方程式」の中心例</li>
+    <li><strong>棒の温度分布(スライド p12)</strong> → 第2回「補間」+ 第8回「熱伝導方程式」</li>
+    <li><strong>複雑な被積分関数(スライド p13)</strong> → 第3-4回「数値積分」</li>
+    <li><strong>\(\nabla^2 V = 0\)(スライド p14)</strong> → 第7回「ポアソン方程式」</li>
+    <li><strong>1次元熱伝導方程式(スライド p15)</strong> → 第8回「拡散方程式」</li>
+  </ul>
+
+  <h3>到達目標(資料10ページ)</h3>
+  <div class="example">
+    <p>静電界における電位分布の解析、電気回路における過渡応答解析など、<strong>基礎的な物理現象のシミュレーション</strong>を行うことができる(初歩的な範囲で、<strong>コンピュータを解析の道具として使える</strong>)ようになること。</p>
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <p><strong>Q:「本講義で扱う数学的問題を3つ以上挙げよ。」</strong></p>
+  <p>A: 補間、数値積分、非線形方程式、常微分方程式、偏微分方程式、連立一次方程式、および数値計算における誤差。それぞれについて計算機向きのアルゴリズムを学ぶ。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 誤差(丸め誤差・打切り誤差・桁落ち)は<strong>第13回</strong>で本格的に扱う。第1回では誤差論には踏み込まず、「離散化する時点で誤差が入る」という問題意識だけが暗黙に流れる。第1回のガイダンス段階で誤差論の細部を暗記しようとしなくてよい。
+  </div>
+
+  <p class="bridge">→ 次: 講義全体の枠組みは押さえた。最後に成績評価と第1回課題の実務情報。</p>
+</section>
+
+<!-- ============ 深掘り 6 ============ -->
+<section>
+  <h2>6. 成績評価と第1回課題</h2>
+
+  <div class="key-point">
+    <strong>評価:</strong> 試験 <strong>80%</strong>(第14回、対面筆記) + レポート <strong>20%</strong>(講義時間中に提示、Moodle提出)。試験の重みが極めて大きい。
+  </div>
+
+  <h3>第1回課題(資料の最終ページ)</h3>
+  <div class="example">
+    <p><strong>課題:</strong> 電磁気学の講義で学んだ様々な電磁現象の理論的な式から一つを選び、それを <strong>現実の問題に適用するときに遭遇する難点</strong> を考え、A4一枚以内にまとめて Moodle 経由で提出。</p>
+    <ul>
+      <li><strong>フォーマット:</strong> 冒頭に <em>学籍番号・氏名・課題番号</em> を記載</li>
+      <li><strong>ファイル名:</strong> <code>学籍番号_氏名_2026_No1.pdf</code></li>
+      <li><strong>提出締切:</strong> 4/14(火) 14:30</li>
+    </ul>
+  </div>
+
+  <h3>課題の解き方の方針(第1回の趣旨に沿った答え方)</h3>
+  <p>「難点」= 解析解が使えなくなる事情。第1回のスライドから読み取れる典型パターンをそのまま当てはめると書きやすい:</p>
+  <ul>
+    <li>係数(誘電率・透磁率・導電率)が場所や時間の関数になる</li>
+    <li>境界形状が複雑(単純な矩形・円柱ではない)</li>
+    <li>非線形性(磁性体の飽和など)</li>
+    <li>境界条件の不均一性・時間変動</li>
+  </ul>
+  <p>これらのどれかに絡めて「だから数値解析が必要」で締めると、講義の趣旨に沿った答えになる。</p>
+
+  <div class="caution">
+    <strong>注意:</strong> ファイル名の形式(<code>学籍番号_氏名_2026_No1.pdf</code>)と締切(4/14 14:30)を外すと減点される可能性が高い。冒頭の <em>学籍番号・氏名・課題番号</em> の3点セットも必須。
+  </div>
+
+  <p class="bridge">→ ロードマップ完了。以下、試験対策として出題予測の表をまとめる。</p>
+</section>
+
+<!-- ============ 出題予測 ============ -->
+<section>
+  <h2>出題予測(第14回筆記試験対策)</h2>
+  <p>過去問は無いため、資料の <strong>赤字強調</strong>(補助手段、本格的な、定性的、定量的、コンピュータを解析の道具として使える、解析的な解が存在することは希、計算機向きのアルゴリズム、離散的、間の値を補う、数値積分)から出題予測を組み立てた。</p>
+
+  <table>
+    <tr><th>問題タイプ</th><th>該当要点</th><th>予想される問い方</th><th>重要度</th></tr>
+    <tr>
+      <td>定義・記述</td>
+      <td>要点1</td>
+      <td>「数値解析(シミュレーション)は何のために行うか」「補助手段から本格的な数値実験に格上げされた理由」</td>
+      <td><span class="stars">★★☆</span></td>
+    </tr>
+    <tr>
+      <td>比較・論述</td>
+      <td>要点2</td>
+      <td>「理論解と数値解の役割の違いをRL回路の例で説明せよ」「定性的理解と定量的解析の違い」</td>
+      <td><span class="stars">★★★</span></td>
+    </tr>
+    <tr>
+      <td>論証</td>
+      <td>要点3</td>
+      <td>「なぜ数値解析が必要か」「解析解が使えなくなる典型的な事情を挙げよ」</td>
+      <td><span class="stars">★★★</span></td>
+    </tr>
+    <tr>
+      <td>概念</td>
+      <td>要点4</td>
+      <td>「補間はなぜ必要か」「連続値と離散値の関係を図示せよ」</td>
+      <td><span class="stars">★★☆</span></td>
+    </tr>
+    <tr>
+      <td>俯瞰</td>
+      <td>要点5</td>
+      <td>「本講義で扱う数学的問題を分類せよ」— 第1回単独では出にくいが、他回と組み合わされる可能性</td>
+      <td><span class="stars">★☆☆</span></td>
+    </tr>
+    <tr>
+      <td>計算</td>
+      <td>—</td>
+      <td>第1回はガイダンス回のため計算問題の直接出題は<strong>想定しにくい</strong>。RL回路の解析解を書かせる等の応用は要点2と結合する形で。</td>
+      <td><span class="stars">★☆☆</span></td>
+    </tr>
+  </table>
+
+  <div class="caution">
+    <strong>試験対策の総評:</strong> 第1回は<strong>用語と趣旨の暗記</strong>で十分得点できる範囲。赤字強調ワード(補助手段/本格的な数値実験/定性的vs定量的/解析的な解が存在することは希/計算機向きのアルゴリズム/離散的/間の値を補う)を答案に散りばめる練習をしておくと安全。事前予測にあった「丸め誤差・桁落ち」は<strong>第1回の範囲ではなく第13回</strong>なので、第1回対策としては優先度を落としてよい。
+  </div>
+</section>
+
+</body>
+</html>

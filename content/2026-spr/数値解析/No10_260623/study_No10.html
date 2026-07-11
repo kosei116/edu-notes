@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>数値解析 第10回 - 常微分方程式</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+  border-left: 5px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; text-align: center; }
+th { background: #f0f0f0; }
+.blank {
+  background: #ffe082;
+  padding: 0 0.3em;
+  border-radius: 3px;
+  font-weight: bold;
+}
+.pred-table td:first-child { font-weight: bold; background: #fafafa; }
+svg { display: block; margin: 1em auto; }
+.slide-cut{margin:1em 0;text-align:center}
+.slide-cut img{max-width:100%;border:1px solid #ccc;border-radius:4px}
+.slide-cut figcaption{font-size:.85em;color:#666;margin-top:.3em}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 第10回: 常微分方程式</h1>
+
+<p>担当: 若尾真治先生 / 2026-06-23 / 資料14枚</p>
+
+<!-- ================= 学習ロードマップ ================= -->
+<section class="roadmap-section">
+  <h2 style="border:none; padding:0; margin-top:0;">学習ロードマップ</h2>
+  <p>この資料は<strong>1本の非線形RL回路の例題</strong>を軸に、離散化の3段階（オイラー → 中点法 → ルンゲ・クッタ）を並べる構成。前提依存に沿ってこの順で進める。</p>
+
+  <ol class="roadmap">
+    <li>
+      <strong>ODE初期値問題と積分形での定式化 [★★★]</strong> — <em>\(i(t_{k+1}) = i(t_k) + \int_{t_k}^{t_{k+1}} f(i,t)\,dt\) が全ての出発点</em><br>
+      <span class="why">なぜ最初: この積分の「\(f\) をどう代表させるか」がオイラー・中点・RKの分岐点になる</span>
+    </li>
+    <li>
+      <strong>例題のRL回路と支配方程式 [★★★]</strong> — <em>非線形 \(R=1+3i^2\)、ランプ電圧 \(v(t)\)、\(i(0)=0\)</em><br>
+      <span class="why">なぜ2番: 全スライドがこの回路を共通題材にしているので、これを掴まないと後の式が読めない</span>
+    </li>
+    <li>
+      <strong>オイラー法（陽的） [★★★]</strong> — <em>\(t_k\) での傾き \(f(i(t_k),t_k)\) で区間を代表</em><br>
+      <span class="why">なぜ3番: 最も単純な離散化。中点・RKはこの改良として理解する</span>
+    </li>
+    <li>
+      <strong>オイラー法の手計算演習（\(\Delta t=0.025\)） [★★★]</strong> — <em>資料の穴埋め表を実際に埋める</em><br>
+      <span class="why">なぜここ: 計算問題として出やすい。手を動かして初めて刻み幅の意味が体感できる</span>
+    </li>
+    <li>
+      <strong>中点法 [★★]</strong> — <em>\(t_k + \Delta t/2\) の傾きで代表。オイラーで半歩進めた点を利用</em><br>
+      <span class="why">なぜここ: 「区間内のどこの傾きで代表するか」の別解。RK2の特別ケース</span>
+    </li>
+    <li>
+      <strong>ルンゲ・クッタ法（2次）の導出 [★★★]</strong> — <em>テーラー展開2次まで一致させて \(\alpha,\beta,\gamma_1,\gamma_2\) を決定</em><br>
+      <span class="why">なぜここ: 資料でもっとも紙面を割いている山場。式導出の穴埋めが試験直撃</span>
+    </li>
+    <li>
+      <strong>ルンゲ・クッタ法（4次） [★★]</strong> — <em>\(d_1,\dots,d_4\) の重み付き平均 \((d_1+2d_2+2d_3+d_4)/6\)</em><br>
+      <span class="why">なぜ最後: RK2の理屈が分かれば公式暗記に近い。実務でよく使う</span>
+    </li>
+  </ol>
+
+  <h3>出題予測（詳細は末尾表）</h3>
+  <ul>
+    <li><strong>定義問題:</strong> オイラー法・中点法・RKの図示と式</li>
+    <li><strong>計算問題:</strong> \(\Delta t=0.025\) の手計算表（要点4）</li>
+    <li><strong>論証問題:</strong> RK2導出の穴埋め（要点6の \(\alpha,\beta,\gamma\) 関係式）</li>
+    <li><strong>図示問題:</strong> \(di/dt\) をどこで評価するかの図（要点3, 5）</li>
+  </ul>
+</section>
+
+<!-- ================= 1. 積分形 ================= -->
+<section>
+<h2>1. ODE初期値問題と積分形での定式化</h2>
+
+<div class="key-point">
+  <strong>定義:</strong> 初期値問題 \(\dfrac{di}{dt}=f(i,t),\ i(0)=i_0\) は、両辺を \([t_k, t_{k+1}]\) で積分して
+  \[
+  i(t_{k+1}) = i(t_k) + \int_{t_k}^{t_{k+1}} \frac{di}{dt}\,dt = i(t_k) + \int_{t_k}^{t_{k+1}} f(i,t)\,dt
+  \]
+  と書き直せる。<strong>この積分をどう近似するかが全ての差分法の本質。</strong>
+</div>
+
+<h3>具体例: なぜ「積分形」に書き換えるのか</h3>
+<div class="example">
+  <p>微分方程式のままだと「\(t_{k+1}\) の値を直接出す式」にならない。積分形にすると<br>
+  「<span style="color:#1976d2;">現在値 \(i(t_k)\)</span> に <span style="color:#43a047;">区間 \([t_k, t_{k+1}]\) での増分</span> を足す」という漸化式の形になる。</p>
+  <p>あとは <strong>区間内の傾き \(f(i,t)\) を何かの代表値で置き換える</strong>と、増分 = 代表傾き × \(\Delta t\) で片付く。</p>
+  <ul>
+    <li>オイラー法: 代表を「左端 \(t_k\)」に取る</li>
+    <li>後退オイラー法: 代表を「右端 \(t_{k+1}\)」に取る（本資料には未登場）</li>
+    <li>中点法: 代表を「区間中央 \(t_k+\Delta t/2\)」に取る</li>
+    <li>ルンゲ・クッタ: 複数点で評価して重み付き平均</li>
+  </ul>
+</div>
+
+<h3>典型問題と解法パターン</h3>
+<p>「積分形 \(i(t_{k+1}) = i(t_k) + \int f\,dt\) を書け」だけの問題は稀。だが、全ての方法の式変形の出発点として書けるようにしておく。</p>
+
+<div class="caution">
+  <strong>誤解しやすい点:</strong> 「積分の中の \(f(i,t)\) 」の \(i\) は<strong>時間の関数</strong>であって定数ではない。だから解析的には積分できず、離散化で近似する。「なぜ数値計算が必要か」の根本理由がここ。
+</div>
+
+<p class="bridge">→ 次の要点2で、この \(f\) が具体的に何になるかを例題で決める。</p>
+</section>
+
+<!-- ================= 2. 例題のRL回路 ================= -->
+<section>
+<h2>2. 例題: 非線形RL回路</h2>
+
+<div class="key-point">
+  <strong>回路:</strong> \(L=1\)、非線形抵抗 \(R = 1 + 3i^2\)、電源 \(v(t)\) はランプ立ち上がり（\(0\le t \le 0.2\) で線形に \(0\to 1\)、以降 \(1.0\) 一定）、初期条件 \(i(0)=0\)。<br>
+  <strong>支配方程式:</strong> \(\displaystyle L\frac{di}{dt} + R i = v(t)\) より
+  \[
+  \frac{di}{dt} = \frac{1}{L}\bigl(v(t) - R\,i(t)\bigr) = v(t) - (1+3i^2)\,i = f(i,t)
+  \]
+</div>
+
+<h3>回路図と入力電圧の形</h3>
+<div class="example">
+<figure class="slide-cut"><img src="slides/p02.png" alt="RL回路の全体像・非線形抵抗R=1+3i²・インダクタL=1・電源v(t)のランプ立ち上がり・支配方程式Ldi/dt+Ri=v(t)・初期条件i(0)=0"><figcaption>講義スライド p.02（第10回）</figcaption></figure>
+<p><strong>ポイント:</strong> 抵抗 \(R\) が電流 \(i\) の関数（\(R=1+3i^2\)）なので、方程式は<strong>非線形</strong>。解析解は簡単には出ない → 数値解が必要になる自然な題材。</p>
+</div>
+
+<h3>典型問題と解法パターン</h3>
+<p>「\(di/dt = f(i,t)\) の形に整理せよ」と問われたら、キルヒホッフの電圧則から</p>
+\[
+L\frac{di}{dt} = v(t) - R i \;\Rightarrow\; \frac{di}{dt} = \frac{v(t) - (1+3i^2)i}{L} = v(t) - (1+3i^2)i \quad (L=1)
+\]
+<p>とする。以降 \(f(i,t) := v(t) - (1+3i^2)i\)。</p>
+
+<div class="caution">
+  <strong>誤解しやすい点:</strong>
+  <ul>
+    <li>\(R\) は抵抗値だが定数ではない。ステップごとに \(i(t_k)\) を入れて更新する。</li>
+    <li>\(v(t)\) は \(t\) の関数（ランプ）。\(t &lt; 0.2\) では \(v = 5t\)、\(t \ge 0.2\) では \(v = 1.0\)。</li>
+    <li>\(f\) は \(i\) と \(t\) の両方に依存する（RK2導出で \(\partial f/\partial i\) と \(\partial f/\partial t\) が両方出てくる理由）。</li>
+  </ul>
+</div>
+
+<p class="bridge">→ 次の要点3で、この \(f\) をどう近似すれば1ステップ更新できるかを最も単純な形（オイラー法）で決める。</p>
+</section>
+
+<!-- ================= 3. オイラー法 ================= -->
+<section>
+<h2>3. オイラー法（陽的オイラー）</h2>
+
+<div class="key-point">
+  <strong>定義:</strong> 区間 \([t_k, t_{k+1}]\) の傾きを<strong>左端 \(t_k\) での値 \(f(i(t_k), t_k)\) で代表</strong>させる。
+  \[
+  i(t_{k+1}) = i(t_k) + \Delta t \cdot f(i(t_k),\, t_k)
+  \]
+  幾何的には「現在点で引いた接線を \(\Delta t\) だけ伸ばした先」を次点にする。
+</div>
+
+<h3>図解: 「接線を伸ばす」だけ</h3>
+<div class="example">
+<figure class="slide-cut"><img src="slides/p04.png" alt="オイラー法の図解。t=tkにおける傾き(オレンジの接線)で代表させて、真の解(緑破線)との乖離を示す"><figcaption>講義スライド p.04（第10回）</figcaption></figure>
+<p>真の解（緑破線）は曲がっている。オイラー法は<strong>現在点の傾きだけ</strong>を使って直線で近似するから、\(\Delta t\) が大きいと乖離が大きくなる。</p>
+</div>
+
+<h3>典型問題と解法パターン</h3>
+<p>「オイラー法の1ステップ更新式を書け」→ 上記の式そのもの。回路の例なら</p>
+\[
+i(t_{k+1}) = i(t_k) + \Delta t \cdot \bigl(v(t_k) - (1+3\,i(t_k)^2)\,i(t_k)\bigr)
+\]
+<p>「幾何的意味を図示せよ」→ 上のSVGの図（現在点の接線を \(\Delta t\) 伸ばす）。</p>
+
+<div class="caution">
+  <strong>誤解しやすい点:</strong>
+  <ul>
+    <li><strong>陽的（explicit）</strong>: 右辺は既知の \(i(t_k)\) だけで計算できる。反復不要。</li>
+    <li>陰的オイラー（後退オイラー）と混同しないこと。後退は \(f(i(t_{k+1}), t_{k+1})\) を使うので、非線形の場合は Newton-Raphson が内部で必要（第8回の内容）。本資料には未登場。</li>
+    <li>\(\Delta t\) が大きすぎると発散する（安定性の問題）。次回「誤差」で扱う予定。</li>
+  </ul>
+</div>
+
+<p class="bridge">→ 次の要点4で、\(\Delta t=0.025\) の場合に実際に手計算する。</p>
+</section>
+
+<!-- ================= 4. オイラー法の手計算 ================= -->
+<section>
+<h2>4. オイラー法の手計算演習（\(\Delta t = 0.025\)）</h2>
+
+<div class="key-point">
+  <strong>設定:</strong> \(\Delta t = 0.025\)、\(i(0) = 0\)、\(v(t)\) はランプ（\(t &lt; 0.2\) で \(v = 5t\)）。<br>
+  更新式 \(i(t_{k+1}) = i(t_k) + \dfrac{di}{dt}\bigg|_{t_k} \cdot \Delta t\)、ここで \(\dfrac{di}{dt}\bigg|_{t_k} = v(t_k) - (1+3\,i(t_k)^2)\,i(t_k)\)。
+</div>
+
+<h3>穴埋め表を実際に埋める</h3>
+<p><strong>資料では \(i(t_k)\)、\(di/dt\)、\(i(t_{k+1})\) の列が空欄</strong>（試験でそのまま出る可能性が高い）。順に計算する。</p>
+
+<table>
+<tr>
+  <th>\(k\)</th>
+  <th>\(t\)</th>
+  <th>\(v(t)\)</th>
+  <th>\(i(t_k)\)</th>
+  <th>\(di/dt = v - (1+3i^2)i\)</th>
+  <th>\(i(t_{k+1}) = i(t_k) + \tfrac{di}{dt}\Delta t\)</th>
+</tr>
+<tr>
+  <td>0</td><td>0</td><td>0</td>
+  <td>0</td>
+  <td class="blank">0 - (1+0)·0 = 0</td>
+  <td class="blank">0 + 0·0.025 = 0</td>
+</tr>
+<tr>
+  <td>1</td><td>0.025</td><td>0.125</td>
+  <td class="blank">0</td>
+  <td class="blank">0.125 - 0 = 0.125</td>
+  <td class="blank">0 + 0.125·0.025 = 0.003125</td>
+</tr>
+<tr>
+  <td>2</td><td>0.05</td><td>0.25</td>
+  <td class="blank">0.003125</td>
+  <td class="blank">0.25 - (1+3·0.00000977)·0.003125 ≈ 0.24688</td>
+  <td class="blank">0.003125 + 0.24688·0.025 ≈ 0.009297</td>
+</tr>
+<tr>
+  <td>3</td><td>0.075</td><td>0.375</td>
+  <td class="blank">0.009297</td>
+  <td class="blank">0.375 - (1+3·0.0000864)·0.009297 ≈ 0.36570</td>
+  <td class="blank">0.009297 + 0.36570·0.025 ≈ 0.018440</td>
+</tr>
+</table>
+
+<p><em>数値は有効数字5桁程度で丸めた。試験では \(3i^2\) の項が \(i \ll 1\) では効かないこと（\(i \approx 0.01\) なら \(3i^2 \approx 3\times 10^{-4}\)）を頭に入れておくと計算が速い。</em></p>
+
+<h3>典型問題と解法パターン</h3>
+<ol>
+  <li>\(v(t_k)\) を計算（ランプ区間なら \(v = 5t\)）</li>
+  <li>\(di/dt = v(t_k) - (1+3\,i(t_k)^2)\,i(t_k)\) に代入</li>
+  <li>\(i(t_{k+1}) = i(t_k) + \Delta t \cdot di/dt\)</li>
+  <li>次の \(k\) に進む</li>
+</ol>
+
+<div class="caution">
+  <strong>誤解しやすい点:</strong>
+  <ul>
+    <li>\(v(t_k)\) は現時点 \(t_k\) での値。\(t_{k+1}\) の値を使わないこと（それは後退法）。</li>
+    <li>\(i(t_k)^2\) を計算する時に、その時刻の \(i\) を使う。1ステップ前を使わないよう注意。</li>
+    <li>ランプ入力が \(t=0.2\) で切り替わる。\(k\) が \(t=0.2\) を越えたら \(v(t) = 1.0\) に切り替える。</li>
+  </ul>
+</div>
+
+<p class="bridge">→ 次の要点5で、オイラー法の誤差を減らすために「区間内のどこの傾きで代表するか」を変えた中点法を見る。</p>
+</section>
+
+<!-- ================= 5. 中点法 ================= -->
+<section>
+<h2>5. 中点法</h2>
+
+<div class="key-point">
+  <strong>定義:</strong> 区間の傾きを<strong>中央 \(t_k + \Delta t/2\) での値</strong>で代表させる。ただし、その時刻の \(i\) は<strong>オイラー法で半歩進めて予測</strong>する。
+  \[
+  i(t_{k+1}) = i(t_k) + \Delta t \cdot f\!\left(i\!\left(t_k + \tfrac{\Delta t}{2}\right),\ t_k + \tfrac{\Delta t}{2}\right)
+  \]
+  ここで \(i(t_k + \Delta t/2)\) は「オイラー法で \(\Delta t/2\) だけ進めた値」を使う。
+</div>
+
+<h3>2段階の手続き</h3>
+<div class="example">
+  <ol>
+    <li><strong>予測（オイラー1回）:</strong> \(i(t_k + \Delta t/2) \approx i(t_k) + \tfrac{\Delta t}{2} f(i(t_k), t_k)\)</li>
+    <li><strong>本更新:</strong> \(i(t_{k+1}) = i(t_k) + \Delta t \cdot f\!\left(i(t_k+\Delta t/2),\ t_k+\Delta t/2\right)\)</li>
+  </ol>
+<figure class="slide-cut"><img src="slides/p07.png" alt="中点法の図解。オイラー法で半歩進めた i(tk+Δt/2) の点で傾きを評価し、その傾き(緑)で区間全体を代表させる"><figcaption>講義スライド p.07（第10回）</figcaption></figure>
+</div>
+
+<h3>典型問題と解法パターン</h3>
+<p>「中点法でRL回路の1ステップを計算せよ」→ 予測 → 本更新の2段階。</p>
+<ul>
+  <li>予測: \(\tilde{i} = i(t_k) + \tfrac{\Delta t}{2} \bigl(v(t_k) - (1+3\,i(t_k)^2)\,i(t_k)\bigr)\)</li>
+  <li>本更新: \(i(t_{k+1}) = i(t_k) + \Delta t \bigl(v(t_k + \Delta t/2) - (1+3\tilde{i}^2)\tilde{i}\bigr)\)</li>
+</ul>
+
+<div class="caution">
+  <strong>誤解しやすい点:</strong>
+  <ul>
+    <li>「中点法」は<strong>2回 \(f\) を評価する</strong>（予測用と本更新用）。オイラーは1回。</li>
+    <li>本更新の \(v\) は \(v(t_k + \Delta t/2)\)。\(v(t_k)\) を使わないこと。</li>
+    <li>「中点」は<strong>時刻の中点</strong>。空間や電流の中点ではない。</li>
+    <li>中点法は<strong>RK2の特別ケース</strong>（\(\gamma_1=\gamma_2=1/2,\ \alpha=0,\ \beta=1\)）。次の要点で回収される。</li>
+  </ul>
+</div>
+
+<p class="bridge">→ 次の要点6で、この「区間内の複数の傾き」を一般化して重み付き平均を取るルンゲ・クッタ法に進む。</p>
+</section>
+
+<!-- ================= 6. ルンゲ・クッタ法（2次） ================= -->
+<section>
+<h2>6. ルンゲ・クッタ法（2次）の導出</h2>
+
+<div class="key-point">
+  <strong>方針:</strong> 区間内で複数の \(di/dt\) を評価し、その<strong>重み付き平均で増分を作る</strong>。2次RKは \(t_k\) と \(t_k + \gamma_2\Delta t\) の2点で評価。
+  \[
+  \boxed{\;i(t_{k+1}) = i(t_k) + \alpha d_1 + \beta d_2\;} \quad \cdots \text{①}
+  \]
+  \[
+  d_1 = \Delta t\, f(i(t_k), t_k) \quad \cdots \text{②}
+  \]
+  \[
+  d_2 = \Delta t\, f(i(t_k) + \gamma_1 d_1,\ t_k + \gamma_2 \Delta t) \quad \cdots \text{③}
+  \]
+  4つの係数 \(\alpha,\beta,\gamma_1,\gamma_2\) は<strong>真の解のテーラー展開と2次の項まで一致</strong>させる条件から決まる。
+</div>
+
+<h3>導出の流れ（資料10〜12ページ）</h3>
+<div class="example">
+<p><strong>ステップ1:</strong> ③をテーラー展開（\(f\) を \((i(t_k), t_k)\) の周りで展開）
+\[
+d_2 = \Delta t\left\{ f(i(t_k),t_k) + \gamma_1 d_1 \left.\frac{\partial f}{\partial i}\right|_{i(t_k)} + \gamma_2 \Delta t \left.\frac{\partial f}{\partial t}\right|_{t_k} + \text{高次項} \right\} \quad \cdots \text{④}
+\]
+
+<p><strong>ステップ2:</strong> ②④を①に代入して整理（<span class="blank">□</span>が資料の空欄）
+\[
+i(t_{k+1}) = i(t_k) + \underbrace{(\alpha+\beta)}_{\blacksquare_1}\Delta t\, f(i(t_k),t_k)
++ \underbrace{\beta\gamma_1}_{\blacksquare_2}\Delta t^2 f(i(t_k),t_k) \left.\frac{\partial f}{\partial i}\right|_{i(t_k)}
++ \underbrace{\beta\gamma_2}_{\blacksquare_3}\Delta t^2 \left.\frac{\partial f}{\partial t}\right|_{t_k} \quad \cdots \text{⑤}
+\]
+
+<p><strong>ステップ3:</strong> 一方、真の解のテーラー展開は
+\[
+i(t_k + \Delta t) = i(t_k) + \Delta t \frac{di}{dt}\bigg|_{t_k} + \frac{1}{2}\Delta t^2 \frac{d^2 i}{dt^2}\bigg|_{t_k} + \text{高次項}
+\]
+ここで \(\dfrac{d^2i}{dt^2} = \dfrac{d}{dt}f(i,t) = \dfrac{\partial f}{\partial t} + \dfrac{\partial f}{\partial i}\dfrac{di}{dt} = \dfrac{\partial f}{\partial t} + \dfrac{\partial f}{\partial i}f\)（合成関数の微分）。したがって
+\[
+i(t_{k+1}) = i(t_k) + \Delta t f(i(t_k),t_k) + \frac{1}{2}\Delta t^2 \left( \left.\frac{\partial f}{\partial t}\right|_{t_k} + \left.\frac{\partial f}{\partial i}\right|_{i(t_k)} f(i(t_k),t_k) \right) \quad \cdots \text{⑥}
+\]
+
+<p><strong>ステップ4:</strong> ⑤=⑥となるように係数比較。
+</div>
+
+<h3>係数比較の3本の関係式</h3>
+
+<p>⑤の各項と⑥の各項を対応させると:</p>
+\[
+\begin{aligned}
+\text{[1次項] } &\ \alpha + \beta = 1 \\
+\text{[2次項1] } &\ \beta\gamma_1 = \tfrac{1}{2} \\
+\text{[2次項2] } &\ \beta\gamma_2 = \tfrac{1}{2}
+\end{aligned}
+\]
+
+<p>資料13ページで示されている整理形（4未知数を3本の式で拘束、1自由度残る）:</p>
+\[
+\boxed{\;\alpha = 1 - \frac{1}{2\gamma_1},\quad \beta = \frac{1}{2\gamma_1},\quad \gamma_1 = \gamma_2\;}
+\]
+
+<p>この形が資料の穴埋め「= ?」に対応する。<strong>\(\gamma_1\) を1つ選ぶと他が決まる</strong>のがポイント。</p>
+
+<h3>代表的な選び方</h3>
+<table>
+<tr><th>名称</th><th>\(\gamma_1 = \gamma_2\)</th><th>\(\alpha\)</th><th>\(\beta\)</th></tr>
+<tr><td>中点法</td><td>1/2</td><td>0</td><td>1</td></tr>
+<tr><td>ホイン法（改良オイラー）</td><td>1</td><td>1/2</td><td>1/2</td></tr>
+</table>
+<p><em>「ホイン法」は資料には明記されていないが、\(\gamma_1=1\) が選ばれるとこの形になる、という一般知識の補足。</em></p>
+
+<h3>典型問題と解法パターン</h3>
+<ol>
+  <li><strong>穴埋め問題:</strong> ⑤の \(\square\) を埋める → \((\alpha+\beta),\ \beta\gamma_1,\ \beta\gamma_2\)</li>
+  <li><strong>導出問題:</strong> ⑤⑥比較から \(\alpha=1-1/(2\gamma_1),\ \beta=1/(2\gamma_1),\ \gamma_1=\gamma_2\) を導く</li>
+  <li><strong>特殊化問題:</strong> \(\gamma_1=1/2\) の時が中点法だと示す</li>
+</ol>
+
+<div class="caution">
+  <strong>誤解しやすい点:</strong>
+  <ul>
+    <li>③の展開は<strong>2変数関数のテーラー展開</strong>。\(f(i+\Delta i, t+\Delta t) \approx f + \Delta i\,\partial f/\partial i + \Delta t\,\partial f/\partial t\)。1変数の展開と混同しない。</li>
+    <li>\(d^2i/dt^2\) を出す時、\(f\) は \(i\) と \(t\) の関数、しかも \(i\) 自体が \(t\) の関数 → <strong>連鎖律で \(df/dt = \partial f/\partial t + (\partial f/\partial i)(di/dt)\)</strong>。ここが導出の肝。</li>
+    <li>方程式は3本、未知数は4個 → 1自由度残る（だから複数の「2次RK」が存在する）。</li>
+    <li>「2次」は「\(\Delta t^2\) の項まで真の解と一致する」の意味。次数と評価回数を混同しない（2次RKは2回 \(f\) を評価）。</li>
+  </ul>
+</div>
+
+<p class="bridge">→ 次の要点7で、同じ考えを4段階に拡張したRK4（実務標準）を見る。</p>
+</section>
+
+<!-- ================= 7. RK4 ================= -->
+<section>
+<h2>7. ルンゲ・クッタ法（4次）</h2>
+
+<div class="key-point">
+  <strong>公式（暗記対象）:</strong>
+  \[
+  \begin{aligned}
+  d_1 &= \Delta t\, f(i(t_k),\ t_k) \\
+  d_2 &= \Delta t\, f\!\left(i(t_k) + \tfrac{1}{2}d_1,\ t_k + \tfrac{1}{2}\Delta t\right) \\
+  d_3 &= \Delta t\, f\!\left(i(t_k) + \tfrac{1}{2}d_2,\ t_k + \tfrac{1}{2}\Delta t\right) \\
+  d_4 &= \Delta t\, f\!\left(i(t_k) + d_3,\ t_k + \Delta t\right) \\
+  i(t_{k+1}) &= i(t_k) + \frac{1}{6}\bigl(d_1 + 2 d_2 + 2 d_3 + d_4\bigr)
+  \end{aligned}
+  \]
+  真の解のテーラー展開と<strong>4次の項まで一致</strong>。局所誤差 \(O(\Delta t^5)\)、大域誤差 \(O(\Delta t^4)\)（資料には明記されていないが標準結果）。
+</div>
+
+<h3>4つの傾きの意味</h3>
+<div class="example">
+<table>
+<tr><th>係数</th><th>評価する時刻</th><th>評価する \(i\)</th><th>役割</th></tr>
+<tr><td>\(d_1\)</td><td>\(t_k\)</td><td>\(i(t_k)\)</td><td>左端の傾き（オイラーと同じ）</td></tr>
+<tr><td>\(d_2\)</td><td>\(t_k + \Delta t/2\)</td><td>\(i(t_k) + d_1/2\)</td><td>中央の傾き（\(d_1\)で予測した中点）</td></tr>
+<tr><td>\(d_3\)</td><td>\(t_k + \Delta t/2\)</td><td>\(i(t_k) + d_2/2\)</td><td>中央の傾き（\(d_2\)で予測し直した中点）</td></tr>
+<tr><td>\(d_4\)</td><td>\(t_k + \Delta t\)</td><td>\(i(t_k) + d_3\)</td><td>右端の傾き（\(d_3\)で予測した終点）</td></tr>
+</table>
+<p><strong>重み付き平均</strong>: 中央2つ（\(d_2, d_3\)）を2倍に重視し、両端は1倍。シンプソン則の重みと同じ構造（\(1:4:1\) を2点分割して \(1:2:2:1\)）。</p>
+</div>
+
+<h3>典型問題と解法パターン</h3>
+<p>公式は暗記推奨（試験で導出まで要求されると重い。RK2の導出はできること、RK4は使い方だけ）。RL回路に適用する場合、各 \(d_i\) で \(f(i,t)=v(t)-(1+3i^2)i\) の \(v\) と \(i\) をそれぞれ<strong>指定された時刻・電流</strong>で評価する。</p>
+
+<div class="caution">
+  <strong>誤解しやすい点:</strong>
+  <ul>
+    <li>\(d_3\) の \(i\) 引数は「\(i(t_k) + d_2/2\)」（\(d_1\) ではない）。\(d_1\) を使うのは \(d_2\)。</li>
+    <li>\(d_4\) の \(i\) 引数は「\(i(t_k) + d_3\)」で1/2倍しない。</li>
+    <li>重み \(1,2,2,1\) の合計は6。\(1/6\) がここから来る。</li>
+    <li>RK4は<strong>1ステップで4回 \(f\) を評価</strong>。オイラーの4倍の計算コストだが、\(\Delta t\) を4倍以上大きく取れるので実用的に有利。</li>
+  </ul>
+</div>
+
+<p class="bridge">→ この講義の常微分方程式回はここまで。次回（第11回）は「誤差」で、局所/大域誤差・刻み幅の影響・安定性が扱われる予定。</p>
+</section>
+
+<!-- ================= 出題予測 ================= -->
+<section>
+<h2>出題予測表</h2>
+
+<table class="pred-table">
+<tr><th>問題タイプ</th><th>該当要点</th><th>予想出題形式</th></tr>
+<tr>
+  <td>定義・図示</td><td>3（オイラー法）, 5（中点法）</td>
+  <td>「\(di/dt\) をどの時刻の値で代表するか、図示せよ」の穴埋め</td>
+</tr>
+<tr>
+  <td>計算（手計算）</td><td>4（\(\Delta t=0.025\) の表）</td>
+  <td>資料5ページの表そのまま。\(k=0,1,2,3\) の3列分を埋めさせる可能性が非常に高い</td>
+</tr>
+<tr>
+  <td>式導出・穴埋め</td><td>6（RK2導出）</td>
+  <td>⑤の \(\square\)（\(\alpha+\beta\), \(\beta\gamma_1\), \(\beta\gamma_2\)）と、⑤⑥比較からの \(\alpha,\beta\) の関係式（\(1-1/(2\gamma_1)\), \(1/(2\gamma_1)\)）</td>
+</tr>
+<tr>
+  <td>連鎖律の適用</td><td>6（\(d^2i/dt^2\) の展開）</td>
+  <td>「\(d/dt\{f(i,t)\} = ?\)」を導かせる。\(\partial f/\partial t + (\partial f/\partial i)f\) が答え</td>
+</tr>
+<tr>
+  <td>公式暗記</td><td>7（RK4）</td>
+  <td>\(d_1, d_2, d_3, d_4\) と \(i(t_{k+1}) = i(t_k) + (d_1+2d_2+2d_3+d_4)/6\) を書かせる</td>
+</tr>
+<tr>
+  <td>特殊化・関連づけ</td><td>5・6</td>
+  <td>「中点法はRK2で \(\gamma_1=\gamma_2=1/2\) の場合であることを示せ」</td>
+</tr>
+<tr>
+  <td>物理設定の理解</td><td>2（RL回路）</td>
+  <td>「\(L\,di/dt + Ri = v(t)\) を \(di/dt = f(i,t)\) の形にせよ」</td>
+</tr>
+</table>
+
+<h3>優先順位（試験前の詰め方）</h3>
+<ol>
+  <li><strong>要点4の手計算</strong> — 実際に鉛筆で1回通し、\(k=0\to 3\) を出してみる（10分）</li>
+  <li><strong>要点6の穴埋め</strong> — ⑤⑥の対応関係を導出できるようにする。特に \(d^2i/dt^2\) の連鎖律</li>
+  <li><strong>要点7の公式</strong> — \(d_1,d_2,d_3,d_4\) の引数と \(1/6\) 平均を暗記</li>
+  <li><strong>要点3, 5の図</strong> — 「どこの傾きで代表するか」を口頭で説明できる状態</li>
+</ol>
+</section>
+
+</body>
+</html>

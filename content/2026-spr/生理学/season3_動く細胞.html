@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 Season 3 — 動く細胞</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.6em;border-bottom:3px solid #ad1457;padding-bottom:.3em;}
+h2{font-size:1.3em;margin-top:2em;color:#ad1457;border-left:5px solid #ad1457;padding-left:.4em;}
+h3{font-size:1.08em;margin-top:1.3em;}
+ol,ul{padding-left:1.5em;}li{margin:.4em 0;}
+.season-nav{background:#fce4ec;border:1px solid #f48fb1;border-radius:6px;padding:.7em 1em;font-size:.95em;margin:1em 0;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+.roadmap{padding-left:1.2em;}.roadmap li{margin:.7em 0;}
+.roadmap .why{font-size:.88em;color:#666;display:inline-block;margin-top:.2em;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.draw{background:#ede7f6;border-left:4px solid #5e35b1;padding:.8em 1em;margin:1em 0;}
+.bridge{font-size:.95em;color:#555;margin-top:1.5em;padding-top:.5em;border-top:1px dashed #ccc;}
+table{border-collapse:collapse;margin:1em 0;width:100%;}
+th,td{border:1px solid #999;padding:.4em .8em;font-size:.95em;}th{background:#f0f0f0;}
+figure{margin:1em 0;text-align:center;}
+figure img{max-width:340px;width:100%;border:1px solid #ccc;border-radius:4px;}
+figcaption{font-size:.82em;color:#666;margin-top:.3em;}
+.tag{display:inline-block;font-size:.75em;background:#ad1457;color:#fff;border-radius:3px;padding:1px 6px;vertical-align:middle;}
+.exam{display:inline-block;font-size:.75em;background:#c62828;color:#fff;border-radius:3px;padding:1px 6px;}
+</style>
+</head>
+<body>
+
+<h1>Season 3 — 動く細胞（細胞骨格とモータータンパク）</h1>
+
+<div class="season-nav">
+  <b>← 前の Season 2</b>：細胞呼吸で得た <b>ATP</b> が燃料。<br>
+  <b>背骨での位置：</b>その ATP を使って<b>細胞骨格＋モータータンパク</b>が機械的な動き（筋収縮・細胞内輸送・細胞運動）を生む。<br>
+  <b>→ 次の Season 4</b>：「いつ動くか」を決めるのは Ca²⁺ などのシグナル。ここで筋収縮のトリガー Ca²⁺ が橋渡しになる。
+</div>
+
+<section class="roadmap-section">
+  <h2 style="border:none;color:#333;margin-top:0;padding-left:0">学習ロードマップ</h2>
+  <ol class="roadmap">
+    <li><b>1. 細胞骨格 3種</b> — アクチン／微小管／中間径<br>
+      <span class="why">なぜ最初：動きの土台。3種の役割と構造の対応が選択頻出</span></li>
+    <li><b>2. アクチン vs 微小管</b> — ATP/GTP、極性、トレッドミル／動的不安定性<br>
+      <span class="why">なぜここ：2大フィラメントの違いを混同しやすい</span></li>
+    <li><b>3. モータータンパク</b> — ミオシン↔アクチン、キネシン/ダイニン↔微小管<br>
+      <span class="why">なぜここ：対応関係と方向が選択の主戦場</span></li>
+    <li><b>4. 筋収縮</b> — 滑り説・クロスブリッジ・Ca²⁺トリガー <span class="exam">図示課題</span><br>
+      <span class="why">なぜここ：図示問題（筋肉の模式図）の本命。Ca²⁺で次Seasonへ繋がる</span></li>
+    <li><b>5. 繊毛・鞭毛</b> — 9+2構造・ダイニン<br>
+      <span class="why">なぜ最後：微小管モーターの応用例</span></li>
+  </ol>
+  <h3 style="margin-top:1em">出題予測</h3>
+  <ul>
+    <li><span class="exam">図示</span> 筋肉（サルコメア）の模式図</li>
+    <li><span class="exam">選択</span> 細胞骨格3種の構成、アクチン=ATP/微小管=GTP、トレッドミル、モーターの対応と方向、筋収縮の原理、Ca²⁺の役割、繊毛鞭毛=ダイニン</li>
+  </ul>
+</section>
+
+<div class="example" style="background:#fdeef4;border-left-color:#ad1457">
+<b>このSeasonの流れ（まず一息で）：</b>
+細胞が動く土台は<b>細胞骨格</b>という繊維で、<b>アクチン・微小管・中間径</b>の3種がある。これらは「レール」で、その上を <b>ATP</b> を使って歩く<b>モータータンパク</b>が動きを生む——アクチン上を歩くのが<b>ミオシン</b>、微小管上を歩くのが<b>キネシン（+端へ）とダイニン（−端へ）</b>。最も重要な応用が<b>筋収縮</b>：太いミオシンと細いアクチンが滑り合って縮む（フィラメント自体は縮まない）。その引き金は<b>Ca²⁺</b>——Ca²⁺がトロポニンに結合するとミオシンの結合部位が露出して収縮が始まる。この「Ca²⁺がスイッチ」という発想が、次の Season 4（細胞内シグナル）へまっすぐ繋がる。
+</div>
+
+<!-- 1 -->
+<section>
+<h2>1. 細胞骨格 3種 <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s3_細胞骨格3種-04.png" alt="細胞骨格3種">
+  <figcaption>第3回スライド：アクチンフィラメント・微小管・中間径フィラメント。</figcaption>
+</figure>
+<table>
+<tr><th>種類</th><th>構成タンパク</th><th>太さ</th><th>役割</th></tr>
+<tr><td><b>アクチン</b>フィラメント</td><td>アクチン単量体(42kDa)</td><td>7〜9nm</td><td>細胞膜直下・運動・筋収縮</td></tr>
+<tr><td><b>微小管</b></td><td>チューブリン(55kDa)</td><td>25nm（中空）</td><td>輸送のレール・中心体から伸長</td></tr>
+<tr><td><b>中間径</b>フィラメント</td><td>多様（ケラチン等）</td><td>10nm</td><td>引張に強い・構造支持（運動しない）</td></tr>
+</table>
+<div class="caution"><b>誤答ポイント：</b>「細胞骨格3種＝アクチン/微小管/中間径」。DNA・RNAやミトコンドリア等を混ぜた選択肢は誤り。細胞骨格は「遺伝情報を保存する」役割は持たない。</div>
+<p class="bridge">→ 動きの主役はアクチンと微小管。両者は性質が大きく違う。</p>
+</section>
+
+<!-- 2 -->
+<section>
+<h2>2. アクチン vs 微小管 <span class="tag">★★</span></h2>
+<figure>
+  <img src="img/s3_アクチンvs微小管-18.png" alt="アクチンと微小管の違い">
+  <figcaption>第3回スライド：アクチン=ATP・+端伸長/−端脱重合（トレッドミル）、微小管=GTP・両端で重合脱重合（動的不安定性）。</figcaption>
+</figure>
+<table>
+<tr><th></th><th>アクチン</th><th>微小管</th></tr>
+<tr><td>エネルギー</td><td><b>ATP</b></td><td><b>GTP</b></td></tr>
+<tr><td>重合の挙動</td><td>+端で伸長・−端で縮小＝<b>トレッドミル現象</b></td><td>両端で重合脱重合・<b>動的不安定性</b>（急に壊れる＝カタストロフ）</td></tr>
+<tr><td>形</td><td>2本のらせん・柔軟</td><td>13本のプロトフィラメントの<b>中空の管</b>・中心体から伸びる</td></tr>
+</table>
+<div class="caution"><b>混同注意：</b>アクチン＝<b>ATP</b>、微小管＝<b>GTP</b>。逆にした選択肢が典型的なひっかけ。アクチンの重合はダイナミックにON/OFFされる（低分子量GTPase Rho/Rac/Cdc42が制御）。</div>
+<div class="example">アクチンの役割の具体例：微絨毛・細胞質の収縮束・糸状仮足（細胞運動の先端）・収縮環（細胞分裂のくびれ）。進む力は「アクチンが重合する力」。</div>
+<p class="bridge">→ これらのレールの上を、ATPで歩くのがモータータンパク。</p>
+</section>
+
+<!-- 3 -->
+<section>
+<h2>3. モータータンパク <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s3_骨格とモーター-26.png" alt="細胞骨格とモータータンパク">
+  <figcaption>第3回スライド：細胞骨格（レール）＋モータータンパク（ATPで移動）。</figcaption>
+</figure>
+<div class="key-point"><b>対応関係（選択頻出）：</b><br>
+・<b>ミオシン</b> ↔ アクチン上（II型＝筋収縮、V型＝小胞輸送、−端→+端へ歩く 1µm/s）<br>
+・<b>キネシン</b> ↔ 微小管 <b>+端へ</b>（1ATPで16nm進む、0.3µm/s、ハンドオーバーハンド）<br>
+・<b>ダイニン</b> ↔ 微小管 <b>−端へ</b>（繊毛・鞭毛の運動）</div>
+<figure>
+  <img src="img/s3_モーター方向-44.png" alt="モーターの輸送方向">
+  <figcaption>第3回スライド：キネシン＝プラス端へ、ダイニン＝マイナス端へ。</figcaption>
+</figure>
+<div class="caution"><b>誤答ポイント：</b>モーターと骨格の組み合わせ、方向の取り違えに注意。ミオシンはアクチン、キネシン・ダイニンは微小管。共通点は「ATPを使って細胞骨格上を移動」。</div>
+<p class="bridge">→ ミオシン×アクチンの最重要応用が筋収縮。図示課題の本命。</p>
+</section>
+
+<!-- 4 -->
+<section>
+<h2>4. 筋収縮 <span class="exam">図示課題の本命</span> <span class="tag">★★★</span></h2>
+<div class="draw"><b>図示課題（第3回）：「筋肉の模式図を描いてみよう」。</b>下の「模式図の例」を写経して描けるようにする。Z盤・ミオシンフィラメント（太）・アクチンフィラメント（細）・アクチンが動く方向（中央へ）を必ず書く。</div>
+<figure>
+  <img src="img/s3_筋肉模式図-35.png" alt="筋肉の模式図 課題">
+  <figcaption>第3回スライド：これがそのまま図示問題の答え。Z盤の間で、太いミオシンに対し細いアクチンが中央へ滑る。</figcaption>
+</figure>
+<div class="key-point"><b>滑り説：</b>アクチンとミオシンが滑り合うことで収縮（フィラメント自体は縮まない）。エネルギー源は<b>ATP</b>。</div>
+<h3>クロスブリッジサイクル</h3>
+<figure>
+  <img src="img/s3_クロスブリッジ-36.png" alt="クロスブリッジサイクル">
+  <figcaption>第3回スライド：①強結合→②ATP結合で離れる→③ATP→ADP加水分解で頭部が起きる→④ADP放出で首振り＝力発生。</figcaption>
+</figure>
+<h3>Ca²⁺が収縮の引き金</h3>
+<figure>
+  <img src="img/s3_トロポニン-38.png" alt="トロポニンによる制御">
+  <figcaption>第3回スライド：アクチン上のミオシン結合部位にトロポニン・トロポミオシンが被さっている。</figcaption>
+</figure>
+<figure>
+  <img src="img/s3_Ca2トリガー-39.png" alt="Ca2+が筋収縮トリガー">
+  <figcaption>第3回スライド：細胞内Ca²⁺濃度の上昇で力発生。神経伝達に伴うCa²⁺増加がトリガー（速い・ms）。</figcaption>
+</figure>
+<div class="key-point"><b>Ca²⁺の役割（最重要）：</b>Ca²⁺がトロポニン複合体に結合 → トロポミオシンがずれる → <b>アクチンのミオシン結合部位が露出</b> → ミオシンが結合して収縮。ATPは常に準備されており、引き金はCa²⁺。</div>
+<div class="example">平滑筋（心筋など）では、Ca²⁺はさらにミオシン軽鎖キナーゼを活性化→ミオシン軽鎖がリン酸化→相互作用が強化、という経路も働く。</div>
+<p class="bridge">→ 「Ca²⁺がスイッチ」という考えは Season 4 の細胞内シグナルそのもの。Ca²⁺がどこから来てどう制御されるかは次で詳しく。</p>
+</section>
+
+<!-- 5 -->
+<section>
+<h2>5. 繊毛・鞭毛 <span class="tag">★★</span></h2>
+<figure>
+  <img src="img/s3_9plus2-49.png" alt="繊毛鞭毛の9+2構造">
+  <figcaption>第3回スライド：構造は「9+2」（周辺9＋中心2のダブレット微小管）、モーターは<b>ダイニン</b>。</figcaption>
+</figure>
+<div class="key-point">繊毛・鞭毛の屈曲運動は、<b>ダイニン</b>が微小管どうしを滑らせて起こる。クラミドモナス・ウニ精子・気管の繊毛など。</div>
+<div class="caution"><b>誤答ポイント：</b>繊毛・鞭毛のモーターは<b>ダイニン</b>（アクチンの分解ではない）。構造は<b>9+2</b>。</div>
+<p class="bridge">→ 動きの引き金 Ca²⁺ をはじめ、「細胞がいつ・どう応答するか」を決めるシグナル系へ。Season 4「シグナルで応答する細胞」へ。</p>
+</section>
+
+<style>
+  figure img{cursor:zoom-in;transition:opacity .2s}
+  figure img:hover{opacity:.85}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:20px}
+  #lb.on{display:flex}
+  #lb img{max-width:96%;max-height:96%;border:2px solid #fff;background:#fff}
+</style>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+<script>
+  document.querySelectorAll('figure img').forEach(im=>{
+    im.addEventListener('click',()=>{document.getElementById('lbimg').src=im.src;document.getElementById('lb').classList.add('on')});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+</script>
+</body>
+</html>

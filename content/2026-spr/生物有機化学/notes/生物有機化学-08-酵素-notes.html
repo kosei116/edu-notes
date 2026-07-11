@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物有機化学 第8回: タンパク質(酵素)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 880px;
+  margin: 2em auto;
+  padding: 0 1.2em 4em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 0.3em;
+}
+h1 .sub { display:block; font-size:0.6em; color:#666; font-weight:normal; margin-top:0.4em; }
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #0d47a1;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.08em; margin-top: 1.6em; color:#333; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point { background:#fff8e1; border-left:4px solid #f9a825; padding:0.8em 1em; margin:1.1em 0; }
+.example   { background:#e8f5e9; border-left:4px solid #43a047; padding:0.8em 1em; margin:1.1em 0; }
+.caution   { background:#ffebee; border-left:4px solid #e53935; padding:0.8em 1em; margin:1.1em 0; }
+.roadmap-section { background:#f5f7fa; border:1px solid #d5dde5; padding:1em 1.5em; margin:1.4em 0 2.4em; border-radius:6px; }
+.roadmap { padding-left:1.2em; }
+.roadmap li { margin:0.7em 0; }
+.roadmap .why { font-size:0.88em; color:#667; display:inline-block; margin-top:0.15em; }
+.badge { font-size:0.78em; font-weight:bold; color:#fff; background:#1565c0; border-radius:4px; padding:0.05em 0.45em; margin-left:0.3em; }
+.badge.b3 { background:#c62828; }
+.badge.b2 { background:#ef6c00; }
+.bridge { font-size:0.95em; color:#555; margin-top:1.4em; padding-top:0.5em; border-top:1px dashed #ccc; }
+figure { margin:1.3em 0; text-align:center; }
+figure img { max-width:100%; border:1px solid #cfd8dc; border-radius:6px; box-shadow:0 1px 8px rgba(0,0,0,0.13); }
+figcaption { font-size:0.82em; color:#789; margin-top:0.45em; }
+table { border-collapse:collapse; margin:1.2em 0; width:100%; }
+th, td { border:1px solid #b0bec5; padding:0.5em 0.8em; text-align:left; vertical-align:top; }
+th { background:#eceff1; }
+.tag { color:#c2185b; font-weight:bold; }
+.rs { font-style:italic; }
+.derive { background:#f3f7fc; border:1px solid #cfd8dc; padding:0.8em 1em; margin:1em 0; border-radius:6px; font-size:0.98em; }
+.derive p { margin:0.4em 0; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>生物有機化学 第8回: タンパク質(酵素)
+<span class="sub">教科書 第8章〜第9章 / スライド画像は講義資料から抜粋(下部に元スライド番号を記載)</span></h1>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;color:#0d47a1;">学習ロードマップ</h2>
+  <p>この回は前半「タンパク質を取り出す・見分ける技術」、後半「取り出した酵素がなぜ速く働くかを数式で理解する」の二部構成。技術 → 機構 → 数式 の順で固める。</p>
+  <ol class="roadmap">
+    <li><strong>分離・分析の全体フロー</strong><span class="badge b2">★★</span> — まず「精製 → 電気泳動 → 質量分析」の地図を持つ。<br>
+      <span class="why">なぜ最初: 個々の手法を「何段目でやるか」で位置付けるため</span></li>
+    <li><strong>カラムクロマト3種の使い分け</strong><span class="badge b3">★★★</span> — ゲル濾過(分子量)/イオン交換(電荷)/アフィニティー(親和性)。<br>
+      <span class="why">なぜここ: 「どの原理で分けているか」を答えさせる定義問題の定番</span></li>
+    <li><strong>SDS-PAGE</strong><span class="badge b3">★★★</span> — SDSで電荷を均一化し、ゲルの網目でサイズ別に泳動。<br>
+      <span class="why">なぜここ: 「なぜSDSを使うのか」を化学的に説明できるかが試験の勘所</span></li>
+    <li><strong>質量分析(MS/MS)によるアミノ酸配列決定</strong><span class="badge b2">★★</span> — SDS-PAGE後のバンドをトリプシン消化してMSにかける流れ。<br>
+      <span class="why">なぜここ: 分析パートの最終出口。工程順で覚える</span></li>
+    <li><strong>酵素と触媒作用</strong><span class="badge b3">★★★</span> — 遷移状態を安定化して活性化エネルギーを下げる。<br>
+      <span class="why">なぜここ: 後半すべての土台。「触媒とは何か」を絵で答えられるように</span></li>
+    <li><strong>活性中心と基質特異性(セリンプロテアーゼ)</strong><span class="badge b3">★★★</span> — Ser-His-Asp 触媒三残基による求核攻撃。<br>
+      <span class="why">なぜここ: 具体機構を1つ通しで押さえると論述に強くなる</span></li>
+    <li><strong>ミカエリス・メンテン式の導出</strong><span class="badge b3">★★★</span> — 定常状態近似から <span class="rs">v=V<sub>max</sub>[S]/(K<sub>m</sub>+[S])</span> を作る。<br>
+      <span class="why">なぜここ: 計算問題の中核。導出の1ステップずつが問われる</span></li>
+    <li><strong>K<sub>m</sub> と V<sub>max</sub> の意味</strong><span class="badge b3">★★★</span> — <span class="rs">K<sub>m</sub></span>=半飽和の基質濃度、<span class="rs">V<sub>max</sub></span>=飽和時の最大速度。<br>
+      <span class="why">なぜここ: 「小さいKmは何を意味するか」の言葉で答える問題が頻出</span></li>
+    <li><strong>Lineweaver-Burkプロット</strong><span class="badge b3">★★★</span> — 逆数を取って直線化。y切片=1/V<sub>max</sub>、x切片=−1/K<sub>m</sub>、傾き=K<sub>m</sub>/V<sub>max</sub>。<br>
+      <span class="why">なぜ最後: 直線化グラフから K<sub>m</sub>・V<sub>max</sub> を読み取る計算問題として仕上げに使う</span></li>
+  </ol>
+  <h3>この回の出題予測</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当トピック</th></tr>
+    <tr><td>3種のクロマトの分離原理を答えよ</td><td>要点2</td></tr>
+    <tr><td>SDSを加える理由を化学的に説明せよ</td><td>要点3</td></tr>
+    <tr><td>活性化エネルギー曲線を描け・触媒が何を安定化するか答えよ</td><td>要点5</td></tr>
+    <tr><td>セリンプロテアーゼの触媒三残基を挙げ、機構を説明せよ</td><td>要点6</td></tr>
+    <tr><td>ミカエリス・メンテン式を定常状態近似から導け</td><td>要点7</td></tr>
+    <tr><td>K<sub>m</sub> の物理的意味を答えよ / 2酵素の K<sub>m</sub> の大小と親和性の関係</td><td>要点8</td></tr>
+    <tr><td>Lineweaver-Burkプロットの切片・傾きから K<sub>m</sub>・V<sub>max</sub> を求めよ</td><td>要点9</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+<h2>1. タンパク質の分離・分析の全体フロー</h2>
+
+<figure>
+  <img src="slides/lec08/p-02.png" alt="タンパク質の分離と分析の一般的な流れ">
+  <figcaption>▶ 第8回スライド p02:上流(精製)がカラムクロマト、下流(分析)が電気泳動と質量分析</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>全体像:</strong> 細胞から目的タンパク質を取り出す作業は「①<strong>カラムクロマトで精製</strong> → ②<strong>SDS-PAGEで純度確認・分子量測定</strong> → ③<strong>質量分析でアミノ酸配列同定</strong>」の3段構え。それぞれ<strong>使う原理が違う</strong>ので、どの段でどの手法を使うかを地図として持っておく。
+</div>
+
+<div class="example">
+<strong>電気系のアナロジー:</strong> 混ざった信号を分けるとき、まず<strong>周波数フィルタ</strong>(=カラムクロマト:大まかな分離)にかけ、次に<strong>スペクトラムアナライザ</strong>(=電気泳動:分子量ごとの帯)で確認し、最後に<strong>詳細解析</strong>(=MS/MSで配列決定)する流れと構造が同じ。「粗い分離 → 細かい分離 → 個体識別」の順は情報処理でも生化学でも共通。
+</div>
+
+<p>カラムクロマトは<strong>相互作用の違い</strong>で分ける、電気泳動は<strong>電場中の移動度</strong>で分ける、質量分析は<strong>質量電荷比</strong>で分ける。原理が独立なので<strong>組み合わせると分解能が乗算的に上がる</strong>。</p>
+
+<p class="bridge">→ まずは精製のツールボックスであるカラムクロマト3種を、原理で使い分けられるようにする。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+<h2>2. カラムクロマト3種の使い分け</h2>
+
+<div class="key-point">
+<strong>共通原理:</strong> 混合物を液体(<strong>移動相</strong>)に溶かして、粒(<strong>固定相</strong>)を詰めた筒(カラム)に通す。<strong>固定相との相互作用の強さの違い</strong>で通過時間に差ができ、順に出てくる。<strong>「固定相が何で分けているか」が3種で違う</strong>。
+</div>
+
+<figure>
+  <img src="slides/lec08/p-03.png" alt="ゲル濾過クロマトグラフィー">
+  <figcaption>▶ 第8回スライド p03:ゲル濾過。固定相は多孔質ビーズ。小さい分子は孔に取り込まれて遅れる</figcaption>
+</figure>
+
+<h3>(a) ゲル濾過クロマトグラフィー ─ 分子サイズで分ける</h3>
+<p>固定相は<strong>多孔質のビーズ</strong>。小さいタンパク質はビーズ内部の孔に入り込む → 迷路が長い → <strong>溶出が遅い</strong>。大きいタンパク質は孔に入れない → まっすぐ通過 → <strong>溶出が速い</strong>。<strong>大 → 小の順</strong>で出てくる(直感と逆になりやすいので注意)。</p>
+
+<div class="caution">
+<strong>方向を間違えやすい:</strong> 「ふるいだから小さい方が先に落ちる」と思うと逆になる。ゲル濾過では<strong>小さい分子ほど寄り道が長い</strong>ので後から出る。フィルタ濾過(不織布で小さい粒子を通す)とは仕組みが逆。
+</div>
+
+<figure>
+  <img src="slides/lec08/p-04.png" alt="イオン交換クロマトグラフィー">
+  <figcaption>▶ 第8回スライド p04:陰イオン交換(正の固定相で負のタンパクを捕まえる)/陽イオン交換(負の固定相で正のタンパクを捕まえる)</figcaption>
+</figure>
+
+<h3>(b) イオン交換クロマトグラフィー ─ 電荷で分ける</h3>
+<p>固定相に<strong>電荷を持たせる</strong>。反対電荷のタンパクは固定相に強く吸着 → 遅く出る。同じ電荷や無電荷のタンパクは素通り → 速く出る。塩濃度やpHを上げて溶出条件を変えると、吸着していたものが順に外れて出てくる。</p>
+<ul>
+<li><strong>陰イオン交換</strong>:固定相が<strong>正</strong>電荷 → <strong>負</strong>電荷タンパクを吸着(名前は「捕まえる相手のイオン種」で覚える)</li>
+<li><strong>陽イオン交換</strong>:固定相が<strong>負</strong>電荷 → <strong>正</strong>電荷タンパクを吸着</li>
+</ul>
+
+<div class="caution">
+<strong>命名のひっかけ:</strong> 「陽イオン交換」の固定相は<strong>負</strong>電荷。捕まえられる<strong>陽イオン</strong>タンパクを「交換」する(=結合して離す)から陽イオン交換。<strong>固定相の電荷と名前は逆</strong>。
+</div>
+
+<figure>
+  <img src="slides/lec08/p-05.png" alt="アフィニティークロマトグラフィー">
+  <figcaption>▶ 第8回スライド p05:アフィニティー。固定相に「目的タンパクだけが結合する分子」を固定しておく</figcaption>
+</figure>
+
+<h3>(c) アフィニティークロマトグラフィー ─ 特異結合で分ける</h3>
+<p>目的タンパクだけが強く結合する低分子(ペプチド・抗体・基質類似物など)を固定相に付けておく。目的タンパクだけがくっつき、他は素通り。あとで結合を外す条件(競合物質など)を流して溶出。<strong>分離能・処理能ともに高く、精製の中間〜最終段階</strong>で使う。</p>
+
+<figure>
+  <img src="slides/lec08/p-06.png" alt="カラムクロマト3種の比較表">
+  <figcaption>▶ 第8回スライド p06:3種の比較表。原理・分離能・処理能・主な用途</figcaption>
+</figure>
+
+<table>
+<tr><th>手法</th><th>原理</th><th>分離能</th><th>用途</th></tr>
+<tr><td>ゲル濾過</td><td>分子量</td><td>中</td><td>精製全般・脱塩・バッファー交換</td></tr>
+<tr><td>イオン交換</td><td>電荷</td><td>中(処理能:高)</td><td>精製の初期段階</td></tr>
+<tr><td>アフィニティー</td><td>結合親和性</td><td>高</td><td>精製の中間〜最終段階</td></tr>
+</table>
+
+<p class="bridge">→ 精製したタンパクの「純度と分子量」を確かめる標準ツールが SDS-PAGE。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+<h2>3. SDS-PAGE(分子量で分ける電気泳動)</h2>
+
+<figure>
+  <img src="slides/lec08/p-07.png" alt="SDS-PAGE:SDS処理">
+  <figcaption>▶ 第8回スライド p07:SDS がタンパクを一本鎖に変性させ、負電荷を均一に付与する</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>SDS(sodium dodecyl sulfate = ラウリル硫酸ナトリウム)の役割:</strong> ①長い炭化水素尾でタンパクの<strong>立体構造をほどく</strong>(疎水相互作用を切って一本鎖にする)。②末端の<strong>硫酸基(−)</strong>が<strong>分子量に比例して</strong>タンパクに結合する。結果、<strong>「単位分子量あたりの電荷」が全タンパクで等しく</strong>なる。
+</div>
+
+<div class="example">
+<strong>なぜこれが必要か:</strong> 電場中でタンパクが動く速さは <em>電荷 / サイズ(摩擦)</em> の比で決まる。生のタンパクは電荷もサイズもバラバラなので、比較できない。SDS処理で<strong>電荷を分子量に固定してしまう</strong>と、残る変数は「ゲル網目での引っかかりやすさ = 分子量」だけになる。<strong>分子量以外の変数を消す前処理</strong>という位置付け。
+</div>
+
+<figure>
+  <img src="slides/lec08/p-08.png" alt="SDS-PAGE:ポリアクリルアミドゲル">
+  <figcaption>▶ 第8回スライド p08:アクリルアミド + N,N'-メチレンビスアクリルアミド の重合で網目ゲルを作り、電場で泳動</figcaption>
+</figure>
+
+<h3>ゲルと泳動</h3>
+<p>アクリルアミドとメチレンビスアクリルアミド(架橋剤)を重合させて<strong>三次元の網目</strong>を作る。SDSで負電荷を帯びたタンパクは、電場をかけると<strong>陽極(+)方向</strong>に動く。<strong>小さいタンパクは網目をすり抜けて速く進み、大きいものは絡まって遅い</strong>。結果、<strong>大きいものが上、小さいものが下</strong>に並ぶバンドができる。</p>
+
+<div class="caution">
+<strong>ゲル濾過と方向が逆:</strong> ゲル濾過(カラム)では「大きい分子が速く出る」、SDS-PAGE(電気泳動)では「小さい分子が速く進む(遠くまで行く)」。同じ「ゲル」でも <strong>孔に入れないと迷路長が短い(ゲル濾過)</strong> vs. <strong>網目に引っかからないから速い(PAGE)</strong> で挙動が逆になる。
+</div>
+
+<p class="bridge">→ SDS-PAGEで単一バンドまで純化できたら、次はそのタンパクが何者かを配列レベルで同定する。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+<h2>4. 質量分析による配列決定</h2>
+
+<figure>
+  <img src="slides/lec08/p-10.png" alt="SDS-PAGE後のタンパク質の質量分析">
+  <figcaption>▶ 第8回スライド p10:バンド切り出し → システインのキャッピング → トリプシン消化 → MS/MS でアミノ酸配列を決定</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>ワークフロー:</strong>
+<ol>
+<li>SDS-PAGEゲルから目的<strong>バンドを切り出す</strong></li>
+<li><strong>システインのSH基をキャッピング</strong>(SS結合再形成を防ぐ)</li>
+<li><strong>トリプシン</strong>で消化 → Lys/Arg の後で切断され、短いペプチド断片ができる</li>
+<li>ペプチドを抽出し <strong>MS/MS</strong>(タンデム質量分析)にかける</li>
+<li>断片イオンの質量パターンから<strong>アミノ酸配列を決定</strong>する</li>
+</ol>
+</div>
+
+<div class="example">
+<strong>なぜトリプシンで切るのか:</strong> 全長タンパクのままだとMSで扱えるサイズを超える。<strong>「切断ルールが決まっている酵素で細かく刻む」</strong> → 断片の質量パターンからパズルのように配列を復元する、という戦略。トリプシンは Lys(K) / Arg(R) の後を選択的に切るので、断片の長さが揃いやすい。
+</div>
+
+<p class="bridge">→ ここから後半。取り出したタンパク(=酵素)がなぜこんなに速く反応を進められるのか、化学の言葉で説明する。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+<h2>5. 酵素と触媒作用 ─ 活性化エネルギーを下げる</h2>
+
+<figure>
+  <img src="slides/lec08/p-12.png" alt="酵素と触媒反応">
+  <figcaption>▶ 第8回スライド p12:ペプチド結合の切断。塩酸(110℃・24〜48時間) vs. 酵素(37℃・2〜6時間)</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>酵素の定義:</strong> 生体内で化学反応を促進する<strong>触媒として働くタンパク質</strong>。反応前後で自身は変化せず、繰り返し使える。
+</div>
+
+<h3>触媒の効果を数字で見る</h3>
+<p>同じペプチド結合の切断反応が:</p>
+<ul>
+<li><strong>酸加水分解</strong>:110℃・24〜48時間</li>
+<li><strong>酵素</strong>:37℃・2〜6時間</li>
+</ul>
+<p>体温付近の温度で、時間も1桁以上短い。<strong>「温度を上げずに反応を速める」</strong>のが触媒の本質。</p>
+
+<div class="key-point">
+<strong>エネルギー的な意味:</strong> 反応が進むには、原料が<strong>遷移状態</strong>(反応途中の最も不安定な形)を越える必要がある。原料と遷移状態のエネルギー差が<strong>活性化エネルギー \(E_a\)</strong>。酵素は<strong>遷移状態を安定化</strong>する(遷移状態を掴んで手伝う)ことで \(E_a\) を下げる。生成物のエネルギー準位は変えない。
+</div>
+
+<div class="example">
+<strong>制御系のアナロジー:</strong> エネルギー曲線の「山」を、触媒は<strong>下から押し上げるのではなく、山頂を削って低くする</strong>イメージ。原料と生成物のエネルギー差(=反応の自由エネルギー変化 \(\Delta G\))は変わらないので、<strong>反応の向きや平衡定数は変えられない。速さだけを変える</strong>。
+</div>
+
+<div class="caution">
+<strong>試験の頻出誤解:</strong> 「触媒は反応を進行しやすくするから、平衡もずらせる」は<strong>誤り</strong>。触媒は<strong>正反応・逆反応の両方の \(E_a\) を同じだけ下げる</strong>ので、平衡定数 \(K_{eq}\) は不変。変わるのは<strong>平衡に到達する速さ</strong>のみ。
+</div>
+
+<p class="bridge">→ では酵素は具体的に「どこで」「どう」遷移状態を安定化しているのか。活性中心の中を覗く。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+<h2>6. 活性中心と基質特異性 ─ セリンプロテアーゼの機構</h2>
+
+<figure>
+  <img src="slides/lec08/p-13.png" alt="酵素の作用機構:基質と活性中心">
+  <figcaption>▶ 第8回スライド p13:酵素表面のくぼみ(活性中心 = 基質結合部位)に基質が結合し、反応後に生成物が放出される</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>活性中心(active site):</strong> 酵素表面の<strong>くぼみ</strong>。ここに基質が結合(<strong>基質結合部位</strong>)し、周囲の特定アミノ酸残基が化学反応を進める。<strong>プロテアーゼ</strong>(タンパク質分解酵素)の代表はトリプシン、キモトリプシン。
+</div>
+
+<figure>
+  <img src="slides/lec08/p-14.png" alt="セリンプロテアーゼの反応機構">
+  <figcaption>▶ 第8回スライド p14:セリンプロテアーゼの触媒サイクル。Ser-His-Asp の触媒三残基が協調して働く</figcaption>
+</figure>
+
+<h3>セリンプロテアーゼの触媒三残基(catalytic triad)</h3>
+<p><strong>Ser・His・Asp</strong> の3つの残基が水素結合で連結し、1つの化学装置として働く。役割は次の通り。</p>
+<ul>
+<li><strong>Asp(アスパラギン酸, −COO⁻)</strong>:His のイミダゾール環を静電的に支え、位置決めする</li>
+<li><strong>His(ヒスチジン)</strong>:プロトンを受け取る<strong>塩基</strong>として働き、Ser の OH からプロトンを引き抜く</li>
+<li><strong>Ser(セリン, −OH)</strong>:プロトンを失って<strong>−O⁻(高い求核性)</strong>になり、基質のカルボニル炭素を攻撃する</li>
+</ul>
+
+<div class="example">
+<strong>反応サイクル(スライド p14の輪):</strong>
+<ol>
+<li>基質のペプチドが活性中心に入る</li>
+<li>His が Ser−OH からプロトンを取り、Ser の O⁻ がカルボニル炭素を<strong>求核攻撃</strong>(四面体中間体を形成)</li>
+<li>ペプチド結合の C−N が切れ、アミン側(<strong>H<sub>2</sub>N−R<sup>1</sup></strong>)が離脱。この時点で Ser がアシル化された<strong>アシル酵素中間体(Ser−O−CO−R<sup>2</sup>)</strong>が残る</li>
+<li>今度は His が<strong>水分子からプロトンを引き抜いて活性化</strong>し、生じた求核種(OH⁻)がアシル基を加水分解。<strong>第2の四面体中間体</strong>を経て C 末側(<strong>R<sup>2</sup>COOH</strong>)を放出する(前半の Ser 攻撃と後半の水攻撃は対称な過程)</li>
+<li>酵素は元の形に戻り、次のサイクルへ</li>
+</ol>
+</div>
+
+<figure>
+  <img src="slides/lec08/p-15.png" alt="基質特異性">
+  <figcaption>▶ 第8回スライド p15:基質結合部位のサイズ・形状で認識する基質が変わる = 基質特異性</figcaption>
+</figure>
+
+<h3>基質特異性</h3>
+<p>触媒残基(Ser-His-Asp)が同じでも、<strong>基質結合部位の「くぼみ」の大きさや形</strong>が異なれば、入れる基質が変わる。これが<strong>基質特異性</strong>。例えばトリプシンとキモトリプシンは同じセリンプロテアーゼだが、ポケットの形が違うので切る位置が違う(トリプシン:Lys/Arg の後、キモトリプシン:芳香族アミノ酸の後)。</p>
+
+<div class="caution">
+<strong>ポイント:</strong> 「触媒作用」は Ser-His-Asp の化学、「特異性」は結合ポケットの物理形状。<strong>この2つは別レイヤ</strong>。同じ機構でも違う基質を選べる理由がこれ。
+</div>
+
+<p class="bridge">→ 反応の速さそのものを数式で扱う。ここからが後半のメインイベント。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+<h2>7. ミカエリス・メンテン式の導出</h2>
+
+<figure>
+  <img src="slides/lec08/p-17.png" alt="酵素反応の動力学:反応スキーム">
+  <figcaption>▶ 第8回スライド p17:酵素反応スキーム \(E + S \rightleftharpoons ES \to E + P\) と Michaelis-Menten 式</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>反応スキーム:</strong>
+\[
+E + S \;\underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}}\; ES \;\overset{k_2}{\to}\; E + P
+\]
+酵素 \(E\) と基質 \(S\) が<strong>可逆</strong>に結合して複合体 \(ES\) を作り、\(ES\) が<strong>不可逆</strong>に分解して生成物 \(P\) と酵素を放出する。反応速度 \(v\) は「生成物ができる速さ」= \(k_2[ES]\)。この \([ES]\) を測れる量で表すのが目標。
+</div>
+
+<figure>
+  <img src="slides/lec08/p-18.png" alt="定常状態近似の設定">
+  <figcaption>▶ 第8回スライド p18:定常状態近似 — [ES] の生成と消費がつり合う</figcaption>
+</figure>
+
+<h3>Step 1: 定常状態近似</h3>
+<p>基質が十分多い条件では、\(ES\) が生成する速さと消える速さが釣り合い、<strong>\([ES]\) がほぼ一定</strong>になる(この間は生成物が定常的に出続ける)。</p>
+<div class="derive">
+<p>生成:\(E + S \to ES\) の速さ = \(k_1[E][S]\)</p>
+<p>消費:\(ES \to E + S\)(逆反応)= \(k_{-1}[ES]\)、\(ES \to E + P\) = \(k_2[ES]\)</p>
+<p>釣り合い:
+\[k_1[E][S] = k_{-1}[ES] + k_2[ES] = (k_{-1} + k_2)[ES]\]
+</p>
+</div>
+
+<h3>Step 2: 全酵素量の保存を使う</h3>
+<p>酵素は反応で消費されないので、<strong>遊離した酵素 \([E]\) と複合体 \([ES]\) の和は初期酵素濃度 \([E]_0\) で一定</strong>。</p>
+<div class="derive">
+<p>\([E]_0 = [E] + [ES]\) → \([E] = [E]_0 - [ES]\)</p>
+<p>これを定常状態式に代入:
+\[k_1([E]_0 - [ES])[S] = (k_{-1} + k_2)[ES]\]
+\[k_1[E]_0[S] = (k_{-1} + k_2 + k_1[S])[ES]\]
+</p>
+</div>
+
+<figure>
+  <img src="slides/lec08/p-19.png" alt="ミカエリスメンテン式の完成">
+  <figcaption>▶ 第8回スライド p19:分母・分子を \(k_1\) で割って Michaelis-Menten 式に到達</figcaption>
+</figure>
+
+<h3>Step 3: [ES] を解いて v の式に</h3>
+<div class="derive">
+<p>[ES] について解く:
+\[[ES] = \frac{k_1[E]_0[S]}{k_{-1} + k_2 + k_1[S]}\]
+</p>
+<p>反応速度 \(v = k_2[ES]\) に代入:
+\[v = \frac{k_1 k_2 [E]_0[S]}{k_{-1} + k_2 + k_1[S]}\]
+</p>
+<p>分母・分子を \(k_1\) で割ると:
+\[v = \frac{k_2[E]_0[S]}{\dfrac{k_{-1} + k_2}{k_1} + [S]}\]
+</p>
+<p>ここで
+\[K_m \equiv \frac{k_{-1} + k_2}{k_1}, \qquad V_{max} \equiv k_2[E]_0\]
+と定義すると、
+\[\boxed{\;v = \frac{V_{max}[S]}{K_m + [S]}\;}\]
+</p>
+</div>
+
+<div class="key-point">
+<strong>これがミカエリス・メンテン式。</strong> 導出の骨は 「①定常状態近似で \([ES]\) がほぼ一定 → ②全酵素量保存で \([E]\) を消す → ③ \(K_m\) と \(V_{max}\) にまとめる」の3ステップ。導出を書けと言われたらこの流れを再現する。
+</div>
+
+<div class="caution">
+<strong>導出時に忘れがちな点:</strong>
+① 定常状態近似は「[ES]が一定」で「[ES]がゼロ」ではない。② \([E]_0 = [E] + [ES]\) の保存則を明記し忘れない(これがないと \([E]\) を消せない)。③ \(K_m\) の定義に \(k_2\) も入る(単純な解離定数 \(k_{-1}/k_1\) とは異なる)。
+</div>
+
+<p class="bridge">→ 出てきた \(K_m\) と \(V_{max}\) は何を表す量なのか。言葉と数値で意味を掴む。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+<h2>8. K<sub>m</sub> と V<sub>max</sub> の物理的意味</h2>
+
+<div class="key-point">
+<strong>V<sub>max</sub>(最大反応速度):</strong> 基質を無限に加えたときの反応速度の上限。\([S] \to \infty\) の極限で \(v \to V_{max}\)。物理的には <strong>すべての酵素が \(ES\) 状態になっている飽和状態</strong>で、\(V_{max} = k_2[E]_0\)。酵素量が2倍になれば \(V_{max}\) も2倍。
+</div>
+
+<div class="key-point">
+<strong>K<sub>m</sub>(ミカエリス定数):</strong> <strong>反応速度が \(V_{max}\) の半分になる基質濃度</strong>。単位は濃度(M)。式で確認すると、\([S] = K_m\) を代入して:
+\[v = \frac{V_{max} \cdot K_m}{K_m + K_m} = \frac{V_{max}}{2}\]
+</div>
+
+<h3>K<sub>m</sub> は「酵素と基質の親和性」の指標</h3>
+<p>定義 \(K_m = (k_{-1} + k_2)/k_1\) を見る。もし \(k_2\) が \(k_{-1}\) に比べて十分小さい(化学変換が結合解離より遅い場合)なら、\(K_m \approx k_{-1}/k_1\) となり、これは \(ES\) の<strong>解離定数</strong>そのもの。</p>
+<ul>
+<li>(<em>k<sub>2</sub> ≪ k<sub>−1</sub></em> が成り立つ酵素では)<strong>K<sub>m</sub> が小さい</strong> → 低い基質濃度で半飽和に達する → <strong>酵素と基質の結合が強い(親和性が高い)</strong></li>
+<li><strong>K<sub>m</sub> が大きい</strong> → 高い基質濃度でようやく半飽和 → <strong>親和性が低い</strong></li>
+</ul>
+
+<div class="example">
+<strong>数値例:</strong> 同じ基質に対して酵素Aは \(K_m = 10\,\mu\)M、酵素Bは \(K_m = 100\,\mu\)M だとする。生体内の基質濃度が \(30\,\mu\)M なら、酵素Aは既にほぼ半飽和以上で働いているが、酵素Bはまだ性能を出し切れていない。<strong>低濃度の基質を捕まえて働くのが得意なのは K<sub>m</sub> の小さい酵素A</strong>。
+</div>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 「K<sub>m</sub> が小さい = 反応が速い」ではない。反応速度そのものは \(V_{max}\) が決める(=触媒能力)。K<sub>m</sub> は<strong>どの基質濃度で性能を発揮できるか</strong>(=親和性の指標)。<strong>V<sub>max</sub> と K<sub>m</sub> は独立な性能パラメータ</strong>。
+</div>
+
+<h3>グラフの形</h3>
+<p>横軸 [S] に対して \(v\) は<strong>飽和曲線(直角双曲線)</strong>を描く。低 [S] では傾き ≒ \(V_{max}/K_m\) の直線的増加、高 [S] では \(V_{max}\) に漸近。この曲線から \(V_{max}\) と \(K_m\) を直接読み取るのは<strong>漸近線が絡む</strong>ので誤差が大きい。そこで次の直線化が使われる。</p>
+
+<p class="bridge">→ 逆数を取ると直線になる。これが Lineweaver-Burk プロット。</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section>
+<h2>9. Lineweaver-Burkプロット(二重逆数プロット)</h2>
+
+<figure>
+  <img src="slides/lec08/p-20.png" alt="ミカエリスメンテン式とLineweaver-Burk式">
+  <figcaption>▶ 第8回スライド p20:M-M式(非線形)と Lineweaver-Burk 式(線形)の対応</figcaption>
+</figure>
+
+<h3>直線化の式変形</h3>
+<div class="derive">
+<p>M-M式の両辺の逆数をとる:
+\[\frac{1}{v} = \frac{K_m + [S]}{V_{max}[S]} = \frac{K_m}{V_{max}} \cdot \frac{1}{[S]} + \frac{1}{V_{max}}\]
+</p>
+<p>これを「\(y = ax + b\)」の形と見ると:
+</p>
+<ul>
+<li>\(y = 1/v\)、\(x = 1/[S]\)</li>
+<li>傾き \(a = K_m/V_{max}\)</li>
+<li>y切片 \(b = 1/V_{max}\)</li>
+<li>x切片(\(y=0\) のとき):\(-1/K_m\)</li>
+</ul>
+</div>
+
+<div class="key-point">
+<strong>Lineweaver-Burkプロットの読み方:</strong>
+<ul>
+<li><span class="tag">y切片</span> = \(1/V_{max}\) → 逆数を取って \(V_{max}\)</li>
+<li><span class="tag">x切片</span> = \(-1/K_m\) → 符号を反転して逆数を取って \(K_m\)</li>
+<li><span class="tag">傾き</span> = \(K_m/V_{max}\)(検算用。y切片・x切片と整合)</li>
+</ul>
+</div>
+
+<div class="example">
+<strong>典型計算問題(想定):</strong> Lineweaver-Burk プロットで、y切片が \(0.02\,\text{min}\cdot\mu\text{M}^{-1}\)、x切片が \(-0.1\,\mu\text{M}^{-1}\) だったとき、\(V_{max}\) と \(K_m\) を求めよ。
+<div class="derive">
+<p>y切片 \(= 1/V_{max} = 0.02\) → \(V_{max} = 50\,\mu\text{M}\cdot\text{min}^{-1}\)</p>
+<p>x切片 \(= -1/K_m = -0.1\) → \(K_m = 10\,\mu\text{M}\)</p>
+<p>検算:傾き = \(K_m/V_{max} = 10/50 = 0.2\)。y切片 ÷ |x切片| = \(0.02/0.1 = 0.2\) と一致 ✓</p>
+</div>
+</div>
+
+<div class="caution">
+<strong>x切片は負の値:</strong> グラフの<strong>y軸の左側(第2象限)</strong>で x軸と交わる。負の \([S]\) には物理的意味はなく、あくまで<strong>直線の外挿点</strong>。「x切片は正の値」と思い込んで符号を落とすと \(K_m\) が求まらない。<br>
+<strong>単位:</strong> \(1/[S]\) の単位は 濃度<sup>−1</sup>(例:μM<sup>−1</sup>)、\(1/v\) の単位は 時間・濃度<sup>−1</sup>(例:min・μM<sup>−1</sup>)。単位から自分の計算を検算するくせをつける。
+</div>
+
+<h3>なぜ直線化するのか</h3>
+<p>元の M-M 曲線は \(V_{max}\) に漸近する<strong>非線形</strong>なので、有限個の測定点から \(V_{max}\) を推定するのが難しい(高 [S] の測定点は増やしても飽和しきらない)。逆数を取れば全測定点が直線に乗るので、<strong>線形回帰</strong>で切片と傾きを一発で決められる。</p>
+
+<p class="bridge">→ 総まとめ: 分離手法(要点2-4)で酵素を取り出し、機構(要点5-6)で「なぜ働くか」を理解し、動力学(要点7-9)で「どれくらい速いか」を数値化する。この3層の視点を試験当日に切り替えられれば得点は安定する。</p>
+</section>
+
+<hr style="margin:3em 0 1.5em;border:none;border-top:1px solid #ddd;">
+<p style="font-size:0.85em;color:#789;">元資料: 生物有機化学 第8回講義資料(どど 孝介先生, 2026.6.9)/ スライド画像は <code>notes/slides/lec08/</code> に格納。</p>
+
+</body>
+</html>

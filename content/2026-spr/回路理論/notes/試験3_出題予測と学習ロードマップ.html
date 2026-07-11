@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>回路理論A - 確認試験3 解説資料・出題予測・学習ロードマップ</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: 0.3em; }
+h2 { font-size: 1.35em; margin-top: 2.2em; color: #333; border-bottom: 1px solid #ddd; padding-bottom: 0.2em; }
+h3 { font-size: 1.08em; margin-top: 1.6em; color: #444; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code { background: #f4f4f4; padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.9em; }
+.key-point { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.8em 1em; margin: 1em 0; }
+.example { background: #e8f5e9; border-left: 4px solid #43a047; padding: 0.8em 1em; margin: 1em 0; }
+.caution { background: #ffebee; border-left: 4px solid #e53935; padding: 0.8em 1em; margin: 1em 0; }
+.intuition { background: #ede7f6; border-left: 4px solid #7e57c2; padding: 0.8em 1em; margin: 1em 0; }
+.roadmap-section { background: #f5f5f5; border: 1px solid #ddd; padding: 1em 1.5em; margin: 1em 0 2em; border-radius: 4px; }
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why { font-size: 0.9em; color: #666; display: inline-block; margin-top: 0.2em; }
+.bridge { font-size: 0.95em; color: #555; margin-top: 1.5em; padding-top: 0.5em; border-top: 1px dashed #ccc; }
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; text-align: left; }
+th { background: #f0f0f0; }
+.status-ok { color: #2e7d32; font-weight: bold; }
+.status-warn { color: #c62828; font-weight: bold; }
+figure.slide-cut { margin: 1.2em 0; text-align: center; }
+figure.slide-cut img { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+figure.slide-cut figcaption { font-size: 0.85em; color: #666; margin-top: 0.4em; }
+.toc { background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; padding: 0.8em 1.5em; font-size: 0.95em; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>回路理論A: 確認試験3 (7/17) 解説資料・出題予測・学習ロードマップ</h1>
+
+<div class="key-point">
+<strong>前提:</strong> 確認1(第1〜9講)・確認2(第11〜18講)と同じ非累積パターンとして、<strong>第19講以降(二端子対網〜三相交流〜総復習)</strong> を試験範囲と仮定。過去問の実物はなし。試験形式は本人の実感ベースで<strong>記述式・穴埋め式・持ち込み不可</strong>。
+</div>
+
+<p class="toc">この資料の構成: ①学習ロードマップ → ②出題予測 → ③各単元の解説(定義スライド・なぜそうなるかの直感・具体例・典型問題・自分の弱点)を第19→21→22→23→24講の順に。上から下に読めば、そのまま試験範囲を1周できる。</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2>学習ロードマップ</h2>
+  <p>5つの単元は全て重要度★3(最重要)。前提依存の順序＝実際の講義順序と一致しているので、この順で進める。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>① 第19講: 二端子対網(Z行列・Y行列・縦続行列) [★★★]</strong> — 全単元の土台<br>
+      <span class="why">なぜ最初: 以降すべての回路をこのZ/Y/K行列の枠組みで扱う。短絡/開放条件の対応を機械的に覚える回</span>
+    </li>
+    <li>
+      <strong>② 第21講: ベクトル軌跡(Z→直線、Y=1/Z→円) [★★★]</strong> — ①の反転計算を可視化<br>
+      <span class="why">なぜここ: ①のZ↔Y変換を、周波数ωを動かして軌跡として見る回。<span class="status-warn">本人の演習実績が未確認</span>なので優先的に手を動かす</span>
+    </li>
+    <li>
+      <strong>③ 第22講: 縦続行列の応用+RLC並列共振の軌跡 [★★★]</strong> — ①と②の統合演習<br>
+      <span class="why">なぜここ: ①のK/F行列と②の円軌跡の考え方を両方使う総合問題。提出物はほぼ正解済みなので確認中心でよい</span>
+    </li>
+    <li>
+      <strong>④ 第23講: 三相交流の基礎(Δ結線・対称三相の証明) [★★★]</strong> — 新単元への導入<br>
+      <span class="why">なぜここ: ここから三相交流という新しい大単元。フェーザ計算(極形式変換・KCL)の基本を三相に応用する準備運動</span>
+    </li>
+    <li>
+      <strong>⑤ 第24講: 三相交流本体(Y/Δ結線・電力・不平衡回路) [★★★]</strong> — 配点が一番大きくなりやすい<br>
+      <span class="why">なぜここ: ④の基礎の上に、Y-Δ変換・三相電力・不平衡回路という実戦的な計算パターンが積み上がる。試験の主戦場</span>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 出題予測 ============ -->
+<section>
+<h2>出題予測</h2>
+<p>過去の理解度確認1・2の資料から読み取れる出題パターン: <strong>各問(a)(b)(c)の3段階サブクエスチョン</strong>で、部分点は「(a)で4割 → (b)で+3割 → (c)で+2割」の積み上げ式。複数の解法(直接計算 vs 分解計算など)で同じ値を求めて一致を確認させる比較型の設問もある。</p>
+
+<table>
+<tr><th>問題タイプ</th><th>該当単元</th><th>特徴</th></tr>
+<tr><td>基礎計算(穴埋め)</td><td>全単元</td><td>Z/Y/K行列の要素、相電流・線電流の値を空欄に埋める。(a)相当で配点が大きい</td></tr>
+<tr><td>特定値の導出</td><td>19, 22, 24</td><td>共振角周波数、円軌跡の中心・半径、中性線電流など。(b)相当</td></tr>
+<tr><td>複数手法の比較・一致確認</td><td>22</td><td>F行列を直接計算した結果と、基本ブロックに分解して計算した結果が一致することを示す</td></tr>
+<tr><td>軌跡の図示・幾何学的説明</td><td>21, 22</td><td>直線が円になる理由、ω=0, ∞, 共振点の軌跡上の位置づけ</td></tr>
+<tr><td>応用・位相計算</td><td>23, 24</td><td>対称三相の証明、Y-Δ変換、30°・120°の位相ずれの扱い。(c)相当</td></tr>
+</table>
+</section>
+
+<!-- ============ 深掘り 1: 第19講 ============ -->
+<section>
+<h2>1. 第19講: 二端子対網 — Z行列・Y行列・縦続行列</h2>
+
+<div class="key-point">
+<strong>一言でいうと:</strong> 回路を「ブラックボックス」として扱い、入力側の電圧・電流 \((V_1,I_1)\) と出力側の電圧・電流 \((V_2,I_2)\) の関係だけで回路の性質を表す。表し方が3種類(Y行列・Z行列・K行列)あり、それぞれ得意な場面が違う。
+</div>
+
+<div class="intuition">
+<strong>なぜ3種類も行列があるのか:</strong> Y行列(アドミタンス行列)は並列につなぐ回路の計算に強い(枝電流を足し合わせるだけで済む)。Z行列(インピーダンス行列)は直列につなぐ回路に強い。K行列(縦続行列)は、二端子対網を何個も数珠つなぎ(縦続接続)にしたとき、各ブロックの行列を掛け算するだけで全体が求まるので圧倒的に楽になる。用途に応じて使い分ける。
+</div>
+
+<figure class="slide-cut">
+  <img src="slides/19_p02.png" alt="Y行列・Z行列の定義スライド">
+  <figcaption>講義スライド(第19講 p.2): アドミタンス行列(Y行列)・インピーダンス行列(Z行列)の定義と、各パラメータを短絡/開放条件で求める式</figcaption>
+</figure>
+
+<h3>「相手を殺す」と覚えるY/Z行列の求め方</h3>
+<p>Y行列を求めるときは出力を短絡(\(V_2=0\))し、Z行列を求めるときは出力を開放(\(I_2=0\))する。なぜそうするのか。例えば \(y_{11}=I_1/V_1\) を求めたいとき、式には本来 \(V_2\) も混ざってくる。そこで \(V_2=0\) にしてしまえば、\(V_2\) という邪魔な変数が消えて、知りたい関係だけが残る。「求めたい2変数の関係以外を強制的にゼロにする」のがY/Z行列の求め方の本質で、Yなら電圧をゼロ(短絡)、Zなら電流をゼロ(開放)にする、という対応で覚えるとよい。</p>
+
+<ul>
+<li>Y行列: \[ \begin{pmatrix}I_1\\I_2\end{pmatrix} = \begin{pmatrix}y_{11}&y_{12}\\y_{21}&y_{22}\end{pmatrix}\begin{pmatrix}V_1\\V_2\end{pmatrix} \]相手側を<strong>短絡</strong>して求める。相反定理より \(y_{12}=y_{21}\)</li>
+<li>Z行列: \[ \begin{pmatrix}V_1\\V_2\end{pmatrix} = \begin{pmatrix}z_{11}&z_{12}\\z_{21}&z_{22}\end{pmatrix}\begin{pmatrix}I_1\\I_2\end{pmatrix} \]相手側を<strong>開放</strong>して求める。相反定理より \(z_{12}=z_{21}\)</li>
+</ul>
+
+<h3>具体例で確認(教科書の例題とは別の、簡単な数値で)</h3>
+<div class="example">
+<p>直列に \(R_1=10\,\Omega\)、出力から接地への並列に \(R_2=20\,\Omega\) を置いたL形回路を考える(端子1-1'が入力、端子2-2'が出力、1'と2'は共通の帰線)。</p>
+<p><strong>出力開放(\(I_2=0\))のとき:</strong> 入力から流れ込む電流 \(I_1\) は行き場が \(R_2\) しかないので、\(R_1\to R_2\) と直列に流れる。
+\[ z_{11}=\frac{V_1}{I_1}=R_1+R_2=30\,\Omega, \qquad z_{21}=\frac{V_2}{I_1}=R_2=20\,\Omega \]
+(\(V_2\) は \(R_2\) 両端の電圧なので \(I_1 R_2\))</p>
+<p><strong>入力開放(\(I_1=0\))のとき:</strong> 今度は \(R_1\) 側が行き止まりなので、\(I_2\) はすべて \(R_2\) を通る。\(R_1\) には電流が流れないので電圧降下もゼロ、よって \(V_1=V_2\)。
+\[ z_{22}=\frac{V_2}{I_2}=R_2=20\,\Omega, \qquad z_{12}=\frac{V_1}{I_2}=R_2=20\,\Omega \]</p>
+<p>まとめると \(Z=\begin{pmatrix}30&20\\20&20\end{pmatrix}\Omega\)。\(z_{12}=z_{21}=20\,\Omega\) となり、相反定理(受動回路では入出力を入れ替えても伝達特性は変わらない)が成立していることも確認できる。</p>
+</div>
+
+<h3>典型問題と解法パターン(教科書の例)</h3>
+<figure class="slide-cut">
+  <img src="slides/19_p03.png" alt="例題1の回路図とK行列の定義">
+  <figcaption>講義スライド(第19講 p.3): 例題1(jωL・R・1/jωCから成る回路)のZ行列を求める問題(解答欄は板書のため空欄)と、縦続行列(K行列)・四端子定数A〜Dの定義</figcaption>
+</figure>
+<p>縦続行列は \[ \begin{pmatrix}V_1\\I_1\end{pmatrix} = \begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}V_2\\-I_2\end{pmatrix} \] という形で、\(A,C\)は出力<strong>開放</strong>、\(B,D\)は出力<strong>短絡</strong>で求める。</p>
+
+<h3>K行列: 掛け算だけで全体が求まる理由</h3>
+<p>K行列の嬉しさは「回路をシンプルなブロックに分けて、各ブロックのK行列を掛け算するだけで全体が求まる」こと。なぜ掛け算でよいかというと、1つ目のブロックの出力 \((V_2,I_2)\) がそのまま2つ目のブロックの入力になるからで、行列を順につなげていくだけで済む: \(K=K_1\cdot K_2\cdot K_3\cdots\)。基本ブロックは2つだけ覚えればよい。
+\[ \text{直列インピーダンス}Z:\ \begin{pmatrix}1&Z\\0&1\end{pmatrix} \qquad \text{並列アドミタンス}Y:\ \begin{pmatrix}1&0\\Y&1\end{pmatrix} \]
+</p>
+
+<figure class="slide-cut">
+  <img src="slides/19_p05.png" alt="縦続行列の積による計算例と入出力の変換">
+  <figcaption>講義スライド(第19講 p.5): 上段は例2の解答 — \(K=K_1\cdot K_2\cdot K_3\) と基本ブロックの積に分解して計算する具体的な過程。下段は縦続行列の入出力を入れ替えた表現(10.11)と、\(|K|=AD-BC=1\)(可逆回路の条件)の導出</figcaption>
+</figure>
+
+<p>先ほどのL形回路(\(R_1\)直列→\(R_2\)並列)をK行列で書くと:
+\[ K=\begin{pmatrix}1&R_1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1/R_2&1\end{pmatrix}=\begin{pmatrix}1+R_1/R_2&R_1\\1/R_2&1\end{pmatrix}=\begin{pmatrix}1.5&10\\0.05&1\end{pmatrix} \]
+検算として \(|K|=AD-BC\) を計算すると \(1.5\times1-10\times0.05=1\) となり、可逆回路の条件 \(|K|=1\) を満たす。<strong>K行列を求めたら毎回この検算をする</strong>と、計算ミスをその場で発見できる。</p>
+
+<h3>典型問題と解法パターン</h3>
+<ul>
+<li>はしご形回路についてZ/Y行列の各要素を開放/短絡条件下で計算する</li>
+<li>直列・並列の基本ブロックに分解してK行列を積として求める</li>
+<li>相反定理を用いて \(y_{12}=y_{21}\), \(z_{12}=z_{21}\), \(|K|=1\) を確認・証明する</li>
+<li>Y行列・Z行列・K行列の間の相互変換</li>
+</ul>
+
+<div class="caution">
+<strong>混同しやすい点:</strong> 「Yは短絡、Zは開放、KのA・Cは出力開放、B・Dは出力短絡」の対応を機械的に間違えないこと。この講は演習の提出物がないため、上の具体例を自分の手で再現して確認しておく。
+</div>
+
+<p class="bridge">→ 第21講では、ここで学ぶZ↔Yの反転関係を、周波数を動かして軌跡として可視化する。</p>
+</section>
+
+<!-- ============ 深掘り 2: 第21講 ============ -->
+<section>
+<h2>2. 第21講: ベクトル軌跡</h2>
+
+<div class="key-point">
+<strong>一言でいうと:</strong> 角周波数 \(\omega\) を \(0\to\infty\) と動かしたとき、インピーダンス \(Z\) やアドミタンス \(Y\) が複素平面上でどんな曲線を描くかを調べる単元。
+</div>
+
+<figure class="slide-cut">
+  <img src="slides/21_p01.png" alt="Z=r+jxの軌跡の定義">
+  <figcaption>講義スライド(第21講 p.2): \(Z=r+jx\)(\(r\)一定、\(x\)がωで変化)の軌跡が直線になることの定義</figcaption>
+</figure>
+
+<div class="intuition">
+<strong>なぜ直線になったり円になったりするのか:</strong> \(Z=r+jx\) で \(r\) が一定、\(x\) だけが \(\omega\) で変化するなら、複素平面上では「実部を固定して虚部だけ動く」ので、当然 \(r\) の位置を通る垂直な直線を描く。ここまでは素直。<br><br>
+問題は \(Y=1/Z\) にするとなぜ円になるか。厳密な証明は平方完成で追えるが(下の具体例参照)、次の2点だけ押さえれば式を丸暗記しなくても軌跡の形をイメージできる。
+<ul>
+<li>\(\omega=0\) のとき \(Z=r\)(実数)なので \(Y=1/r\)(実軸上のある1点)</li>
+<li>\(\omega\to\infty\) のとき \(Z\to\infty\) なので \(Y\to0\)(原点)</li>
+</ul>
+つまり \(Y\) の軌跡は「\(1/r\)」と「原点」の2点を必ず通る円になる。「直線を反転すると、原点を通る円になる」という複素数の性質(反転変換)がこの単元の核心。
+</div>
+
+<h3>具体例で確認: RL直列回路(\(R=100\,\Omega\)として数値で)</h3>
+<figure class="slide-cut">
+  <img src="slides/21_p03.png" alt="RL直列回路のZとYの軌跡">
+  <figcaption>講義スライド(第21講 p.5-6): 例1) RL直列回路 — \(Z=R+j\omega L\)の直線軌跡と \(Y=1/Z\) の円軌跡を平方完成で導出・図示</figcaption>
+</figure>
+<div class="example">
+<p>\(Z=R+j\omega L\) の軌跡は実部 \(R=100\,\Omega\) を通る垂直な直線。反転して \(Y=1/Z=g+jb\) とおき、平方完成すると円の方程式が出る。
+\[ \left(g-\frac{1}{2R}\right)^2+b^2=\left(\frac{1}{2R}\right)^2 \]
+すなわち中心 \((1/2R,0)=(0.005,0)\)、半径 \(1/2R=0.005\,\mathrm{S}\) の円。数値で両端をチェックすると:</p>
+<ul>
+<li>\(\omega=0\): \(Y=1/R=0.01\,\mathrm{S}\) → 円の右端(中心\(0.005\)+半径\(0.005=0.01\))と一致</li>
+<li>\(\omega\to\infty\): \(Y\to0\) → 円の左端(中心\(0.005\)−半径\(0.005=0\))と一致</li>
+</ul>
+<p>この2点が実際に円の両端になっていることを数値で確かめると、「なぜ円が原点を通るのか」が単なる暗記でなく納得できる。</p>
+</div>
+
+<h3>RLC回路への拡張</h3>
+<figure class="slide-cut">
+  <img src="slides/21_p04.png" alt="RLC直列・並列回路の円軌跡">
+  <figcaption>講義スライド(第21講 p.7-8): 上段は今回の例2(RLC直列回路)の設問 — 解答欄は板書で解説されたため空欄。下段は類似の過去年度資料にあるRLC並列回路の解答例 — \(Z=r+jx\)、\(Y=g+jb\) の円軌跡を \(\omega=0\to\infty\) で図示。直列・並列で式は変わるが、軌跡を求める手順(平方完成→中心と半径→両端の値で検算)は共通</figcaption>
+</figure>
+<p>RLC直列(またはRLC並列)でも考え方は同じで、実部が一定・虚部が \(\omega\) で単調に変化する形に整理できれば、同じ手順がそのまま使える。共振角周波数 \(\omega_0=1/\sqrt{LC}\) では虚部がゼロになり、\(Z\) は実軸上の点(純抵抗)になる。</p>
+
+<h3>典型問題と解法パターン</h3>
+<ul>
+<li>与えられたRL・RLC回路を \(Z=r+jx\) の形に整理して直線軌跡を求め、\(Y=1/Z\) を平方完成して円の中心・半径を導出する</li>
+<li>\(\omega=0,\infty\)、共振点での軌跡上の位置を特定する</li>
+<li>\(|Y|\)や\(\angle Y\)(またはI/Vの振幅比・位相差)のω依存性を求め、軌跡と対応づけて説明する</li>
+</ul>
+
+<div class="caution">
+<strong class="status-warn">要注意:</strong> この単元は本人が実際に問題を解いた提出物が見つかっていない(検証済みの提出物は別内容だった)。試験前に必ず自力でRL直列・RLC直列のZ→Y軌跡の導出(上の具体例と同じ手順)を通しで解いておくこと。
+</div>
+
+<p class="bridge">→ 第22講では、このZ/Y軌跡の考え方と第19講のK行列を組み合わせた総合演習が出る。</p>
+</section>
+
+<!-- ============ 深掘り 3: 第22講 ============ -->
+<section>
+<h2>3. 第22講: 縦続行列の応用 + RLC並列共振の軌跡</h2>
+
+<div class="key-point">
+<strong>一言でいうと:</strong> 第19講のK行列と第21講の軌跡の考え方を、実際の問題を通じて組み合わせて使う回。新しい概念は増えず、「使いこなす」練習。講義スライド自体は手元になく、本人の提出物(演習課題)から内容を再構成している。
+</div>
+
+<figure class="slide-cut">
+  <img src="slides/22_p01.png" alt="F行列の定義と分割回路による計算例">
+  <figcaption>提出物(第22講 問1・2): 縦続行列(F行列)の定義と、RLC直列回路を分割回路(F2・F3の積)から求める例題</figcaption>
+</figure>
+
+<div class="intuition">
+<strong>なぜ分解して解くのか:</strong> 複雑な回路のK行列をイチから公式で求めようとすると大変だが、「直列インピーダンス1つ」「並列アドミタンス1つ」のようなシンプルなブロックのK行列は \(\begin{pmatrix}1&Z\\0&1\end{pmatrix}\) と \(\begin{pmatrix}1&0\\Y&1\end{pmatrix}\) の2つだけ覚えればよいくらい単純。だから複雑な回路は、まずこの単純なブロックの組み合わせに分解してから、K行列を掛け算するのが定石。
+</div>
+
+<div class="caution">
+<strong>本人の傾向(重要):</strong> 問2のように「(1)の結果を利用して」と指示されている設問では、その分解の書き方(\(K=F_2\times F_3\)のように、名前をつけた行列の積として)を答案上に明示すること。提出物では最終結果は正解だったが、指定された分解方法を明示せず直接計算を繰り返しており、この点は次回減点され得る。指定された解法を使う習慣をつける。
+</div>
+
+<h3>RLC並列共振の軌跡</h3>
+<figure class="slide-cut">
+  <img src="slides/22_p02.png" alt="RLC並列共振回路の軌跡導出">
+  <figcaption>提出物(第22講 問3): RLC並列共振回路のアドミタンスYの軌跡(垂直な直線)とインピーダンスZの軌跡(円)の導出</figcaption>
+</figure>
+<p>第21講と全く同じロジックだが、並列回路なのでアドミタンス \(Y\) から先に求めるほうが自然(並列素子はアドミタンスの足し算で済むから)。
+\[ Y=\frac{1}{R}+\frac{1}{j\omega L}+j\omega C = G+jB,\qquad G=\frac1R(\text{一定}),\quad B=\omega C-\frac{1}{\omega L} \]
+\(G\)が一定で\(B\)が\(-\infty\)から\(+\infty\)まで変化するので、アドミタンスの軌跡は\(G\)一定の垂直な直線。これを反転したインピーダンス \(Z=1/Y\) の軌跡は円になり、共振角周波数 \(\omega_0=1/\sqrt{LC}\) で \(B=0\)、このとき \(Y=G=1/R\)(\(Z=R\))となる。</p>
+
+<h3>典型問題と解法パターン</h3>
+<ul>
+<li>与えられた二端子対回路のF行列を直接分解して求める、または基本ブロックのF行列の積として再構成して一致を確認する</li>
+<li>RLC並列(または直列)共振回路のアドミタンス/インピーダンスの軌跡を複素平面上に図示する</li>
+<li>共振周波数における特性値を軌跡図上の特定の点として求める</li>
+</ul>
+
+<p class="bridge">→ 第23講からは三相交流という新しい単元に入る。</p>
+</section>
+
+<!-- ============ 深掘り 4: 第23講 ============ -->
+<section>
+<h2>4. 第23講: 三相交流の基礎(Δ結線・対称三相)</h2>
+
+<div class="key-point">
+<strong>一言でいうと:</strong> 120°ずつ位相がずれた3つの交流電源を組み合わせたものが三相交流。まずは「Δ(デルタ)結線」という結線方法と、「対称三相」という条件の意味を押さえる。講義スライド自体は手元になく、本人の提出物から内容を再構成している。
+</div>
+
+<div class="intuition">
+<strong>なぜ三相交流を使うのか:</strong> 単相交流は瞬時電力が時間とともに脈動する(\(\sin^2\)の形で振動する)。3つの相を120°ずつずらして足し合わせると、この脈動成分がちょうど打ち消し合って一定値になる(第24講で確認する)。この安定性が、発電・送電で三相が使われる理由。
+</div>
+
+<figure class="slide-cut">
+  <img src="slides/23_p01.png" alt="Δ結線回路図と問題文">
+  <figcaption>提出物(第23講 問1): Δ結線回路図と、相電流から線電流Ia,Ib,Icを求める問題文</figcaption>
+</figure>
+
+<h3>Δ結線のKCL: 図から関係式を読み取る</h3>
+<p>Δ結線は3つのインピーダンスを三角形につないだもの。各頂点(a,b,c)で電流則(流入=流出)を立てるだけで、線電流(外部に流れるIa,Ib,Ic)と相電流(三角形の辺を流れるIab,Ibc,Ica)の関係が出る。頂点aには「Iabが流れ込み、Icaが流れ出る」ので \(I_a=I_{ab}-I_{ca}\) となる。<strong>図を見て「入ってくる矢印から出ていく矢印を引く」と考えると、暗記に頼らず導ける。</strong></p>
+
+<figure class="slide-cut">
+  <img src="slides/23_p02.png" alt="KCLによる線電流の計算">
+  <figcaption>提出物(第23講 問1解答): キルヒホッフの電流則より相電流Iab,Ibc,Icaから線電流Ia,Ib,Icを求める計算</figcaption>
+</figure>
+<div class="example">
+<p>実際の数値(\(I_{ab}=-200\), \(I_{bc}=100+j100\sqrt3\), \(I_{ca}=100-j100\sqrt3\)[A])を当てはめると:
+\[ I_a=I_{ab}-I_{ca}=-300+j100\sqrt3=200\sqrt3\angle150^\circ\,[\mathrm{A}] \]
+のように計算できる。</p>
+</div>
+
+<h3>対称三相であることの証明: 3条件を機械的にチェックする</h3>
+<figure class="slide-cut">
+  <img src="slides/23_p03.png" alt="対称三相電圧の証明">
+  <figcaption>提出物(第23講 問2解答): Ea,Eb,Ecを極形式に直し、振幅が等しい・位相が120°ずつずれる・ベクトル和が0であることから対称三相電圧を証明する計算</figcaption>
+</figure>
+<p>①振幅が全部同じ、②位相が互いに120°ずつずれている、③ベクトル和がゼロ、の3つを順番に確認するだけ。極形式に直すときは、<strong>直交形式(実部・虚部)の符号を先に見てから象限を判断する</strong>と、\(\tan^{-1}\)の角度を180°ずらすべきかどうかで迷わない(実部が負・虚部が正なら第2象限、など)。</p>
+
+<h3>典型問題と解法パターン</h3>
+<ul>
+<li>Δ結線の相電流からKCLで線電流を求める</li>
+<li>与えられた3つのフェーザが対称三相であることを3条件から証明する</li>
+<li>直交形式↔極形式の変換(象限判定込み)</li>
+</ul>
+
+<div class="caution">
+<strong>本人の傾向:</strong> 最終解答は正解だったが、\(I_a=I_{ab}-I_{ca}\) の符号の順番や、極形式変換時の偏角の象限判定でやや迷った形跡(答案に消し跡)。上で述べた「実部・虚部の符号を先に確認する」手順を意識すること。
+</div>
+
+<p class="bridge">→ 第24講で、この基礎の上に三相交流の本格的な計算パターンが積み上がる。</p>
+</section>
+
+<!-- ============ 深掘り 5: 第24講 ============ -->
+<section>
+<h2>5. 第24講: 三相交流本体(Y/Δ結線・電力・不平衡回路)</h2>
+
+<div class="key-point">
+<strong>一言でいうと:</strong> Y結線・Δ結線という2つの結線方法の変換・電力計算・不平衡時の扱いまで、三相交流の実戦的な計算パターンを一気に学ぶ回。試験で一番厚く出題されると予想される単元。
+</div>
+
+<figure class="slide-cut">
+  <img src="slides/24_p02.png" alt="対称三相フェーザとY/Δ結線の回路図">
+  <figcaption>講義スライド(第24講 p.2): 対称三相電圧のフェーザ表現と、Y結線(星形結線)・Δ結線(三角結線)の回路図</figcaption>
+</figure>
+
+<div class="intuition">
+<strong>相回転演算子aのイメージ:</strong> \(a=e^{j2\pi/3}\) は「複素平面上で120°回転させる」だけの演算子。対称三相電圧は \(E_a=E,\ E_b=a^{-1}E,\ E_c=a^{-2}E\) という形でまとめて書けるので、暗記量が減る。\(a^{-1}\)は120°遅れ、\(a^{-2}\)は240°遅れ(=120°進み)に対応する。
+</div>
+
+<h3>なぜ線間電圧は相電圧の√3倍になるのか</h3>
+<figure class="slide-cut">
+  <img src="slides/24_p05b.png" alt="線間電圧とY相電圧のベクトル図">
+  <figcaption>講義スライド(第24講 p.10): 線間電圧とY(相)電圧の関係 — \(V_a,V_b,V_c\)の差を取ると\(V_{ab},V_{bc},V_{ca}\)になり、大きさが√3倍、位相が\(\pi/6\)(30°)進むことを示すベクトル図</figcaption>
+</figure>
+<div class="intuition">
+Y結線の線間電圧は \(V_{ab}=V_a-V_b\)。\(V_a,V_b\)は大きさが同じ\(V\)で120°ずれた2つのベクトル。余弦定理より
+\[ |V_a-V_b|=\sqrt{V^2+V^2-2V^2\cos120^\circ}=\sqrt{3V^2}=\sqrt3\,V \]
+(\(\cos120^\circ=-1/2\)なので2乗和が\(3V^2\)になるのがポイント)。位相は\(V_a\)より30°進む。上図の三角形(\(V_a,V_b,V_c\)を頂点とし、辺が\(V_{ab},V_{bc},V_{ca}\))を見ると、この関係が図形的にも確認できる。「差を取ると√3倍・30°ずれる」という事実さえ押さえれば、Δ結線の「線電流は相電流の√3倍・30°遅れ」も同じロジック(電流の差を取る形)で導ける。
+</div>
+
+<ul>
+<li>Y結線: 線間電圧 \(=\sqrt3\times\)相電圧、\(V_{ab}=\sqrt3\,V_a\,e^{j\pi/6}\)(相電圧より30°進み)</li>
+<li>Δ結線: 線電流 \(=\sqrt3\times\)相電流、\(I_a=\sqrt3\,e^{-j\pi/6}I_{ab}\)(相電流より30°遅れ)</li>
+</ul>
+
+<h3>典型問題で確認: 対称三相Y結線の電流を求める</h3>
+<figure class="slide-cut">
+  <img src="slides/24_p04.png" alt="例題1の問題設定">
+  <figcaption>講義スライド(第24講 p.8): 例題1 — 電源電圧200V(線間電圧)、負荷インピーダンス\(4+j3\,\Omega\)の対称三相回路で電流を求める問題</figcaption>
+</figure>
+<figure class="slide-cut">
+  <img src="slides/24_p05.png" alt="例題1の数値解">
+  <figcaption>講義スライド(第24講 p.9): 例題1の解答 — 相電圧 \(E_a=200/\sqrt3\) から線電流 \(I_a\) を計算し、\(|I_a|=23.1\,\mathrm{A}\) を得る</figcaption>
+</figure>
+<p>ここで大事なのは、「電圧200V」は特に断りがなければ<strong>線間電圧の実効値</strong>を指す、という言葉の約束。相電圧だと思い込んで計算すると答えが√3倍ずれるので、三相回路の問題では必ず「これは線間電圧か相電圧か」を最初に確認する。</p>
+
+<h3>Y-Δ変換: なぜ1/3になるのか</h3>
+<figure class="slide-cut">
+  <img src="slides/24_p06.png" alt="Y-Δ等価変換の回路図と導出">
+  <figcaption>講義スライド(第24講 p.11-12): Y結線とΔ結線で等価な平衡負荷インピーダンスの関係を示す回路図と、線間電圧\(V_{ab}=Z_s(I_a-I_b)=\sqrt3 Z_s I_a e^{j\pi/6}\)の導出</figcaption>
+</figure>
+<p>同じ負荷を「Δ結線のまま」使うか「等価的にY結線に変換して」使うかで、外から見た振る舞い(線電圧・線電流の関係)が変わらないように変換すると \(Z_Y=Z_\Delta/3\) という関係になる。試験では、この結果と、電流・電力がY結線側で1/3倍になるという結果を使えれば十分。</p>
+
+<h3>三相電力の求め方</h3>
+<figure class="slide-cut">
+  <img src="slides/24_p09.png" alt="三相電力の定義式">
+  <figcaption>講義スライド(第24講 p.17-18): 三相電力の定義(有効電力・無効電力)と、瞬時電力の式の展開の始まり</figcaption>
+</figure>
+<p>\[ P=\sqrt3\,V_{\text{線間}}\,I_{\text{線}}\cos\theta\ [\mathrm{W}],\qquad Q=\sqrt3\,V_{\text{線間}}\,I_{\text{線}}\sin\theta\ [\mathrm{Var}] \]
+単相電力(\(P=VI\cos\theta\))に\(\sqrt3\)が付くだけ、と覚えるとシンプル。三相平衡回路の瞬時電力は各相の脈動成分が打ち消し合い、時間によらず一定値(\(=3|VI|\cos\theta\))になる — これが単相との最大の違いで、三相が送電に使われる理由でもある。</p>
+
+<h3>瞬時電力が本当に一定になることを数値で確認</h3>
+<figure class="slide-cut">
+  <img src="slides/24_p10.png" alt="瞬時電力の結論と例題2の問題設定">
+  <figcaption>講義スライド(第24講 p.19-20): 平衡三相の瞬時電力は脈動がなく一定値になるという結論(\(p=3|VI|\cos\theta\))、および例題2(電源電圧200V、負荷\(4+j3\,\Omega\)の平衡三相回路で瞬時電力を求める)の問題設定</figcaption>
+</figure>
+<figure class="slide-cut">
+  <img src="slides/24_p11.png" alt="例題2の数値解">
+  <figcaption>講義スライド(第24講 p.21): 例題2の解答 — 各相の瞬時電力を足し合わせると時間\(t\)に依存する項(\(2\omega t\)の項)がちょうど消え、\(p=24000\cos\theta=19.2\,\mathrm{kW}\)という一定値になることを数値で確認</figcaption>
+</figure>
+<p>各相の瞬時電力(\(e_{ab}i_{ab}\)など)自体は\(\cos(2\omega t-\theta)\)の形で振動しているのに、3相分を足し合わせると振動項がぴったり打ち消し合って定数だけが残る — この数値例で、抽象的な式変形の結果を実感できる。</p>
+
+<h3>典型問題と解法パターン</h3>
+<ul>
+<li>対称三相Y結線負荷で線間電圧が与えられたとき、各相の電流を一般式(文字式)で求める(上の例題1のパターン)</li>
+<li>同一インピーダンスZの負荷をY結線とΔ結線で接続したときの電流・電力の比較</li>
+<li>Δ結線負荷+Y結線電源の混在回路でのフェーザ計算</li>
+<li>不平衡Y結線負荷での各線電流・中性線電流の計算(各相独立にオームの法則+KCL)</li>
+</ul>
+
+<div class="caution">
+<strong>本人の傾向:</strong> 具体的な数値問題は全問正解、計算力は高い。唯一、<strong>一般式(文字式)でIa, Ib, Icを求める設問</strong>で、Ia・Ibまでは指数部が \(-j(\theta+2\pi k/3)\) の形で一貫していたのに、Icだけ符号を反転させて書いた箇所があった(単純な書き写しミスの可能性大)。<strong>a, a⁻¹, a⁻²による位相回転の符号パターンがIa→Ib→Icで一貫しているか、必ず見直す</strong>こと。
+</div>
+</section>
+
+<h2>誤りログとの連携</h2>
+<p>上記の「本人の傾向」を含む具体的な誤りは <code>mistakes.md</code> に記録済み。試験前日の直前見直しではまずこのファイルを通読する。</p>
+
+</body>
+</html>

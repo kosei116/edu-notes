@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 Season 6 — シナプス伝達と記憶</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.6em;border-bottom:3px solid #4527a0;padding-bottom:.3em;}
+h2{font-size:1.3em;margin-top:2em;color:#4527a0;border-left:5px solid #4527a0;padding-left:.4em;}
+h3{font-size:1.08em;margin-top:1.3em;}
+ol,ul{padding-left:1.5em;}li{margin:.4em 0;}
+.season-nav{background:#ede7f6;border:1px solid #b39ddb;border-radius:6px;padding:.7em 1em;font-size:.95em;margin:1em 0;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+.roadmap{padding-left:1.2em;}.roadmap li{margin:.7em 0;}
+.roadmap .why{font-size:.88em;color:#666;display:inline-block;margin-top:.2em;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.draw{background:#ede7f6;border-left:4px solid #5e35b1;padding:.8em 1em;margin:1em 0;}
+.bridge{font-size:.95em;color:#555;margin-top:1.5em;padding-top:.5em;border-top:1px dashed #ccc;}
+table{border-collapse:collapse;margin:1em 0;width:100%;}
+th,td{border:1px solid #999;padding:.4em .8em;font-size:.95em;}th{background:#f0f0f0;}
+figure{margin:1em 0;text-align:center;}
+figure img{max-width:340px;width:100%;border:1px solid #ccc;border-radius:4px;}
+figcaption{font-size:.82em;color:#666;margin-top:.3em;}
+.tag{display:inline-block;font-size:.75em;background:#4527a0;color:#fff;border-radius:3px;padding:1px 6px;vertical-align:middle;}
+.exam{display:inline-block;font-size:.75em;background:#c62828;color:#fff;border-radius:3px;padding:1px 6px;}
+</style>
+</head>
+<body>
+
+<h1>Season 6 — シナプス伝達と記憶</h1>
+
+<div class="season-nav">
+  <b>← 前の Season 5</b>：電位の旅が軸索の終点に到達した。<br>
+  <b>背骨での位置：</b>終点<b>シナプス</b>で電気→化学→電気の変換が起き、その<b>伝達効率の変化が記憶・学習</b>になる。<br>
+  <b>背骨の総括：</b>細胞という単位 → エネルギー → 動く細胞 → シグナル → 電位の旅 → <b>シナプスと記憶</b>。Ca²⁺（S3筋収縮・S4シグナル・S6記憶）と膜内外差（S2・S5）が全体を貫いた。
+</div>
+
+<section class="roadmap-section">
+  <h2 style="border:none;color:#333;margin-top:0;padding-left:0">学習ロードマップ</h2>
+  <ol class="roadmap">
+    <li><b>1. 興奮性と抑制性シナプス</b> — 受容体↔イオン↔伝達物質<br>
+      <span class="why">なぜ最初：対応関係が選択の主戦場。GABA_A/GABA_Bの区別も</span></li>
+    <li><b>2. シナプス伝達の仕組み</b> — 電気→化学→電気、4ステップ <span class="exam">図示課題</span><br>
+      <span class="why">なぜここ：図示問題（シナプスの構造）の本命。Ca²⁺が放出の引き金</span></li>
+    <li><b>3. 入力の加算と発火</b> — EPSP/IPSPの足し算→閾値<br>
+      <span class="why">なぜここ：Season 5の活動電位とシナプスを繋ぐ</span></li>
+    <li><b>4. 記憶の実態</b> — 陳述的（海馬→大脳皮質）／手続き（大脳基底核→小脳）<br>
+      <span class="why">なぜここ：記憶がどこに宿るか。選択で問われる</span></li>
+    <li><b>5. シナプスの強さ＝記憶（LTP/LTD）</b> — スパイン・AMPA受容体<br>
+      <span class="why">なぜ最後：背骨の終点。可塑性が記憶の分子基盤</span></li>
+  </ol>
+  <h3 style="margin-top:1em">出題予測</h3>
+  <ul>
+    <li><span class="exam">図示</span> シナプスの構造の模式図（軸索終末・小胞・間隙・伝達物質・受容体・後膜）</li>
+    <li><span class="exam">選択</span> 興奮性/抑制性の対応、GABA_A=Cl⁻チャネル/GABA_B=GPCR、NMDA=Na/Ca、電気→化学→電気、Ca²⁺で放出、EPSP/IPSP加算、記憶の場所、LTP/LTD、AMPA増減、シナプス可塑性</li>
+  </ul>
+</section>
+
+<div class="example" style="background:#efeaf7;border-left-color:#4527a0">
+<b>このSeasonの流れ（まず一息で）：</b>
+活動電位が軸索終末に届くと、電位依存性<b>Ca²⁺チャネル</b>が開き、<b>シナプス小胞</b>から<b>神経伝達物質</b>が放出される。それがシナプス間隙を渡って後膜の<b>受容体（リガンド依存イオンチャネル）</b>に結合し、イオンを通す——つまりシナプスは<b>電気→化学→電気</b>の変換装置。陽イオン（Na⁺/Ca²⁺）が入れば<b>興奮性（脱分極）</b>、Cl⁻が入れば<b>抑制性（過分極）</b>。1つのニューロンは数百〜数千のシナプス入力を<b>足し算</b>し、閾値を超えれば活動電位を出す（Season 5へ戻る）。そして、このシナプスの<b>伝達効率は変えられる</b>——よく使われたシナプスは強くなり（<b>LTP</b>、スパイン拡大・AMPA受容体増加）、使われないと弱くなる（<b>LTD</b>）。この<b>シナプスの強さの変化こそが記憶・学習</b>。これが全6 Seasonの終着点。
+</div>
+
+<!-- 1 -->
+<section>
+<h2>1. 興奮性と抑制性シナプス <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s6_興奮抑制まとめ-16.png" alt="興奮性と抑制性シナプスのまとめ">
+  <figcaption>第6回スライド：興奮性＝陽イオン(Na/Ca)流入、抑制性＝Cl⁻流入。</figcaption>
+</figure>
+<table>
+<tr><th></th><th>伝達物質</th><th>受容体</th><th>イオン／効果</th></tr>
+<tr><td><b>興奮性</b></td><td>グルタミン酸<br>アセチルコリン</td><td>AMPA／カイニン酸／<b>NMDA</b><br>ニコチン性ACh受容体</td><td>Na⁺（NMDAは<b>Ca²⁺も</b>）→ 脱分極</td></tr>
+<tr><td><b>抑制性</b></td><td>GABA<br>グリシン</td><td><b>GABA_A</b>／GABA_B<br>グリシン受容体</td><td><b>Cl⁻</b> → 過分極</td></tr>
+</table>
+<figure>
+  <img src="img/s6_GABA-14.png" alt="GABA_AとGABA_B">
+  <figcaption>第6回スライド：<b>GABA_A＝Cl⁻チャネル（イオンチャネル型）／GABA_B＝GPCR</b>。</figcaption>
+</figure>
+<div class="caution"><b>誤答ポイント（最頻出）：</b><b>GABA_A＝イオンチャネル（Cl⁻、速い）、GABA_B＝GPCR（遅い）</b>。NMDA受容体はNa⁺とCa²⁺を通す（Mg²⁺/Zn²⁺で制御）。ニコチン性ACh受容体は5サブユニット・陽イオン。GABA_A異常は<b>てんかん・自閉症</b>と関連。</div>
+<p class="bridge">→ これらの受容体が、シナプスでどう使われるか。</p>
+</section>
+
+<!-- 2 -->
+<section>
+<h2>2. シナプス伝達の仕組み <span class="exam">図示課題の本命</span> <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s6_電気化学変換-19.png" alt="シナプスは電気→化学→電気の変換">
+  <figcaption>第6回スライド：シナプスは電気信号→化学信号→電気信号の変換装置。</figcaption>
+</figure>
+<figure>
+  <img src="img/s6_伝達4ステップ-23.png" alt="シナプス伝達の4ステップ">
+  <figcaption>第6回スライド：①Ca²⁺チャネル開口→②伝達物質放出→③受容体結合→④イオン流入。</figcaption>
+</figure>
+<div class="key-point"><b>シナプス伝達 4ステップ：</b>① 活動電位が軸索終末に到達 → 電位依存性<b>Ca²⁺チャネル開口</b> → ② シナプス小胞から<b>神経伝達物質（リガンド）放出</b> → ③ 後膜の<b>リガンド依存イオンチャネル（受容体）</b>に結合 → ④ 特定イオンが流入。シナプス間隙は<b>200〜300nm</b>。</div>
+<div class="draw"><b>図示課題（第6回）：「シナプスの構造を模式図に示す。下記の要素も図中に記載」。</b>必須要素＝軸索終末・シナプス小胞・シナプス間隙・神経伝達物質・神経伝達物質受容体・シナプス後膜。下の「模式図の例」を写経。</div>
+<figure>
+  <img src="img/s6_図示課題-30.png" alt="図示課題 シナプスの構造">
+  <figcaption>第6回スライド：この6要素を入れて描くのが課題。これがそのまま答え。</figcaption>
+</figure>
+<div class="caution"><b>放出の引き金は Ca²⁺：</b>軸索終末で電位依存性Ca²⁺チャネルが開くことが伝達物質放出のトリガー。Season 3（筋収縮）と同じくCa²⁺がスイッチ。</div>
+<p class="bridge">→ 後膜で起きた電位変化（EPSP/IPSP）は、どう発火に繋がるか。</p>
+</section>
+
+<!-- 3 -->
+<section>
+<h2>3. 入力の加算と発火 <span class="tag">★★</span></h2>
+<div class="key-point"><b>EPSP（興奮性）＝脱分極／IPSP（抑制性）＝過分極。</b>1つのニューロンには数百〜数千のシナプスがあり、入力電流を<b>足し算（時間的・空間的加算）</b>して、膜電位が<b>閾値</b>を超えたら活動電位を発生する（→ Season 5の電位の旅へ戻る）。</div>
+<div class="example">陽イオン流入(EPSP)は10〜30pA、陰イオン流入(IPSP)は10〜100pA程度。興奮と抑制のバランスで発火が決まる。GABA_A受容体（抑制）の異常で興奮過剰になるとてんかん。</div>
+<div class="caution"><b>受容体は後膜に集積：</b>シナプス後膜には受容体と結合タンパクが集まる<b>シナプス後肥厚(PSD)</b>があり、伝達物質を効率よく受け止める。ただしGPCR型（GABA_B等）はシナプスに密集しないことが多い。</div>
+<p class="bridge">→ こうしたシナプスの「伝わりやすさ」が変わると何が起きるか。記憶の正体へ。</p>
+</section>
+
+<!-- 4 -->
+<section>
+<h2>4. 記憶の実態 <span class="tag">★★</span></h2>
+<figure>
+  <img src="img/s6_記憶の実態-39.png" alt="記憶の実態 海馬と大脳皮質">
+  <figcaption>第6回スライド：陳述的記憶は短期＝海馬、長期＝大脳皮質。</figcaption>
+</figure>
+<table>
+<tr><th>記憶の種類</th><th>短期</th><th>長期</th></tr>
+<tr><td><b>陳述的記憶</b>（イメージ・言語）</td><td>海馬</td><td>大脳皮質</td></tr>
+<tr><td><b>手続き記憶</b>（自転車の乗り方など）</td><td>大脳基底核</td><td>小脳</td></tr>
+</table>
+<div class="key-point">記憶の細胞レベルの実体は<b>シナプス</b>（神経情報伝達に特化した接触構造）。神経細胞はヒトで約1000億個。</div>
+<p class="bridge">→ そのシナプスの「強さ」が変わることが、記憶の分子メカニズム。</p>
+</section>
+
+<!-- 5 -->
+<section>
+<h2>5. シナプスの強さ＝記憶（LTP/LTD） <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s6_強さが記憶-42.png" alt="シナプスの強さが記憶を決める">
+  <figcaption>第6回スライド：睡眠中に短期・長期記憶を担うシナプスが形成される。スパインが拡大／縮小する。</figcaption>
+</figure>
+<div class="key-point"><b>シナプス伝達効率を決める因子：</b>① 神経伝達物質の量 ② 受容体のチャネルとしての性質 ③ 受容体の数 ④ <b>スパイン</b>（樹状突起のトゲ状構造＝興奮性シナプス）の大きさ・数・形態。これらが変わると伝達の強さが変わる＝<b>シナプス可塑性</b>。</div>
+<figure>
+  <img src="img/s6_スパインLTPLTD-47.png" alt="スパインの大小とLTP/LTD">
+  <figcaption>第6回スライド：スパインが大きい＝強い伝達（LTP）、小さい＝弱い伝達（LTD）。</figcaption>
+</figure>
+<figure>
+  <img src="img/s6_LTP海馬-48.png" alt="LTP 海馬 AMPA受容体増加">
+  <figcaption>第6回スライド：海馬のLTP。長期間（1時間以上）続くシナプス電流の増加＝AMPA受容体の増加。</figcaption>
+</figure>
+<table>
+<tr><th></th><th>LTP（長期増強）</th><th>LTD（長期抑圧）</th></tr>
+<tr><td>変化</td><td>伝達効率が長期間<b>増強</b></td><td>伝達効率が長期間<b>抑圧</b></td></tr>
+<tr><td>スパイン</td><td>拡大</td><td>縮小</td></tr>
+<tr><td>AMPA受容体</td><td><b>増加</b></td><td><b>減少</b></td></tr>
+<tr><td>場所の例</td><td>海馬（陳述的記憶）</td><td>小脳（手続き記憶）</td></tr>
+</table>
+<div class="key-point"><b>LTP＝記憶の基盤：</b>強く使われたシナプスは、後膜のAMPA受容体が増えて伝達が強くなる。「神経細胞間の<b>結合強度が変化する</b>」ことが、記憶・学習が成り立つ理由。これが全6 Seasonの終着点。</div>
+<div class="caution"><b>誤答ポイント：</b>LTPは「シナプス伝達効率が長期間<b>増強</b>される現象」（低下ではない）。LTPで後膜の<b>AMPA受容体が増加</b>。シナプス可塑性＝「シナプス構造や強さが経験で変化する性質」。</div>
+<p class="bridge">【背骨の完走】膜で仕切られた細胞が、ATPで動き、シグナルで応答し、電位で情報を運び、最後にシナプスの強さを変えて学ぶ。Ca²⁺と膜内外差が全編を貫いた。中間試験範囲はここまで。</p>
+</section>
+
+<style>
+  figure img{cursor:zoom-in;transition:opacity .2s}
+  figure img:hover{opacity:.85}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:20px}
+  #lb.on{display:flex}
+  #lb img{max-width:96%;max-height:96%;border:2px solid #fff;background:#fff}
+</style>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+<script>
+  document.querySelectorAll('figure img').forEach(im=>{
+    im.addEventListener('click',()=>{document.getElementById('lbimg').src=im.src;document.getElementById('lb').classList.add('on')});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+</script>
+</body>
+</html>

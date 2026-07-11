@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>数値解析 第2回 - 補間</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #333;
+  border-left: 5px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.6em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.9em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
+th { background: #f0f0f0; }
+.center { text-align: center; }
+svg { display: block; margin: 0.8em auto; max-width: 100%; height: auto; }
+.svg-caption {
+  text-align: center;
+  color: #666;
+  font-size: 0.9em;
+  margin-top: -0.4em;
+  margin-bottom: 1em;
+}
+.tag {
+  display: inline-block;
+  font-size: 0.75em;
+  padding: 0.1em 0.5em;
+  border-radius: 3px;
+  margin-left: 0.4em;
+  vertical-align: middle;
+}
+.tag-def { background: #e3f2fd; color: #0d47a1; }
+.tag-calc { background: #fce4ec; color: #880e4f; }
+.tag-arg { background: #f3e5f5; color: #4a148c; }
+.tag-draw { background: #e8f5e9; color: #1b5e20; }
+.slide-cut { margin: 1em 0; text-align: center; }
+.slide-cut img { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+.slide-cut figcaption { font-size: 0.85em; color: #666; margin-top: 0.3em; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 第2回: 補間</h1>
+<p style="color:#666;font-size:0.95em;">担当: 若尾 真治 先生 / 電気・情報生命工学科 / 講義日 2026-04-21</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;">学習ロードマップ</h2>
+  <p>資料の流れは <strong>「補間って何か → 線形補間 → 基底関数の視点 → ラグランジュ2次 → 一般次数 → 多次元展開」</strong>。試験ウェイトを重ねると次の順が最短ルート。</p>
+
+  <ol class="roadmap">
+    <li>
+      <strong>1. 補間とは何か (連続 vs 離散)</strong> [★☆☆] — 離散点しか持てない計算機で「間」の値を作る操作<br>
+      <span class="why">なぜ最初: この動機が抜けると以降の公式が「なぜそう作るか」分からない</span>
+    </li>
+    <li>
+      <strong>2. 線形補間と基底関数 \(N_i(x)\)</strong> [★★★] — 直線補間の式を「\(y_i\) と \(y_{i+1}\) の重み付き和」に読み替える<br>
+      <span class="why">なぜここ: 基底関数の概念はこの回全体の核。ここを深く理解すれば以降は次数の一般化にすぎない</span>
+    </li>
+    <li>
+      <strong>3. 区分線形補間 (三角関数状の \(N_i\))</strong> [★★☆] — 節点をまたぐと \(N_i\) が三角の山になる<br>
+      <span class="why">なぜここ: 「1点で1, 他点で0」という基底関数の性質を目で見て掴む</span>
+    </li>
+    <li>
+      <strong>4. ラグランジュ補間 (n=2 の場合)</strong> [★★★] — 基底関数を <em>2次式</em> に持ち上げた版<br>
+      <span class="why">なぜここ: 試験の計算問題として最もありそう。No2 レポート課題②で 3次を扱ったのでその2次版</span>
+    </li>
+    <li>
+      <strong>5. ラグランジュ補間の一般式 (\(\pi(x)\) 表記)</strong> [★★★] — \(N_i(x) = \pi(x) / \{(x-x_i)\pi'(x_i)\}\)<br>
+      <span class="why">なぜここ: 公式の暗記形。定義問題で「ラグランジュ補間の一般式を書け」と出た時に必要</span>
+    </li>
+    <li>
+      <strong>6. 節点の均等/不均等と適用可否</strong> [★★☆] — 課題③のテーマ。不均等でも公式は使える<br>
+      <span class="why">なぜここ: 概念問題として狙われやすい。均等分割前提と誤解しがち</span>
+    </li>
+    <li>
+      <strong>7. 2次元・3次元への展開 (三角形/四面体)</strong> [★★☆] — 面積比・体積比が基底関数になる<br>
+      <span class="why">なぜここ: 1次元の類推が効くが、面積/体積の幾何的意味は独自。有限要素法の前振り</span>
+    </li>
+  </ol>
+
+  <h3>出題予測 (メイン側の予測 + 資料から補強)</h3>
+  <ul>
+    <li><span class="tag tag-def">定義</span> 「補間」と「外挿」の違い / 基底関数 \(N_i(x)\) の満たすべき条件 (\(N_i(x_j)=\delta_{ij}\))</li>
+    <li><span class="tag tag-calc">計算</span> 与えられた3点からラグランジュ2次補間で \(x=?\) での値を求める (レポート課題②の縮小版)</li>
+    <li><span class="tag tag-draw">図示</span> 区分線形補間の基底関数 \(N_i\) を描け (課題①でも問われた)</li>
+    <li><span class="tag tag-arg">論証</span> 不均等分割にラグランジュ公式は適用できるか (課題③の問い)</li>
+    <li><span class="tag tag-calc">計算</span> 2次元の三角形要素での重心計算 / 面積比による補間</li>
+  </ul>
+</section>
+
+<!-- ============ 深掘り 1: 補間とは ============ -->
+<section>
+<h2>1. 補間とは何か</h2>
+
+<div class="key-point">
+<strong>定義:</strong> 離散的に与えられた点 \((x_i, y_i)\) の間の \(x\) における値を、点列から推定する操作を <em>補間 (interpolation)</em> と呼ぶ。
+</div>
+
+<h3>具体例: 棒の温度分布</h3>
+<div class="example">
+<p>細い金属棒を熱している。物理的な温度分布 \(T(x)\) は <strong>連続関数</strong>。しかし温度センサは棒の何箇所か (例えば \(x_0, x_1, \ldots, x_5\)) にしか取り付けられない。手元にあるのは離散データだけ。</p>
+<p>「センサとセンサの間 (例: \(x_1\) と \(x_2\) の間) の温度はいくらか?」を答える手段が補間。前後のデータから「間を補う」ので「補間」。</p>
+
+<figure class="slide-cut"><img src="slides/p02.png" alt="棒の温度分布と離散点。連続な温度分布 y=f(x) に対し、計算機が扱うのは x_0〜x_5 の離散的な値。前後の値から間を補う"><figcaption>講義スライド p.2(第2回)</figcaption></figure>
+</div>
+
+<h3>類例 (電気・情報系)</h3>
+<ul>
+  <li><strong>A/D変換されたデジタル信号</strong>: サンプリング点しかない。中間時刻の値が欲しければ補間する</li>
+  <li><strong>画像の拡大</strong>: 元画像はピクセル (離散)。拡大するとピクセル間の色を作る必要がある (Bilinear/Bicubic は補間の一種)</li>
+</ul>
+
+<h3>典型問題と解法パターン</h3>
+<p>「補間」と「補外 (外挿, extrapolation)」の違いを説明せよ。<br>
+→ 補間はデータ点の <em>内側</em> の値を作る。補外はデータ点の <em>外側</em> を作る。補外は精度が急激に悪化する (課題②の \(x=9.5\) 付近が高次だと発散するのがまさにこれ)。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 補間は「真の値」を出しているわけではない。あくまで <em>点を通る滑らかな関数</em> を仮定した推定。真の関数が違えば当然ズレる (これが後で出てくる「補間誤差」の話)。
+</div>
+
+<p class="bridge">→ 次の要点2では、最も単純な「直線で結ぶ」補間から、基底関数という強力な視点を引き出す。</p>
+</section>
+
+<!-- ============ 深掘り 2: 線形補間と基底関数 ============ -->
+<section>
+<h2>2. 線形補間と基底関数 \(N_i(x)\)</h2>
+
+<div class="key-point">
+<strong>定義:</strong> 隣り合う2点 \((x_i, y_i)\), \((x_{i+1}, y_{i+1})\) を直線で結ぶ補間を <em>線形補間</em>という。式変形すると
+\[
+f(x) = N_i(x)\, y_i + N_{i+1}(x)\, y_{i+1}
+\]
+と <strong>各節点の値 \(y_i, y_{i+1}\) を重み \(N_i, N_{i+1}\) で足し合わせた形</strong> に書ける。この \(N_i(x)\) を <em>基底関数</em> と呼ぶ。
+</div>
+
+<h3>式の導出 (資料の穴埋め箇所を埋める)</h3>
+<p>2点 \((x_i, y_i)\), \((x_{i+1}, y_{i+1})\) を通る直線 \(y = ax + b\) を求めると</p>
+\[
+y = \frac{y_{i+1} - y_i}{x_{i+1} - x_i}\, x + \frac{x_{i+1} y_i - x_i y_{i+1}}{x_{i+1} - x_i}
+\]
+<p>これを \(y_i\) と \(y_{i+1}\) について整理しなおすと</p>
+\[
+f(x) = \underbrace{\frac{x_{i+1} - x}{x_{i+1} - x_i}}_{N_i(x)}\, y_i
+     + \underbrace{\frac{x - x_i}{x_{i+1} - x_i}}_{N_{i+1}(x)}\, y_{i+1}
+\]
+<p>両方とも \(x\) の1次式。したがって \(f(x)\) も \(x\) の1次式 (直線) になる。</p>
+
+<h3>基底関数の性質 (最重要)</h3>
+<div class="example">
+<p>\(N_k(x)\) を「点 \(x_k\) の影響度」と読む。次の性質を必ず持つように作られている:</p>
+\[
+N_k(x_j) = \begin{cases} 1 & (j = k) \\ 0 & (j \ne k) \end{cases}
+\]
+<p>言い換えれば「自分の節点では1、他人の節点では0」。これがあるおかげで、\(x = x_j\) での値は \(f(x_j) = 1 \cdot y_j + 0 + \cdots = y_j\) となり、<strong>与えた点をちゃんと通る</strong>ことが保証される。</p>
+
+<figure class="slide-cut"><img src="slides/p03.png" alt="線形補間の式変形と基底関数 N_i, N_{i+1} の交差する2直線。自分の節点で1, 他方の節点で0"><figcaption>講義スライド p.3(第2回)</figcaption></figure>
+
+<p><strong>もう一つの性質:</strong> \(N_i(x) + N_{i+1}(x) = 1\) (どの \(x\) でも足すと1)。定数関数 \(f(x)=1\) を再現するために必要。</p>
+</div>
+
+<h3>典型問題と解法パターン</h3>
+<p><strong>問:</strong> \((1, 3), (5, 11)\) を通る線形補間で \(x=2\) の値を求めよ (基底関数を使って)。<br>
+<strong>解:</strong>
+\[
+N_0(2) = \frac{5-2}{5-1} = \frac{3}{4}, \quad N_1(2) = \frac{2-1}{5-1} = \frac{1}{4}
+\]
+\[
+f(2) = \tfrac{3}{4}\cdot 3 + \tfrac{1}{4}\cdot 11 = \tfrac{9+11}{4} = 5
+\]
+</p>
+<p><strong>解法パターン:</strong> ① 各基底関数を分数形で書く → ② \(x\) を代入して数値を出す → ③ 対応する \(y_i\) と掛けて足す。これだけ。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong>
+<ul>
+<li>\(N_i(x)\) の分母は「\(x_i\) から <em>他の節点</em> までの距離」。分子は「\(x\) から <em>他の節点</em> までの距離」。<strong>自分自身 \(x_i\) は入らない</strong>。この対応を取り違えると符号が狂う。</li>
+<li>\(y_i\) はスカラー (与えられた値)。\(N_i(x)\) は関数。混同しない。</li>
+</ul>
+</div>
+
+<p class="bridge">→ 次の要点3では、この線形補間を全区間に広げると \(N_i\) がどう見えるかを確認する。</p>
+</section>
+
+<!-- ============ 深掘り 3: 区分線形補間 ============ -->
+<section>
+<h2>3. 区分線形補間 (三角状の \(N_i\))</h2>
+
+<div class="key-point">
+<strong>定義:</strong> 全区間 \([x_0, x_n]\) を隣接2点ずつに区切り、それぞれで線形補間したものを <em>区分線形補間 (piecewise linear interpolation)</em> という。全体を1つの式で書くと
+\[
+f(x) = \sum_{i=0}^{n} N_i(x)\, y_i
+\]
+このとき各 \(N_i(x)\) は <strong>三角の山型</strong>(x_i で 1、隣接節点で 0、それ以外で 0) になる。
+</div>
+
+<h3>基底関数の形</h3>
+<div class="example">
+<p>資料 p.4 の \(N_3(x)\) の場合分けをそのまま書き下すと</p>
+\[
+N_3(x) = \begin{cases}
+0 & (x \le x_2) \\[2pt]
+\dfrac{x - x_2}{x_3 - x_2} & (x_2 \le x \le x_3) \\[6pt]
+\dfrac{x - x_4}{x_3 - x_4} & (x_3 \le x \le x_4) \\[6pt]
+0 & (x_4 \le x)
+\end{cases}
+\]
+<p>グラフにすると \(x_2\) で 0 → \(x_3\) で 1 → \(x_4\) で 0 に戻る、三角形。両隣の区間だけで値を持ち、それ以外は 0 (これを <em>局所性</em> という)。</p>
+
+<figure class="slide-cut"><img src="slides/p04.png" alt="全範囲で考えると N_0〜N_3 は三角の山型に並ぶ。N_3(x) は x_2〜x_3 で 1 に上り、x_3〜x_4 で 0 に戻る区分定義"><figcaption>講義スライド p.4(第2回)</figcaption></figure>
+</div>
+
+<h3>典型問題と解法パターン</h3>
+<p><strong>問 (課題①タイプ):</strong> \(n=2\) の場合 (=区分線形) で節点 \(x_0, x_1, x_2, x_3, x_4\) に対する基底関数 \(N_0, \ldots, N_4\) を描け。<br>
+<strong>解法:</strong> ① 各 \(N_i\) は「\(x_i\) で1、隣接節点で0、それ以外で0」の三角形。② 端 (\(N_0, N_n\)) は片側だけの直角三角形。中間は両側にすそを持つ二等辺三角形状。③ 隣同士は必ず交差 (どの \(x\) でも重み和が 1 になるように)。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong>
+<ul>
+<li>「\(n=2\)」の表記は <em>各区間で使う近似式の次数</em> を指す。区分線形なら次数1。区分放物線なら次数2 (資料 p.8 の \(L_2\) の全範囲版がまさにそれ)。</li>
+<li>基底関数 \(N_3(x)\) は「区間 \([x_2, x_3]\) では \(x\) の1次式、区間 \([x_3, x_4]\) でも別の1次式」となる <strong>区分定義</strong>。単一の1次式ではない。</li>
+</ul>
+</div>
+
+<p class="bridge">→ 次の要点4では、基底関数を1次から2次に持ち上げるとラグランジュ補間になる。</p>
+</section>
+
+<!-- ============ 深掘り 4: ラグランジュ n=2 ============ -->
+<section>
+<h2>4. ラグランジュ補間 (n=2 の場合)</h2>
+
+<div class="key-point">
+<strong>定義:</strong> \(n+1\) 個の点 \((x_i, y_i)\) をすべて通る <em>n次多項式</em> \(L_n(x)\) をラグランジュ形式で書いたものが <em>ラグランジュ補間公式</em>。基底関数 \(N_i(x)\) が \(n\)次式に変わる。
+</div>
+
+<h3>n=2 (3点を通る2次曲線) の場合</h3>
+<div class="example">
+<p>3点 \((x_0, y_0), (x_1, y_1), (x_2, y_2)\) を通る2次多項式は</p>
+\[
+L_2(x) = N_0(x)\,y_0 + N_1(x)\,y_1 + N_2(x)\,y_2
+\]
+<p>各基底関数 \(N_i(x)\) を「\(x_i\) で 1、他の節点で 0 になる <em>2次式</em>」として作る。作り方は簡単で:</p>
+\[
+N_0(x) = \frac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)}, \quad
+N_1(x) = \frac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)}, \quad
+N_2(x) = \frac{(x-x_0)(x-x_1)}{(x_2-x_0)(x_2-x_1)}
+\]
+<p><strong>作り方のレシピ:</strong> \(N_i\) の <em>分子</em>は「\(x - x_j\) を \(j \ne i\) で全部掛ける」。\(N_i\) の <em>分母</em>は分子の \(x\) に \(x_i\) を代入したもの (= \(x_i\) で 1 にするための規格化)。</p>
+
+<figure class="slide-cut"><img src="slides/p06.png" alt="n=2 のラグランジュ基底関数の考え方。N_0, N_1, N_2 の2次曲線が交差し、それぞれ自分の節点で 1, 他の節点で 0 になる"><figcaption>講義スライド p.6(第2回)</figcaption></figure>
+</div>
+
+<h3>典型問題と解法パターン</h3>
+<p><strong>問:</strong> \((0, 1), (1, 3), (2, 2)\) を通る2次のラグランジュ補間で \(x=0.5\) の値を求めよ。<br>
+<strong>解:</strong>
+\[
+N_0(0.5) = \frac{(0.5-1)(0.5-2)}{(0-1)(0-2)} = \frac{(-0.5)(-1.5)}{(-1)(-2)} = \frac{0.75}{2} = 0.375
+\]
+\[
+N_1(0.5) = \frac{(0.5-0)(0.5-2)}{(1-0)(1-2)} = \frac{(0.5)(-1.5)}{(1)(-1)} = 0.75
+\]
+\[
+N_2(0.5) = \frac{(0.5-0)(0.5-1)}{(2-0)(2-1)} = \frac{(0.5)(-0.5)}{(2)(1)} = -0.125
+\]
+\[
+L_2(0.5) = 0.375 \cdot 1 + 0.75 \cdot 3 + (-0.125) \cdot 2 = 0.375 + 2.25 - 0.25 = 2.375
+\]
+<strong>検算:</strong> \(N_0 + N_1 + N_2 = 0.375 + 0.75 - 0.125 = 1.0\) ○ (基底関数の和は常に 1)。
+</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong>
+<ul>
+<li>\(f(x) = ax^2 + bx + c\) と置いて連立方程式を解く方法は間違いではないが、<strong>試験ではラグランジュ形式で書けるように</strong>。若尾先生は「基底関数を用いて式で表現して」を明示的に要求している (課題②の指示)。連立方程式ではなく基底関数の分数を書くこと。</li>
+<li>分子で「\(x - x_i\)」を書いてはいけない (自分自身)。分子は \(j \ne i\) の項のみ。</li>
+<li>基底関数の和 \(\sum_i N_i(x) = 1\) は次数によらず成立。検算に使える。</li>
+</ul>
+</div>
+
+<p class="bridge">→ 次の要点5では、この作り方を任意の n に一般化する記法 (\(\pi(x)\)) を導入する。</p>
+</section>
+
+<!-- ============ 深掘り 5: 一般式 ============ -->
+<section>
+<h2>5. ラグランジュ補間の一般式</h2>
+
+<div class="key-point">
+<strong>公式:</strong> \(n+1\) 個の点 \((x_i, y_i)\) を通る \(n\) 次のラグランジュ補間は
+\[
+L_n(x) = \sum_{i=0}^{n} N_i(x)\, y_i, \qquad N_i(x) = \frac{\pi(x)}{(x - x_i)\, \pi'(x_i)}
+\]
+ただし
+\[
+\pi(x) = (x - x_0)(x - x_1)\cdots(x - x_n), \qquad \pi'(x_i) = \left.\frac{d\pi}{dx}\right|_{x = x_i}
+\]
+</div>
+
+<h3>この形の読み方</h3>
+<div class="example">
+<p>\(N_i(x)\) の分子 \(\pi(x) / (x - x_i)\) は「全部の \(x - x_j\) から \(x - x_i\) だけ抜いた積」。つまり \(j \ne i\) の項の積。分母 \(\pi'(x_i)\) は「\(x_i\) を代入したときの \(\prod_{j \ne i}(x_i - x_j)\)」に等しい (これはよく知られた恒等式。\(\pi\) を積の微分規則で展開すれば出る)。</p>
+
+<p>要するに <strong>要点4で書き下した形と同じもの</strong>を、コンパクトに書いただけ。式を暗記する時は「分子は差の積、分母は自分に代入した同じ積」と覚える。</p>
+
+\[
+N_i(x) = \prod_{j \ne i} \frac{x - x_j}{x_i - x_j}
+\]
+
+<p>この積表示 (proditory form) の方が計算では使いやすい。試験でどちらの形で書いても問題ない。</p>
+</div>
+
+<h3>n=3 (3次補間) の場合の \(N_0\)</h3>
+<p>資料 p.7 に例示されている形。4点 \((x_0, x_1, x_2, x_3)\) に対して</p>
+\[
+N_0(x) = \frac{(x-x_1)(x-x_2)(x-x_3)}{(x_0-x_1)(x_0-x_2)(x_0-x_3)}
+\]
+<p>分子は「\(x_0\) 以外の3点との差」の積 → 3次式になる。他の \(N_1, N_2, N_3\) も同様に添字を回して作る。</p>
+
+<h3>典型問題と解法パターン</h3>
+<p><strong>問:</strong> ラグランジュ補間の一般式 \(L_n(x)\) を \(\pi(x)\) を使って書け。<br>
+<strong>解:</strong> 上のkey-pointの式をそのまま書く。\(\pi\) の定義と \(\pi'(x_i)\) の意味も併記すること。</p>
+
+<p><strong>問:</strong> \(n=3\) のときの \(N_2(x)\) を書け。<br>
+<strong>解:</strong>
+\[
+N_2(x) = \frac{(x-x_0)(x-x_1)(x-x_3)}{(x_2-x_0)(x_2-x_1)(x_2-x_3)}
+\]
+</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong>
+<ul>
+<li>\(\pi'(x_i)\) は「\(\pi(x)\) を微分してから \(x_i\) を代入」の順。「\(\pi(x_i)\) を微分」ではない (\(\pi(x_i)\) はただの数なので微分すると 0 になる)。</li>
+<li>ラグランジュ形式は <strong>点が動くたびに全部の基底関数を作り直す</strong>必要がある。点を追加するときに前の計算を再利用できない (これを解決するのが「ニュートン補間」で、これ以降の講義で出るかも)。</li>
+</ul>
+</div>
+
+<p class="bridge">→ 次の要点6では、節点の配置が均等でなくても公式が使えるかを確認する (課題③の核心)。</p>
+</section>
+
+<!-- ============ 深掘り 6: 節点配置 ============ -->
+<section>
+<h2>6. 節点の均等/不均等と適用可否</h2>
+
+<div class="key-point">
+<strong>結論:</strong> ラグランジュ補間公式は <strong>節点が不均等でも問題なく適用できる</strong>。基底関数の分母 \((x_i - x_j)\) は差そのものを使うので、間隔が均等かどうかに一切依存しない。
+</div>
+
+<h3>課題③の問い</h3>
+<div class="example">
+<p>課題②では 4点を \(x = 0.5, 3.5, 6.5, 9.5\)(等間隔 \(\Delta x = 3\))に取った。もし不均等に \(x = 0.5, 1.0, 8.5, 9.5\) と取ったらラグランジュ公式は適用できるか?</p>
+
+<p><strong>答え:</strong> はい。基底関数の作り方 \(N_i(x) = \prod_{j\ne i}(x-x_j)/(x_i-x_j)\) は節点の間隔を仮定していない。任意の相異なる \(x_i\) について定義できる。</p>
+
+<p>ただし、<strong>精度は別問題</strong>。不均等分割で端に節点が偏ると、中間 (\(x=5\) 付近) の補間精度が悪化する。特にルンゲ現象 (端で振動が激しくなる高次補間の病理) は等間隔配置で顕著だが、不均等分割 (チェビシェフ節点など) を選ぶと逆に緩和できる。</p>
+</div>
+
+<h3>典型問題と解法パターン</h3>
+<p><strong>問 (課題③):</strong> \(x = 0.5, 1.0, 8.5, 9.5\) の不均等分割にラグランジュ補間公式は適用できるか、説明せよ。<br>
+<strong>解答骨子:</strong> 適用可能。基底関数の分母は \((x_i - x_j)\) の積であり、\(x_i \ne x_j\)(相異なる)であれば分母は 0 にならず well-defined。等間隔の仮定はどこにも使われていない。ただし節点が端に偏るため、中央部の補間誤差は等間隔の場合より大きくなる可能性がある。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong>
+<ul>
+<li>「均等分割じゃないと使えない」は <em>ニュートンの差分商 (等間隔差分公式)</em> と混同したもの。ラグランジュ形式は間隔に依存しない。</li>
+<li>逆に、精度の話をするときは間隔が効いてくる。「公式の適用可否」と「精度」を分けて論じること。</li>
+</ul>
+</div>
+
+<p class="bridge">→ 次の要点7では、この基底関数の考え方を2次元・3次元へ拡張する (有限要素法の入口)。</p>
+</section>
+
+<!-- ============ 深掘り 7: 多次元 ============ -->
+<section>
+<h2>7. 2次元・3次元への展開</h2>
+
+<div class="key-point">
+<strong>2次元 (三角形要素):</strong> 3頂点 \((x_0,y_0), (x_1,y_1), (x_2,y_2)\) に値 \(f_0, f_1, f_2\) が与えられた三角形の内部の点 \(P(x,y)\) での値は
+\[
+f(x, y) = N_0(x,y)\,f_0 + N_1(x,y)\,f_1 + N_2(x,y)\,f_2
+\]
+基底関数 \(N_i(x,y)\) は「\(P\) から見た <em>頂点 \(i\) の対辺</em> 側の小三角形の面積を、三角形全体の面積で割った比」に等しい (面積座標)。
+</div>
+
+<h3>面積比という視点</h3>
+<div class="example">
+<p>三角形 \(A_0 A_1 A_2\) の内部に点 \(P\) があるとする。<strong>頂点 \(A_0\) に対応する基底関数</strong> \(N_0(P)\) は、点 \(P\) と対辺 \(A_1 A_2\) が作る三角形 \(\triangle P A_1 A_2\) の面積 \(S_0\) を、全体の三角形の面積 \(S\) で割ったもの:
+\[
+N_0(x, y) = \frac{S_0}{S}
+\]
+</p>
+
+<figure class="slide-cut"><img src="slides/p10.png" alt="2次元平面への展開。三角形要素の3頂点 f_0, f_1, f_2 と内部の点 P(x,y)。基底関数は対辺側の小三角形の面積比で与えられる"><figcaption>講義スライド p.10(第2回)</figcaption></figure>
+
+<p><strong>性質チェック:</strong></p>
+<ul>
+<li>\(P = A_0\) のとき: 影の三角形が全体と一致 → \(S_0 = S\) → \(N_0 = 1\) ○</li>
+<li>\(P\) が対辺 \(A_1 A_2\) 上のとき: 影が潰れて面積 0 → \(N_0 = 0\) ○</li>
+<li>\(N_0 + N_1 + N_2 = 1\) (3つの小三角形で全体を分割しているから) ○</li>
+</ul>
+<p>1次元での「1点で1, 他の点で0」の性質が、2次元では「1頂点で1, 対辺全体で0」に一般化される。</p>
+</div>
+
+<h3>3次元 (四面体要素)</h3>
+<p>4頂点 \(A_0, \ldots, A_3\) を持つ四面体で、点 \(P\) の内部での値は</p>
+\[
+f(x,y,z) = \sum_{i=0}^{3} N_i(x,y,z)\, f_i, \quad N_i = \frac{V_i}{V}
+\]
+<p>\(V_i\) は \(P\) と対面 (\(A_i\) を除く3頂点で作る三角形) が作る小四面体の体積、\(V\) は全体の体積。要するに <strong>面積 → 体積</strong>に読み替えるだけ。</p>
+
+<h3>典型問題と解法パターン</h3>
+<p><strong>問:</strong> 三角形の頂点 \(A_0(0,0), A_1(4,0), A_2(0,3)\) に値 \(f_0=1, f_1=5, f_2=7\) が与えられている。点 \(P(1, 1)\) での補間値を求めよ。<br>
+<strong>解法:</strong>
+① 全体面積 \(S = \tfrac{1}{2} \cdot 4 \cdot 3 = 6\)。
+② \(S_0\) は \(P, A_1, A_2\) で作る三角形 = \(\tfrac{1}{2}|(4-1)(3-1) - (0-1)(0-1)| = \tfrac{1}{2}|6 - 1| = 2.5\)。
+③ 同様に \(S_1\)(P, A_2, A_0 三角形) \(= \tfrac{1}{2}|0 \cdot 3 - (-1)(-1) - \ldots|\) を求める…(手計算は座標の外積で)。
+④ \(N_i = S_i / S\) を出し、\(f(P) = \sum N_i f_i\)。<br>
+<strong>実務では:</strong> 座標から直接 \(N_0(x,y) = \frac{(x_1-x)(y_2-y) - (x_2-x)(y_1-y)}{(x_1-x_0)(y_2-y_0) - (x_2-x_0)(y_1-y_0)}\) のような公式で計算する (面積を外積で書いた形)。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong>
+<ul>
+<li>「対辺の三角形」を取り違えると符号が狂う。<strong>頂点 \(i\) に対応する基底関数の分子は「頂点 \(i\) を除いた小三角形」</strong>。1次元での「\(x - x_i\) を外す」と同じ発想。</li>
+<li>2次元・3次元とも、この形は <strong>線形 (1次) の補間</strong>。有限要素法ではこれを高次にした基底関数 (アイソパラメトリック要素) を作る。</li>
+</ul>
+</div>
+
+<p class="bridge">→ ここまでで第2回の全要点をカバーした。次回以降は「数値積分 (ニュートン・コーツ公式)」へ。積分区間を細かく分けて、各区間の値を <strong>今日学んだ補間多項式で近似 → その多項式を積分</strong> するのが基本アイデア。台形則が線形補間、シンプソン則が2次のラグランジュ補間に対応する。</p>
+</section>
+
+<!-- ============ 出題予測表 ============ -->
+<section>
+<h2>出題予測表 (試験対策)</h2>
+
+<p>過去問がないため、資料の強調点 (赤字/黄マーカー/穴埋め) と課題内容から推測。若尾先生は「基底関数を用いて式で表現して」を強調しているので、<strong>ラグランジュ形式そのものの式を書ける</strong>ことが第一目標。</p>
+
+<table>
+<thead>
+<tr><th>問題タイプ</th><th>該当要点</th><th>ウェイト予測</th><th>ポイント</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tag tag-def">定義</span></td>
+<td>1, 2</td>
+<td>★☆☆</td>
+<td>補間 vs 補外の違い / 基底関数の満たすべき条件 \(N_i(x_j)=\delta_{ij}\)</td>
+</tr>
+<tr>
+<td><span class="tag tag-calc">計算</span></td>
+<td>2, 4</td>
+<td>★★★</td>
+<td>3点与えて2次ラグランジュで補間値を求める (基底関数の分数を書き下すこと)</td>
+</tr>
+<tr>
+<td><span class="tag tag-draw">図示</span></td>
+<td>3</td>
+<td>★★☆</td>
+<td>区分線形の基底関数を描け (課題①と同型)</td>
+</tr>
+<tr>
+<td><span class="tag tag-def">定義</span></td>
+<td>5</td>
+<td>★★☆</td>
+<td>ラグランジュ補間の一般式 \(L_n(x)\) を \(\pi(x)\) で書け</td>
+</tr>
+<tr>
+<td><span class="tag tag-arg">論証</span></td>
+<td>6</td>
+<td>★★☆</td>
+<td>不均等分割でもラグランジュは適用可能。理由は分母が well-defined だから</td>
+</tr>
+<tr>
+<td><span class="tag tag-calc">計算</span></td>
+<td>7</td>
+<td>★☆☆</td>
+<td>三角形要素の面積比補間 (2次元)。有限要素法との接続で問われる可能性</td>
+</tr>
+<tr>
+<td><span class="tag tag-arg">論証</span></td>
+<td>2, 4</td>
+<td>★☆☆</td>
+<td>\(\sum_i N_i(x) = 1\) の性質を示せ (計算問題の検算にもなる)</td>
+</tr>
+</tbody>
+</table>
+
+<h3>直前チェックリスト</h3>
+<ul>
+<li>2点 → 線形補間 (1次), 3点 → 2次, 4点 → 3次 の対応が反射で出るか</li>
+<li>基底関数の分子 = 「自分以外の \((x - x_j)\) の積」、分母 = 「自分に代入した同じ積」</li>
+<li>\(N_i(x_i) = 1, N_i(x_j) = 0 (i \ne j)\) の性質</li>
+<li>\(\sum_i N_i(x) = 1\) (検算に使える)</li>
+<li>区分線形の基底関数は「山型」、両隣の区間だけで非ゼロ (局所性)</li>
+<li>ラグランジュ形式は節点間隔に依存しない (課題③)</li>
+<li>2次元は面積比、3次元は体積比</li>
+</ul>
+</section>
+
+</body>
+</html>

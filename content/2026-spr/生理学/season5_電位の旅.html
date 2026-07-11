@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 Season 5 — 電位の旅</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.6em;border-bottom:3px solid #283593;padding-bottom:.3em;}
+h2{font-size:1.3em;margin-top:2em;color:#283593;border-left:5px solid #283593;padding-left:.4em;}
+h3{font-size:1.08em;margin-top:1.3em;}
+ol,ul{padding-left:1.5em;}li{margin:.4em 0;}
+.season-nav{background:#e8eaf6;border:1px solid #9fa8da;border-radius:6px;padding:.7em 1em;font-size:.95em;margin:1em 0;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+.roadmap{padding-left:1.2em;}.roadmap li{margin:.7em 0;}
+.roadmap .why{font-size:.88em;color:#666;display:inline-block;margin-top:.2em;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.draw{background:#ede7f6;border-left:4px solid #5e35b1;padding:.8em 1em;margin:1em 0;}
+.elec{background:#e1f5fe;border-left:4px solid #0277bd;padding:.8em 1em;margin:1em 0;}
+.bridge{font-size:.95em;color:#555;margin-top:1.5em;padding-top:.5em;border-top:1px dashed #ccc;}
+table{border-collapse:collapse;margin:1em 0;width:100%;}
+th,td{border:1px solid #999;padding:.4em .8em;font-size:.95em;}th{background:#f0f0f0;}
+figure{margin:1em 0;text-align:center;}
+figure img{max-width:340px;width:100%;border:1px solid #ccc;border-radius:4px;}
+figcaption{font-size:.82em;color:#666;margin-top:.3em;}
+.tag{display:inline-block;font-size:.75em;background:#283593;color:#fff;border-radius:3px;padding:1px 6px;vertical-align:middle;}
+.exam{display:inline-block;font-size:.75em;background:#c62828;color:#fff;border-radius:3px;padding:1px 6px;}
+</style>
+</head>
+<body>
+
+<h1>Season 5 — 電位の旅</h1>
+
+<div class="season-nav">
+  <b>← 前の Season 4</b>：最速の<b>イオンチャネル型受容体（ms）</b>がシナプスで働く、という話の手前。<br>
+  <b>背骨での位置：</b>神経細胞は Season 2 の<b>膜内外差（イオン濃度勾配）</b>を使って、信号を<b>電位の旅</b>＝静止電位→活動電位→軸索伝導として運ぶ。<br>
+  <b>→ 次の Season 6</b>：旅の終点シナプスで電気→化学→電気の変換が起き、その伝達効率が記憶になる。<br>
+  <b style="color:#0277bd">※この回は回路理論（コンデンサ・抵抗・微分方程式）が直撃。kosei の得意分野。</b>
+</div>
+
+<section class="roadmap-section">
+  <h2 style="border:none;color:#333;margin-top:0;padding-left:0">学習ロードマップ</h2>
+  <ol class="roadmap">
+    <li><b>1. 興奮性細胞と等価電気回路</b> — 膜=コンデンサ、チャネル=抵抗、電池=E_K <span class="exam">図示課題</span><br>
+      <span class="why">なぜ最初：神経細胞を回路として捉える視点。図示問題の本命</span></li>
+    <li><b>2. 受動応答 V(t)</b> — \(V(t)=V_{max}(1-e^{-t/RC})\)<br>
+      <span class="why">なぜここ：RC回路の充電そのもの。回路理論で導出できる</span></li>
+    <li><b>3. 静止膜電位とNernst式</b> — K⁺漏洩、−83/−65mV<br>
+      <span class="why">なぜここ：旅の出発点。Season 2のイオン勾配の帰結</span></li>
+    <li><b>4. チャネル3種と活動電位</b> — 電位依存性Na/K、閾値、全か無か、+40mV<br>
+      <span class="why">なぜここ：電位の旅の本体。発火の仕組み</span></li>
+    <li><b>5. 活動電位の波形とGHK式</b> — Na先・K後、ピークはPNa優位<br>
+      <span class="why">なぜ最後：波形を分子で説明。Season 6のシナプスへ繋ぐ</span></li>
+  </ol>
+  <h3 style="margin-top:1em">出題予測</h3>
+  <ul>
+    <li><span class="exam">図示</span> 神経細胞の等価電気回路（電池・コンデンサ・抵抗）</li>
+    <li><span class="exam">選択</span> 興奮性細胞（赤血球は×）、膜=コンデンサ/チャネル=抵抗、静止電位−65mV、Nernst、脱分極/過分極/再分極、活動電位+40/閾値/全か無か/減衰せず伝導、Na先K後、チャネル3種</li>
+  </ul>
+</section>
+
+<div class="example" style="background:#eaecf7;border-left-color:#283593">
+<b>このSeasonの流れ（まず一息で）：</b>
+刺激に応じて膜電位を変え活動電位を出せる細胞を<b>興奮性細胞</b>（ニューロン・筋・有毛細胞・視細胞。赤血球は×）という。神経細胞は<b>電気回路</b>として捉えられる——脂質膜＝<b>コンデンサ</b>、イオンチャネル＝<b>抵抗</b>、濃度勾配＝<b>電池</b>。電流を流したときの膜電位の応答は \(V(t)=V_{max}(1-e^{-t/RC})\) ＝RC回路の充電と同じ。静止状態では<b>K⁺漏洩チャネル</b>だけが開いていて、K⁺の濃度勾配と電位勾配が釣り合う電位（<b>Nernst式</b>で −83mV、実測 −65mV）が<b>静止膜電位</b>になる。刺激が<b>閾値</b>を超えると<b>電位依存性Na⁺チャネル</b>が開いてNa⁺が流入し<b>脱分極（+40mV）</b>、遅れて<b>K⁺チャネル</b>が開いてK⁺が流出し<b>再分極</b>——これが<b>活動電位</b>。大きさは刺激に依らず一定（<b>全か無か</b>）で、減衰せず軸索を伝わる。この旅の終点がシナプスで、次の Season 6 へ続く。
+</div>
+
+<!-- 1 -->
+<section>
+<h2>1. 興奮性細胞と等価電気回路 <span class="exam">図示課題の本命</span> <span class="tag">★★★</span></h2>
+<div class="key-point"><b>興奮性細胞：</b>刺激に反応して膜電位を変化させ、活動電位（興奮）を発生・伝達できる細胞。例＝ニューロン・骨格筋・内耳の有毛細胞・視細胞。<b>赤血球は興奮性細胞ではない</b>。</div>
+<figure>
+  <img src="img/s5_膜は回路素子-05.png" alt="脂質膜=コンデンサ、チャネル=抵抗">
+  <figcaption>第5回スライド：脂質二重膜＝コンデンサ C_M、イオンチャネル＝抵抗 g_K。</figcaption>
+</figure>
+<figure>
+  <img src="img/s5_等価回路-16.png" alt="神経細胞の等価電気回路">
+  <figcaption>第5回スライド：抵抗 g_K・電池 E_K・コンデンサ C_M を並列につないだ等価回路。</figcaption>
+</figure>
+<div class="elec"><b>回路理論の視点（kosei の得意分野）：</b>膜は電荷を貯める<b>コンデンサ C_M</b>、チャネルは電流を流す<b>抵抗 g_K</b>（コンダクタンス）、イオン濃度勾配は起電力＝<b>電池 E_K</b>。電極で電流を注入したりチャネルが開いたりすると、この回路に基づく<b>受動的膜電位応答</b>が現れる。</div>
+<div class="draw"><b>図示課題（第5回）：「神経細胞の等価電気回路を図示してください」。</b>記号は指定（電池・コンデンサ・抵抗）。<b>抵抗 g_K と電池 E_K を直列にした枝</b>と、<b>コンデンサ C_M の枝</b>を<b>並列</b>につなぐ。回路理論の知識でそのまま描ける。</div>
+<figure>
+  <img src="img/s5_図示課題-17.png" alt="図示課題 神経等価回路">
+  <figcaption>第5回スライド：この記号（電池・コンデンサ・抵抗）で等価回路を描く課題。</figcaption>
+</figure>
+<p class="bridge">→ この回路に電流を流すと膜電位はどう動くか。RC回路の充電そのもの。</p>
+</section>
+
+<!-- 2 -->
+<section>
+<h2>2. 受動応答 V(t) <span class="tag">★★</span></h2>
+<figure>
+  <img src="img/s5_Vt式-14.png" alt="V(t)の導出">
+  <figcaption>第5回スライド：キルヒホッフ則と微分方程式から V(t) を導出。</figcaption>
+</figure>
+<div class="key-point">膜電位の受動応答：\[ V(t)=V_{max}\left(1-e^{-t/RC}\right) \] \(RC=\tau\)（時定数）。これは<b>RC回路の充電曲線</b>と同一。t=∞で \(V_{max}=E\) に収束。</div>
+<div class="elec"><b>導出の筋（回路理論）：</b>コンデンサに流れる電流 \(I=C\dfrac{dV}{dt}\)、抵抗の電圧降下 \(RI=RC\dfrac{dV}{dt}\)。キルヒホッフ第二法則 \(E-RC\dfrac{dV}{dt}-V=0\) を解くと \(V(t)=E(1-e^{-t/RC})\)。回路理論を履修済みなら見覚えのある式で、ここは理解が速いはず。</div>
+<p class="bridge">→ では電流を流さない「静止状態」で膜電位はどう決まるか。</p>
+</section>
+
+<!-- 3 -->
+<section>
+<h2>3. 静止膜電位とNernst式 <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s5_K漏洩静止-19.png" alt="K+漏洩チャネルが静止電位を作る">
+  <figcaption>第5回スライド：静止時はK⁺漏洩チャネルが常時開口。K⁺の濃度勾配（外向き）と電位勾配（内向き）が釣り合う。</figcaption>
+</figure>
+<div class="key-point"><b>静止膜電位：</b>細胞内は外より負（実測 約<b>−65mV</b>）。静止時はK⁺漏洩チャネルだけが開いており、K⁺が「濃度勾配で外へ出る力」と「電位勾配で中へ戻る力」が釣り合った電位になる。</div>
+<figure>
+  <img src="img/s5_Nernst-24.png" alt="Nernst式">
+  <figcaption>第5回スライド：K⁺単独の平衡電位をNernst式で計算すると −83mV。</figcaption>
+</figure>
+<div class="key-point"><b>Nernst式（37℃, 単位mV）：</b>\[ V = 62\,\log_{10}\frac{C_o}{C_i} \] K⁺（外5mM, 内110mM）なら \(V=62\log_{10}(5/110)\approx -83\,\text{mV}\)。</div>
+<div class="caution"><b>誤答ポイント：</b>細胞内は<b>負</b>に帯電（「正」は誤り）。K⁺単独のNernst値は−83mVだが、実測の静止電位は−65mV（Na⁺も少し漏れるため）。膜電位が正方向へ動くのが<b>脱分極</b>、さらに負へ動くのが<b>過分極</b>、ピーク後に戻るのが<b>再分極</b>。</div>
+<p class="bridge">→ 静止状態から、刺激でチャネルが開くと何が起きるか。活動電位へ。</p>
+</section>
+
+<!-- 4 -->
+<section>
+<h2>4. チャネル3種と活動電位 <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s5_チャネル3種-28.png" alt="チャネル3種">
+  <figcaption>第2回スライド：活動電位に関わるチャネルは刺激で開く。電位依存／リガンド依存／機械刺激依存。</figcaption>
+</figure>
+<table>
+<tr><th>チャネル</th><th>開く刺激</th></tr>
+<tr><td><b>電位依存性</b></td><td>膜電位の変化（活動電位の主役：電位依存性Na⁺/K⁺チャネル）</td></tr>
+<tr><td><b>リガンド依存性</b></td><td>特定の物質（リガンド）の結合（例：ACh受容体）</td></tr>
+<tr><td><b>機械刺激依存性</b></td><td>機械的な力</td></tr>
+</table>
+<figure>
+  <img src="img/s5_全か無か-29.png" alt="全か無かの法則">
+  <figcaption>第5回スライド：刺激電流を増やすと、ある膜電位（閾値）を超えた時から活動電位を発する。刺激を強くしても活動電位の大きさは変わらない。</figcaption>
+</figure>
+<div class="key-point"><b>活動電位：</b>刺激が<b>閾値（threshold）</b>を超えると、電位依存性Na⁺チャネルが開いてNa⁺が大量流入し、瞬間的に細胞内が正（<b>+40mV</b>）になる。これが神経情報の実体。<b>全か無かの法則</b>（大きさは刺激強度に依らず一定）。長距離でも<b>減衰せず</b>伝導する。</div>
+<div class="caution"><b>誤答ポイント：</b>活動電位は「距離とともに弱くなる」は誤り（減衰しない）。発生に直接関わるのは<b>電位依存性Na⁺チャネルとK⁺チャネル</b>の組み合わせ。一度開いたNa⁺チャネルはしばらく開けない（<b>不応期</b>）ので一方向に伝わる。</div>
+<p class="bridge">→ 波形の立ち上がりと立ち下がりを、Na⁺とK⁺チャネルのタイミングで説明する。</p>
+</section>
+
+<!-- 5 -->
+<section>
+<h2>5. 活動電位の波形とGHK式 <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s5_Na先K後-39.png" alt="活動電位中のNa/Kチャネルの開閉">
+  <figcaption>第5回スライド：脱分極＝Na⁺チャネルが先に開きNa⁺流入、再分極＝K⁺チャネルが遅れて開きK⁺流出。</figcaption>
+</figure>
+<div class="key-point"><b>Na先・K後：</b>① 閾値超え → <b>Na⁺チャネルが開く</b>（速い正のフィードバック）→ 脱分極（+40mV）→ Na⁺チャネル不活性化。② 遅れて<b>K⁺チャネルが開く</b> → K⁺流出 → 再分極 → 過分極 → 静止電位へ。</div>
+<figure>
+  <img src="img/s5_GHK-33.png" alt="GHK式">
+  <figcaption>第5回スライド：複数イオンの透過係数を考慮した膜電位の式。</figcaption>
+</figure>
+<div class="key-point"><b>Goldman-Hodgkin-Katz式：</b>\[ V_m=\frac{RT}{F}\ln\frac{P_K[K]_o+P_{Na}[Na]_o+P_{Cl}[Cl]_i}{P_K[K]_i+P_{Na}[Na]_i+P_{Cl}[Cl]_o} \] 静止時は \(P_K\) が圧倒的に大きく Nernst式（K⁺）に近づく。活動電位ピークでは \(P_{Na}\) が優位になり、膜電位はNa⁺の平衡電位（正）へ振れる。</div>
+<div class="example">イカ巨大軸索の実験：細胞外Na⁺濃度を上げると活動電位のピークが上がる（Na⁺濃度10倍で約58mV変化）。一方、静止膜電位は変わらない（静止時はK⁺が支配的だから）。GHK式できれいに説明できる。</div>
+<div class="caution"><b>誤答ポイント：</b>静止電位はK⁺が支配（Na濃度を変えても不変）、活動電位ピークはNa⁺が支配。両者で支配的なイオンが違う点が問われやすい。</div>
+<p class="bridge">→ 電位の旅は軸索の終点＝シナプスに到達する。そこで電気→化学→電気に変換され、伝達効率が変わると記憶になる。Season 6「シナプス伝達と記憶」へ。</p>
+</section>
+
+<style>
+  figure img{cursor:zoom-in;transition:opacity .2s}
+  figure img:hover{opacity:.85}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:20px}
+  #lb.on{display:flex}
+  #lb img{max-width:96%;max-height:96%;border:2px solid #fff;background:#fff}
+</style>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+<script>
+  document.querySelectorAll('figure img').forEach(im=>{
+    im.addEventListener('click',()=>{document.getElementById('lbimg').src=im.src;document.getElementById('lb').classList.add('on')});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+</script>
+</body>
+</html>

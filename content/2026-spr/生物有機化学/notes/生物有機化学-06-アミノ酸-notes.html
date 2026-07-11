@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物有機化学 第6回: アミノ酸</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 880px;
+  margin: 2em auto;
+  padding: 0 1.2em 4em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 0.3em;
+}
+h1 .sub { display:block; font-size:0.6em; color:#666; font-weight:normal; margin-top:0.4em; }
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #0d47a1;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.08em; margin-top: 1.6em; color:#333; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point { background:#fff8e1; border-left:4px solid #f9a825; padding:0.8em 1em; margin:1.1em 0; }
+.example   { background:#e8f5e9; border-left:4px solid #43a047; padding:0.8em 1em; margin:1.1em 0; }
+.caution   { background:#ffebee; border-left:4px solid #e53935; padding:0.8em 1em; margin:1.1em 0; }
+.roadmap-section { background:#f5f7fa; border:1px solid #d5dde5; padding:1em 1.5em; margin:1.4em 0 2.4em; border-radius:6px; }
+.roadmap { padding-left:1.2em; }
+.roadmap li { margin:0.7em 0; }
+.roadmap .why { font-size:0.88em; color:#667; display:inline-block; margin-top:0.15em; }
+.badge { font-size:0.78em; font-weight:bold; color:#fff; background:#1565c0; border-radius:4px; padding:0.05em 0.45em; margin-left:0.3em; }
+.badge.b3 { background:#c62828; }
+.badge.b2 { background:#ef6c00; }
+.bridge { font-size:0.95em; color:#555; margin-top:1.4em; padding-top:0.5em; border-top:1px dashed #ccc; }
+figure { margin:1.3em 0; text-align:center; }
+figure img { max-width:100%; border:1px solid #cfd8dc; border-radius:6px; box-shadow:0 1px 8px rgba(0,0,0,0.13); }
+figcaption { font-size:0.82em; color:#789; margin-top:0.45em; }
+table { border-collapse:collapse; margin:1.2em 0; width:100%; }
+th, td { border:1px solid #b0bec5; padding:0.5em 0.8em; text-align:left; vertical-align:top; }
+th { background:#eceff1; }
+.tag { color:#c2185b; font-weight:bold; }
+.rs { font-style:italic; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>生物有機化学 第6回: アミノ酸
+<span class="sub">教科書 第6章 / スライド画像は講義資料から抜粋(下部に元スライド番号を記載)</span></h1>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;color:#0d47a1;">学習ロードマップ</h2>
+  <p>今回は「アミノ酸1個の姿(構造と分類)」→「側鎖ごとの反応性(=蛋白質の機能)」の2段構成。20種の側鎖を丸暗記するのではなく、<strong>「電荷を持てるか」「求核剤になれるか」</strong>という視点で仕分けると一気に整理できる。この順で固める。</p>
+  <ol class="roadmap">
+    <li><strong>アミノ酸の基本骨格とα炭素</strong><span class="badge b3">★★★</span> — α-NH₂とα-COOHを同じ炭素に持つ分子。<br>
+      <span class="why">なぜ最初: 以後すべての議論の土台。「α」の意味を押さえないと分類も反応性も読めない</span></li>
+    <li><strong>両性イオン(双性イオン)</strong><span class="badge b3">★★★</span> — 生理的pH(7.4)ではNH₃⁺とCOO⁻を同時に持つ。<br>
+      <span class="why">なぜここ: 骨格の直後。「なぜ結晶で高融点」「なぜ水溶性」の答え</span></li>
+    <li><strong>20種の分類:非極性と極性(中性/酸性/塩基性)</strong><span class="badge b3">★★★</span> — 側鎖の性質でグループ分け。<br>
+      <span class="why">なぜここ: 次の「イオン化状態」「不斉点」「反応性」すべてを側鎖の型で判断するため</span></li>
+    <li><strong>極性アミノ酸のイオン化状態</strong><span class="badge b3">★★★</span> — 塩基性側鎖は+、酸性側鎖は−。<br>
+      <span class="why">なぜここ: 練習問題①の型。中性pHでの電荷を描けるかが直接問われる</span></li>
+    <li><strong>側鎖に不斉点を持つ2種:Ile と Thr</strong><span class="badge b2">★★</span> — α炭素以外にも不斉点。<br>
+      <span class="why">なぜここ: 練習問題②③の型。第1回の立体化学を復習しつつ、20種の中の例外を覚える</span></li>
+    <li><strong>ペプチド結合(アミド結合)の形成</strong><span class="badge b3">★★★</span> — α-COOHとα-NH₂の脱水縮合。<br>
+      <span class="why">なぜここ: ここから「反応性」パート。主鎖の話をまず片付けて、以降は側鎖に集中する</span></li>
+    <li><strong>翻訳後修飾① リン酸化:Ser/Thr/Tyr(STY)</strong><span class="badge b3">★★★</span> — 側鎖のOHがリン酸エステルに。<br>
+      <span class="why">なぜここ: 練習問題④の型。「-OHを持つアミノ酸」だけが受けるという一撃で覚えるパターン</span></li>
+    <li><strong>翻訳後修飾② 糖鎖付加:Ser/Thr/Asn</strong><span class="badge b2">★★</span> — O-結合型とN-結合型の2種。<br>
+      <span class="why">なぜここ: リン酸化と同じ「-OHが反応点」の類似で覚えやすい。Asnだけ-NHで例外</span></li>
+    <li><strong>Lysの修飾:アセチル化・メチル化・人工修飾</strong><span class="badge b3">★★★</span> — 側鎖NH₂の求核性を使う。<br>
+      <span class="why">なぜここ: 練習問題⑤の型。生理修飾(2種)と人工修飾(3種)を分けて覚える</span></li>
+    <li><strong>Cysの反応性:ジスルフィド結合とSH選択反応</strong><span class="badge b3">★★★</span> — SHは20種で最強の求核剤。<br>
+      <span class="why">なぜ最後: 最も反応性が高く、生理(S-S架橋)と人工修飾(NEM/ヨードアセトアミド)の両方が出る。他と切り離して覚える</span></li>
+  </ol>
+  <h3>この回の出題予測</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当トピック</th></tr>
+    <tr><td>生理pHでのアミノ酸の電荷状態を描け(両性イオン)</td><td>要点2</td></tr>
+    <tr><td>塩基性/酸性アミノ酸のイオン化状態を書け</td><td>要点4(練習問題①型)</td></tr>
+    <tr><td>側鎖に不斉点を持つアミノ酸を挙げよ</td><td>要点5(練習問題②型)</td></tr>
+    <tr><td>Ile/ThrのR,S配置を答えよ</td><td>要点5(練習問題③型)</td></tr>
+    <tr><td>リン酸化を受けるアミノ酸を1文字表記で書け</td><td>要点7(練習問題④型 → STY)</td></tr>
+    <tr><td>糖鎖付加を受けるアミノ酸は?</td><td>要点8(Ser, Thr, Asn)</td></tr>
+    <tr><td>Lysで見られる修飾はどれか(選択問題)</td><td>要点9(練習問題⑤型)</td></tr>
+    <tr><td>Cysが受ける生理反応と人工反応を挙げよ</td><td>要点10</td></tr>
+    <tr><td>アミノ酸を分類せよ(非極性/中性/酸性/塩基性)</td><td>要点3</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+<h2>1. アミノ酸の基本骨格とα炭素</h2>
+
+<figure>
+  <img src="slides/lec06/p-02.png" alt="アミノ酸の一般構造">
+  <figcaption>▶ 第6回スライド p2:α-, β-, γ-アミノ酸の違い。生体で「アミノ酸」と言えば α-アミノ酸</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>定義:</strong> <span class="tag">アミノ酸</span> = 分子内に<strong>アミノ基(-NH₂)とカルボキシ基(-COOH)</strong>を同時に持つ化合物。COOHから見て何個目の炭素にNH₂が付いているかで α-, β-, γ- と呼び分ける。<br>
+<strong>生体が使うのは α-アミノ酸だけ</strong>。頭に何もつけずに「アミノ酸」と書けば α-アミノ酸を指す。以降このHTMLでも α-アミノ酸を前提にする。
+</div>
+
+<h3>α炭素とは</h3>
+<p>COOHのすぐ隣(1個手前)の炭素を α炭素と呼ぶ。α-アミノ酸ではこの α炭素に <strong>①NH₂ ②COOH ③H ④R(側鎖)</strong> の4つが付く。</p>
+<ul>
+<li>4つのうち Rが H 以外なら「4つとも異なる」→ α炭素が<strong>不斉炭素</strong>になる。</li>
+<li>唯一の例外は <strong>グリシン(R=H)</strong>。α炭素にHが2個付くので不斉ではない。20種の中でグリシンだけがキラルでない。</li>
+</ul>
+
+<figure>
+  <img src="slides/lec06/p-03.png" alt="アミノ酸から蛋白質へ">
+  <figcaption>▶ p3:アミノ酸がつながって蛋白質(protein)ができる。天然のアミノ酸はほぼ全て L体</figcaption>
+</figure>
+
+<div class="example">
+<strong>電気・情報系のイメージ:</strong> α炭素は「両端に反応する官能基(NH₂と COOH)がつながる中継ノード」で、Rは各アミノ酸ごとの「個性ピン」。20種というのは「共通の中継ノードに20通りの個性ピンを差し替えているだけ」の話。だから20個を暗記するのではなく、Rの形と性質を眺めれば十分。
+</div>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> β-アミノ酸(例:β-アラニン)や γ-アミノ酸(例:GABA)は生体内に存在するが、蛋白質は作らない。試験で「アミノ酸の一般構造を描け」と言われたら α-アミノ酸を描く。
+</div>
+
+<p class="bridge">→ α炭素にNH₂とCOOHが両方付いている以上、片方がH⁺を出し、もう片方がH⁺を受け取る。それが両性イオン。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+<h2>2. 両性イオン(双性イオン)</h2>
+
+<figure>
+  <img src="slides/lec06/p-04.png" alt="アミノ酸の両性イオン">
+  <figcaption>▶ p4:生理的条件(pH 7.4)ではNH₃⁺とCOO⁻を同時に持つ両性イオン。酸を加えるとNH₃⁺-COOH型、塩基を加えるとNH₂-COO⁻型に変わる</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>両性イオン(双性イオン, zwitterion):</strong> 分子内で<strong>正電荷と負電荷を同時に</strong>持つイオン。α-アミノ酸は生理的pH(7.4)で<br>
+・α-NH₂ が H⁺ を受け取って <strong>NH₃⁺</strong>(正電荷)<br>
+・α-COOH が H⁺ を放して <strong>COO⁻</strong>(負電荷)<br>
+となり、分子全体としての正味電荷は0だが、分子内には電荷が「両方」ある。
+</div>
+
+<h3>なぜ生理pHで両性イオンなのか</h3>
+<p>-COOHのpKa ≈ 2、-NH₃⁺のpKa ≈ 9。pH 7.4 はこの2つのちょうど間にある。したがって:</p>
+<ul>
+<li>COOHは pKa ≪ pH なので<strong>ほぼ完全に脱プロトン化</strong>(COO⁻)。</li>
+<li>NH₃⁺は pKa ≫ pH なので<strong>ほぼ完全にプロトン化</strong>(NH₃⁺)。</li>
+</ul>
+<p>結果、両方が電荷を持った両性イオンが最も安定。</p>
+
+<div class="example">
+<strong>電気系のアナロジー:</strong> pHは「H⁺の濃度を対数で表した電位のようなもの」。pKaは「その官能基が半分プロトン化する境目電位」。COOHとNH₃⁺のpKaの間にpHがあると、COOHは既に「電位を通過済み」(脱プロトン化)、NH₃⁺は「まだ電位に達していない」(プロトン化のまま)。結果、両方の電荷が同時に立つ。
+</div>
+
+<h3>pHを振ると3つの姿を行き来する</h3>
+<table>
+<tr><th>条件</th><th>α-NH₂側</th><th>α-COOH側</th><th>正味電荷</th></tr>
+<tr><td>強酸性(pH ≪ 2)</td><td>NH₃⁺</td><td>COOH</td><td><strong>+1</strong></td></tr>
+<tr><td>生理的(pH 7.4)</td><td>NH₃⁺</td><td>COO⁻</td><td><strong>0</strong>(両性イオン)</td></tr>
+<tr><td>強塩基性(pH ≫ 9)</td><td>NH₂</td><td>COO⁻</td><td><strong>−1</strong></td></tr>
+</table>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 「正味電荷が0だから電荷がない」わけではない。<strong>局所的に</strong>+と−が並存しているので、水との親和性は高く(水溶性が高い)、結晶では静電相互作用で融点が異常に高い。アミノ酸が「有機分子なのに塩みたいに振る舞う」理由がここにある。
+</div>
+
+<p class="bridge">→ ここまでは主鎖の話。次はR(側鎖)の型で20種を仕分ける。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+<h2>3. 20種の分類:非極性と極性(中性/酸性/塩基性)</h2>
+
+<div class="key-point">
+<strong>大分類:</strong> 側鎖Rが水と仲良くできるかで大きく2つに分ける。
+<ul>
+<li><strong>非極性</strong>(疎水性):炭化水素・芳香環のみ。水を弾く。蛋白質の内部に埋まりやすい</li>
+<li><strong>極性</strong>(親水性):-OH, -SH, -NH₂, -COOH, 芳香族OH などを含む。水と水素結合できる。蛋白質の表面に出やすい</li>
+</ul>
+極性はさらに、<strong>中性・酸性(側鎖が-COOH)・塩基性(側鎖が-NH₂系)</strong>の3つに分かれる。
+</div>
+
+<figure>
+  <img src="slides/lec06/p-05.png" alt="非極性アミノ酸9種">
+  <figcaption>▶ p5:非極性アミノ酸9種。Gly, Ala, Val, Leu, Ile, Pro, Met, Phe, Trp。側鎖は基本的に炭化水素だけ(Metの-S-は非極性側。Trpは巨大な疎水性芳香環が優勢のため非極性に分類)</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec06/p-06.png" alt="極性アミノ酸11種">
+  <figcaption>▶ p6:極性アミノ酸11種。中性6(Ser, Thr, Tyr, Cys, Asn, Gln)、塩基性3(His, Lys, Arg)、酸性2(Asp, Glu)</figcaption>
+</figure>
+
+<h3>暗記の骨組み(20 = 9 + 6 + 3 + 2)</h3>
+<table>
+<tr><th>グループ</th><th>数</th><th>主な官能基</th><th>アミノ酸(1文字)</th></tr>
+<tr><td><strong>非極性</strong></td><td>9</td><td>H, アルキル鎖, 芳香環, -S-CH₃</td><td>G, A, V, L, I, P, M, F, W</td></tr>
+<tr><td><strong>極性・中性</strong></td><td>6</td><td>-OH, 芳香族-OH, -SH, -CONH₂</td><td>S, T, Y, C, N, Q</td></tr>
+<tr><td><strong>極性・塩基性</strong></td><td>3</td><td>イミダゾール, -NH₂, グアニジノ</td><td>H, K, R</td></tr>
+<tr><td><strong>極性・酸性</strong></td><td>2</td><td>-COOH</td><td>D, E</td></tr>
+</table>
+
+<div class="example">
+<strong>覚え方のコツ:</strong>
+<ul>
+<li>塩基性3種は「HKR」(His, Lys, Arg)= <strong>3つとも側鎖に窒素</strong>を持ち、pH 7でプロトン化して+。</li>
+<li>酸性2種は「DE」(Asp, Glu)= <strong>側鎖が-COOH</strong>で、pH 7で脱プロトン化して−。ちなみに N=Asn, Q=Gln は D=Asp, E=Glu の-COOHが-CONH₂に変わったアミド体で、電荷を持たない中性側に落ちる。<strong>Asp/Asn と Glu/Gln はペアで覚える</strong>。</li>
+<li>-OHを持つのは <strong>Ser, Thr, Tyr</strong> の3つ(=リン酸化を受ける3つ、要点7で再登場)。</li>
+</ul>
+</div>
+
+<div class="caution">
+<strong>プロリンだけ特別:</strong> Proはα-NH₂が側鎖と環をつくって「二級アミン」になる唯一のアミノ酸。ペプチド結合を作ると特有のねじれが入るため、蛋白質構造では「ヘリックスを折る」という別枠の役割を担う。分類上は非極性。
+</div>
+
+<p class="bridge">→ 極性のうち塩基性・酸性は、生理pHで側鎖まで電荷を持つ。次はその電荷状態を正確に描けるようにする。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+<h2>4. 極性アミノ酸のイオン化状態(練習問題①)</h2>
+
+<figure>
+  <img src="slides/lec06/p-07.png" alt="練習問題1 極性アミノ酸のイオン化">
+  <figcaption>▶ p7【練習問題①】塩基性(His, Lys, Arg)と酸性(Asp, Glu)の側鎖が電荷を持った状態を書け</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>原則(2行で覚える):</strong><br>
+・<strong>アミノ基(側鎖もα-も)は H⁺ を受け取る</strong> → 正電荷(NH₃⁺, =NH₂⁺ など)<br>
+・<strong>カルボキシ基は H⁺ を離す</strong> → 負電荷(COO⁻)
+</div>
+
+<figure>
+  <img src="slides/lec06/p-08.png" alt="練習問題1の解答">
+  <figcaption>▶ p8【練習問題①の解答】His=イミダゾール環の窒素が+, Lys=側鎖NH₃⁺, Arg=グアニジノ基が+, Asp/Glu=側鎖COO⁻</figcaption>
+</figure>
+
+<h3>塩基性3種の詳細</h3>
+<table>
+<tr><th>アミノ酸</th><th>側鎖の官能基</th><th>プロトン化後</th><th>ポイント</th></tr>
+<tr><td><strong>His</strong></td><td><span class="tag">イミダゾール環</span>(5員環、N2個)</td><td>環内Nの片方にH⁺が付いて+電荷</td><td>pKa ≈ 6。生理pHで半分プロトン化。<strong>酵素の活性中心で酸/塩基両方に働ける</strong></td></tr>
+<tr><td><strong>Lys</strong></td><td>-CH₂-CH₂-CH₂-CH₂-<strong>NH₂</strong></td><td>-NH₃⁺</td><td>普通の一級アミン。pKa ≈ 10.5。pH 7では確実に+</td></tr>
+<tr><td><strong>Arg</strong></td><td><span class="tag">グアニジノ基</span>(=N-C(NH₂)₂)</td><td>共鳴で正電荷が非局在化して安定</td><td>pKa ≈ 12.5。20種で<strong>最も塩基性が強い</strong>。DNAとの結合に多用される</td></tr>
+</table>
+
+<h3>酸性2種</h3>
+<p>Asp(D)と Glu(E)は側鎖に -CH₂-COOH(Asp)/ -CH₂-CH₂-COOH(Glu)を持つ。pKa ≈ 4なので、pH 7では側鎖COOHもほぼ完全に脱プロトン化して <strong>-COO⁻</strong>。</p>
+
+<div class="caution">
+<strong>Argのグアニジノ基がなぜ強塩基か:</strong> プロトン化後の+電荷が<strong>共鳴で非局在化して安定</strong>するため、電荷が離れにくい。ここは丸暗記でよいが、共鳴の絵が描けると納得しやすい。
+</div>
+
+<div class="caution">
+<strong>Hisは「半分プロトン化」がポイント:</strong> pKa ≈ 6 で生理pHに最も近い。だから体内で「pH変化を感じて+と中性を行き来する」ことができ、酵素の触媒残基によく使われる。<strong>(発展)</strong> セリンプロテアーゼの触媒3残基のうちの1つがHisである。試験で「Hisが酵素で重要な役割を果たす理由」を問われたらこれ。
+</div>
+
+<p class="bridge">→ 20種の中には、α炭素以外の場所にも不斉炭素を持つ例外がある。次はそれを見つける練習。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+<h2>5. 側鎖に不斉点を持つ2種:Ile と Thr(練習問題②③)</h2>
+
+<figure>
+  <img src="slides/lec06/p-09.png" alt="練習問題2 側鎖の不斉点">
+  <figcaption>▶ p9【練習問題②】20種のうち、側鎖にも不斉点(*)を持つアミノ酸を挙げよ</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>答え:</strong> α炭素以外にも不斉炭素を持つのは <strong>イソロイシン(Ile, I)</strong>と<strong>スレオニン(Thr, T)</strong>の2つだけ。<br>
+どちらも「側鎖の中に、4つの置換基が全部違うC」がある(Ileは β炭素、Thrは β炭素にOH)。したがってこの2つは α炭素と側鎖の <strong>2つの不斉炭素</strong>を持ち、立体異性体が 2² = 4種類できる。天然体はそのうち1つだけ。
+</div>
+
+<figure>
+  <img src="slides/lec06/p-11.png" alt="Ile と Thr の天然体">
+  <figcaption>▶ p11:Ile と Thr の天然体の立体(α炭素と β炭素の両方が固定)</figcaption>
+</figure>
+
+<h3>なぜこの2つだけなのか(構造の見分け方)</h3>
+<p>第1回で習った「Hが2個以上ついた炭素は不斉炭素にならない」というふるいを、側鎖の各炭素に適用するだけ。</p>
+<ul>
+<li><strong>Ile の β炭素:</strong> -CH(CH₃)-CH₂-CH₃。この炭素に付くのは (H, CH₃, CH₂CH₃, α炭素側) の4つ。全部違う → 不斉。</li>
+<li><strong>Thr の β炭素:</strong> -CH(OH)-CH₃。この炭素に付くのは (H, OH, CH₃, α炭素側) の4つ。全部違う → 不斉。</li>
+<li><strong>他のアミノ酸の側鎖はどうか:</strong> Leu の側鎖 -CH₂-CH(CH₃)₂ の中央炭素は (H, CH₃, CH₃, CH₂-) で <strong>CH₃が2つある</strong>ため不斉ではない。Val, Ser なども同様に落ちる。</li>
+</ul>
+
+<h3>練習問題③:R,S配置を決める</h3>
+
+<figure>
+  <img src="slides/lec06/p-13.png" alt="練習問題3の解答 R,S配置">
+  <figcaption>▶ p13【練習問題③解答】天然体 Ile の α炭素=S / β炭素=S、天然体 Thr の α炭素=S / β炭素=R</figcaption>
+</figure>
+
+<h4>α炭素の R,S(2つに共通)</h4>
+<p>α炭素の4置換基は <code>NH₂ &gt; COOH &gt; 側鎖-C &gt; H</code>(通常のアミノ酸のパターン)。<br>
+天然の L-アミノ酸は α炭素が <strong>S配置</strong>(唯一の例外は L-システインで R。側鎖に S があるため順位が入れ替わる)。だから Ile も Thr も α炭素は <strong>S</strong>。</p>
+
+<h4>β炭素の R,S(Ile と Thr で異なる)</h4>
+<p><strong>Ile の β炭素:</strong> 置換基は (α炭素側 = CH(NH₂)(COOH)-、-CH₂CH₃、-CH₃、H)。優先順位を CIP則で付ける:</p>
+<ol>
+<li>①α炭素側(C に N, C, C が付いているので最上位)</li>
+<li>②-CH₂-CH₃(次のCに H,H,C)</li>
+<li>③-CH₃(次のCに H,H,H)</li>
+<li>④H</li>
+</ol>
+<p>H を奥にして ①→②→③ をたどる回転が反時計回りなら <span class="rs">S</span>。天然 Ile の β炭素は <strong>S</strong>。</p>
+
+<p><strong>Thr の β炭素:</strong> 置換基は (-OH, α炭素側, -CH₃, H)。</p>
+<ol>
+<li>①-OH(酸素は最上位)</li>
+<li>②α炭素側(C に N, C, C)</li>
+<li>③-CH₃</li>
+<li>④H</li>
+</ol>
+<p>H を奥にして ①→②→③ をたどる回転が時計回りで <span class="rs">R</span>。天然 Thr の β炭素は <strong>R</strong>。</p>
+
+<div class="caution">
+<strong>Thr で β炭素だけ R になる理由:</strong> Thr は β炭素に <strong>OHが直接付いている</strong>。CIP則で酸素は炭素より優先度が上なので、①が-OHになる。Ileの β炭素には酸素がないので、①はα炭素側(=Cにヘテロ原子が付いた炭素)になり、順位の並びが変わる。<strong>ルールが同じでも、原子の並びが違うと答えが逆</strong>になる典型例。第1回のシステインで L でも R になった話と同じ構造。
+</div>
+
+<p class="bridge">→ ここまでで「1個のアミノ酸の姿」は完成。次からは反応性の話。まず主鎖どうしをつなぐペプチド結合。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+<h2>6. ペプチド結合(アミド結合)の形成</h2>
+
+<figure>
+  <img src="slides/lec06/p-15.png" alt="ペプチド結合の形成">
+  <figcaption>▶ p15:アミノ酸のα-COOHと別のアミノ酸のα-NH₂が脱水縮合してアミド結合(=ペプチド結合)を作る。これが繰り返されて主鎖(蛋白質の骨格)ができ、側鎖 R は主鎖から突き出る</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>ペプチド結合:</strong> 一方のアミノ酸のα-COOHの-OHと、もう一方のアミノ酸のα-NH₂の-Hが取れて<strong>H₂Oが1分子外れ</strong>、C-N結合ができる。これがアミド結合であり、蛋白質ではとくに<strong>ペプチド結合</strong>と呼ぶ。<br>
+n個のアミノ酸から蛋白質を作ると、水は (n−1) 分子外れる。
+</div>
+
+<h3>主鎖と側鎖の役割分担</h3>
+<p>ペプチド結合で使われるのは α-NH₂ と α-COOH の主鎖官能基だけ。<strong>側鎖 R は反応に使われず、蛋白質の外側に突き出す</strong>。したがって:</p>
+<ul>
+<li><strong>主鎖</strong>:全アミノ酸で共通(-N-Cα-C(=O)-の繰り返し)。折りたたみ方(二次構造:αヘリックス, βシート)を決める。</li>
+<li><strong>側鎖</strong>:20種で全部違う。<strong>反応性・電荷・水素結合・修飾</strong>を担う。以降のトピック(リン酸化、糖鎖付加、Lys修飾、Cys反応)はすべて側鎖の話。</li>
+</ul>
+
+<div class="example">
+<strong>電気系のアナロジー:</strong> 主鎖は「共通配線(バスライン)」、側鎖は各ノードの「機能ピン」。バスに沿って並ぶノードが、それぞれのピンで外部と信号をやり取りする(=修飾反応や相互作用)。試験や酵素の話は、ほぼ「どのピン(側鎖)がどう反応するか」の話に帰着する。
+</div>
+
+<div class="caution">
+<strong>Nから見た向きに注意:</strong> ペプチドはN末端(遊離α-NH₂側)からC末端(遊離α-COOH側)へと書くのが慣習。「N末→C末」の順序は蛋白質の一次構造を書くときの絶対ルール。
+</div>
+
+<p class="bridge">→ 側鎖の反応性の話に入る。まず一番出題頻度が高い「リン酸化」から。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+<h2>7. 翻訳後修飾① リン酸化:Ser/Thr/Tyr(練習問題④)</h2>
+
+<figure>
+  <img src="slides/lec06/p-16.png" alt="リン酸化 Ser Thr Tyr">
+  <figcaption>▶ p16:Ser, Thr, Tyr の側鎖-OHにリン酸基が付いてリン酸エステルになる(キナーゼが付ける・ホスファターゼが外す)。側鎖に生理pHでおよそ-2(2段階解離による)の負電荷が入る</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>翻訳後修飾(post-translational modification, PTM):</strong> 蛋白質が合成された<strong>後で</strong>、側鎖に化学基が付いたり外れたりする反応。細胞のシグナル伝達や酵素活性のON/OFFに使われる。<br>
+<strong>リン酸化:</strong> 側鎖の-OHに<strong>リン酸基(-OPO₃²⁻)</strong>が付く。<strong>Ser (S), Thr (T), Tyr (Y)</strong> の3つが受ける。反応を触媒するのが<strong>キナーゼ(kinase)</strong>、外すのが<strong>ホスファターゼ(phosphatase)</strong>。
+</div>
+
+<h3>なぜ Ser/Thr/Tyr の3つだけか</h3>
+<p>リン酸化は「側鎖の-OH」→「リン酸エステル」へと変える反応。したがって<strong>-OHを持つアミノ酸だけ</strong>が対象。20種の中で -OHを持つのは:</p>
+<ul>
+<li><strong>Ser</strong>(側鎖 -CH₂-OH)</li>
+<li><strong>Thr</strong>(側鎖 -CH(OH)-CH₃)</li>
+<li><strong>Tyr</strong>(側鎖 芳香族の -OH)</li>
+</ul>
+<p>この3つで確定。<strong>頭文字は STY(SerThrTyr)</strong>。練習問題④はこれをアルファベット順で書くだけ。</p>
+
+<figure>
+  <img src="slides/lec06/p-23.png" alt="練習問題4の解答 STY">
+  <figcaption>▶ p23【練習問題④解答】リン酸化を受けるアミノ酸は <strong>S, T, Y</strong>。1文字表記アルファベット順で <code>STY</code></figcaption>
+</figure>
+
+<h3>リン酸化の意味(なぜ細胞はこの反応を使うのか)</h3>
+<p>リン酸基は生理pHでおよそ -2(2段階解離による)の負電荷を持つ。中性だった側鎖-OHが一気に<strong>強い負電荷</strong>に化ける。すると:</p>
+<ul>
+<li>近くに正電荷を持つ残基があれば静電的に引き寄せられ、<strong>蛋白質の形が変わる</strong>。</li>
+<li>他の蛋白質との<strong>結合が生まれたり切れたりする</strong>(SH2ドメインなどはリン酸化チロシンを認識する)。</li>
+</ul>
+<p>すなわちリン酸化は「側鎖に生理pHでおよそ-2(2段階解離による)の電荷を入れる/外す」ことでスイッチを切り替える機構。キナーゼとホスファターゼが対になっており、可逆に働く。</p>
+
+<div class="example">
+<strong>電気系のアナロジー:</strong> リン酸化は「信号線に-2Vをパルスで乗せる」操作。信号線(側鎖)そのものは同じでも、電位が変わったことで受け手(相手の蛋白質)が反応する。キナーゼは信号のON、ホスファターゼはOFF。この可逆スイッチが細胞内シグナル伝達の基本回路。
+</div>
+
+<div class="caution">
+<strong>Ser/Thr は同じキナーゼ(Ser/Thrキナーゼ)、Tyr は別のキナーゼ(Tyrキナーゼ)</strong>が扱うことが多い。試験で「リン酸化を受けるアミノ酸」と聞かれたら3つ全て答える。「-OHを持つのは Ser, Thr, Tyr の3つだけ」というのは他の問題(要点8の糖鎖付加、水素結合の話)でも使うので、この3つはセットで覚える。
+</div>
+
+<p class="bridge">→ 同じ「-OHが反応点」の型で、次は糖鎖付加。Asnだけが例外で-NHで受ける。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+<h2>8. 翻訳後修飾② 糖鎖付加:Ser/Thr/Asn</h2>
+
+<figure>
+  <img src="slides/lec06/p-17.png" alt="糖鎖付加 O結合型とN結合型">
+  <figcaption>▶ p17:Ser, Thr の-OHに糖が付くのが <em>O</em>-結合型、Asn の-CONH₂の-NHに糖が付くのが <em>N</em>-結合型</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>糖鎖付加(グリコシル化):</strong> 側鎖に糖(単糖または糖鎖)が付く修飾。細胞表面の蛋白質や分泌蛋白質でよく起こる。付加の結合様式で2種類:<br>
+・<strong><em>O</em>-結合型</strong>: <strong>Ser / Thr</strong> の側鎖-OHの<strong>酸素</strong>に糖が結合<br>
+・<strong><em>N</em>-結合型</strong>: <strong>Asn</strong> の側鎖アミド(-CO-NH₂)の<strong>窒素</strong>に糖が結合
+</div>
+
+<h3>受けるアミノ酸(3つ)</h3>
+<table>
+<tr><th>タイプ</th><th>アミノ酸</th><th>反応点</th></tr>
+<tr><td><em>O</em>-結合型</td><td><strong>Ser (S)</strong></td><td>側鎖 -CH₂-<strong>OH</strong></td></tr>
+<tr><td><em>O</em>-結合型</td><td><strong>Thr (T)</strong></td><td>側鎖 -CH(<strong>OH</strong>)-CH₃</td></tr>
+<tr><td><em>N</em>-結合型</td><td><strong>Asn (N)</strong></td><td>側鎖 -CH₂-CO-<strong>NH</strong>₂</td></tr>
+</table>
+
+<h3>糖鎖付加の意味</h3>
+<ul>
+<li><strong>蛋白質構造の安定化</strong>(親水性の糖鎖が水と水素結合し、蛋白質を溶かしやすくする)。</li>
+<li><strong>糖鎖認識蛋白質(レクチン)の目印</strong>になる。細胞間の識別、ウイルスの侵入、免疫応答など、細胞表面での認識に多用される。</li>
+</ul>
+
+<div class="example">
+<strong>覚え方:</strong> 「-OHを持つ Ser, Thr」がまた出てくる。ここに<strong>Asnだけが例外的に加わる</strong>(-NHで反応)。試験の頻出ペア:
+<ul>
+<li>リン酸化 → Ser, Thr, <strong>Tyr</strong>(-OH3種、STY)</li>
+<li>糖鎖付加 → Ser, Thr, <strong>Asn</strong>(-OH2種 + Asnの-NH)</li>
+</ul>
+「Ser と Thr は両方受ける」「Tyr は糖鎖付加を受けにくい / Asn はリン酸化を受けない」がひっかけどころ。
+</div>
+
+<div class="caution">
+<strong>Asn の反応点は α-アミノ基ではなく側鎖のアミド-NH:</strong> Asnの側鎖 -CH₂-CO-NH₂ の末端-NHが反応する。α-NH₂(主鎖側)は関係ない。「AsnはNだからN結合」と語呂で覚えるとよい。
+</div>
+
+<p class="bridge">→ 次は側鎖アミノ基を持つ Lys の話。反応の選択肢が多く、練習問題⑤で問われる。</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section>
+<h2>9. Lysの修飾:アセチル化・メチル化・人工修飾(練習問題⑤)</h2>
+
+<figure>
+  <img src="slides/lec06/p-18.png" alt="Lysの修飾 アセチル化とメチル化">
+  <figcaption>▶ p18:Lys側鎖の-NH₂は求核剤として働き、生理的にはアセチル化(電荷キャンセル)またはメチル化(電荷は残る)を受ける</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>Lys(K)の側鎖:</strong> -CH₂-CH₂-CH₂-CH₂-<strong>NH₂</strong>。生理pHでは-NH₃⁺だが、脱プロトン化した-NH₂は<strong>強い求核剤</strong>として働く。求核剤=「電子対を差し出して他の炭素と結合する分子」。この求核性が、Lysが多彩な修飾を受ける源。
+</div>
+
+<h3>生理的な修飾(2種)</h3>
+<table>
+<tr><th>修飾</th><th>付く基</th><th>正電荷</th><th>意味</th></tr>
+<tr><td><strong>アセチル化</strong></td><td>-CO-CH₃ が付いてアミドに</td><td>キャンセル(0に)</td><td>ヒストンのLysアセチル化はクロマチンをゆるめて<strong>遺伝子発現ON</strong>にする。DNA(負電荷)との結合が弱まる</td></tr>
+<tr><td><strong>メチル化</strong></td><td>-CH₃ が付く(1~3個)</td><td>そのまま(+のまま)</td><td>電荷は変えず、代わりに<strong>読み取り蛋白質の目印</strong>になる。ヒストンメチル化はONにもOFFにもなる(位置と数で決まる)</td></tr>
+</table>
+
+<h3>人工的な修飾(3種)</h3>
+
+<figure>
+  <img src="slides/lec06/p-19.png" alt="Lysの人工的修飾">
+  <figcaption>▶ p19:実験室でLysに付ける3種の修飾。無水酢酸→アセチル化、CH₃-I→メチル化、塩化ダンシル→ダンシル化(蛍光標識)</figcaption>
+</figure>
+
+<table>
+<tr><th>試薬</th><th>反応</th><th>使い道</th></tr>
+<tr><td><strong>無水酢酸</strong> (CH₃CO)₂O</td><td>アセチル化</td><td>実験室で人工的にアセチル化を再現</td></tr>
+<tr><td><strong>ヨウ化メチル</strong> CH₃-I</td><td>メチル化(mono/di/tri)</td><td>Lysのメチル化を人工的に導入</td></tr>
+<tr><td><strong>塩化ダンシル</strong> Dansyl-Cl</td><td><strong>ダンシル化</strong>(蛍光標識)</td><td>蛋白質のLysを蛍光ラベルする。分析用途</td></tr>
+</table>
+
+<h3>練習問題⑤:Lysで見られる修飾はどれか</h3>
+
+<figure>
+  <img src="slides/lec06/p-25.png" alt="練習問題5の解答">
+  <figcaption>▶ p25【練習問題⑤解答】Lysで見られる修飾は <strong>B メチル化・D アセチル化・E ダンシル化</strong>。他は別のアミノ酸(A=STY, C=STN, F=Cys)</figcaption>
+</figure>
+
+<p><strong>答え: B, D, E</strong>。それぞれの内訳:</p>
+<ul>
+<li>A. リン酸化 → 側鎖-OHが必要 → <strong>Ser, Thr, Tyr(STY)</strong>。Lysには-OHがないので×。</li>
+<li>B. メチル化 → Lysの側鎖-NH₂が求核剤としてCH₃-Iに攻撃 → <strong>Lysで見られる</strong>。○</li>
+<li>C. 糖鎖付加 → -OH または アミド-NH が必要 → <strong>Ser, Thr, Asn</strong>。Lysの側鎖アミン(-NH₂)は糖鎖付加の標的ではない。×</li>
+<li>D. アセチル化 → -NH₂が無水酢酸/アセチル基転移酵素と反応 → <strong>Lysで見られる</strong>。○</li>
+<li>E. ダンシル化 → -NH₂が塩化ダンシルと反応 → <strong>Lysで見られる</strong>。○</li>
+<li>F. ヨードアセトアミド化 → -SH選択反応 → <strong>Cys</strong>。Lysには-SHがない。×</li>
+</ul>
+
+<div class="caution">
+<strong>糖鎖付加をLysに含めないこと:</strong> Lysの側鎖にも-NH₂があるので「-NHで受ける N-結合型糖鎖付加」の対象と思いがちだが、生体の N-結合型はアミド-NH(Asn側鎖のアミド)を認識する酵素が担当しており、脂肪族アミン(Lys)は基本的に糖鎖付加を受けない。試験ではひっかけとして出やすい。
+</div>
+
+<div class="example">
+<strong>まとめ表:「どの修飾がどのアミノ酸を狙うか」</strong>
+<table>
+<tr><th>修飾</th><th>標的アミノ酸</th></tr>
+<tr><td>リン酸化</td><td>Ser, Thr, Tyr(-OH)</td></tr>
+<tr><td>糖鎖付加(O型)</td><td>Ser, Thr(-OH)</td></tr>
+<tr><td>糖鎖付加(N型)</td><td>Asn(側鎖-CONH₂)</td></tr>
+<tr><td>アセチル化・メチル化</td><td>Lys(側鎖-NH₂)</td></tr>
+<tr><td>ダンシル化</td><td>Lys(側鎖-NH₂)</td></tr>
+<tr><td>ヨードアセトアミド化・NEM化</td><td>Cys(側鎖-SH)</td></tr>
+<tr><td>ジスルフィド結合</td><td>Cys×Cys(側鎖-SH×2)</td></tr>
+</table>
+</div>
+
+<p class="bridge">→ 最後は最も反応性の高い側鎖、Cys の-SH。</p>
+</section>
+
+<!-- ============ 10 ============ -->
+<section>
+<h2>10. Cysの反応性:ジスルフィド結合とSH選択反応</h2>
+
+<figure>
+  <img src="slides/lec06/p-20.png" alt="Cysのチオール基">
+  <figcaption>▶ p20:Cys側鎖の-SH(チオール基)は高い求核性を持ち、アミノ基とは違う反応をする</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>Cys(C)の側鎖:</strong> -CH₂-<strong>SH</strong>(チオール基)。硫黄は炭素より大きく、非共有電子対が大きく広がっているため<strong>20種で最強クラスの求核剤</strong>。しかも他のアミノ酸には-SHがないので、「Cys選択的な反応」を仕込める。実験と生理の両方で重要。
+</div>
+
+<figure>
+  <img src="slides/lec06/p-21.png" alt="Cysの反応 まとめ">
+  <figcaption>▶ p21:Cysが受ける主要な反応。生理的にはジスルフィド結合、人工的にはメチル化・NEM化・ヨードアセトアミド化</figcaption>
+</figure>
+
+<h3>生理的な反応:ジスルフィド結合(S-S)</h3>
+<div class="key-point">
+2つのCysの-SHが<strong>酸化</strong>されて -S-S- 結合ができる。これを<strong>ジスルフィド結合</strong>と呼ぶ。<br>
+・<strong>酸化剤(O₂など)</strong>で形成 → 蛋白質内の遠く離れた2箇所を橋渡しし、立体構造を<strong>安定化</strong>する<br>
+・<strong>還元剤(DTT, β-メルカプトエタノールなど)</strong>で切断 → 蛋白質構造がほどける
+</div>
+
+<div class="example">
+<strong>生体での実例:</strong>
+<ul>
+<li>インスリン:A鎖とB鎖の2本のペプチドが3つのS-S結合で連結されて機能する。</li>
+<li>抗体(免疫グロブリン):重鎖と軽鎖がS-S結合でくっついてY字型を保つ。</li>
+<li>髪の毛(ケラチン):Cys が多く、S-S結合でカールを保つ。パーマは還元剤でS-Sを切ってから、酸化剤で新しい形でS-Sを組み直す反応。</li>
+</ul>
+</div>
+
+<h3>人工的な反応:Cys選択的な3種</h3>
+<table>
+<tr><th>試薬</th><th>反応</th><th>用途</th></tr>
+<tr><td><strong>CH₃-I</strong>(ヨウ化メチル)</td><td>メチル化(-S-CH₃)</td><td>SHを潰して不活性化</td></tr>
+<tr><td><strong>N-エチルマレイミド (NEM)</strong></td><td>マレイミドのC=Cへの付加(-S-マレイミド)</td><td><strong>Cysを選択的に修飾</strong>。実験で最頻出</td></tr>
+<tr><td><strong>ヨードアセトアミド</strong> I-CH₂-CONH₂</td><td>-S-CH₂-CONH₂</td><td>Cys選択的なアルキル化。<strong>ジスルフィド結合の再形成を阻害</strong>する用途で必須</td></tr>
+</table>
+
+<h3>なぜ Cys 選択的にできるのか</h3>
+<p>NEMやヨードアセトアミドは、原理的には -NH₂ とも反応しうる。しかし:</p>
+<ul>
+<li><strong>-SHの求核性は-NH₂より圧倒的に高い</strong>(硫黄の柔らかい電子対がハロゲンや不飽和カルボニルによく効く)。</li>
+<li>条件(pH, 濃度, 温度)を選ぶと、-SH だけがほぼ選択的に反応する。</li>
+</ul>
+<p>この選択性のおかげで、蛋白質のCysをピンポイントで修飾でき、変異を入れる代わりにCysを化学的に「潰す」ことができる。</p>
+
+<div class="caution">
+<strong>実験手順の定番:</strong> 蛋白質を還元剤(DTT)で処理 → S-S結合を切って全部-SHに戻す → すぐに<strong>ヨードアセトアミド</strong>で全SHをアルキル化 → S-S結合の再形成を防ぐ。これでチオール基の総数が正確に測れる(タンパク質分析、SDS-PAGE前処理の定番)。試験で「Cys選択的な反応」「S-S結合を阻害する試薬」と問われたらこのヨードアセトアミド。
+</div>
+
+<div class="caution">
+<strong>Cys の生理修飾は「S-S結合」だけ:</strong> Cysは生体内でも人工的にも修飾されるが、生体内での主要な修飾はジスルフィド結合の形成/切断だけ。アセチル化やリン酸化のような他の翻訳後修飾はCysの主役ではない。「Cys=S-S」を軸に覚える。
+</div>
+
+<p class="bridge">→ 次回はこれらのアミノ酸が組み合わさった「蛋白質」の高次構造の話。今日の「側鎖の性質と修飾」がそのまま蛋白質の折りたたみ・機能・制御を語る言葉になる。</p>
+</section>
+
+<hr style="margin:3em 0 1.5em;border:none;border-top:1px solid #ddd;">
+<p style="font-size:0.85em;color:#789;">元資料: 生物有機化学 第6回講義資料(どど 孝介先生, 2026.5.26)/ スライド画像は <code>notes/slides/lec06/</code> に格納。</p>
+
+</body>
+</html>

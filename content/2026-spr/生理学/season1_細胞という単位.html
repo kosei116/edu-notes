@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 Season 1 — 細胞という単位</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.6em;border-bottom:3px solid #1565c0;padding-bottom:.3em;}
+h2{font-size:1.3em;margin-top:2em;color:#1565c0;border-left:5px solid #1565c0;padding-left:.4em;}
+h3{font-size:1.08em;margin-top:1.3em;}
+ol,ul{padding-left:1.5em;}li{margin:.4em 0;}
+.season-nav{background:#e3f2fd;border:1px solid #90caf9;border-radius:6px;padding:.7em 1em;font-size:.95em;margin:1em 0;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+.roadmap{padding-left:1.2em;}.roadmap li{margin:.7em 0;}
+.roadmap .why{font-size:.88em;color:#666;display:inline-block;margin-top:.2em;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.bridge{font-size:.95em;color:#555;margin-top:1.5em;padding-top:.5em;border-top:1px dashed #ccc;}
+table{border-collapse:collapse;margin:1em 0;width:100%;}
+th,td{border:1px solid #999;padding:.4em .8em;font-size:.95em;}th{background:#f0f0f0;}
+figure{margin:1em 0;text-align:center;}
+figure img{max-width:340px;width:100%;border:1px solid #ccc;border-radius:4px;}
+figcaption{font-size:.82em;color:#666;margin-top:.3em;}
+.tag{display:inline-block;font-size:.75em;background:#1565c0;color:#fff;border-radius:3px;padding:1px 6px;vertical-align:middle;}
+.exam{display:inline-block;font-size:.75em;background:#c62828;color:#fff;border-radius:3px;padding:1px 6px;}
+</style>
+</head>
+<body>
+
+<h1>Season 1 — 細胞という単位</h1>
+
+<div class="season-nav">
+  <b>背骨での位置：</b>ここが出発点。<b>細胞＝膜で区切られた生命の最小単位</b>であることを押さえる。<br>
+  <b>→ 次の Season 2</b>：その膜の内外差を作り、ATPを得る「エネルギーと膜輸送」へ。
+</div>
+
+<section class="roadmap-section">
+  <h2 style="border:none;color:#333;margin-top:0;padding-left:0">学習ロードマップ</h2>
+  <p>前提依存の順（抽象→具体→分子）で進む。</p>
+  <ol class="roadmap">
+    <li><b>1. 生命とは＝散逸構造</b> — エネルギーの流れの中で保たれる秩序<br>
+      <span class="why">なぜ最初：生理学全体の世界観。「生物は燃焼を避け、小さな反応で省エネに動く」が後の代謝・電位に効く</span></li>
+    <li><b>2. 生命の階層性</b> — 分子→細胞→組織→器官→個体<br>
+      <span class="why">なぜここ：この科目が「どの階層を扱うか」の地図。中間範囲は主に分子〜細胞</span></li>
+    <li><b>3. セントラルドグマと発現制御、タンパク質</b> — DNA→RNA→タンパク質と、その折りたたみ・機能<br>
+      <span class="why">なぜここ：穴埋め頻出。「機能はタンパク質の立体構造で決まる」が全Seasonの主役という前提</span></li>
+    <li><b>4. 細胞の共通構造</b> — 核・ミトコンドリア・ゴルジ・細胞膜<br>
+      <span class="why">なぜここ：各小器官が後の Season（代謝・シグナル）の舞台になる</span></li>
+    <li><b>5. 細胞膜＝脂質二重膜と膜タンパク</b> — 通すもの／通さないもの、膜タンパク3役<br>
+      <span class="why">なぜ最後：Season 2（膜輸送）と Season 5（電位）に直結する最重要の土台</span></li>
+  </ol>
+  <h3 style="margin-top:1em">出題予測</h3>
+  <ul>
+    <li><span class="exam">穴埋め</span> セントラルドグマ（DNA/RNA/タンパク質）、発現制御の7ステップ</li>
+    <li><span class="exam">選択</span> 散逸構造の定義、階層の順序、小器官の役割、脂質二重膜を通れる物質、膜タンパクの役割</li>
+  </ul>
+</section>
+
+<div class="example" style="background:#eef3fb;border-left-color:#1565c0">
+<b>このSeasonの流れ（まず一息で）：</b>
+生命とは、エネルギーが流れ続ける中でかろうじて保たれる秩序（<b>散逸構造</b>）だ。だから生物は止まれば壊れる——常にエネルギーを使い、しかも熱を出さないよう小さな反応に小分けして動く。その秩序を保つ最小単位が<b>細胞</b>であり、細胞が集まって組織→器官→個体という<b>階層</b>を作る。では一個の細胞は何で決まるか——設計図 DNA から<b>セントラルドグマ</b>でタンパク質が作られ、「何を・どれだけ」作るかを発現制御で変えることで、同じゲノムから多様な細胞ができる。作られたタンパク質や分子は<b>核・ミトコンドリア・ゴルジ</b>といった小器官に配置され、それら全体を外界から仕切るのが<b>細胞膜</b>だ。そしてこの膜が「イオンは通さず、選ばれた物質だけ通す」性質こそ、次の Season で見る<b>エネルギー獲得（ATP）も電位も</b>生み出す土台になる。——以下、この流れを順にたどる。
+</div>
+
+<!-- 1 -->
+<section>
+<h2>1. 生命とは＝散逸構造 <span class="tag">★★</span></h2>
+<div class="key-point">
+<b>散逸構造（dissipative structure）：</b>エネルギーの流れがある中で形成・維持される秩序だった構造。生命は「崩壊して平衡（＝エントロピー最大）になることを免れている」状態。
+</div>
+<figure>
+  <img src="img/s1_散逸構造-13.png" alt="散逸構造">
+  <figcaption>第1回スライド：O₂・食物の流入とCO₂排出。エネルギーが流れ続けるから秩序が保てる（プリゴジン）。</figcaption>
+</figure>
+<div class="example">
+<b>機械との違い：</b>機械は構造維持にエネルギー不要だが、生物は<b>構造維持に常時エネルギーが必要</b>。さらに機械は燃焼＝発熱で大きな仕事をするのに対し、生物は<b>発熱が致命的</b>（タンパク質が変性する）なので、<b>小さな反応を積み重ねて省エネに</b>エネルギーを取り出す。このシステムデザインの違いが Season 2 の代謝に繋がる。
+</div>
+<div class="caution"><b>誤答ポイント：</b>「生命は平衡状態である」は誤り。正しくは<b>平衡になることを免れている</b>。機械と生物の共通点は「外部エネルギーで動く」、相違点は「構造維持にエネルギーが要るか」。</div>
+<p class="bridge">→ この「秩序を保つ単位」の実体が、次に見る階層構造の底辺＝細胞・分子。</p>
+</section>
+
+<!-- 2 -->
+<section>
+<h2>2. 生命の階層性 <span class="tag">★★</span></h2>
+<div class="key-point"><b>階層：</b>分子 → 細胞 → 組織 → 器官 → 個体。生理学は「各階層の動作原理」と「階層をつなぐ原理」の両方を扱う。</div>
+<figure>
+  <img src="img/s1_階層性-24.png" alt="生命の階層性">
+  <figcaption>第1回スライド：タンパク質・脂質・核酸（分子）→ 神経細胞 → 脳 → 脳神経系 → 個体。</figcaption>
+</figure>
+<div class="example">中間試験の範囲（分子〜細胞レベル）の地図：細胞骨格-モータータンパク（Season 3）、イオンチャネル（Season 5）、GPCR・カルシウムシグナル（Season 4）— これらは全部「分子レベルの動作原理」。講義自身が第1回でこの地図を提示している。</div>
+<div class="caution"><b>誤答ポイント：</b>順序を問う選択肢に注意。正しいのは <b>分子→細胞→組織→器官→個体</b>（細胞より分子が小さい）。</div>
+<p class="bridge">→ 階層の底辺にある「分子」のうち、設計情報を担うのが遺伝子。その読み出しがセントラルドグマ。</p>
+</section>
+
+<!-- 3 -->
+<section>
+<h2>3. セントラルドグマと発現制御 <span class="exam">穴埋め必出</span></h2>
+<div class="key-point"><b>セントラルドグマ：</b>\(\text{DNA} \xrightarrow{\text{転写}} \text{RNA} \xrightarrow{\text{翻訳}} \text{タンパク質}\)。転写を行う酵素は<b>RNAポリメラーゼ</b>。</div>
+<figure>
+  <img src="img/s1_セントラルドグマ-38.png" alt="セントラルドグマ">
+  <figcaption>第1回スライド：A=DNA, B=RNA, C=タンパク質。複製はDNA→DNA。</figcaption>
+</figure>
+<h3>DNAの構造と、DNA／RNAの違い</h3>
+<figure>
+  <img src="img/s1_DNA構造-31.png" alt="DNAの構造 4種の塩基">
+  <figcaption>第1回スライド：DNAは4種の塩基 A T G C。A-T、G-C の相補的塩基対で二重らせん。</figcaption>
+</figure>
+<table>
+<tr><th></th><th>DNA</th><th>RNA</th></tr>
+<tr><td>糖</td><td>デオキシリボース</td><td>リボース</td></tr>
+<tr><td>鎖</td><td>二重らせん</td><td>一本鎖</td></tr>
+<tr><td>塩基</td><td>A T G <b>C</b>（チミンT）</td><td>A U G C（ウラシル<b>U</b>）</td></tr>
+</table>
+<div class="example"><b>転写と翻訳の流れ：</b>DNAの塩基配列の一部をRNAに写すのが<b>転写</b>（酵素＝RNAポリメラーゼ）。RNA上の<b>コドン（3つ組の塩基）</b>が1つのアミノ酸を指定し、<b>tRNA</b>が対応するアミノ酸を運び、<b>リボソーム</b>がアミノ酸をつないでタンパク質にするのが<b>翻訳</b>。</div>
+<h3>遺伝子発現量を制御する7ステップ <span class="exam">穴埋め候補</span></h3>
+<figure>
+  <img src="img/s1_発現7step-45.png" alt="発現制御7ステップ">
+  <figcaption>第1回スライド：同じゲノムから多様な細胞ができるのは、発現量を各段階で制御するから。</figcaption>
+</figure>
+<table>
+<tr><th>#</th><th>制御ステップ</th></tr>
+<tr><td>1</td><td>転写</td></tr>
+<tr><td>2</td><td>RNAスプライシング／プロセシング</td></tr>
+<tr><td>3</td><td>mRNAの核外への輸送</td></tr>
+<tr><td>4</td><td>mRNAの分解</td></tr>
+<tr><td>5</td><td>mRNAのタンパク質翻訳</td></tr>
+<tr><td>6</td><td>タンパク質の分解</td></tr>
+<tr><td>7</td><td>タンパク質の活性調節</td></tr>
+</table>
+<h3>セントラルドグマの産物＝タンパク質（構造と機能）</h3>
+<figure>
+  <img src="img/s1_タンパク質機能-39.png" alt="タンパク質の機能8種">
+  <figcaption>第1回スライド：タンパク質の機能は多彩。酵素／構造／輸送／モーター／貯蔵／シグナル／受容体／遺伝子調節／特殊。</figcaption>
+</figure>
+<p>タンパク質は <b>20種のアミノ酸</b> がつながったポリペプチド鎖。アミノ酸の並びに応じて<b>折りたたまれ</b>、立体構造で機能が決まる。折りたたみを起こす力は<b>非共有結合</b>（静電引力・水素結合・ファンデルワールス力）で、水中では疎水性の側鎖が内側に集まり<b>疎水性コア</b>を作る。</p>
+<figure>
+  <img src="img/s1_折りたたみ-41.png" alt="タンパク質のフォールディング">
+  <figcaption>第1回スライド：非極性側鎖が内側（疎水性コア）、極性側鎖が外側。</figcaption>
+</figure>
+<div class="caution"><b>流れの要：</b>この後の Season でも主役は全部タンパク質——モータータンパク（S3）、受容体・GPCR（S4）、イオンチャネル（S5）。「<b>機能はタンパク質の立体構造で決まり、構造変化で働く</b>」が全 Season を貫くキーになる。</div>
+<div class="example" style="background:#f3e5f5;border-left-color:#8e24a4"><b>発展（演習範囲外・軽く）：</b>形質は遺伝子だけでは決まらない。細胞間の物質の相互作用と拡散（<b>反応拡散方程式＝チューリングパターン</b>）で多様な模様・構造ができる。身長・性格・獲得形質・非遺伝性疾患も遺伝子だけでは決まらない例。</div>
+<p class="bridge">→ こうして作られたタンパク質や分子が詰まっている容れ物が、細胞の各小器官。</p>
+</section>
+
+<!-- 4 -->
+<section>
+<h2>4. 細胞の共通構造 <span class="tag">★★</span></h2>
+<figure>
+  <img src="img/s1_細胞共通構造-05.png" alt="細胞の共通構造">
+  <figcaption>第2回スライド：核・ミトコンドリア・ゴルジ体・細胞膜。</figcaption>
+</figure>
+<table>
+<tr><th>小器官</th><th>役割（選択問題で問われる）</th></tr>
+<tr><td><b>核</b></td><td>遺伝情報（個体の設計図）を保持</td></tr>
+<tr><td><b>ミトコンドリア</b></td><td>ATPを産生（生命活動のエネルギー）。二重膜・クリステ → Season 2 で詳説</td></tr>
+<tr><td><b>ゴルジ体</b></td><td>体を作るタンパク質の合成・加工</td></tr>
+<tr><td><b>細胞膜</b></td><td>細胞の外と中を仕切る</td></tr>
+</table>
+<div class="caution"><b>誤答ポイント：</b>「核＝エネルギーを作る」「ミトコンドリア＝遺伝情報を保存」は典型的な誤り。役割を取り違えた選択肢に注意。</div>
+<p class="bridge">→ この中で全 Season に効いてくる主役が「細胞膜」。次に構造を詳しく。</p>
+</section>
+
+<!-- 5 -->
+<section>
+<h2>5. 細胞膜＝脂質二重膜と膜タンパク <span class="tag">★★★</span></h2>
+<div class="key-point"><b>細胞膜：</b>厚さ約 <b>5nm</b> の脂質二重膜。脂質分子は<b>両親媒性</b>（親水性の頭＋疎水性の尾）。これが化学物質を外界から仕切る。</div>
+<h3>脂質二重膜を通れるもの・通れないもの <span class="exam">選択頻出</span></h3>
+<figure>
+  <img src="img/s1_膜通過-08.png" alt="脂質二重膜の通過性">
+  <figcaption>第2回スライド：上ほど通りやすい。</figcaption>
+</figure>
+<table>
+<tr><th>通りやすさ</th><th>物質</th></tr>
+<tr><td>○ よく通る</td><td>非極性小分子（O₂・CO₂・N₂・ステロイドホルモン）</td></tr>
+<tr><td>△ やや通る</td><td>電荷をもたない極性小分子（H₂O・エタノール・グリセロール）</td></tr>
+<tr><td>✕ ほぼ通れない</td><td>大型極性分子（アミノ酸・グルコース・ヌクレオチド）</td></tr>
+<tr><td>✕✕ 通れない</td><td><b>イオン</b>（Na⁺ K⁺ Ca²⁺ Cl⁻ など）</td></tr>
+</table>
+<h3>膜タンパクの役割（3つ）</h3>
+<figure>
+  <img src="img/s1_膜タンパク役割-12.png" alt="膜タンパクの役割">
+  <figcaption>第2回スライド：物質輸送・構造の安定化・シグナル伝達。</figcaption>
+</figure>
+<div class="key-point">膜タンパクの3役 = <b>① 物質輸送</b>（チャネル・トランスポーター）／<b>② 構造の安定化</b>（裏打ち：スペクトリン-アクチン）／<b>③ シグナル伝達</b>（受容体）。動物ゲノムの約30%が膜タンパクをコード。</div>
+<h3>膜タンパクの膜への結合様式（4種・軽く）</h3>
+<figure>
+  <img src="img/s1_膜結合様式-13.png" alt="膜タンパクの結合様式4種">
+  <figcaption>第2回スライド：膜貫通型（αヘリックス／βバレル）・αヘリックス単相結合型・脂質連結型・タンパク質付着型。</figcaption>
+</figure>
+<p class="note" style="font-size:.9em;color:#555">膜貫通領域は αヘリックス のほか、βシートが筒状に巻いた <b>βバレル（ポリン）</b> でも作れる。演習には出にくいが講義で扱われた。</p>
+<div class="caution"><b>誤答ポイント：</b>「膜タンパクがないと全ての物質が自由に通過する」は誤り。逆で、<b>膜タンパクがないと特定物質の輸送ができなくなる</b>（脂質二重膜だけでは選択的に通せない）。コレステロールは膜の流動性を抑制、細胞骨格は膜に柔軟性と強度を付加。</div>
+<p class="bridge">→ この「膜を介した選択的な出入り」をエネルギー獲得（ATP）と組み合わせるのが、次の Season 2。膜輸送・代謝・ミトコンドリアへ進む。</p>
+</section>
+
+<style>
+  figure img{cursor:zoom-in;transition:opacity .2s}
+  figure img:hover{opacity:.85}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:20px}
+  #lb.on{display:flex}
+  #lb img{max-width:96%;max-height:96%;border:2px solid #fff;background:#fff}
+</style>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+<script>
+  document.querySelectorAll('figure img').forEach(im=>{
+    im.addEventListener('click',()=>{document.getElementById('lbimg').src=im.src;document.getElementById('lb').classList.add('on')});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+</script>
+</body>
+</html>

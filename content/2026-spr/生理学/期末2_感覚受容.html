@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 期末2 — 感覚受容のしくみ（第10・11回）</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.75;max-width:780px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.6em;border-bottom:3px solid #1565c0;padding-bottom:.3em;color:#0d47a1;}
+h2{font-size:1.3em;margin-top:2.2em;color:#0d47a1;border-left:5px solid #1565c0;padding-left:.5em;}
+h3{font-size:1.08em;margin-top:1.4em;color:#0d47a1;}
+ol,ul{padding-left:1.5em;}li{margin:.4em 0;}
+.season-nav{background:#e3f2fd;border:1px solid #90caf9;border-radius:6px;padding:.75em 1em;font-size:.95em;margin:1em 0;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+.roadmap{padding-left:1.2em;}.roadmap li{margin:.7em 0;}
+.roadmap .why{font-size:.88em;color:#666;display:inline-block;margin-top:.2em;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.bridge{font-size:.95em;color:#555;margin-top:1.5em;padding-top:.5em;border-top:1px dashed #ccc;}
+table{border-collapse:collapse;margin:1em 0;width:100%;}
+th,td{border:1px solid #999;padding:.45em .7em;font-size:.93em;vertical-align:top;}
+th{background:#e3f2fd;color:#0d47a1;}
+.mastertable th,.mastertable td{font-size:.9em;padding:.4em .55em;}
+.mastertable th{background:#0d47a1;color:#fff;}
+figure{margin:1em 0;text-align:center;}
+figure img{max-width:380px;width:100%;border:1px solid #ccc;border-radius:4px;}
+figure.wide img{max-width:560px;}
+figcaption{font-size:.82em;color:#666;margin-top:.3em;}
+.tag{display:inline-block;font-size:.75em;background:#1565c0;color:#fff;border-radius:3px;padding:1px 6px;vertical-align:middle;margin-left:.3em;}
+.exam{display:inline-block;font-size:.75em;background:#c62828;color:#fff;border-radius:3px;padding:1px 6px;margin-right:.3em;}
+.term{background:#fff3c4;padding:0 .15em;border-radius:2px;font-weight:bold;}
+.mini{font-size:.9em;color:#555;}
+</style>
+</head>
+<body>
+
+<h1>期末2 — 感覚受容のしくみ（第10・11回）</h1>
+
+<div class="season-nav">
+  <b>← 中間の到達点</b>：ニューロンは膜電位で情報を運び、シナプスで電気→化学→電気変換して次に渡す。<br>
+  <b>この回の位置</b>：その「入力」がどこから来るか。外界の刺激（力・光・化学物質）を受容器が<b>電気信号（受容器電位→活動電位）</b>に変換する仕組み。<br>
+  <b>→ 次のホメオ回</b>：受容器で拾った内部状態を、自律神経・内分泌がフィードバック制御して恒常性を保つ。
+</div>
+
+<section class="roadmap-section">
+  <h2 style="border:none;color:#333;margin-top:0;padding-left:0">学習ロードマップ</h2>
+  <p>この順序で進める（総論→機械→聴覚→嗅覚→味覚→視覚。前提依存＋出題ウェイトで決定）。</p>
+  <ol class="roadmap">
+    <li><b>1. 感覚受容の総論 <span class="tag">★★★</span></b> — 刺激→受容器電位→活動電位、強度のコード化、ダイナミックレンジ、順応<br>
+      <span class="why">全モダリティに共通する骨。ここが分かれば残りは対応関係を埋めるだけ</span></li>
+    <li><b>2. 機械受容 <span class="tag">★★★</span></b> — Piezo1/2、皮膚（速い/遅い順応）、筋紡錘、伸張反射<br>
+      <span class="why">最もシンプル（チャネル直結型）。他モダリティとの比較の基準</span></li>
+    <li><b>3. 聴覚・平衡覚 <span class="tag">★★★</span></b> — 有毛細胞、内耳（蝸牛=周波数／三半規管・耳石=平衡）、人工内耳<br>
+      <span class="why">機械受容の応用（有毛細胞は機械チャネル）。周波数マップは頻出</span></li>
+    <li><b>4. 嗅覚 <span class="tag">★★★</span></b> — 7回膜貫通GPCR（約390種）→Gs→cAMP→CNGチャネル、Ca²⁺脱感作<br>
+      <span class="why">化学受容の代表。視覚と同じGPCR→環状ヌクレオチド→CNG系（共通アーキテクチャ）</span></li>
+    <li><b>5. 味覚 <span class="tag">★★</span></b> — GPCRヘテロ2量体（甘/うま/苦）、ENaC（塩）、酸味チャネル、大脳味覚野<br>
+      <span class="why">嗅覚と対比。塩と酸だけ違う変換分子を使う点が問われる</span></li>
+    <li><b>6. 視覚 <span class="tag">★★★</span></b> — 目・網膜3層、桿体/錐体、ロドプシン(GPCR)＋レチナール、cGMP→CNG、<b>光で過分極</b>、明暗順応<br>
+      <span class="why">最も情報量が多く配点も高い。「過分極」の理由が思考問題向き</span></li>
+  </ol>
+  <h3 style="margin-top:1em">出題予測</h3>
+  <ul>
+    <li><span class="exam">選択</span> 絵を見て何を受容する器官か／変換分子の対応（機械=Piezo、聴=有毛細胞、嗅=GPCR→CNG、味=GPCR/ENaC、視=ロドプシン→CNG）</li>
+    <li><span class="exam">穴埋め</span> 用語の正確な再生：<span class="term">Piezo2</span>／<span class="term">有毛細胞</span>／<span class="term">CNGチャネル</span>／<span class="term">ロドプシン</span>／<span class="term">レチナール</span>／<span class="term">トランスデューシン</span>／<span class="term">ENaC</span>／<span class="term">受容器電位</span></li>
+    <li><span class="exam">正誤</span> 「視細胞は光で脱分極する」（誤：過分極）／「嗅覚と視覚は同じGPCR→CNG系だが増減の向きが逆」／「桿体は色を識別できる」（誤）</li>
+    <li><span class="exam">思考</span> ダイナミックレンジ／順応の仕組み／なぜ視細胞は光で過分極するのか</li>
+  </ul>
+</section>
+
+<div class="example" style="background:#e8f5f0;border-left-color:#1565c0">
+<b>この回の流れ（一息で）：</b>
+生き物は外界を <b>電気信号</b> に変換して脳へ送る。刺激は受容器で <b>受容器電位</b> を作り、それが感覚神経の <b>活動電位</b> に変換されて中枢に伝わる。強度は <b>発火頻度</b> でコードし、範囲は <b>ダイナミックレンジ</b> と <b>順応</b> で稼ぐ。変換分子は3系統：<b>機械チャネル</b>（Piezo、有毛細胞）／<b>GPCR→環状ヌクレオチド→CNGチャネル</b>（嗅覚・視覚）／<b>GPCR＋直接チャネル</b>（味覚）。視覚だけは <b>光でチャネルが閉じ、過分極する</b>（暗所でブレーキを踏み続け、光でブレーキを放す方式）。
+</div>
+
+<hr>
+
+<!-- ============ 総括対応表 ============ -->
+<h2 style="margin-top:2em;color:#c62828;border-left-color:#c62828">この回の主戦場：感覚モダリティ対応表 <span class="tag" style="background:#c62828">最重要</span></h2>
+<p>穴埋め・選択・正誤はほぼ全てこの表から出る。<b>まずここを丸ごと覚える</b>のが最短。</p>
+
+<table class="mastertable">
+<tr>
+  <th>感覚</th>
+  <th>受容器 / 受容細胞</th>
+  <th>刺激</th>
+  <th>変換分子・チャネル</th>
+  <th>電気信号の向き</th>
+</tr>
+<tr>
+  <td><b>触覚・圧覚</b></td>
+  <td>皮膚の機械受容器<br>（マイスナー・パチニ・メルケル・ルフィニ小体、自由神経終末、毛包受容器）</td>
+  <td>圧力・変形・振動</td>
+  <td><span class="term">Piezo1 / Piezo2</span><br>（機械受容チャネル）</td>
+  <td>Na⁺・Ca²⁺流入→<b>脱分極</b></td>
+</tr>
+<tr>
+  <td><b>筋肉感覚</b></td>
+  <td>筋紡錘<br>（グループIa=一次終末／II=二次終末）</td>
+  <td>筋の伸張</td>
+  <td><span class="term">Piezo2</span></td>
+  <td><b>脱分極</b></td>
+</tr>
+<tr>
+  <td><b>聴覚</b></td>
+  <td>蝸牛内の<span class="term">有毛細胞</span><br>（コルチ器官）</td>
+  <td>空気振動→リンパ液振動→基底膜のたわみ</td>
+  <td>不動毛先端の<b>機械電気変換チャネル（4膜貫通タンパクの複合体、TMC1/2等、Ca²⁺よく通す）</b>／チップリンクが引く</td>
+  <td>不動毛が動毛側に傾く→<b>脱分極</b>／反対側→過分極</td>
+</tr>
+<tr>
+  <td><b>平衡覚</b></td>
+  <td>三半規管・前庭器官の<span class="term">有毛細胞</span></td>
+  <td>回転（三半規管）／加速度・重力（耳石＝炭酸カルシウム）</td>
+  <td>聴覚と同じ機械チャネル</td>
+  <td><b>脱分極</b>/過分極</td>
+</tr>
+<tr>
+  <td><b>嗅覚</b></td>
+  <td>嗅上皮の<b>嗅細胞</b><br>（神経細胞そのもの、活動電位を出せる）</td>
+  <td>揮発性化学物質</td>
+  <td><b>におい受容体（7回膜貫通<span class="term">GPCR</span>・約390種）</b>→<b>Gsタイプ</b>→アデニル酸シクラーゼ→<b>cAMP増</b>→<span class="term">CNGチャネル開</span></td>
+  <td>陽イオン流入→<b>脱分極</b></td>
+</tr>
+<tr>
+  <td><b>味覚（甘・うま・苦）</b></td>
+  <td>味蕾内の<b>味細胞</b>（二次受容器、自ら活動電位は出さず味神経に伝える）</td>
+  <td>水溶性化学物質</td>
+  <td><b><span class="term">GPCRヘテロ2量体</span></b>（T1R2+T1R3=甘、T1R1+T1R3=うま、T2R=苦）→Gq→IP3→細胞内Ca²⁺上昇</td>
+  <td>Ca²⁺上昇→ATP放出→味神経が活動電位</td>
+</tr>
+<tr>
+  <td><b>味覚（塩）</b></td>
+  <td>味細胞</td>
+  <td>Na⁺</td>
+  <td><b><span class="term">ENaC</span>（上皮型Na⁺チャネル）</b></td>
+  <td>Na⁺流入→<b>脱分極</b>→電位依存Na⁺チャネル→活動電位</td>
+</tr>
+<tr>
+  <td><b>味覚（酸）</b></td>
+  <td>味細胞</td>
+  <td>H⁺</td>
+  <td><b>OTOP1</b>（H⁺チャネル）／K⁺チャネル阻害</td>
+  <td>H⁺流入・K⁺遮断→<b>脱分極</b></td>
+</tr>
+<tr>
+  <td><b>視覚</b></td>
+  <td>網膜の<b>視細胞</b><br>（<span class="term">桿体（rod）</span>＝暗所・高感度・色なし／<span class="term">錐体（cone）</span>＝明所・色識別・青緑赤）</td>
+  <td>光（可視光 380〜780 nm）</td>
+  <td><b><span class="term">ロドプシン</span>（7回膜貫通<span class="term">GPCR</span>）＋<span class="term">レチナール</span></b>→光でレチナールが11-cis→all-trans異性化→<b><span class="term">トランスデューシン</span>（Giタイプ）</b>→PDE活性化→<b>cGMP減少</b>→<span class="term">CNGチャネル閉</span></td>
+  <td>Na⁺流入停止→<b style="color:#c62828">過分極（抑制）</b><br>※暗所で常に脱分極（ブレーキ）</td>
+</tr>
+</table>
+
+<div class="caution">
+<b>この表の要点3つ：</b>
+<ol>
+<li><b>機械受容だけ「チャネル直結」</b>。刺激そのものがチャネルを開ける。</li>
+<li><b>嗅覚と視覚は同じアーキテクチャ（GPCR→環状ヌクレオチド→CNGチャネル）</b>だが向きが逆：嗅は<b>cAMP増→CNG開→脱分極</b>、視は<b>cGMP減→CNG閉→過分極</b>。</li>
+<li><b>味覚は分子でバラバラ</b>：甘/うま/苦=GPCR、塩=ENaC、酸=H⁺チャネル/K⁺遮断。</li>
+</ol>
+</div>
+
+<hr>
+
+<!-- ============ 1. 感覚受容の総論 ============ -->
+<section>
+<h2>1. 感覚受容の総論 <span class="tag">★★★</span></h2>
+
+<div class="key-point">
+<b>基本原理：</b> 刺激 →（受容器で変換）→ <b>受容器電位</b>（アナログな膜電位変化） → <b>感覚神経の活動電位</b>（デジタルなパルス列）→ 中枢へ。<b>刺激強度は活動電位の発火頻度でコードされる</b>。
+</div>
+
+<figure class="wide">
+  <img src="10_感覚受容のしくみ/slides/p-05.png" alt="受容器電位と活動電位への変換">
+  <figcaption>第10回スライド p.5：受容器電位（アナログ）→ 感覚神経の活動電位（頻度でコード）。</figcaption>
+</figure>
+
+<h3>強度のコード化：発火頻度</h3>
+<p>受容器電位が大きい（脱分極が強い）ほど、感覚神経の<b>活動電位の発火頻度が上がる</b>。弱い刺激＝低頻度、強い刺激＝高頻度。振幅ではなく<b>頻度でアナログ量を表現</b>する。</p>
+
+<div class="example">
+<b>情報工学のアナロジー：</b> これはアナログ量を<b>周波数変調（FM）でデジタル伝送</b>する仕組みそのもの。センサー出力（電位）を A/D 変換して、パルスの間隔で強度を運ぶ。神経は「振幅ではなく頻度」でノイズに強く長距離伝送する電気的合理性がある。
+</div>
+
+<h3>ダイナミックレンジ</h3>
+<div class="key-point">
+<b>ダイナミックレンジ：</b> 刺激強度が忠実に反映される範囲（最大値／最小値）。<br>
+・触覚・嗅覚・味覚：<b>10²〜10³</b>倍<br>
+・聴覚・視覚：<b>10⁸〜10¹²</b>倍（桁違いに広い）
+</div>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-07.png" alt="ダイナミックレンジ">
+  <figcaption>第10回スライド p.7：発火頻度には電位依存Na⁺チャネルの不応期という上限がある。</figcaption>
+</figure>
+
+<p>単一の受容器では頻度の上限（不応期由来）があるので、ダイナミックレンジは狭い。広げるための戦略が2つ：</p>
+<ul>
+<li><b>複数の異なる感度の受容器を並列に持つ</b>（例：視覚のrod=高感度／cone=低感度、皮膚の複数の機械受容器）</li>
+<li><b>順応（アダプテーション）で感度を可変にする</b>（例：明暗順応でトランスデューシンの数を変える、嗅覚のCa²⁺脱感作）</li>
+</ul>
+
+<div class="example">
+<b>情報工学のアナロジー：</b> カメラの<b>オートゲインコントロール（AGC）</b>とダイナミックレンジ拡張。ISO感度を上下させて明るさに追従するのが順応。複数の受容器の並列は<b>マルチセンサーフュージョン</b>。
+</div>
+
+<h3>順応（アクセサリー構造の例）</h3>
+<p>受容器の周りに<b>アクセサリー構造</b>があると、順応が可能になる。パチニ小体はコラーゲンの多重の鞘で圧刺激を「緩衝」し、<b>変化の大きい時だけ受容器電位を出す</b>（速い順応＝振動を検出）。鞘を取ると圧が続く限り電位を出し続ける（遅い順応）。</p>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-19.png" alt="パチニ小体アクセサリー構造">
+  <figcaption>第10回スライド p.19：アクセサリー構造ありは変化検出（微分）、なしは持続検出（積分）。</figcaption>
+</figure>
+
+<div class="example">
+<b>情報工学のアナロジー：</b> パチニ小体の鞘は<b>ハイパスフィルタ（微分回路）</b>。圧のDC成分を除き、変化（AC成分）だけ通す。触覚の「速い順応」は物理的に高周波成分を選ぶセンサ設計。
+</div>
+
+<div class="caution">
+<b>誤解しやすい点：</b><br>
+・「順応 = 慣れ」だけではない。<b>感度を能動的に変えて広いダイナミックレンジを稼ぐ</b>ための機構でもある。<br>
+・受容器電位は<b>アナログ</b>、活動電位は<b>デジタル（オン/オフ）</b>。強度は「活動電位の振幅」ではなく<b>頻度</b>で表す。
+</div>
+
+<p class="bridge">→ ここまでが共通骨。次からモダリティごとに「刺激→変換分子→電気信号」の対応を埋めていく。</p>
+</section>
+
+<!-- ============ 2. 機械受容 ============ -->
+<section>
+<h2>2. 機械受容 <span class="tag">★★★</span></h2>
+
+<div class="key-point">
+<b>変換分子＝<span class="term">Piezo1・Piezo2</span></b>（機械受容チャネル、38回膜貫通・3量体）。圧力・変形でチャネルが開き、Na⁺・Ca²⁺が流入して脱分極する。<br>
+発見者はArdem PatapoutianとDavid Julius（<b>2021年ノーベル生理学・医学賞</b>）。
+</div>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-15.png" alt="Piezoチャネル">
+  <figcaption>第10回スライド p.15：Piezo1/2は38回膜貫通・3量体、皮膚・内臓・筋肉・血管・神経に発現。</figcaption>
+</figure>
+
+<h3>皮膚の機械受容器：順応の速い/遅いを使い分け</h3>
+
+<figure class="wide">
+  <img src="10_感覚受容のしくみ/slides/p-17.png" alt="皮膚の機械受容器">
+  <figcaption>第10回スライド p.17：皮膚には順応と刺激種類が異なる複数の機械受容器。</figcaption>
+</figure>
+
+<table>
+<tr><th>受容器</th><th>刺激</th><th>順応</th><th>感覚</th></tr>
+<tr><td>メルケル小体（表面・浅）</td><td>皮膚の変形</td><td>遅い</td><td>触・圧</td></tr>
+<tr><td>マイスナー小体（表面）</td><td>振動</td><td>速い</td><td>触</td></tr>
+<tr><td>ルフィニ小体（深部）</td><td>皮膚変形</td><td>遅い</td><td>触</td></tr>
+<tr><td>パチニ小体（深部）</td><td>振動</td><td>非常に速い</td><td>高頻度振動</td></tr>
+<tr><td>毛包受容器</td><td>毛の動き</td><td>速い</td><td>接触</td></tr>
+<tr><td>自由神経終末</td><td>痛覚・温覚</td><td>なし</td><td>痛み、高温・低温</td></tr>
+</table>
+
+<div class="example">
+<b>受容野の使い分け：</b> 表面の受容器（メルケル・マイスナー）は<b>受容野が狭く高分解能</b>（ざらざらの識別）、深部（パチニ・ルフィニ）は<b>受容野が広く低分解能</b>（振動・変形）。これも工学的にはセンサアレイの空間分解能設計。
+</div>
+
+<h3>筋紡錘と伸張反射</h3>
+
+<figure class="wide">
+  <img src="10_感覚受容のしくみ/slides/p-21.png" alt="筋紡錘">
+  <figcaption>第10回スライド p.21：筋紡錘は骨格筋に埋め込まれた紡錘状の器官（直径 100 μm、長さ 10 mm）。感覚神経はPiezo2を内蔵。</figcaption>
+</figure>
+
+<ul>
+<li><b>グループIa感覚神経（太い・一次終末）</b>：時間変化（伸張速度）に応答</li>
+<li><b>グループII感覚神経（やや細い・二次終末）</b>：長さに比例した活動</li>
+<li>感覚神経の太さ：I > II > III > IV</li>
+</ul>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-23.png" alt="伸張反射回路">
+  <figcaption>第10回スライド p.23：伸張反射（膝蓋腱反射など）。筋が伸ばされると Ia がα運動ニューロンを直接興奮させ収縮。</figcaption>
+</figure>
+
+<div class="key-point">
+<b>伸張反射：</b> 筋が伸ばされる → 筋紡錘 → Ia感覚神経 → 脊髄で <b>α運動ニューロン</b> と直接シナプス → 筋が収縮して元の長さへ戻る。<b>相反神経支配</b>：同時に反対側の伸筋には抑制がかかる（拮抗筋は縮まない）。
+</div>
+
+<div class="example">
+<b>制御工学のアナロジー：</b> 伸張反射は<b>負のフィードバック制御</b>そのもの。長さの偏差を検出（筋紡錘）→ アクチュエータで補正（α運動ニューロン）→ 目標長を維持。相反神経支配は<b>デュアルアクチュエータの排他制御</b>。
+</div>
+
+<div class="caution">
+<b>頻出のひっかけ：</b><br>
+・「Piezoは電位依存チャネル」→<b>誤</b>。機械刺激で直接開く（機械感受性チャネル）。<br>
+・「筋紡錘は運動神経」→<b>誤</b>。筋紡錘は感覚器官。神経は感覚神経（Ia, II）。<br>
+・「一次終末（Ia）は長さに比例」→<b>誤</b>。長さに比例するのは<b>二次終末（II）</b>。一次終末は<b>時間変化</b>（速度成分）に応答。
+</div>
+
+<p class="bridge">→ この「機械チャネルで脱分極」を毛の傾きで行うのが有毛細胞。次は聴覚・平衡覚。</p>
+</section>
+
+<!-- ============ 3. 聴覚・平衡覚 ============ -->
+<section>
+<h2>3. 聴覚・平衡覚 <span class="tag">★★★</span></h2>
+
+<div class="key-point">
+<b>変換の主役＝<span class="term">有毛細胞</span></b>。表面に長さの異なる<b>不動毛（ステレオシリア）</b>が階段状に並ぶ。<b>動毛（キノシリア）</b>側に傾くと不動毛先端の<b>チップリンク</b>が引っ張られ、<b>機械電気変換チャネル</b>（4膜貫通タンパクの複合体、TMC1/2などを含む、Ca²⁺をよく通す）が開き<b>脱分極</b>。反対側に傾くと<b>過分極</b>。
+</div>
+
+<figure class="wide">
+  <img src="10_感覚受容のしくみ/slides/p-25.png" alt="有毛細胞の傾きと膜電位">
+  <figcaption>第10回スライド p.25：不動毛が動毛側（＋方向）に傾くと脱分極、反対側で過分極。傾きゼロでも中点は非対称。</figcaption>
+</figure>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-27.png" alt="機械電気変換チャネルの正体">
+  <figcaption>第10回スライド p.27：チップリンクが引くと4膜貫通タンパクの複合体（陽イオン非選択、Ca²⁺よく通す）が開く。</figcaption>
+</figure>
+
+<h3>ヒトの内耳の構造</h3>
+
+<figure class="wide">
+  <img src="10_感覚受容のしくみ/slides/p-29.png" alt="内耳の構造">
+  <figcaption>第10回スライド p.29：<b>三半規管＝平衡感覚</b>、<b>前庭器官＝加速度・重力</b>、<b>蝸牛管＝聴覚</b>。</figcaption>
+</figure>
+
+<h3>音の伝わり方（音→機械振動→液体振動）</h3>
+<ol>
+<li>音（空気振動）→ 鼓膜（50 mm²）</li>
+<li>耳小骨（ツチ骨→キヌタ骨→アブミ骨）→ 卵円窓（3 mm²）で<b>圧力増大</b>（面積比 ≒ 17倍）</li>
+<li>蝸牛内リンパ液の振動 → 基底膜のたわみ → コルチ器官の<b>有毛細胞</b>を機械的に刺激</li>
+</ol>
+
+<div class="example">
+<b>工学的解釈：</b> 耳小骨は<b>インピーダンス整合器</b>。空気（低インピーダンス）から液体（高インピーダンス）へ音エネルギーを効率よく伝えるための面積比変換＋レバー比変換。もしこの機構がなければ音の 99% が反射で失われる。
+</div>
+
+<h3>周波数の識別：進行波説（トノトピー）</h3>
+
+<figure class="wide">
+  <img src="10_感覚受容のしくみ/slides/p-32.png" alt="蝸牛の周波数マップ">
+  <figcaption>第10回スライド p.32：蝸牛の<b>入り口（卵円窓側）＝高音（〜20 kHz、モスキート音は 17 kHz）</b>、<b>奥（先端）＝低音（〜20 Hz）</b>。</figcaption>
+</figure>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-34.png" alt="基底膜の進行波">
+  <figcaption>第10回スライド p.34：基底膜の物理的特性（幅・剛性）が場所ごとに違うため、周波数ごとに<b>最大振幅を示す位置が異なる</b>。</figcaption>
+</figure>
+
+<div class="key-point">
+<b>トノトピー（周波数マップ）：</b> 基底膜は場所ごとに共振周波数が違うので、周波数を「位置」に変換する。神経は「どの位置の有毛細胞が発火したか」で周波数を識別。<b>入り口=高音、奥=低音</b>。
+</div>
+
+<div class="example">
+<b>情報工学のアナロジー：</b> 蝸牛は<b>ハードウェア実装のフーリエ変換器</b>。時間信号（音波）を空間的に周波数分解する。フィルターバンクそのもの。
+</div>
+
+<h3>モスキート音と加齢性難聴</h3>
+<p>加齢や大音量で<b>入り口側の有毛細胞</b>が先にダメージを受けるため、高音（モスキート音 17 kHz）から聞こえなくなる。有毛細胞は<b>再生しない</b>ので永久的損失。イヤホンの大音量は要注意。</p>
+
+<h3>人工内耳：音のデジタル化</h3>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-37.png" alt="人工内耳">
+  <figcaption>第10回スライド p.37：マイクで音を拾い、蝸牛内の聴神経を電極で直接刺激。</figcaption>
+</figure>
+
+<div class="example">
+<b>情報工学のアナロジー：</b> 人工内耳は<b>デジタル信号処理器＋多電極アレイ</b>。マイクで音波を取り込み、フィルターバンクで周波数帯に分解、各帯を蝸牛の対応位置の電極で神経直接刺激。有毛細胞をバイパスするサイボーグ化。
+</div>
+
+<h3>平衡覚：三半規管と耳石</h3>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-30.png" alt="平衡器官">
+  <figcaption>第10回スライド p.30：<b>三半規管</b>＝3軸の回転（各軸に1つ）、<b>前庭器官</b>＝加速度（耳石＝炭酸カルシウムのゼリー）。</figcaption>
+</figure>
+
+<ul>
+<li><b>三半規管</b>：頭を回すとリンパ液が慣性で遅れて動き、有毛細胞の毛を傾ける → 回転検出。3軸独立（水平＋垂直2枚）。</li>
+<li><b>前庭器官（耳石器）</b>：ゼリー状の膜の上に炭酸カルシウムの<b>耳石</b>。重力・加速度で耳石がずれて毛を傾ける → 直線加速度・重力方向を検出。</li>
+</ul>
+
+<div class="caution">
+<b>耳石が三半規管に入り込むとめまい</b>（良性発作性頭位めまい症）。<br>
+<b>正誤ひっかけ：</b> 「有毛細胞は活動電位を出す」→<b>誤</b>。有毛細胞は<b>二次受容器</b>で受容器電位（脱分極/過分極）まで。感覚神経が活動電位を発生。
+</div>
+
+<p class="bridge">→ 次は化学受容の代表、嗅覚。ここから機械チャネルではなくGPCR系になる。</p>
+</section>
+
+<!-- ============ 4. 嗅覚 ============ -->
+<section>
+<h2>4. 嗅覚 <span class="tag">★★★</span></h2>
+
+<div class="key-point">
+<b>変換経路：</b><br>
+におい分子 → <b>におい受容体（7回膜貫通<span class="term">GPCR</span>、ヒトは約<span class="term">390種</span>）</b> → <b>Gs</b>タイプGタンパク質 → アデニル酸シクラーゼ → <b>cAMP増加</b> → <b><span class="term">CNGチャネル</span>（cAMP結合で開く陽イオンチャネル、4量体）</b>開口 → 陽イオン流入 → <b>脱分極</b> → 活動電位。
+</div>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-14.png" alt="嗅細胞の構造">
+  <figcaption>第10回スライド：嗅細胞は嗅上皮に露出する<b>神経細胞そのもの</b>（活動電位を出せる）。味細胞（二次受容器）との違いに注意。</figcaption>
+</figure>
+
+<h3>組み合わせで匂いを表現</h3>
+<p>ヒトのにおい受容体は<b>約390種</b>だが、嗅ぎ分けられる匂いは数十万種類。1つのにおい分子は複数の受容体を活性化し、<b>受容体の活性化パターンの組み合わせ</b>で匂いをコードする。同じ受容体を発現する嗅細胞は嗅上皮に散在するが、その神経は嗅球で<b>同一の糸球体</b>に収束する。</p>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-42.png" alt="Gタンパク質共役型受容体">
+  <figcaption>第10回スライド p.42：GPCRは7本のαヘリックスが膜を貫通。リガンドが結合するとGタンパク質が活性化。</figcaption>
+</figure>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-43.png" alt="Gタンパク質シグナル経路3種">
+  <figcaption>第10回スライド p.43：Gs→cAMP増、Gi→cAMP減、Gq→IP3/DAG＋Ca²⁺放出。<b>におい受容体はGs</b>。</figcaption>
+</figure>
+
+<h3>CNGチャネル（Cyclic Nucleotide Gated Channel）</h3>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-45.png" alt="CNGチャネル">
+  <figcaption>第10回スライド p.45：CNGチャネルは4量体。cAMPまたはcGMPが結合すると開く陽イオンチャネル。</figcaption>
+</figure>
+
+<div class="key-point">
+<b>CNGチャネルの共通点：</b> 嗅覚と視覚の両方で使われる4量体のチャネル。<b>嗅覚では cAMP</b>、<b>視覚では cGMP</b> がリガンド。<b>結合すると開く</b>のはどちらも同じ。
+</div>
+
+<h3>脱感作（順応）：Ca²⁺による負のフィードバック</h3>
+
+<figure>
+  <img src="10_感覚受容のしくみ/slides/p-46.png" alt="嗅覚受容体の脱感作">
+  <figcaption>第10回スライド p.46：CNGから流入したCa²⁺が受容体・アデニル酸シクラーゼを抑制し、順応する。</figcaption>
+</figure>
+
+<p>CNGチャネルからCa²⁺も流入する。細胞内Ca²⁺増加が受容体・アデニル酸シクラーゼを抑制することで、匂いに慣れる（脱感作）。<b>Ca²⁺が負フィードバック信号</b>として働く。</p>
+
+<div class="example">
+<b>情報工学のアナロジー：</b> Ca²⁺による脱感作は<b>自動利得制御（AGC）</b>。同じ匂いが続くと感度を下げて、微弱な変化を検出できるようにする。「部屋に入った直後は匂うのに、慣れると気付かない」がこれ。
+</div>
+
+<div class="caution">
+<b>頻出のひっかけ：</b><br>
+・「におい受容体は Giタイプ」→<b>誤</b>。<b>Gs</b>（cAMP増）。GiはPDE経由でcAMP減の視覚。<br>
+・「CNGチャネルは電位依存性」→<b>誤</b>。<b>cAMP/cGMP のリガンド依存性</b>（環状ヌクレオチドで開く）。
+</div>
+
+<p class="bridge">→ 次は味覚。嗅覚と対比すると分子論のバラつきがよく分かる。</p>
+</section>
+
+<!-- ============ 5. 味覚 ============ -->
+<section>
+<h2>5. 味覚 <span class="tag">★★</span></h2>
+
+<div class="key-point">
+<b>味細胞は二次受容器：</b> 味物質が結合すると<b>受容器電位</b>は出すが、自分では活動電位を出さない。<b>ATPを放出して味神経（一次感覚神経）とシナプスで結合</b>し、そこで活動電位が発生する。味蕾には5味を担う 50〜100個の味細胞が含まれる（寿命 5〜20日）。
+</div>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-16.png" alt="味覚受容器官">
+  <figcaption>第11回スライド p.16：味蕾内に味細胞が集まる。酸味・塩味・苦味・旨味・甘味の5基本味に対応。</figcaption>
+</figure>
+
+<h3>5味の変換分子（味覚で最頻出）</h3>
+
+<table>
+<tr><th>味</th><th>受容分子</th><th>経路</th></tr>
+<tr>
+  <td><b>甘味</b></td>
+  <td><b><span class="term">T1R2＋T1R3（GPCRヘテロ2量体）</span></b></td>
+  <td>Gq → PLCβ2 → IP3 → 小胞体Ca²⁺放出 → ATP放出</td>
+</tr>
+<tr>
+  <td><b>うま味</b></td>
+  <td><b>T1R1＋T1R3（GPCRヘテロ2量体）</b></td>
+  <td>甘味と同じ経路</td>
+</tr>
+<tr>
+  <td><b>苦味</b></td>
+  <td><b>T2R（GPCR、約25種）</b></td>
+  <td>甘味と同じ経路（毒物検知として多様な受容体）</td>
+</tr>
+<tr>
+  <td><b>塩味</b></td>
+  <td><b><span class="term">ENaC（上皮型Na⁺チャネル）</span></b></td>
+  <td>Na⁺流入 → 直接脱分極 → 電位依存Na⁺チャネル → 活動電位</td>
+</tr>
+<tr>
+  <td><b>酸味</b></td>
+  <td><b>OTOP1（H⁺チャネル）＋ K⁺チャネル阻害</b></td>
+  <td>H⁺流入 → 脱分極、K⁺遮断で脱分極が持続</td>
+</tr>
+</table>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-20.png" alt="甘味・うま味・苦味の経路">
+  <figcaption>第11回スライド p.20：甘/うま/苦はGPCR→Gq→IP3→Ca²⁺→ATP放出→味神経活動電位。</figcaption>
+</figure>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-21.png" alt="塩味の経路">
+  <figcaption>第11回スライド p.21：塩味は ENaC を通じてNa⁺が直接流入→脱分極→CALHM1/3経由でATP放出。</figcaption>
+</figure>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-23.png" alt="酸味の経路">
+  <figcaption>第11回スライド p.23：酸味は OTOP1 を通じてH⁺が流入、K⁺チャネル阻害で脱分極。</figcaption>
+</figure>
+
+<h3>味覚の神経経路</h3>
+<p>舌の場所によって担当する神経が異なる：</p>
+<ul>
+<li>舌前 2/3 → <b>顔面神経（VII）</b></li>
+<li>舌後 1/3 → <b>舌咽神経（IX）</b></li>
+<li>喉頭・咽頭 → <b>迷走神経（X）</b></li>
+</ul>
+<p>いずれも延髄の<b>孤束核</b>で中継 → 視床 → <b>大脳味覚野</b>（島皮質付近）へ。</p>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-26.png" alt="味覚の神経経路">
+  <figcaption>第11回スライド p.26：味覚は顔面/舌咽/迷走神経 → 延髄 → 視床 → 大脳味覚野。</figcaption>
+</figure>
+
+<div class="caution">
+<b>頻出のひっかけ：</b><br>
+・「味細胞は活動電位を出す」→<b>誤</b>。二次受容器。<b>ATPを放出</b>して味神経が活動電位。<br>
+・「甘味はチャネル型」→<b>誤</b>。<b>GPCR（T1R2+T1R3ヘテロ2量体）</b>。塩と酸だけがチャネル型。<br>
+・「苦味受容体は1種類」→<b>誤</b>。T2Rは<b>約25種</b>（毒物を広く検知するため）。
+</div>
+
+<div class="example">
+<b>甘味・うま味の情報工学的解釈：</b> ヘテロ2量体は<b>ANDゲート的な組み合わせ論理</b>。T1R3は共通サブユニット（コモンモード）、パートナー（T1R2 or T1R1）で「甘」か「うま」かを識別。少ない部品で味を分別する回路設計。
+</div>
+
+<p class="bridge">→ ここまでは化学受容。次は光受容の視覚。同じGPCR系でも「向き」が逆になる点が最大の見どころ。</p>
+</section>
+
+<!-- ============ 6. 視覚 ============ -->
+<section>
+<h2>6. 視覚 <span class="tag">★★★</span></h2>
+
+<div class="key-point">
+<b>変換経路：</b><br>
+光（可視光 <span class="term">380〜780 nm</span>）→ <b><span class="term">ロドプシン</span>（7回膜貫通<span class="term">GPCR</span>）＋補欠分子族<span class="term">レチナール</span></b> → レチナールが<b>11-cis → all-trans に光異性化</b> → <b><span class="term">トランスデューシン</span>（Giタイプ）</b>活性化 → <b>PDE（ホスホジエステラーゼ）</b>活性化 → <b>cGMP減少</b> → <b><span class="term">CNGチャネル閉</span></b> → Na⁺流入停止 → <b style="color:#c62828">過分極（膜電位低下）</b>。
+</div>
+
+<h3>光の物理</h3>
+<ul>
+<li>可視光は<b>380〜780 nm</b>の電磁波</li>
+<li>短波長（青紫）＝高エネルギー、長波長（赤）＝低エネルギー</li>
+<li>生物は光を<b>エネルギー源</b>（光合成）としても<b>情報源</b>（視覚）としても使う</li>
+</ul>
+
+<h3>ヒトの眼の構造</h3>
+
+<figure class="wide">
+  <img src="11_感覚受容のしくみ2/slides/p-32.png" alt="ヒトの目の構造">
+  <figcaption>第11回スライド p.32：涙液（角膜保護）／虹彩（絞り）／水晶体（レンズ、毛様体筋で厚さ調節）／網膜（画像センサー＝CCD/CMOS相当）／視神経（脳への伝送路）。</figcaption>
+</figure>
+
+<div class="example">
+<b>カメラとの対応：</b> 角膜＝保護レンズ、虹彩＝絞り、水晶体＝レンズ、毛様体筋＝AF機構（レンズ厚を変えて焦点合わせ）、網膜＝<b>CCD/CMOS</b>、視神経＝画像伝送ケーブル、脳＝画像処理エンジン。<br>
+カメラと違うのは：<b>網膜が凹面（球面）</b>で歪曲補正不要、<b>視細胞が裏向き</b>（光は二次・三次ニューロン層を透過してから視細胞に到達）。
+</div>
+
+<h3>網膜3層構造</h3>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-31.png" alt="網膜の3層構造">
+  <figcaption>第11回スライド p.31：光は内側から入り、二次・三次ニューロン層を透過して<b>一次ニューロン＝視細胞</b>に到達。情報は逆向きに一次→二次→三次と伝わる。</figcaption>
+</figure>
+
+<ul>
+<li><b>一次ニューロン＝視細胞（rod, cone）</b>：光を電気に変換。<b>活動電位は出さない</b>（受容器電位のみ、シナプス伝達）。</li>
+<li><b>二次ニューロン＝双極細胞など</b>：中継。活動電位を出さない。</li>
+<li><b>三次ニューロン＝神経節細胞</b>：ここで初めて<b>活動電位</b>が発生し、視神経として脳へ。</li>
+</ul>
+
+<h3>桿体 vs 錐体</h3>
+
+<figure class="wide">
+  <img src="11_感覚受容のしくみ2/slides/p-36.png" alt="桿体と錐体">
+  <figcaption>第11回スライド p.36：桿体（rod）と錐体（cone）の使い分け。</figcaption>
+</figure>
+
+<table>
+<tr><th></th><th>桿体（rod）</th><th>錐体（cone）</th></tr>
+<tr><td>感度</td><td><b>高感度（錐体の10〜1000倍）</b></td><td>低感度</td></tr>
+<tr><td>担当</td><td><b>暗所、色なし</b></td><td><b>明所、色識別（青・緑・赤の3種）</b></td></tr>
+<tr><td>分解能</td><td>低い</td><td><b>時間・空間分解能が高い</b></td></tr>
+<tr><td>数</td><td>約1億個/眼球</td><td>約600万個（全体の6%）</td></tr>
+<tr><td>分布</td><td><b>周辺部</b>に多い</td><td><b>中心窩</b>に集中</td></tr>
+</table>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-38.png" alt="視細胞の構造">
+  <figcaption>第11回スライド p.38：桿体はディスク（扁平小胞）、錐体は細胞膜のひだ。ロドプシンはこの膜に埋め込まれる。</figcaption>
+</figure>
+
+<h3>ロドプシン＋レチナールの光異性化</h3>
+
+<figure class="wide">
+  <img src="11_感覚受容のしくみ2/slides/p-40.png" alt="レチナールの光異性化">
+  <figcaption>第11回スライド p.40：11-cisレチナール（GPCR不活性）→ 光吸収 → all-transレチナール（GPCR活性化）。吸収極大は約 498 nm。</figcaption>
+</figure>
+
+<p>錐体には青・緑・赤の3種類のオプシン（吸収スペクトルの異なるGPCR）があり、それぞれ違う波長に反応する。3種の応答比で色を識別（三原色説）。</p>
+
+<h3>視細胞内シグナル伝達：cGMP経路</h3>
+
+<figure class="wide">
+  <img src="11_感覚受容のしくみ2/slides/p-43.png" alt="視細胞内の信号伝達">
+  <figcaption>第11回スライド p.43：ロドプシン(GPCR) → Gi(トランスデューシン) → PDE → cGMP減少 → CNGチャネル閉 → Na⁺流入停止 → 過分極。</figcaption>
+</figure>
+
+<div class="key-point">
+<b>暗所と光刺激の対比：</b><br>
+<b>暗所</b>：cGMP濃度が高い → CNGチャネル<b>開</b> → Na⁺流入 → 視細胞は常に<b>脱分極</b>状態 → シナプスから<b>グルタミン酸を常時放出</b>（＝ブレーキを踏み続けている）。<br>
+<b>光あり</b>：ロドプシン活性化 → cGMP分解 → CNGチャネル<b>閉</b> → Na⁺流入停止 → <b>過分極</b> → グルタミン酸放出<b>停止</b>（＝ブレーキを放す）。
+</div>
+
+<figure class="wide">
+  <img src="11_感覚受容のしくみ2/slides/p-47.png" alt="暗所と光刺激時の視細胞">
+  <figcaption>第11回スライド p.47：光で視細胞が過分極 → グルタミン酸放出停止 → 双極細胞への抑制解除 → 三次ニューロンで活動電位。</figcaption>
+</figure>
+
+<div class="caution" style="border-left-width:6px;background:#ffcdd2">
+<b style="font-size:1.05em">最頻出のひっかけ：視細胞は光で「興奮」ではなく「過分極（抑制）」する</b><br>
+他の受容器は「刺激で脱分極」だが、<b>視細胞だけは逆</b>。この理由が思考問題で問われる可能性が高い。
+</div>
+
+<h3>ON/OFF双極細胞</h3>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-48.png" alt="ON/OFF双極細胞">
+  <figcaption>第11回スライド p.48：ON双極細胞は「明るい」を伝え、OFF双極細胞は「暗い」を伝える。脳の別の場所で処理。</figcaption>
+</figure>
+
+<ul>
+<li><b>ON中心型双極細胞</b>：グルタミン酸受容体が<b>GPCR型（mGluR6）</b>。グルタミン酸が来ると下流のTRPM1チャネルが閉じて過分極。光で視細胞のグルタミン酸放出が止まると<b>過分極が解除→脱分極</b>。<b>光あり=活動</b>。</li>
+<li><b>OFF中心型双極細胞</b>：グルタミン酸受容体が<b>イオンチャネル型</b>。グルタミン酸で開いて脱分極。光でグルタミン酸放出停止→脱分極解除→抑制。<b>暗あり=活動</b>。</li>
+</ul>
+
+<div class="example">
+<b>なぜ光で過分極なのか — システム観点2つ：</b>
+<ol>
+<li><b>ノイズ抑制：</b> 視細胞は光子1個でも感知できる超高感度。もし「光で脱分極」だと、暗闇での分子の熱ゆらぎでも誤発火し、暗闇でチラチラ光が見える。<b>暗所で常に暗電流（Na⁺流入）を流しておき、その「減少」を検出する</b>ことでコントラストと安定性を両立。</li>
+<li><b>ON/OFF両方向：</b> 1つの視細胞から、ON細胞は「明るくなった」を、OFF細胞は「暗くなった」を、両方脳に送れる。明・暗の両方を同時にコード化。</li>
+</ol>
+</div>
+
+<h3>明暗順応</h3>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-51.png" alt="明暗順応">
+  <figcaption>第11回スライド p.51：ヒトは 10⁻³〜10⁵ ルクス（<b>1億倍</b>）の明るさの幅に対応。</figcaption>
+</figure>
+
+<p><b>戦略1：rodとconeの使い分け</b>（暗所は高感度のrod、明所は分解能高いcone）。</p>
+<p><b>戦略2：<span class="term">トランスデューシン</span>の数を明暗で増減</b>。暗所ではトランスデューシンを外節（受光部）に集めて感度を上げ、明所では内節に退避させて感度を下げる。</p>
+
+<figure>
+  <img src="11_感覚受容のしくみ2/slides/p-50.png" alt="トランスデューシンの移動">
+  <figcaption>第11回スライド p.50：明暗に応じてトランスデューシンが外節⇔内節を移動して感度を制御。</figcaption>
+</figure>
+
+<div class="example">
+<b>情報工学のアナロジー：</b> 明暗順応は<b>カメラのISO感度自動調整（AGC）</b>。暗ければ増幅段を増やし（トランスデューシン増）、明るければ減らす。それでも足りないダイナミックレンジは<b>rod/cone のマルチセンサ</b>で補う。<b>ダイナミックレンジ 10⁸〜10¹²</b>（総論の数値と対応）。
+</div>
+
+<div class="caution">
+<b>頻出のひっかけまとめ：</b><br>
+・「視細胞は光で脱分極」→<b>誤</b>。<b>過分極</b>。<br>
+・「桿体は色を識別できる」→<b>誤</b>。<b>色は錐体のみ</b>（青・緑・赤の3種）。桿体は暗所・色なし。<br>
+・「嗅覚も視覚もcAMPで開く」→<b>誤</b>。嗅覚は<b>cAMP増→CNG開</b>、視覚は<b>cGMP減→CNG閉</b>（逆向き）。<br>
+・「ロドプシンはイオンチャネル」→<b>誤</b>。<b>GPCR</b>。ただしトランスデューシンはGiタイプ（味覚のGqやGsと違う）。<br>
+・「レチナールはタンパク質」→<b>誤</b>。ビタミンA由来の<b>低分子（補欠分子族）</b>。オプシン（タンパク質）＋レチナール（低分子）＝ロドプシン。<br>
+・「網膜の3層のうち視細胞は光の入り口側」→<b>誤</b>。<b>最外部（一番奥）</b>。光は二次・三次を透過して視細胞に届く。
+</div>
+
+<p class="bridge">→ これで感覚モダリティ一巡。次のホメオスタシス回では、こうして拾った内部の情報を自律神経・内分泌がフィードバック制御に使う。</p>
+</section>
+
+<hr>
+
+<!-- ============ Take Home ============ -->
+<section>
+<h2 style="color:#c62828;border-left-color:#c62828">Take home message（最終確認）</h2>
+
+<div class="key-point">
+<b>3つの変換アーキテクチャ：</b>
+<ol>
+<li><b>機械チャネル直結型</b>：Piezo1/2（触覚・筋紡錘）、有毛細胞の機械電気変換チャネル（聴覚・平衡）→ 脱分極</li>
+<li><b>GPCR→環状ヌクレオチド→CNGチャネル型</b>：<b>嗅覚（Gs→cAMP増→CNG開→脱分極）</b>と<b>視覚（Gi→cGMP減→CNG閉→過分極）</b>。同じ回路で向きが逆。</li>
+<li><b>GPCR＋直接チャネル型</b>：味覚（甘/うま/苦=GPCR→Gq→IP3→Ca²⁺；塩=ENaC；酸=OTOP1）</li>
+</ol>
+</div>
+
+<div class="example">
+<b>共通の情報処理フロー：</b><br>
+刺激 →（受容器で変換）→ <b>受容器電位（アナログ）</b> → <b>活動電位の頻度（デジタル）</b> → 中枢で統合。<br>
+強度は<b>頻度</b>でコード。範囲は<b>複数感度受容器＋順応</b>で稼ぐ。設計思想は工学のセンサ＋A/D＋AGCそのもの。
+</div>
+
+<div class="caution">
+<b>穴埋め対策・最重要用語（正確に書けるか？）：</b><br>
+<span class="term">受容器電位</span>／<span class="term">Piezo1・Piezo2</span>／<span class="term">筋紡錘</span>／<span class="term">グループIa感覚神経</span>／<span class="term">有毛細胞</span>／<span class="term">不動毛（ステレオシリア）</span>／<span class="term">動毛（キノシリア）</span>／<span class="term">チップリンク</span>／<span class="term">蝸牛</span>／<span class="term">三半規管</span>／<span class="term">耳石</span>／<span class="term">コルチ器官</span>／<span class="term">CNGチャネル</span>／<span class="term">Gs / Gi / Gq</span>／<span class="term">トランスデューシン</span>／<span class="term">ロドプシン</span>／<span class="term">レチナール</span>／<span class="term">PDE（ホスホジエステラーゼ）</span>／<span class="term">桿体（rod）/ 錐体（cone）</span>／<span class="term">ENaC</span>／<span class="term">T1R2+T1R3</span>／<span class="term">OTOP1</span>／<span class="term">孤束核</span>／<span class="term">中心窩</span>／<span class="term">神経節細胞</span>／<span class="term">双極細胞</span>
+</div>
+
+<div class="season-nav" style="background:#fff3e0;border-color:#ffb74d">
+<b>→ 次のホメオスタシス回へ：</b>
+ここで拾った内部・外部の情報を、視床下部を中心に自律神経（交感/副交感）・内分泌（下垂体系）・免疫がフィードバック制御して恒常性を維持する。感覚受容の背骨（刺激→受容→電気信号→中枢）に、<b>「中枢→出力→効果器→再入力」の閉ループ</b>が加わる。
+</div>
+</section>
+
+<!-- ============ ライトボックスJS ============ -->
+<style>
+  figure img{cursor:zoom-in;transition:opacity .2s}
+  figure img:hover{opacity:.85}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:20px}
+  #lb.on{display:flex}
+  #lb img{max-width:96%;max-height:96%;border:2px solid #fff;background:#fff}
+</style>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+<script>
+  document.querySelectorAll('figure img').forEach(im=>{
+    im.addEventListener('click',()=>{document.getElementById('lbimg').src=im.src;document.getElementById('lb').classList.add('on')});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+</script>
+
+<section>
+  <h2>追加：監査で判明した穴（穴埋め・正誤で出やすい）</h2>
+  <div class="key-point"><b>温度・痛覚＝TRPV1</b>：自由神経終末が温度・侵害刺激を受け、<b>TRPV1</b>（カプサイシン受容体）で脱分極。マスター表の「温度・痛覚」行にあたる（機械受容のPiezoと対で覚える）。</div>
+  <div class="key-point"><b>体性感覚の中枢経路</b>：皮膚→脊髄→<b>視床</b>→<b>一次体性感覚野（中心後回）</b>。味覚経路（→孤束核→視床→味覚野）と並列で、穴埋めに出やすい。</div>
+  <div class="key-point"><b>視覚 ON/OFF双極細胞</b>：光→視細胞は<b>過分極</b>してグルタミン酸放出が減る。これを2系統で受ける——<b>ON双極細胞</b>（代謝型mGluR6・符号を反転させ脱分極）と<b>OFF双極細胞</b>（イオン型・過分極）。明暗の境界（コントラスト）を強調する仕組み。</div>
+  <table>
+    <tr><th>視細胞</th><th>分布</th><th>役割</th></tr>
+    <tr><td>錐体 cone</td><td><b>中心窩に集中</b></td><td>明所・色識別（高解像度・ほぼ1対1配線）</td></tr>
+    <tr><td>桿体 rod</td><td>周辺に多い</td><td>暗所・高感度（多数が1つの神経節細胞に収束＝空間加算）</td></tr>
+    <tr><td>—</td><td><b>盲点＝視神経乳頭</b></td><td>視細胞がなく光を感じない</td></tr>
+  </table>
+  <div class="caution"><b>明暗順応は時間が非対称</b>：暗順応は数十分（<b>ロドプシンの再合成</b>が律速）、明順応は数分。「どちらが速い/遅い」で問われやすい。</div>
+  <div class="example"><b>味覚のGiアーム（補足）</b>：甘味・苦味のGPCRは Gq→IP3→Ca²⁺ だけでなく、<b>ガストデューシン（Gi型）→cAMP↓</b> のアームも使う。</div>
+</section>
+</body>
+</html>

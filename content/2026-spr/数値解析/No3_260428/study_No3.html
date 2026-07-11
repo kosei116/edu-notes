@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>数値解析 第3回 - 数値積分(その1,2)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 780px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+  border-left: 5px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.08em;
+  margin-top: 1.5em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; text-align: left; }
+th { background: #f0f0f0; }
+.blank-note {
+  background: #fff3e0;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.6em 0;
+  font-size: 0.92em;
+}
+.exam-hint {
+  background: #e3f2fd;
+  border-left: 4px solid #1976d2;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+figure { text-align: center; margin: 1em 0; }
+figcaption { font-size: 0.85em; color: #666; }
+.svg-box { display: block; margin: 0 auto; }
+.slide-cut{margin:1em 0;text-align:center}
+.slide-cut img{max-width:100%;border:1px solid #ccc;border-radius:4px}
+.slide-cut figcaption{font-size:.85em;color:#666;margin-top:.3em}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 第3回: 数値積分 (その1, 2)</h1>
+<p>担当: 若尾 真治先生 / 電気・情報生命工学科 2年 / 試験対策・理解優先モード</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;">学習ロードマップ</h2>
+  <p>この順で進める(前提依存 → 試験ウェイト → 難易度の順に配列)。第4回課題 (Gauss-Legendre n=2 での 3次関数の積分) が試験の"当たり"問題形式なので、要点7〜9を特に厚く扱う。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. 数値積分の枠組み [★★]</strong> — 離散的な柱の高さ \(y_i=f(x_i)\) から積分値を作る。<br>
+      <span class="why">全体の"何をやっているか"を最初に押さえる。以降すべての公式の器。</span>
+    </li>
+    <li>
+      <strong>2. 基底関数による近似(方法1の核) [★★★]</strong> — \(\hat f(x)=\sum N_i(x)y_i\) で補間し、それを積分する。<br>
+      <span class="why">前回(補間)の基底関数がそのまま積分公式に流れ込む。若尾先生の"基底関数で式を表現せよ"の要求が積分でも生きる。</span>
+    </li>
+    <li>
+      <strong>3. 台形則 (n=1, 1次補間) [★★★]</strong> — \(\int f\,dx \approx h\left(\tfrac{y_0}{2}+y_1+\cdots+y_{n-1}+\tfrac{y_n}{2}\right)\)。<br>
+      <span class="why">最も単純なニュートン・コーツ。ここで"基底関数から積分公式を導く"パイプラインを体で覚える。</span>
+    </li>
+    <li>
+      <strong>4. シンプソン則 (n=2, 2次補間) [★★★]</strong> — \(\tfrac{h}{3}(y_0+4y_1+y_2)\)。資料の穴埋め箇所(\(y_1\)の係数)。<br>
+      <span class="why">若尾先生が"練習: \(y_1\) の係数を導いてみよう"と穴埋めにしている = 試験に出しやすい導出。</span>
+    </li>
+    <li>
+      <strong>5. ニュートン・コーツの公式群 (n=3,4,5) [★★]</strong> — 3/8則、4次・5次公式。等間隔で柱を立てる方式の一般形。<br>
+      <span class="why">シンプソン則の延長で係数だけ変わる。式の暗記ではなく"高次にすれば精度が上がる"を掴む。</span>
+    </li>
+    <li>
+      <strong>6. 方法2への動機: 柱の位置を工夫する [★★]</strong> — 等間隔をやめると同じ本数でも精度が上がる。資料の穴埋め箇所。<br>
+      <span class="why">Gauss-Legendre への橋渡し。"なぜルジャンドル多項式が出てくるのか"の心を掴む。</span>
+    </li>
+    <li>
+      <strong>7. ルジャンドル多項式と直交性 [★★★]</strong> — \(P_n(x)=\tfrac{1}{2^n n!}\tfrac{d^n}{dx^n}(x^2-1)^n\)、\(\int_{-1}^{1}P_m P_n\,dx=0\ (m\neq n)\)。<br>
+      <span class="why">方法2の理論的な骨。直交性の使い方(=低次多項式との積の積分が0)は"証明せよ"型の出題候補。</span>
+    </li>
+    <li>
+      <strong>8. Gauss-Legendre 公式 [★★★]</strong> — \(P_n(x)=0\) の零点に n 本柱を立て、\(n-1\)次で近似。 n=3 なら \(\pm\sqrt{3/5},\ 0\) / 重み \(5/9,\ 8/9,\ 5/9\)。<br>
+      <span class="why">試験の主軸。課題も n=2 の場合を要求している。</span>
+    </li>
+    <li>
+      <strong>9. 変数変換 [a,b] → [-1,1] [★★★]</strong> — \(x=\tfrac{1-t}{2}a+\tfrac{1+t}{2}b\)、\(dx=\tfrac{b-a}{2}dt\)。<br>
+      <span class="why">Gauss-Legendre を使うための前処理。課題では [-1/2, 1/2] → [-1, 1] にする。この式を落とすと全滅。</span>
+    </li>
+    <li>
+      <strong>10. 精度: n本の柱で何次まで正確か [★★]</strong> — Gauss-Legendre では \(2n-1\) 次まで完全に正確に積分できる(直交性の帰結)。<br>
+      <span class="why">"なぜ Gauss-Legendre が優れているか"を1行で言えるようにする。論述型で聞かれ得る。</span>
+    </li>
+  </ol>
+
+  <h3>出題予測(問題タイプ × 該当要点)</h3>
+  <ul>
+    <li><strong>定義・記述:</strong> 要点1, 2, 7 (基底関数の意味、直交性の記述)</li>
+    <li><strong>導出:</strong> 要点3, 4 (基底関数から台形則/シンプソン則を導く。穴埋め係数 \(y_1\) 4/3 も要注意)</li>
+    <li><strong>計算:</strong> 要点5, 8, 9 (具体的な数値の代入。 h=0.5 の \(\int_{-1}^1 \tfrac{2}{1+x^2}dx\) 型、または課題型の3次関数)</li>
+    <li><strong>論証:</strong> 要点7, 10 (\(\int P_3(ax^2+bx+c)dx=0\) の証明、精度 \(2n-1\) の理由)</li>
+    <li><strong>穴埋め:</strong> 資料の空白箇所(シンプソンの \(y_1\) 係数、方法2の動機文、精度の"何次"の箱)がそのまま出題形式に転用される可能性大</li>
+  </ul>
+</section>
+
+<!-- ============ 深掘り 1 ============ -->
+<section>
+  <h2>1. 数値積分の枠組み</h2>
+
+  <div class="key-point">
+    <strong>核:</strong> \(f(x)\) の式が複雑で解析積分できなくても、離散点 \(x_i\) での値 \(y_i=f(x_i)\) は数値的にいくらでも計算できる。この \(\{y_i\}\) の重み付き和で \(\int_a^b f(x)\,dx\) を近似するのが数値積分。
+  </div>
+
+  <h3>具体例(電気系のアナロジー)</h3>
+  <div class="example">
+    <p>オシロスコープで電力 \(P(t)=v(t)i(t)\) の1周期分の面積(=エネルギー)を測るとき、\(v(t)\) や \(i(t)\) の解析式は不明だが、サンプリングされた離散値は取れる。この時 "サンプル点の値をどう足せば面積の近似になるか?" を体系化したものが数値積分。</p>
+    <p>資料の例: \(\displaystyle \int_{-1}^{1}\frac{2}{1+x^2+e^{1/(x+2)}}\,dx\) — 見た瞬間に「これは手計算では無理」と分かる被積分関数。</p>
+  </div>
+
+  <figure class="slide-cut"><img src="slides/p02.png" alt="複雑な f(x) の積分と、離散サンプル y_i の柱による近似"><figcaption>講義スライド p.2(第3回)</figcaption></figure>
+
+  <h3>典型問題と解法パターン</h3>
+  <p>「なぜ数値積分が必要か」を問う記述問題。解答は<strong>被積分関数が解析的原始関数を持たない場合でも、離散点での関数値なら計算可能である</strong>、と一文で書ければ十分。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 数値積分は「厳密解が得られない」代替手段ではなく、「厳密解が<em>存在しても書き下せない</em>ときの必需品」。 \(e^{-x^2}\) の積分など、初等関数で書けないものが実応用では大量にある。
+  </div>
+
+  <p class="bridge">→ 次の要点2では、離散点の値を"どう繋いで"積分するか、その骨組みとなる基底関数を導入する。</p>
+</section>
+
+<!-- ============ 深掘り 2 ============ -->
+<section>
+  <h2>2. 基底関数による近似(方法1の核)</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> 補間による近似関数
+    \[ \hat f(x) = \sum_{i=0}^{n} N_i(x)\,y_i = N_0(x)y_0 + N_1(x)y_1 + \cdots + N_n(x)y_n \]
+    ここで \(N_i(x)\) は基底関数で <strong>\(N_i(x_j)=\delta_{ij}\)</strong>(\(x_i\) 上で 1、他の分点で 0)。
+  </div>
+  <p>資料は「近似関数を積分することで数値積分公式が出る」という戦略で貫かれている:</p>
+  \[ \int_a^b f(x)\,dx \;\approx\; \int_a^b \hat f(x)\,dx \;=\; \sum_{i=0}^{n} y_i \underbrace{\int_a^b N_i(x)\,dx}_{\text{重み }w_i} \]
+
+  <figure class="slide-cut"><img src="slides/p03.png" alt="方法1: 基底関数 N_i(x) を用いた補間と積分"><figcaption>講義スライド p.3(第3回)</figcaption></figure>
+
+  <h3>具体例</h3>
+  <div class="example">
+    <p>基底関数のイメージ: <strong>各分点にひとつずつ"三角のとんがり帽子"を立てる</strong>ようなもの。分点 \(x_i\) の帽子は自分の頂点で高さ 1、他の分点の位置ではぴったり 0 になる。近似関数はその帽子を \(y_i\) 倍に伸ばして重ね合わせたもの。</p>
+    <p>この構造だと \(y_i\) をまとめて括り出せるので、重み \(w_i = \int N_i(x)\,dx\) が事前計算できる = 具体的な \(f\) が変わっても分点配置が同じなら重みは使いまわせる。</p>
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <p>「基底関数を用いて式で表現せよ」型: 前回(補間)で若尾先生が強く要求した書き方が、積分公式の導出でもそのまま採点対象になる。導出は必ず</p>
+  <ol>
+    <li>\(\hat f(x)=\sum N_i(x)y_i\) を書く</li>
+    <li>両辺を \(\int_a^b\) する</li>
+    <li>\(y_i\) を積分の外に括り出す</li>
+    <li>\(\int N_i(x)\,dx\) を実際に計算 → 重み \(w_i\) が出る</li>
+  </ol>
+  <p>の4ステップで書く。<em>「\(f(x)=\alpha x^2+\beta x+\gamma\) と置いて連立方程式で解く」やり方は前回×を付けられている</em>ので今回もやらない。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 基底関数は"分点の並べ方だけで決まる"。関数 \(f\) には依存しない。だから同じ分点なら公式(重み)は使い回せる。ここが公式化できる根拠。
+  </div>
+
+  <p class="bridge">→ 次の要点3では最も単純な \(n=1\) (1次補間) から台形則を導く。</p>
+</section>
+
+<!-- ============ 深掘り 3 ============ -->
+<section>
+  <h2>3. 台形則 (n=1, 1次補間)</h2>
+
+  <div class="key-point">
+    <strong>公式:</strong> 1区間ぶん:
+    \[ \int_{x_0}^{x_1}\hat f(x)\,dx = \frac{1}{2}(y_0+y_1)(x_1-x_0) \]
+    等間隔 \(h=(x_n-x_0)/n\) で分けた合成台形則:
+    \[ \int_{x_0}^{x_n}\hat f(x)\,dx = h\!\left(\frac{y_0}{2}+y_1+y_2+\cdots+y_{n-1}+\frac{y_n}{2}\right) \]
+  </div>
+
+  <h3>導出の骨</h3>
+  <p>1次のラグランジュ基底(前回既習)を使う:</p>
+  \[ N_0(x)=\frac{x-x_1}{x_0-x_1},\quad N_1(x)=\frac{x-x_0}{x_1-x_0} \]
+  <p>\(\hat f(x)=N_0(x)y_0+N_1(x)y_1\) を \(x_0\) から \(x_1\) まで積分すると、両基底関数の積分値は共に \((x_1-x_0)/2\) になり、公式が出る。</p>
+
+  <figure class="slide-cut"><img src="slides/p04.png" alt="台形公式: 1区間の台形と合成台形則の展開"><figcaption>講義スライド p.4(第3回)</figcaption></figure>
+
+  <h3>典型問題と解法パターン</h3>
+  <p><strong>導出型:</strong> 「基底関数を用いて台形則を導け」。上記の 4ステップで書く。<br>
+  <strong>計算型:</strong> 具体的な \(f\) と分点数 \(n\) が与えられて数値を代入。<br>
+  <strong>落とし穴:</strong> 端点 \(y_0, y_n\) の係数は \(1/2\)、中間の \(y_i\ (i=1,\dots,n-1)\) の係数は \(1\)。逆にしない。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 合成台形則の \(h\) は"1区間の幅"であって"全積分区間の幅"ではない。分点数 \(n\) と区間数を混同しない。分点は \(n+1\) 個(\(x_0,\dots,x_n\))で区間は \(n\) 個。
+  </div>
+
+  <p class="bridge">→ 次は同じ枠組みで補間を2次に上げると、シンプソン則になる。</p>
+</section>
+
+<!-- ============ 深掘り 4 ============ -->
+<section>
+  <h2>4. シンプソン則 (n=2, 2次補間)</h2>
+
+  <div class="key-point">
+    <strong>公式(1区間ぶん、幅 \(2h\)):</strong>
+    \[ \int_{x_0}^{x_2}\hat f(x)\,dx = h\!\left(\frac{1}{3}y_0 + \frac{4}{3}y_1 + \frac{1}{3}y_2\right) = \frac{h}{3}(y_0+4y_1+y_2) \]
+  </div>
+
+  <div class="blank-note">
+    <strong>資料の穴埋め箇所(要確認):</strong> スライドの練習「\(y_1\) にかかる係数を導いてみよう」は空欄。<strong>答えは \(4/3\)</strong>(全体を \(h\) で括った形。 \(h/3\) で括ると \(4\))。若尾先生が敢えて空白にしている = 試験で導出させる可能性が非常に高い。
+  </div>
+
+  <figure class="slide-cut"><img src="slides/p05.png" alt="n=2 のラグランジュ補間とシンプソン則の穴埋め (y_1 の係数)"><figcaption>講義スライド p.5(第3回)</figcaption></figure>
+
+  <h3>導出</h3>
+  <p>2次のラグランジュ基底を \(N_0, N_1, N_2\) とする。等間隔 \(h\)(つまり \(x_0=-h+x_1,\ x_2=h+x_1\))として \(t=x-x_1\) と置くと</p>
+  \[ N_1(x)=\frac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)}=\frac{(t+h)(t-h)}{(h)(-h)}=-\frac{t^2-h^2}{h^2} \]
+  <p>これを \(t=-h\) から \(t=h\) まで積分すると</p>
+  \[ \int_{-h}^{h}\left(-\frac{t^2-h^2}{h^2}\right)dt = \frac{1}{h^2}\left[-\frac{t^3}{3}+h^2 t\right]_{-h}^{h} = \frac{1}{h^2}\cdot\frac{4h^3}{3} = \frac{4h}{3} \]
+  <p>これが \(y_1\) の係数(\(=4h/3\))。同様に端点の基底を積分すると \(h/3\) ずつになり、合わせて公式が出る。</p>
+
+  <h3>具体例(資料の練習: \(\int_{-1}^{1}\tfrac{2}{1+x^2}dx = \pi\))</h3>
+  <div class="example">
+    <p>\(h=0.5\)、5点(\(n=4\)、シンプソン則を2区間繋いだ形 or ニュートン・コーツ4次)で計算。<br>
+    \(f(0)=2,\ f(\pm 0.5)=1.6,\ f(\pm 1)=1\)。<br>
+    4次のニュートン・コーツ(次の要点で扱う)を使うと \(\displaystyle \frac{2}{45}(7\cdot 1+32\cdot 1.6+12\cdot 2+32\cdot 1.6+7\cdot 1)\times 0.5\)。<br>
+    実際に計算すると \(= \frac{2}{45}(7+51.2+24+51.2+7)\times 0.5 = \frac{2}{45}\cdot 140.4 \cdot 0.5 = 3.12\)。理論値 \(\pi\approx 3.1416\) と比較すると 0.7% 程度の誤差。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> シンプソン則は<em>3点で 1 区間</em>を作る公式。 5点使うなら 2 区間繋げる(合成シンプソン則)。分点数は必ず<strong>奇数(区間数は偶数)</strong>でなければ適用不可 — 端点が余る。
+  </div>
+
+  <p class="bridge">→ 補間次数を 3, 4, 5 と上げるとニュートン・コーツの公式群になる。</p>
+</section>
+
+<!-- ============ 深掘り 5 ============ -->
+<section>
+  <h2>5. ニュートン・コーツの公式 (n≥3)</h2>
+
+  <div class="key-point">
+    <strong>本質:</strong> "等間隔"で分点を並べ、\(n\)次補間して積分するファミリー。 n=1 が台形則、 n=2 がシンプソン則、以降係数が変わっていく。
+  </div>
+
+  <h3>資料に載っている公式</h3>
+  <table>
+    <tr><th>次数</th><th>公式</th><th>名称</th></tr>
+    <tr><td>3</td><td>\(\dfrac{3}{8}(y_0+3y_1+3y_2+y_3)\,h\)</td><td>シンプソンの 3/8 則</td></tr>
+    <tr><td>4</td><td>\(\dfrac{2}{45}(7y_0+32y_1+12y_2+32y_3+7y_4)\,h\)</td><td>ブール則(Boole)</td></tr>
+    <tr><td>5</td><td>\(\dfrac{5}{288}(19y_0+75y_1+50y_2+50y_3+75y_4+19y_5)\,h\)</td><td>—</td></tr>
+  </table>
+
+  <figure class="slide-cut"><img src="slides/p06.png" alt="n≥3 のニュートン・コーツ公式群と h=0.5 の 2/(1+x^2) 積分例"><figcaption>講義スライド p.6(第3回)</figcaption></figure>
+
+  <h3>具体例(資料の練習)</h3>
+  <div class="example">
+    <p>\(\int_{-1}^{1}\dfrac{2}{1+x^2}dx\) を \(h=0.5\)、4次公式で計算。<br>
+    分点は \(x=-1,-0.5,0,0.5,1\)、対応する \(y=1,1.6,2,1.6,1\)。<br>
+    \[ \int \approx \frac{2}{45}(7\cdot 1 + 32\cdot 1.6 + 12\cdot 2 + 32\cdot 1.6 + 7\cdot 1)\times 0.5 = 3.12 \]
+    理論値 \(\pi\) との誤差は約 0.7%。</p>
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <p><strong>穴埋め型:</strong> 資料のスライドが「\(7\times\Box + 32\times\Box + 12\times\Box + \cdots\)」となっていて、そこに関数値を代入して数値を出す形式。試験でもこの空欄埋め型で出題される可能性が高い。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> ニュートン・コーツは<strong>高次にすればするほど良い、というわけではない</strong>。高次だと端の重み係数に負の値が出たり係数が大きくなって数値誤差を拡大する(ルンゲ現象の類似)。実務では低次×分割数を増やす方が安定する。この事実こそが次の"方法2"の動機。
+  </div>
+
+  <p class="bridge">→ 「柱の位置を工夫する」= 等間隔をやめれば、同じ本数でもっと精度が上がる、というのが方法2。</p>
+</section>
+
+<!-- ============ 深掘り 6 ============ -->
+<section>
+  <h2>6. 方法2への動機: 柱の位置を工夫する</h2>
+
+  <div class="key-point">
+    <strong>核:</strong> 等間隔で柱を立てる制約を外し、"最適な位置"に立てれば同じ本数でより高い次数の多項式まで正確に積分できる。柱の位置 \(x_i\) と重み \(w_i\) を両方最適化する。
+  </div>
+
+  <div class="blank-note">
+    <strong>資料の穴埋め箇所(要確認):</strong> スライドの「被積分関数 \(f(x)\) を正確に表現できなくても、\(\Box\)」の空欄。ここは講義中の口頭補完部分。想定される内容は<strong>「積分値だけは正確に求められるように、柱の位置を選ぶ」</strong>(=関数近似の精度と積分の精度は別物、と分離する発想)。試験直前に授業ノートで正確な言い回しを確認しておきたい。
+  </div>
+
+  <figure class="slide-cut"><img src="slides/p07.png" alt="等間隔で柱を立てた場合と位置を工夫した場合の比較、穴埋め箇所"><figcaption>講義スライド p.7(第3回)</figcaption></figure>
+
+  <h3>アナロジー(電気信号のサンプリング)</h3>
+  <div class="example">
+    <p>ナイキストのサンプリング定理を思い出す: 信号の帯域が分かっていれば、等間隔ではないサンプリング(適応サンプリング)で少ない点数から元信号を再構成できる。数値積分も同じで、被積分関数の"形"に合わせて柱の位置を選ぶと、少ない本数で高精度に積分できる。</p>
+    <p>柱の位置に自由度が \(n\) 個、重みに自由度が \(n\) 個 = 合計 \(2n\) 個のパラメータ。だから \(2n-1\) 次以下の多項式なら完全に一致させられる(要点10で見る精度の由来)。</p>
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <p>記述問題: 「Gauss-Legendre 公式は Newton-Cotes と何が違うか」→ <strong>柱の位置も最適化することで、同じ点数でも積分できる多項式の次数が 2 倍近く上がる</strong>、と答える。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> "柱の位置を工夫" = "\(f(x)\) の近似関数はむしろ荒くなることもある"、しかし積分値は正確、という分離を意識する。 グラフ上の"線"は Newton-Cotes の方が \(f\) にピッタリ乗っていることさえある。
+  </div>
+
+  <p class="bridge">→ 最適な位置とは何か? それを与えるのがルジャンドル多項式の零点。</p>
+</section>
+
+<!-- ============ 深掘り 7 ============ -->
+<section>
+  <h2>7. ルジャンドル多項式と直交性</h2>
+
+  <div class="key-point">
+    <strong>定義(ロドリゲスの公式):</strong>
+    \[ P_n(x) = \frac{1}{2^n\,n!}\cdot\frac{d^n}{dx^n}(x^2-1)^n,\quad n=0,1,2,\ldots \]
+    <strong>重要な性質(直交性):</strong>
+    \[ \int_{-1}^{1} P_m(x)P_n(x)\,dx = 0\quad (m\neq n),\qquad \int_{-1}^{1} [P_m(x)]^2\,dx = \frac{2}{2m+1} \]
+  </div>
+
+  <h3>具体形(資料に列挙)</h3>
+  <table>
+    <tr><th>n</th><th>\(P_n(x)\)</th></tr>
+    <tr><td>0</td><td>\(1\)</td></tr>
+    <tr><td>1</td><td>\(x\)</td></tr>
+    <tr><td>2</td><td>\((3x^2-1)/2\)</td></tr>
+    <tr><td>3</td><td>\((5x^3-3x)/2 = \tfrac{5}{2}\!\left(x+\sqrt{3/5}\right)x\!\left(x-\sqrt{3/5}\right)\)</td></tr>
+    <tr><td>4</td><td>\((35x^4-30x^2+3)/8\)</td></tr>
+    <tr><td>5</td><td>\((63x^5-70x^3+15x)/8\)</td></tr>
+    <tr><td>6</td><td>\((231x^6-315x^4+105x^2-5)/16\)</td></tr>
+  </table>
+
+  <figure class="slide-cut"><img src="slides/p09.png" alt="P_0〜P_6 の具体形とグラフ、直交性の性質"><figcaption>講義スライド p.9(第3回)</figcaption></figure>
+
+  <h3>直交性の使い方(資料の練習)</h3>
+  <p>\(\int_{-1}^{1} P_3(x)(ax^2+bx+c)\,dx = 0\) を証明する練習が資料にある。ポイントは<strong>「\(ax^2+bx+c\) を \(P_0, P_1, P_2\) の線形結合で書き直す」</strong>。</p>
+  \[ ax^2+bx+c = \underbrace{\frac{2a}{3}}_{\alpha_2}P_2(x) + \underbrace{b}_{\alpha_1}P_1(x) + \underbrace{\left(c+\frac{a}{3}\right)}_{\alpha_0}P_0(x) \]
+  <p>(\(P_2=(3x^2-1)/2\) から \(x^2 = \tfrac{2}{3}P_2+\tfrac{1}{3}\)、\(x=P_1\)、\(1=P_0\) を代入)</p>
+  <p>すると</p>
+  \[ \int_{-1}^{1}P_3(x)(\alpha_2 P_2+\alpha_1 P_1+\alpha_0 P_0)\,dx = \alpha_2\!\int P_3 P_2 + \alpha_1\!\int P_3 P_1 + \alpha_0\!\int P_3 P_0 = 0+0+0 = 0 \]
+  <p>すべて直交性から 0 になる。</p>
+
+  <figure class="slide-cut"><img src="slides/p10.png" alt="P_3(ax^2+bx+c) の積分を P_0, P_1, P_2 の線形結合で 0 に持ち込む練習"><figcaption>講義スライド p.10(第3回)</figcaption></figure>
+
+  <h3>直交性のアナロジー(信号処理)</h3>
+  <div class="example">
+    <p>フーリエ級数で \(\sin nx\) と \(\cos mx\) が \(n\neq m\) や \(\sin,\cos\) 間で直交するのと同じ発想。\(P_n(x)\) は "重み関数 1、区間 [-1,1]" における直交基底。任意の多項式は \(P_n\) の線形結合で書けるので、直交性を使うと"高次成分を抽出/消去"できる。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> "直交" は "垂直" の抽象化。関数同士が"垂直"とはピンとこないが、内積 \(\langle f,g\rangle=\int fg\,dx\) を導入すれば直交 = 内積 0 で普通のベクトルと同じ。
+  </div>
+
+  <p class="bridge">→ この直交性が、次の要点8で Gauss-Legendre 公式の"分点を \(P_n\) の零点にとる"根拠になる。</p>
+</section>
+
+<!-- ============ 深掘り 8 ============ -->
+<section>
+  <h2>8. Gauss-Legendre 公式</h2>
+
+  <div class="key-point">
+    <strong>手順:</strong>
+    <ol>
+      <li>積分区間を \([-1, 1]\) に変数変換する(要点9)。</li>
+      <li>\(n\)次ルジャンドル多項式 \(P_n(x)\) の零点 \(x_1,\dots,x_n\) を分点とする(n 本の柱)。</li>
+      <li>ラグランジュの補間係数 \(N_i(x) = \dfrac{P_n(x)}{(x-x_i)P_n'(x_i)}\) を基底として \(n-1\)次の近似関数を作り、積分する:</li>
+    </ol>
+    \[ \int_{-1}^{1} f(x)\,dx \approx \sum_{i=1}^{n} w_i\,f(x_i),\quad w_i = \int_{-1}^{1}\frac{P_n(x)}{(x-x_i)\,P_n'(x_i)}\,dx \]
+  </div>
+
+  <h3>資料の例: n=3 (柱を3本立てる)</h3>
+  <p>\(P_3(x)=(5x^3-3x)/2 = \tfrac{5}{2}(x+\sqrt{3/5})\,x\,(x-\sqrt{3/5})\) の零点:</p>
+  \[ x_1 = -\sqrt{3/5},\quad x_2 = 0,\quad x_3 = +\sqrt{3/5} \]
+  <p>\(P_3'(x_i)\) を各零点で計算(資料の展開通り):</p>
+  \[ P_3'(x_i) = \frac{5}{2}\!\left\{x_i(x_i-\sqrt{3/5}) + (x_i+\sqrt{3/5})(x_i-\sqrt{3/5}) + (x_i+\sqrt{3/5})x_i\right\} \]
+  <p>これを代入して重みを計算すると:</p>
+  \[ w_1 = \frac{5}{9},\ w_2 = \frac{8}{9},\ w_3 = \frac{5}{9} \]
+  <p>したがって n=3 の Gauss-Legendre 公式:</p>
+  \[ \boxed{\ \int_{-1}^{1} f(x)\,dx \approx \frac{5}{9}f(-\sqrt{3/5}) + \frac{8}{9}f(0) + \frac{5}{9}f(\sqrt{3/5}) \ } \]
+
+  <figure class="slide-cut"><img src="slides/p16.png" alt="n=3 の場合の重み計算プロセス、5/9, 8/9, 5/9 の導出"><figcaption>講義スライド p.16(第3回)</figcaption></figure>
+
+  <h3>n=2 (課題で使う): P₂(x)=(3x²-1)/2 の零点</h3>
+  <div class="example">
+    <p>\(P_2(x)=0 \Rightarrow x=\pm\sqrt{1/3}=\pm 1/\sqrt{3}\)。<br>
+    重みは \(w_1=w_2=1\)。したがって:</p>
+    \[ \int_{-1}^{1} f(t)\,dt \approx 1\cdot f\!\left(-\tfrac{1}{\sqrt 3}\right) + 1\cdot f\!\left(\tfrac{1}{\sqrt 3}\right) \]
+    <p>これが課題 (第4回) で使う公式そのもの。分点2つ、重みは共に 1、超シンプル。</p>
+  </div>
+
+  <h3>資料の表(要暗記のポイント)</h3>
+  <p>Gauss-Legendre 積分公式表(資料末尾)は分点数 1〜20 まで載っているが、試験で覚えるべきは<strong>n=2 と n=3</strong>:</p>
+  <table>
+    <tr><th>n</th><th>分点 \(x_i\)</th><th>重み \(w_i\)</th></tr>
+    <tr><td>2</td><td>\(\pm 1/\sqrt{3} \approx \pm 0.5774\)</td><td>\(1,\ 1\)</td></tr>
+    <tr><td>3</td><td>\(0,\ \pm\sqrt{3/5}\approx\pm 0.7746\)</td><td>\(8/9,\ 5/9,\ 5/9\)</td></tr>
+  </table>
+
+  <figure class="slide-cut"><img src="slides/p18.png" alt="Gauss-Legendre 積分公式の分点座標と重み係数の一覧表 (n=1〜5)"><figcaption>講義スライド p.18(第3回)</figcaption></figure>
+
+  <h3>典型問題と解法パターン(資料の練習)</h3>
+  <p>\(\int_{-1}^{1}\frac{2}{1+x^2}dx = \pi\) を n=3 で計算:</p>
+  <div class="example">
+    <p>\(y_1 = f(-\sqrt{3/5}) = \frac{2}{1+3/5}=\frac{2}{8/5}=\frac{10}{8}=1.25\)<br>
+    \(y_2 = f(0) = 2\)<br>
+    \(y_3 = f(\sqrt{3/5}) = 1.25\)</p>
+    \[ \int \approx \frac{5}{9}\cdot 1.25 + \frac{8}{9}\cdot 2 + \frac{5}{9}\cdot 1.25 = \frac{6.25+16+6.25}{9} = \frac{28.5}{9} \approx 3.1667 \]
+    <p>理論値 \(\pi\approx 3.1416\)、誤差 0.8%。ニュートン・コーツ 4 次(5 点)より少ない 3 点で同等以上の精度。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> Gauss-Legendre の分点は <strong>[-1, 1] 上での位置</strong>。積分区間が違う場合は必ず先に変数変換すること(次の要点9)。分点数 n の"n"はルジャンドル多項式の次数であり、柱の本数と一致する。
+  </div>
+
+  <p class="bridge">→ 実際の問題の積分区間は [-1, 1] とは限らないので、必ず変換が要る。それが要点9。</p>
+</section>
+
+<!-- ============ 深掘り 9 ============ -->
+<section>
+  <h2>9. 変数変換 [a,b] → [-1,1]</h2>
+
+  <div class="key-point">
+    <strong>変換式:</strong>
+    \[ x = \frac{1-t}{2}a + \frac{1+t}{2}b,\qquad dx = \frac{b-a}{2}\,dt \]
+    対応関係: \(x=a \Leftrightarrow t=-1\)、\(x=b \Leftrightarrow t=+1\)。したがって
+    \[ \int_a^b f(x)\,dx = \frac{b-a}{2}\int_{-1}^{1} f\!\left(\frac{1-t}{2}a+\frac{1+t}{2}b\right)dt \]
+  </div>
+
+  <figure class="slide-cut"><img src="slides/p12.png" alt="変数変換の Step1 と、∫(4x^3+3x^2+2x)dx を [-1,1] へ変換する練習"><figcaption>講義スライド p.12(第3回)</figcaption></figure>
+
+  <h3>覚え方(電気の1次関数のアナロジー)</h3>
+  <div class="example">
+    <p>これは1次関数による線形写像で、"入力レンジ [-1, 1] を [a, b] にマッピングするアンプ"。\(t=-1\) で \(x=a\)、\(t=+1\) で \(x=b\) となるよう傾き \((b-a)/2\)、オフセット \((a+b)/2\) をかけているだけ:</p>
+    \[ x = \frac{a+b}{2} + \frac{b-a}{2}t \]
+    <p>と書き直せば増幅+バイアスの構造がクリア。\(dx/dt=(b-a)/2\) が微分で出てくる係数。</p>
+  </div>
+
+  <h3>資料の練習: \(\int_0^1 (4x^3+3x^2+2x)\,dx\) を [-1,1] へ</h3>
+  <div class="example">
+    <p>\(a=0,\ b=1\) なので</p>
+    \[ x=\frac{1-t}{2}\cdot 0 + \frac{1+t}{2}\cdot 1 = \frac{1+t}{2},\quad dx=\frac{1}{2}dt \]
+    <p>\(x=(1+t)/2\) を代入:</p>
+    \[ \int_0^1 (4x^3+3x^2+2x)dx = \frac{1}{2}\int_{-1}^{1}\left[4\!\left(\frac{1+t}{2}\right)^3 + 3\!\left(\frac{1+t}{2}\right)^2 + 2\!\left(\frac{1+t}{2}\right)\right]dt \]
+    <p>展開して(\(g(t)\) とおく)、Gauss-Legendre n=2 を適用:</p>
+    \[ \int_0^1 \approx \frac{1}{2}\!\left[g(-1/\sqrt{3}) + g(1/\sqrt{3})\right] \]
+    <p>理論値は \(\int_0^1 (4x^3+3x^2+2x)dx = 1+1+1 = 3\)。 Gauss-Legendre n=2 は3次多項式まで完全に正確に積分できる(要点10)ので、この結果は<strong>ぴったり 3</strong> になる。</p>
+  </div>
+
+  <h3>典型問題と解法パターン(=課題そのもの)</h3>
+  <p><strong>課題(第4回)</strong>: 「\(ax^3+bx^2+c\)(\(a,b,c\neq 0\), 積分範囲 \([-1/2, 1/2]\))を各自設定し、Gauss-Legendre \(n=2\) で数値積分、理論値と比較」。<br>
+  手順:</p>
+  <ol>
+    <li><strong>変数変換</strong>: \(a_\text{区間}=-1/2,\ b_\text{区間}=1/2\) なので \(x = t/2\)、\(dx=dt/2\)。したがって
+      \[ \int_{-1/2}^{1/2}(ax^3+bx^2+c)dx = \frac{1}{2}\int_{-1}^{1}\!\left(a\!\left(\tfrac{t}{2}\right)^{\!3}+b\!\left(\tfrac{t}{2}\right)^{\!2}+c\right)dt \]
+      \[ = \frac{1}{2}\int_{-1}^{1}\!\left(\frac{a}{8}t^3+\frac{b}{4}t^2+c\right)dt \]
+    </li>
+    <li><strong>Gauss-Legendre n=2 適用</strong>: 分点 \(t=\pm 1/\sqrt{3}\)、重み共に 1。
+    \[ \int_{-1}^{1} g(t)dt \approx g\!\left(-\tfrac{1}{\sqrt 3}\right) + g\!\left(\tfrac{1}{\sqrt 3}\right) \]
+    </li>
+    <li><strong>理論値と比較</strong>: 直接積分 \(\int_{-1/2}^{1/2}(ax^3+bx^2+c)dx = \left[\tfrac{a}{4}x^4+\tfrac{b}{3}x^3+cx\right]_{-1/2}^{1/2} = \tfrac{b}{12}+c\)(奇関数 \(ax^3\) は消える)</li>
+  </ol>
+  <p><strong>期待される結果</strong>: 3次多項式なので n=2 の Gauss-Legendre で理論値と完全一致する(次の要点10で理由を扱う)。この"完全一致すること"を確認するのが課題の本質。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 変数変換の <strong>\(dx\) にかかる係数 \((b-a)/2\)</strong> を忘れると答えが 2 倍(または半分)ずれる。積分区間 \([-1/2, 1/2]\) の場合 \((b-a)/2 = 1/2\) なので特に忘れやすい。
+  </div>
+
+  <p class="bridge">→ 最後に「なぜ n 点で \(2n-1\) 次まで正確に積分できるか」を押さえて完成。</p>
+</section>
+
+<!-- ============ 深掘り 10 ============ -->
+<section>
+  <h2>10. 精度: n本の柱で何次まで正確か</h2>
+
+  <div class="key-point">
+    <strong>結論:</strong> Gauss-Legendre 公式で \(n\) 本の柱(=\(P_n(x)\) の零点)を使うと、<strong>\(2n-1\) 次までの多項式を完全に正確に積分できる</strong>。
+  </div>
+  <p>比較のため:</p>
+  <table>
+    <tr><th>公式</th><th>点数 n</th><th>厳密に積分できる最高次数</th></tr>
+    <tr><td>Newton-Cotes(n=1, 台形則)</td><td>2</td><td>1次</td></tr>
+    <tr><td>Newton-Cotes(n=2, シンプソン則)</td><td>3</td><td>3次(偶然の恩恵)</td></tr>
+    <tr><td>Gauss-Legendre n=2</td><td>2</td><td><strong>3次</strong></td></tr>
+    <tr><td>Gauss-Legendre n=3</td><td>3</td><td><strong>5次</strong></td></tr>
+    <tr><td>Gauss-Legendre n</td><td>n</td><td><strong>\(2n-1\)次</strong></td></tr>
+  </table>
+
+  <h3>導出の骨(資料末尾の議論)</h3>
+  <p>被積分関数 \(f(x)\) と近似関数 \(\hat f(x)=\sum \tfrac{P_n(x)}{(x-x_i)P_n'(x_i)}y_i\) の差を考える:</p>
+  \[ f(x) - \hat f(x) = \int_{-1}^{1}P_n(x)\,G(x)\,dx \text{ の被積分関数} \]
+  <p>(資料のスライドの表現をなぞる)。左辺は各分点 \(x_1,\dots,x_n\) で 0 になるので、\((x-x_1)(x-x_2)\cdots(x-x_n)\) で割り切れる。この積は<strong>\(n\)次のルジャンドル多項式 \(P_n(x)\) と同じ根を持つ多項式</strong>なので、\(f-\hat f = P_n(x)\cdot G(x)\) と書ける。したがって誤差は</p>
+  \[ E = \int_{-1}^{1}(f-\hat f)\,dx = \int_{-1}^{1} P_n(x)\,G(x)\,dx \]
+
+  <figure class="slide-cut"><img src="slides/p20.png" alt="f(x) と近似関数の差が P_n(x) G(x) の形になる説明、G の次数の穴埋め"><figcaption>講義スライド p.20(第3回)</figcaption></figure>
+
+  <div class="blank-note">
+    <strong>資料の穴埋め箇所(要確認):</strong> スライドの「\(n\)本の柱で \(\Box\) 次の関数まで正確に積分できる」および「\(G(x)\) の次数が何次までであれば、上記の式は 0 になるだろう?」の空欄。<br>
+    <strong>答え:</strong> \(G(x)\) が \(n-1\)次以下なら、\(P_n\) の直交性から \(\int P_n G\,dx = 0\) になる(要点7で見た通り、低次多項式は \(P_0,\dots,P_{n-1}\) の線形結合で書けて、それらは全部 \(P_n\) と直交)。よって \(f\) が \(n-1 + n = 2n-1\) 次以下の多項式なら \(G\) は \(n-1\)次以下となり、誤差 \(E=0\)。
+  </div>
+
+  <h3>課題への含意</h3>
+  <div class="example">
+    <p>課題の被積分関数 \(ax^3+bx^2+c\) は3次。Gauss-Legendre \(n=2\) は \(2n-1=3\)次まで完全に正確 → <strong>数値積分結果は理論値と完全一致するはず</strong>。もし一致しなければ、変数変換で \(dx\to\tfrac{b-a}{2}dt\) の係数を落としたなどのミスを疑う。</p>
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <p><strong>論述型:</strong> 「Gauss-Legendre \(n\)点公式が \(2n-1\)次までの多項式を正確に積分できる理由を、ルジャンドル多項式の直交性を用いて説明せよ」。<br>
+  解答の骨子: (a) 近似関数と \(f\) の差を書く → (b) 差は \((x-x_1)\cdots(x-x_n)\) で割り切れる → (c) それは \(P_n(x)\) の定数倍 → (d) 誤差は \(\int P_n(x)G(x)dx\) → (e) \(G\) が \(n-1\)次以下なら直交性から 0 → (f) よって \(f\) が \(2n-1\)次以下なら誤差 0。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> "n=2 で 3次まで正確" は "変数変換<em>後</em>に3次" を意味する。もし変数変換で係数が変わっても次数は保存されるので同じことだが、変換前後で"次数"を混同しない。
+  </div>
+
+  <p class="bridge">→ 以上10要点で第3回の内容は網羅。次回(第5回)は偏微分方程式で数値積分とは別のテーマに入る。</p>
+</section>
+
+<!-- ============ 出題予測(まとめ) ============ -->
+<section>
+  <h2>出題予測まとめ + 第4回課題の分析</h2>
+
+  <figure class="slide-cut"><img src="../No4_260512/slides/p01.png" alt="第4回課題: 3次関数 ax^3+bx^2+c を n=2 の Gauss-Legendre で数値積分"><figcaption>第4回課題より</figcaption></figure>
+
+  <div class="exam-hint">
+    <strong>第4回課題の問題形式(=試験スタイルの手がかり):</strong><br>
+    「3次関数 \(ax^3+bx^2+c\)(\(a,b,c\neq 0\), 区間 \([-1/2, 1/2]\))を各自設定 → Gauss-Legendre \(n=2\) で数値積分 → 理論値と比較 → 元の関数と変換後の関数のグラフも示す」<br>
+    <strong>読み取れる出題傾向:</strong>
+    <ul>
+      <li>試験でも「積分区間が \([-1,1]\) でない」設定で変数変換を要求する可能性が高い(区間 \([-1/2, 1/2]\) は特に \((b-a)/2 = 1/2\) が忘れやすい設計)</li>
+      <li>Gauss-Legendre は \(n=2\) または \(n=3\) が主軸(表を暗記する対象)</li>
+      <li>「理論値と比較」= 3次を選んだのは意図的で、要点10 (\(2n-1=3\)次まで完全一致) を実感させるため。試験では「一致する理由を述べよ」がついてくる可能性</li>
+      <li>グラフを描かせる = 変換で関数の形が変わる(縦方向と横方向にスケーリングされる)ことを視覚で理解させる意図</li>
+    </ul>
+  </div>
+
+  <h3>問題タイプ × 該当要点</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当要点</th><th>予想出題形式</th></tr>
+    <tr><td>導出(基底関数)</td><td>要点2, 3, 4</td><td>「基底関数を用いて台形則/シンプソン則を導け」。 \(y_1\) の係数 4/3 を空欄で聞く可能性大</td></tr>
+    <tr><td>計算(Newton-Cotes)</td><td>要点5</td><td>資料の \(h=0.5\) の \(\int_{-1}^1 \tfrac{2}{1+x^2}dx\) 型。 4次公式の係数 \(\tfrac{2}{45}(7,32,12,32,7)\) を使う空欄埋め</td></tr>
+    <tr><td>計算(Gauss-Legendre)</td><td>要点8, 9</td><td>課題型: 積分区間が [-1,1] 以外 → 変数変換 → n=2 or n=3 で計算 → 理論値と比較</td></tr>
+    <tr><td>論証(直交性)</td><td>要点7</td><td>「\(\int_{-1}^1 P_3(ax^2+bx+c)dx=0\) を証明せよ」型。 \(ax^2+bx+c\) を \(P_0,P_1,P_2\) で展開する筋道</td></tr>
+    <tr><td>論証(精度)</td><td>要点10</td><td>「\(n\)点公式で \(2n-1\)次まで正確に積分できる理由を、直交性を使って説明せよ」</td></tr>
+    <tr><td>穴埋め</td><td>要点4, 6, 10</td><td>資料自体が穴埋め: \(y_1\) 係数、方法2動機の文、精度の"何次"の箱。そのまま試験に流用され得る</td></tr>
+  </table>
+
+  <h3>直前チェック用暗記リスト</h3>
+  <ul>
+    <li>合成台形則: \(h(\tfrac{y_0}{2}+y_1+\cdots+y_{n-1}+\tfrac{y_n}{2})\)</li>
+    <li>シンプソン則: \(\tfrac{h}{3}(y_0+4y_1+y_2)\)</li>
+    <li>ニュートン・コーツ 4次: \(\tfrac{2}{45}(7y_0+32y_1+12y_2+32y_3+7y_4)h\)</li>
+    <li>Gauss-Legendre n=2: 分点 \(\pm 1/\sqrt 3\)、重み \((1, 1)\)</li>
+    <li>Gauss-Legendre n=3: 分点 \(0, \pm\sqrt{3/5}\)、重み \((\tfrac{8}{9}, \tfrac{5}{9}, \tfrac{5}{9})\)</li>
+    <li>変数変換: \(x=\tfrac{a+b}{2}+\tfrac{b-a}{2}t\)、\(dx=\tfrac{b-a}{2}dt\)</li>
+    <li>直交性: \(\int_{-1}^1 P_m P_n dx = 0\ (m\neq n)\)、\(\int_{-1}^1 P_m^2 dx = \tfrac{2}{2m+1}\)</li>
+    <li>精度: Gauss-Legendre \(n\)点で \(2n-1\)次まで正確</li>
+  </ul>
+</section>
+
+</body>
+</html>

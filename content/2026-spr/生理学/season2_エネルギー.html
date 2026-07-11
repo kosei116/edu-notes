@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 Season 2 — エネルギーと膜輸送</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.6em;border-bottom:3px solid #2e7d32;padding-bottom:.3em;}
+h2{font-size:1.3em;margin-top:2em;color:#2e7d32;border-left:5px solid #2e7d32;padding-left:.4em;}
+h3{font-size:1.08em;margin-top:1.3em;}
+ol,ul{padding-left:1.5em;}li{margin:.4em 0;}
+.season-nav{background:#e8f5e9;border:1px solid #a5d6a7;border-radius:6px;padding:.7em 1em;font-size:.95em;margin:1em 0;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+.roadmap{padding-left:1.2em;}.roadmap li{margin:.7em 0;}
+.roadmap .why{font-size:.88em;color:#666;display:inline-block;margin-top:.2em;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.bridge{font-size:.95em;color:#555;margin-top:1.5em;padding-top:.5em;border-top:1px dashed #ccc;}
+table{border-collapse:collapse;margin:1em 0;width:100%;}
+th,td{border:1px solid #999;padding:.4em .8em;font-size:.95em;}th{background:#f0f0f0;}
+figure{margin:1em 0;text-align:center;}
+figure img{max-width:340px;width:100%;border:1px solid #ccc;border-radius:4px;}
+figcaption{font-size:.82em;color:#666;margin-top:.3em;}
+.tag{display:inline-block;font-size:.75em;background:#2e7d32;color:#fff;border-radius:3px;padding:1px 6px;vertical-align:middle;}
+.exam{display:inline-block;font-size:.75em;background:#c62828;color:#fff;border-radius:3px;padding:1px 6px;}
+</style>
+</head>
+<body>
+
+<h1>Season 2 — エネルギーと膜輸送</h1>
+
+<div class="season-nav">
+  <b>← 前の Season 1</b>：細胞は膜で仕切られた単位。膜は「イオンを通さず選んで通す」性質を持つ。<br>
+  <b>背骨での位置：</b>その膜が作る<b>内外差</b>をどう使い、動くための<b>ATP</b>をどう得るか。<br>
+  <b>→ 次の Season 3</b>：ここで得た ATP を使って細胞骨格が動く。
+</div>
+
+<section class="roadmap-section">
+  <h2 style="border:none;color:#333;margin-top:0;padding-left:0">学習ロードマップ</h2>
+  <ol class="roadmap">
+    <li><b>1. イオン濃度勾配</b> — 膜が作る内外差（Na/Cl/Ca 外、K 内）<br>
+      <span class="why">なぜ最初：膜輸送も電位（S5）も、この内外差が出発点</span></li>
+    <li><b>2. 膜を横切る輸送 3種</b> — 浸透／受動／能動<br>
+      <span class="why">なぜここ：選択頻出。能動輸送にエネルギーが要る→ATPの話へ繋がる</span></li>
+    <li><b>3. エネルギー運搬体</b> — ATP/GTP と NADH/FADH₂/NADPH<br>
+      <span class="why">なぜここ：能動輸送や後の全活動の燃料。2タイプの区別が問われる</span></li>
+    <li><b>4. 細胞呼吸 3ステージ</b> — 解糖 → クエン酸回路 → 電子伝達系<br>
+      <span class="why">なぜここ：食物からATPを作る本流。収率計算の前提</span></li>
+    <li><b>5. ミトコンドリアと ATP 収率</b> — 部位の名称、グルコース→ATP 30個<br>
+      <span class="why">なぜ最後：呼吸の舞台と最終収率。数値が選択で問われる</span></li>
+  </ol>
+  <h3 style="margin-top:1em">出題予測</h3>
+  <ul>
+    <li><span class="exam">選択</span> イオンはどちらが多いか、輸送3種の区別、チャネル vs トランスポーター、ミトコンドリアの構造・役割、ATP収率30個、NADHの役割</li>
+  </ul>
+</section>
+
+<div class="example" style="background:#eef7ee;border-left-color:#2e7d32">
+<b>このSeasonの流れ（まず一息で）：</b>
+膜が内外を仕切ると、Na⁺やK⁺などの<b>イオン濃度に内外差</b>ができる。物質はこの膜を3通りで横切る——水が通る<b>浸透</b>、勾配に従う<b>受動輸送</b>、勾配に逆らう<b>能動輸送</b>。能動輸送には<b>エネルギー（ATP）</b>が要る。ではATPはどこから来るか——食物を<b>細胞呼吸</b>で分解して得る。生物は発熱を避けるため反応を小分けにし、エネルギーを<b>ATP/GTP</b>や<b>NADH</b>といった運搬体に小出しで蓄える。呼吸は<b>解糖（細胞質）→クエン酸回路→電子伝達系（ミトコンドリア）</b>の3段で進み、最終的にグルコース1分子から<b>ATP 30個</b>が得られる。——この ATP が、次の Season で細胞骨格を動かす燃料になる。
+</div>
+
+<!-- 1 -->
+<section>
+<h2>1. イオン濃度勾配 <span class="tag">★★</span></h2>
+<div class="key-point"><b>細胞外に多い：</b>Na⁺・Cl⁻・Ca²⁺／<b>細胞内に多い：</b>K⁺／<b>ほぼ同じ：</b>Mg²⁺。Ca²⁺は細胞内では特に低く保たれ、小胞体に貯蔵される。</div>
+<figure>
+  <img src="img/s2_イオン勾配-19.png" alt="イオン濃度勾配">
+  <figcaption>第2回スライド：Na⁺ Cl⁻ Ca²⁺ は外、K⁺ は内。</figcaption>
+</figure>
+<div class="caution"><b>なぜ重要：</b>この内外差が「位置エネルギー」のように働き、チャネルが開けばイオンが流れる。Season 5 の静止電位・活動電位はすべてこの勾配が源。</div>
+<p class="bridge">→ ではイオンや物質は、どうやって膜を横切るのか。</p>
+</section>
+
+<!-- 2 -->
+<section>
+<h2>2. 膜を横切る輸送 3種 <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s2_膜輸送3種-20.png" alt="膜を横切る輸送3種">
+  <figcaption>第2回スライド：①浸透 ②受動輸送（勾配に従う）③能動輸送（勾配に逆らう・エネルギー要）。</figcaption>
+</figure>
+<table>
+<tr><th>輸送</th><th>向き</th><th>担い手</th></tr>
+<tr><td>① 浸透</td><td>水が濃度差に従って移動</td><td>単純拡散・アクアポリン（水の通り道。<b>イオンは通さない</b>）</td></tr>
+<tr><td>② 受動輸送</td><td><b>電気化学的勾配に従う</b>（エネルギー不要）</td><td>物質→<b>トランスポーター</b>／イオン→<b>イオンチャネル</b></td></tr>
+<tr><td>③ 能動輸送</td><td><b>勾配に逆らう</b>（<b>エネルギー要</b>）</td><td>ポンプ</td></tr>
+</table>
+<figure>
+  <img src="img/s2_受動輸送-22.png" alt="受動輸送 トランスポーターとチャネル">
+  <figcaption>第2回スライド：物質はトランスポーター、イオンはチャネル。</figcaption>
+</figure>
+<div class="caution"><b>誤答ポイント：</b>チャネルもトランスポーターも役割は「物質の輸送」。能動輸送だけが勾配に逆らうのでエネルギーを使う。イオンチャネルは「特定の刺激で開くと特定のイオンを通す」（小さい構造変化＝速い・大量輸送）。</div>
+<p class="bridge">→ 能動輸送に要る「エネルギー」の正体は何か。</p>
+</section>
+
+<!-- 3 -->
+<section>
+<h2>3. エネルギー運搬体 <span class="tag">★★</span></h2>
+<div class="key-point">食物・栄養分は分解され、<b>エネルギー運搬体</b>という分子の形で細胞に蓄えられる。2タイプある。</div>
+<figure>
+  <img src="img/s2_ATPGTP-35.png" alt="ATP GTP">
+  <figcaption>第2回スライド：① 高エネルギーリン酸結合タイプ＝ATP・GTP。</figcaption>
+</figure>
+<figure>
+  <img src="img/s2_NADH-36.png" alt="NADH FADH2 NADPH">
+  <figcaption>第2回スライド：② 電子・水素を運搬するタイプ＝NADH・FADH₂・NADPH。</figcaption>
+</figure>
+<table>
+<tr><th>タイプ</th><th>分子</th><th>働き</th></tr>
+<tr><td>① 高エネルギーリン酸結合</td><td><b>ATP</b>・GTP</td><td>ATP→ADPで 11〜13 kJ/mol のエネルギー。GTPは細胞内シグナル分子としても働く</td></tr>
+<tr><td>② 電子・水素運搬</td><td><b>NADH</b>・FADH₂・NADPH</td><td>電子伝達系に電子を渡してATP合成を駆動</td></tr>
+</table>
+<p class="bridge">→ では食物からこれらをどう作るか。それが細胞呼吸。</p>
+</section>
+
+<!-- 4 -->
+<section>
+<h2>4. 細胞呼吸 3ステージ <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s2_細胞呼吸-38.png" alt="細胞呼吸3ステージ">
+  <figcaption>第2回スライド：ステージ1-2＝細胞質、ステージ3＝ミトコンドリア。</figcaption>
+</figure>
+<table>
+<tr><th>段階</th><th>場所</th><th>反応と産物</th></tr>
+<tr><td><b>解糖</b></td><td>細胞質</td><td>グルコース → ピルビン酸×2 ＋ <b>ATP×2</b> ＋ NADH×2</td></tr>
+<tr><td>ピルビン酸→アセチルCoA</td><td>ミトコンドリア</td><td>アセチルCoA×1 ＋ CO₂×1 ＋ NADH×1（酸素がある時）</td></tr>
+<tr><td><b>クエン酸回路</b></td><td>ミトコンドリア</td><td>アセチルCoA → NADH×3 ＋ FADH₂×1 ＋ GTP×1 ＋ CO₂×2</td></tr>
+<tr><td><b>電子伝達系</b></td><td>ミトコンドリア内膜</td><td>NADH等の電子で H⁺ を膜間腔へ汲み、その勾配でATPを大量合成</td></tr>
+</table>
+<figure>
+  <img src="img/s2_クエン酸回路-41.png" alt="クエン酸回路">
+  <figcaption>第2回スライド：アセチルCoA(2C)＋オキサロ酢酸(4C)→クエン酸(6C)。1周で NADH3・FADH₂1・GTP1・CO₂2。</figcaption>
+</figure>
+<div class="caution"><b>誤答ポイント：</b>解糖だけならATPは<b>2個</b>。電子伝達系まで行くと<b>30個</b>。解糖で出るNADHはミトコンドリア膜を通れないため収率計算で割引かれる。</div>
+<p class="bridge">→ この呼吸の主舞台＝ミトコンドリア。その構造と最終収率を確認。</p>
+</section>
+
+<!-- 5 -->
+<section>
+<h2>5. ミトコンドリアと ATP 収率 <span class="tag">★★</span></h2>
+<figure>
+  <img src="img/s2_ミトコンドリア部位-43.png" alt="ミトコンドリアの各部位">
+  <figcaption>第2回スライド：内膜で囲まれた空間＝マトリックス、外膜と内膜の間＝膜間腔、内膜のひだ＝クリステ。</figcaption>
+</figure>
+<div class="key-point"><b>二重膜構造</b>。内膜は折りたたまれ<b>クリステ</b>を作る（表面積を稼ぐ）。内膜に電子伝達系とATP合成酵素がある。H⁺を膜間腔に汲んで電気化学的勾配を作り、その勾配を下る力でATP合成酵素（回転）がADPをリン酸化してATPを作る。</div>
+<figure>
+  <img src="img/s2_ATP収率-49.png" alt="グルコース酸化のATP収率">
+  <figcaption>第2回スライド：解糖だけなら2個、電子伝達系まで行くと<b>グルコース1分子→ATP 30個</b>。</figcaption>
+</figure>
+<div class="caution"><b>選択頻出：</b>「ミトコンドリアの主な役割＝食物からエネルギーを取り出しATPを合成」「構造＝二重膜」「内膜＝クリステ」「ATP 30個」。エネルギー消費の多い細胞（筋肉など）に多い。</div>
+<p class="bridge">→ こうして得た ATP を燃料に、いよいよ細胞が動く。次の Season 3「動く細胞」へ。</p>
+</section>
+
+<style>
+  figure img{cursor:zoom-in;transition:opacity .2s}
+  figure img:hover{opacity:.85}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:20px}
+  #lb.on{display:flex}
+  #lb img{max-width:96%;max-height:96%;border:2px solid #fff;background:#fff}
+</style>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+<script>
+  document.querySelectorAll('figure img').forEach(im=>{
+    im.addEventListener('click',()=>{document.getElementById('lbimg').src=im.src;document.getElementById('lb').classList.add('on')});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+</script>
+</body>
+</html>

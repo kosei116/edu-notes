@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>基礎統計熱力学 — 試験対策 要点整理</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #333;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.08em;
+  margin-top: 1.6em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.45em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.9em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+.not-covered {
+  background: #fff3e0;
+  border: 2px dashed #fb8c00;
+  padding: 1em 1.5em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+.estimated {
+  background: #ffebee;
+  border: 2px dashed #e53935;
+  padding: 1em 1.2em;
+  margin: 1em 0 1.5em;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.45em 0.7em; font-size: 0.95em; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; }
+.tag {
+  display: inline-block;
+  background: #1565c0;
+  color: white;
+  font-size: 0.78em;
+  padding: 0.05em 0.5em;
+  border-radius: 3px;
+  margin-right: 0.4em;
+  vertical-align: middle;
+}
+.tag-low { background: #9e9e9e; }
+.tag-mid { background: #fb8c00; }
+.tag-high { background: #c62828; }
+svg { display: block; margin: 1em auto; max-width: 100%; }
+.legend { font-size: 0.85em; color: #555; text-align: center; }
+
+figure.slidefig { margin: 1.3em 0; text-align: center; }
+figure.slidefig img { max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 6px; box-shadow: 0 1px 5px rgba(0,0,0,0.12); }
+figure.slidefig figcaption { font-size: 0.84em; color: #5a6b7b; margin-top: 0.45em; line-height: 1.55; text-align: left; padding: 0 0.4em; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>基礎統計熱力学(原山) — 試験対策 要点整理</h1>
+<p style="color:#666;font-size:0.92em;">7/17(金) 教場試験・配点100%対策。第1〜6回・第9〜14回は手元スライドに基づく。<strong>第7回(エントロピー原理)・第8回(ヘルムホルツ自由エネルギー)は田崎『熱力学』の標準構成から推定して補完</strong>。</p>
+
+<!-- ============ 未カバー範囲 ============ -->
+<div class="not-covered">
+<strong>推定補完している範囲:</strong>
+<ul>
+<li><strong>第7回</strong>: エントロピー原理(推定)</li>
+<li><strong>第8回</strong>: ヘルムホルツ自由エネルギー(推定)</li>
+</ul>
+<p style="margin-bottom:0;">第11〜14回の実スライドを反映し、統計力学パートは全て実データベース。実データ由来カバー率は <strong>12/14 ≒ 86%</strong>、推定含めて 14/14 = 100%。第7・8回は田崎教科書に沿った標準結果なので、講義との齟齬は記号・強調点レベルに留まる想定。</p>
+</div>
+
+<!-- ============ 出題予測 ============ -->
+<section class="roadmap-section">
+<h2 style="border:none;padding:0;margin-top:0;">出題予測</h2>
+<p>原山先生の講義は <strong>論理積み上げ型</strong>(断熱仕事→エネルギー→ケルビン原理→最大仕事→カルノー→温度→<strong>エントロピー→自由エネルギー</strong>→統計力学→古典近似→相転移)。よって計算より <strong>「定義の連鎖」を辿らせる論証問題</strong> が出やすい。エントロピーと自由エネルギーはこの積み上げの頂点なので論証問題の中心。統計力学パートは <strong>分配関数の計算問題</strong>、そして最終回の <strong>相転移・臨界指数の定義と関係式(スケーリング則)</strong> はミニ論述で問われやすい。</p>
+<table>
+<thead><tr><th>問題タイプ</th><th>該当要点</th><th>ウェイト</th></tr></thead>
+<tbody>
+<tr><td>定義の暗記・記述</td><td>断熱操作 / 等温操作 / 準静操作 / 内部エネルギー \(U\) / 熱 \(Q\) / 仕事 \(W\) / ケルビンの原理 / カルノーの定理 / <strong>エントロピー \(S\)</strong> / <strong>ヘルムホルツ自由エネルギー \(F\)</strong> / 等重率の原理 / 分配関数 \(Z\) / <strong>臨界指数 \(\alpha,\beta,\gamma\)</strong> / 自発磁化 \(m_\mathrm{s}\)</td><td><span class="tag tag-high">★★★</span></td></tr>
+<tr><td>論証: エントロピー原理</td><td>断熱操作 \((T;X)\to(T';X')\) 可能 \(\iff S(T;X)\le S(T';X')\)。準静で等号、不可逆で狭義増加</td><td><span class="tag tag-high">★★★</span></td></tr>
+<tr><td>論証: 最小仕事の原理</td><td>等温操作で外界が系にする仕事 \(W_\mathrm{on} \ge \Delta F\)、取り出せる最大仕事は \(-\Delta F\)</td><td><span class="tag tag-high">★★★</span></td></tr>
+<tr><td>計算: カルノー効率</td><td>\(\eta_0 = 1 - T_\mathrm{L}/T_\mathrm{H}\) を理想気体カルノーから導出</td><td><span class="tag tag-high">★★★</span></td></tr>
+<tr><td>計算: 分配関数(離散)</td><td>2準位系(スピン) / 1個3D自由粒子 / 量子調和振動子の \(Z(\beta)\) と \(\langle\hat H\rangle\)</td><td><span class="tag tag-high">★★★</span></td></tr>
+<tr><td>計算: 分配関数(古典・相空間積分)</td><td>古典調和振動子 \(Z = 1/(\hbar\beta\omega)\)、\(\langle H\rangle = k_\mathrm{B}T\) の導出。ガウス積分 \(\int e^{-\alpha x^2}dx = \sqrt{\pi/\alpha}\) を使う</td><td><span class="tag tag-high">★★★</span></td></tr>
+<tr><td>計算: 状態方程式の導出</td><td>理想気体の \(Z_{V,N}\) → \(PV = N k_\mathrm{B} T\)</td><td><span class="tag tag-high">★★★</span></td></tr>
+<tr><td>計算: 常磁性体の磁化とキュリー則</td><td>\(\langle\hat\sigma\rangle = \tanh(\beta\mu_0 H)\)、磁化 \(\langle\hat m\rangle = \mu_0\tanh(\beta\mu_0 H)\)、磁化率 \(\chi = \mu_0^2/k_\mathrm{B}T\)(キュリー則)</td><td><span class="tag tag-high">★★★</span></td></tr>
+<tr><td>計算: エントロピーからの温度・圧力</td><td>\(1/T = (\partial S/\partial U)_{V,N}\), \(P/T = (\partial S/\partial V)_{U,N}\)</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>計算: 自由エネルギーからの \(S, P\)</td><td>\(S = -(\partial F/\partial T)_{V,N}\), \(P = -(\partial F/\partial V)_{T,N}\)</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>論証: 最大仕事の原理</td><td>ケルビン原理 → 等温準静仕事は経路によらない → 最大仕事</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>論証: カルノーの定理</td><td>2系のカルノーサイクルを合成 → \(W_\mathrm{cyc}=0\) → \(Q_\mathrm{max}\) の比は系によらない</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>計算: ポアソンの関係式</td><td>断熱準静で \(T^c V = \text{const}\)</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>計算: 2準位系(スピン1個)の \(Z, \langle\hat\sigma\rangle\)</td><td>\(Z_1 = 2\cosh(\beta\mu_0 H)\)、\(\langle\hat\sigma\rangle = \tanh(\beta\mu_0 H)\)。\(\beta\Delta E \to 0, \infty\) 漸近</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>計算: スピン相互作用がある場合の分配関数と磁化率</td><td>2スピン \(Z_2 = 2\{e^{\beta J}\cosh(2\beta\mu_0 H)+e^{-\beta J}\}\)、\(H=0\) での \(\chi = 2\mu_0^2\beta/(1+e^{-2\beta J})\)、高温/低温 &amp; \(J\gt 0/J\lt 0\) 極限</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>計算: 量子調和振動子の \(\langle\hat H\rangle\) と比熱の凍結</td><td>\(\frac{\hbar\omega}{2}+\frac{\hbar\omega}{e^{\beta\hbar\omega}-1}\)、高温で \(k_\mathrm{B}T\)、低温で凍結</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>論証: 古典近似の妥当性・相空間の \(N!h^{3N}\)</td><td>質量が大きい / 温度が高いとき量子効果が無視できる。\(1/(N!h^{3N})\) の意味(不可弁別性 + 位相体積の量子単位)</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>論証: 相転移と自発磁化 / 臨界点</td><td>\(T\lt T_\mathrm{C}\) で \(H\to \pm 0\) の極限として自発磁化 \(\pm m_\mathrm{s}(T)\) が現れる。\(T=T_\mathrm{C}\) で \(m_\mathrm{s}=0\)。臨界点 \((T_\mathrm{C},0)\) は共存線の端点</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>計算/記述: 臨界指数とスケーリング則</td><td>\(m_\mathrm{s}\sim(T_\mathrm{C}-T)^\beta\), \(\chi\sim|T_\mathrm{C}-T|^{-\gamma}\), \(C\sim|T_\mathrm{C}-T|^{-\alpha}\), <strong>\(\alpha+2\beta+\gamma=2\)</strong> を書けるか。普遍性(物質詳細によらない)を1〜2行で説明</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>論証: ルジャンドル変換 \(U\to F\)</td><td>\(F = U - TS\)、独立変数が \((U,V,N)\to(T,V,N)\) に切り替わる意味</td><td><span class="tag tag-mid">★★</span></td></tr>
+<tr><td>図解: P-V図のカルノーサイクル / 気液共存の平坦部と臨界点</td><td>4過程(等温膨張・断熱膨張・等温圧縮・断熱圧縮) / P-V等温線が \(T\lt T_\mathrm{C}\) で平坦部を持ち \(T_\mathrm{C}\) で消える</td><td><span class="tag tag-low">★</span></td></tr>
+<tr><td>定義: 熱容量・比熱・示量変数 / 示強変数</td><td>\(C_V\), \(c_V\), \((T;V,N)\) の役割分担</td><td><span class="tag tag-low">★</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- ============ ロードマップ ============ -->
+<section class="roadmap-section">
+<h2 style="border:none;padding:0;margin-top:0;">学習ロードマップ</h2>
+<p>順序は <strong>前提依存(下の項目は上を使う)→ 試験ウェイト → 具体→抽象</strong> で組んだ。上から順に通読すれば論理が積み上がる。第7・8は推定補完なので、実講義との細部の齟齬に注意。</p>
+<ol class="roadmap">
+<li>
+<strong>1. 平衡状態とマクロ変数 \((T;V,N)\)</strong> <span class="tag tag-mid">★★</span> — 熱力学の出発点。「温度・体積・物質量だけで状態が決まる」<br>
+<span class="why">なぜ最初: あらゆる議論の前提。これがないと「操作」が定義できない</span>
+</li>
+<li>
+<strong>2. 断熱操作と内部エネルギー \(U\)</strong> <span class="tag tag-high">★★★</span> — 熱力学第一法則:断熱仕事は経路によらない<br>
+<span class="why">なぜここ: \(U\) を定義しないと熱 \(Q\) が定義できない。仕事 \(W\) → \(U\) の順</span>
+</li>
+<li>
+<strong>3. 熱 \(Q\) の定義(等温操作)</strong> <span class="tag tag-high">★★★</span> — \(Q = U(T;V',N) - U(T;V,N) + W\)<br>
+<span class="why">なぜここ: 熱が「エネルギー収支の残差」として定義される論理を押さえる</span>
+</li>
+<li>
+<strong>4. ケルビンの原理(熱力学第二法則)</strong> <span class="tag tag-high">★★★</span> — 等温サイクルで系が外界にする仕事 \(W_\mathrm{cyc} \le 0\)<br>
+<span class="why">なぜここ: 後段の最大仕事・カルノー定理・エントロピー原理すべての出発点</span>
+</li>
+<li>
+<strong>5. 最大仕事の原理と準静操作</strong> <span class="tag tag-high">★★★</span> — 等温準静操作の仕事 \(W_\mathrm{max}\) が上限<br>
+<span class="why">なぜここ: ケルビン原理の直接の帰結。カルノー効率の根拠</span>
+</li>
+<li>
+<strong>6. 熱機関の効率 \(\eta\) とカルノーサイクル</strong> <span class="tag tag-high">★★★</span> — \(\eta = 1 - Q_\mathrm{L}/Q_\mathrm{H}\)、カルノーで \(\eta_0 = 1 - T_\mathrm{L}/T_\mathrm{H}\)<br>
+<span class="why">なぜここ: 試験頻出。理想気体で具体的に計算できる</span>
+</li>
+<li>
+<strong>7. カルノーの定理(普遍性)</strong> <span class="tag tag-mid">★★</span> — \(Q_\mathrm{max}\) の比は系によらず \(T,T'\) のみで決まる(カルノー関数)<br>
+<span class="why">なぜここ: 「絶対温度」の熱力学的定義に繋がる重要定理</span>
+</li>
+<li>
+<strong>8. 理想気体とポアソンの関係式</strong> <span class="tag tag-mid">★★</span> — \(PV = NRT\), \(U = cNRT + Nu\)(\(u\) は1モルあたりの基準エネルギー定数), 断熱準静で \(T^c V = \text{定数}\)<br>
+<span class="why">なぜここ: ここまでの一般論を具体的な系で計算できる形にする</span>
+</li>
+<li>
+<strong>9. エントロピー原理</strong> <span class="tag tag-high">★★★</span> — 状態量 \(S(U,V,N)\)。断熱到達可能性を決める判定関数(推定補完)<br>
+<span class="why">なぜここ: カルノー \(1-T_\mathrm{L}/T_\mathrm{H}\) を書き換えると \(\oint dQ/T = 0\) が出る。これがエントロピーの入り口。講義の山場</span>
+</li>
+<li>
+<strong>10. ヘルムホルツの自由エネルギー \(F=U-TS\)</strong> <span class="tag tag-high">★★★</span> — 等温操作の統一原理。最小仕事 \(W_\mathrm{on}\ge\Delta F\)(推定補完)<br>
+<span class="why">なぜここ: エントロピーを使ったルジャンドル変換。等温環境という現実的な設定での中心量</span>
+</li>
+<li>
+<strong>11. 統計力学の前提 — 等重率の原理</strong> <span class="tag tag-mid">★★</span> — 「許される量子状態」が等確率で出現<br>
+<span class="why">なぜここ: 第9回以降。熱力学とミクロを橋渡しする公理</span>
+</li>
+<li>
+<strong>12. カノニカル分布と分配関数 \(Z(\beta)\)</strong> <span class="tag tag-high">★★★</span> — \(p_i = e^{-\beta E_i}/Z\)、\(\beta = 1/(k_\mathrm{B}T)\)<br>
+<span class="why">なぜここ: 統計力学の中心公式。試験では計算問題で必ず使う</span>
+</li>
+<li>
+<strong>13. 期待値・自由エネルギーの公式</strong> <span class="tag tag-high">★★★</span> — \(\langle\hat H\rangle = -\partial_\beta \log Z\), \(F = -\frac{1}{\beta}\log Z\), \(P = \frac{1}{\beta}\partial_V \log Z\)<br>
+<span class="why">なぜここ: \(Z\) からあらゆる熱力学量を取り出す道具一式。第10回の \(F\) と繋がる</span>
+</li>
+<li>
+<strong>14. 適用例: 2準位系(常磁性体・スピン系)</strong> <span class="tag tag-high">★★★</span> — 磁気モーメント \(\mu_0\)、\(E_\sigma = -\mu_0 H\sigma\)。\(Z_1 = 2\cosh(\beta\mu_0 H)\)、磁化率のキュリー則 \(\chi = \mu_0^2/k_\mathrm{B}T\)。相互作用ある場合(2スピン)まで<br>
+<span class="why">なぜここ: 第11回スライドの中核。\(Z\) の使い方の練習であると同時に、後の相転移の入口</span>
+</li>
+<li>
+<strong>15. 適用例: 理想気体(1粒子3D箱)</strong> <span class="tag tag-high">★★★</span> — 箱の中の粒子の \(Z_{V,N}\) → \(PV=Nk_\mathrm{B}T\) を統計力学から導出<br>
+<span class="why">なぜここ: ミクロ(シュレディンガー方程式)からマクロ(状態方程式)が出る最重要計算</span>
+</li>
+<li>
+<strong>16. 適用例: 量子調和振動子と比熱の温度依存</strong> <span class="tag tag-mid">★★</span> — \(\langle\hat H\rangle = \hbar\omega/2 + \hbar\omega/(e^{\beta\hbar\omega}-1)\)<br>
+<span class="why">なぜここ: 高温極限で \(k_\mathrm{B}T\)(古典)、低温で凍結。比熱の温度依存が出る。次の古典近似の橋渡し</span>
+</li>
+<li>
+<strong>17. 古典近似(相空間での分配関数)</strong> <span class="tag tag-high">★★★</span> — \(Z(\beta) = \frac{1}{N!h^{3N}}\int e^{-\beta H(\{r,p\})}d^{3N}r\,d^{3N}p\)。適用条件は「質量大 / 温度高」。古典調和振動子で \(Z = 1/(\hbar\beta\omega)\), \(\langle H\rangle = k_\mathrm{B}T\)<br>
+<span class="why">なぜここ: 第13回スライド。離散和を相空間積分に置き換える枠組み。ガウス積分の練習</span>
+</li>
+<li>
+<strong>18. 相転移と臨界現象</strong> <span class="tag tag-mid">★★</span> — 気液共存線・自発磁化・臨界点 \((T_\mathrm{C},0)\)・臨界指数 \(\alpha,\beta,\gamma\)・スケーリング則 \(\alpha+2\beta+\gamma=2\)・普遍性<br>
+<span class="why">なぜ最後: 第14回スライド。ここまでの積み上げ(自由エネルギー・磁化・相互作用のあるスピン系)を土台にした締めくくり</span>
+</li>
+</ol>
+</section>
+
+<!-- ============ 1. 平衡状態 ============ -->
+<section>
+<h2 id="sec1">1. 平衡状態とマクロ変数 \((T;V,N)\)</h2>
+<figure class="slidefig"><img src="slides/lec02/p-01.png" alt=""><figcaption>▶ 第2回スライド p01: 断熱系の平衡状態はマクロには(T;V,N)の3変数だけで指定できる</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec01/p-06.png" alt=""><figcaption>▶ 第1回スライド p06: 温度は分子運動の激しさ(運動エネルギー)の指標。絶対温度=摂氏+273.15K</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec04/p-06.png" alt=""><figcaption>▶ 第4回スライド p06: 示強変数(温度T)と示量変数(V,N)の区別。熱接触で揃うのが示強変数</figcaption></figure>
+
+
+<div class="key-point">
+<strong>定義:</strong> 断熱系の平衡状態は、ミクロには \(10^{23}\) 個の変数で指定される状態を、マクロには <strong>温度 \(T\)・体積 \(V\)・物質量 \(N\)</strong> の3変数だけで指定できる状態。表記は \((T;V,N)\)。セミコロンの左が <strong>示強変数</strong>(\(T\):サイズによらない)、右が <strong>示量変数</strong>(\(V,N\):サイズに比例)。
+</div>
+
+<h3>具体例</h3>
+<div class="example">
+<p>箱に閉じた気体を考える。ミクロに見れば分子1個1個の位置と速度で \(10^{23}\times 6 \approx 10^{24}\) 個の自由度。しかし圧力計・温度計・体積で測ると、平衡では \((T,V,N)\) の3変数だけで全部のマクロ量(圧力・エネルギー・比熱)が決まる。これは経験的事実。</p>
+<p>絶対温度 \(\equiv\) 摂氏温度 \(+ 273.15 \,\mathrm{K}\)。意味は <strong>分子の運動の激しさ(運動エネルギー)</strong>。</p>
+</div>
+
+<h3>示量性のスケーリング</h3>
+<p>系全体を \(\lambda\) 倍に拡大すると示量変数は \(\lambda\) 倍、示強変数は不変:</p>
+\[
+W_\mathrm{ad}((T;\lambda X)\to(T';\lambda X')) = \lambda \, W_\mathrm{ad}((T;X)\to(T';X')), \quad
+U(T;\lambda X) = \lambda \, U(T;X).
+\]
+
+<h3>典型問題</h3>
+<p>「\(T\) は示強変数か示量変数か」「2つの平衡系をくっつけたとき体積はどうなるか」のような確認問題。<strong>示強=温度・圧力</strong>、<strong>示量=体積・モル数・エネルギー・エントロピー</strong> を即答できればよい。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 「平衡状態」は時間依存しないので、操作の途中の状態は平衡状態ではない。<strong>準静操作</strong>(後述)だけが「平衡状態を辿る操作」。
+</div>
+
+<p class="bridge">→ 次は、状態を変える「操作」のうち最も単純な <strong>断熱操作</strong> から内部エネルギー \(U\) を定義する。</p>
+</section>
+
+<!-- ============ 2. 断熱操作と内部エネルギー ============ -->
+<section>
+<h2 id="sec2">2. 断熱操作と内部エネルギー \(U\)</h2>
+<figure class="slidefig"><img src="slides/lec02/p-03.png" alt=""><figcaption>▶ 第2回スライド p03: 熱力学第一法則 — 断熱仕事 W_ad は経路によらず始状態と終状態だけで決まる</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec02/p-05.png" alt=""><figcaption>▶ 第2回スライド p05: 内部エネルギーの定義 — 基準状態 (T*;V*,N) への断熱仕事として U を定める</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec02/p-07.png" alt=""><figcaption>▶ 第2回スライド p07: 断熱仕事の加法性 — 経路を合成して W_ad = U(T;V,N) − U(T&#x27;;V&#x27;,N) を導く</figcaption></figure>
+
+
+<div class="key-point">
+<strong>熱力学第一法則(原山版):</strong> 断熱操作で系が外界に行う仕事 \(W_\mathrm{ad}\) は <strong>始状態と終状態のみで決まり、経路によらない</strong>。これを使って内部エネルギー \(U\) を定義する:
+\[
+U(T;V,N) \equiv W_\mathrm{ad}\bigl((T;V,N)\to(T^*;V^*,N)\bigr).
+\]
+\((T^*;V^*,N)\) は任意に固定した <strong>エネルギーの基準点</strong>。
+</div>
+
+<h3>なぜこの定義でうまくいくのか</h3>
+<div class="example">
+<p>断熱操作 \((T;V,N)\xrightarrow{a}(T';V',N)\xrightarrow{a}(T^*;V^*,N)\) を2段階にしても、1段階にしても、合計の仕事は同じ。これが「経路によらない」の意味。だから差を取れば</p>
+\[
+W_\mathrm{ad}\bigl((T;V,N)\to(T';V',N)\bigr) = U(T;V,N) - U(T';V',N).
+\]
+<p>仕事(力×距離)は普通は経路依存だが、<strong>「断熱に限れば」</strong> 状態量の差になる、というのが第一法則の本質。</p>
+</div>
+
+<h3>熱容量と比熱(関連定義)</h3>
+<p>断熱壁の中で電気仕事 \(W\) を加えて温度が \(T\to T'\) に変化したとき、与えたエネルギー \(\Delta U = W\) を使って</p>
+\[
+\Delta U = C_V \Delta T, \quad C_V \equiv \frac{\Delta U}{\Delta T}\bigg|_{V,N}, \quad c_V \equiv C_V / m.
+\]
+<p>\(C_V\):<strong>定積熱容量</strong>(示量、単位 J/K)、\(c_V\):<strong>定積比熱</strong>(示強、単位 J/(K·kg) または J/(K·mol))。</p>
+
+<h3>典型問題</h3>
+<p>「断熱操作 \((T;V,N)\to(T';V',N)\) における系が外界にする仕事を \(U\) を用いて表せ」<br>
+答: \(W_\mathrm{ad} = U(T;V,N) - U(T';V',N)\)。\(U\) は始状態のほうから引く(系が仕事を出すぶんエネルギーが減る)。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 「内部エネルギー」と「全エネルギー(運動 + 位置 + 内部)」を混同しがち。熱力学の \(U\) は <strong>系の内部自由度のエネルギーのみ</strong>。系を平行移動しても \(U\) は変わらない。<br>
+また、\(U\) は <strong>基準点の取り方に依存する加法定数を持つ</strong>。差 \(\Delta U\) しか物理的意味はない。
+</div>
+
+<p class="bridge">→ 断熱では \(W = -\Delta U\) だが、等温では熱の出入りがあるので等号が崩れる。その「残差」を熱 \(Q\) と定義する。</p>
+</section>
+
+<!-- ============ 3. 熱の定義 ============ -->
+<section>
+<h2 id="sec3">3. 熱 \(Q\) の定義(等温操作)</h2>
+<figure class="slidefig"><img src="slides/lec03/p-01.png" alt=""><figcaption>▶ 第3回スライド p01: 等温操作の装置図。系がピストンにする仕事 W=∫P dV(=圧力×断面積×距離)。熱Qを定義する等温操作 (T;V,N)→(T;V&#x27;,N) の舞台</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec03/p-04.png" alt=""><figcaption>▶ 第3回スライド p04: 断熱操作(撹拌・電気加熱)による熱の定義。系にした仕事 W_ad が内部エネルギー増加に等しく Q≡ΔU=-W_ad。もう一方の熱の定義</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec03/p-05.png" alt=""><figcaption>▶ 第3回スライド p05: 2つの熱の定義の整合性。W=U(T;V,N)-U(T;V&#x27;,N)+Q と -Q=-W_ad が一致することを図と式で確認</figcaption></figure>
+
+
+<div class="key-point">
+<strong>定義:</strong> 等温操作 \((T;V,N)\xrightarrow{i}(T;V',N)\) において、系が外界にする仕事 \(W\) とエネルギー差の差し引きを <strong>熱 \(Q\)</strong> と呼ぶ:
+\[
+W = U(T;V,N) - U(T;V',N) + Q, \quad \text{すなわち} \quad Q = \Delta U + W.
+\]
+書き換えると \(-W + Q = \Delta U\):「系に外からされた仕事と吸収した熱の和がエネルギー増加」。
+</div>
+
+<h3>2つの「熱」の定義は一致する</h3>
+<div class="example">
+<p>講義では <strong>熱の定義は2通り</strong> 出てくる:</p>
+<ol>
+<li><strong>熱的接触の定義:</strong> 2つの系を接触させたとき、片方から失われ片方が得るエネルギー差 \(\Delta U\) を熱と呼ぶ。</li>
+<li><strong>等温操作の定義:</strong> 上の \(Q = \Delta U + W\)。</li>
+</ol>
+<p>これらは <strong>体積一定 \((V=V')\)</strong> の特殊ケースで一致する。体積一定の等温操作では \(W = 0\) なので \(Q = \Delta U = U(T';V,N) - U(T;V,N)\) となり、熱的接触で得るエネルギーと同じ式になる。</p>
+</div>
+
+<h3>典型問題</h3>
+<p>「等温操作で系が \(V\to V'\) に膨張した。仕事 \(W\) と熱 \(Q\) の関係を \(\Delta U\) を用いて表せ」<br>
+答: \(W = -\Delta U + Q\)(系がする仕事の分、エネルギーは減るが、熱を吸えば補える)。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 熱 \(Q\) は <strong>状態量ではない</strong>。同じ始状態・終状態でも、途中の操作が違うと \(Q\) は変わる(\(W\) も変わるが、\(W+Q\) の差し引きである \(\Delta U\) は状態量で経路によらない)。<br>
+符号: <strong>「系が吸収する熱」を正</strong>、<strong>「系が外界にする仕事」を正</strong> としている(原山先生の流儀)。教科書によって符号規約が違うので、毎回どっちか確認する。
+</div>
+
+<p class="bridge">→ 等温操作のサイクル(始状態と終状態が同じ)を考えると、\(\Delta U=0\) なので \(W_\mathrm{cyc} = Q_\mathrm{cyc}\)。これが <strong>ケルビンの原理</strong> の対象になる。</p>
+</section>
+
+<!-- ============ 4. ケルビンの原理 ============ -->
+<section>
+<h2 id="sec4">4. ケルビンの原理(熱力学第二法則)</h2>
+<figure class="slidefig"><img src="slides/lec03/p-06.png" alt=""><figcaption>▶ 第3回スライド p06: 等温サイクルの装置図とケルビンの原理 W_cyc≤0。もし W_cyc&gt;0 なら等温環境から無限に仕事を取り出せる(第二種永久機関)ため禁止される、という背理法的説明</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec03/p-08.png" alt=""><figcaption>▶ 第3回スライド p08: 等温準静サイクル(順方向+逆方向)。可逆なので両向きで W_cyc≤0 が成り立ち、両立には W_cyc=0(等号は準静のみ)。準静的仕事が経路に依らないことを示し、最大仕事の原理へつながる</figcaption></figure>
+
+
+<div class="key-point">
+<strong>ケルビンの原理:</strong> 一定温度 \(T\) の環境で行われる <strong>等温サイクル</strong> において、系が外界にする仕事の総和は
+\[
+W_\mathrm{cyc} \le 0.
+\]
+等号は <strong>準静的サイクル</strong> のときだけ。意味は「単一温度の熱源から熱を取って、それを仕事に変換して終わり、というサイクルは存在しない」。
+</div>
+
+<h3>なぜこれが「第二法則」なのか</h3>
+<div class="example">
+<p>もし \(W_\mathrm{cyc}\gt 0\) ができたとすると、海(無尽蔵の等温環境)から熱を取って、その分だけ仕事を取り出せる。<strong>永久機関(第二種)</strong> が作れてしまう。これは経験的にあり得ないので、原理として禁止する。</p>
+<p>第一法則 \(\Delta U = 0\)(サイクルなので)と組み合わせると、\(W_\mathrm{cyc} = Q_\mathrm{cyc}\)。だから「単一温度から正の熱を取って正の仕事に変える」は禁止される。</p>
+</div>
+
+<h3>電気回路アナロジー</h3>
+<p>RLC直列回路で電源を取り去ると振動は減衰して止まる。エネルギーは熱になって散る。これを逆回しして「熱から電気振動を取り戻す」サイクルは不可能。<strong>仕事 → 熱は自発、熱 → 仕事(単一温度) は不可能。</strong> これがケルビン原理の感覚。</p>
+
+<h3>典型問題</h3>
+<p>「単一温度 \(T\) の熱源から熱を取って正の仕事を取り出し続ける装置(第二種永久機関)が作れない理由をケルビンの原理から説明せよ」<br>
+答: ケルビンの原理 \(W_\mathrm{cyc}\le 0\) から、等温サイクルで取り出せる仕事は0以下。よって正の仕事を継続的に取り出すことはできない。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 「単一温度」が肝心。2つの温度を使えば(熱機関)正の仕事は取り出せる(これがカルノーサイクル)。<br>
+「等号は準静」のところもよく出る。一般操作では狭義の不等号 \(W_\mathrm{cyc}\lt 0\)。
+</div>
+
+<p class="bridge">→ ケルビン原理を準静サイクル(順方向 + 逆方向)に適用すると、<strong>等温準静操作で取り出せる仕事は経路によらない</strong> ことが導ける。これが最大仕事の原理。</p>
+</section>
+
+<!-- ============ 5. 最大仕事の原理 ============ -->
+<section>
+<h2 id="sec5">5. 最大仕事の原理と準静操作</h2>
+<figure class="slidefig"><img src="slides/lec04/p-01.png" alt=""><figcaption>▶ 第4回スライド p01: 等温サイクルで W≤W&#x27; を示す図。往路が任意の等温操作、復路が等温準静操作で W_cyc=W-W&#x27;≤0(最大仕事の原理)</figcaption></figure>
+
+
+<div class="key-point">
+<strong>最大仕事の原理:</strong> 等温操作 \((T;V,N)\to(T;V',N)\) において、系が外界にする仕事 \(W\) は <strong>等温準静操作で行うときの仕事 \(W'\) を超えない</strong>:
+\[
+W \le W'(\equiv W_\mathrm{max}).
+\]
+等号は操作自体が準静のとき。
+</div>
+
+<h3>導出の論理</h3>
+<div class="example">
+<p>(1) 任意の等温操作 \(W\) と <strong>準静の逆操作</strong> \(-W'\) をつなげるとサイクルになる。<br>
+(2) ケルビン原理より \(W_\mathrm{cyc} = W - W' \le 0\)。<br>
+(3) 同じことを逆向き準静と任意操作の組合せで考えると \(W' - W'' = 0\)。すなわち <strong>準静操作の仕事 \(W'\) は経路によらず一意</strong>。これを \(W_\mathrm{max}\) と呼ぶ。</p>
+<p>結論: 「準静操作が最大の仕事を取り出す方法。それ以外の操作は損する」。</p>
+</div>
+
+<h3>準静操作とは</h3>
+<p>系を <strong>常に平衡状態を保ちながら</strong> ゆっくり動かす操作。「ピストンを少しずつ緩めて、各瞬間で気体が平衡に達するのを待つ」イメージ。実際の操作は有限速度なので必ず非準静。準静は <strong>理想化の上限</strong>。</p>
+
+<h3>等温最大吸熱量 \(Q_\mathrm{max}\)</h3>
+<p>準静操作で系が環境から吸収する熱を \(Q_\mathrm{max}\) と書く。等温では \(W=Q+U(T;V,N)-U(T;V',N)\)(sec3の熱の定義)がそのまま使えて、準静で最大値を取ると</p>
+\[
+W_\mathrm{max} = U(T;V,N) - U(T;V',N) + Q_\mathrm{max}.
+\]
+<p>\(W_\mathrm{max}\) は始状態と終状態だけで決まる(経路によらず一意、上で示した)。\(U\) も状態量。したがってその差である \(Q_\mathrm{max}\) も <strong>状態量の差</strong> になる。この事実が後でエントロピーの入り口になる。</p>
+
+<h3>典型問題</h3>
+<p>「等温膨張 \((T;V)\to(T;V')\) で気体が外界にする仕事の最大値はどう与えられるか」<br>
+答: 等温準静操作で行ったときの仕事 \(W_\mathrm{max}\) が上限。理想気体なら \(W_\mathrm{max} = NRT \log(V'/V)\)(第8節で導出)。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> \(W_\mathrm{max}\) は <strong>始状態と終状態だけで決まる</strong>(経路によらない)。これが効くのは <strong>等温だから</strong>。一般の(非等温の)操作では仕事は経路依存。<br>
+\(W \le W_\mathrm{max}\) なので、急に膨張させると損する。準静は理想化された上限。
+</div>
+
+<p class="bridge">→ ここまでは1つの温度。2つの温度 \(T_\mathrm{H}, T_\mathrm{L}\) を使うと <strong>正の仕事を継続的に取り出す装置=熱機関</strong> が作れる。</p>
+</section>
+
+<!-- ============ 6. 熱機関とカルノーサイクル ============ -->
+<section>
+<h2 id="sec6">6. 熱機関の効率とカルノーサイクル</h2>
+
+<div class="key-point">
+<strong>熱機関の効率:</strong> 高温熱源 \(T_\mathrm{H}\) から熱 \(Q_\mathrm{H}\) を吸い、低温熱源 \(T_\mathrm{L}\) に熱 \(Q_\mathrm{L}\) を捨て、その差を仕事 \(W = Q_\mathrm{H} - Q_\mathrm{L}\) に変換する装置。効率は
+\[
+\eta \equiv \frac{W}{Q_\mathrm{H}} = 1 - \frac{Q_\mathrm{L}}{Q_\mathrm{H}}.
+\]
+<strong>カルノーサイクル(準静の極限):</strong>
+\[
+\eta_0 = 1 - \frac{T_\mathrm{L}}{T_\mathrm{H}}.
+\]
+一般の熱機関では \(\eta \le \eta_0\)。<strong>カルノー効率を超える熱機関は存在しない。</strong>
+</div>
+
+<h3>熱機関のエネルギー収支</h3>
+<p>2つの熱源 \(T_\mathrm{H}, T_\mathrm{L}\) の間で作業物質を1周させると、始状態と終状態が同じ(サイクル)なので \(\Delta U = 0\)。第一法則から</p>
+\[
+W_\mathrm{cyc} = Q_\mathrm{H} - Q_\mathrm{L}.
+\]
+<p>高温側で吸った熱のうち、低温側に捨てた分を除いた残りが仕事として出てくる。効率の分母を \(Q_\mathrm{H}\) にする理由は「投入した熱に対してどれだけ仕事に化けるか」の割合を示すため。</p>
+
+<h3>カルノーサイクルの4過程(理想気体)</h3>
+<p>P-V図上で時計回りに4過程:</p>
+
+<figure class="slidefig"><img src="slides/lec06/p-03.png" alt=""><figcaption>▶ 第6回スライド p03: カルノーサイクルの4過程(等温・断熱)とカルノー効率 η0=1-Q_L/Q_H=1-T_L/T_H</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec06/p-05.png" alt=""><figcaption>▶ 第6回スライド p05: カルノーサイクルのP-V線図 — 2本の等温線と2本の断熱線が囲む面積が正味の仕事に対応</figcaption></figure>
+
+<p class="legend">赤=等温(T_H, T_L)、緑破線=断熱。時計回りに1サイクルで仕事 \(W = Q_\mathrm{H} - Q_\mathrm{L}\) を取り出す。</p>
+
+<h3>理想気体カルノーで \(\eta_0\) の導出</h3>
+<p>等温過程 \(T_\mathrm{H}\) で \(V\to V'\)、断熱過程で \(T_\mathrm{H}\to T_\mathrm{L}\)。\(U=cNRT + Nu\) を使うと等温過程の吸熱は
+\[
+Q_\mathrm{H} = U(T_\mathrm{H};V) - U(T_\mathrm{H};V') + W_\mathrm{H,max} = 0 + NRT_\mathrm{H}\log(V'/V).
+\]
+(等温なので \(\Delta U=0\)、最大仕事 \(W_\mathrm{H,max} = NRT_\mathrm{H}\log(V'/V)\)。後の理想気体の節で導出する。) 同様に低温側で \(Q_\mathrm{L} = NRT_\mathrm{L}\log(V'_{\mathrm{H}}/V'_{\mathrm{L}})\)。<br>
+断熱過程ではポアソン関係式(後述)\(T^c V = \text{定数}\) から体積比が同じになり、\(\log\) の比は1。結果:
+\[
+\eta_0 = 1 - \frac{Q_\mathrm{L}}{Q_\mathrm{H}} = 1 - \frac{T_\mathrm{L}}{T_\mathrm{H}}.
+\]
+</p>
+
+<h3>典型問題</h3>
+<p>「\(T_\mathrm{H}=600\,\mathrm{K}, T_\mathrm{L}=300\,\mathrm{K}\) のカルノーサイクルの効率は」<br>
+答: \(\eta_0 = 1 - 300/600 = 0.5 = 50\%\)。</p>
+<p>「ある熱機関が \(T_\mathrm{H}=400, T_\mathrm{L}=300\) で効率 \(\eta=0.3\) を主張している。可能か」<br>
+答: \(\eta_0 = 1 - 3/4 = 0.25\)。\(0.3 \gt  0.25\) なのでカルノー限界を超えており不可能。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> \(\eta_0\) の \(T\) は <strong>絶対温度(K)</strong>。摂氏で代入すると間違える。<br>
+\(\eta_0 = 1 - T_\mathrm{L}/T_\mathrm{H}\) は <strong>常に1未満</strong>(\(T_\mathrm{L}\gt 0\))。「効率100%の熱機関」は \(T_\mathrm{L}=0\,\mathrm{K}\) という非現実状況でないと作れない=第二法則の別表現。
+</div>
+
+<p class="bridge">→ カルノー効率が \(T\) だけで決まることを <strong>系の種類によらず</strong> 示すのが「カルノーの定理」。これが絶対温度の熱力学的定義に繋がる。</p>
+</section>
+
+<!-- ============ 7. カルノーの定理 ============ -->
+<section>
+<h2 id="sec7">7. カルノーの定理(普遍性)</h2>
+<figure class="slidefig"><img src="slides/lec05/p-02.png" alt=""><figcaption>▶ 第5回スライド p02: カルノーサイクル1周(高温で吸熱・低温で放熱して元に戻る可逆サイクル)</figcaption></figure>
+
+
+<div class="key-point">
+<strong>カルノーの定理:</strong> 同じ温度 \(T, T'\) の間で動く準静サイクルでの最大吸熱量の比 \(Q_\mathrm{max}(T';X_0'\to X_1')/Q_\mathrm{max}(T;X_0\to X_1)\) は <strong>系の種類によらず \(T, T'\) だけで決まる</strong>。これを <strong>カルノー関数 \(f(T,T')\)</strong> と呼ぶ。
+\[
+\frac{Q_\mathrm{max}(T';X_0'\to X_1')}{Q_\mathrm{max}(T;X_0\to X_1)} = f(T,T').
+\]
+</div>
+
+<h3>証明のアイデア(2系のカルノーサイクルの合成)</h3>
+<div class="example">
+<p>異なる2つの作業物質 X (例: 気体)と Y (例: 別の気体)を用意し、それぞれ温度 \(T\to T'\to T\) の間でカルノーサイクルを1周させる。系Xは順方向(高温 \(T'\) で \(Q_\mathrm{max}(T';X)\) を吸熱)、系Yは <strong>逆方向を \(\alpha\) 倍のスケール</strong> で動かす(\(\alpha \equiv Q_\mathrm{max}(T';X)/Q_\mathrm{max}(T';Y)\))。</p>
+<p>この\(\alpha\)の取り方により、<strong>高温側 \(T'\) では X が吸った熱と Y が捨てた熱が完全に打ち消し合う</strong>(合成後は高温熱源との熱のやり取りがゼロ)。すると合成サイクル全体は <strong>低温 \(T\) だけを使う等温サイクル</strong> と見なせる。</p>
+<p>ケルビンの原理から \(W_\mathrm{cyc}\le 0\)。同じ論法を逆向き(Yを順方向、Xを逆方向)にも使うと \(W_\mathrm{cyc}\ge 0\)。両立するのは \(W_\mathrm{cyc}=0\)。これは低温側でも X が捨てた熱と Y が吸った熱が \(\alpha\) 倍でぴったり打ち消すこと、つまり</p>
+\[
+\frac{Q_\mathrm{max}(T;X)}{Q_\mathrm{max}(T;Y)} = \alpha = \frac{Q_\mathrm{max}(T';X)}{Q_\mathrm{max}(T';Y)}
+\]
+<p>を意味する。式を変形すると \(Q_\mathrm{max}(T';X)/Q_\mathrm{max}(T;X) = Q_\mathrm{max}(T';Y)/Q_\mathrm{max}(T;Y)\)。すなわち <strong>比 \(Q_\mathrm{max}(T';\cdot)/Q_\mathrm{max}(T;\cdot)\) は系を変えても同じ</strong>。だから系によらず \(T,T'\) だけの関数 \(f(T,T')\) と書ける。</p>
+</div>
+
+<h3>理想気体で \(f(T,T')\) を求める</h3>
+<p>理想気体の等温準静仕事 \(W_\mathrm{max} = NRT\log(V'/V)\) を使う。等温では \(\Delta U=0\) なので \(Q_\mathrm{max} = W_\mathrm{max} = NRT\log(V'/V)\)。よって
+\[
+f(T,T') = \frac{NRT'\log(V_1'/V_0')}{NRT\log(V_1/V_0)} = \frac{T'}{T} \cdot \frac{\log(V_1'/V_0')}{\log(V_1/V_0)}.
+\]
+ここで <strong>断熱準静(両端で系をつなぐ)</strong> をポアソン関係式 \(T^c V_0 = T'^c V_0'\), \(T^c V_1 = T'^c V_1'\) で考えると \(V_1/V_0 = V_1'/V_0'\)。だから \(\log\) の比は1で
+\[
+f(T,T') = \frac{T'}{T}.
+\]
+これが <strong>絶対温度の熱力学的定義</strong>。
+</p>
+
+<h3>典型問題</h3>
+<p>「カルノーの定理を述べ、これがなぜ絶対温度の定義に使えるか説明せよ」<br>
+答: 比が系によらないから、特定の系(理想気体)で値を計算すれば、それが普遍的な「温度の比」になる。理想気体で計算すると \(T'/T\)。だからその値そのものを温度比と定義できる。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 「カルノー定理」と「カルノーサイクル」を混同しがち。<br>
+・<strong>サイクル</strong> = 具体的な4過程(等温+断熱)<br>
+・<strong>定理</strong> = 「準静熱機関の効率は系によらず \(T\) のみで決まる」という普遍性の主張<br>
+試験では <strong>定理を述べさせる</strong> 問題のほうがウェイトが高い。
+</div>
+
+<p class="bridge">→ 一般論はここまで。次は理想気体という具体的な系で、実際に \(W_\mathrm{max}, U, Q_\mathrm{max}\) を計算できるようになる。</p>
+</section>
+
+<!-- ============ 8. 理想気体とポアソン ============ -->
+<section>
+<h2 id="sec8">8. 理想気体とポアソンの関係式</h2>
+<figure class="slidefig"><img src="slides/lec05/p-13.png" alt=""><figcaption>▶ 第5回スライド p13: 断熱自由膨張(ジュールの実験)。理想気体の内部エネルギーが体積に依らないことを示す(本節の実験事実に対応)</figcaption></figure>
+
+
+<div class="key-point">
+<strong>理想気体の3つの実験事実:</strong>
+\[
+\text{状態方程式:}\quad PV = NRT, \qquad
+\text{熱容量:}\quad C_V = cNR \;(\Delta U = C_V\Delta T), \qquad
+\text{断熱自由膨張(ジュール):}\quad U \text{ は } V \text{ に依らない}.
+\]
+これらから内部エネルギーは
+\[
+U(T;V,N) = cNRT + Nu
+\]
+と書ける。ここで <strong>\(u\) は基準点の取り方で決まる 1 モルあたりのエネルギー定数</strong>(単位 J/mol)。エネルギーの絶対値には物理的意味がなく差 \(\Delta U\) だけが効くので、\(u\) を実験で決めることはない。\(c\) は無次元の熱容量パラメータで \(c=3/2\) が単原子、\(c=5/2\) が2原子。
+</div>
+
+<h3>等温準静の最大仕事</h3>
+<p>ピストンの断面積を \(A\)、微小変位を \(\Delta L\) とすると、系が押し出す力 \(F = pA\)、微小仕事 \(dW = pA \, dL = p \, dV\)。準静なので毎瞬間の圧力は状態方程式から \(P = NRT/V\)。積分して</p>
+\[
+W_\mathrm{max}(T; V\to V') = \int_V^{V'} p \, dV'' = \int_V^{V'} \frac{NRT}{V''}\,dV'' = NRT \log\frac{V'}{V}.
+\]
+<p>等温なので \(\Delta U=0\) → \(Q_\mathrm{max} = W_\mathrm{max} = NRT\log(V'/V)\)。理想気体では等温で吸った熱が全部仕事に化けるという特殊性がある(他の物質では \(\Delta U\ne 0\) なので \(Q\ne W\))。</p>
+
+<h3>ポアソンの関係式(断熱準静)</h3>
+<p>断熱準静で微小変化 \(T\to T+dT, V\to V+dV\)。断熱 \(dQ=0\) なので第一法則は \(dU = -p \, dV\)(系が外にする仕事の分だけ内部エネルギーが減る):
+\[
+cNR \, dT = -\frac{NRT}{V}\,dV \;\Rightarrow\; \frac{1}{T}\,dT = -\frac{1}{c}\,\frac{1}{V}\,dV.
+\]
+両辺を積分すると \(\log T = -\frac{1}{c}\log V + \text{const}\)、指数を戻して
+\[
+\boxed{T^c V = \text{定数}.}
+\]
+これが <strong>ポアソンの関係式</strong>。断熱 \(\gamma = (c+1)/c\) を使えば \(PV^\gamma = \text{定数}\) の形にもなる(教科書版)。
+</p>
+
+<figure class="slidefig"><img src="slides/lec05/p-18.png" alt=""><figcaption>▶ 第5回スライド p18: ポアソン関係式 \(T^c V = \) 一定 を使ってカルノー関数 \(f(T,T') = T'/T\) を導く流れ(上の導出の応用)</figcaption></figure>
+
+<h3>典型問題</h3>
+<p>「単原子理想気体1モルを \(T=300\,\mathrm{K}, V=22.4\,\mathrm{L}\) から準静的に等温膨張させ \(V' = 44.8\,\mathrm{L}\) にしたときの仕事と吸熱量は」<br>
+答: \(W_\mathrm{max} = Q_\mathrm{max} = 1\cdot 8.31 \cdot 300 \cdot \log 2 \approx 1730\,\mathrm{J}\)。</p>
+<p>「同じ気体を準静的に断熱膨張させ体積が2倍になった。温度は何倍になるか」<br>
+答: \(T^c V = T'^c V'\)、\(c=3/2\) なので \(T'/T = (V/V')^{1/c} = (1/2)^{2/3} \approx 0.63\)。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> \(T^c V\) の \(c\) は <strong>定積熱容量を \(NR\) で割った無次元量</strong>(単原子で 3/2、2原子で 5/2)。教科書の \(\gamma = C_P/C_V\) と混同しない。<br>
+等温膨張で \(\Delta U=0\) は <strong>理想気体だから</strong>。実在気体では \(U\) は体積に少し依存し、\(\Delta U \ne 0\)。<br>
+\(u\) は物理には効かない定数。答案で \(U=cNRT\) と書いても本質は同じで、\(u\) は「基準の取り方に対応する加算定数」と 1 行添えれば十分。
+</div>
+
+<p class="bridge">→ ここまでの結果 \(Q_\mathrm{max}/T = NR\log(V'/V)\) は「\(T\) で割ると状態量になる」ことを示唆している。これを一般化した状態量が <strong>エントロピー</strong>。</p>
+</section>
+
+<!-- ============ 9. エントロピー原理 ============ -->
+<section>
+<h2 id="sec9">9. エントロピー原理(第7回・推定補完)</h2>
+<figure class="slidefig"><img src="slides/lec06/p-03.png" alt=""><figcaption>▶ 第6回スライド p03: カルノーサイクルとカルノー効率 η0=1-T_L/T_H(Q_H/T_H=Q_L/T_L が dQ_max/T の状態量性の根拠)</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec04/p-11.png" alt=""><figcaption>▶ 第4回スライド p11: 断熱操作の一方向性。T*&lt;T では逆向きが禁止され、これがエントロピー原理 S(T;X)≦S(T&#x27;;X&#x27;) の物理的正体</figcaption></figure>
+
+
+<div class="estimated">
+<strong>※本節は推定補完:</strong> 第7回の実スライドが手元に無いため、シラバス指定の田崎晴明『熱力学 — 現代的な視点から』(培風館)の章構成から推定して作成した。定義の位置づけ・記号は原山講義と細部が異なる可能性がある。<strong>結論の式(\(dS = dQ_\mathrm{max}/T\), \(1/T = \partial S/\partial U\), 断熱可能性のエントロピー判定)は熱力学の標準結果なので、どの流儀でも成り立つ</strong>。
+</div>
+
+<div class="key-point">
+<strong>エントロピー \(S\) の定義(田崎流):</strong> 平衡状態 \((T;V,N)\) に、以下の性質を持つ状態量 \(S(T;V,N)\) が存在する。
+\[
+S(T;V,N) - S(T;V_0,N) = \int_{V_0}^V \frac{d Q_\mathrm{max}}{T} = \frac{Q_\mathrm{max}\bigl((T;V_0,N)\to(T;V,N)\bigr)}{T}.
+\]
+より一般に \(U\) の関数として書けば
+\[
+S = S(U,V,N), \quad \boxed{\frac{1}{T} = \left(\frac{\partial S}{\partial U}\right)_{V,N}}, \quad \boxed{\frac{P}{T} = \left(\frac{\partial S}{\partial V}\right)_{U,N}}.
+\]
+<strong>エントロピー原理(第二法則の別表現):</strong> 断熱操作 \((T;X)\to(T';X')\) が可能であることの必要十分条件は
+\[
+S(T;X) \le S(T';X').
+\]
+準静的な断熱操作では等号、不可逆な断熱操作では狭義の \(\lt \)。<strong>孤立系のエントロピーは時間と共に増えるだけ(エントロピー増大則)</strong>。
+</div>
+
+<h3>なぜ \(Q_\mathrm{max}/T\) が状態量になるか(直感)</h3>
+<div class="example">
+<p>カルノーの定理から、可逆熱機関で \(Q_\mathrm{H}/T_\mathrm{H} = Q_\mathrm{L}/T_\mathrm{L}\)。これは「\(T\) で割った熱」が高温側と低温側で等しく保たれる、という主張。可逆サイクルの1周で
+\[
+\oint \frac{dQ_\mathrm{max}}{T} = 0.
+\]
+線積分がサイクル1周で0になるということは、\(dQ_\mathrm{max}/T\) は <strong>ある状態量 \(S\) の全微分</strong>。だから \(dS \equiv dQ_\mathrm{max}/T\) と定義すればつじつまが合う。<br>
+可逆でない場合はケルビン原理から \(\oint dQ/T \le 0\)(クラウジウスの不等式)、これが「不可逆でエントロピーが増える」の正体。</p>
+</div>
+
+<h3>断熱到達可能性の図(1次元アナロジー)</h3>
+<svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="background:#fafafa;border:1px solid #ccc;">
+<line x1="40" y1="150" x2="450" y2="150" stroke="#333" stroke-width="2"/>
+<text x="455" y="155" font-size="13">状態</text>
+<text x="30" y="45" font-size="13">S</text>
+<line x1="40" y1="150" x2="40" y2="30" stroke="#333" stroke-width="2"/>
+<!-- 状態A(低S)と状態B(高S) -->
+<circle cx="120" cy="120" r="5" fill="#1565c0"/>
+<text x="105" y="140" font-size="13" fill="#1565c0">A: S_A</text>
+<circle cx="360" cy="60" r="5" fill="#c62828"/>
+<text x="345" y="50" font-size="13" fill="#c62828">B: S_B &gt; S_A</text>
+<!-- 矢印: A→Bは可能(実線)、B→Aは不可能(破線に×) -->
+<path d="M 130 118 Q 240 80 350 62" fill="none" stroke="#43a047" stroke-width="2.5"/>
+<polygon points="355,60 344,58 348,68" fill="#43a047"/>
+<text x="200" y="90" font-size="13" fill="#43a047">断熱で A→B: 可能</text>
+<path d="M 350 68 Q 240 108 130 126" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="200" y="180" font-size="13" fill="#e53935">断熱で B→A: 不可能 (S 減少)</text>
+</svg>
+<p class="legend">エントロピーが増える方向にだけ断熱操作は進める。減る向きは第二法則で禁止。</p>
+
+<h3>示量性と加法性</h3>
+<p>\(S\) は <strong>示量変数</strong>。系を \(\lambda\) 倍拡大すると \(S(\lambda U,\lambda V,\lambda N) = \lambda S(U,V,N)\)。2つの独立な系 A, B を合わせた合成系のエントロピーは <strong>和</strong>:
+\[
+S_\mathrm{A+B} = S_\mathrm{A} + S_\mathrm{B}.
+\]
+これがミクロカノニカルでの \(S = k_\mathrm{B}\log\Omega\) の基礎(状態数の <strong>積</strong> の対数が和になる、というのがマクロで見えた形)。</p>
+
+<h3>理想気体のエントロピー(具体計算)</h3>
+<p>等温準静で \(dQ_\mathrm{max} = P\,dV = (NRT/V)dV\)、\(T\) 固定なので
+\[
+S(T;V,N) - S(T;V_0,N) = NR\log\frac{V}{V_0}.
+\]
+また \(V\) 固定で温度を上げると \(dQ = C_V\,dT = cNR\,dT\)、\(T\) で割って積分:
+\[
+S(T;V,N) - S(T_0;V,N) = cNR\log\frac{T}{T_0}.
+\]
+合わせて
+\[
+\boxed{S(T;V,N) = NR\left(c\log T + \log V\right) + \text{const}\cdot N.}
+\]
+これが理想気体のエントロピー(定数部分は基準点依存)。</p>
+
+<h3>典型問題</h3>
+<p>「エントロピー原理を述べよ。断熱操作 \((T;V,N)\to(T';V',N)\) が可能である条件をエントロピーで書け」<br>
+答: <strong>\(S(T';V',N) \ge S(T;V,N)\)</strong> が必要十分。等号は準静的な場合のみ。</p>
+<p>「\(1\,\mathrm{mol}\) の理想気体を等温 \(T\) で体積 \(V\to 2V\) に準静膨張させたときのエントロピー変化は」<br>
+答: \(\Delta S = R\log 2\)。単位は J/K。</p>
+<p>「\((\partial S/\partial U)_{V,N} = 1/T\) を、\(dS = dQ_\mathrm{max}/T\) と第一法則から導け」<br>
+答: 体積・粒子数固定で系にエネルギー \(dU\) を可逆に加えると \(dW=0\)、\(dQ_\mathrm{max} = dU\)。よって \(dS = dU/T\)、両辺 \(dU\) で割って \(\partial S/\partial U = 1/T\)。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> エントロピーは <strong>孤立系(断熱系)</strong> でしか単調増加しない。温度環境と接触した系のエントロピーは減ることもある(その分、環境のエントロピーが増えて全体では増える)。<br>
+定義式の分母は \(T\)(絶対温度)。摂氏で計算すると符号すら狂う。<br>
+「\(dS = dQ/T\)」の \(dQ\) は <strong>可逆過程の熱</strong>(\(Q_\mathrm{max}\))。不可逆過程では \(dS \gt  dQ/T\) で、\(dQ/T\) はエントロピー変化「未満」の量になる(クラウジウスの不等式)。<br>
+熱容量 \(C_V\) と混同しない。\(C_V = (\partial U/\partial T)_V\)、\(S\) は積分量。
+</div>
+
+<p class="bridge">→ 次は等温環境という現実的な設定。エントロピーを使って \(U\) から独立変数を \(T\) に切り替えたのが <strong>ヘルムホルツの自由エネルギー \(F = U - TS\)</strong>。</p>
+</section>
+
+<!-- ============ 10. ヘルムホルツの自由エネルギー ============ -->
+<section>
+<h2 id="sec10">10. ヘルムホルツの自由エネルギー \(F = U - TS\)(第8回・推定補完)</h2>
+<figure class="slidefig"><img src="slides/lec04/p-01.png" alt=""><figcaption>▶ 第4回スライド p1: 等温サイクルで W≦W&#x27;(最大仕事の原理)。準静操作の仕事が最大になり、これが「取り出せる仕事の上限 = -ΔF」の根拠</figcaption></figure>
+
+
+<div class="estimated">
+<strong>※本節は推定補完:</strong> 第8回の実スライドが手元に無いため、田崎『熱力学』第4章「エントロピーと自由エネルギー」の標準構成から推定した。<strong>結論(\(W_\mathrm{on}\ge\Delta F\)、\(S=-\partial F/\partial T\)、ルジャンドル変換の枠組み)は熱力学の標準結果</strong>。原山講義での符号規約は本節と同じく「系が外界にする仕事を正」で統一している(第3回の定義と整合)。
+</div>
+
+<div class="key-point">
+<strong>ヘルムホルツの自由エネルギー:</strong>
+\[
+\boxed{F(T;V,N) \equiv U(T;V,N) - T\,S(T;V,N).}
+\]
+これはエントロピー \(S\) を使った \(U(S,V,N)\) の <strong>ルジャンドル変換</strong>: 独立変数を \((S,V,N)\) から \((T,V,N)\) に切り替える。<br><br>
+<strong>最小仕事(最大取り出し仕事)の原理:</strong> 温度 \(T\) の熱浴に接している系を等温操作で \((T;V,N)\to(T;V',N)\) に変えるとき、<strong>外界が系にする仕事</strong> \(W_\mathrm{on}\)(= 系が外界にする仕事の逆符号)は
+\[
+W_\mathrm{on} \ge F(T;V',N) - F(T;V,N) = \Delta F.
+\]
+等号は準静(可逆)のとき。逆に系が取り出せる仕事は
+\[
+W_\mathrm{out} = -W_\mathrm{on} \le -\Delta F.
+\]
+「等温環境で取り出せる最大仕事 = 自由エネルギーの減少 \(-\Delta F\)」。
+</div>
+
+<h3>なぜ \(F\) が「等温での中心量」になるか</h3>
+<div class="example">
+<p>等温操作 \((T;V)\to(T;V')\) では第一法則 \(W = -\Delta U + Q\)、可逆なら \(Q_\mathrm{max} = T\Delta S\)。系が外にする仕事の最大値は
+\[
+W_\mathrm{max} = -\Delta U + T\Delta S = -\Delta(U - TS) = -\Delta F.
+\]
+つまり <strong>\(F\) の減少がそのまま取り出せる仕事の上限</strong>。等温準静を可逆機関(逆に動かせる)として使うと <strong>電池・燃料電池の最大取り出し電気仕事</strong> が計算できる。</p>
+<p><strong>電気系アナロジー:</strong> 電池の起電力 \(\varepsilon\)、電荷 \(q\) が \(0\to Q\) と流れて外部負荷で仕事する。可逆極限で取り出せる電気仕事は \(W_\mathrm{max} = -\Delta F\)。熱として逃げる分 \(T\Delta S\) は \(F\) から差し引かれている。だから <strong>\(\Delta U\) 全部が仕事に化けるわけではない</strong>。「自由に取り出せる」エネルギーだけが \(F\)。</p>
+</div>
+
+<h3>\(F\) からの微分公式</h3>
+<p>\(dF = dU - T\,dS - S\,dT\)。第一法則の可逆形 \(dU = T\,dS - P\,dV\) を代入すると \(dS\) が消えて
+\[
+dF = -S\,dT - P\,dV.
+\]
+これを \((T,V)\) 独立変数の全微分として読むと
+\[
+\boxed{S = -\left(\frac{\partial F}{\partial T}\right)_{V,N}, \quad P = -\left(\frac{\partial F}{\partial V}\right)_{T,N}.}
+\]
+「\(F\) を知れば、\(T\) 微分でエントロピーが、\(V\) 微分で圧力が出る」。これは統計力学の \(F = -\frac{1}{\beta}\log Z\) と直結する(第13回の公式を思い出す)。</p>
+
+<h3>ルジャンドル変換の意味</h3>
+<p>\(U(S,V,N)\) の独立変数を \((T,V,N)\) に切り替えたのが \(F(T,V,N)\)。エントロピー \(S\) は測りにくいが、温度 \(T\) は測れるから、<strong>実験と対応させるには \(F\) のほうが使いやすい</strong>。<br>
+形式的にはラグランジアン \(L(q,\dot q)\) からハミルトニアン \(H(q,p)\) に移るのと同じ変換(\(p = \partial L/\partial \dot q\) に切り替え)。<br>
+熱力学の4つの自由エネルギー: \(U(S,V), F(T,V), H(S,P), G(T,P)\) はすべてルジャンドル変換で繋がる。</p>
+
+<h3>凸性(安定性)</h3>
+<p>\(F\) は温度 \(T\) について <strong>上に凹</strong>、体積 \(V\) について <strong>下に凸</strong>:
+\[
+\left(\frac{\partial^2 F}{\partial T^2}\right)_V = -\frac{C_V}{T} \le 0, \quad \left(\frac{\partial^2 F}{\partial V^2}\right)_T = -\left(\frac{\partial P}{\partial V}\right)_T \ge 0.
+\]
+これは <strong>熱容量が正 \(C_V\ge 0\)</strong>、<strong>圧縮率が正 \(\kappa_T\ge 0\)</strong> という物理的安定性の言い換え。凸性が破れる領域では相分離が起きる(第18節で回収する)。</p>
+
+<h3>理想気体の \(F\)</h3>
+<p>先ほど求めた \(U = cNRT + Nu\), \(S = NR(c\log T + \log V) + \text{const}\cdot N\) から
+\[
+F(T;V,N) = cNRT + Nu - T \cdot NR(c\log T + \log V) - \text{const}\cdot NT.
+\]
+\(V\) 依存だけ取り出すと \(F = -NRT\log V + (V\text{に依らない項})\)。これから \(P = -\partial F/\partial V = NRT/V\)、状態方程式が回復する。\(S = -\partial F/\partial T\) からも先ほどの \(S\) の式が回復する。<strong>整合性が取れている</strong>。</p>
+
+<h3>典型問題</h3>
+<p>「ヘルムホルツの自由エネルギーの定義を書き、等温操作で系が取り出せる最大仕事が \(-\Delta F\) に等しいことを示せ」<br>
+答: \(F \equiv U - TS\)。等温 \(T\) 固定で \(\Delta F = \Delta U - T\Delta S\)。可逆等温では \(Q_\mathrm{max} = T\Delta S\) だから \(W_\mathrm{max} = -\Delta U + Q_\mathrm{max} = -\Delta U + T\Delta S = -\Delta F\)。</p>
+<p>「\(S = -(\partial F/\partial T)_{V,N}, P = -(\partial F/\partial V)_{T,N}\) を \(F\) の全微分から導け」<br>
+答: \(dF = dU - T\,dS - S\,dT = (T\,dS - P\,dV) - T\,dS - S\,dT = -S\,dT - P\,dV\)。両辺を \(dT, dV\) の係数比較で結論。</p>
+<p>「1モルの理想気体を等温 \(T\) で \(V\to 2V\) に準静的に膨張させたときの \(\Delta F\) と系が取り出す仕事を求めよ」<br>
+答: \(\Delta F = -RT\log 2\)、取り出す仕事 \(W = -\Delta F = RT\log 2\)。第8回の理想気体の \(W_\mathrm{max}\) と一致。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> \(F\) の減少は <strong>等温操作でだけ</strong> 取り出せる仕事の上限に等しい。断熱では別で(そのときは \(U\) の減少が仕事の上限)。<br>
+「自由」という名前は「自由に仕事に取り出せる」の意味であって、\(F=0\) が基準状態、ではない。<br>
+\(F\) と \(U\) の混同: \(F = U - TS\) なので \(F \lt  U\) が普通(\(TS \gt  0\))。だから <strong>系のエネルギー \(U\) を全部仕事にはできない</strong>。差 \(TS\) が「熱として逃げる分」。<br>
+記号: 田崎教科書では \(F\) を使うが、テキストによっては \(A\)(Arbeit)を使う流儀もある。試験の記号は問題文に従う。<br>
+「最小仕事」= 系を変化させるのに <strong>必要な</strong> 仕事の最小値(=\(\Delta F\))。「最大仕事」= 系から <strong>取り出せる</strong> 仕事の最大値(=\(-\Delta F\))。同じ内容を別方向から言っているだけ。
+</div>
+
+<p class="bridge">→ ここまでが熱力学(マクロ)の論理。後半はミクロな量子状態から同じマクロ結果を出す統計力学を扱う。出発点は <strong>等重率の原理</strong>。統計力学で計算する \(Z\) から \(F = -\frac{1}{\beta}\log Z\) が出ることが、この節の \(F\) と結びつく。</p>
+</section>
+
+<!-- ============ 11. 等重率の原理 ============ -->
+<section>
+<h2 id="sec11">11. 統計力学の前提 — 等重率の原理</h2>
+<figure class="slidefig"><img src="slides/lec09/p-07.png" alt=""><figcaption>▶ 第9回スライド p07: 統計力学の核心 — マクロな平衡状態は1つでも対応するミクロ状態は膨大で、マクロ測定値はそれら全状態にわたる平均に等しい(等重率の背景)</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec09/p-03.png" alt=""><figcaption>▶ 第9回スライド p03: 同じマクロ状態(箱の中の気体)に対応するミクロ状態(粒子配置)は無数に存在する</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec09/p-02.png" alt=""><figcaption>▶ 第9回スライド p02: コイン投げの全パターン列挙。回数が増えるほど『表半分・裏半分』の場合の数が圧倒的に多くなる(等確率・状態の数え上げのイメージ)</figcaption></figure>
+
+
+<div class="key-point">
+<strong>等重率の原理:</strong> マクロな平衡状態 \((U,V,N)\) において、エネルギーがほぼ \(U\) であるような <strong>「許される量子状態」のすべてが等しい確率で出現する</strong>。これを採用する確率モデルを <strong>ミクロカノニカル分布</strong> という。
+\[
+U - V\delta \lt  E_i \le U \;\Rightarrow\; p_i = \frac{1}{\Omega(U)}, \quad \Omega = \#\{\text{許される量子状態}\}.
+\]
+</div>
+
+<h3>なぜ「等重率」と仮定するのか</h3>
+<div class="example">
+<p>マクロ状態1つに対応するミクロ状態は膨大(\(10^{10^{23}}\) のオーダー)。これらのうちどれが選ばれるか、原理的にはミクロな初期条件で決まるが、実際は <strong>計測精度内ではほとんど区別できない</strong>。だから「区別できないなら等確率と置いてしまう」のが等重率の原理。<br>
+これは <strong>仮定</strong> であって導出されるものではない(熱力学第0法則的な公理)。実験との一致で正当化される。</p>
+<p>ミクロカノニカルでの熱力学的エントロピーは <strong>\(S = k_\mathrm{B}\log\Omega\)</strong>(ボルツマンの関係式)。第9回で導入したエントロピーがミクロで見ると「許される状態数の対数」に対応する。</p>
+</div>
+
+<h3>典型問題</h3>
+<p>「等重率の原理を述べよ」「ミクロカノニカル分布とは何か」<br>
+答: 上の枠の通り。<strong>「エネルギーがほぼ \(U\) であるような許される量子状態が等確率で出現すると仮定する確率モデル」</strong>。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 「等確率」なのは <strong>許される(エネルギーがほぼ \(U\) の)量子状態</strong> だけ。全ての量子状態が等確率ではない。<br>
+「ミクロカノニカル」は <strong>孤立系(エネルギー固定)</strong> の分布。次の「カノニカル」(温度固定)とは別物。
+</div>
+
+<p class="bridge">→ 実験室では「エネルギー固定」より「温度固定」の状況が多い。注目系を熱浴に接続したときの分布が <strong>カノニカル分布</strong>。</p>
+</section>
+
+<!-- ============ 12. カノニカル分布 ============ -->
+<section>
+<h2 id="sec12">12. カノニカル分布と分配関数</h2>
+<figure class="slidefig"><img src="slides/lec09/p-16.png" alt=""><figcaption>▶ 第9回スライド p16: カノニカル分布の設定 — 小さな注目系が大きな熱浴(リザバー)と温度Tで接触</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec09/p-18.png" alt=""><figcaption>▶ 第9回スライド p18: 全系をミクロカノニカルで扱い、熱浴の状態数Ω_Rから注目系の出現確率p_iを導く</figcaption></figure>
+
+
+<div class="key-point">
+<strong>カノニカル分布:</strong> 温度 \(T\) の熱浴に接続された系のエネルギー固有状態 \(i\)(エネルギー \(E_i\))が出現する確率は
+\[
+p_i^{(\mathrm{can},\beta)} = \frac{e^{-\beta E_i}}{Z(\beta)}, \quad
+\boxed{Z(\beta) \equiv \sum_i e^{-\beta E_i}}, \quad
+\beta = \frac{1}{k_\mathrm{B} T}.
+\]
+\(Z(\beta)\):<strong>分配関数</strong>、\(e^{-\beta E_i}\):<strong>ボルツマン因子</strong>、\(\beta\):<strong>逆温度</strong>、\(k_\mathrm{B} = R/N_A\):<strong>ボルツマン定数</strong>。
+</div>
+
+<h3>導出のあらすじ</h3>
+<div class="example">
+<p>「注目系 + 熱浴」全体をミクロカノニカル(全エネルギー \(U_\mathrm{tot}\) 固定)で扱う。注目系が固有状態 \(i\) にあるとき、熱浴のエネルギーは \(U_\mathrm{tot} - E_i\) に制約される。熱浴の状態数を \(\Omega_\mathrm{R}(B)\) とすると、状態 \(i\) の出現確率は</p>
+\[
+p_i \propto \Omega_\mathrm{R}(U_\mathrm{tot} - E_i).
+\]
+<p>\(\log \Omega_\mathrm{R}\) を \(E_i\) について1次まで展開すると \(\log \Omega_\mathrm{R}(U_\mathrm{tot}) - \beta E_i\)。\(\beta \equiv \partial \log\Omega_\mathrm{R}/\partial U\) と置けば \(p_i \propto e^{-\beta E_i}\)。これがボルツマン因子の起源。</p>
+</div>
+
+<h3>主要公式(これ一式覚える)</h3>
+<table>
+<thead><tr><th>量</th><th>公式</th></tr></thead>
+<tbody>
+<tr><td>確率</td><td>\(p_i = e^{-\beta E_i}/Z(\beta)\)</td></tr>
+<tr><td>物理量の期待値</td><td>\(\langle\hat f\rangle_\beta^\mathrm{can} = \frac{1}{Z}\sum_i f_i \, e^{-\beta E_i}\)</td></tr>
+<tr><td>エネルギー期待値</td><td>\(\langle\hat H\rangle_\beta^\mathrm{can} = -\frac{\partial}{\partial \beta}\log Z(\beta)\)</td></tr>
+<tr><td>ヘルムホルツ自由エネルギー</td><td>\(F(\beta) \equiv -\frac{1}{\beta}\log Z(\beta)\)</td></tr>
+<tr><td>圧力(流体系)</td><td>\(P = \frac{1}{\beta}\,\frac{\partial}{\partial V}\log Z_V(\beta)\)</td></tr>
+<tr><td>エントロピー</td><td>\(S(\beta) = -\frac{\partial}{\partial T}F(\beta)\)</td></tr>
+</tbody>
+</table>
+<p>すべて <strong>\(\log Z\) の微分</strong> で取り出せる。「\(Z\) を計算すれば全部出る」が統計力学の中心メッセージ。第10回の \(S = -\partial F/\partial T\) がここでそのまま使える。</p>
+
+<h3>典型問題</h3>
+<p>「カノニカル分布における物理量 \(\hat H\)(エネルギー)の期待値が \(\langle\hat H\rangle = -\partial_\beta \log Z\) で書けることを示せ」<br>
+答: \(Z = \sum_i e^{-\beta E_i}\) を \(\beta\) で微分すると \(\partial_\beta Z = -\sum_i E_i e^{-\beta E_i} = -Z \langle\hat H\rangle\)。両辺 \(Z\) で割れば結論。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> \(\beta\) は <strong>温度ではなくて温度の逆数倍</strong>(\(\beta = 1/k_\mathrm{B}T\))。「\(\beta\) が大きい=低温」。<br>
+\(p_i\) の <strong>規格化定数が \(Z\)</strong>。\(p_i\) を計算するには結局 \(Z\) を求める必要がある。<br>
+和 \(\sum_i\) は <strong>全エネルギー固有状態</strong> について。状態数(縮退度)も忘れずに数える。
+</div>
+
+<p class="bridge">→ ここから4つの具体例で \(Z\) を計算する。最も単純な2準位系(常磁性スピン系)から。</p>
+</section>
+
+<!-- ============ 13. 期待値・自由エネルギー(主要公式) ============ -->
+<section>
+<h2 id="sec13">13. 期待値・自由エネルギーの公式(再掲・使い方)</h2>
+
+<div class="key-point">
+試験で <strong>導出できる必要</strong> がある式:
+\[
+\langle\hat H\rangle = -\frac{\partial}{\partial\beta}\log Z, \quad
+F = -\frac{1}{\beta}\log Z, \quad
+P = \frac{1}{\beta}\frac{\partial \log Z}{\partial V}.
+\]
+</div>
+
+<h3>導出のショート版</h3>
+<p><strong>\(\langle\hat H\rangle\):</strong></p>
+\[
+\frac{\partial \log Z}{\partial \beta} = \frac{1}{Z}\sum_i (-E_i) e^{-\beta E_i} = -\sum_i E_i p_i = -\langle\hat H\rangle.
+\]
+<p><strong>\(P\)(流体系):</strong> エネルギー固有値 \(E_i\) は箱の体積 \(V\) に依存する(後の理想気体例で \(E\propto 1/L^2 \propto V^{-2/3}\))。微小に体積を変えると系がする仕事 \(P\,dV = -dE_i\)。期待値で平均すると</p>
+\[
+P = -\left\langle \frac{\partial \hat H}{\partial V}\right\rangle = -\sum_i \frac{\partial E_i}{\partial V} p_i = \frac{1}{\beta}\frac{\partial \log Z}{\partial V}.
+\]
+
+<h3>典型問題</h3>
+<p>「\(P = \frac{1}{\beta}\partial_V \log Z\) を、固有値 \(E_i(V)\) が体積に依存することから導け」 — 上の3行で答える。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 「自由エネルギー」が <strong>2種類</strong> ある(ヘルムホルツ \(F\) とギブズ \(G\))。\(F = -\frac{1}{\beta}\log Z\) は <strong>ヘルムホルツ</strong>。\((T,V,N)\) の関数。第10回の熱力学的定義 \(F = U - TS\) とこの統計力学的定義が <strong>同じもの</strong> を指すことも重要。
+</div>
+
+<p class="bridge">→ 最初の具体例は、原山講義で最も丁寧に扱われる 2準位系(常磁性スピン)。\(Z\) の使い方を練習する。</p>
+</section>
+
+<!-- ============ 14. 2準位系(常磁性体・スピン系) ============ -->
+<section>
+<h2 id="sec14">14. 適用例: 2準位系(常磁性体・スピン系)</h2>
+
+<div class="key-point">
+<strong>設定(第11回スライド):</strong> 一様な磁場 \(\boldsymbol H = (0,0,H)\) 中に固定された \(N\) 個の電子スピン。原子核まわりの軌道は低いエネルギー固有状態に凍結、<strong>スピン磁気モーメントの向きだけが自由度</strong>。スピン変数 \(\sigma_j\in\{+1,-1\}\)(上向き / 下向き)、大きさ \(\mu_0 \simeq 9.28\times 10^{-24}\,\mathrm{J/T}\)(ボーア磁子相当)。1個のスピンのエネルギー
+\[
+E_\sigma = -\mu_0 H \sigma, \quad \Delta E = 2\mu_0 H.
+\]
+これが <strong>2準位系の原型</strong>。全系のエネルギーは
+\[
+E_{(\sigma_1,\ldots,\sigma_N)} = \sum_{j=1}^N (-\mu_0 H \sigma_j).
+\]
+</div>
+
+<h3>スピン1個の分配関数と期待値</h3>
+\[
+Z_1(\beta,H) = e^{\beta\mu_0 H} + e^{-\beta\mu_0 H} = 2\cosh(\beta\mu_0 H).
+\]
+<p>スピン変数の期待値は</p>
+\[
+\langle\hat\sigma\rangle_{\beta,H}^\mathrm{can} = \frac{(+1)e^{\beta\mu_0 H} + (-1)e^{-\beta\mu_0 H}}{Z_1(\beta,H)} = \tanh(\beta\mu_0 H).
+\]
+
+<h3>\(N\) 個(相互作用なし)の磁化 \(\hat m\)</h3>
+<p>磁化を <strong>1粒子あたりの磁気モーメント平均</strong> として定義する:</p>
+\[
+\hat m \equiv \frac{1}{N}\sum_{j=1}^N \mu_0 \hat\sigma_j, \quad
+\langle\hat m\rangle_{\beta,H}^\mathrm{can} = \mu_0 \tanh(\beta\mu_0 H).
+\]
+<p>スピン間相互作用なしなので、\(N\) 個は独立に扱えて1個の答えと同じ形。\(\beta\mu_0 H\) が大きい(低温 or 強磁場)極限で \(\pm\mu_0\) に飽和、小さい極限で0。</p>
+
+<h3>tanh磁化曲線(SVGで再描画)</h3>
+<svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg" style="background:#fafafa;border:1px solid #ccc;">
+<!-- 軸 -->
+<line x1="30" y1="130" x2="420" y2="130" stroke="#333" stroke-width="1.5"/>
+<line x1="220" y1="20" x2="220" y2="240" stroke="#333" stroke-width="1.5"/>
+<!-- 飽和線(±μ0) -->
+<line x1="30" y1="50" x2="420" y2="50" stroke="#999" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="30" y1="210" x2="420" y2="210" stroke="#999" stroke-width="1" stroke-dasharray="4 3"/>
+<!-- tanh曲線: 中心(220,130), 振幅80(縦), 傾き調整。関数 y=130-80*tanh((x-220)/50) を離散点で -->
+<polyline fill="none" stroke="#0d47a1" stroke-width="2.5" points="
+30,209.9 50,209.6 70,208.7 90,206.5 110,201.9 130,193.4 150,179.9 170,161.2 190,141.5 210,128.7 220,130 230,131.3 250,118.8 270,100.1 290,80.6 310,66.7 330,58.5 350,53.5 370,51.3 390,50.4 410,50.1"/>
+<!-- ラベル -->
+<text x="425" y="134" font-size="13">H</text>
+<text x="205" y="18" font-size="13">⟨m⟩</text>
+<text x="185" y="46" font-size="12" fill="#666">+μ₀</text>
+<text x="185" y="222" font-size="12" fill="#666">−μ₀</text>
+<text x="228" y="146" font-size="11" fill="#666">0</text>
+<!-- 傾き注記 -->
+<text x="235" y="105" font-size="11" fill="#43a047">原点で傾き μ₀²β</text>
+</svg>
+<p class="legend">スピン1個の磁化 \(\langle\hat m\rangle = \mu_0\tanh(\beta\mu_0 H)\)。原点付近では磁場に比例して立ち上がり(傾き \(\mu_0^2\beta = \chi\)、キュリー則)、強磁場では \(\pm\mu_0\) に <strong>飽和</strong>。低温ほど飽和が早い(傾きが急)。</p>
+
+<h3>磁化率(キュリー則)</h3>
+<p>磁化率 \(\chi(\beta)\) は「磁場を1増やしたときに磁化がどれだけ増えるか」(\(H=0\) 付近の応答):</p>
+\[
+\chi(\beta) \equiv \left.\frac{\partial\langle\hat m\rangle}{\partial H}\right|_{H=0}
+= \left.\frac{\mu_0\cdot\beta\mu_0}{\cosh^2(\beta\mu_0 H)}\right|_{H=0}
+= \mu_0^2\beta = \boxed{\frac{\mu_0^2}{k_\mathrm{B}T}}.
+\]
+<p>これが <strong>キュリー則</strong>。「常磁性体の磁化率は絶対温度に反比例」。温度が下がるほど磁場に応答しやすくなる感覚が式に出ている。</p>
+
+<h3>スピンが2つ、相互作用あり(交換相互作用)</h3>
+<p>実物質ではスピン同士に相互作用がある。2つずつペアを組んで相互作用する場合(スライドの模式図)、全系のエネルギー固有値は</p>
+\[
+E_{(\sigma_1,\ldots,\sigma_N)} = -J\sum_{i=1}^{N/2}\sigma_{2i-1}\sigma_{2i} + \sum_{j=1}^N (-\mu_0 H\sigma_j).
+\]
+<p>\(J\):<strong>交換相互作用定数</strong>(物質固有)。\(J\gt 0\) なら隣り合うスピンは同じ向きを向きやすい(強磁性的)、\(J\lt 0\) なら逆向き(反強磁性的)。ペア内相互作用エネルギーは
+\[
+-J\sigma_{2i-1}\sigma_{2i} = \begin{cases} -J &amp; (\sigma_{2i-1}=\sigma_{2i}) \\ +J &amp; (\sigma_{2i-1}\ne\sigma_{2i}) \end{cases}.
+\]
+</p>
+
+<h3>2スピンの分配関数</h3>
+<p>ペア1つ(\(\sigma_1,\sigma_2\))を独立に扱う。4状態を全部足し上げる:</p>
+\[
+Z_2(\beta,H) = e^{\beta J + 2\beta\mu_0 H} + e^{-\beta J} + e^{-\beta J} + e^{\beta J - 2\beta\mu_0 H} = 2\bigl\{e^{\beta J}\cosh(2\beta\mu_0 H) + e^{-\beta J}\bigr\}.
+\]
+<p>2つ揃って上向き / 下向きは \(-J - 2\mu_0 H\sigma\)(\(\sigma\) は共通の向き)。反対向きペアは \(+J\)、磁場との結合はキャンセル。</p>
+
+<h3>2スピン系の磁化率(相互作用あり)</h3>
+<p>1ペアあたりの磁気モーメントの和の期待値を計算して \(H\) で微分、\(H=0\) 極限:</p>
+\[
+\chi(\beta) = \frac{2\mu_0^2 \beta}{1 + e^{-2\beta J}}.
+\]
+<p>これを高温 / 低温、\(J\) の符号で整理:</p>
+<table>
+<thead><tr><th>極限</th><th>条件</th><th>\(\chi(\beta)\)</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td>高温</td><td>\(\beta|J|\ll 1\)(\(T\gg |J|/k_\mathrm{B}\))</td><td>\(\approx \mu_0^2\beta = \mu_0^2/k_\mathrm{B}T\)</td><td>相互作用が効かなくなり <strong>キュリー則に一致</strong></td></tr>
+<tr><td>低温, \(J\gt 0\)</td><td>\(\beta J\gg 1\)</td><td>\(\approx 2\mu_0^2\beta = 2\mu_0^2/k_\mathrm{B}T\)</td><td>2スピンが1つに揃って動くので実効的な磁気モーメントが2倍(2倍のキュリー則)</td></tr>
+<tr><td>低温, \(J\lt 0\)</td><td>\(\beta|J|\gg 1\)</td><td>\(\approx 2\mu_0^2\beta \, e^{-2\beta|J|}\)</td><td>反強磁性的にペアで打ち消し合い、磁化率は <strong>指数的に0</strong> に落ちる</td></tr>
+</tbody>
+</table>
+
+<h3>磁化率の温度依存(SVGで再描画)</h3>
+<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg" style="background:#fafafa;border:1px solid #ccc;">
+<!-- 左パネル: J>0 (低温で発散) -->
+<g>
+<line x1="30" y1="200" x2="220" y2="200" stroke="#333" stroke-width="1.5"/>
+<line x1="30" y1="200" x2="30" y2="20" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="204" font-size="12">k_B T / J</text>
+<text x="20" y="18" font-size="12">χ</text>
+<text x="80" y="35" font-size="12" fill="#c62828">J &gt; 0 (強磁性的)</text>
+<!-- J>0 曲線: 低温発散→高温1/Tで減衰 -->
+<path d="M 33 25 Q 40 60 55 90 Q 75 125 105 160 Q 145 185 220 197" fill="none" stroke="#c62828" stroke-width="2.5"/>
+</g>
+<!-- 右パネル: J<0 (山型) -->
+<g>
+<line x1="260" y1="200" x2="450" y2="200" stroke="#333" stroke-width="1.5"/>
+<line x1="260" y1="200" x2="260" y2="20" stroke="#333" stroke-width="1.5"/>
+<text x="455" y="204" font-size="12">k_B T / |J|</text>
+<text x="250" y="18" font-size="12">χ</text>
+<text x="310" y="35" font-size="12" fill="#1565c0">J &lt; 0 (反強磁性的)</text>
+<!-- J<0 曲線: 低温で0→中間温度でピーク→高温で1/Tで減衰 -->
+<path d="M 263 200 Q 285 195 300 175 Q 315 145 335 110 Q 355 90 375 100 Q 410 125 450 165" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+</g>
+</svg>
+<p class="legend">相互作用ありの磁化率 \(\chi(\beta) = 2\mu_0^2\beta/(1+e^{-2\beta J})\) の概形。<strong>\(J\gt 0\)</strong>: 低温で発散に近づく(強磁性の兆候)。<strong>\(J\lt 0\)</strong>: 低温で指数的に0、中間温度でピーク、高温で \(1/T\) に漸近する山型。両者とも高温では \(\mu_0^2/k_\mathrm{B}T\)(キュリー則)に収束する。</p>
+
+<h3>電気・情報系アナロジー</h3>
+<div class="example">
+<p><strong>MRI・NMR:</strong> 磁場中のプロトンスピンが \(\pm 1\) の2準位。信号強度が磁化 \(\langle\hat m\rangle\) に比例、温度に反比例(キュリー則)。だから低温にすれば信号が強くなるが、実用上は液体窒素以下は難しい。<br>
+<strong>ハードディスク・磁気メモリ:</strong> 強磁性体(\(J\gt 0\))の集団磁化を情報0/1に使う。低温で自発磁化が残ることが記憶保持の物理。<br>
+<strong>2状態回路のノイズ:</strong> メモリセルの熱擾乱による反転確率は \(e^{-\Delta E/k_\mathrm{B}T}\)。\(\Delta E = 2\mu_0 H\) を大きくする(強い磁場・大きなセル)ほど反転しにくい。</p>
+</div>
+
+<h3>高温・低温極限(1スピン)</h3>
+<table>
+<thead><tr><th>極限</th><th>\(\beta\mu_0 H\)</th><th>\(\langle\hat\sigma\rangle\)</th><th>物理的意味</th></tr></thead>
+<tbody>
+<tr><td>低温 \(k_\mathrm{B}T \ll \mu_0 H\)</td><td>\(\gg 1\)</td><td>\(\approx +1\)</td><td>磁場方向に <strong>凍結</strong>。飽和磁化</td></tr>
+<tr><td>高温 \(k_\mathrm{B}T \gg \mu_0 H\)</td><td>\(\ll 1\)</td><td>\(\approx \beta\mu_0 H\)</td><td>ランダム、磁化は磁場に比例(キュリー則)</td></tr>
+</tbody>
+</table>
+
+<h3>典型問題</h3>
+<p><strong>(a)</strong> 「一様磁場中のスピン1個の分配関数 \(Z_1(\beta,H)\) と磁化 \(\langle\hat m\rangle\) を求めよ」<br>
+答: \(Z_1 = 2\cosh(\beta\mu_0 H)\)、\(\langle\hat m\rangle = \mu_0\tanh(\beta\mu_0 H)\)。</p>
+<p><strong>(b)</strong> 「常磁性体の磁化率がキュリー則 \(\chi=\mu_0^2/k_\mathrm{B}T\) に従うことを示せ」<br>
+答: \(\chi = \partial\langle\hat m\rangle/\partial H|_{H=0} = \mu_0^2\beta/\cosh^2(0) = \mu_0^2\beta\)。\(\beta=1/k_\mathrm{B}T\) を代入。</p>
+<p><strong>(c)</strong> 「交換相互作用 \(J\) を含む2スピン系の分配関数 \(Z_2(\beta,H)\) を書き下せ」<br>
+答: 4つの \((\sigma_1,\sigma_2)\) 状態を列挙して \(Z_2 = 2\{e^{\beta J}\cosh(2\beta\mu_0 H)+e^{-\beta J}\}\)。</p>
+<p><strong>(d)</strong> 「(c) の系の磁化率が \(\chi = 2\mu_0^2\beta/(1+e^{-2\beta J})\) となることを確認し、\(J\gt 0\) と \(J\lt 0\) の低温挙動を比較せよ」<br>
+答: \(J\gt 0\) では \(e^{-2\beta J}\to 0\) で \(\chi\to 2\mu_0^2\beta\)、\(J\lt 0\) では \(e^{-2\beta J}\to \infty\) で \(\chi\to 0\)(指数減衰)。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> スピン変数 \(\sigma\in\{+1,-1\}\) は無次元。物理量としての磁気モーメントは \(\mu_0\sigma\)。<br>
+<strong>磁化 \(\hat m\)</strong> の定義がテキストで揺れる。原山講義では <strong>1粒子あたりの平均磁気モーメント</strong>(1/N 因子付き)。試験では定義に従う。<br>
+交換相互作用 \(J\) は <strong>物質固有</strong> のパラメータで、電子の交換対称性から来る量子効果。単純な磁気双極子相互作用(遠距離)とは別物。<br>
+「2つずつ相互作用がある場合」はスライドの単純化モデル。実際の強磁性体は全隣接ペアで相互作用があり、これがイジング模型に発展する(第18節の相転移で回収)。
+</div>
+
+<p class="bridge">→ 次は箱の中の理想気体。量子力学のシュレディンガー方程式から \(Z_{V,N}\) を求め、マクロな状態方程式 \(PV=Nk_\mathrm{B}T\) を導く。</p>
+</section>
+
+<!-- ============ 15. 理想気体 ============ -->
+<section>
+<h2 id="sec15">15. 適用例: 理想気体(箱の中の自由粒子)</h2>
+<figure class="slidefig"><img src="slides/lec10/p-05.png" alt=""><figcaption>▶ 第10回スライド p05: 一辺Lの立方体の箱に閉じ込めた自由粒子。壁で波動関数がゼロになる境界条件を課し、3方向に変数分離してエネルギー準位 E∝(nx²+ny²+nz²) を求める(この節の設定そのもの)</figcaption></figure>
+
+
+<div class="key-point">
+辺の長さ \(L\) の立方体の箱に閉じ込められた質量 \(m\) の自由粒子1個。シュレディンガー方程式の境界条件 \(\varphi=0\)(壁で)を解くと
+\[
+E_{n_x, n_y, n_z} = \frac{\pi^2 \hbar^2}{2mL^2}(n_x^2 + n_y^2 + n_z^2), \quad n_x, n_y, n_z = 1,2,\ldots
+\]
+\(N\) 個の独立な粒子の分配関数は(同種粒子で \(N!\) 除く)
+\[
+Z_{V,N}(\beta) = \frac{V^N}{N!}\left(\frac{m}{2\pi\hbar^2\beta}\right)^{3N/2}.
+\]
+</div>
+
+<h3>\(Z_{V,N}\) の導出ステップ</h3>
+<ol>
+<li><strong>1粒子の \(Z_1\):</strong>
+\[
+Z_1 = \sum_{n_x,n_y,n_z=1}^\infty e^{-\beta E_0(n_x^2+n_y^2+n_z^2)}, \quad E_0 \equiv \frac{\pi^2\hbar^2}{2mL^2}.
+\]
+3方向に分離して \(Z_1 = \left(\sum_n e^{-\beta E_0 n^2}\right)^3\)。
+</li>
+<li><strong>連続近似</strong>(\(\beta E_0 \ll 1\), マクロでは成り立つ): 和を積分に置き換え
+\[
+\sum_{n=1}^\infty e^{-\beta E_0 n^2} \approx \int_0^\infty dn\, e^{-\beta E_0 n^2} = \frac{1}{2}\sqrt{\frac{\pi}{\beta E_0}} = \sqrt{\frac{m}{2\pi\hbar^2\beta}}\,L.
+\]
+よって \(Z_1 = L^3 (m/2\pi\hbar^2\beta)^{3/2} = V (m/2\pi\hbar^2\beta)^{3/2}\)。
+</li>
+<li><strong>\(N\) 粒子(同種粒子):</strong> 独立だから \(Z_1^N\)、ただし入れ替えで重複するので \(N!\) で割る:
+\[
+Z_{V,N} = \frac{V^N}{N!}\left(\frac{m}{2\pi\hbar^2\beta}\right)^{3N/2}.
+\]
+</li>
+</ol>
+
+<h3>状態方程式の導出</h3>
+<p>\(\log Z_{V,N} = N\log V - \log N! + \frac{3N}{2}\log(m/2\pi\hbar^2\beta)\)。\(V\) 依存は最初の項だけ:
+\[
+P = \frac{1}{\beta}\frac{\partial \log Z_{V,N}}{\partial V} = \frac{1}{\beta}\frac{N}{V} = \frac{Nk_\mathrm{B}T}{V}.
+\]
+\[
+\boxed{PV = Nk_\mathrm{B}T.}
+\]
+ミクロな量子力学から、マクロな理想気体の状態方程式が <strong>導出</strong> された。\(N\)・\(V\)・\(T\) だけで決まり、粒子の質量 \(m\) も \(\hbar\) も式に現れないのが美しい。
+</p>
+
+<h3>エネルギー期待値</h3>
+\[
+\langle\hat H\rangle = -\frac{\partial \log Z_{V,N}}{\partial \beta} = -\frac{\partial}{\partial\beta}\left(-\frac{3N}{2}\log\beta + \cdots\right) = \frac{3N}{2\beta} = \frac{3}{2}N k_\mathrm{B}T.
+\]
+<p>これが <strong>エネルギー等分配則</strong>(3方向の運動の自由度 × \(\frac{1}{2}k_\mathrm{B}T\))。理想気体は \(c=3/2\)。</p>
+
+<h3>典型問題</h3>
+<p>「立方体箱の理想気体の分配関数 \(Z_{V,N}\) を求め、状態方程式 \(PV=Nk_\mathrm{B}T\) を導け」<br>
+→ 上の3ステップ + \(P\) の式。これは <strong>試験頻出の長文計算問題</strong>。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> <strong>\(N!\) で割る理由</strong>(同種粒子の不可弁別性) は試験で問われやすい。「\(N\) 個の粒子の入れ替えで同じ状態を二重に数えてしまうから」と説明できるように。<br>
+連続近似 \(\beta E_0 \ll 1\) はマクロな \(L\) では成り立つが、ナノスケール(極小の箱)では破れる。<br>
+和を積分に置き換える際の <strong>下限</strong>:\(n=1\) からだが、\(\beta E_0 \ll 1\) では \(n=0\) 周辺の寄与は小さく、結果は変わらない(積分は \(0\to\infty\) で良い)。
+</div>
+
+<p class="bridge">→ 次は量子調和振動子。離散準位からくる比熱の凍結を確認し、その後の第17節で <strong>古典近似の相空間積分</strong> と接続する。</p>
+</section>
+
+<!-- ============ 16. 量子調和振動子 ============ -->
+<section>
+<h2 id="sec16">16. 適用例: 量子調和振動子と比熱の温度依存</h2>
+
+<div class="key-point">
+質量 \(m\)・ばね定数 \(\kappa\)・固有角振動数 \(\omega = \sqrt{\kappa/m}\) の1次元調和振動子。シュレディンガー方程式の解は
+\[
+E_n = \left(n + \tfrac{1}{2}\right)\hbar\omega, \quad n = 0,1,2,\ldots
+\]
+分配関数とエネルギー期待値:
+\[
+Z(\beta) = \frac{e^{-\beta\hbar\omega/2}}{1 - e^{-\beta\hbar\omega}}, \quad
+\langle\hat H\rangle = \frac{\hbar\omega}{2} + \frac{\hbar\omega}{e^{\beta\hbar\omega}-1}.
+\]
+</div>
+
+<h3>\(Z\) の計算(等比級数)</h3>
+\[
+Z = \sum_{n=0}^\infty e^{-\beta(n+1/2)\hbar\omega} = e^{-\beta\hbar\omega/2}\sum_{n=0}^\infty (e^{-\beta\hbar\omega})^n = \frac{e^{-\beta\hbar\omega/2}}{1-e^{-\beta\hbar\omega}}.
+\]
+<p>\(\log Z = -\beta\hbar\omega/2 - \log(1-e^{-\beta\hbar\omega})\)。\(\beta\) で微分:</p>
+\[
+\langle\hat H\rangle = -\frac{\partial \log Z}{\partial\beta} = \frac{\hbar\omega}{2} + \frac{\hbar\omega \, e^{-\beta\hbar\omega}}{1-e^{-\beta\hbar\omega}} = \frac{\hbar\omega}{2} + \frac{\hbar\omega}{e^{\beta\hbar\omega}-1}.
+\]
+
+<h3>高温・低温極限の導き方(途中式)</h3>
+<p><strong>低温 \(k_\mathrm{B}T \ll \hbar\omega\)</strong>(\(\beta\hbar\omega\gg 1\)): 分母の \(e^{\beta\hbar\omega}\) が大きく、\(\hbar\omega/(e^{\beta\hbar\omega}-1)\approx \hbar\omega\, e^{-\beta\hbar\omega}\)。すなわち</p>
+\[
+\langle\hat H\rangle \approx \frac{\hbar\omega}{2} + \hbar\omega\, e^{-\hbar\omega/k_\mathrm{B}T}.
+\]
+<p>第2項は指数的に小さく、実質的に <strong>零点エネルギー \(\hbar\omega/2\) だけ残る</strong>。比熱は \(C = d\langle\hat H\rangle/dT \sim (\hbar\omega)^2/(k_\mathrm{B}T^2)\cdot e^{-\hbar\omega/k_\mathrm{B}T}\)。指数因子が支配的で、温度を下げると比熱は <strong>指数的に0に向かう</strong>。これが <strong>比熱の凍結</strong>。</p>
+<p><strong>高温 \(k_\mathrm{B}T \gg \hbar\omega\)</strong>(\(\beta\hbar\omega\ll 1\)): \(e^{\beta\hbar\omega}\approx 1 + \beta\hbar\omega\) から \(e^{\beta\hbar\omega}-1\approx \beta\hbar\omega\)、よって</p>
+\[
+\langle\hat H\rangle \approx \frac{\hbar\omega}{2} + \frac{\hbar\omega}{\beta\hbar\omega} = \frac{\hbar\omega}{2} + \frac{1}{\beta} \approx k_\mathrm{B}T.
+\]
+<p>(零点エネルギーは \(k_\mathrm{B}T\) より遥かに小さくて無視。) 比熱は \(C = dk_\mathrm{B}T/dT = k_\mathrm{B}\)。<strong>古典等分配則</strong>(1自由度あたり \(k_\mathrm{B}T\)、比熱 \(k_\mathrm{B}\))が回復する。</p>
+
+<h3>平均エネルギーと比熱の温度依存(SVGで再描画)</h3>
+<svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" style="background:#fafafa;border:1px solid #ccc;">
+<!-- 左パネル: <H> の温度依存 -->
+<g>
+<line x1="30" y1="220" x2="220" y2="220" stroke="#333" stroke-width="1.5"/>
+<line x1="30" y1="220" x2="30" y2="20" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="224" font-size="12">k_B T / ℏω</text>
+<text x="20" y="18" font-size="12">⟨H⟩</text>
+<text x="80" y="35" font-size="12" fill="#0d47a1">平均エネルギー</text>
+<!-- ℏω/2 の水平線 -->
+<line x1="30" y1="195" x2="220" y2="195" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="8" y="200" font-size="10" fill="#666">ℏω/2</text>
+<!-- 曲線: 低温で ℏω/2 一定 → k_BT ~ ℏω 付近から立ち上がり高温で直線 y=k_BT に漸近 -->
+<path d="M 30 195 L 60 195 Q 75 194 90 188 Q 110 175 130 155 Q 160 120 190 80 L 220 45" fill="none" stroke="#0d47a1" stroke-width="2.5"/>
+<!-- 高温漸近線 y=k_BT (点線) -->
+<line x1="60" y1="205" x2="220" y2="35" stroke="#0d47a1" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
+<text x="120" y="55" font-size="11" fill="#0d47a1">→ k_B T</text>
+<line x1="125" y1="219" x2="125" y2="223" stroke="#333"/>
+<text x="119" y="238" font-size="11">1</text>
+</g>
+<!-- 右パネル: 比熱 C(T) -->
+<g>
+<line x1="260" y1="220" x2="450" y2="220" stroke="#333" stroke-width="1.5"/>
+<line x1="260" y1="220" x2="260" y2="20" stroke="#333" stroke-width="1.5"/>
+<text x="455" y="224" font-size="12">k_B T / ℏω</text>
+<text x="250" y="18" font-size="12">C</text>
+<text x="320" y="35" font-size="12" fill="#c62828">比熱の凍結</text>
+<!-- k_B の水平線 -->
+<line x1="260" y1="60" x2="450" y2="60" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="240" y="64" font-size="10" fill="#666">k_B</text>
+<!-- 曲線: 低温で0付近 → 1付近で立ち上がり → k_B に漸近 -->
+<path d="M 260 220 Q 280 219 295 216 Q 310 210 325 195 Q 340 170 355 130 Q 370 95 385 78 Q 405 68 425 63 L 450 61" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<line x1="355" y1="219" x2="355" y2="223" stroke="#333"/>
+<text x="349" y="238" font-size="11">1</text>
+<text x="285" y="200" font-size="10" fill="#c62828">指数的に0</text>
+</g>
+</svg>
+<p class="legend"><strong>左</strong>: \(\langle\hat H\rangle\) の温度依存。低温 (\(k_\mathrm{B}T\ll\hbar\omega\)) では零点エネルギー \(\hbar\omega/2\) で一定(励起が起きない)。高温 (\(k_\mathrm{B}T\gg\hbar\omega\)) では \(k_\mathrm{B}T\) に漸近(古典等分配)。移行は \(k_\mathrm{B}T\sim\hbar\omega\) 付近。<br><strong>右</strong>: 比熱 \(C(T)\)。低温で指数関数的に0(<strong>凍結</strong>)、\(k_\mathrm{B}T\sim\hbar\omega\) で立ち上がり、高温で \(k_\mathrm{B}\) に飽和。この階段状の立ち上がりが量子効果の指紋。</p>
+
+<h3>物理的意味(古典力学との違い)</h3>
+<div class="example">
+<p>古典力学では振動子のエネルギーは <strong>連続</strong>。等分配則から常に \(\langle E\rangle = k_\mathrm{B}T\)、比熱は <strong>常に \(k_\mathrm{B}\)</strong>。<br>
+量子論ではエネルギーが \(\hbar\omega\) ずつ <strong>離散</strong>。低温では励起に必要な1段 \(\hbar\omega\) が \(k_\mathrm{B}T\) より大きく、励起できない。これが <strong>比熱の凍結</strong>。<br>
+実例: 二原子分子の比熱が低温で \(3R/2\)(並進のみ)、高温で \(5R/2\)(回転も励起)、もっと高温で \(7R/2\)(振動も励起)と段階的に増えるのはこの理屈。</p>
+</div>
+
+<h3>多数の独立な振動子</h3>
+<p>\(N\) 個の独立な振動子(角振動数 \(\omega_j\))の集まりは</p>
+\[
+\langle\hat H\rangle = \sum_{j=1}^N \left(\frac{\hbar\omega_j}{2} + \frac{\hbar\omega_j}{e^{\beta\hbar\omega_j}-1}\right).
+\]
+<p>高温極限 \(k_\mathrm{B}T \gg \hbar\omega_\mathrm{max}\) で \(\langle\hat H\rangle \approx N k_\mathrm{B}T\)(古典等分配)。これは固体のアインシュタイン模型・デバイ模型につながる。</p>
+
+<h3>典型問題</h3>
+<p>「1次元調和振動子の分配関数を求め、エネルギー期待値の高温・低温極限を議論せよ」<br>
+→ 上の3式 + 表の通り。特に <strong>高温で \(k_\mathrm{B}T\)、低温で \(\hbar\omega/2\)(零点エネルギー)</strong> が言えれば満点。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> <strong>零点エネルギー \(\hbar\omega/2\)</strong> は温度0でも残る。これは量子効果。古典では \(T\to 0\) でエネルギー0。<br>
+\(Z\) の計算で <strong>等比級数の公式</strong> \(\sum_{n=0}^\infty r^n = 1/(1-r)\) (\(|r|\lt 1\))が必須。\(r = e^{-\beta\hbar\omega}\) は \(\beta\gt 0\) で常に \(\lt 1\)。<br>
+高温極限の展開 \(e^{\beta\hbar\omega} \approx 1 + \beta\hbar\omega\) を使って \(\hbar\omega/(e^{\beta\hbar\omega}-1) \approx 1/\beta = k_\mathrm{B}T\) を出す流れも頻出。
+</div>
+
+<p class="bridge">→ 高温極限で古典の等分配則が回復した。ここから量子固有状態の和を捨てて、はじめから <strong>相空間の積分</strong> で \(Z\) を書く「古典近似」の枠組みに進む。</p>
+</section>
+
+<!-- ============ 17. 古典近似(相空間の分配関数) ============ -->
+<section>
+<h2 id="sec17">17. 古典近似 — 相空間での分配関数(第13回)</h2>
+<figure class="slidefig"><img src="slides/lec11/p-03.png" alt=""><figcaption>▶ 第11回スライド p03: 調和振動子の相空間 — 実空間のばね往復運動が、位置x-運動量p平面では一定エネルギーの楕円軌道になる(古典近似で積分する相空間そのもの)</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec11/p-02.png" alt=""><figcaption>▶ 第11回スライド p02: 調和振動子モデル — 本文の適用例で使う全エネルギー E=p²/2m+(1/2)mω²x² を与えるばね-質量系</figcaption></figure>
+
+
+<div class="key-point">
+<strong>古典近似の設定(第13回スライド):</strong> 質量 \(m\) の粒子 \(N\) 個の系。粒子間相互作用と外力を合わせたポテンシャル
+\[
+V(\boldsymbol r_1,\ldots,\boldsymbol r_N) = \sum_{i\gt j} v_\mathrm{int}(|\boldsymbol r_i-\boldsymbol r_j|) + \sum_{i=1}^N v_\mathrm{ext}(\boldsymbol r_i),
+\]
+全ハミルトニアン
+\[
+H(\{\boldsymbol r,\boldsymbol p\}) = \sum_{i=1}^N \frac{|\boldsymbol p_i|^2}{2m} + V(\boldsymbol r_1,\ldots,\boldsymbol r_N).
+\]
+<strong>古典近似の条件例:</strong> ・粒子の質量が十分大きい ・系の温度が十分高い。 量子効果が無視でき、ミクロ状態は <strong>位置 \(\{\boldsymbol r_i\}\) と運動量 \(\{\boldsymbol p_i\}\)</strong> で連続的に指定される(相空間)。
+</div>
+
+<h3>相空間・カノニカル分布・分配関数</h3>
+<p>相空間の微小領域 \(\Delta^3 r_1\cdots\Delta^3 r_N \Delta^3 p_1\cdots\Delta^3 p_N\) に系がいる確率は</p>
+\[
+p^{(\mathrm{can},\beta)}(\{\boldsymbol r,\boldsymbol p\})\,d^{3N}r\,d^{3N}p = \frac{e^{-\beta H(\{\boldsymbol r,\boldsymbol p\})}}{\int e^{-\beta H}\,d^{3N}r\,d^{3N}p}\,d^{3N}r\,d^{3N}p.
+\]
+<p>分配関数は</p>
+\[
+\boxed{Z(\beta) = \frac{1}{N!\,h^{3N}}\int e^{-\beta H(\{\boldsymbol r,\boldsymbol p\})}\,d^{3N}r\,d^{3N}p.}
+\]
+<p><strong>2つの前置き因子</strong>:
+・<strong>\(N!\)</strong>:同種粒子の入れ替えを二重に数えないため(理想気体の議論と同じ)。
+・<strong>\(h^{3N}\)</strong>:位相空間体積の <strong>量子的な最小単位</strong>。1自由度あたり \(h = 2\pi\hbar\) の格子で刻む、と考える。これで \(Z\) が無次元になる。
+</p>
+
+<h3>アナロジー: 離散和 → 相空間積分</h3>
+<div class="example">
+<p>量子系: \(Z = \sum_{i}e^{-\beta E_i}\)(状態は離散、無次元)。<br>
+古典系: \(Z = \frac{1}{N!h^{3N}}\int e^{-\beta H}d^{3N}r\,d^{3N}p\)(状態は連続な相空間の点、\(1/h^{3N}\) で無次元化、\(1/N!\) で不可弁別化)。<br>
+高温 or 大質量では両者が一致する。前節の量子調和振動子で高温極限を取ると、この節の古典公式そのものが出る。</p>
+</div>
+
+<h3>ガウス積分公式(必須)</h3>
+<p>古典近似の計算はガウス積分がほぼ全て。以下を暗記:</p>
+\[
+\int_{-\infty}^\infty e^{-\alpha x^2}\,dx = \sqrt{\frac{\pi}{\alpha}} \quad (\alpha\gt 0).
+\]
+
+<h3>適用例: 古典調和振動子(第12回スライド)</h3>
+<p>ハミルトニアン \(H = (p^2 + m^2\omega^2 x^2)/(2m) = p^2/2m + m\omega^2 x^2/2\)。1粒子 (\(N=1\), 1次元) の分配関数:</p>
+\[
+Z(\beta) = \frac{1}{h}\int dx\int dp\, e^{-\frac{\beta}{2m}(p^2+m^2\omega^2 x^2)}.
+\]
+<p>\(x\) と \(p\) の積分は独立に分離。ガウス積分公式を \(\alpha_x = \beta m\omega^2/2\), \(\alpha_p = \beta/2m\) に適用:</p>
+\[
+Z(\beta) = \frac{1}{h}\sqrt{\frac{\pi}{\beta m\omega^2/2}}\sqrt{\frac{\pi}{\beta/2m}} = \frac{2\pi}{h\beta\omega} = \boxed{\frac{1}{\hbar\beta\omega}}.
+\]
+<p>(\(h/2\pi = \hbar\) を使う)。エネルギー期待値は</p>
+\[
+\langle H\rangle_\beta^\mathrm{can} = -\frac{\partial}{\partial\beta}\log Z(\beta) = -\frac{\partial}{\partial\beta}(-\log\hbar\omega - \log\beta) = \frac{1}{\beta} = \boxed{k_\mathrm{B}T}.
+\]
+<p>これが <strong>エネルギー等分配則</strong> の1自由度版。1次元調和振動子は運動エネルギー \(p^2/2m\) と弾性エネルギー \(m\omega^2 x^2/2\) の <strong>2つの2次形式</strong> を持ち、各々 \(\frac{1}{2}k_\mathrm{B}T\) を稼ぐ。合計で \(k_\mathrm{B}T\)。</p>
+
+<h3>量子調和振動子との一致(高温極限)</h3>
+<p>第16節の量子調和振動子 \(Z_\mathrm{quan} = 1/(2\sinh(\beta\hbar\omega/2))\) を高温展開すると \(\sinh(\beta\hbar\omega/2)\approx \beta\hbar\omega/2\)、\(Z_\mathrm{quan}\approx 1/(\beta\hbar\omega)\)。<strong>古典近似の \(Z=1/(\hbar\beta\omega)\) と一致</strong>。\(\langle H\rangle\) も高温で \(k_\mathrm{B}T\) に落ち込むことは既に見た。古典近似の正当性がここで確認できる。</p>
+
+<h3>典型問題</h3>
+<p><strong>(a)</strong> 「古典近似での \(N\) 粒子系の分配関数を書き下せ。\(1/(N!h^{3N})\) の意味を1文ずつ説明せよ」<br>
+答: 上の枠の式。\(N!\) は同種粒子の入れ替えの過剰計数を除く、\(h^{3N}\) は1自由度あたり位相空間 \(h\) の量子単位で無次元化する。</p>
+<p><strong>(b)</strong> 「古典1次元調和振動子の分配関数 \(Z(\beta)\) をガウス積分で求め、\(\langle H\rangle = k_\mathrm{B}T\) を導け」<br>
+→ 上の2式そのまま。ガウス積分 \(\int e^{-\alpha x^2}dx = \sqrt{\pi/\alpha}\) を \(x\) と \(p\) の両方に使い、\(2\pi/(h\omega\beta) = 1/(\hbar\omega\beta)\) を出す。あとは \(-\partial_\beta\log Z\)。</p>
+<p><strong>(c)</strong> 「古典近似が妥当となる条件を述べよ」<br>
+答: 粒子の質量が十分大きい、あるいは温度が十分高い。より定量的にはド・ブロイ波長 \(\lambda_\mathrm{dB} = h/\sqrt{2\pi m k_\mathrm{B}T}\) が粒子間距離より短いこと。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 古典分配関数の <strong>\(h\) は普通のプランク定数</strong>(\(\hbar\) ではなく)。1自由度 \((x,p)\) で \(h\) 刻み、\(3N\) 自由度なら \(h^{3N}\)。\(\hbar = h/2\pi\) との違いに注意。<br>
+古典近似は「\(\hbar\to 0\)」の極限ではなく、「熱ゆらぎ \(k_\mathrm{B}T\) がエネルギー準位の間隔を大きく上回る」極限。だから <strong>零点エネルギー \(\hbar\omega/2\)</strong> のような量子効果は消え、\(\langle H\rangle\) は温度0で0になる(古典)。<br>
+運動量の積分は \(-\infty\) から \(+\infty\) まで(位置と違って壁がない)。ガウス積分の下限に注意。
+</div>
+
+<p class="bridge">→ ここまでで統計力学の道具が揃った(離散和・相空間積分・スピン系・気体系・調和振動子)。最後に、<strong>これらの系で温度を下げていくと何が起きるか</strong> — 相転移と臨界現象を扱う。</p>
+</section>
+
+<!-- ============ 18. 相転移と臨界現象 ============ -->
+<section>
+<h2 id="sec18">18. 相転移と臨界現象(第14回)</h2>
+<figure class="slidefig"><img src="slides/lec14/p-01.png" alt=""><figcaption>▶ 第14回スライド p01: 磁化曲線 m-H の温度依存 — T&lt;Tc では H=0 でも自発磁化 ±m_s が残り、T≧Tc では消える</figcaption></figure>
+<figure class="slidefig"><img src="slides/lec14/p-03.png" alt=""><figcaption>▶ 第14回スライド p03: 臨界指数 α・β・γ とスケーリング則。自発磁化 m_s∝(Tc−T)^β の分岐と Tc 前後での磁化曲線の変化</figcaption></figure>
+
+
+<div class="key-point">
+<strong>相・相平衡・相転移(第14回スライド冒頭):</strong> <strong>単一物質でも、条件(\(T,p\))によって単一の相(気体だけ/液体だけ)にも複数の相(気液共存など)にもなり得る</strong>。共存状態を <strong>相平衡</strong>、条件を変えて相の構成が変わることを <strong>相転移</strong> と呼ぶ。<br>
+統計熱力学の締めくくりとして、以下を押さえる:<br>
+・気液の等温 P-V 曲線と <strong>飽和蒸気圧 \(p_\mathrm{v}(T)\)</strong>・共存領域の平坦部<br>
+・<strong>臨界点 \((T_\mathrm{C},p_\mathrm{C})\)</strong> と共存線の消失<br>
+・強磁性体の <strong>自発磁化 \(m_\mathrm{s}(T)\)</strong> と臨界温度 \(T_\mathrm{C}\)<br>
+・<strong>臨界指数 \(\alpha,\beta,\gamma\)</strong> と <strong>スケーリング則 \(\alpha+2\beta+\gamma=2\)</strong>
+</div>
+
+<h3>気液相転移: P-V 図の平坦部と飽和蒸気圧</h3>
+<p>温度 \(T\lt T_\mathrm{C}\) の等温線を P-V 平面に描くと、ある圧力 \(p_\mathrm{v}(T)\)(<strong>飽和蒸気圧</strong>)で <strong>平坦部</strong> が現れる。左端 \(V_\mathrm{L}(T;N)\) は液相の体積、右端 \(V_\mathrm{G}(T;N)\) は気相の体積:</p>
+\[
+v_\mathrm{L}(T) \equiv \frac{V_\mathrm{L}(T;N)}{N}, \quad v_\mathrm{G}(T) \equiv \frac{V_\mathrm{G}(T;N)}{N}.
+\]
+<p>平坦部の中では液滴と気泡が共存し、\(V\) を変えても圧力は \(p_\mathrm{v}(T)\) のまま。押し込むと液相の割合が増える(ピストンで押すイメージのスライド図)。</p>
+
+<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" style="background:#fafafa;border:1px solid #ccc;">
+<line x1="50" y1="220" x2="380" y2="220" stroke="#333" stroke-width="2"/>
+<line x1="50" y1="220" x2="50" y2="20" stroke="#333" stroke-width="2"/>
+<text x="385" y="225" font-size="13">V</text>
+<text x="30" y="25" font-size="13">p</text>
+<!-- 等温線: 液相(急降下) → 平坦部 → 気相(緩やか) -->
+<path d="M 65 30 Q 80 70 100 120 Q 115 155 140 155" fill="none" stroke="#0d47a1" stroke-width="2.5"/>
+<line x1="140" y1="155" x2="260" y2="155" stroke="#1976d2" stroke-width="2.5"/>
+<path d="M 260 155 Q 295 158 330 180 Q 355 205 375 215" fill="none" stroke="#42a5f5" stroke-width="2.5"/>
+<!-- 平坦部の飽和蒸気圧 -->
+<line x1="50" y1="155" x2="140" y2="155" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="10" y="150" font-size="11" fill="#666">p_v(T)</text>
+<text x="10" y="164" font-size="10" fill="#666">飽和蒸気圧</text>
+<!-- V_L, V_G ラベル -->
+<line x1="140" y1="215" x2="140" y2="225" stroke="#333"/>
+<text x="130" y="240" font-size="12">V_L</text>
+<line x1="260" y1="215" x2="260" y2="225" stroke="#333"/>
+<text x="250" y="240" font-size="12">V_G</text>
+</svg>
+<p class="legend">\(T\lt T_\mathrm{C}\) の等温 P-V 曲線。\(V_\mathrm{L}\) から \(V_\mathrm{G}\) までの平坦部が気液共存領域、そこでの圧力が飽和蒸気圧 \(p_\mathrm{v}(T)\)。</p>
+
+<h3>臨界点(臨界温度・臨界圧力)</h3>
+<p>温度を上げると平坦部は短くなり、ある <strong>臨界温度 \(T_\mathrm{C}\)</strong> で1点に潰れる。その点を <strong>臨界点</strong> \((T_\mathrm{C},p_\mathrm{C})\) と呼ぶ:</p>
+<ul>
+<li>\(T\lt T_\mathrm{C}\): 気液の <strong>区別あり</strong>(共存線 = 平坦部)</li>
+<li>\(T=T_\mathrm{C}\): 平坦部が1点に消失。\(v_\mathrm{L}=v_\mathrm{G}\) となる境界</li>
+<li>\(T\gt T_\mathrm{C}\): 気液の <strong>区別なし</strong>(超臨界流体、連続的に繋がる)</li>
+</ul>
+<p>P-T 平面で見ると、共存線(気液分離線)は原点付近から立ち上がって臨界点 \((T_\mathrm{C},p_\mathrm{C})\) で <strong>終点</strong> を迎える。三重点(固液気の共存)は共存線の別の交点。</p>
+
+<h3>強磁性体の自発磁化 \(m_\mathrm{s}(T)\) と分岐</h3>
+<p>常磁性体では磁化 \(m(T,H)\) は \(H\to 0\) で連続的に 0 になる(第14節で見たキュリー則)。<strong>強磁性体</strong> ではそうならない:</p>
+<ul>
+<li>\(T\lt T_\mathrm{C}\): \(H\to +0\) と \(H\to -0\) の極限が違う値になる。この2つの絶対値 \(m_\mathrm{s}(T) \equiv \lim_{H\to +0} m(T,H)\) を <strong>自発磁化</strong> と呼ぶ。磁場0でも磁化が残る</li>
+<li>\(T\ge T_\mathrm{C}\): 自発磁化は 0。\(H=0\) で \(m=0\) で連続</li>
+</ul>
+<p>臨界温度 \(T_\mathrm{C}\) を境に、磁化の \(H\to 0\) 極限の <strong>連続性が破れる</strong> のが強磁性相転移。第14節の交換相互作用 \(J\)(\(J\gt 0\))が全ペアで働くとこの現象が出る(実際のイジング模型)。</p>
+
+<svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg" style="background:#fafafa;border:1px solid #ccc;">
+<!-- 軸 -->
+<line x1="40" y1="120" x2="420" y2="120" stroke="#333" stroke-width="1.5"/>
+<line x1="40" y1="20" x2="40" y2="220" stroke="#333" stroke-width="1.5"/>
+<text x="425" y="124" font-size="13">T</text>
+<text x="30" y="18" font-size="13">m_s</text>
+<!-- 臨界温度の目印 -->
+<line x1="280" y1="115" x2="280" y2="125" stroke="#333"/>
+<text x="270" y="140" font-size="12" fill="#c62828">T_C</text>
+<!-- 分岐曲線: T<T_C で ±(T_C-T)^β の形。β≈1/3 のイメージ -->
+<!-- 上枝 -->
+<path d="M 40 20 Q 60 30 100 45 Q 160 65 220 90 Q 260 108 280 120" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<text x="120" y="55" font-size="12" fill="#c62828">+m_s(T)</text>
+<!-- 下枝 -->
+<path d="M 40 220 Q 60 210 100 195 Q 160 175 220 150 Q 260 132 280 120" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<text x="120" y="200" font-size="12" fill="#c62828">−m_s(T)</text>
+<!-- T>T_C は m_s=0 -->
+<line x1="280" y1="120" x2="420" y2="120" stroke="#1565c0" stroke-width="2.5"/>
+<text x="335" y="110" font-size="12" fill="#1565c0">m_s = 0 (常磁性相)</text>
+<!-- 臨界点の丸 -->
+<circle cx="280" cy="120" r="4" fill="#43a047"/>
+<text x="285" y="180" font-size="11" fill="#43a047">臨界点 (T_C, 0)</text>
+<text x="285" y="195" font-size="11" fill="#43a047">共存線の端点</text>
+</svg>
+<p class="legend">自発磁化 \(m_\mathrm{s}(T)\) の分岐。\(T\lt T_\mathrm{C}\) で 2 つの枝 \(\pm m_\mathrm{s}\) が現れ、\(T\to T_\mathrm{C}\) で 0 に収束(べき乗則 \(m_\mathrm{s}\sim(T_\mathrm{C}-T)^\beta\))。\(T\ge T_\mathrm{C}\) では \(m_\mathrm{s}=0\) の1本線。臨界点 \((T_\mathrm{C},0)\) は \(H=0\) 共存線の端点。</p>
+
+<h3>アナロジー: 気液相転移と強磁性相転移の対応</h3>
+<div class="example">
+<p>実は気液相転移と強磁性相転移は <strong>同じ数学構造</strong> を持つ(下の対応):</p>
+<table>
+<thead><tr><th>気液系</th><th>強磁性系</th></tr></thead>
+<tbody>
+<tr><td>圧力 \(p\)</td><td>磁場 \(H\)</td></tr>
+<tr><td>密度差 \(v_\mathrm{G}-v_\mathrm{L}\)(秩序変数)</td><td>自発磁化 \(m_\mathrm{s}\)(秩序変数)</td></tr>
+<tr><td>等温圧縮率 \(\kappa_T=-(1/V)\partial V/\partial p\)</td><td>磁化率 \(\chi=\partial m/\partial H\)</td></tr>
+<tr><td>比熱 \(C_p\)(共存線上)</td><td>比熱 \(C\)(\(H=0\))</td></tr>
+<tr><td>臨界点 \((T_\mathrm{C},p_\mathrm{C})\)</td><td>臨界点 \((T_\mathrm{C},0)\)</td></tr>
+</tbody>
+</table>
+<p>両系とも <strong>臨界点近傍で「秩序変数」がべき乗則で消える</strong>。これが臨界現象の統一的な描像。</p>
+</div>
+
+<h3>臨界指数の定義(スライド最終ページ)</h3>
+<p>\(T\) を \(T_\mathrm{C}\) に近づけたときの物理量の <strong>べき乗則</strong> を、指数 \(\alpha,\beta,\gamma\) で分類する:</p>
+\[
+\text{自発磁化(秩序変数):}\quad m_\mathrm{s}(T) \approx (T_\mathrm{C}-T)^\beta \quad (T\lt T_\mathrm{C}\text{ 側から近づける})
+\]
+\[
+\text{磁化率:}\quad \chi(T) \equiv \left.\frac{\partial m(T,H)}{\partial H}\right|_{H=0} \approx |T_\mathrm{C}-T|^{-\gamma}
+\]
+\[
+\text{磁場0での比熱:}\quad C(T) \approx |T_\mathrm{C}-T|^{-\alpha}
+\]
+<p>符号に注意: \(m_\mathrm{s}\) は \(T_\mathrm{C}-T\ge 0\) 側でのみ有意な量なので指数が正(\(T_\mathrm{C}\) に近づくと \(m_\mathrm{s}\to 0\))。\(\chi,C\) は両側から近づけるので絶対値、指数は負(<strong>発散</strong> する)。</p>
+
+<h3>普遍性: 物質詳細によらない</h3>
+<p>臨界指数は物質固有ではなく、<strong>系の対称性と次元だけで決まる</strong>。同じ「普遍性クラス」に属する物質は同じ \(\alpha,\beta,\gamma\) を持つ。スライドの例:</p>
+<table>
+<thead><tr><th>普遍性クラス</th><th>\(\alpha\)</th><th>\(\beta\)</th><th>\(\gamma\)</th></tr></thead>
+<tbody>
+<tr><td>一軸異方性の強い強磁性体(3D イジング型)</td><td>\(\approx 0.11\)</td><td>\(\approx 0.325\)</td><td>\(\approx 1.24\)</td></tr>
+<tr><td>等方性の高い強磁性体(3D ハイゼンベルク型)</td><td>\(\approx -0.14\)</td><td>\(\approx 0.38\)</td><td>\(\approx 1.375\)</td></tr>
+</tbody>
+</table>
+<p>物質は違っても、対称性が同じなら指数は同じ。これが <strong>普遍性(universality)</strong>。臨界点近傍では系のミクロな詳細が「洗い流されて」、少数の指数だけが物理を支配する。</p>
+
+<h3>スケーリング則</h3>
+<div class="key-point">
+臨界指数の間には <strong>厳密な関係式</strong> がある:
+\[
+\boxed{\alpha + 2\beta + \gamma = 2.}
+\]
+(<strong>Rushbrooke のスケーリング則</strong>、ないし単に「スケーリング則」)
+</div>
+<p>上の2表を検算:</p>
+<ul>
+<li>イジング: \(0.11 + 2\times 0.325 + 1.24 = 0.11 + 0.65 + 1.24 = 2.00\) ✓</li>
+<li>ハイゼンベルク: \(-0.14 + 2\times 0.38 + 1.375 = -0.14 + 0.76 + 1.375 = 1.995\approx 2\) ✓</li>
+</ul>
+<p>この関係式は熱力学的不等式(自由エネルギーの凸性)から得られ、指数の <strong>独立な数を減らす</strong>。3つの指数のうち2つが分かれば3つ目が決まる。</p>
+
+<h3>電気・情報系アナロジー(臨界現象の身近な例)</h3>
+<div class="example">
+<p><strong>超伝導転移:</strong> 通常導体 → 超伝導への転移も相転移で、電気抵抗という秩序変数(ゼロ抵抗の割合)がべき乗則で立ち上がる。<br>
+<strong>浸透(パーコレーション):</strong> ランダムグラフの連結成分の相転移。「無限クラスターの存在確率」が秩序変数、その臨界指数は物理系と同じ数学構造。ノイズに強い通信網の設計指標。<br>
+<strong>臨界脳仮説:</strong> 神経回路が臨界点近傍で動作していると情報処理が最も効率的、という仮説。臨界点で相関長が無限になり、遠く離れた素子が協調的に振る舞える(普遍性の応用)。</p>
+</div>
+
+<h3>典型問題</h3>
+<p><strong>(a)</strong> 「相・相平衡・相転移の意味を簡潔に説明せよ」<br>
+答: 相=物質が取る均質な状態(気体・液体・固体・強磁性など)。相平衡=複数の相が共存して平衡している状態(飽和蒸気圧下の気液など)。相転移=条件変化により相の構成が変わる現象。</p>
+<p><strong>(b)</strong> 「P-V 図における気液の等温線について、\(T\lt T_\mathrm{C}\) と \(T=T_\mathrm{C}\) と \(T\gt T_\mathrm{C}\) で挙動がどう違うか説明せよ」<br>
+答: \(T\lt T_\mathrm{C}\) では飽和蒸気圧 \(p_\mathrm{v}(T)\) での平坦部あり(気液共存)。\(T=T_\mathrm{C}\) で平坦部が1点に消える。\(T\gt T_\mathrm{C}\) では平坦部なし、気液の区別なし。</p>
+<p><strong>(c)</strong> 「臨界指数 \(\alpha,\beta,\gamma\) の定義を式で書け」<br>
+答: \(m_\mathrm{s}\sim (T_\mathrm{C}-T)^\beta\)、\(\chi\sim |T_\mathrm{C}-T|^{-\gamma}\)、\(C\sim |T_\mathrm{C}-T|^{-\alpha}\)。</p>
+<p><strong>(d)</strong> 「スケーリング則を書き、イジング型強磁性体の値(\(\alpha\approx 0.11, \beta\approx 0.325, \gamma\approx 1.24\))で検算せよ」<br>
+答: \(\alpha+2\beta+\gamma=2\)。\(0.11+0.65+1.24=2.00\) で成立。</p>
+<p><strong>(e)</strong> 「臨界現象の『普遍性』とは何か」<br>
+答: 臨界指数は物質のミクロな詳細ではなく、系の対称性と次元だけで決まる。異なる物質が同じ指数を持つクラス(普遍性クラス)に分類される。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 臨界指数の <strong>記号「\(\beta\)」は逆温度ではなく秩序変数(自発磁化)のべき指数</strong>。文脈で区別する。試験でも両方の \(\beta\) が同じ問題に出ることがあるので、どちらを指すか宣言してから使う。<br>
+自発磁化の \(m_\mathrm{s}\) の指数は \(T_\mathrm{C}-T\) の <strong>正のべき</strong>(\(T\to T_\mathrm{C}\) で 0 に落ちる)。\(\chi,C\) は <strong>負のべき=発散</strong>。符号を間違えない。<br>
+「相転移」は必ずしも1次相転移(気液・固液のような潜熱を伴う跳び)とは限らない。臨界点上の相転移は <strong>2次相転移</strong>(潜熱なし、指数で特徴づけられる)。<br>
+スケーリング則 \(\alpha+2\beta+\gamma=2\) は <strong>厳密</strong>(単なる近似ではない)。熱力学の凸性から出るので、記述問題で「これは近似ですか」と聞かれても「厳密」と答える。<br>
+臨界点で <strong>相関長が発散</strong> し、系のどの部分もマクロなスケールで揺らぐ。ここが「普遍性」の物理的起源。指数だけを覚えず、この描像も添えられるようにしておく。
+</div>
+
+<p class="bridge">→ 以上で試験範囲の全要点。試験前は下のチェックリストで暗記式と論証定理を復習し、\(Z\) の計算を手で書けるか確認する。</p>
+</section>
+
+<!-- ============ 最後にもう一度: 試験直前チェックリスト ============ -->
+<section>
+<h2>試験直前チェックリスト</h2>
+<div class="key-point">
+<strong>暗記必須の式:</strong>
+\[
+W_\mathrm{ad} = U(T;V,N) - U(T';V',N), \quad
+Q = \Delta U + W, \quad
+W_\mathrm{cyc} \le 0 \text{(ケルビン)},
+\]
+\[
+\eta_0 = 1 - \frac{T_\mathrm{L}}{T_\mathrm{H}}, \quad
+T^c V = \text{定数(ポアソン)}, \quad
+W_\mathrm{max}^\mathrm{ideal} = NRT\log(V'/V),
+\]
+\[
+dS = \frac{dQ_\mathrm{max}}{T}, \quad
+\frac{1}{T} = \left(\frac{\partial S}{\partial U}\right)_{V,N}, \quad
+\frac{P}{T} = \left(\frac{\partial S}{\partial V}\right)_{U,N},
+\]
+\[
+F = U - TS, \quad
+W_\mathrm{out}^\mathrm{iso,max} = -\Delta F, \quad
+S = -\left(\frac{\partial F}{\partial T}\right)_{V,N}, \quad
+P = -\left(\frac{\partial F}{\partial V}\right)_{T,N},
+\]
+\[
+p_i = \frac{e^{-\beta E_i}}{Z}, \quad
+Z = \sum_i e^{-\beta E_i}, \quad
+\langle\hat H\rangle = -\partial_\beta \log Z, \quad
+F = -\frac{1}{\beta}\log Z, \quad
+P = \frac{1}{\beta}\partial_V \log Z,
+\]
+\[
+Z_1^\mathrm{spin} = 2\cosh(\beta\mu_0 H), \quad
+\langle\hat\sigma\rangle = \tanh(\beta\mu_0 H), \quad
+\langle\hat m\rangle = \mu_0\tanh(\beta\mu_0 H), \quad
+\chi = \frac{\mu_0^2}{k_\mathrm{B}T}\text{(キュリー則)},
+\]
+\[
+Z_2^\mathrm{spin} = 2\{e^{\beta J}\cosh(2\beta\mu_0 H)+e^{-\beta J}\}, \quad
+\chi_2\big|_{H=0} = \frac{2\mu_0^2\beta}{1+e^{-2\beta J}},
+\]
+\[
+Z_\mathrm{cls} = \frac{1}{N!h^{3N}}\int e^{-\beta H}\,d^{3N}r\,d^{3N}p, \quad
+\int_{-\infty}^\infty e^{-\alpha x^2}dx = \sqrt{\pi/\alpha},
+\]
+\[
+Z_\mathrm{HO,cls} = \frac{1}{\hbar\beta\omega}, \quad \langle H\rangle_\mathrm{HO,cls} = k_\mathrm{B}T,
+\]
+\[
+m_\mathrm{s}\sim (T_\mathrm{C}-T)^\beta, \quad \chi\sim |T_\mathrm{C}-T|^{-\gamma}, \quad C\sim |T_\mathrm{C}-T|^{-\alpha}, \quad
+\boxed{\alpha+2\beta+\gamma=2}.
+\]
+</div>
+
+<h3>論証問題で答えられるべき定理</h3>
+<ol>
+<li><strong>第一法則:</strong> 「断熱仕事は経路によらない」→ 内部エネルギー \(U\) が状態量として定義される</li>
+<li><strong>ケルビン原理:</strong> 等温サイクルで \(W_\mathrm{cyc}\le 0\)。第二種永久機関は不可能</li>
+<li><strong>最大仕事の原理:</strong> 等温準静が \(W\) の上限。逆向き準静と組合せたサイクルにケルビンを適用して導出</li>
+<li><strong>カルノーの定理:</strong> 準静熱機関の効率は系によらない。理想気体で計算すると \(1 - T_\mathrm{L}/T_\mathrm{H}\)</li>
+<li><strong>エントロピー原理:</strong> 断熱操作 \((T;X)\to(T';X')\) 可能 \(\iff S(T;X)\le S(T';X')\)。孤立系のエントロピーは増大する</li>
+<li><strong>最小仕事の原理:</strong> 等温操作で外界が系にする仕事 \(W_\mathrm{on}\ge\Delta F\)。取り出せる最大仕事は \(-\Delta F\)</li>
+<li><strong>ルジャンドル変換:</strong> \(U(S,V,N)\to F(T,V,N)\)。独立変数を \(S\) から \(T\) に切り替える</li>
+<li><strong>等重率の原理:</strong> 許される量子状態が等確率で出現する確率モデル(統計力学の公理)</li>
+<li><strong>キュリー則:</strong> 常磁性体の磁化率 \(\chi = \mu_0^2/k_\mathrm{B}T\)。\(\tanh(\beta\mu_0 H)\) の微分から出る</li>
+<li><strong>古典近似の適用条件と分配関数の形:</strong> 質量大 / 温度高で量子効果無視。\(Z=(N!h^{3N})^{-1}\int e^{-\beta H}\)。1自由度あたり位相空間 \(h\) 刻み・同種粒子で \(N!\) 割る</li>
+<li><strong>臨界指数の定義とスケーリング則:</strong> \(m_\mathrm{s},\chi,C\) のべき則と \(\alpha+2\beta+\gamma=2\)。普遍性(物質詳細によらない)</li>
+</ol>
+
+<h3>計算問題で必須スキル</h3>
+<ol>
+<li>理想気体の \(W_\mathrm{max}, Q_\mathrm{max}\) の積分計算</li>
+<li>ポアソン関係式の導出(第一法則+断熱+理想気体)</li>
+<li>理想気体のエントロピー \(S = NR(c\log T + \log V) + \text{const}\) の導出</li>
+<li>理想気体の自由エネルギー \(F\) から状態方程式 \(P = -\partial F/\partial V = NRT/V\) の回復</li>
+<li>スピン1個: \(Z_1, \langle\hat\sigma\rangle, \langle\hat m\rangle\)、そして磁化率のキュリー則 \(\mu_0^2/k_\mathrm{B}T\)</li>
+<li>2スピン(相互作用あり): \(Z_2\)、\(H=0\) での磁化率 \(2\mu_0^2\beta/(1+e^{-2\beta J})\)、\(J\) の符号と温度極限</li>
+<li>量子調和振動子の \(Z\), \(\langle\hat H\rangle\), 高温・低温極限(零点エネルギー \(\hbar\omega/2\))</li>
+<li>古典調和振動子: ガウス積分で \(Z=1/(\hbar\beta\omega)\), \(\langle H\rangle = k_\mathrm{B}T\)</li>
+<li>箱の中の理想気体の \(Z_{V,N}\) と \(PV=Nk_\mathrm{B}T\) の導出(同種粒子の \(N!\) を含む)</li>
+<li>臨界指数の代入計算: 与えられた \(\alpha,\beta,\gamma\) の値でスケーリング則を検算</li>
+</ol>
+
+<div class="caution">
+<strong>直前見直しの優先順位:</strong> ★★★ の <strong>分配関数の具体計算</strong>(スピン・気体・調和振動子・古典近似)を手で書き通せることが最優先。次に <strong>エントロピー原理・最小仕事原理・カルノーの定理</strong> の論証を1〜2分で口頭再現できる状態に。最後に <strong>臨界指数の定義とスケーリング則</strong>、<strong>キュリー則</strong> の暗記。第7・8回は推定補完なので、実講義の記号・強調点と細部が異なる可能性がある。講義ノートが手元にあれば必ず突き合わせる。
+</div>
+</section>
+
+</body>
+</html>

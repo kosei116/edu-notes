@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物有機化学 第3回: 糖II</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 880px;
+  margin: 2em auto;
+  padding: 0 1.2em 4em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 0.3em;
+}
+h1 .sub { display:block; font-size:0.6em; color:#666; font-weight:normal; margin-top:0.4em; }
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #0d47a1;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.08em; margin-top: 1.6em; color:#333; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point { background:#fff8e1; border-left:4px solid #f9a825; padding:0.8em 1em; margin:1.1em 0; }
+.example   { background:#e8f5e9; border-left:4px solid #43a047; padding:0.8em 1em; margin:1.1em 0; }
+.caution   { background:#ffebee; border-left:4px solid #e53935; padding:0.8em 1em; margin:1.1em 0; }
+.roadmap-section { background:#f5f7fa; border:1px solid #d5dde5; padding:1em 1.5em; margin:1.4em 0 2.4em; border-radius:6px; }
+.roadmap { padding-left:1.2em; }
+.roadmap li { margin:0.7em 0; }
+.roadmap .why { font-size:0.88em; color:#667; display:inline-block; margin-top:0.15em; }
+.badge { font-size:0.78em; font-weight:bold; color:#fff; background:#1565c0; border-radius:4px; padding:0.05em 0.45em; margin-left:0.3em; }
+.badge.b3 { background:#c62828; }
+.badge.b2 { background:#ef6c00; }
+.bridge { font-size:0.95em; color:#555; margin-top:1.4em; padding-top:0.5em; border-top:1px dashed #ccc; }
+figure { margin:1.3em 0; text-align:center; }
+figure img { max-width:100%; border:1px solid #cfd8dc; border-radius:6px; box-shadow:0 1px 8px rgba(0,0,0,0.13); }
+figcaption { font-size:0.82em; color:#789; margin-top:0.45em; }
+table { border-collapse:collapse; margin:1.2em 0; width:100%; }
+th, td { border:1px solid #b0bec5; padding:0.5em 0.8em; text-align:left; vertical-align:top; }
+th { background:#eceff1; }
+.tag { color:#c2185b; font-weight:bold; }
+.rs { font-style:italic; }
+</style>
+</head>
+<body>
+
+<h1>生物有機化学 第3回: 糖II
+<span class="sub">教科書 第3章 / 単糖の反応(続き)・二糖類・多糖類。スライド画像は講義資料から抜粋(下部に元スライド番号を記載)</span></h1>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;color:#0d47a1;">学習ロードマップ</h2>
+  <p>この回の主役は<strong>グリコシド結合</strong>。単糖の反応でカルボニル(=1位)の反応性を押さえ、それが2糖・多糖の「つなぎ目」の性質(結合位置・α/β・還元性)にそのまま効いてくる、という流れで組む。</p>
+  <ol class="roadmap">
+    <li><strong>単糖の反応マップ(全体像)</strong><span class="badge b2">★★</span> — 5つの反応(配糖体形成・酸化・還元・異性化・炭素鎖切断)を鳥瞰。<br>
+      <span class="why">なぜ最初: どこがどう変わるかの見取り図。この後の各論の位置づけが決まる</span></li>
+    <li><strong>酸化と還元(還元糖の判定)</strong><span class="badge b3">★★★</span> — Tollens・Fehlingで<span class="tag">アルデヒド</span>を検出する仕組み。<br>
+      <span class="why">なぜここ: 「還元糖・還元末端」という語がこの後ずっと出る。先に言語化しておく</span></li>
+    <li><strong>異性化(塩基によるC2エピマー化とアルドース↔ケトース)</strong><span class="badge b2">★★</span> — α位のプロトンが引き抜かれエノラート経由で立体・カルボニル位置が動く。<br>
+      <span class="why">なぜここ: 「α位のH」の考え方が次の炭素鎖切断とも共通。機構問題の頻出</span></li>
+    <li><strong>炭素鎖切断(α位とβ位の間で切れる)</strong><span class="badge b2">★★</span> — 塩基性下でC-C結合が切れる別ルート。<br>
+      <span class="why">なぜここ: 異性化と同じ「エノラート」を土台にする応用。単糖の反応の締め</span></li>
+    <li><strong>グリコシド結合と二糖の記述法(α/β・(1→4)など)</strong><span class="badge b3">★★★</span> — 単糖 → 二糖の「つなぎ方」の言語化。<span class="tag">アノメリック炭素</span>が主役。<br>
+      <span class="why">なぜここ: 二糖・多糖のすべてがこの表記でしゃべられる。テスト最頻出</span></li>
+    <li><strong>代表的な二糖類の構造</strong><span class="badge b3">★★★</span> — マルトース/セロビオース/ラクトース/スクロース/トレハロース。<br>
+      <span class="why">なぜここ: 上の記法を実物に当てはめる。名前と(α or β)(1→n)の対応が問われる</span></li>
+    <li><strong>還元糖 vs 非還元糖(スクロースはなぜ還元性がないか)</strong><span class="badge b3">★★★</span> — アノメリック炭素が両方使われていると開環できずアルデヒドが出せない。<br>
+      <span class="why">なぜここ: 練習問題②の直球。要点2 と要点5 をつなぐ結論</span></li>
+    <li><strong>二糖の構造決定法(酸化 → メチル化 → 加水分解)</strong><span class="badge b2">★★</span> — 未知の二糖の結合位置と還元末端を実験で決める。<br>
+      <span class="why">なぜここ: 練習問題③型。手順の意味が分かれば得点源</span></li>
+    <li><strong>多糖類(デンプン・グリコーゲン・セルロース・キチン・ペプチドグリカン)</strong><span class="badge b3">★★★</span> — 何が何のポリマーか / 結合様式 / 機能の対応表。<br>
+      <span class="why">なぜ最後: 「単糖 → 二糖 → 多糖」の頂点。要点5〜7 の総まとめ</span></li>
+  </ol>
+  <h3>この回の出題予測</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当トピック</th></tr>
+    <tr><td>反応機構(矢印を書け):塩基によるC2異性化</td><td>要点3(エノラート経由)</td></tr>
+    <tr><td>反応機構:塩基による炭素鎖切断</td><td>要点4(α位・β位の意味)</td></tr>
+    <tr><td>与えられた二糖の結合を <em>α(1→4)</em> の形で書け</td><td>要点5・6</td></tr>
+    <tr><td>次の中で還元性を示さない二糖を選べ</td><td>要点7(スクロース・トレハロース)</td></tr>
+    <tr><td>酸化 → メチル化 → 加水分解で得た単糖から元の二糖を同定せよ</td><td>要点8(練習問題③型)</td></tr>
+    <tr><td>デンプン・グリコーゲン・セルロースの結合様式と役割の対応</td><td>要点9</td></tr>
+    <tr><td>ヒトがセルロースを消化できない理由を述べよ</td><td>要点9(β結合を切る酵素がない)</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+<h2>1. 単糖の反応マップ(まず全体像)</h2>
+
+<div class="key-point">
+<strong>核心:</strong> 単糖(グルコースなど)は環状ヘミアセタール構造を持ち、<strong>1位のOH(アノメリック位)</strong>と <strong>2位のH(カルボニルのα位)</strong> が反応の要になる。この回の反応はすべてこの2箇所で起きる。
+</div>
+
+<figure>
+  <img src="slides/lec03/p-02.png" alt="単糖の5つの反応">
+  <figcaption>▶ 第3回スライド p02:単糖からの5経路(配糖体形成・酸化・還元・異性化・炭素鎖切断)</figcaption>
+</figure>
+
+<h3>5経路をざっと言語化しておく</h3>
+<table>
+<tr><th>反応</th><th>変わる場所</th><th>ざっくり</th></tr>
+<tr><td>配糖体(グリコシド)形成</td><td>1位のOH → OR</td><td>アノメリックOHがアルコールと縮合。<strong>二糖・多糖の基本結合</strong></td></tr>
+<tr><td>酸化</td><td>1位のCHO → COOH</td><td>アルデヒドがカルボン酸に。<strong>還元糖の検出</strong>(Tollens・Fehling)</td></tr>
+<tr><td>還元</td><td>1位のCHO → CH₂OH</td><td>糖アルコール(例:グルシトール)ができる</td></tr>
+<tr><td>異性化</td><td>2位のH・OH位置反転 / カルボニル位置移動</td><td>塩基でエノラートを経由。C2エピマー化と<strong>アルドース↔ケトース</strong></td></tr>
+<tr><td>炭素鎖の切断</td><td>α位とβ位のC-C間</td><td>異性化と同じくエノラート経由。塩基性下でα-β間のC-Cが切れ、<strong>2つの断片に割れる</strong>(retro-aldol)</td></tr>
+</table>
+
+<div class="example">
+<strong>アナロジー(電気系向け):</strong> 単糖は複数の「入出力端子」を持つIC。1位はアノメリック位という<strong>特別なピン</strong>で、ここが二糖・多糖という配線につながる。2位のα位は「隣接するカルボニルに引きずられてスイッチが軽い」ピンで、塩基という外部信号で状態が反転する。反応マップはこのICのデータシートだと思うとよい。
+</div>
+
+<p class="bridge">→ まず一番分かりやすい酸化・還元から。「還元糖」という言葉は二糖以降ずっと出る。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+<h2>2. 酸化と還元 — 還元糖の検出(Tollens / Fehling)</h2>
+
+<figure>
+  <img src="slides/lec03/p-03.png" alt="単糖の酸化と還元・銀鏡反応">
+  <figcaption>▶ 第3回スライド p03:アルデヒドが両方向(還元で1級アルコール / 酸化でCOOH)に動く。右は Tollens 試薬による銀鏡反応</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>還元糖の定義:</strong> <strong>末端に遊離アルデヒド(CHO)を出せる糖</strong>。開環形にできればCHOが露出するので、環→鎖に開くルートを持つ糖は還元性を示す。逆に開けない糖(アノメリック位が塞がっている糖)は還元性なし。
+</div>
+
+<h3>2つの検出試薬</h3>
+<table>
+<tr><th>試薬</th><th>反応</th><th>陽性のサイン</th></tr>
+<tr><td><strong>Tollens 試薬</strong>(Ag⁺, NH₄OH)</td><td>R-CHO → R-COOH,同時に Ag⁺ が Ag に還元</td><td><strong>試験管の内壁に銀鏡</strong>が付く</td></tr>
+<tr><td><strong>Fehling 試薬</strong>(Cu²⁺-酒石酸錯体)</td><td>R-CHO → R-COOH,Cu²⁺ が Cu⁺ に還元</td><td><strong>赤褐色の Cu₂O 沈殿</strong>が出る</td></tr>
+</table>
+
+<div class="example">
+<strong>語の由来(混乱防止):</strong> 「還元<em>糖</em>」の「還元」は、糖自身が還元される訳ではなく、<strong>糖が相手(Ag⁺ や Cu²⁺)を還元する能力を持つ</strong>という意味。糖の側は酸化されて R-COOH になる。
+</div>
+
+<div class="caution">
+<strong>混同注意:</strong> 「還元」ラベルの向きは2つある。<br>
+・スライド p03 の <span class="tag">還元 ← アルデヒド → 酸化</span> の図は「糖自身がどう変化するか」。<br>
+・「還元糖」という語は「相手を還元する」。<br>
+用語が逆向きに見えるが、糖から見て「電子を放出する側」=「相手を還元する」=「自分は酸化される」で全部つながる。
+</div>
+
+<p class="bridge">→ 次の異性化と炭素鎖切断は、どちらも「カルボニルの隣のH(α位)」がキー。まず異性化から。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+<h2>3. 異性化 — 塩基でC2の立体が反転し、アルドース↔ケトース</h2>
+
+<figure>
+  <img src="slides/lec03/p-07.png" alt="単糖の異性化 塩基下でC2の立体反転">
+  <figcaption>▶ 第3回スライド p07:塩基(OH⁻)がα位のH を引き抜き、エノラートを経てC2の立体が反転。「アルデヒドの隣で立体化学が反転する」</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>結論:</strong> アルドースを希塩基で処理すると、<br>
+① C2(=カルボニルのα位)の立体が反転した<span class="tag">エピマー</span>ができ、<br>
+② さらに <span class="tag">アルドース(C1=CHO)</span> と <span class="tag">ケトース(C2=C=O)</span> が相互変換する。<br>
+両者を仲介するのが <span class="tag">エノラートイオン</span>(エンジオール型の中間体)。
+</div>
+
+<h3>なぜα位のHが動くのか</h3>
+<figure>
+  <img src="slides/lec03/p-05.png" alt="エノラート カルボニルα位の酸性">
+  <figcaption>▶ p05:カルボニルα位のHはpKaが小さい(酸性度が高い)。共役塩基のエノラートが<strong>共鳴で安定化</strong>されるため、OH⁻に引き抜かれやすい</figcaption>
+</figure>
+
+<p>C=Oの隣のC-Hは、脱プロトン化した後に生じるカルバニオンの負電荷を、隣のC=Oが受け取れる(C=C-O⁻ ↔ C⁻-C=O の共鳴)。この「共鳴安定化」がα位のHが特別に外れやすい理由。ここは有機化学I の復習だが、糖の反応でも同じロジックがそのまま効く。</p>
+
+<h3>機構を1枚で追う</h3>
+<figure>
+  <img src="slides/lec03/p-08.png" alt="アルドース↔ケトース エノラート経由">
+  <figcaption>▶ p08:アルドース → エノラート(エンジオール)→ もう一方をプロトン化 → ケトース。C1側にプロトンが行けばアルドース、C2側にプロトンが行けばケトース。両者は同じ中間体を共有するので相互変換する</figcaption>
+</figure>
+
+<ol>
+<li>OH⁻ がα位(C2)のHを奪う。</li>
+<li>C1=O のπ電子がO側に流れて O⁻ になり、C1-C2 が二重結合になる(エノラート)。</li>
+<li>今度は逆側のO(C1側)にプロトンが戻れば元のアルドースの立体反転体、C2のO側にプロトンが戻れば C=O が C2 に移動してケトースになる。</li>
+</ol>
+
+<figure>
+  <img src="slides/lec03/p-09.png" alt="アルドースとケトース 環状形の対応">
+  <figcaption>▶ p09:直鎖のアルドース(1位アルデヒド)と、C2に=Oを持つケトースは、環化するとそれぞれ違う環員数の環(ピラノース6員 / フラノース5員)を作る。フルクトースの5員環はこの後スクロースにも登場する</figcaption>
+</figure>
+
+<div class="caution">
+<strong>間違えやすい点:</strong> 「異性化」というと構造式が大きく変わりそうに見えるが、変化は<strong>C1〜C2の狭い範囲</strong>だけ。C3以下の立体は動かない。試験で機構を書く問題では、動くHとOと二重結合の位置だけを丁寧に矢印で描けば足りる。
+</div>
+
+<p class="bridge">→ 同じ「α位のHを引き抜く」→「エノラート」の入り口から、次はC-C結合を切る方向に分岐する。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+<h2>4. 炭素鎖の切断 — α位とβ位の間で切れる</h2>
+
+<figure>
+  <img src="slides/lec03/p-10.png" alt="単糖の炭素鎖切断 α位とβ位">
+  <figcaption>▶ p10:塩基処理で異性化が起き、次にさらにOH⁻が作用すると、<strong>α位とβ位の間の C-C 結合</strong>が切れて炭素数が減る。α位・β位はカルボニルから数えて隣・隣々の炭素</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>用語の確認:</strong> カルボニル C=O に隣接する炭素が <span class="tag">α位</span>、そのさらに隣が <span class="tag">β位</span>。<br>
+<strong>切断ルール:</strong> 塩基性下では <strong>α位とβ位の間の C-C 結合</strong> が切れ(retro-aldol)、分子が <strong>2つの断片に分かれる</strong>。アルドース(CHO=C1)ならα位=C2・β位=C3で、C2-C3間が切れて <strong>2炭素(グリコールアルデヒド)+ 残りの断片</strong>に、ケトース(C=O=C2)ならα位=C3・β位=C4で、C3-C4間が切れて <strong>3炭素 + 3炭素</strong>に割れる。
+</div>
+
+<h3>機構(アルドースの場合)</h3>
+<ol>
+<li>β位のOHから、OH⁻がプロトンを引き抜く(β位のOはOHがある)。</li>
+<li>β位のO⁻ から電子が C-C に流れ、α位とβ位の間のC-C が切れる。同時に、α位C はカルボニルの π電子を受けて安定化する(=エノラート型の負電荷を作る)。</li>
+<li>結果、C2-C3間(α-β間)で切れて2つの断片に分かれる。アルドースの場合、上側は <strong>2炭素のグリコールアルデヒド(CHO-CH₂OH)</strong>、下側は残りの炭素からなる断片になる(retro-aldol)。</li>
+</ol>
+
+<figure>
+  <img src="slides/lec03/p-13.png" alt="ケトースからの炭素鎖切断">
+  <figcaption>▶ p13:ケトース(C2=O)の場合。カルボニルの隣が α位(C3)、そのさらに隣が β位(C4)で、切れるのは <strong>C3-C4間</strong>。生成物は <strong>3炭素(ジヒドロキシアセトン)+ 3炭素(グリセルアルデヒド)</strong> に割れる。アルドースとはカルボニル位置が違うので切れる場所・断片の大きさも変わる</figcaption>
+</figure>
+
+<div class="caution">
+<strong>要点3 との違い:</strong> 異性化は「α位のHが動く」だけでC-Cは切れない。炭素鎖切断は「β位のOのプロトンが取れて、α-βのC-Cが切れる」。<br>
+どちらも入り口は同じ<strong>エノラート系</strong>だが、次にどこにOH⁻が作用するかで枝分かれする。「α位のH」= 異性化のスイッチ、「β位のOH」= 切断のスイッチ、と覚える。
+</div>
+
+<p class="bridge">→ ここまでが単糖内の反応。次から2つの単糖をつなぐ「グリコシド結合」の話に入る。ここからが糖II の本丸。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+<h2>5. グリコシド結合と二糖の記述法</h2>
+
+<figure>
+  <img src="slides/lec03/p-16.png" alt="単糖から二糖へ 4つの要素">
+  <figcaption>▶ p16:二糖は<strong>①単糖の組み合わせ・②結合位置・③立体(α or β)</strong>で決まる。反応性としては <strong>④還元性の有無</strong> も別軸で問われる</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>グリコシド結合(配糖体結合):</strong> 一方の糖の <strong>アノメリック炭素(=1位のC、環のOと-OHが両方付いているC)</strong> のOHが、もう一方の糖のOH(通常は4位や6位や2位のOH)と脱水縮合してできる <strong>-O-</strong> のつなぎ。この結合を作った糖は、その1位が -OH ではなく -OR に変わるので、もう<strong>開環してCHOに戻れない</strong>(=還元性を失う)。
+</div>
+
+<h3>表記法: α (1→4) / β (1→4) / α (1↔2) β など</h3>
+<figure>
+  <img src="slides/lec03/p-19.png" alt="グリコシド結合の表記法">
+  <figcaption>▶ p19:表記の読み方。矢印の左が<strong>アノメリック炭素を提供した側</strong>、右が受けた側の炭素番号。α/β は左側(提供側)の立体を指す</figcaption>
+</figure>
+
+<h3>α と β の見分け方(スライド練習問題①のロジック)</h3>
+<figure>
+  <img src="slides/lec03/p-18.png" alt="二糖のα/β判定 マルトース vs セロビオース">
+  <figcaption>▶ p18【練習問題①解答】アノメリック炭素の1位のOR が、CH₂OH と<strong>同じ側</strong>にあるか反対側にあるかで α/β を決める</figcaption>
+</figure>
+
+<p>Fischer 投影式で考えるとルールがきれいに揃う。アノメリック炭素の1位を上端に持ってきたとき:</p>
+<ul>
+<li><strong>α体</strong>: 1位のOR と、環の最下位置換基(CH₂OH)が <strong>同じ向き</strong>(D体なら両方が同じ側)。</li>
+<li><strong>β体</strong>: 1位のOR と、CH₂OH が <strong>逆向き</strong>。</li>
+</ul>
+<p>ピラノース環の椅子型で見ると、α = 1位のORが axial(下向き)、β = equatorial(横向き)になる(D-グルコースの場合)。</p>
+
+<div class="example">
+<strong>読み方の例:</strong><br>
+・マルトースの結合は <strong>α (1→4)</strong> — グルコースA の 1位(α)と、グルコースB の4位が -O- でつながる。<br>
+・セロビオースは <strong>β (1→4)</strong> — 同じ位置関係だが1位の立体が β。<br>
+・スクロースは <strong>α (1↔2) β</strong> — グルコースの1位(α)と、フルクトースの2位(β)が結合。両方がアノメリック炭素なので、双方向を <strong>1↔2</strong> と書く。
+</div>
+
+<div class="caution">
+<strong>覚えるコツ:</strong> α か β かは「<strong>1位のOR がどっち向きか</strong>」だけの問題。骨格の他の部分は関係ない。1位を確実に見つける(=環のOに隣接し、-OH または -OR がぶら下がっている炭素) → その置換基の向きを見る、の2ステップで判定できる。
+</div>
+
+<p class="bridge">→ 表記法が固まったので、代表的な二糖の顔ぶれを一気に押さえる。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+<h2>6. 代表的な二糖類の構造と結合様式</h2>
+
+<figure>
+  <img src="slides/lec03/p-19.png" alt="様々な二糖類 マルトース・セロビオース・ラクトース">
+  <figcaption>▶ p19:マルトース(α (1→4))/ セロビオース(β (1→4))/ ラクトース(β (1→4))。ラクトースは片方が<strong>ガラクトース</strong>(=グルコースの4位エピマー)</figcaption>
+</figure>
+
+<table>
+<tr><th>二糖</th><th>組み合わせ</th><th>結合様式</th><th>アノメリック炭素の使い方</th><th>還元性</th></tr>
+<tr><td><strong>マルトース</strong>(麦芽糖)</td><td>Glc + Glc</td><td>α (1→4)</td><td>片側(左)だけ使用</td><td>あり(還元糖)</td></tr>
+<tr><td><strong>セロビオース</strong></td><td>Glc + Glc</td><td>β (1→4)</td><td>片側だけ使用</td><td>あり</td></tr>
+<tr><td><strong>ラクトース</strong>(乳糖)</td><td>Gal + Glc</td><td>β (1→4)</td><td>片側だけ使用</td><td>あり</td></tr>
+<tr><td><strong>スクロース</strong>(ショ糖)</td><td>Glc + Fru</td><td>α (1↔2) β</td><td><strong>両方使用</strong></td><td><strong>なし</strong>(非還元糖)</td></tr>
+<tr><td><strong>トレハロース</strong></td><td>Glc + Glc</td><td>α (1↔1) α</td><td><strong>両方使用</strong></td><td><strong>なし</strong>(非還元糖)</td></tr>
+</table>
+
+<figure>
+  <img src="slides/lec03/p-21.png" alt="スクロースの構造とフルクトースのフラノース環">
+  <figcaption>▶ p21:スクロースの右側の環は<strong>5員環(フラノース)</strong>。ケトース(フルクトース)は環化すると5員環になる。左のグルコース(6員=ピラノース)と組み合わさっている</figcaption>
+</figure>
+
+<div class="example">
+<strong>結合様式の意味:</strong><br>
+・α (1→4) → デンプンにつながる。ヒトが分解できる。<br>
+・β (1→4) → セルロースにつながる。ヒトには分解酵素がない。<br>
+つまり <strong>2糖の結合様式は、多糖になったときの機能(エネルギー源 or 構造材料)を予告している</strong>。
+</div>
+
+<div class="caution">
+<strong>ラクトース不耐症の話:</strong> ラクトース(β (1→4))を切る酵素 <em>ラクターゼ</em> の活性が落ちると乳糖が消化できず腸内発酵で不調に。β結合を切る酵素が個体差で弱いという、要点9とも通じるテーマ。
+</div>
+
+<p class="bridge">→ 表の「還元性の有無」欄。同じグルコース2つでも、マルトースは還元糖・トレハロースは非還元糖。理由は次で。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+<h2>7. 還元糖 vs 非還元糖 — スクロース・トレハロースがなぜ還元性を示さないか</h2>
+
+<figure>
+  <img src="slides/lec03/p-22.png" alt="二糖類の還元性">
+  <figcaption>▶ p22:二糖の還元性は<strong>末端にアルデヒドが出せるかどうか</strong>で決まる。アルデヒドが出れば Tollens・Fehling で陽性</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>キーロジック:</strong> 二糖が還元性を示す条件は、<strong>片方の糖の環が開いて末端に CHO を露出できる</strong>こと。環が開くには 1位(アノメリック炭素)の -OR ではなく <strong>-OH</strong> が必要(ヘミアセタール ↔ アルデヒドの平衡)。<br>
+両方の糖がアノメリック炭素を結合に使ってしまうと、どちらも開環できない → CHOが出ない → 還元性なし。
+</div>
+
+<h3>スライドの図で確かめる</h3>
+<figure>
+  <img src="slides/lec03/p-23.png" alt="練習問題2 還元性を示さない二糖を選べ">
+  <figcaption>▶ p23【練習問題②】4つの二糖のうち還元性を示さないものを選ぶ。ヒントは「アノメリック炭素を結合に使っている側」の数</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec03/p-24.png" alt="練習問題2の解答">
+  <figcaption>▶ p24【解答】マルトース α (1→4)・ラクトース β (1→4) は片側だけ使用 → 還元性あり。トレハロース α (1↔1) α・スクロース α (1↔2) β は<strong>両方のアノメリック炭素が結合に使われている</strong> → <strong>還元性なし</strong></figcaption>
+</figure>
+
+<h3>1文でまとめると</h3>
+<div class="example">
+<strong>判定手順(試験用):</strong><br>
+1. 各糖の1位(アノメリック炭素、環のOに隣接し-ORを持つ炭素)を丸で囲む。<br>
+2. どちらか一方でも -OR ではない側(=結合に使われていない=環外に-OHまたはCH₂OH由来の遊離Hが残る側)があれば <strong>還元糖</strong>。<br>
+3. 両方とも -OR で使い切っていたら <strong>非還元糖</strong>。
+</div>
+
+<div class="caution">
+<strong>ひっかけ:</strong> スクロースは砂糖なので「よく反応しそう」と直感で誤答しがち。だがアノメリック炭素が両方ふさがれているので Tollens・Fehling は陰性。<strong>非還元</strong>だから、実は保存が効き自然界で糖の輸送形として使われている(植物の師管を運ばれる糖はスクロース)。
+</div>
+
+<p class="bridge">→ 未知の二糖を渡された時、還元性・結合位置・立体をどう決定するか。実験的手法が次の話題。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+<h2>8. 二糖の構造決定 — 酸化 → メチル化 → 加水分解</h2>
+
+<figure>
+  <img src="slides/lec03/p-25.png" alt="二糖の構造決定 3工程">
+  <figcaption>▶ p25:二糖の構造(結合位置・還元末端)を決める古典的3工程</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>3工程の役割:</strong><br>
+① <strong>酸化</strong>(Tollens など)— 還元末端(遊離CHOを出せる側)を COOH に変える。これで「どっちが還元側か」を印付けする。<br>
+② <strong>メチル化</strong>(強塩基下でCH₃I等)— 全ての遊離 -OH と -COOH を -OCH₃ / -COOCH₃ にする。<strong>結合に使われていた酸素(-O-)は反応しない</strong>ので、あとで加水分解してもそこは -OH で残る。<br>
+③ <strong>加水分解</strong> — グリコシド結合(-O-)だけが切れる。得られた単糖の -OH の位置を見れば、<strong>どの炭素が元の結合に使われていたか</strong>が分かる。
+</div>
+
+<h3>マルトースを例にした流れ</h3>
+<p>マルトース(Glc-α (1→4)-Glc)を3工程にかけると:</p>
+<ol>
+<li>右側の還元末端が -COOH に酸化される。</li>
+<li>メチル化で、遊離OHが全て -OCH₃ に、COOH が -COOCH₃ に。ただし2つの糖をつなぐ -O- はそのまま。</li>
+<li>加水分解で -O- が切れ、2つの単糖に分かれる。左側の糖は <strong>4位だけが -OH で残る</strong>(そこが元の結合位置だから) → 「4位で結合していた」と決まる。右側の糖は 1位が -COOCH₃ になっているので「還元末端側」だと分かる。</li>
+</ol>
+
+<figure>
+  <img src="slides/lec03/p-26.png" alt="練習問題3 二糖の構造決定">
+  <figcaption>▶ p26【練習問題③】3工程を経て得られた単糖(4位だけ-OH、他は-OCH₃、1位が-COOCH₃)から元の二糖を同定せよ。候補はセロビオース・ラクトース・トレハロース</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec03/p-27.png" alt="練習問題3 セロビオースの場合">
+  <figcaption>▶ p27:セロビオースを3工程で処理すると、還元末端側の単糖は「1位=-COOCH₃、4位=-OH」の形になり、<strong>問題の単糖と一致</strong>する</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec03/p-28.png" alt="練習問題3 ラクトースの場合">
+  <figcaption>▶ p28:ラクトースの場合、還元末端はグルコース側。得られる単糖の骨格は問題の絵とは違う(ガラクトース側は4位が結合に使われている / グルコース側は…と見比べて区別する)</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec03/p-29.png" alt="練習問題3 トレハロースの場合">
+  <figcaption>▶ p29:トレハロースは非還元糖なので、①の酸化で反応が起きない → -COOCH₃ を持つ単糖が得られない → 問題の絵と一致しない</figcaption>
+</figure>
+
+<div class="example">
+<strong>解法のショートカット:</strong> 得られた単糖の絵から<br>
+・「1位が -COOCH₃」→ 元は<strong>還元末端</strong>だった側 → その二糖は還元糖<br>
+・「4位が -OH で残っている」→ その炭素が<strong>グリコシド結合に使われていた</strong><br>
+の2点だけで候補をふるい落とせる。
+</div>
+
+<div class="caution">
+<strong>間違えやすい点:</strong> メチル化は <strong>遊離OH全部</strong>にかかる。加水分解の後で <strong>-OH で残っている場所こそが元の結合位置</strong>、という「裏返し」の論理を掴む必要がある。「メチル化されている場所は元は遊離OHだった、-OHで残っている場所は元は結合していた」。
+</div>
+
+<p class="bridge">→ 二糖が理解できれば、あとは同じ結合が延々と繰り返される多糖に一般化するだけ。</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section>
+<h2>9. 多糖類 — デンプン・グリコーゲン・セルロース・キチン・ペプチドグリカン</h2>
+
+<figure>
+  <img src="slides/lec03/p-32.png" alt="二糖から多糖へ">
+  <figcaption>▶ p32:二糖と同じグリコシド結合が繰り返された巨大分子。エネルギー源のもの(デンプン・グリコーゲン)と、構造材料のもの(セルロース・キチン・ペプチドグリカン)に大別される</figcaption>
+</figure>
+
+<h3>対応表(この回のまとめ)</h3>
+<table>
+<tr><th>多糖</th><th>単量体</th><th>結合様式</th><th>特徴</th><th>役割</th></tr>
+<tr><td><strong>アミロース</strong></td><td>Glc</td><td>α (1→4) のみ</td><td>直鎖(らせん)</td><td rowspan="3">エネルギー貯蔵</td></tr>
+<tr><td><strong>アミロペクチン</strong></td><td>Glc</td><td>α (1→4) 主鎖 + α (1→6) 分岐</td><td>枝分かれあり(数10Glcに1つ)</td></tr>
+<tr><td><strong>グリコーゲン</strong></td><td>Glc</td><td>α (1→4) + α (1→6)</td><td>アミロペクチンより<strong>枝分かれが密</strong>。動物の貯蔵多糖</td></tr>
+<tr><td><strong>セルロース</strong></td><td>Glc</td><td>β (1→4)</td><td>直鎖・水素結合でシート状に集合</td><td>植物細胞壁</td></tr>
+<tr><td><strong>キチン</strong></td><td><em>N</em>-アセチルグルコサミン</td><td>β (1→4)</td><td>疎水的で水に溶けにくい</td><td>甲殻類の殻・昆虫の外骨格</td></tr>
+<tr><td><strong>ペプチドグリカン</strong></td><td><em>N</em>-アセチルグルコサミン + <em>N</em>-アセチルムラミン酸</td><td>β (1→4) + ペプチド架橋</td><td>糖鎖をペプチドが縦横につなぐ</td><td>細菌の細胞壁</td></tr>
+</table>
+
+<h3>デンプンとグリコーゲン — 枝分かれの疎密</h3>
+<figure>
+  <img src="slides/lec03/p-33.png" alt="デンプン アミロースとアミロペクチン">
+  <figcaption>▶ p33:アミロース = 直鎖の α (1→4)。アミロペクチン = 直鎖に加えて α (1→6) の枝分かれ。グリコーゲンは動物版で、アミロペクチンよりさらに枝分かれが密</figcaption>
+</figure>
+
+<div class="example">
+<strong>アナロジー(情報系向け):</strong> 枝分かれの多さは「末端の数」を増やすことに等しい。デンプン(枝が疎)/ グリコーゲン(枝が密)の違いは、<strong>末端から少しずつグルコースを取り出す速度</strong>の違いになる。動物は瞬発的にエネルギーが必要なので、末端が多い=同時に酵素が取り付ける場所が多い=速く分解できる形(グリコーゲン)を選んでいる。木構造で言うと、葉の数を増やして並列処理性能を上げているイメージ。
+</div>
+
+<h3>セルロース — なぜヒトは消化できないのか</h3>
+<figure>
+  <img src="slides/lec03/p-34.png" alt="セルロース β (1→4) の直鎖">
+  <figcaption>▶ p34:セルロースは β (1→4) の直鎖。ヒトの消化酵素(アミラーゼ等)は <strong>α</strong> グリコシド結合を切るが、<strong>β</strong> 結合を切る酵素(セルラーゼ)を持たない</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>α と β の決定的な差:</strong> 同じグルコースがつながっていても、α (1→4)(デンプン)はヒトの唾液・膵液のアミラーゼで加水分解できるが、β (1→4)(セルロース)は切れない。酵素は基質の立体を厳密に見分けるため、α 用の活性部位に β 結合がフィットしない。<br>
+牛が草を食べられるのは<strong>腸内共生細菌がセルラーゼを持つ</strong>から。ヒトの腸内細菌の一部にもわずかに分解能はあるが、栄養源として使うほどではない。
+</div>
+
+<h3>キチン・ペプチドグリカン — アミノ糖を使う構造材料</h3>
+<figure>
+  <img src="slides/lec03/p-36.png" alt="キチン N-アセチルグルコサミンの重合体">
+  <figcaption>▶ p36:キチンは<em>N</em>-アセチルグルコサミン(アミノ糖の一種)の β (1→4) 重合体。エビ・カニの殻を作る</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec03/p-35.png" alt="ペプチドグリカン 細菌の細胞壁">
+  <figcaption>▶ p35:ペプチドグリカンは <em>N</em>-アセチルグルコサミン と <em>N</em>-アセチルムラミン酸 の β (1→4) 糖鎖を、ペプチドで架橋した網目状高分子。細菌の細胞壁を作る</figcaption>
+</figure>
+
+<div class="example">
+<strong>薬学とのつながり:</strong> ペニシリン(第1回の3例のひとつ!)は、ペプチドグリカンを合成する酵素(トランスペプチダーゼ)を阻害することで細菌の細胞壁形成を止め、殺菌する。動物細胞にはペプチドグリカンがないので、ヒトには効かず細菌にだけ効く。<strong>糖の構造の違いが薬の選択毒性を可能にしている</strong>典型例。
+</div>
+
+<h3>最後に:機能で2群にまとめる</h3>
+<figure>
+  <img src="slides/lec03/p-37.png" alt="多糖のまとめ">
+  <figcaption>▶ p37:多糖の役割は大きく2つ。<strong>エネルギー源</strong>(デンプン・グリコーゲン)と<strong>構造多糖</strong>(セルロース・キチン・ペプチドグリカン)</figcaption>
+</figure>
+
+<div class="caution">
+<strong>試験直前で確認したいこと:</strong><br>
+・α (1→4) → デンプン系(食べられる)<br>
+・β (1→4) → セルロース・キチン・ペプチドグリカン(食べられない構造材料)<br>
+・α (1→6) → デンプンの<strong>枝分かれ</strong>専用<br>
+・α (1↔2) β → スクロースだけ(グルコース-フルクトース)<br>
+・α (1↔1) α → トレハロースだけ<br>
+名前と結合様式を対にして即答できるようにしておく。
+</div>
+
+<p class="bridge">→ ここまでで「単糖 → 二糖 → 多糖」の全体像がつながる。次回以降でアミノ酸・タンパク質に入るが、今回のグリコシド結合の考え方は「ペプチド結合」を理解するときの型としてそのまま流用できる(1つの官能基が別の分子とつながる=末端が別のものになる)。</p>
+</section>
+
+<hr style="margin:3em 0 1.5em;border:none;border-top:1px solid #ddd;">
+<p style="font-size:0.85em;color:#789;">元資料: 生物有機化学 第3回講義資料(どど 孝介先生, 2026.4.28)/ スライド画像は <code>notes/slides/lec03/</code> に格納。</p>
+
+</body>
+</html>

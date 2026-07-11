@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>数値解析 第8回 - 非線形方程式</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.2em;
+  color: #333;
+  border-left: 5px solid #1976d2;
+  padding-left: 0.6em;
+}
+h3 {
+  font-size: 1.05em;
+  margin-top: 1.4em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.blank {
+  background: #fff59d;
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+  font-weight: bold;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; text-align: center; }
+th { background: #f0f0f0; }
+svg { display: block; margin: 1em auto; }
+.tag {
+  display: inline-block;
+  font-size: 0.8em;
+  padding: 0.1em 0.5em;
+  border-radius: 3px;
+  background: #1976d2;
+  color: #fff;
+  margin-right: 0.4em;
+}
+.slide-cut{margin:1em 0;text-align:center}
+.slide-cut img{max-width:100%;border:1px solid #ccc;border-radius:4px}
+.slide-cut figcaption{font-size:.85em;color:#666;margin-top:.3em}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 第8回: 非線形方程式(ニュートン・ラフソン法)</h1>
+
+<p>担当: 若尾真治 / 講義日: 2026-06-09 / 学習モード: 理解優先(試験対策)</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none; padding:0; margin-top:0;">学習ロードマップ</h2>
+  <p>資料は「バビロニア法 → 1変数NR → 多変数NR」の3層構成。前提依存が強いのでこの順に潰す。</p>
+
+  <ol class="roadmap">
+    <li>
+      <strong>1. 非線形方程式とは何か / 反復解法の全体像 [★★☆]</strong> — なぜ解析的に解けず反復するのか、反復法の3要素(初期値・反復式・収束判定)。<br>
+      <span class="why">なぜ最初: 以降の全手法がこの枠組みに乗る。試験の記述問題の下敷き。</span>
+    </li>
+    <li>
+      <strong>2. バビロニア法(平方根アルゴリズム) [★★☆]</strong> — \(x^{k+1}=\frac{1}{2}(x^k+a/x^k)\) の意味を長方形の面積アナロジーで理解する。<br>
+      <span class="why">なぜここ: 反復法の一番シンプルな具体例。1変数NRの特殊ケースになっていることも後で示す。</span>
+    </li>
+    <li>
+      <strong>3. 1変数ニュートン・ラフソン法の導出 [★★★]</strong> — テイラー展開の1次までを取り、\(\Delta x = -f/f'\) を導く流れ。<br>
+      <span class="why">なぜここ: 試験ど本命。導出は口頭で穴埋めされる箇所を含む(修正量 \(\Delta x\) の空欄)。</span>
+    </li>
+    <li>
+      <strong>4. NR公式の幾何学的解釈(接線) [★★★]</strong> — 接線の \(x\) 切片が次の推定値。図を書けるようにする。<br>
+      <span class="why">なぜここ: 資料p7の \(\alpha\) と \(x_1\) が明示的な空欄。試験に出やすい記号。</span>
+    </li>
+    <li>
+      <strong>5. 反復計算の実行(\(x^3=5\) の例) [★★★]</strong> — 表を \(k=0,1,2,3\) まで手計算で埋める。<br>
+      <span class="why">なぜここ: 資料p6の表が完全な穴埋め。試験でも計算問題として同型が出る可能性が高い。</span>
+    </li>
+    <li>
+      <strong>6. NRの落とし穴(初期値依存・複数解・発散) [★★☆]</strong> — 課題1の3次関数で「注意!」と赤字強調される話題。<br>
+      <span class="why">なぜここ: 論述で「NRの欠点を述べよ」型に対応。図が問われる可能性。</span>
+    </li>
+    <li>
+      <strong>7. 多変数ニュートン・ラフソン法(ヤコビ行列) [★★★]</strong> — 2変数テイラー展開 → ヤコビ行列 × \(\Delta \boldsymbol{x}\) = \(-\boldsymbol{f}\)。<br>
+      <span class="why">なぜここ: 前提として1変数NRを使う。資料p10の右下ブロックが穴埋め(ヤコビ行列成分)で出題確率大。</span>
+    </li>
+  </ol>
+
+  <h3>出題予測(問題タイプ × 該当要点)</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当要点</th><th>予想根拠</th></tr>
+    <tr><td>定義・説明</td><td>1, 3</td><td>反復法の3要素・NRの原理を書かせる</td></tr>
+    <tr><td>導出</td><td>3, 7</td><td>テイラー展開からNR公式を導出させる(1次で切る根拠含む)</td></tr>
+    <tr><td>計算(手計算)</td><td>2, 5</td><td>資料の表が穴埋め。同型で数値を変えて出る可能性</td></tr>
+    <tr><td>図示・幾何解釈</td><td>4, 6</td><td>p7の接線図・p8の注意図が空欄気味。図を描かせる出題あり得る</td></tr>
+    <tr><td>行列計算</td><td>7</td><td>ヤコビ行列を書き下し、1回反復で \(\Delta x_1, \Delta x_2\) を求める</td></tr>
+  </table>
+</section>
+
+
+<!-- ============ 深掘り 1 ============ -->
+<section>
+  <h2>1. 非線形方程式と反復解法の全体像</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> \(f(x)=0\) が \(x\) について1次でない方程式を非線形方程式と呼ぶ。一般に解析解が存在せず、初期値から出発して近似解を段階的に改善する<strong>反復法</strong>で解く。
+  </div>
+
+  <h3>反復法を成立させる3つの部品</h3>
+  <p>資料p3の吹き出しがそのままこの3つを指している。試験で「反復法の構成要素を挙げよ」と聞かれたらこれを答える。</p>
+  <ol>
+    <li><strong>初期値の設定</strong>: \(x^{(0)}\) を決める。適当な当てずっぽうでよいが、後述のとおり収束先を左右する。</li>
+    <li><strong>反復式</strong>: \(x^{(k+1)} = \Phi(x^{(k)})\) の形で、現在の推定値から次の推定値を作る漸化式。</li>
+    <li><strong>収束判定</strong>: 誤差指標 \(e^k\) が閾値を下回ったら停止する。バビロニア法では \(e^k = |x^k - a/x^k|\)、NR法では \(|\Delta x^{(k)}|\) や \(|f(x_e^{(k)})|\) を使う。</li>
+  </ol>
+
+  <h3>具体例: なぜ「解析的に解けない」のか</h3>
+  <div class="example">
+    <p><strong>回路の例(電気系アナロジー):</strong> ダイオードを含む直流回路の動作点を求めるとき、KVLから \(V - RI - V_T \ln(I/I_S + 1) = 0\) のような \(I\) についての超越方程式が出る。\(I\) を左辺だけに整理する式変形ができないので、代入を繰り返して合わせ込むしかない。これが非線形方程式の典型場面。</p>
+    <p><strong>生命系アナロジー:</strong> ミカエリス・メンテン式の逆算(基質濃度 \(S\) を反応速度 \(v\) から求める)なども同型。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 「非線形」= \(x^2, x^3\) だけではない。\(\sin x, e^x, \ln x\) を含めば非線形。試験で例を挙げよと言われたら多項式に限定しないこと。
+  </div>
+
+  <p class="bridge">→ 次はこの枠組みの一番シンプルな実装例「バビロニア法(平方根)」を見る。</p>
+</section>
+
+
+<!-- ============ 深掘り 2 ============ -->
+<section>
+  <h2>2. バビロニア法(平方根を反復で求める)</h2>
+
+  <div class="key-point">
+    <strong>反復式:</strong> \(\displaystyle x^{k+1} = \frac{1}{2}\left(x^k + \frac{a}{x^k}\right)\) で \(x = \sqrt{a}\) を求める。<br>
+    <strong>誤差指標:</strong> \(e^k = \left| x^k - \dfrac{a}{x^k} \right|\)
+  </div>
+
+  <h3>意味を長方形で捉える(資料p3の絵)</h3>
+  <p>面積 \(a\) の長方形を考える。片方の辺を \(x^k\) とすればもう片方は \(a/x^k\)。両辺の平均を次のステップの \(x^{k+1}\) にすると、長方形は正方形に近づく。正方形になれば1辺 = \(\sqrt{a}\)。</p>
+
+  <div class="example">
+    <p><strong>幾何アナロジー(縦横比の平均化):</strong></p>
+    <figure class="slide-cut"><img src="slides/p03.png" alt="面積S=2の長方形が縦横の平均化により正方形に近づく反復図"><figcaption>講義スライド p.3(第8回)</figcaption></figure>
+    <p>長方形の縦横が近づくほど「縦」と「a/縦」の差が縮む → これが誤差指標 \(e^k\) がゼロに近づくことに対応。</p>
+  </div>
+
+  <h3>典型問題: \(a=2\), \(x^{(0)}=1\) の反復(資料p2の再現)</h3>
+  <table>
+    <tr><th>\(k\)</th><th>\(x^{(k)}\)</th><th>計算</th><th>\(x^{(k+1)}\)</th></tr>
+    <tr><td>0</td><td>1</td><td>\(\tfrac{1}{2}(1 + 2/1)\)</td><td>1.5</td></tr>
+    <tr><td>1</td><td>1.5</td><td>\(\tfrac{1}{2}(1.5 + 2/1.5)\)</td><td>1.41666…</td></tr>
+    <tr><td>2</td><td>1.41666…</td><td>\(\tfrac{1}{2}(1.41666+2/1.41666)\)</td><td>1.414215686…</td></tr>
+    <tr><td>3</td><td>1.414215686…</td><td>同上</td><td>1.414213562…</td></tr>
+  </table>
+  <p>3回で有効数字7桁一致。<strong>反復回数の少なさが試験でよく強調される</strong>。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> バビロニア法は「\(x^2 = a\) にNR法を適用した結果」と一致する。あとで確認する。単なる平均取りに見えるが実はNRの特殊ケース。
+  </div>
+
+  <p class="bridge">→ その「NR法」の一般形を次に導出する。テイラー展開が主役。</p>
+</section>
+
+
+<!-- ============ 深掘り 3 ============ -->
+<section>
+  <h2>3. 1変数ニュートン・ラフソン法の導出</h2>
+
+  <div class="key-point">
+    <strong>NR法の反復式(1変数):</strong>
+    \[
+    x_e^{(k+1)} = x_e^{(k)} - \frac{f(x_e^{(k)})}{f'(x_e^{(k)})}, \qquad k=0,1,2,\ldots
+    \]
+    <strong>修正量:</strong> \(\Delta x = -\dfrac{f(x_e)}{f'(x_e)}\)
+  </div>
+
+  <h3>導出の流れ(資料p4-5 — <span class="blank">Δx の式が空欄</span>)</h3>
+  <p>真値 \(x\) を「推定値 \(x_e\) + 修正量 \(\Delta x\)」と分解する。真値なので \(f(x)=0\)。これを \(x_e\) まわりでテイラー展開する。</p>
+
+  \[
+  \begin{aligned}
+  f(x) &= f(x_e + \Delta x) \\
+       &= f(x_e) + \left.\frac{df}{dx}\right|_{x=x_e} \Delta x + \underbrace{\frac{1}{2!}\left.\frac{d^2f}{dx^2}\right|_{x=x_e}\Delta x^2 + \cdots}_{\text{高次項:無視}} = 0
+  \end{aligned}
+  \]
+
+  <p>1次の項までで打ち切り(<strong>これがNR法の核</strong>)、\(\Delta x\) について解く:</p>
+
+  \[
+  \boxed{\;\Delta x = -\frac{f(x_e)}{f'(x_e)}\;} \quad \text{← 資料p5の空欄はこれ}
+  \]
+
+  <p>推定値の更新則は</p>
+
+  \[
+  x_e^{(k+1)} = x_e^{(k)} + \Delta x^{(k)} = x_e^{(k)} - \frac{f(x_e^{(k)})}{f'(x_e^{(k)})}
+  \]
+
+  <div class="example">
+    <p><strong>電気系アナロジー(線形化):</strong> ダイオード回路の動作点を求めるとき、非線形な \(I\text{-}V\) 特性を動作点まわりで接線近似(小信号等価回路)する発想と同じ。「難しい非線形関数を、その場だけ1次関数で置き換えて解を修正する」— これがNR法の本質。</p>
+  </div>
+
+  <h3>典型問題: 「テイラー展開からNR法を導け」</h3>
+  <p>解答テンプレ:</p>
+  <ol>
+    <li>真値 \(x = x_e + \Delta x\) と置く(\(x_e\) は現在の推定値)。</li>
+    <li>\(f(x)=0\) を \(x_e\) まわりでテイラー展開する。</li>
+    <li>\(\Delta x\) の高次項を無視して1次で打ち切る。</li>
+    <li>\(\Delta x = -f(x_e)/f'(x_e)\) を得る。</li>
+    <li>これを繰り返し、\(|\Delta x|\) が閾値以下で停止。</li>
+  </ol>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「なぜ2次以上を捨てるか?」 → \(\Delta x\) が小さい時 \(\Delta x^2\) はさらに小さい(オーダーが下がる)ため。逆に初期値が真値から遠いと2次項が効いて破綻する。これがNRの弱点。</li>
+      <li>\(f'(x_e)=0\) では公式が壊れる(0除算)。極値のところで発散する原因。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次は同じ公式を「接線」の言葉で図的に理解する。試験で図を描かせる出題対策。</p>
+</section>
+
+
+<!-- ============ 深掘り 4 ============ -->
+<section>
+  <h2>4. NR法の幾何学的解釈(接線)</h2>
+
+  <div class="key-point">
+    <strong>意味:</strong> 現在の推定値 \(x_0\) における接線を引き、その接線と \(x\) 軸との交点を次の推定値 \(x_1\) にする。以降これを繰り返す。
+  </div>
+
+  <h3>資料p7の空欄を埋める</h3>
+  <p>接線の方程式を \(y = f'(x_0)\, x + \alpha\) と置く。点 \((x_0, f(x_0))\) を通るから</p>
+  \[
+  f(x_0) = f'(x_0)\, x_0 + \alpha
+  \]
+  <p>これから <span class="blank">\(\alpha = f(x_0) - f'(x_0)\, x_0\)</span>(資料p7の1つ目の空欄)。</p>
+
+  <p>\(x\) 切片は \(y=0\) を代入して \(0 = f'(x_0)\, x_1 + f(x_0) - f'(x_0)\, x_0\) より</p>
+
+  \[
+  \boxed{\;x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}\;} \quad \text{← 資料p7の2つ目の空欄}
+  \]
+
+  <p>この形はさっきテイラー展開から出したNRの反復式と完全に一致する。つまり<strong>「テイラー1次近似」と「接線」は同じ操作の別表現</strong>。</p>
+
+  <h3>接線法のイラスト</h3>
+  <div class="example">
+    <figure class="slide-cut"><img src="slides/p07.png" alt="y=f(x)曲線に対する点(x0, f(x0))での接線とx切片x1の関係図"><figcaption>講義スライド p.7(第8回)</figcaption></figure>
+  </div>
+
+  <h3>典型問題: 「接線法の図を描き、公式との対応を示せ」</h3>
+  <p>解答要素: (1) 曲線 \(y=f(x)\)、(2) 点 \((x_0,f(x_0))\) での接線、(3) 接線が \(x\) 軸を切る点 \(x_1\)、(4) その \(x_1\) と \(x_0 - f(x_0)/f'(x_0)\) が一致する式変形。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 接線は「曲線に近い直線」ではなく「曲線を1次関数で置き換えたもの」。だからテイラー展開の1次打ち切りと同義。「なぜ2次項を捨ててよいのか = 接線を使うから」は同義反復ではなく、同じ操作の2つの見方だと理解する。
+  </div>
+
+  <p class="bridge">→ 次は \(x^3 = 5\) を実際に反復して手計算で表を埋める。</p>
+</section>
+
+
+<!-- ============ 深掘り 5 ============ -->
+<section>
+  <h2>5. 反復計算の実行 (資料p6の穴埋め: \(x^3 = 5\))</h2>
+
+  <div class="key-point">
+    <strong>設定:</strong> \(f(x) = x^3 - 5 = 0\), \(f'(x) = 3x^2\), \(x_e^{(0)} = 1.5\)。<br>
+    <strong>反復式:</strong> \(x_e^{(k+1)} = x_e^{(k)} - \dfrac{f(x_e^{(k)})}{f'(x_e^{(k)})} = x_e^{(k)} - \dfrac{(x_e^{(k)})^3 - 5}{3(x_e^{(k)})^2}\)
+  </div>
+
+  <h3>資料p6の表を全部埋める</h3>
+  <p>各行の計算例(\(k=0\) の場合)を示す。</p>
+
+  \[
+  \Delta x^{(0)} = -\frac{f(1.5)}{f'(1.5)} = -\frac{1.5^3-5}{3\cdot 1.5^2} = -\frac{-1.625}{6.75} \approx 0.24074
+  \]
+
+  \[
+  x_e^{(1)} = 1.5 + 0.24074 \approx 1.74074
+  \]
+
+  \[
+  f(x_e^{(1)}) = 1.74074^3 - 5 \approx 5.2740 - 5 = 0.2740
+  \]
+
+  <p>同様に続けると次の表になる(小数第5位で丸め)。</p>
+
+  <table>
+    <tr><th>\(k\)</th><th>\(x_e^{(k)}\)</th><th>\(\Delta x^{(k)}\)</th><th>\(x_e^{(k+1)}\)</th><th>\(f(x_e^{(k+1)})\)</th></tr>
+    <tr><td>0</td><td>1.50000</td><td>+0.24074</td><td>1.74074</td><td>+0.27399</td></tr>
+    <tr><td>1</td><td>1.74074</td><td>−0.03015</td><td>1.71060</td><td>+0.00457</td></tr>
+    <tr><td>2</td><td>1.71060</td><td>−0.00052</td><td>1.71008</td><td>+0.0000014</td></tr>
+    <tr><td>3</td><td>1.71008</td><td>≈ 0</td><td>1.71008</td><td>≈ 0</td></tr>
+  </table>
+
+  <p>真値 \(\sqrt[3]{5} \approx 1.7099759\ldots\) に3回で6桁以上一致。<strong>NR法は収束が速い(2次収束)</strong>。</p>
+
+  <div class="example">
+    <p><strong>2次収束の意味:</strong> 誤差 \(e_{k+1}\) は概ね \(e_k^2\) に比例する。例えば1回で \(10^{-2}\) の誤差だったら、次の反復で \(10^{-4}\)、その次で \(10^{-8}\)。桁が倍々に減る。バビロニア法(NRの特殊ケース)も同じ性質を持つ。</p>
+  </div>
+
+  <h3>典型問題: 「\(f(x)=0\) を初期値\(x_0\)からNR法で\(k=2\)まで計算せよ」</h3>
+  <p>解法パターン:</p>
+  <ol>
+    <li>\(f'(x)\) を先に求めておく。</li>
+    <li>各 \(k\) で \(f(x_e^{(k)})\), \(f'(x_e^{(k)})\), \(\Delta x^{(k)} = -f/f'\), \(x_e^{(k+1)}\) の順に計算。</li>
+    <li>収束判定は \(|\Delta x|\) または \(|f(x_e)|\) が閾値未満(資料例では0.01)。</li>
+    <li>途中計算を有効数字4〜5桁で書く(丸め誤差で減点されないため)。</li>
+  </ol>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>符号ミス: \(\Delta x = -f/f'\) の「マイナス」。\(f(x_e) < 0\) なら \(\Delta x > 0\)。</li>
+      <li>収束判定を「値そのもの」と誤認しないこと。\(|f(x_e)|\) や \(|\Delta x|\) を見る。</li>
+      <li>途中で桁を切りすぎると次のステップで大きくずれる。丸めは最終行だけ。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ ここまでは順調に収束したが、常に上手く行くとは限らない。次はNR法の落とし穴を見る。</p>
+</section>
+
+
+<!-- ============ 深掘り 6 ============ -->
+<section>
+  <h2>6. NR法の落とし穴(課題1の「注意!」)</h2>
+
+  <div class="key-point">
+    <strong>NR法は初期値に依存する。</strong> 初期値の取り方によって(a)別の解に収束する、(b)発散する、(c)振動して収束しないことがある。
+  </div>
+
+  <h3>資料p8の関数で何が起きるか</h3>
+  <p>\(f(x) = \tfrac{1}{2}(x^3 + x^2 - 10x + 8)\)。ざっくり因数分解すると \(f(x) = \tfrac{1}{2}(x-2)(x^2+3x-4) = \tfrac{1}{2}(x-2)(x-1)(x+4)\)。実数解は \(x = -4, 1, 2\) の3つ。</p>
+
+  <p>資料p8の図は「\(x\)軸を2箇所で横切る」形になっているが、実際は3箇所で横切る(3次関数)。<strong>資料の図はデフォルメされているので、試験ではこの因数分解ができる方が優先</strong>。</p>
+
+  <h3>初期値によって収束先が変わるパターン</h3>
+  <div class="example">
+    <figure class="slide-cut"><img src="slides/p08.png" alt="課題1の3次関数f(x)=1/2(x^3+x^2-10x+8)の概形とx軸交点"><figcaption>講義スライド p.8(第8回)</figcaption></figure>
+  </div>
+
+  <h3>3つの失敗モード</h3>
+  <ol>
+    <li><strong>別の解に飛ぶ:</strong> \(x_e^{(0)}=3\) から始めれば \(x=2\) に落ちるが、\(x_e^{(0)}=0\) から始めると接線の傾きが小さくて \(\Delta x\) が過大になり、遠くの \(x=-4\) の側に飛ばされる可能性。</li>
+    <li><strong>発散:</strong> \(f'(x_e^{(k)}) = 0\)(極値の位置)を通ると0除算で破綻。極値の直近だと \(|\Delta x|\) が異常に大きくなる。</li>
+    <li><strong>振動:</strong> 2つの点の間を行ったり来たりして止まらない。特に対称性のある関数で起きやすい。</li>
+  </ol>
+
+  <h3>典型問題: 「NR法の欠点を挙げよ / 図で示せ」</h3>
+  <p>解答テンプレ: 上記3つに加え「解が多数あるとき、どの解に収束するかは初期値で決まる」「\(f'=0\) の点で反復式が破綻する」「収束保証は初期値が真値に十分近いときだけ」。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 「NRは常に収束する」は誤り。「NRは収束が速い」は真だが「収束すれば速い(局所2次収束)」と条件付きで覚える。<br>
+    実務では: 初期値を粗い方法(二分法や図から目算)で決めてからNRに渡す、というハイブリッド運用が定石。
+  </div>
+
+  <p class="bridge">→ 最後は変数が複数ある場合。行列を使う版のNR法。</p>
+</section>
+
+
+<!-- ============ 深掘り 7 ============ -->
+<section>
+  <h2>7. 多変数ニュートン・ラフソン法(ヤコビ行列)</h2>
+
+  <div class="key-point">
+    <strong>連立非線形方程式:</strong> \(\begin{cases} f(x_1, x_2) = 0 \\ g(x_1, x_2) = 0 \end{cases}\) を反復で解く。<br>
+    <strong>反復式(ベクトル形):</strong> \(J \begin{bmatrix}\Delta x_1 \\ \Delta x_2 \end{bmatrix} = -\begin{bmatrix} f(x_{1e}, x_{2e}) \\ g(x_{1e}, x_{2e}) \end{bmatrix}\)、ただし \(J\) はヤコビ行列。
+  </div>
+
+  <h3>導出(2変数テイラー展開 — 資料p10)</h3>
+  <p>1変数のときと同じ発想。真値を \(x_1 = x_{1e} + \Delta x_1\), \(x_2 = x_{2e} + \Delta x_2\) と置き、2変数テイラー展開の1次項までで打ち切る。</p>
+
+  \[
+  f(x_1,x_2) = f(x_{1e},x_{2e}) + \left.\frac{\partial f}{\partial x_1}\right|_{x_{1e}}\!\!\Delta x_1 + \left.\frac{\partial f}{\partial x_2}\right|_{x_{2e}}\!\!\Delta x_2 + \underbrace{\cdots}_{\text{高次項:無視}} = 0
+  \]
+
+  <p>\(g\) についても同様。真値では \(f=g=0\) だから、\(f(x_{1e},x_{2e})\) と \(g(x_{1e},x_{2e})\) を右辺に移項:</p>
+
+  \[
+  \begin{bmatrix}
+  -f(x_{1e},x_{2e}) \\
+  -g(x_{1e},x_{2e})
+  \end{bmatrix}
+  =
+  \underbrace{\begin{bmatrix}
+  \dfrac{\partial f}{\partial x_1} & \dfrac{\partial f}{\partial x_2} \\[6pt]
+  \dfrac{\partial g}{\partial x_1} & \dfrac{\partial g}{\partial x_2}
+  \end{bmatrix}}_{\text{ヤコビ行列 } J}
+  \begin{bmatrix} \Delta x_1 \\ \Delta x_2 \end{bmatrix}
+  \]
+
+  <p>これが資料p10の右下の「空欄=空欄×[Δx₁;Δx₂]」の中身。<strong>試験でここが穴埋めで出る確率が最も高い</strong>と踏んでいる。</p>
+
+  <h3>反復手順</h3>
+  <ol>
+    <li>初期値 \((x_{1e}^{(0)}, x_{2e}^{(0)})\) を設定。</li>
+    <li>その点でヤコビ行列 \(J\) と右辺ベクトル \(-\begin{bmatrix}f\\g\end{bmatrix}\) を計算。</li>
+    <li>連立1次方程式 \(J\,\Delta\boldsymbol{x} = -\boldsymbol{f}\) を解く(逆行列 or ガウス消去)。</li>
+    <li>推定値を更新: \(x_{ie}^{(k+1)} = x_{ie}^{(k)} + \Delta x_i\)(\(i=1,2\))。</li>
+    <li>\(|f|<\varepsilon\) かつ \(|g|<\varepsilon\) で停止。資料例では \(\varepsilon = 0.01\)。</li>
+  </ol>
+
+  <h3>典型問題: 課題2の1ステップ計算</h3>
+  <div class="example">
+    <p>\(\begin{cases} f = -5x_1 + x_2^2 - 5 = 0 \\ g = -x_1 + 3x_2 - 3 = 0 \end{cases}\), 初期値 \((x_{1e}^{(0)}, x_{2e}^{(0)}) = (-1, 1)\)。</p>
+
+    <p><strong>ヤコビ行列:</strong> \(\dfrac{\partial f}{\partial x_1}=-5,\ \dfrac{\partial f}{\partial x_2}=2x_2,\ \dfrac{\partial g}{\partial x_1}=-1,\ \dfrac{\partial g}{\partial x_2}=3\)</p>
+
+    <p>\((x_{1e},x_{2e})=(-1,1)\) を代入:</p>
+    \[
+    J = \begin{bmatrix} -5 & 2 \\ -1 & 3 \end{bmatrix}, \quad
+    \begin{bmatrix} -f(-1,1) \\ -g(-1,1) \end{bmatrix}
+    = \begin{bmatrix} -(-5(-1)+1-5) \\ -(-(-1)+3-3) \end{bmatrix}
+    = \begin{bmatrix} -1 \\ -1 \end{bmatrix}
+    \]
+
+    <p>これを解く。\(\det J = -5\cdot 3 - 2\cdot(-1) = -15 + 2 = -13\)。逆行列を使うと</p>
+    \[
+    \begin{bmatrix}\Delta x_1 \\ \Delta x_2\end{bmatrix}
+    = \frac{1}{-13}\begin{bmatrix} 3 & -2 \\ 1 & -5 \end{bmatrix}\begin{bmatrix}-1\\-1\end{bmatrix}
+    = \frac{1}{-13}\begin{bmatrix} -3+2 \\ -1+5 \end{bmatrix}
+    = \frac{1}{-13}\begin{bmatrix} -1 \\ 4 \end{bmatrix}
+    = \begin{bmatrix} 1/13 \\ -4/13 \end{bmatrix}
+    \approx \begin{bmatrix} 0.0769 \\ -0.3077 \end{bmatrix}
+    \]
+
+    <p>更新後: \(x_{1e}^{(1)} \approx -0.9231,\ x_{2e}^{(1)} \approx 0.6923\)。</p>
+    <p>資料p9のグラフの交点(赤点)が正解 \((x_1, x_2) \approx (-0.93, 0.69)\) あたりなので、1ステップでほぼ到達している。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>ヤコビ行列の並びを覚える: 「行がどの関数か、列がどの変数か」= <em>「行 \(f/g\) × 列 \(x_1/x_2\)」</em>。逆にすると転置が違ってくる。</li>
+      <li>右辺は「\(-f\), \(-g\)」で符号がマイナス。1変数のときの \(\Delta x = -f/f'\) と同じ理屈。</li>
+      <li>\(\det J = 0\) だと連立が解けない(1変数の \(f'=0\) と同じ破綻)。</li>
+      <li>収束判定はベクトルの各成分について両方満たす必要がある(\(|f|<\varepsilon\) <em>かつ</em> \(|g|<\varepsilon\))。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ ここまでで第8回の全内容。次の第9回「連立一次方程式」は、まさに今回の \(J\Delta\boldsymbol{x}=-\boldsymbol{f}\) を効率よく解く手法(LU分解など)を扱う流れになる。</p>
+</section>
+
+
+<!-- ============ 出題予測まとめ ============ -->
+<section class="roadmap-section" style="margin-top:3em;">
+  <h2 style="border:none; padding:0; margin-top:0;">試験直前チェックリスト</h2>
+  <ul>
+    <li>反復法の3要素: 初期値・反復式・収束判定 を1行で書けるか</li>
+    <li>バビロニア法の反復式を書けるか(\(\tfrac{1}{2}(x^k + a/x^k)\))</li>
+    <li>NR法をテイラー展開から導出できるか(1次で切る根拠を1行添える)</li>
+    <li>接線法の図を描いて、\(\alpha\), \(x_1\) を式で表せるか</li>
+    <li>\(x^3=5\) 型で \(k=2\) くらいまで手計算で反復できるか</li>
+    <li>NR法の3つの失敗モード(別解収束・発散・振動)を挙げられるか</li>
+    <li>2変数の反復式をヤコビ行列で書けるか(行列の要素の並び順)</li>
+    <li>連立を解く場面で \(\det J\) がゼロだと破綻する理由を説明できるか</li>
+  </ul>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物有機化学 第9回: 核酸I</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 880px;
+  margin: 2em auto;
+  padding: 0 1.2em 4em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 0.3em;
+}
+h1 .sub { display:block; font-size:0.6em; color:#666; font-weight:normal; margin-top:0.4em; }
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #0d47a1;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.08em; margin-top: 1.6em; color:#333; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point { background:#fff8e1; border-left:4px solid #f9a825; padding:0.8em 1em; margin:1.1em 0; }
+.example   { background:#e8f5e9; border-left:4px solid #43a047; padding:0.8em 1em; margin:1.1em 0; }
+.caution   { background:#ffebee; border-left:4px solid #e53935; padding:0.8em 1em; margin:1.1em 0; }
+.roadmap-section { background:#f5f7fa; border:1px solid #d5dde5; padding:1em 1.5em; margin:1.4em 0 2.4em; border-radius:6px; }
+.roadmap { padding-left:1.2em; }
+.roadmap li { margin:0.7em 0; }
+.roadmap .why { font-size:0.88em; color:#667; display:inline-block; margin-top:0.15em; }
+.badge { font-size:0.78em; font-weight:bold; color:#fff; background:#1565c0; border-radius:4px; padding:0.05em 0.45em; margin-left:0.3em; }
+.badge.b3 { background:#c62828; }
+.badge.b2 { background:#ef6c00; }
+.bridge { font-size:0.95em; color:#555; margin-top:1.4em; padding-top:0.5em; border-top:1px dashed #ccc; }
+figure { margin:1.3em 0; text-align:center; }
+figure img { max-width:100%; border:1px solid #cfd8dc; border-radius:6px; box-shadow:0 1px 8px rgba(0,0,0,0.13); }
+figcaption { font-size:0.82em; color:#789; margin-top:0.45em; }
+table { border-collapse:collapse; margin:1.2em 0; width:100%; }
+th, td { border:1px solid #b0bec5; padding:0.5em 0.8em; text-align:left; vertical-align:top; }
+th { background:#eceff1; }
+.tag { color:#c2185b; font-weight:bold; }
+.rs { font-style:italic; }
+</style>
+</head>
+<body>
+
+<h1>生物有機化学 第9回: 核酸I
+<span class="sub">教科書 第10章〜第11章 / スライド画像は講義資料から抜粋(下部に元スライド番号を記載)</span></h1>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;color:#0d47a1;">学習ロードマップ</h2>
+  <p>核酸は「塩基 + 糖 + リン酸」の3パーツからなるポリマー。まずこの3パーツと組み立て方を固め、次に「DNAはなぜ2本で、なぜ安定なのか」に進み、最後にDNA配列を読むサンガー法まで到達する。3パーツをちゃんと押さえないと、命名(dCMP等)もサンガー法(ddNTP)も全部詰むので、順序が重要。</p>
+  <ol class="roadmap">
+    <li><strong>核酸の全体構造(3パーツと5'-3'方向)</strong><span class="badge b3">★★★</span> — 塩基 + 糖(リボース/デオキシ) + リン酸エステル。<br>
+      <span class="why">なぜ最初: これ以降の全ての話(命名・塩基対・サンガー法)の骨格。ここが崩れると全滅する</span></li>
+    <li><strong>糖の違いとRNA/DNAの安定性</strong><span class="badge b3">★★★</span> — 2'-OHがあると自己切断する。<br>
+      <span class="why">なぜここ: 「なぜ遺伝情報の保存にDNAを使うのか」の化学的根拠。反応機構ごと問われる</span></li>
+    <li><strong>5種の塩基(プリンとピリミジン)</strong><span class="badge b3">★★★</span> — A, G, C, T, U と DNA/RNA での役割分担。<br>
+      <span class="why">なぜここ: 塩基対・命名・配列の共通ボキャブラリ。構造から描き分けられるようにする</span></li>
+    <li><strong>ヌクレオシド / ヌクレオチド の命名規則</strong><span class="badge b3">★★★</span> — 塩基→+糖でヌクレオシド、→+リン酸でヌクレオチド。<br>
+      <span class="why">なぜここ: 練習問題①②の直接テーマ。dAMP / ATP / dGTP 等をパーツから復元できるようにする</span></li>
+    <li><strong>DNAの二重らせん:塩基対とπ-πスタッキング</strong><span class="badge b3">★★★</span> — A=T (2本), G≡C (3本) + 疎水性相互作用。<br>
+      <span class="why">なぜここ: ここまでの部品が「なぜ2本でくっつくか」に集約する。相補鎖の書き方も含む</span></li>
+    <li><strong>サンガー法(DNA配列決定)</strong><span class="badge b3">★★★</span> — ddNTPで伸長を止め、電気泳動で読む。<br>
+      <span class="why">なぜ最後: 上記全部を組み合わせて理解する応用。練習問題③の型そのまま</span></li>
+  </ol>
+  <h3>この回の出題予測</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当トピック</th></tr>
+    <tr><td>構造式から化合物の略号を答える(AMP/dCMP/GTP等)</td><td>要点4(練習問題①②の型)</td></tr>
+    <tr><td>プリン塩基とピリミジン塩基を分類・描き分ける</td><td>要点3</td></tr>
+    <tr><td>RNAがアルカリで切れる理由をリン酸エステル反応機構で説明</td><td>要点2</td></tr>
+    <tr><td>相補鎖を書け(5'-XXX-3' → 3'-YYY-5')</td><td>要点5</td></tr>
+    <tr><td>A-T と G-C の水素結合数、塩基対の構造的違い</td><td>要点5</td></tr>
+    <tr><td>サンガー法の泳動パターンからDNA配列を読む</td><td>要点6(練習問題③の型)</td></tr>
+    <tr><td>ddNTPが伸長を止める化学的理由(3'-OHが無い)</td><td>要点6</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+<h2>1. 核酸の全体構造(3パーツと5'-3'方向)</h2>
+
+<figure>
+  <img src="slides/lec09/p-02.png" alt="核酸の構造">
+  <figcaption>▶ 第9回スライド p2:核酸=[リン酸エステル]-[糖]-[塩基] のユニットが連なったポリマー</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>核酸(DNA・RNA)の骨組み:</strong> 1ユニット = <span class="tag">塩基 + 糖(五炭糖) + リン酸エステル</span> の3パーツ。糖の <strong>3'位のOH</strong> と次のユニットの <strong>5'位</strong> がリン酸エステルで繋がる。だから鎖には方向がある: 遊離のリン酸がある側を <strong>5'末端</strong>、遊離の3'-OHがある側を <strong>3'末端</strong> と呼ぶ。
+</div>
+
+<h3>3パーツの役割分担</h3>
+<ul>
+<li><strong>塩基</strong>:遺伝情報の「文字」(A/G/C/T/U のどれか)</li>
+<li><strong>糖(五炭糖)</strong>:塩基とリン酸を繋ぐハブ。ここに 1' 位で塩基が、5'位・3'位でリン酸が付く</li>
+<li><strong>リン酸エステル</strong>:糖と糖を繋ぐ「バックボーン」。生理的pHで完全に脱プロトンしているので <strong>核酸全体はマイナス電荷</strong>(電気泳動で動くのはこのため)</li>
+</ul>
+
+<div class="example">
+<strong>電気・情報系のアナロジー:</strong> 5'-3'方向の非対称性は「バスの向きが決まった単線鉄道」を思うと良い。DNAポリメラーゼは必ず5'→3'方向にしか伸ばせない。この向きの縛りが後で「相補鎖は必ず逆向き(アンチパラレル)」「サンガー法で読む向き」の全てに効いてくる。
+</div>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 「5'末端」の '(プライム)は糖の炭素番号を示す記号。塩基側の炭素番号と区別するために付ける(塩基は1, 2, 3...、糖は1', 2', 3'...)。試験で <code>2'-OH</code> と書かれたら「糖の2位のOH」の意味。
+</div>
+
+<p class="bridge">→ この3パーツのうち「糖」に注目する。実は 2'位に OHがあるか無いかで、RNAとDNAの安定性が正反対になる。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+<h2>2. 糖の違いとRNA/DNAの安定性</h2>
+
+<figure>
+  <img src="slides/lec09/p-03.png" alt="核酸の構造 糖部分の反応性">
+  <figcaption>▶ 第9回スライド p3:RNA(リボース)はアルカリで切れるが、DNA(デオキシリボース)は切れない。反応機構つき</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>糖の違い:</strong> RNAの糖 = <span class="tag">リボース</span>(2'位にOH)、DNAの糖 = <span class="tag">2'-デオキシリボース</span>(2'位はH)。この <strong>1原子の差</strong>で、RNAはアルカリで自己切断し、DNAは安定する。
+</div>
+
+<h3>なぜRNAはアルカリで切れるのか(反応機構)</h3>
+<p>スライドp3の下段が反応機構の核心。順に追う:</p>
+<ol>
+<li>アルカリ条件下(<code>OH⁻</code>)で <strong>2'-OHの H が奪われ、2'-O⁻(アルコキシド)</strong> になる。</li>
+<li>この 2'-O⁻ が <strong>すぐ近くにあるリン</strong>を分子内から攻撃する(<span class="tag">分子内求核置換</span>)。距離が近いのがミソ。</li>
+<li>結果、リン酸エステルが切れ、<strong>2',3'-環状リン酸</strong>と切れた側の鎖(<code>HO-R</code>)ができる。</li>
+</ol>
+<p>DNAには 2'-OH が無いので、この分子内攻撃の <strong>起点そのものが存在しない</strong>。だからDNAは安定。</p>
+
+<div class="example">
+<strong>電気系のアナロジー:</strong> 2'-OH は「隣接する回路に伸びた導線の端子」。あればすぐショートしてリン酸エステルを切ってしまう。無ければショートしようがない。生体が「長期保存には DNA、使い捨ての伝令には RNA」と使い分けている化学的根拠がこれ。RNAは仕事が終わったらすぐ分解される方が都合が良い。
+</div>
+
+<div class="caution">
+<strong>出題ポイント:</strong> 「DNAの方が安定な理由を分子構造から説明せよ」という記述問題は頻出。<strong>「2'-OHが無いから」だけでは不十分</strong>。「2'-OHが分子内求核剤として隣のリンを攻撃してリン酸エステルを切るが、DNAではその2'位がHなので反応が起きない」という機構レベルで書けるようにする。
+</div>
+
+<p class="bridge">→ 骨組みは分かった。次は塩基(5種類ある「文字」の中身)。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+<h2>3. 5種の塩基(プリンとピリミジン)</h2>
+
+<figure>
+  <img src="slides/lec09/p-04.png" alt="核酸の構造 塩基部分">
+  <figcaption>▶ 第9回スライド p4:塩基5種の全体像 — プリン塩基(A, G)とピリミジン塩基(U, C, T)</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>塩基は2グループ計5種類:</strong><br>
+・<span class="tag">プリン塩基</span>(2環):<strong>アデニン A</strong>、<strong>グアニン G</strong><br>
+・<span class="tag">ピリミジン塩基</span>(1環):<strong>シトシン C</strong>、<strong>チミン T</strong>、<strong>ウラシル U</strong>
+</div>
+
+<h3>どれがRNAでどれがDNAか</h3>
+
+<table>
+<tr><th>核酸</th><th>プリン</th><th>ピリミジン</th></tr>
+<tr><td><strong>RNA</strong></td><td>A, G</td><td>C, <strong>U</strong>(ウラシル)</td></tr>
+<tr><td><strong>DNA</strong></td><td>A, G</td><td>C, <strong>T</strong>(チミン)</td></tr>
+</table>
+
+<p>共通して使うのは A, G, C。<strong>DNA と RNA で違うのは T か U か</strong> の1点だけ。TとUは構造もそっくり(Tは Uの5位にメチル基が付いただけ)。</p>
+
+<figure>
+  <img src="slides/lec09/p-05.png" alt="核酸の構造 塩基部分 RNA">
+  <figcaption>▶ 第9回スライド p5:RNAが使う塩基 = A, G, C, U</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec09/p-06.png" alt="核酸の構造 塩基部分 DNA">
+  <figcaption>▶ 第9回スライド p6:DNAが使う塩基 = A, G, C, T</figcaption>
+</figure>
+
+<h3>構造の見分け方(試験で迷わないコツ)</h3>
+<ul>
+<li><strong>環が2つ</strong>ならプリン(A, G)、<strong>環が1つ</strong>ならピリミジン(C, T, U)。まずこれで大分類。</li>
+<li>プリンの中で A と G:<strong>Aは6位に -NH₂ のみ</strong>、<strong>Gは6位に =O、2位に -NH₂</strong>(酸素があればG)。</li>
+<li>ピリミジンの中で C, T, U:<strong>Cは4位に -NH₂</strong>(-NH₂ があればC)。<strong>Uは2つのC=O のみ</strong>、<strong>Tは Uに加えて5位に -CH₃</strong>(メチルがあればT)。</li>
+</ul>
+
+<div class="caution">
+<strong>覚え方:</strong> 「<span class="tag">プリン</span>」は <strong>P</strong>ur<strong>in</strong>e、「<span class="tag">ピリミジン</span>」は <strong>P</strong>yri<strong>mi</strong>dine。日本語だと似ていて紛らわしいので、「プ<strong>リン</strong> = リング2個(2環)」で覚えると混同しない。<br>
+また「TはDNAの T、UはRNAの U」の対応は絶対に混ぜない。よくある間違い:「RNAにチミンが入る」と書いてしまう。
+</div>
+
+<p class="bridge">→ 塩基が分かったので、これに糖・リン酸を組み合わせた命名規則を整理する。ここが練習問題①②の直接テーマ。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+<h2>4. ヌクレオシド / ヌクレオチド の命名規則</h2>
+
+<figure>
+  <img src="slides/lec09/p-07.png" alt="ヌクレオシドとヌクレオチド">
+  <figcaption>▶ 第9回スライド p7:塩基→(+糖)→ヌクレオシド→(+リン酸)→ヌクレオチド。ATPも同じ枠組み</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>組み立ての階層(超重要):</strong><br>
+① <strong>塩基</strong> のみ:例 アデニン(A)<br>
+② 塩基に<strong>糖</strong>が付いたもの = <span class="tag">ヌクレオシド</span>(語尾が「〜シン / 〜ジン」):例 アデノシン<br>
+③ ヌクレオシドに<strong>リン酸</strong>が付いたもの = <span class="tag">ヌクレオチド</span>:例 AMP / ADP / ATP<br>
+リン酸の数で1リン酸(MP)/2リン酸(DP)/3リン酸(TP)。糖がデオキシリボースなら頭に <strong>d</strong>。
+</div>
+
+<figure>
+  <img src="slides/lec09/p-08.png" alt="ヌクレオシドとヌクレオチド一覧表">
+  <figcaption>▶ 第9回スライド p8:塩基→ヌクレオシド→ヌクレオチド の対応表。この表を丸ごと再現できるようにする</figcaption>
+</figure>
+
+<h3>命名の分解パターン</h3>
+<p>「dGTP」のような略号は次の3つに分解して読む:</p>
+
+<table>
+<tr><th>記号</th><th>意味</th></tr>
+<tr><td>先頭の <strong>d</strong>(あれば)</td><td>デオキシリボース(なければリボース = 通常はRNA由来)</td></tr>
+<tr><td>中央の <strong>1文字</strong>(A/G/C/T/U)</td><td>塩基(要点3の5種)</td></tr>
+<tr><td>末尾の <strong>MP/DP/TP</strong></td><td>リン酸1個/2個/3個</td></tr>
+</table>
+
+<p>したがって <strong>dGTP</strong> = デオキシリボース + グアニン + リン酸3個 = デオキシグアノシン三リン酸。DNA合成の材料。</p>
+
+<h3>ATPの高エネルギーリン酸結合(電気系向け補足)</h3>
+<div class="example">
+リン酸が3個直列につながった部分(<code>P-O-P-O-P</code>)は、隣接するリン酸のマイナス電荷どうしが反発しあって不安定 = <span class="tag">高エネルギーリン酸結合</span>。加水分解して ADP + Pi になると反発が減り、大きなエネルギーを放出する。<strong>ATP = 細胞のエネルギー通貨</strong>と呼ばれる正体はこの電荷反発。RC回路で言えば「充電されたコンデンサ」に相当。
+</div>
+
+<h3>典型問題と解法(練習問題①②の型)</h3>
+
+<figure>
+  <img src="slides/lec09/p-11.png" alt="練習問題①の解答">
+  <figcaption>▶ 第9回スライド p11【練習問題①の解答】4つの構造式のうち、Cを CMP と同定する解法</figcaption>
+</figure>
+
+<p><strong>解法(練習問題①型 = 構造式から略号を選ぶ):</strong></p>
+<ol>
+<li>まず<strong>塩基部分</strong>を見る:プリン(2環)かピリミジン(1環)か → 5種のどれか特定</li>
+<li>次に<strong>糖の2'位</strong>を見る:OHがあればリボース、Hならデオキシ(略号に <strong>d</strong> が付く)</li>
+<li>最後に<strong>リン酸の個数</strong>を数える:1個ならMP、2個ならDP、3個ならTP</li>
+</ol>
+
+<figure>
+  <img src="slides/lec09/p-13.png" alt="練習問題②の解答">
+  <figcaption>▶ 第9回スライド p13【練習問題②の解答】A=ADP(アデニン+リボース+2リン酸), B=dGMP, C=dT(デオキシチミジン=ヌクレオシド)</figcaption>
+</figure>
+
+<div class="caution">
+<strong>ハマりやすい罠3つ:</strong><br>
+① <strong>Cの dT はリン酸が無い</strong> = ヌクレオチドではなく<strong>ヌクレオシド</strong>。「dTMP」と書きそうになるが、リン酸ゼロなら 「dT」(デオキシチミジン)が正解。<br>
+② <strong>デオキシ体の判定は 2'位の H</strong> だけを見る。3'-OH は末端の遊離OH(隣にリン酸が付いていないだけ)であって、デオキシ体の判定には使わない。<br>
+③ チミンは天然ではほぼ DNA でしか使われないので、単に「T」と書いてあっても d が省略されがち。ただし試験では厳密に「dT」と書く方が安全。
+</div>
+
+<p class="bridge">→ 部品が揃った。ここからDNAが「2本になって、なぜくっつくか」に入る。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+<h2>5. DNAの二重らせん:塩基対とπ-πスタッキング</h2>
+
+<figure>
+  <img src="slides/lec09/p-15.png" alt="DNAの二重らせん構造">
+  <figcaption>▶ 第9回スライド p15:1本のDNA鎖(らせん)が2本組み合わさって二重らせんになる。2本の鎖は互いに逆向き(5'末端の方向が反対)</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>二重らせんを保つ2つの力:</strong><br>
+① <span class="tag">塩基対の水素結合</span>:相補的な塩基どうしが特定の組で水素結合する。<br>
+  ・<strong>A = T</strong>:水素結合<strong>2本</strong><br>
+  ・<strong>G ≡ C</strong>:水素結合<strong>3本</strong>(GCの方が強い)<br>
+② <span class="tag">π-πスタッキング</span>:芳香環(平らな塩基)が積み重なる疎水性相互作用。水を嫌う塩基がらせんの<strong>内側</strong>に折り畳まれる。
+</div>
+
+<figure>
+  <img src="slides/lec09/p-16.png" alt="塩基対とπ-πスタッキング">
+  <figcaption>▶ 第9回スライド p16:A-T(2本)とG-C(3本)の水素結合、および π-πスタッキング(平らな塩基が積み重なる)</figcaption>
+</figure>
+
+<h3>2本の鎖は必ずアンチパラレル(逆向き)</h3>
+<p>スライドp15の帯を見ると分かる通り、<strong>片側の鎖が 5'→3' の向きなら、対になる相補鎖は 3'→5' の向き</strong>(=逆向き)で並ぶ。塩基対の水素結合の幾何が「同じ向きだと組めない」から、これは化学的な必然。</p>
+
+<h3>相補鎖の書き方(頻出)</h3>
+
+<figure>
+  <img src="slides/lec09/p-17.png" alt="塩基配列の決定">
+  <figcaption>▶ 第9回スライド p17:配列の書き方 5'-GACT-3' / 相補鎖 3'-CTGA-5'。末端の向きも書く</figcaption>
+</figure>
+
+<div class="example">
+<strong>書き方の3ルール:</strong><br>
+① 塩基を1文字で並べる(GACT のように)<br>
+② 両端に <strong>5'-</strong> と <strong>-3'</strong> を書いて向きを明示<br>
+③ 相補鎖は、上の鎖の1文字ずつを A↔T、G↔C で置換 + 向きを逆にする<br>
+<br>
+例: 上鎖 <code>5'-GACT-3'</code> → 各塩基を置換 <code>CTGA</code> → 向きを反転 <code>3'-CTGA-5'</code>
+</div>
+
+<div class="caution">
+<strong>ミスの2大パターン:</strong><br>
+① 置換だけして<strong>向きを反転し忘れる</strong>(<code>5'-CTGA-3'</code> と書いてしまう) — これは相補鎖の逆さま。<br>
+② A-T ペア、G-C ペアの<strong>組み合わせを取り違える</strong>(A-G や C-T にしてしまう) — 水素結合の位置が合わないので存在しない。<br>
+「配列を書け」問題は、書いた後に「対になる塩基どうしを見て、A-Tが2本, G-Cが3本の水素結合で組めるか」を頭の中で確認する癖をつける。
+</div>
+
+<h3>電気・情報系での意義</h3>
+<p>塩基配列は「4進数の情報列」。<strong>相補鎖はエラー訂正の冗長性</strong>を担っている(片方が損傷しても、もう片方をテンプレートに修復できる)。生体の情報保存が単なる線形テープではなく、対の冗長化と π-πスタッキングによる物理的な保護をセットで持っている、というのが化学的にきれいな点。</p>
+
+<p class="bridge">→ ここまでで「DNAの化学」が完成。最後は「そのDNAの配列を実際にどう読むか」= サンガー法。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+<h2>6. サンガー法(DNA配列決定)</h2>
+
+<div class="key-point">
+<strong>サンガー法の原理:</strong> 相補鎖をDNAポリメラーゼで合成させるとき、通常のヌクレオチド(dNTP)に加えて <strong>ddNTP(ジデオキシヌクレオチド)</strong>を少量混ぜる。ddNTPが取り込まれたところで <strong>3'-OHが無いため次のヌクレオチドを繋げられず、鎖伸長がそこで止まる</strong>。様々な長さで途中停止した断片を電気泳動で分子量順に並べると、配列が読める。
+</div>
+
+<figure>
+  <img src="slides/lec09/p-18.png" alt="サンガー法 ddATP">
+  <figcaption>▶ 第9回スライド p18:ddATP の構造 — 3'位も 2'位も H(-OH がない)。伸長は次の 3'-OH → 次の5'リン酸のエステル結合形成で進むので、3'-OHが無いと止まる</figcaption>
+</figure>
+
+<h3>なぜ ddNTP で伸長が止まるか(化学的理由)</h3>
+<p>DNA合成の伸長は「伸長中の鎖の <strong>3'-OH</strong> が、次に入るヌクレオチドの <strong>5'側リン酸</strong> を攻撃してエステル結合を作る」反応。ddNTPは <strong>2'位も 3'位も H</strong> なので、取り込まれたあと 3'-OHがなく、<strong>次の攻撃の起点そのものが消える</strong>。要点2でRNAが 2'-OHで自己切断するのと同じ「隣にOHがあるか無いか」で反応が根本的に決まる、という同じ論理。</p>
+
+<div class="example">
+<strong>電気系のアナロジー:</strong> 伸長反応を「ベルトコンベアで部品を繋ぐライン」に例えると、正常な dNTP は「次の部品を繋ぐフックが付いている(3'-OH)」、ddNTP は「フックが折れた不良部品」。1個混じるとその位置で完成が止まる。<strong>止まる位置の分布</strong>が「A の位置」「T の位置」など各塩基の位置情報として現れる。
+</div>
+
+<h3>反応と電気泳動(1レーンずつ見る)</h3>
+
+<figure>
+  <img src="slides/lec09/p-20.png" alt="サンガー法 電気泳動 ddATP レーン">
+  <figcaption>▶ 第9回スライド p20:ddATP だけを混ぜた反応。各断片は新生鎖の 3'末端に ddA(ジデオキシA)が取り込まれて停止する(=どの断片も 3'端が A)。分子量の小さい順に泳動</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec09/p-21.png" alt="サンガー法 4レーン">
+  <figcaption>▶ 第9回スライド p21:ddATP, ddGTP, ddCTP, ddTTP を別々のレーンで反応・泳動。バンドの位置を分子量小→大の順に並べて読むと、合成鎖の 5'→3' 配列が得られる</figcaption>
+</figure>
+
+<h3>読み方の手順(練習問題③の型)</h3>
+
+<figure>
+  <img src="slides/lec09/p-22.png" alt="練習問題③ サンガー法">
+  <figcaption>▶ 第9回スライド p22【練習問題③】4レーンの泳動パターンから元のDNA配列を読む問題</figcaption>
+</figure>
+
+<p><strong>解法手順:</strong></p>
+<ol>
+<li><strong>泳動図の「分子量が小さい方(右側)」から</strong>バンドを1個ずつ見ていく。分子量が小さい = 合成された断片が短い = 5'側で早く止まった、という意味。</li>
+<li>それぞれのバンドがどのレーン(ddATP/G/C/T のどれ)にあるかで、そこで止まった塩基が分かる。</li>
+<li>右から順に読んだ塩基列が、<strong>合成された相補鎖の 5'→3' の並び</strong>(正確には、プライマーの直後から出てくる配列)。</li>
+<li>問題が「元のDNAの配列を答えよ」の場合は、読み取った合成鎖はテンプレート(元のDNA)の相補鎖なので、<strong>もう一度相補鎖を取って向きを反転</strong>すれば元のDNA配列になる。</li>
+</ol>
+
+<p>スライドp23の解答は <code>3'-CTTAGCCAGCTAGA-5'</code>(合成された相補鎖)と <code>5'-GAATCGGTCGATCT-3'</code>(元のDNA)の2本併記になっている。この「合成鎖から元鎖に戻す」の手順を落とさないこと。</p>
+
+<div class="caution">
+<strong>この問題の落とし穴:</strong><br>
+① <strong>読み始める方向を間違える</strong>。泳動は「分子量が小さいほど遠くまで進む」なので、<strong>短い断片(=先に止まったもの)から順に読む</strong>。図の <span class="tag">「小」側</span>から。<br>
+② <strong>合成鎖と元鎖を混同</strong>。ddNTP で読めるのは<strong>合成された相補鎖</strong>。問題が「元のDNA」を聞いていたら、さらに相補鎖を取る一手間が必要。<br>
+③ 得られる配列が「5'→3'」なのか「3'→5'」なのか<strong>向きの表記を書き忘れる</strong>と減点対象。<br>
+④ <strong>ddNTP と dNTP の混同</strong>。dNTP(通常のヌクレオチド)は 2'位が H、3'位に OHあり=伸長できる。ddNTP は 2'位も 3'位も H = 止まる。1文字違いなので慎重に。
+</div>
+
+<h3>要点2との繋がり</h3>
+<p>要点2で見た「RNAの 2'-OHがリン酸エステルを切る反応」と、要点6の「ddNTPで 3'-OHが無いから伸長が止まる反応」は、どちらも <strong>糖の水酸基が反応の主役</strong>という共通の見方でつながっている。<strong>OHの位置と有無が、リン酸エステルを作るか壊すかを決める</strong>——これが本回の化学的な中心テーマ。試験でどちらが問われても、この共通軸から答えを出せる。</p>
+
+<p class="bridge">→ 次回(核酸II)では、これらの構造を土台に、DNAの複製・転写や修飾、化学的な操作(PCR等)に踏み込む。今回の3パーツと反応性がそのまま前提知識になる。</p>
+</section>
+
+<hr style="margin:3em 0 1.5em;border:none;border-top:1px solid #ddd;">
+<p style="font-size:0.85em;color:#789;">元資料: 生物有機化学 第9回講義資料(どど 孝介先生, 2026.6.16)/ スライド画像は <code>notes/slides/lec09/</code> に格納。</p>
+
+</body>
+</html>

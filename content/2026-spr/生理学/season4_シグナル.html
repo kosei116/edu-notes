@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>生理学 Season 4 — シグナルで応答する細胞</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;max-width:760px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.6em;border-bottom:3px solid #00838f;padding-bottom:.3em;}
+h2{font-size:1.3em;margin-top:2em;color:#00838f;border-left:5px solid #00838f;padding-left:.4em;}
+h3{font-size:1.08em;margin-top:1.3em;}
+ol,ul{padding-left:1.5em;}li{margin:.4em 0;}
+.season-nav{background:#e0f7fa;border:1px solid #80deea;border-radius:6px;padding:.7em 1em;font-size:.95em;margin:1em 0;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+.roadmap{padding-left:1.2em;}.roadmap li{margin:.7em 0;}
+.roadmap .why{font-size:.88em;color:#666;display:inline-block;margin-top:.2em;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.draw{background:#ede7f6;border-left:4px solid #5e35b1;padding:.8em 1em;margin:1em 0;}
+.bridge{font-size:.95em;color:#555;margin-top:1.5em;padding-top:.5em;border-top:1px dashed #ccc;}
+table{border-collapse:collapse;margin:1em 0;width:100%;}
+th,td{border:1px solid #999;padding:.4em .8em;font-size:.95em;}th{background:#f0f0f0;}
+figure{margin:1em 0;text-align:center;}
+figure img{max-width:340px;width:100%;border:1px solid #ccc;border-radius:4px;}
+figcaption{font-size:.82em;color:#666;margin-top:.3em;}
+.tag{display:inline-block;font-size:.75em;background:#00838f;color:#fff;border-radius:3px;padding:1px 6px;vertical-align:middle;}
+.exam{display:inline-block;font-size:.75em;background:#c62828;color:#fff;border-radius:3px;padding:1px 6px;}
+</style>
+</head>
+<body>
+
+<h1>Season 4 — シグナルで応答する細胞</h1>
+
+<div class="season-nav">
+  <b>← 前の Season 3</b>：筋収縮の引き金は <b>Ca²⁺</b> だった。「Ca²⁺がスイッチ」。<br>
+  <b>背骨での位置：</b>細胞が「いつ・どう応答するか」を決める<b>シグナル伝達</b>の仕組み。Ca²⁺もここで作られ制御される。<br>
+  <b>→ 次の Season 5</b>：神経細胞では、このシグナルが「電位の旅」になる。シナプスの受容体（イオンチャネル型）が橋渡し。
+</div>
+
+<section class="roadmap-section">
+  <h2 style="border:none;color:#333;margin-top:0;padding-left:0">学習ロードマップ</h2>
+  <ol class="roadmap">
+    <li><b>1. シグナル伝達の全体像</b> — 外シグナル→受容体→細胞内シグナル→応答<br>
+      <span class="why">なぜ最初：全経路の共通フレーム。距離感4種もここ</span></li>
+    <li><b>2. 疎水性 vs 親水性シグナル</b> — 受容体の場所が違う<br>
+      <span class="why">なぜここ：膜を通れるか否かで受容体が決まる（選択頻出）</span></li>
+    <li><b>3. 膜表面受容体 3型</b> — GPCR／イオンチャネル型／酵素共役型<br>
+      <span class="why">なぜここ：速さと仕組みの対応が主戦場</span></li>
+    <li><b>4. GPCRとセカンドメッセンジャー</b> — Gs/Gi/Gq、cAMP・DAG・IP₃・Ca²⁺ <span class="exam">図示課題関連</span><br>
+      <span class="why">なぜここ：最大の受容体ファミリー。Ca²⁺放出はS3/S6と繋がる</span></li>
+    <li><b>5. イオンチャネル型受容体</b> — 最速ms、図示課題（グルタミン酸→Ca²⁺）<br>
+      <span class="why">なぜ最後：図示問題の本命。Season 5/6のシナプスへ直結</span></li>
+  </ol>
+  <h3 style="margin-top:1em">出題予測</h3>
+  <ul>
+    <li><span class="exam">図示</span> グルタミン酸の結合で開くCa²⁺チャネルの模式図</li>
+    <li><span class="exam">選択</span> シグナル方式4種、疎水性/親水性と受容体、Zn²⁺(DNA結合)、応答の速い遅い、GPCR(7回膜貫通/Gタンパク質)、Gs/Gi/Gq、低濃度作用、イオンチャネルの構造(4-5サブユニット/ms)</li>
+  </ul>
+</section>
+
+<div class="example" style="background:#e3f5f7;border-left-color:#00838f">
+<b>このSeasonの流れ（まず一息で）：</b>
+細胞は「<b>外のシグナル分子 → 受容体 → 細胞内シグナル → 応答</b>」という一本道で情報を処理する。シグナル分子が<b>疎水性</b>（ステロイド等）なら膜を通って<b>細胞内受容体</b>に結合し核で転写を変える（遅い・長期）。<b>親水性</b>なら膜を通れないので<b>膜表面受容体</b>に結合する。膜表面受容体は速さで3型——<b>GPCR（秒〜分）／イオンチャネル型（ms）／酵素共役型（分〜時間）</b>。GPCRはGタンパク質を介して<b>cAMP（Gs↑/Gi↓）やDAG・IP₃（Gq）</b>を作り、IP₃は小胞体から<b>Ca²⁺を放出</b>する——これがSeason 3の筋収縮トリガーやSeason 6の記憶と同じCa²⁺だ。最速のイオンチャネル型は、リガンドが結合すると即座にイオンを通す——これがSeason 5/6のシナプス伝達の正体になる。一貫するキーは「<b>情報伝達の本質＝タンパク質の構造変化</b>」。
+</div>
+
+<!-- 1 -->
+<section>
+<h2>1. シグナル伝達の全体像 <span class="tag">★★</span></h2>
+<div class="key-point"><b>共通フレーム：</b>外のシグナル分子 → 受容体 → 細胞内シグナル → 応答。多細胞生物の情報伝達は主に<b>化学的シグナル</b>（アミノ酸・ホルモン・タンパク質）。</div>
+<figure>
+  <img src="img/s4_シグナル方式-04.png" alt="シグナル伝達の距離感4種">
+  <figcaption>第4回スライド：距離感で4種。</figcaption>
+</figure>
+<table>
+<tr><th>方式</th><th>届く範囲</th></tr>
+<tr><td><b>内分泌型</b></td><td>血流を介して<b>全身</b>へ（例：膵臓から全身）</td></tr>
+<tr><td><b>パラクリン型</b></td><td><b>近隣</b>の細胞に局所的に</td></tr>
+<tr><td><b>神経型</b></td><td><b>シナプス</b>を形成する細胞へ</td></tr>
+<tr><td><b>接触型</b></td><td>隣の細胞に膜to膜で（例：Notch-Delta）</td></tr>
+</table>
+<div class="example">Notch-Delta（接触型）：Deltaが結合するとNotchの細胞内ドメイン(NICD)が切り出され、神経分化を抑制する遺伝子(Hes)を発現。遺伝子発現を伴うので遅く長期的。ショウジョウバエ〜哺乳類で保存。</div>
+<p class="bridge">→ 受容体が細胞のどこにあるかは、シグナル分子が膜を通れるかで決まる。</p>
+</section>
+
+<!-- 2 -->
+<section>
+<h2>2. 疎水性 vs 親水性シグナル <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s4_疎水性核移行-15.png" alt="疎水性シグナルは核移行して転写">
+  <figcaption>第4回スライド：疎水性シグナル（コルチゾール等）→ 細胞内受容体 → 核へ移行 → 転写を調節。</figcaption>
+</figure>
+<table>
+<tr><th></th><th>疎水性シグナル</th><th>親水性シグナル</th></tr>
+<tr><td>例</td><td>ステロイドホルモン・脂溶性ビタミン（コルチゾール・エストラジオール・テストステロン・チロキシン・レチノイン酸）</td><td>アミノ酸・ペプチド・タンパク質</td></tr>
+<tr><td>膜</td><td><b>通れる</b></td><td><b>通れない</b></td></tr>
+<tr><td>受容体</td><td><b>細胞内受容体</b>→核移行→転写（遅い・長期）</td><td><b>膜表面受容体</b></td></tr>
+</table>
+<div class="key-point"><b>細胞内受容体とDNA結合：</b>核内で<b>DNA結合領域</b>と<b>リガンド結合領域</b>を持ち、多くは2量体で働く。DNA結合モチーフ＝<b>ジンクフィンガー（Zn²⁺）</b>。「システインやヒスチジンがZn²⁺と配位結合してタンパク質の形を固定」。</div>
+<div class="caution"><b>誤答ポイント：</b>疎水性→細胞内受容体→核→転写（遅い）、親水性→膜表面受容体。Zn²⁺がDNA結合に効く（Ca²⁺やMg²⁺ではない）。応答が速い場合は「既存タンパク質の活性変化」、遅い場合は「新たな遺伝子発現」。</div>
+<p class="bridge">→ 親水性シグナルを受ける膜表面受容体は、速さで3型に分かれる。</p>
+</section>
+
+<!-- 3 -->
+<section>
+<h2>3. 膜表面受容体 3型 <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s4_受容体3型-23.png" alt="受容体3型と速さ">
+  <figcaption>第4回スライド：GPCR（秒〜分）／イオンチャネル型（ミリ秒）／酵素共役型（分〜時間）。</figcaption>
+</figure>
+<table>
+<tr><th>型</th><th>速さ</th><th>仕組み</th></tr>
+<tr><td><b>GPCR</b></td><td>秒〜分</td><td>Gタンパク質を介して細胞内シグナルを活性化。7回膜貫通</td></tr>
+<tr><td><b>イオンチャネル型</b></td><td><b>ミリ秒（最速）</b></td><td>リガンドが結合すると孔が開きイオンを通す</td></tr>
+<tr><td><b>酵素共役型</b></td><td>分〜時間</td><td>リン酸化／脱リン酸化酵素。遺伝子発現も伴う。低濃度<b>10⁻⁹〜10⁻¹¹M</b>で効く</td></tr>
+</table>
+<p class="bridge">→ 数が最も多く出題も多いのがGPCR。その仕組みを詳しく。</p>
+</section>
+
+<!-- 4 -->
+<section>
+<h2>4. GPCRとセカンドメッセンジャー <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s4_GPCR-27.png" alt="GPCRの構造">
+  <figcaption>第4回スライド：リガンドが結合するN末端が外。<b>7回膜貫通</b>。Gタンパク質はα/β/γの3量体で、αが<b>GTP/GDP</b>と結合。</figcaption>
+</figure>
+<div class="key-point"><b>GPCR：</b>膜タンパクの中で最大数（ヒト800種、薬の標的の30%）。リガンド結合→受容体が構造変化→Gタンパク質が結合→αサブユニットがGTP結合型になりβγから分離→下流を活性化。<b>GTP加水分解でGDPになると活性オフ</b>。</div>
+<figure>
+  <img src="img/s4_Gタンパク経路-33.png" alt="Gタンパク経路3種">
+  <figcaption>第4回スライド：効果で3種に分かれる。</figcaption>
+</figure>
+<table>
+<tr><th>Gタンパク</th><th>効果器</th><th>セカンドメッセンジャー</th></tr>
+<tr><td><b>Gs</b></td><td>アデニル酸シクラーゼ↑</td><td><b>cAMP増加</b> → PKA</td></tr>
+<tr><td><b>Gi</b></td><td>アデニル酸シクラーゼ↓</td><td><b>cAMP減少</b></td></tr>
+<tr><td><b>Gq</b></td><td>ホスホリパーゼC</td><td><b>DAG ＋ IP₃</b> → 小胞体からCa²⁺放出</td></tr>
+</table>
+<figure>
+  <img src="img/s4_Gq_Ca放出-38.png" alt="Gq経路 DAGとIP3 Ca2+放出">
+  <figcaption>第4回スライド：Gq→ホスホリパーゼC→IP₃→小胞体のCa²⁺チャネル開口→<b>Ca²⁺放出</b>。</figcaption>
+</figure>
+<div class="example"><b>cAMP</b>はアデニル酸シクラーゼがATPから作るセカンドメッセンジャー。cAMP→PKA→ホスホリラーゼキナーゼ→グリコーゲン分解、のように<b>リン酸化のカスケード</b>で増幅される。リン酸化＝ATPからPiを付加し、タンパク質の構造を変えて活性をON/OFF。</div>
+<div class="caution"><b>繋がり：</b>Gqが放出する<b>Ca²⁺</b>は、Season 3の筋収縮トリガー、Season 6のLTPと同じ分子。Ca²⁺は細胞の共通シグナル言語。</div>
+<div class="example"><b>酵素共役型(RTK)：</b>不活性時は1回膜貫通、リガンド（2量体）が結合すると<b>2量体化→自己リン酸化</b>が起こり活性化。下流はRas→MAPキナーゼのリン酸化カスケード（Ras異常はガンに）。</div>
+<p class="bridge">→ 最速のイオンチャネル型受容体が、図示課題とシナプスの本命。</p>
+</section>
+
+<!-- 5 -->
+<section>
+<h2>5. イオンチャネル型受容体 <span class="exam">図示課題の本命</span> <span class="tag">★★★</span></h2>
+<figure>
+  <img src="img/s4_イオンチャネル構造-46.png" alt="イオンチャネルの構造">
+  <figcaption>第4回スライド：4回膜貫通のサブユニットが<b>4〜5個</b>集まって1つのチャネル。伝達物質が結合→開口→イオン濃度勾配に従って流入。</figcaption>
+</figure>
+<div class="key-point">イオンチャネル型受容体：リガンド（伝達物質）が結合すると即座に孔が開き、特定のイオンを<b>濃度勾配に従って</b>通す。応答は<b>ミリ秒</b>で最速。選択フィルターが通すイオンを決める。</div>
+<div class="draw"><b>図示課題（第4回）：「グルタミン酸の結合により開口するCa²⁺チャネルの様子を模式図に描き込む」。</b>記号は指定：グルタミン酸＝●、Ca²⁺チャネル、Ca²⁺の流れ＝太い矢印。下の手順で描く。</div>
+<figure>
+  <img src="img/s4_図示課題-50.png" alt="図示課題 グルタミン酸とCa2+チャネル">
+  <figcaption>第4回スライド：この枠（細胞外／細胞内／核）に書き込む課題。</figcaption>
+</figure>
+<div class="key-point"><b>描き方：</b>① 細胞膜を上下2本線で描く ② チャネルを膜に貫通させる ③ 膜の外側にグルタミン酸（●）を結合させる ④ <b>Ca²⁺の太い矢印を細胞外→細胞内</b>に引く。「グルタミン酸結合→開口→Ca²⁺が勾配に従って流入」と一言添える。</div>
+<div class="caution"><b>誤答ポイント：</b>Ca²⁺は細胞外に多いので、流入の矢印は<b>外→内</b>。チャネルは「特定の刺激で開くと特定のイオンを通す」（何でも通すわけではない）。</div>
+<p class="bridge">→ このイオンチャネル型受容体がまさにシナプスで働く。だがその前に、神経細胞が信号を「電位」として運ぶ仕組みを Season 5 で。</p>
+</section>
+
+<style>
+  figure img{cursor:zoom-in;transition:opacity .2s}
+  figure img:hover{opacity:.85}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:20px}
+  #lb.on{display:flex}
+  #lb img{max-width:96%;max-height:96%;border:2px solid #fff;background:#fff}
+</style>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+<script>
+  document.querySelectorAll('figure img').forEach(im=>{
+    im.addEventListener('click',()=>{document.getElementById('lbimg').src=im.src;document.getElementById('lb').classList.add('on')});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+</script>
+</body>
+</html>

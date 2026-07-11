@@ -117,10 +117,10 @@ page = f"""<!doctype html>
   <div class="wrap">
     <header>
       <h1>講義ノート</h1>
-      <p>2026年春学期 / 自作の解説・演習ノート {total} 件（数式は MathJax で表示）</p>
+      <p>2026年春学期 / 解説・演習ノート {total} 件（数式は MathJax で表示）</p>
     </header>
 {chr(10).join(cards)}
-    <footer>個人の学習用ノート。講義スライド等の著作物は含みません。</footer>
+    <footer>個人の学習用ノート。掲載した講義スライドは担当教員の許可を得て使用。</footer>
   </div>
 </body>
 </html>

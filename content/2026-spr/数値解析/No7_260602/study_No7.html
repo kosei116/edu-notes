@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>数値解析 第7回 - 偏微分方程式その3 (熱伝導方程式)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #333;
+  border-left: 5px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.05em;
+  margin-top: 1.5em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; font-size: 0.95em; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; text-align: center; }
+th { background: #f0f0f0; }
+.blank {
+  background: #ffe082;
+  padding: 0 0.3em;
+  border-radius: 3px;
+  font-weight: bold;
+  border-bottom: 2px dotted #f57c00;
+}
+.grid-t {
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 0.9em;
+}
+.grid-t td { min-width: 3em; }
+.filled { background: #e3f2fd; }
+.init { background: #fff3e0; font-weight: bold; }
+.bc { background: #fce4ec; font-weight: bold; }
+figure {
+  margin: 1em 0;
+  text-align: center;
+}
+figcaption {
+  font-size: 0.9em;
+  color: #666;
+  margin-top: 0.4em;
+}
+.slide-cut{margin:1em 0;text-align:center}
+.slide-cut img{max-width:100%;border:1px solid #ccc;border-radius:4px}
+.slide-cut figcaption{font-size:.85em;color:#666;margin-top:.3em}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 第7回: 偏微分方程式その3 (熱伝導方程式)</h1>
+
+<p>担当: 若尾 真治 / 2026-06-02 / PDE 3部作の最終回</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border-left:none; padding-left:0;">学習ロードマップ</h2>
+  <p>試験ウェイトと前提依存で決めた順序。上から順に読めばよい。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. 熱伝導方程式のセットアップ [★★]</strong> — 1次元棒の温度 \(u(x,t)\)、支配方程式 \(\partial u/\partial t = k^2 \partial^2 u/\partial x^2\)、境界条件と初期条件<br>
+      <span class="why">なぜ最初: 何をシミュレートするのか。ラプラスとの違い (時間発展) をここで押さえる</span>
+    </li>
+    <li>
+      <strong>2. 空間・時間の離散化と \(u_{i,j}\) 記法 [★★]</strong> — Δx, Δt で分割、格子上の値 \(u_{i,j} = u(i\Delta x, j\Delta t)\)<br>
+      <span class="why">なぜここ: 以降すべての式が \(u_{i,j}\) で書かれる。iとjの向きを混同すると全滅する</span>
+    </li>
+    <li>
+      <strong>3. 差分式への書き換え (陽解法の導出) [★★★]</strong> — 時間は前進差分、空間は中心2階差分。第5回の再利用<br>
+      <span class="why">なぜここ: 試験の中心。導出プロセスを1本の流れで書けるようにする</span>
+    </li>
+    <li>
+      <strong>4. 漸化式の形と物理的解釈 [★★★]</strong> — \(u_{i,j+1} = \) 現在の3点から次時刻を計算。「近傍平均との差」で温度が動く<br>
+      <span class="why">なぜここ: 3の直接の帰結。ラプラス(平均そのもの)との対比が試験ネタになりやすい</span>
+    </li>
+    <li>
+      <strong>5. Δtの選び方 (係数を潰す) [★★★]</strong> — \(\Delta t = \Delta x^2/(2k^2)\) と選ぶと式が劇的に簡単化する<br>
+      <span class="why">なぜここ: 若尾流の「授業内技」。<b>資料の空欄はここ</b>。試験直撃の可能性が最も高い</span>
+    </li>
+    <li>
+      <strong>6. 陽解法の計算アルゴリズム [★★★]</strong> — 初期行 → 境界列を埋め → 内側を左上3点から順に埋める。手計算の型<br>
+      <span class="why">なぜここ: 手を動かせる形にする。表を埋める試験問題への直接の準備</span>
+    </li>
+    <li>
+      <strong>7. ラプラス方程式との比較 (復習+関係付け) [★★]</strong> — 中心=4隣接平均 (第6回)、アーンショーの定理、熱伝導の定常解=ラプラス解<br>
+      <span class="why">なぜここ: PDE3部作を横断で整理。定義・論証系の問題で使う</span>
+    </li>
+    <li>
+      <strong>8. 課題1: 具体計算 (L=4, k²=1/2, 初期 x(4-x)) [★★★]</strong> — Δx=1, Δt=?を決めて表を埋める<br>
+      <span class="why">なぜここ: 5・6の総合演習。試験でこのタイプが出たら満点を取る型</span>
+    </li>
+    <li>
+      <strong>9. 課題2: 逆問題 (両端温度を当てる) [★★]</strong> — 順問題の応用、境界条件を未知数として最適化する導入<br>
+      <span class="why">なぜここ: 順→逆の対比。次回「非線形方程式」への橋渡し</span>
+    </li>
+    <li>
+      <strong>10. シミュレーションと逆問題=最適化 [★]</strong> — 入力→モデル→出力→修正のループ。単峰/多峰の目的関数<br>
+      <span class="why">なぜ最後: メタな話。試験ウェイトは低いが、講義全体の位置付けを整理できる</span>
+    </li>
+  </ol>
+
+  <h3>出題予測 (問題タイプ × 該当要点)</h3>
+  <table>
+    <tr><th>タイプ</th><th>該当要点</th><th>予測度</th></tr>
+    <tr><td>定義・穴埋め</td><td>1, 4, 5</td><td>高</td></tr>
+    <tr><td>差分化の導出</td><td>3</td><td>高</td></tr>
+    <tr><td>数表を埋める計算</td><td>5, 6, 8</td><td>最高</td></tr>
+    <tr><td>ラプラスとの比較・論証</td><td>4, 7</td><td>中</td></tr>
+    <tr><td>安定性・時間刻みの意味</td><td>5</td><td>中〜高</td></tr>
+  </table>
+</section>
+
+<!-- ============ 深掘り 1 ============ -->
+<section>
+  <h2>1. 熱伝導方程式のセットアップ</h2>
+
+  <div class="key-point">
+    <strong>1次元熱伝導方程式:</strong>
+    \[
+    \frac{\partial u}{\partial t} = k^2 \frac{\partial^2 u}{\partial x^2}, \quad (0 \le x \le L,\ 0 \le t)
+    \]
+    <ul>
+      <li>\(u(x,t)\): 位置 \(x\), 時刻 \(t\) における温度</li>
+      <li>\(k^2\): 熱拡散係数 (熱の伝わりやすさ。資料では \(k^2\) と書くが、これは正の定数ひとかたまり)</li>
+      <li>境界条件 (両端固定): \(u(0,t)=T_1\), \(u(L,t)=T_2\)</li>
+      <li>初期条件: \(u(x,0)=F(x)\)</li>
+    </ul>
+  </div>
+
+  <h3>絵で捉える</h3>
+  <div class="example">
+    <p>両端の温度だけを固定した金属棒。中央部の温度分布 \(u(x,t)\) がどう時間変化するかを追う問題。</p>
+    <figure class="slide-cut"><img src="slides/p03.png" alt="1次元熱伝導方程式の設定: 両端固定の棒、温度分布u(x,0)=F(x)と定常解u(x,∞)、境界条件・初期条件"><figcaption>講義スライド p.03(第7回)</figcaption></figure>
+  </div>
+
+  <h3>電気系のアナロジー</h3>
+  <div class="example">
+    <p>RC回路の過渡応答と同じ構造。電圧が拡散・平準化して定常値に落ち着く挙動は、棒の温度が両端値を結ぶ直線に収束する挙動と同じ。「時間の1階微分 = 空間の2階微分」は<b>拡散型PDE</b>の型。</p>
+  </div>
+
+  <h3>ラプラス方程式との違い</h3>
+  <table>
+    <tr><th></th><th>ラプラス (第6回)</th><th>熱伝導 (今回)</th></tr>
+    <tr><td>式</td><td>\(\nabla^2 V = 0\)</td><td>\(\partial u/\partial t = k^2 \partial^2 u/\partial x^2\)</td></tr>
+    <tr><td>変数</td><td>空間 \((x,y)\) のみ</td><td>空間 \(x\) + 時間 \(t\)</td></tr>
+    <tr><td>タイプ</td><td>楕円型 (定常)</td><td>放物型 (時間発展)</td></tr>
+    <tr><td>境界条件のみ / 初期条件も?</td><td>境界のみ</td><td>境界 + 初期</td></tr>
+    <tr><td>解き方</td><td>連立方程式 (反復法)</td><td>時刻ごとに前進 (陽解法)</td></tr>
+  </table>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 熱伝導は「時間が経てば必ずラプラスに帰着」する。逆に言うと、<b>ラプラス方程式は熱伝導の \(t \to \infty\) の姿</b>。この関係が論証問題で問われる。
+  </div>
+
+  <p class="bridge">→ 次はこの \(u(x,t)\) を格子で表現する記法を導入する。</p>
+</section>
+
+<!-- ============ 深掘り 2 ============ -->
+<section>
+  <h2>2. 空間・時間の離散化と \(u_{i,j}\) 記法</h2>
+
+  <div class="key-point">
+    空間を \(\Delta x\)、時間を \(\Delta t\) で刻む。
+    \[
+    u_{i,j} = u(x_i, t_j) = u(i\Delta x,\ j\Delta t)
+    \]
+    <b>iは空間 (横)、jは時間 (縦)</b>。この向きを間違えると計算が全部ひっくり返る。
+  </div>
+
+  <h3>格子のイメージ</h3>
+  <div class="example">
+    <p>行=時刻、列=空間位置の表を作る。1行下に進むごとに時間が \(\Delta t\) 進む。</p>
+    <table class="grid-t">
+      <tr><th>t \ x</th><th>x₀=0</th><th>x₁</th><th>x₂</th><th>x₃</th><th>…</th><th>x_L=L</th></tr>
+      <tr><td>0</td><td class="bc">T₁</td><td class="init">F(x₁)</td><td class="init">F(x₂)</td><td class="init">F(x₃)</td><td>…</td><td class="bc">T₂</td></tr>
+      <tr><td>Δt</td><td class="bc">T₁</td><td>?</td><td>?</td><td>?</td><td>…</td><td class="bc">T₂</td></tr>
+      <tr><td>2Δt</td><td class="bc">T₁</td><td>?</td><td>?</td><td>?</td><td>…</td><td class="bc">T₂</td></tr>
+      <tr><td>⋮</td><td class="bc">⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td class="bc">⋮</td></tr>
+    </table>
+    <p>色付きセル: <span class="bc">境界条件</span> (両端の列は固定)、<span class="init">初期条件</span> (最上行は \(F(x)\) で埋まる)。ハテナのマスを埋めていくのが目的。</p>
+  </div>
+
+  <h3>読み方の練習</h3>
+  <ul>
+    <li>\(u_{4,3}\): \(x_4 = 4\Delta x\), \(t_3 = 3\Delta t\) の値。表では4列目・3行目 (0スタート)。</li>
+    <li>\(u_{5,4}\): 同様に (5, 4) の位置。</li>
+    <li>\(u_{i,j+1}\): 同じ空間位置で1ステップ先の時刻。</li>
+    <li>\(u_{i+1,j}\): 同じ時刻で1つ右の位置。</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> ラプラス方程式のときの \(f_{i,j}\) は \((x_i, y_j)\) と両方が<b>空間</b>だった。今回のjは<b>時間</b>。同じ記号でも意味が違う。試験では「jは何を表しているか」まで書けるようにする。
+  </div>
+
+  <p class="bridge">→ 記法が入ったので、支配PDEを差分で書き換える。</p>
+</section>
+
+<!-- ============ 深掘り 3 ============ -->
+<section>
+  <h2>3. 差分式への書き換え (陽解法の導出)</h2>
+
+  <div class="key-point">
+    左辺 (時間) は<b>前進差分</b>、右辺 (空間) は<b>中心2階差分</b>で置き換える。
+    \[
+    \frac{u_{i,j+1} - u_{i,j}}{\Delta t}
+    = k^2 \cdot \frac{u_{i+1,j} - 2u_{i,j} + u_{i-1,j}}{\Delta x^2}
+    \]
+    (第5回の差分近似公式を再利用)
+  </div>
+
+  <h3>導出の流れ</h3>
+  <ol>
+    <li>時間微分 \(\dfrac{\partial u}{\partial t}\bigg|_{i,j}\) を<b>前進差分</b>で近似:
+      \[ \frac{\partial u}{\partial t} \approx \frac{u_{i,j+1} - u_{i,j}}{\Delta t} \]
+      → 未知の未来 (\(j+1\)) を含む方向で切る。これが「陽解法」のカギ。
+    </li>
+    <li>空間の2階微分 \(\dfrac{\partial^2 u}{\partial x^2}\bigg|_{i,j}\) を<b>中心差分</b>で近似:
+      \[ \frac{\partial^2 u}{\partial x^2} \approx \frac{u_{i+1,j} - 2u_{i,j} + u_{i-1,j}}{\Delta x^2} \]
+    </li>
+    <li>両者を PDE に代入:
+      \[
+      \frac{u_{i,j+1} - u_{i,j}}{\Delta t}
+      = k^2 \cdot \frac{u_{i+1,j} - 2u_{i,j} + u_{i-1,j}}{\Delta x^2}
+      \]
+    </li>
+  </ol>
+
+  <h3>資料の変形 (見せ方の別バージョン)</h3>
+  <p>資料は右辺を次のように書いている:</p>
+  \[
+  \frac{u_{i,j+1} - u_{i,j}}{\Delta t}
+  = k^2 \cdot \frac{2}{\Delta x^2}\left(\frac{u_{i+1,j} + u_{i-1,j}}{2} - u_{i,j}\right)
+  \]
+  <p>これは中身は同じで、括弧の中を<b>「左右2点の平均から自分を引いた値」</b>という形に整理しただけ。この形が次の物理的解釈に直結する。</p>
+
+  <h3>使う差分の使い分け早見</h3>
+  <table>
+    <tr><th>変数</th><th>階数</th><th>使う差分</th><th>理由</th></tr>
+    <tr><td>t</td><td>1階</td><td>前進</td><td>未知の未来値 \(u_{i,j+1}\) を1つだけ含めば陽的に解ける</td></tr>
+    <tr><td>x</td><td>2階</td><td>中心</td><td>精度が2次で誤差が小さい。左右対称</td></tr>
+  </table>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 「なぜ時間は<b>前進</b>で、空間は<b>中心</b>?」と聞かれたら、「時間は<b>未来を求めたい</b>から前進で\(u_{i,j+1}\)を分離できる。空間は精度重視で中心」と答える。時間も中心にすると3時刻を含んで初期条件だけでは解けなくなる。
+  </div>
+
+  <p class="bridge">→ この式を \(u_{i,j+1} = \cdots\) の形に整理すれば、そのまま計算アルゴリズムになる。</p>
+</section>
+
+<!-- ============ 深掘り 4 ============ -->
+<section>
+  <h2>4. 漸化式の形と物理的解釈</h2>
+
+  <div class="key-point">
+    両辺に \(\Delta t\) を掛けて \(u_{i,j+1}\) について解くと、
+    \[
+    u_{i,j+1} = u_{i,j} + \frac{k^2 \Delta t}{\Delta x^2}\big(u_{i+1,j} - 2u_{i,j} + u_{i-1,j}\big)
+    \]
+    <b>次時刻の値 = 現在の値 + (拡散項)</b>。拡散項は「左右2点の平均から自分を引いた量」に比例。
+  </div>
+
+  <h3>物理的解釈 (資料の穴埋め部分)</h3>
+  <div class="example">
+    <p>資料の空欄 (試験直撃ポイント):</p>
+    <blockquote>
+      「ある点 \(x\) の温度が、その近傍の温度平均より<span class="blank">低ければ (小さければ)</span>、\(x\) における温度は<span class="blank">上昇</span>する」
+    </blockquote>
+    <p>逆も同じ。近傍平均より<b>高ければ下降</b>する。これが「拡散」の本質。</p>
+    <p>式で見ると、\(\dfrac{u_{i+1,j}+u_{i-1,j}}{2} - u_{i,j}\) が正 (自分が低い) なら \(u_{i,j+1} > u_{i,j}\) (上がる)。</p>
+  </div>
+
+  <h3>生体・電気系アナロジー</h3>
+  <div class="example">
+    <ul>
+      <li><b>体温調節</b>: 体温が周りより高ければ皮膚から熱が逃げる。熱伝導方程式の縮図。</li>
+      <li><b>物質拡散</b>: 濃度勾配のある溶液で、濃度は高いところから低いところへ動く (フィックの法則)。式の形は完全に同じ。</li>
+      <li><b>RC分布回路</b>: 電線路上の電位は「拡散方程式」に従う。信号の鈍り (低域通過的挙動) はこの解の帰結。</li>
+    </ul>
+  </div>
+
+  <h3>ラプラスとの決定的な対比</h3>
+  <table>
+    <tr><th>PDE</th><th>差分式</th><th>意味</th></tr>
+    <tr><td>ラプラス (定常)</td><td>\(u_{i,j} = \frac{1}{4}(u_{i+1,j}+u_{i-1,j}+u_{i,j+1}+u_{i,j-1})\)</td><td>自分=近傍平均 (差は0)</td></tr>
+    <tr><td>熱伝導 (時間発展)</td><td>\(u_{i,j+1} = u_{i,j} + r(近傍平均との差)\)</td><td>自分は近傍平均に向かって動く</td></tr>
+  </table>
+  <p>ラプラスは「もう動かない=既に近傍平均そのもの」。熱伝導は「動きながら近傍平均に近づく」。同じ拡散でも、片方は結果、片方は過程。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 「拡散項」の中身は \(u_{i+1,j} - 2u_{i,j} + u_{i-1,j}\)。この 2 は「引き算する自分の重み」であって、左右の重みではない。3点の平均を取っている訳ではない。
+  </div>
+
+  <p class="bridge">→ この漸化式の係数 \(k^2\Delta t/\Delta x^2\) の値をうまく選ぶと、式が一段簡単になる。</p>
+</section>
+
+<!-- ============ 深掘り 5 ============ -->
+<section>
+  <h2>5. Δtの選び方 (係数を潰す) — 空欄直撃ポイント</h2>
+
+  <div class="key-point">
+    無次元の係数 \(r = \dfrac{k^2 \Delta t}{\Delta x^2}\) を<b>1/2</b>にすると、漸化式が劇的に簡単になる。そのためには
+    \[
+    \boxed{\ \Delta t = \dfrac{\Delta x^2}{2k^2}\ }
+    \]
+    と選ぶ。このとき
+    \[
+    u_{i,j+1} = \frac{u_{i+1,j} + u_{i-1,j}}{2}
+    \]
+    <b>次時刻の値は「両隣の平均」だけ</b>で決まる。自分自身の項が消える。
+  </div>
+
+  <h3>導出</h3>
+  <p>漸化式を \(r = k^2\Delta t/\Delta x^2\) で書き直す:</p>
+  \[
+  u_{i,j+1} = u_{i,j} + r\big(u_{i+1,j} - 2u_{i,j} + u_{i-1,j}\big)
+             = (1 - 2r)\,u_{i,j} + r\,(u_{i+1,j} + u_{i-1,j})
+  \]
+  <p>ここで \(r = 1/2\) とすれば \((1-2r)=0\) で自分の項が消え、</p>
+  \[
+  u_{i,j+1} = \frac{1}{2}(u_{i+1,j} + u_{i-1,j})
+  \]
+  <p>\(r=1/2\) は \(\Delta t = \Delta x^2/(2k^2)\) と同値。<b>資料の空欄 (Δt = ?) はここ</b>。</p>
+
+  <h3>意味の翻訳</h3>
+  <div class="example">
+    <p>「次の時刻の温度=左右の平均」というシンプルなルール。手で計算するときはこれが強い。試験・課題ではほぼ確実にこのΔtを使わせる形になる。</p>
+  </div>
+
+  <h3>安定性との関係 (一般論の補足)</h3>
+  <p>資料には明示されていないが、熱伝導方程式の陽解法は<b>拡散数 \(r = k^2\Delta t/\Delta x^2 \le 1/2\)</b> のときに安定 (Von Neumann 安定性条件、一般知識)。若尾先生が \(r=1/2\) を選ぶのは、<b>安定条件のギリギリ最大</b>を取って計算コストを下げ、同時に \((1-2r)=0\) で式を潰すという二重の狙い。</p>
+  <p>\(r > 1/2\) にすると解が振動・発散する (数値不安定)。\(r < 1/2\) は安定だが遅い。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>\(k^2\) は「\(k\) を2乗したもの」ではなく「拡散係数一個の記号」として扱う。式で分母に \(2k^2\) と書くときも、この一塊で計算する。</li>
+      <li>\(r=1/2\) は「便利な値」だが、\(r>1/2\) にすると数値解が発散する (爆発する)。試験で「Δtを大きくしすぎるとどうなるか」と問われたら「不安定になる」。</li>
+      <li>PDEの解そのものは安定しているのに、離散化した瞬間に不安定になり得る。これは差分法特有の落とし穴。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ この漸化式で表を1行ずつ埋めていくのが具体的アルゴリズム。</p>
+</section>
+
+<!-- ============ 深掘り 6 ============ -->
+<section>
+  <h2>6. 陽解法の計算アルゴリズム (手計算の型)</h2>
+
+  <div class="key-point">
+    Δtを \(r=1/2\) で選んだとき、手順は次の通り:
+    <ol>
+      <li>最上行 (t=0) を初期条件 \(F(x)\) で埋める</li>
+      <li>両端の列 (i=0, i=L/Δx) を境界条件 \(T_1, T_2\) で埋める</li>
+      <li>内側のマスを、<b>1行上の左右2点の平均</b>で順に埋めていく</li>
+      <li>次の行に進み、繰り返す</li>
+    </ol>
+  </div>
+
+  <h3>絵で見るステンシル</h3>
+  <div class="example">
+    <figure class="slide-cut"><img src="slides/p08.png" alt="陽解法の漸化式導出: u_{i,j+1}を求めるステンシル(直上・左右のu_{i-1,j}, u_{i,j}, u_{i+1,j})とΔtの選び方"><figcaption>講義スライド p.08(第7回)</figcaption></figure>
+  </div>
+
+  <h3>典型問題: 表を埋める</h3>
+  <p>例として、Δx=1, k²=1/2, r=1/2 (∴ Δt=1) で、初期分布が \((0, 3, 4, 3, 0)\)、両端固定 0 の場合。</p>
+  <table class="grid-t">
+    <tr><th>t \ x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+    <tr><td>0</td><td class="bc">0</td><td class="init">3</td><td class="init">4</td><td class="init">3</td><td class="bc">0</td></tr>
+    <tr><td>1</td><td class="bc">0</td><td class="filled">2</td><td class="filled">3</td><td class="filled">2</td><td class="bc">0</td></tr>
+    <tr><td>2</td><td class="bc">0</td><td class="filled">1.5</td><td class="filled">2</td><td class="filled">1.5</td><td class="bc">0</td></tr>
+    <tr><td>3</td><td class="bc">0</td><td class="filled">1</td><td class="filled">1.5</td><td class="filled">1</td><td class="bc">0</td></tr>
+  </table>
+  <p>計算例 (t=1, i=1): \(u_{1,1} = (u_{0,0}+u_{2,0})/2 = (0+4)/2 = 2\)。以下同様に、直上の左右のマスの平均を取るだけ。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「直上の3点」ではなく「直上の左右2点」だけを使う (r=1/2 のとき自分の項が消えるから)。r≠1/2 なら3点全部使う。</li>
+      <li>両端の列 (境界) は<b>毎行入れる</b>。初期条件 (最上行) の値と競合したら<b>境界を優先</b>する — 課題1のように \(u(0,0)\) が両方から0で一致するなら問題ないが、片方だけ変わると角の値の扱いに注意。</li>
+      <li>手計算のミスは「1つズレて左右を取っている」パターンが多い。iとjの対応表を目で追いながら埋める。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ このアルゴリズムを課題1・課題2で実行する前に、定常状態を与えるラプラスとの関係を整理しておく。</p>
+</section>
+
+<!-- ============ 深掘り 7 ============ -->
+<section>
+  <h2>7. ラプラス方程式との比較 (復習と関係付け)</h2>
+
+  <div class="key-point">
+    ラプラス方程式 \(\nabla^2 V = 0\) は、有限差分で書くと
+    \[
+    f_{i,j} = \frac{1}{4}\big(f_{i+1,j} + f_{i-1,j} + f_{i,j+1} + f_{i,j-1}\big)
+    \]
+    <b>中心=4隣接の平均</b>。ここでの \(i,j\) は両方とも空間座標。
+  </div>
+
+  <h3>導出の再掲 (資料の復習パート)</h3>
+  <p>\(\nabla^2 V = \partial^2V/\partial x^2 + \partial^2V/\partial y^2 = 0\) を差分化:</p>
+  \[
+  \frac{f_{i+1,j} - 2f_{i,j} + f_{i-1,j}}{h^2} + \frac{f_{i,j+1} - 2f_{i,j} + f_{i,j-1}}{k^2} = 0
+  \]
+  <p>ここで \(h = k\) (等間隔格子、xとy両方向で同じ刻み) とおくと分母が揃い、上の「中心=4近傍平均」に整理される。</p>
+
+  <h3>アーンショーの定理 (Earnshaw's theorem)</h3>
+  <div class="example">
+    <p>資料に明記された関連定理。「ラプラス場 (電位・温度など調和関数) は、有限な閉領域内に極大・極小を持たない」。極値は<b>必ず境界にある</b>。</p>
+    <p>差分式で言うと: 「4近傍の平均」だから、自分1点だけが周りより高い/低い山や谷は物理的にあり得ない。あるとしたら領域の縁 (境界)。</p>
+    <p>電気工学的な帰結: 静電界だけで荷電粒子を空間内に安定にトラップすることはできない (静電トラップの不可能性)。</p>
+  </div>
+
+  <h3>3つのPDEの見取り図</h3>
+  <table>
+    <tr><th></th><th>ラプラス (第6回)</th><th>波動 (第?回)</th><th>熱伝導 (今回)</th></tr>
+    <tr><td>時間の階数</td><td>なし</td><td>2階</td><td>1階</td></tr>
+    <tr><td>分類</td><td>楕円型</td><td>双曲型</td><td>放物型</td></tr>
+    <tr><td>差分の型</td><td>連立方程式 (反復)</td><td>2ステップの陽的</td><td>1ステップの陽的</td></tr>
+    <tr><td>解の性質</td><td>境界に極値・平滑</td><td>波として伝播・保存</td><td>拡散して平準化</td></tr>
+  </table>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> ラプラス方程式の差分式は「陰的な連立方程式」(全マスの値が同時に決まる) だが、熱伝導方程式の陽解法は「時刻ごとに前進する漸化式」で、既知の値だけで次を求められる。<b>解き方の構造が根本的に違う</b>。
+  </div>
+
+  <p class="bridge">→ これで理論はそろった。実際に手を動かす課題1へ。</p>
+</section>
+
+<!-- ============ 深掘り 8 ============ -->
+<section>
+  <h2>8. 課題1: 具体計算 (L=4, k²=1/2, 初期 x(4-x))</h2>
+
+  <div class="key-point">
+    設定:
+    <ul>
+      <li>PDE: \(\partial u/\partial t = (1/2)\,\partial^2 u/\partial x^2\)</li>
+      <li>領域: \(0 \le x \le 4\)</li>
+      <li>境界: \(u(0,t)=0,\ u(4,t)=0\)</li>
+      <li>初期: \(u(x,0) = x(4-x)\)</li>
+      <li>Δx=1 のとき、Δtは?</li>
+    </ul>
+  </div>
+
+  <h3>Δtの決定</h3>
+  <p>要点5より \(\Delta t = \Delta x^2/(2k^2) = 1^2/(2 \cdot 1/2) = 1\)。<b>Δt=1</b>。<br>
+  (資料の「Δt = <span class="blank">?</span>」の空欄はここ)</p>
+
+  <h3>初期分布の計算</h3>
+  <p>\(u(x,0) = x(4-x)\) を \(x=0,1,2,3,4\) で評価:</p>
+  <table class="grid-t">
+    <tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+    <tr><th>u(x,0)</th><td class="bc">0</td><td class="init">3</td><td class="init">4</td><td class="init">3</td><td class="bc">0</td></tr>
+  </table>
+
+  <h3>表を埋める (漸化式 \(u_{i,j+1} = (u_{i-1,j}+u_{i+1,j})/2\))</h3>
+  <table class="grid-t">
+    <tr><th>t \ x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+    <tr><td>0</td><td class="bc">0</td><td class="init">3</td><td class="init">4</td><td class="init">3</td><td class="bc">0</td></tr>
+    <tr><td>1</td><td class="bc">0</td><td class="filled">2</td><td class="filled">3</td><td class="filled">2</td><td class="bc">0</td></tr>
+    <tr><td>2</td><td class="bc">0</td><td class="filled">1.5</td><td class="filled">2</td><td class="filled">1.5</td><td class="bc">0</td></tr>
+    <tr><td>3</td><td class="bc">0</td><td class="filled">1</td><td class="filled">1.5</td><td class="filled">1</td><td class="bc">0</td></tr>
+    <tr><td>4</td><td class="bc">0</td><td class="filled">0.75</td><td class="filled">1</td><td class="filled">0.75</td><td class="bc">0</td></tr>
+    <tr><td>5</td><td class="bc">0</td><td class="filled">0.5</td><td class="filled">0.75</td><td class="filled">0.5</td><td class="bc">0</td></tr>
+  </table>
+  <p>計算の例:
+    <ul>
+      <li>\(u_{1,1} = (u_{0,0}+u_{2,0})/2 = (0+4)/2 = 2\)</li>
+      <li>\(u_{2,1} = (u_{1,0}+u_{3,0})/2 = (3+3)/2 = 3\)</li>
+      <li>\(u_{2,2} = (u_{1,1}+u_{3,1})/2 = (2+2)/2 = 2\)</li>
+    </ul>
+  </p>
+
+  <h3>振る舞いの確認</h3>
+  <div class="example">
+    <p>初期の山型分布 (0, 3, 4, 3, 0) がだんだん低くなり、両端0に平準化していく。t→∞ で全体が0になる (両端がゼロで、内側もゼロに拡散していく)。これがラプラス方程式の解 \(u(x)=0\) と一致。定常解に到達している。</p>
+  </div>
+
+  <div class="caution">
+    <strong>ミスしやすい点:</strong>
+    <ul>
+      <li>Δt を決めるとき、\(k^2\) の 2乗記号に惑わされないこと。ここでは \(k^2 = 1/2\) が「1つの数字」。</li>
+      <li>境界の 0 を毎行ちゃんと書く。書き忘れて計算するとズレる。</li>
+      <li>x=2 は左右対称の中心。対称性から \(u_{1,j} = u_{3,j}\) が全時刻で成立するはず。ここが崩れていたら計算ミス。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次は同じ枠組みで「境界温度を当てる」逆問題。</p>
+</section>
+
+<!-- ============ 深掘り 9 ============ -->
+<section>
+  <h2>9. 課題2: 逆問題 (両端温度を当てる)</h2>
+
+  <div class="key-point">
+    課題2は、t=5 以降で両端の温度を「ある一定値 \(T\)」に上げたとき、t=10 の x=2 が 1℃ になる \(T\) を求める問題。<b>t=5 まで</b>は課題1の結果 (両端0) をそのまま使う。
+  </div>
+
+  <h3>アプローチ</h3>
+  <ol>
+    <li>t=5 の内部の値は課題1の続きで既知 (\(u_{1,5}=0.5,\ u_{2,5}=0.75,\ u_{3,5}=0.5\))。</li>
+    <li>t=5 以降の両端を \(T\) と置く (未知数)。</li>
+    <li>漸化式で t=6, 7, 8, 9, 10 まで<b>Tを文字のまま</b>計算し、\(u_{2,10}\) の式を \(T\) の関数として得る。</li>
+    <li>\(u_{2,10} = 1\) を解いて \(T\) を求める。</li>
+  </ol>
+
+  <h3>線形性を使うと楽</h3>
+  <div class="example">
+    <p>PDEは線形。よって「両端0で発展した解」+「両端Tで初期0の解」の重ね合わせに分解できる (順問題の線形性)。<br>
+    → \(u_{2,10}(T) = \underbrace{u_{2,10}^{(0)}}_{\text{両端0のときの値}} + T \cdot \underbrace{a}_{\text{両端1のときの値}}\)<br>
+    という形になり、T=0 の場合と T=1 の場合を1回ずつ計算するだけでどんな T にも対応できる。試験でも計算量を減らせる。</p>
+  </div>
+
+  <h3>順問題と逆問題</h3>
+  <table>
+    <tr><th></th><th>順問題 (Forward)</th><th>逆問題 (Inverse)</th></tr>
+    <tr><td>与えられるもの</td><td>境界・初期条件</td><td>観測データ (出力)</td></tr>
+    <tr><td>求めるもの</td><td>各時刻・位置の値</td><td>境界・初期条件 (入力)</td></tr>
+    <tr><td>解き方</td><td>1回のシミュレーション</td><td>入力を変えながら繰り返し=<b>最適化</b></td></tr>
+    <tr><td>次回テーマ</td><td>—</td><td>非線形方程式・最適化 (第8回以降)</td></tr>
+  </table>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 逆問題は「順問題を何度も回す」プロセス。<b>順問題が組み立てられないと逆問題は解けない</b>。若尾先生が課題1で順、課題2で逆、と並べているのはこの流れを体感させるため。試験では「逆問題を解くには何が必要か」と論述問題で出る可能性がある。
+  </div>
+
+  <p class="bridge">→ 逆問題は本質的に最適化。次の要点でその図式を押さえる。</p>
+</section>
+
+<!-- ============ 深掘り 10 ============ -->
+<section>
+  <h2>10. シミュレーションと逆問題=最適化</h2>
+
+  <div class="key-point">
+    <b>シミュレーション</b>: 入力 (物理現象のモデル+条件) → 定式化・解の導出 → 出力。<br>
+    <b>逆問題</b>: 出力が観測されている状態から、それを説明する入力を探す = <b>最適化</b>。
+  </div>
+
+  <h3>目的関数の形</h3>
+  <div class="example">
+    <p>資料に描かれた3つのグラフ:</p>
+    <ol>
+      <li><b>単調 (S字)</b>: 目標値を横に引くと交点が1つ。最も単純。</li>
+      <li><b>単峰の下に凸</b>: 最小値が1つ。勾配法で確実に到達できる (課題2はこのタイプに近い)。</li>
+      <li><b>多峰</b>: 局所最小が複数。勾配法だとハマる。大域最適化が必要。</li>
+    </ol>
+    <p>逆問題を解くとき、目的関数 (例: \((u_{2,10} - 1)^2\)) がどの形かで解法が変わる。</p>
+  </div>
+
+  <h3>試験に向けた1文サマリ</h3>
+  <ul>
+    <li>順問題=シミュレーション=1回のPDE解法</li>
+    <li>逆問題=最適化=順問題を繰り返す</li>
+    <li>次回 (第8回) の非線形方程式は、その「1回1回」を効率よく解く道具</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 「シミュレーションは正確な予測」ではなく、「モデル化した範囲での再現」。物理現象そのものではなくモデルの解。修正ループ (入力→出力→修正→入力) が講義図で描かれているのは、モデルが不完全である前提を暗示している。
+  </div>
+
+  <p class="bridge">→ これで熱伝導方程式 (PDE3部作最終回) は完了。次回は非線形方程式で、逆問題を実際に解く土台に入る。</p>
+</section>
+
+<!-- ============ 出題予測サマリ ============ -->
+<section>
+  <h2>出題予測サマリ (試験直前用チェックリスト)</h2>
+
+  <table>
+    <tr><th>問題タイプ</th><th>該当要点</th><th>ミニ問題例</th><th>予測度</th></tr>
+    <tr>
+      <td>定義・記法</td>
+      <td>1, 2</td>
+      <td>「\(u_{i,j}\) の \(i, j\) はそれぞれ何を表すか」</td>
+      <td>中</td>
+    </tr>
+    <tr>
+      <td>差分式の導出</td>
+      <td>3</td>
+      <td>「熱伝導方程式を差分化せよ。時間は前進、空間は中心を使え」</td>
+      <td>高</td>
+    </tr>
+    <tr>
+      <td>漸化式の物理的解釈 (穴埋め)</td>
+      <td>4</td>
+      <td>「近傍平均より低ければ __ する」</td>
+      <td>高</td>
+    </tr>
+    <tr>
+      <td>Δtの選び方 (空欄)</td>
+      <td>5</td>
+      <td>「式が \(u_{i,j+1}=(u_{i-1,j}+u_{i+1,j})/2\) となるΔtは?」</td>
+      <td>最高</td>
+    </tr>
+    <tr>
+      <td>安定性の言及</td>
+      <td>5</td>
+      <td>「Δtを大きくすると何が起こるか」</td>
+      <td>中〜高</td>
+    </tr>
+    <tr>
+      <td>数表を埋める計算</td>
+      <td>6, 8</td>
+      <td>初期条件と境界を与え、数ステップ計算する</td>
+      <td>最高</td>
+    </tr>
+    <tr>
+      <td>ラプラスとの比較</td>
+      <td>4, 7</td>
+      <td>「熱伝導の t→∞ とラプラスの解の関係は?」</td>
+      <td>中</td>
+    </tr>
+    <tr>
+      <td>逆問題の概念</td>
+      <td>9, 10</td>
+      <td>「順問題と逆問題の違い」「逆問題は何を求めるか」</td>
+      <td>中</td>
+    </tr>
+  </table>
+
+  <h3>資料の空欄 (試験直撃候補・優先度順)</h3>
+  <ol>
+    <li>p8: \(\Delta t = \dfrac{\Delta x^2}{2k^2}\) → 漸化式が \(u_{i,j+1} = (u_{i-1,j}+u_{i+1,j})/2\) に簡単化</li>
+    <li>p6: 物理的解釈「近傍平均より<b>低ければ</b>、温度は<b>上昇</b>する」</li>
+    <li>p5: 時間差分 = k² × (空間中心2階差分) の右辺</li>
+    <li>p9: 課題1のΔt (=1) と表の中身</li>
+  </ol>
+
+  <h3>最短暗記フレーズ</h3>
+  <ul>
+    <li>「時間は前進、空間は中心」</li>
+    <li>「Δt = Δx²/(2k²) で自分の項が消えて『左右の平均だけ』」</li>
+    <li>「熱伝導の定常 = ラプラス」</li>
+    <li>「順問題は1回、逆問題は繰り返し (=最適化)」</li>
+  </ul>
+</section>
+
+</body>
+</html>

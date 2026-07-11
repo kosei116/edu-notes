@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>数値解析 第5回 - 偏微分方程式その1</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+  border-left: 6px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.05em;
+  margin-top: 1.5em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.blank {
+  background: #e3f2fd;
+  border-left: 4px solid #1976d2;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; font-size: 0.95em; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; vertical-align: top; }
+th { background: #f0f0f0; }
+.stencil {
+  font-family: "SF Mono", Menlo, monospace;
+  white-space: pre;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 0.8em 1em;
+  border-radius: 4px;
+  display: inline-block;
+  margin: 0.6em 0;
+  font-size: 0.95em;
+}
+.tag {
+  display: inline-block;
+  background: #1976d2;
+  color: white;
+  padding: 0.1em 0.5em;
+  border-radius: 3px;
+  font-size: 0.75em;
+  margin-left: 0.4em;
+  vertical-align: middle;
+}
+.tag.mid { background: #f57c00; }
+.tag.low { background: #757575; }
+figure { margin: 1em 0; text-align: center; }
+figcaption { font-size: 0.9em; color: #666; margin-top: 0.4em; }
+svg { max-width: 100%; height: auto; }
+.slide-cut{margin:1em 0;text-align:center}
+.slide-cut img{max-width:100%;border:1px solid #ccc;border-radius:4px}
+.slide-cut figcaption{font-size:.85em;color:#666;margin-top:.3em}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 第5回: 偏微分方程式 その1</h1>
+<p>2次元ラプラス方程式を差分法で解く。テイラー展開から差分近似を導き、最終的に「4隣接点の平均 = 中心点」という5点差分式まで到達する。次回 (No6) に続くPDE3部作の1回目。</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none; padding:0; margin-top:0;">学習ロードマップ</h2>
+  <p>前提依存 (テイラー展開 → 差分近似 → 離散化 → 連立方程式) と試験ウェイトから、以下の順で進める。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>偏微分方程式で表される物理現象 (Maxwell → ラプラス方程式)</strong><span class="tag">★★★</span><br>
+      <span class="why">なぜ最初: 「なぜPDEを数値で解くのか」の動機付け。試験の記述問題で「静電場からラプラス方程式を導け」が出題される可能性が高い。</span>
+    </li>
+    <li>
+      <strong>例題A: 2次元ラプラス場と境界条件の設定</strong><span class="tag">★★★</span><br>
+      <span class="why">なぜここ: この後の差分法の全展開が「例題Aを解く」ためのもの。解析解の存在も知っておく。レポート課題そのもの。</span>
+    </li>
+    <li>
+      <strong>差分法の格子と離散化の考え方</strong><span class="tag">★★★</span><br>
+      <span class="why">なぜここ: 連続世界 → 離散世界への翻訳の共通言語。以後すべてこの格子上での議論。</span>
+    </li>
+    <li>
+      <strong>2変数テイラー展開 (式①)</strong><span class="tag">★★★</span><br>
+      <span class="why">なぜここ: 差分近似式のすべての出発点。ここが書けないと⑥〜⑩は自力で導けない。</span>
+    </li>
+    <li>
+      <strong>4隣接点への展開 (②〜⑤)</strong><span class="tag">★★★</span><br>
+      <span class="why">なぜここ: テイラー展開に \(\Delta x = \pm h,\ \Delta y = \pm k\) を代入する定型作業。穴埋め問題 (③⑤) が試験で出る。</span>
+    </li>
+    <li>
+      <strong>一階差分近似: 前進・後退・中心 (⑥⑦⑧)</strong><span class="tag">★★★</span><br>
+      <span class="why">なぜここ: 差分法の基本アイテム3種。中心差分だけ誤差が1オーダー高い理由まで押さえる。頻出。</span>
+    </li>
+    <li>
+      <strong>二階差分近似 (⑨⑩)</strong><span class="tag">★★★</span><br>
+      <span class="why">なぜここ: ラプラシアンを組み立てる直前の部品。②+③で1次微分項が消える仕組みを理解する。</span>
+    </li>
+    <li>
+      <strong>ラプラス方程式の離散化 (5点差分)</strong><span class="tag">★★★</span><br>
+      <span class="why">なぜここ: 講義の最重要ゴール。「中心 = 4隣接点の平均」まで到達。アーンショーの定理と結び付ける。</span>
+    </li>
+    <li>
+      <strong>境界条件付きの連立一次方程式化 (練習問題)</strong><span class="tag">★★★</span><br>
+      <span class="why">なぜここ: 5点差分から実際に線形システムを組む練習。次回 (No6) の「連立一次方程式の解法」の前振り。</span>
+    </li>
+    <li>
+      <strong>レポート課題 (例題Aの数値解と解析解の比較)</strong><span class="tag mid">★★</span><br>
+      <span class="why">なぜ最後: 上記全部の統合。プログラミング要素が入るので理論部分の後回し。</span>
+    </li>
+  </ol>
+
+  <h3>出題予測 (問題タイプ × 該当要点)</h3>
+  <table>
+    <thead><tr><th>問題タイプ</th><th>該当要点</th><th>予想配点感</th></tr></thead>
+    <tbody>
+      <tr><td>導出問題 (穴埋め)</td><td>4, 5, 6, 7 — テイラー展開から③⑤⑦⑧⑨⑩を導く</td><td>高</td></tr>
+      <tr><td>離散化問題</td><td>8 — ラプラス方程式を5点差分に書き直す</td><td>高</td></tr>
+      <tr><td>連立方程式構築</td><td>9 — 与えられた領域と境界条件から行列方程式を立てる</td><td>高</td></tr>
+      <tr><td>物理的意味の記述</td><td>1, 8 — ラプラス場の意味 / アーンショーの定理</td><td>中</td></tr>
+      <tr><td>誤差オーダー</td><td>6, 7 — 前進/後退は \(\mathcal{O}(h)\)、中心は \(\mathcal{O}(h^2)\)</td><td>中</td></tr>
+      <tr><td>数値解と解析解の比較</td><td>2, 10 — 精度検証</td><td>低〜中</td></tr>
+    </tbody>
+  </table>
+
+  <div class="caution">
+    <strong>資料の穴埋め箇所 (試験で問われる可能性が高い):</strong>
+    <ul style="margin:0.4em 0;">
+      <li>p.5 式③ (\(f_{i-1,j}\) のテイラー展開)、式⑤ (\(f_{i,j-1}\))</li>
+      <li>p.6 式⑦ (後退差分)、式⑧ (中心差分)</li>
+      <li>p.7 式⑨ (2階 x 差分)、式⑩ (2階 y 差分)</li>
+      <li>p.8 5点差分による離散ラプラス式全体、および \(h=k\) のときの \(f_{i,j}\) 表式</li>
+      <li>p.9 練習問題の行列 (係数行列と右辺)</li>
+    </ul>
+    どれも本文中で全部埋めておいた。
+  </div>
+</section>
+
+<!-- ============ 深掘り 1 ============ -->
+<section>
+  <h2>1. 偏微分方程式で表される物理現象 (Maxwell → ラプラス方程式)</h2>
+
+  <div class="key-point">
+    <strong>核となる主張:</strong> 電磁場・熱・流体などの物理量は「場所と時間の関数」であり、その支配方程式は偏微分方程式 (PDE) になる。中でも <em>時間変化しない静電場</em> は電位 \(V(x,y,z)\) に関するラプラス方程式に帰着する。
+  </div>
+
+  <h3>Maxwell方程式から静電場の場合を切り出す</h3>
+  <p>Maxwell方程式は一般に</p>
+  \[
+    \nabla \times \mathbf{H} = \mathbf{J} + \frac{\partial \mathbf{D}}{\partial t},\quad
+    \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t},\quad
+    \nabla \cdot \mathbf{B} = 0,\quad
+    \nabla \cdot \mathbf{D} = \rho.
+  \]
+  <p>ここで <em>静</em>電場 (時間変化なし・電荷のない領域) を考えると、\(\partial/\partial t = 0\) かつ \(\rho = 0\) なので、</p>
+  \[
+    \nabla \times \mathbf{E} = 0 \ \Rightarrow\ \mathbf{E} = -\nabla V,
+  \]
+  \[
+    \nabla \cdot \mathbf{D} = \nabla \cdot (\varepsilon_0 \mathbf{E}) = 0
+    \ \Rightarrow\ \nabla \cdot (-\varepsilon_0 \nabla V) = 0
+    \ \Rightarrow\ \nabla^2 V = 0.
+  \]
+  <p>これがラプラス方程式:</p>
+  \[
+    \nabla^2 V = \frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} + \frac{\partial^2 V}{\partial z^2} = 0. \tag{$\circledcirc$}
+  \]
+
+  <div class="example">
+    <strong>直感:</strong> 「電荷がない空間の中で、電位はどう分布するか」を決める式。境界に与えられた電位 (電極の電圧) の情報が、内部にどう染み込むかを表す。<br>
+    電気回路と対比するなら、抵抗ネットワークの各節点電圧を Kirchhoff で解くのと同じ発想を、連続体に拡張したもの。
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <ul>
+    <li><strong>「Maxwell方程式から静電場のラプラス方程式を導け」</strong> — 上記の3行の連鎖を書く。\(\mathbf{E}=-\nabla V\) の由来 (\(\nabla \times \mathbf{E}=0\) から) をきちんと書くのがポイント。</li>
+    <li><strong>「なぜ電荷密度 \(\rho\) がない領域なのか」</strong> — \(\rho \neq 0\) だと右辺が \(\rho/\varepsilon_0\) になり <em>ポアソン方程式</em> になる。ラプラスはポアソンの \(\rho=0\) 特別ケース。</li>
+  </ul>
+
+  <div class="caution">
+    <strong>混同注意:</strong> 「ラプラス方程式」と「ラプラス変換」は名前が似ているだけで別物。今回は前者。<br>
+    また、電位 \(V\) は <em>スカラー場</em>、電界 \(\mathbf{E}\) は <em>ベクトル場</em>。差分近似するのは通常スカラー場の \(V\) の方。
+  </div>
+
+  <p class="bridge">→ 次に、この \(\nabla^2 V = 0\) を実際に境界条件付きで解く例題を見る。</p>
+</section>
+
+<!-- ============ 深掘り 2 ============ -->
+<section>
+  <h2>2. 例題A: 2次元ラプラス場と境界条件</h2>
+
+  <div class="key-point">
+    <strong>問題:</strong> 長方形領域 \(0 \le x \le a,\ 0 \le y \le b\) 上で \(\nabla^2 V = 0\) を、以下の境界条件で解く。
+    <ul style="margin:0.4em 0;">
+      <li>\(V(x, 0) = 0\)、\(V(0, y) = 0\)、\(V(a, y) = 0\) (3辺は接地)</li>
+      <li>\(V(x, b) = V_0 \sin(\pi x / a)\) (上辺のみ正弦波状に電圧)</li>
+    </ul>
+  </div>
+
+  <h3>解析解 (資料に示されている)</h3>
+  \[
+    V(x, y) = \frac{V_0}{\sinh\!\left(\frac{b}{a}\pi\right)} \sin\!\left(\frac{\pi}{a} x\right) \sinh\!\left(\frac{\pi}{a} y\right).
+  \]
+  <p>変数分離法で \(V(x,y) = X(x) Y(y)\) と置けば得られる。境界条件 3辺 \(=0\) と上辺 \(\sin\) の組み合わせで、この一項だけで境界条件を完全に満たすため、無限級数にならない (綺麗に閉じる)。</p>
+
+  <div class="example">
+    <strong>物理イメージ:</strong> 上辺だけ電圧をかけた長方形の中の電位を等高線で描くと、上辺付近で \(V_0 \sin\) の山があり、下に行くほど滑らかに0へ減衰する。回路のRC過渡応答が空間的に起きているようなもの。
+  </div>
+
+  <h3>数値解 (差分法) の狙い</h3>
+  <p>領域を \(x\) 方向に \(n\) 分割、\(y\) 方向に \(m\) 分割してメッシュを切り、各格子点 \((x_i, y_j)\) 上の値 \(f_{i,j} \approx V(x_i, y_j)\) を <em>連立一次方程式</em> として解く。分割数を細かくすれば解析解に近づくはず、というのがレポート課題の検証ポイント。</p>
+
+  <div class="caution">
+    <strong>境界条件と内点の区別:</strong> 4辺の格子点は境界条件で <em>既知</em>。求めるのは <em>内部の格子点だけ</em>。ここを混ぜると未知数と方程式の数が合わなくなる。
+  </div>
+
+  <p class="bridge">→ この「格子上の未知数」を扱う準備として、まず格子と差分法の枠組みを整理する。</p>
+</section>
+
+<!-- ============ 深掘り 3 ============ -->
+<section>
+  <h2>3. 差分法の格子と離散化</h2>
+
+  <div class="key-point">
+    <strong>離散化:</strong> 連続関数 \(f(x,y)\) を、格子点 \((x_i, y_j)\) の値 \(f_{i,j} = f(x_i, y_j)\) の集まりで代用する。刻み幅は \(x\) 方向 \(h\)、\(y\) 方向 \(k\)。
+  </div>
+
+  <h3>格子のイメージ</h3>
+  <figure class="slide-cut"><img src="slides/p04.png" alt="2次元格子と刻み幅 h, k、格子点 (x_i, y_j) の表示"><figcaption>講義スライド p.4 (第5回)</figcaption></figure>
+
+  <div class="example">
+    <strong>アナロジー:</strong> 液晶ディスプレイのピクセルと同じ。連続な絵 \(V(x,y)\) を、ピクセル (\(f_{i,j}\)) の格子で表現する。ピクセルを細かくすれば元の絵に近づくが、計算コストは分割数の2乗で増える (2Dなら)。
+  </div>
+
+  <h3>刻み幅の記号</h3>
+  <ul>
+    <li>\(h = x_{i+1} - x_i\) : \(x\) 方向の刻み</li>
+    <li>\(k = y_{j+1} - y_j\) : \(y\) 方向の刻み</li>
+    <li>この後、多くの場面で \(h = k\) (正方格子) と置いて式を簡単にする</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 添字 \(i, j\) は <em>格子番号</em> であって座標値ではない。座標値は \(x_i = i \cdot h\)。ここを混同すると誤差評価がおかしくなる。
+  </div>
+
+  <p class="bridge">→ 隣接点の値 \(f_{i\pm 1, j}\)、\(f_{i, j\pm 1}\) を \(f_{i,j}\) と微分係数で表すために、テイラー展開を使う。</p>
+</section>
+
+<!-- ============ 深掘り 4 ============ -->
+<section>
+  <h2>4. 2変数テイラー展開 (式①)</h2>
+
+  <div class="key-point">
+    <strong>公式:</strong> \((x_i, y_j)\) 近傍で
+    \[
+      f(x_i + \Delta x, y_j + \Delta y) = f_{i,j}
+      + \left.\frac{\partial f}{\partial x}\right|_{i,j}\!\Delta x
+      + \left.\frac{\partial f}{\partial y}\right|_{i,j}\!\Delta y
+    \]
+    \[
+      + \frac{1}{2}\left\{
+        \left.\frac{\partial^2 f}{\partial x^2}\right|_{i,j}\!\Delta x^2
+        + 2\left.\frac{\partial^2 f}{\partial x \partial y}\right|_{i,j}\!\Delta x \Delta y
+        + \left.\frac{\partial^2 f}{\partial y^2}\right|_{i,j}\!\Delta y^2
+      \right\}
+      + (\text{高次項}). \tag{$\text{\textcircled{\raisebox{-0.9pt}{1}}}$}
+    \]
+    差分近似のすべてはこの式に \(\Delta x, \Delta y\) の具体的な値を入れて作る。
+  </div>
+
+  <h3>覚え方: 1変数テイラーの多変数版</h3>
+  <p>1変数だと \(f(x+\Delta x) = f(x) + f'(x)\Delta x + \frac{1}{2}f''(x)\Delta x^2 + \cdots\)。2変数ではこれが「\(x\) と \(y\) の混合」まで拡張されるだけ。二階の項に <em>交叉項</em> \(2 f_{xy} \Delta x \Delta y\) が出るのがポイント (係数の2は展開の対称性から)。</p>
+
+  <div class="example">
+    <strong>この講義で使う打ち切り:</strong> 資料では2階までで打ち切り、3階以上は「高次項」として捨てる (資料では×印で消されている)。この打切りが後で誤差オーダーを決める。
+  </div>
+
+  <div class="caution">
+    <strong>正確には:</strong> 2階までの展開だと近似記号は \(\approx\)。厳密には残差項 (Lagrange剰余) が3階の微係数 \(\times \mathcal{O}(h^3)\) で残る。この残差が「打切り誤差」の正体。
+  </div>
+
+  <p class="bridge">→ 式①に \(\Delta x = \pm h,\ \Delta y = 0\) と \(\Delta x = 0,\ \Delta y = \pm k\) を入れて、4隣接点の表式を作る。</p>
+</section>
+
+<!-- ============ 深掘り 5 ============ -->
+<section>
+  <h2>5. 4隣接点への展開 (式② 〜 ⑤)</h2>
+
+  <div class="key-point">
+    <strong>やること:</strong> 式①に \(\Delta x, \Delta y\) の4通りを代入するだけ。
+  </div>
+
+  <h3>x 方向 (\(\Delta y = 0\))</h3>
+  <p>\(\Delta x = h\) を代入:</p>
+  \[
+    f_{i+1, j} \approx f_{i,j} + \left.\frac{\partial f}{\partial x}\right|_{i,j} h
+      + \frac{1}{2}\left.\frac{\partial^2 f}{\partial x^2}\right|_{i,j} h^2 \tag{②}
+  \]
+  <p>\(\Delta x = -h\) を代入 (資料の穴埋め ③):</p>
+  \[
+    \boxed{\ f_{i-1, j} \approx f_{i,j} - \left.\frac{\partial f}{\partial x}\right|_{i,j} h
+      + \frac{1}{2}\left.\frac{\partial^2 f}{\partial x^2}\right|_{i,j} h^2\ } \tag{③}
+  \]
+  <p>1次微分項の符号が反転、2次項は \((-h)^2 = h^2\) なので符号そのまま。</p>
+
+  <h3>y 方向 (\(\Delta x = 0\))</h3>
+  <p>\(\Delta y = k\):</p>
+  \[
+    f_{i, j+1} \approx f_{i,j} + \left.\frac{\partial f}{\partial y}\right|_{i,j} k
+      + \frac{1}{2}\left.\frac{\partial^2 f}{\partial y^2}\right|_{i,j} k^2 \tag{④}
+  \]
+  <p>\(\Delta y = -k\) (資料の穴埋め ⑤):</p>
+  \[
+    \boxed{\ f_{i, j-1} \approx f_{i,j} - \left.\frac{\partial f}{\partial y}\right|_{i,j} k
+      + \frac{1}{2}\left.\frac{\partial^2 f}{\partial y^2}\right|_{i,j} k^2\ } \tag{⑤}
+  \]
+
+  <div class="blank">
+    <strong>穴埋め回答パターン (③⑤):</strong> 1次微分の項の <em>符号だけ</em> ひっくり返す。2次項は同じ。これだけ。
+  </div>
+
+  <div class="caution">
+    <strong>交叉項が消える理由:</strong> ②〜⑤では \(\Delta x\) か \(\Delta y\) のどちらかが 0 なので、交叉項 \(2f_{xy}\Delta x \Delta y\) は自動的に 0 になる。だから4式に \(f_{xy}\) が出てこない。
+  </div>
+
+  <p class="bridge">→ この4式を組み合わせて、1階微分 (⑥⑦⑧) と2階微分 (⑨⑩) の差分近似を作る。</p>
+</section>
+
+<!-- ============ 深掘り 6 ============ -->
+<section>
+  <h2>6. 一階微分の差分近似: 前進・後退・中心 (⑥⑦⑧)</h2>
+
+  <div class="key-point">
+    <strong>3種類:</strong> 隣接点の使い方で3通り。
+    <ul style="margin:0.4em 0;">
+      <li><strong>前進差分</strong> ⑥: \(f_x|_{i,j} \approx \dfrac{f_{i+1,j} - f_{i,j}}{h}\) — 未来 (右) を見る</li>
+      <li><strong>後退差分</strong> ⑦: \(f_x|_{i,j} \approx \dfrac{f_{i,j} - f_{i-1,j}}{h}\) — 過去 (左) を見る</li>
+      <li><strong>中心差分</strong> ⑧: \(f_x|_{i,j} \approx \dfrac{f_{i+1,j} - f_{i-1,j}}{2h}\) — 両側を見る</li>
+    </ul>
+  </div>
+
+  <h3>導出</h3>
+  <p><strong>前進 (⑥):</strong> 式②で2次項を無視して \(f_x\) について解く。</p>
+  \[
+    f_{i+1,j} \approx f_{i,j} + f_x|_{i,j}\, h
+    \Rightarrow\ f_x|_{i,j} \approx \frac{f_{i+1,j} - f_{i,j}}{h}. \tag{⑥}
+  \]
+  <p><strong>後退 (⑦、資料の穴埋め):</strong> 式③で同様に。</p>
+  \[
+    f_{i-1,j} \approx f_{i,j} - f_x|_{i,j}\, h
+    \Rightarrow\ \boxed{\ f_x|_{i,j} \approx \frac{f_{i,j} - f_{i-1,j}}{h}\ }. \tag{⑦}
+  \]
+  <p><strong>中心 (⑧、資料の穴埋め):</strong> 式② から式③ を引く (「② − ③」)。2次項は同符号だったので <em>消える</em>。</p>
+  \[
+    f_{i+1,j} - f_{i-1,j} \approx 2 f_x|_{i,j}\, h
+    \Rightarrow\ \boxed{\ f_x|_{i,j} \approx \frac{f_{i+1,j} - f_{i-1,j}}{2h}\ }. \tag{⑧}
+  \]
+
+  <h3>精度の違い (誤差オーダー)</h3>
+  <table>
+    <thead><tr><th>種類</th><th>近似式</th><th>使う点</th><th>打切り誤差</th></tr></thead>
+    <tbody>
+      <tr><td>前進差分</td><td>\((f_{i+1}-f_i)/h\)</td><td>2点</td><td>\(\mathcal{O}(h)\) — 1次項で捨てた \(h^2 f_{xx}/2\) が残る</td></tr>
+      <tr><td>後退差分</td><td>\((f_i-f_{i-1})/h\)</td><td>2点</td><td>\(\mathcal{O}(h)\)</td></tr>
+      <tr><td>中心差分</td><td>\((f_{i+1}-f_{i-1})/(2h)\)</td><td>2点 (左右)</td><td>\(\mathcal{O}(h^2)\) — 2次項が引き算で消え、3次項が残る</td></tr>
+    </tbody>
+  </table>
+
+  <div class="example">
+    <strong>直感:</strong> 中心差分は「両隣を対称に見る」ので、片側だけ見る前進・後退より1オーダー精度が高い。回路で言えば、片側入力より差動入力の方が同相ノイズ (=偶数階項) を消せるのと似ている。
+  </div>
+
+  <div class="caution">
+    <strong>境界での注意:</strong> 中心差分は「両隣が存在する」内点でしか使えない。境界上では前進や後退で代用するか、片側差分で高次化する必要がある。<br>
+    また、時間発展問題 (熱伝導・波動) では「時間方向に前進」を選ぶと explicit スキーム、後退を選ぶと implicit になる。この選択は No6/No7 で出てくる。
+  </div>
+
+  <p class="bridge">→ 次に、②と③を <em>足す</em> と2階微分が取れる。</p>
+</section>
+
+<!-- ============ 深掘り 7 ============ -->
+<section>
+  <h2>7. 二階微分の差分近似 (⑨⑩)</h2>
+
+  <div class="key-point">
+    <strong>公式:</strong>
+    \[
+      f_{xx}|_{i,j} \approx \frac{f_{i+1,j} - 2 f_{i,j} + f_{i-1,j}}{h^2},\quad
+      f_{yy}|_{i,j} \approx \frac{f_{i,j+1} - 2 f_{i,j} + f_{i,j-1}}{k^2}.
+    \]
+  </div>
+
+  <h3>導出 (② + ③)</h3>
+  <p>式② と ③ を <em>足す</em>と、\(f_x\) 項が消えて \(f_{xx}\) 項が残る (両方とも同符号)。</p>
+  \[
+    f_{i+1,j} + f_{i-1,j} \approx 2 f_{i,j} + f_{xx}|_{i,j}\, h^2
+  \]
+  \[
+    \Rightarrow\ \boxed{\ f_{xx}|_{i,j} \approx \frac{f_{i+1,j} - 2 f_{i,j} + f_{i-1,j}}{h^2}\ } \tag{⑨}
+  \]
+  <p>y 方向も同様に ④ + ⑤:</p>
+  \[
+    \boxed{\ f_{yy}|_{i,j} \approx \frac{f_{i,j+1} - 2 f_{i,j} + f_{i,j-1}}{k^2}\ } \tag{⑩}
+  \]
+
+  <div class="example">
+    <strong>覚え方:</strong> 分子の係数は「\(+1, -2, +1\)」。これは <em>二階差分</em> の指紋。3点で「曲がり具合」を測っている。<br>
+    グラフで言えば「点 \(i\) が両隣の平均からどれだけ膨らんでいるか」を測る量: 分子は \((f_{i+1}+f_{i-1}) - 2f_{i,j} = 2[(f_{i+1}+f_{i-1})/2 - f_{i,j}]\)。
+  </div>
+
+  <h3>誤差オーダー</h3>
+  <p>② + ③ で1次項が消え、3次項も <em>符号反転で消える</em> (\(h^3\) と \((-h)^3\) の和は0)。だから残るのは4次項からで、\(\mathcal{O}(h^2)\) の精度。</p>
+
+  <div class="caution">
+    <strong>混同注意:</strong> ② と ③ を「引く」と1階中心差分 ⑧、「足す」と2階差分 ⑨。演算が違えば得られるものも違う。試験で問われたら「足すのか引くのか」を明示。
+  </div>
+
+  <p class="bridge">→ ここまでで部品はそろった。⑨と⑩を \(\nabla^2 V = 0\) に代入して離散化する。</p>
+</section>
+
+<!-- ============ 深掘り 8 ============ -->
+<section>
+  <h2>8. ラプラス方程式の離散化 (5点差分)</h2>
+
+  <div class="key-point">
+    <strong>最重要:</strong> \(\nabla^2 V = 0\) に⑨⑩を代入すると、
+    \[
+      \frac{f_{i+1,j} - 2 f_{i,j} + f_{i-1,j}}{h^2}
+      + \frac{f_{i,j+1} - 2 f_{i,j} + f_{i,j-1}}{k^2} = 0.
+    \]
+    さらに \(h = k\) の正方格子なら、
+    \[
+      \boxed{\ f_{i,j} = \frac{1}{4}\left( f_{i+1,j} + f_{i-1,j} + f_{i,j+1} + f_{i,j-1} \right)\ }
+    \]
+  </div>
+
+  <h3>5点ステンシル</h3>
+  <figure class="slide-cut"><img src="slides/p08.png" alt="5点差分の格子図。中心 f(i,j) と4隣接点 f(i±1,j), f(i,j±1)、Δx=h・Δy=k"><figcaption>講義スライド p.8 (第5回)</figcaption></figure>
+  <p>中心の値は <em>4隣接点の相加平均</em> と等しい。これがラプラス場の離散版の解釈。</p>
+
+  <h3>物理的解釈: ラプラス場の平均値性</h3>
+  <div class="example">
+    <strong>アーンショーの定理 (Earnshaw's theorem):</strong> ラプラス場 (\(\nabla^2 V = 0\)) の領域内では、\(V\) は極大値・極小値を <em>内部で取らない</em> (最大値の原理)。極値は必ず境界にある。<br>
+    離散版で言えば、「中心点は4隣接点の平均」なので、中心が他のどこよりも大きく (小さく) なることはあり得ない。凸凹の頂点は境界にしか作れない。<br>
+    応用: 電荷のない領域では静電気だけで荷電粒子を安定に閉じ込めることは <em>できない</em> (ポテンシャルの井戸を内部に作れないから)。
+  </div>
+
+  <h3>hとkが異なる一般形</h3>
+  <p>\(h \neq k\) のときは平均にならず、係数付きになる。両辺に \(h^2 k^2\) をかけて整理:</p>
+  \[
+    k^2 (f_{i+1,j} + f_{i-1,j}) + h^2 (f_{i,j+1} + f_{i,j-1}) - 2(h^2+k^2) f_{i,j} = 0.
+  \]
+  \[
+    \Rightarrow\ f_{i,j} = \frac{k^2 (f_{i+1,j} + f_{i-1,j}) + h^2 (f_{i,j+1} + f_{i,j-1})}{2(h^2+k^2)}.
+  \]
+
+  <h3>典型問題と解法パターン</h3>
+  <ul>
+    <li><strong>「\(\nabla^2 V = 0\) の差分近似式を導け」</strong> — ⑨⑩を代入して \(f_{i,j}\) について解くだけ。\(h=k\) の指定があれば「4隣接点平均」まで簡約する。</li>
+    <li><strong>「ラプラス場の平均値性を式から説明せよ」</strong> — 上記の「\(f_{i,j} = \frac{1}{4}(4隣接点和)\)」を根拠にする。</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul style="margin:0.4em 0;">
+      <li>これは <em>方程式</em> であって、直接 \(f_{i,j}\) が求まる式ではない。4隣接点も未知数なので、格子上のすべての内点で同じ形の式を作り、<em>連立</em> して解く。</li>
+      <li>ポアソン方程式 \(\nabla^2 V = -\rho/\varepsilon_0\) の場合、右辺 (電荷密度) が加わるだけで、平均値性そのものは崩れる。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 実際に境界条件を与えて連立方程式を組む練習に進む。</p>
+</section>
+
+<!-- ============ 深掘り 9 ============ -->
+<section>
+  <h2>9. 連立一次方程式化 (資料の練習問題)</h2>
+
+  <div class="key-point">
+    <strong>やること:</strong> 各内点に「中心 = 4隣接点平均」を適用。境界に近い点では、境界値 (既知) を右辺に移項する。結果として <em>Ax = b</em> の形の連立一次方程式が得られる。
+  </div>
+
+  <h3>資料の練習: 内点4つの場合</h3>
+  <p>領域内に内点 \(f_1, f_2, f_3, f_4\) が \(2\times 2\) に並び、周囲の境界値が図示されている (左上 \(f_1\) の隣接境界は上 1000・左 2000、右上 \(f_2\) は上 1000・右 500、左下 \(f_3\) は下 1000・左 2000、右下 \(f_4\) は下 0・右 0)。</p>
+  <p>各内点で「中心 = 4隣接点の平均」より (両辺を4倍して整理):</p>
+  \[
+    4 f_1 = f_2 + f_3 + 2000 + 1000\quad (\text{左} + \text{上})
+  \]
+  \[
+    4 f_2 = f_1 + f_4 + 1000 + 500 \quad (\text{上} + \text{右})
+  \]
+  \[
+    4 f_3 = f_1 + f_4 + 2000 + 500 \quad (\text{左} + \text{下})
+  \]
+  \[
+    4 f_4 = f_2 + f_3 + 0 + 0 \quad (\text{右} + \text{下})
+  \]
+  <p>未知数を左辺・既知を右辺に集めると、</p>
+  \[
+    \begin{pmatrix} 4 & -1 & -1 & 0 \\ -1 & 4 & 0 & -1 \\ -1 & 0 & 4 & -1 \\ 0 & -1 & -1 & 4 \end{pmatrix}
+    \begin{pmatrix} f_1 \\ f_2 \\ f_3 \\ f_4 \end{pmatrix}
+    =
+    \begin{pmatrix} 3000 \\ 1500 \\ 2500 \\ 0 \end{pmatrix}.
+  \]
+
+  <div class="blank">
+    <strong>係数行列の構造 (試験の鉄板):</strong>
+    <ul style="margin:0.4em 0;">
+      <li>対角要素: すべて \(+4\) (中心を4倍したもの)</li>
+      <li>非対角: 内点同士が隣接している場合のみ \(-1\)、そうでなければ 0</li>
+      <li>右辺: その内点の周囲にある <em>境界値の和</em> (両側とも境界なら2つ、片側だけなら1つ)</li>
+      <li>係数行列は <em>対称・疎 (sparse)</em>・対角優位 → 反復法 (Jacobi / Gauss-Seidel / SOR) との相性が良い</li>
+    </ul>
+  </div>
+
+  <h3>解の予想</h3>
+  <p>この4×4系は解ける (例: 対称性から \(f_1 = f_3\) の対称性は成立せず、境界値が非対称なので4つとも別値)。実際に解くと \(f_1 = 1125,\ f_2 = 625,\ f_3 = 875,\ f_4 = 375\) 程度になる (試験で解を求めさせるパターン)。</p>
+
+  <div class="caution">
+    <strong>境界値の扱い:</strong>
+    <ul style="margin:0.4em 0;">
+      <li>資料の図では境界に「複数点」の値が示されているが、\(f_i\) の隣接に位置する境界点だけを使う (斜めや遠い点は無関係)。</li>
+      <li>\(f_1\) の隣接境界点は「上 \(1000\)」と「左 \(2000\)」の2つ。右隣は \(f_2\)、下隣は \(f_3\) で内点なので境界値は入らない。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 分割数を増やせば行列サイズは \(n^2 \times n^2\) と急激に増える。この大規模疎行列を解く方法が第6回のテーマ (連立一次方程式)。</p>
+</section>
+
+<!-- ============ 深掘り 10 ============ -->
+<section>
+  <h2>10. レポート課題 (例題Aの数値解と解析解の比較)</h2>
+
+  <div class="key-point">
+    <strong>課題:</strong> 例題Aを差分法で解き、解析解と比較して精度を検証する。
+  </div>
+
+  <h3>設定</h3>
+  <ul>
+    <li>学籍番号の下3桁を \(\alpha, \beta, \gamma\) として \(a = \dfrac{\alpha + \beta + \gamma + 1}{3}\)。</li>
+    <li>\(b = a\) または \(b = \dfrac{3}{4} a\)。</li>
+    <li>分割の仕方は任意。</li>
+    <li>解析解 (資料に既出): \(V(x,y) = \dfrac{V_0}{\sinh(b\pi/a)} \sin(\pi x/a) \sinh(\pi y / a)\)。</li>
+    <li>\(V_0\) は指定なし → 任意で \(V_0 = 1\) などにすればよい。</li>
+  </ul>
+
+  <h3>提出フォーマット</h3>
+  <ul>
+    <li>PDF形式</li>
+    <li>冒頭に <strong>学籍番号・氏名・課題番号</strong> を記載</li>
+    <li>ファイル名: <code>学籍番号_氏名_2026_No5.pdf</code></li>
+    <li>提出〆切: <strong>5/19 (火) 14:45</strong> ← 講義当日の講義終了時刻</li>
+  </ul>
+
+  <div class="caution">
+    <strong>締切に注意:</strong> 提出〆切が講義日 (5/19) その日の 14:45。No5 の講義が終わったらすぐ、という短いターン。今この時点 (2026-07-02) では既に締切は過ぎている想定。試験対策としては「解いた経験があること」の方が重要。
+  </div>
+
+  <h3>実装アウトライン (試験のためのイメージ確認)</h3>
+  <ol>
+    <li>領域を \(n\) 分割 (例: \(n=20\))。格子 \(h = a/n\)、\(k = b/m\)。</li>
+    <li>境界条件を配列 \(f\) にセット (4辺のうち上辺だけ \(V_0 \sin(\pi x/a)\)、他は 0)。</li>
+    <li>内点で「中心 = 4隣接点の平均」を反復適用 (Jacobi法) → 収束するまで回す。</li>
+    <li>解析解を同じ格子点で評価して差を取り、最大誤差または \(L^2\) ノルムで精度評価。</li>
+    <li>分割を細かくするほど誤差が減ることを表 or グラフで示す。誤差は \(\mathcal{O}(h^2)\) のはず (差分が2次精度なので)。</li>
+  </ol>
+
+  <p class="bridge">→ 次回 (No6) の「偏微分方程式その2」で、この Jacobi 法などの反復解法や連立一次方程式の解法 (直接法・反復法) が本格的に扱われる。</p>
+</section>
+
+<!-- ============ 最終出題予測サマリ ============ -->
+<section>
+  <h2>試験対策: 出題予測サマリ</h2>
+  <table>
+    <thead>
+      <tr><th>問題タイプ</th><th>該当要点</th><th>予想される出題形式</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>導出 (穴埋め)</td>
+        <td>4, 5</td>
+        <td>「2変数テイラー展開の 2階までを書け」「式③⑤の空欄を埋めよ」</td>
+      </tr>
+      <tr>
+        <td>差分近似の導出</td>
+        <td>6, 7</td>
+        <td>「前進・後退・中心差分の式を導出過程とともに示せ」「⑦⑧⑨⑩を導け」</td>
+      </tr>
+      <tr>
+        <td>離散化</td>
+        <td>8</td>
+        <td>「\(\nabla^2 V = 0\) を差分近似で書き直し、\(h=k\) のときに整理せよ」</td>
+      </tr>
+      <tr>
+        <td>物理的意味</td>
+        <td>1, 8</td>
+        <td>「Maxwell から静電場のラプラス方程式を導け」「ラプラス場の平均値性 (アーンショーの定理) について述べよ」</td>
+      </tr>
+      <tr>
+        <td>連立方程式構築</td>
+        <td>9</td>
+        <td>「与えられた境界条件から4元 (または6元) の連立方程式を立てよ」「係数行列と右辺ベクトルを書け」</td>
+      </tr>
+      <tr>
+        <td>誤差評価</td>
+        <td>6, 7</td>
+        <td>「前進差分と中心差分の打切り誤差のオーダーを比較せよ」「なぜ中心差分の方が精度が高いか説明せよ」</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="key-point">
+    <strong>最優先で押さえるもの (試験直前見直し用):</strong>
+    <ol>
+      <li>2階中心差分 \(f_{xx} \approx (f_{i+1} - 2f_i + f_{i-1})/h^2\) を <em>導出込みで</em> 書けること</li>
+      <li>ラプラス方程式の離散化 \(f_{i,j} = \frac{1}{4}(4隣接点和)\)</li>
+      <li>境界条件から連立方程式の係数行列を作る手順 (対角 \(+4\)、隣接 \(-1\)、右辺 = 境界値の和)</li>
+      <li>Maxwell → \(\mathbf{E} = -\nabla V\) → ラプラス方程式の連鎖 (3行の変形)</li>
+      <li>前進・後退・中心差分の誤差オーダー: \(\mathcal{O}(h)\) vs \(\mathcal{O}(h^2)\)、その理由 (「② + ③で偶数項が消える / ② − ③で奇数項が消える」)</li>
+    </ol>
+  </div>
+</section>
+
+</body>
+</html>

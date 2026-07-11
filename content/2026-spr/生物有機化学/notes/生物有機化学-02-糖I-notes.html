@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物有機化学 第2回: 糖I</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 880px;
+  margin: 2em auto;
+  padding: 0 1.2em 4em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 0.3em;
+}
+h1 .sub { display:block; font-size:0.6em; color:#666; font-weight:normal; margin-top:0.4em; }
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #0d47a1;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.08em; margin-top: 1.6em; color:#333; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point { background:#fff8e1; border-left:4px solid #f9a825; padding:0.8em 1em; margin:1.1em 0; }
+.example   { background:#e8f5e9; border-left:4px solid #43a047; padding:0.8em 1em; margin:1.1em 0; }
+.caution   { background:#ffebee; border-left:4px solid #e53935; padding:0.8em 1em; margin:1.1em 0; }
+.roadmap-section { background:#f5f7fa; border:1px solid #d5dde5; padding:1em 1.5em; margin:1.4em 0 2.4em; border-radius:6px; }
+.roadmap { padding-left:1.2em; }
+.roadmap li { margin:0.7em 0; }
+.roadmap .why { font-size:0.88em; color:#667; display:inline-block; margin-top:0.15em; }
+.badge { font-size:0.78em; font-weight:bold; color:#fff; background:#1565c0; border-radius:4px; padding:0.05em 0.45em; margin-left:0.3em; }
+.badge.b3 { background:#c62828; }
+.badge.b2 { background:#ef6c00; }
+.bridge { font-size:0.95em; color:#555; margin-top:1.4em; padding-top:0.5em; border-top:1px dashed #ccc; }
+figure { margin:1.3em 0; text-align:center; }
+figure img { max-width:100%; border:1px solid #cfd8dc; border-radius:6px; box-shadow:0 1px 8px rgba(0,0,0,0.13); }
+figcaption { font-size:0.82em; color:#789; margin-top:0.45em; }
+table { border-collapse:collapse; margin:1.2em 0; width:100%; }
+th, td { border:1px solid #b0bec5; padding:0.5em 0.8em; text-align:left; vertical-align:top; }
+th { background:#eceff1; }
+.tag { color:#c2185b; font-weight:bold; }
+.rs { font-style:italic; }
+</style>
+</head>
+<body>
+
+<h1>生物有機化学 第2回: 糖I
+<span class="sub">教科書 第2章 / スライド画像は講義資料から抜粋(下部に元スライド番号を記載)</span></h1>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;color:#0d47a1;">学習ロードマップ</h2>
+  <p>糖は「立体化学(第1回)の応用先」。不斉炭素が4個ある分子を、鎖状 ⇄ 環状の平衡込みで扱えるようになるのがゴール。次の順で固める。</p>
+  <ol class="roadmap">
+    <li><strong>糖とは何か(炭水化物・単糖と多糖)</strong><span class="badge b2">★★</span> — <code>C<sub>n</sub>(H<sub>2</sub>O)<sub>n</sub></code> でエネルギー源。多糖 → 単糖に分解される。<br>
+      <span class="why">なぜ最初: 分子の全体像を先に見ておく。ここは軽く</span></li>
+    <li><strong>単糖の構造(アルドース/ケトース × 炭素数、Fischer投影式でD/L)</strong><span class="badge b3">★★★</span> — 官能基と立体表記のセット。<br>
+      <span class="why">なぜここ: 以降すべての糖はこの座標系で描く。第1回のD/L・Fischerの直接応用</span></li>
+    <li><strong>光学異性体の総数(2<sup>n</sup> の法則)</strong><span class="badge b3">★★★</span> — 不斉炭素 n 個 → 最大 2<sup>n</sup> 個。<br>
+      <span class="why">なぜここ: 練習問題①型。定義暗記で即得点</span></li>
+    <li><strong>エピマー・エナンチオマー・ジアステレオマーの識別</strong><span class="badge b3">★★★</span> — 8種の D-ヘキソースの中から「1個だけ違う」を選ぶ。<br>
+      <span class="why">なぜここ: 練習問題②型。第1回の分類語彙を糖の絵で判定できるように</span></li>
+    <li><strong>鎖状 → 環状:ヘミアセタール形成の反応機構</strong><span class="badge b3">★★★</span> — C1のCHOにC5のOHが求核付加。<br>
+      <span class="why">なぜここ: なぜ環になるかを反応機構で理解。以降の全構造の土台</span></li>
+    <li><strong>Haworth式の描き方と α/β アノマー</strong><span class="badge b3">★★★</span> — アノメリック炭素のOHの向きで決まる。<br>
+      <span class="why">なぜここ: 練習問題③④の中心。Fischer → Haworth 変換の作法</span></li>
+    <li><strong>単糖の立体配座(いす形・舟形、アキシアル/エクアトリアル)</strong><span class="badge b2">★★</span> — 実際の3次元形状は「いす形」。<br>
+      <span class="why">なぜここ: Haworthの平坦な絵の先にある実像。舟形は不安定という結論だけ押さえる</span></li>
+    <li><strong>単糖の反応:5種類の分岐</strong><span class="badge b2">★★</span> — 配糖体形成/酸化/還元/異性化/炭素鎖切断。<br>
+      <span class="why">なぜここ: 反応の一覧図で全体像を掴む</span></li>
+    <li><strong>配糖体形成の反応機構(酸触媒)</strong><span class="badge b3">★★★</span> — アノメリックOHがR-OHに置換されアセタール化。<br>
+      <span class="why">なぜ最後: 反応の中で最重要。練習問題⑤型。二糖・多糖の結合様式の土台</span></li>
+  </ol>
+  <h3>この回の出題予測</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当トピック</th></tr>
+    <tr><td>D-グルコースの光学異性体はいくつあるか</td><td>要点3(練習問題①型)</td></tr>
+    <tr><td>D-グルコースのエピマー/エナンチオマーを選べ</td><td>要点4(練習問題②型)</td></tr>
+    <tr><td>Fischer投影式から α/β アノマーのHaworth式を書け</td><td>要点6(練習問題③④型)</td></tr>
+    <tr><td>ヘミアセタール/アセタールの区別、配糖体とは何か</td><td>要点5, 9</td></tr>
+    <tr><td>酸触媒による配糖体形成の反応機構を巻矢印付きで描け</td><td>要点9(練習問題⑤型)</td></tr>
+    <tr><td>アノメリック炭素とは、アルドースとケトースの違い</td><td>要点2, 6(定義)</td></tr>
+    <tr><td>いす形とHaworth式の対応、アキシアル/エクアトリアル</td><td>要点7</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+<h2>1. 糖とは何か(炭水化物・単糖と多糖)</h2>
+
+<div class="key-point">
+<strong>定義:</strong> 糖(糖質)= 炭水化物(Carbohydrate)。一般式 <code>C<sub>n</sub>(H<sub>2</sub>O)<sub>n</sub></code>。「炭素の水和物」と見えるためこの名前が付いた。蛋白質・脂質と並ぶ3大栄養素の一つで、主なエネルギー源。<br>
+・単糖:これ以上加水分解できない最小単位(例:グルコース <code>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></code>)<br>
+・多糖:単糖がグリコシド結合で長く繋がったもの(例:デンプン、セルロース)
+</div>
+
+<figure>
+  <img src="slides/lec02/p-02.png" alt="糖(糖質)の定義">
+  <figcaption>▶ 第2回スライド p02:糖の一般式 <code>C<sub>n</sub>(H<sub>2</sub>O)<sub>n</sub></code> と栄養成分表示上の位置づけ</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-03.png" alt="多糖と単糖">
+  <figcaption>▶ 第2回スライド p03:多糖(デンプン)は加水分解で単糖(グルコース)に分かれる</figcaption>
+</figure>
+
+<div class="example">
+アナロジー:多糖は「タンパク質にとってのペプチド鎖」、単糖は「そのアミノ酸」。今日は最小単位の単糖1個だけを徹底的に見る。次回以降で「単糖どうしを繋ぐ = 配糖体・二糖・多糖」に進む。
+</div>
+
+<p class="bridge">→ 単糖1個の分子構造をFischer投影式で読み書きできるようにする。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+<h2>2. 単糖の構造(アルドース/ケトース × 炭素数、D/L)</h2>
+
+<div class="key-point">
+<strong>単糖の定義:</strong> 炭素3〜11個。官能基として<strong>ヒドロキシ基(-OH)</strong>を複数持ち、さらに<strong>アルデヒド基(-CHO)またはケトン基(-C(=O)-)</strong>を1つ持つ化合物。<br>
+・アルデヒドを持つもの → <span class="tag">アルドース</span><br>
+・ケトンを持つもの → <span class="tag">ケトース</span><br>
+炭素数で <strong>トリオース(3)/ テトロース(4)/ ペントース(5)/ ヘキソース(6)</strong> と呼び分ける。両者を組合せて「アルドヘキソース(グルコース)」「ケトヘキソース(フルクトース)」のように呼ぶ。
+</div>
+
+<figure>
+  <img src="slides/lec02/p-04.png" alt="単糖の構造 トリオース・テトロース">
+  <figcaption>▶ 第2回スライド p04:D-グリセルアルデヒド(C3)を出発点に、D-エリトロースとD-トレオース(C4)</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>D/Lの決め方(第1回の復習):</strong> Fischer投影式で、カルボニル炭素(CHO/C=O)から<strong>最も遠い不斉炭素</strong>の <code>-OH</code> が<br>
+・<strong>右</strong>にある → <span class="tag">D体</span><br>
+・<strong>左</strong>にある → <span class="tag">L体</span><br>
+天然の糖はほぼすべて D 体である(アミノ酸は L 体、と対になる)。
+</div>
+
+<figure>
+  <img src="slides/lec02/p-05.png" alt="単糖の構造 ペントース・ヘキソース">
+  <figcaption>▶ 第2回スライド p05:テトロースからペントース(C5:リボース、アラビノース)、ヘキソース(C6:フルクトース=ケトース、グルコース=アルドース)</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-06.png" alt="炭素のナンバリング">
+  <figcaption>▶ 第2回スライド p06:炭素の番号は<strong>カルボニル基側から</strong>1, 2, 3…。ケトースの場合はケトン炭素が2番になる(フルクトースのC2がC=O)</figcaption>
+</figure>
+
+<div class="caution">
+<strong>ここで押さえる語彙:</strong> 「アルドヘキソース」「ケトヘキソース」など複合語で問われることがある。前半が官能基(アルド/ケト)、後半が炭素数(トリ/テトラ/ペント/ヘキソ)。<br>
+また炭素の番号は必ず <strong>CHOやC=Oが1番目</strong> に近い方から振る。「アノメリック炭素はC1」「D/L判定はC5(ヘキソースなら)」と番号で語れるようになると後の議論が楽。
+</div>
+
+<p class="bridge">→ 単糖1つの中に不斉炭素が複数ある。ではD-グルコースには全部で何種類の異性体が居るのか?</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+<h2>3. 光学異性体の総数(2<sup>n</sup> の法則)</h2>
+
+<div class="key-point">
+<strong>核心:</strong> 不斉炭素が <strong>n個</strong> あれば、立体異性体は最大 <strong>2<sup>n</sup></strong> 個できる。各不斉炭素で <code>-OH</code> が右か左かの2択が独立にあるため。
+</div>
+
+<figure>
+  <img src="slides/lec02/p-07.png" alt="練習問題① D-グルコースの光学異性体">
+  <figcaption>▶ 第2回スライド p07【練習問題①】D-グルコースの光学異性体はいくつあるか?</figcaption>
+</figure>
+
+<h3>解法の型</h3>
+<ol>
+<li>Fischer投影式を描く。</li>
+<li>不斉炭素に <code>*</code> を付けて数える。ヘキソースなら C2, C3, C4, C5 の4個(C1は<code>CHO</code>で、水素が2個以上 = 非不斉。C6は<code>CH<sub>2</sub>OH</code>で同じく非不斉)。</li>
+<li>2<sup>n</sup> = 2<sup>4</sup> = <strong>16種類</strong>。</li>
+</ol>
+
+<figure>
+  <img src="slides/lec02/p-08.png" alt="練習問題①解答 16種類のヘキソース">
+  <figcaption>▶ 第2回スライド p08【練習問題①解答】不斉炭素4個 → 2<sup>4</sup> = 16種類。D体8種(アロース〜タロース)+ L体8種(D体の鏡像)</figcaption>
+</figure>
+
+<div class="example">
+D-ヘキソース8種の名前は覚えておくとよい:<strong>アロース・アルトロース・グルコース・マンノース・グロース・イドース・ガラクトース・タロース</strong>(教科書順)。試験ではこれらの構造式を並べて「エピマーはどれ?」といった選択問題になる。
+</div>
+
+<div class="caution">
+「16種類」と答えた時点で内訳は D体8 + L体8。D-グルコースの<strong>エナンチオマー(鏡像体)は L-グルコース</strong> ただ1つで、残りの14種は全てジアステレオマー。この分類感覚が要点4に効く。
+</div>
+
+<p class="bridge">→ 16種を「グルコースからの距離」で並べ替えると、エピマー・エナンチオマーが見える。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+<h2>4. エピマー・エナンチオマー・ジアステレオマーの識別</h2>
+
+<div class="key-point">
+第1回の分類語彙を糖の絵で使えるようにする。<br>
+・<span class="tag">エナンチオマー</span>:全ての不斉炭素が逆(=完全な鏡像)<br>
+・<span class="tag">エピマー</span>:不斉炭素の <strong>ちょうど1つだけ</strong> が逆<br>
+・<span class="tag">ジアステレオマー</span>:エナンチオマーではない立体異性体全般(エピマーはジアステレオマーの一種)
+</div>
+
+<figure>
+  <img src="slides/lec02/p-09.png" alt="練習問題② D-グルコースのエピマー">
+  <figcaption>▶ 第2回スライド p09【練習問題②】D-グルコースのエピマーを選べ。エナンチオマー(鏡像体)とエピマー(不斉炭素の1つだけが逆)の違いを確認する問題</figcaption>
+</figure>
+
+<h3>解法の型</h3>
+<p>D-グルコースのC2, C3, C4を1つずつ反転させた糖を探す(C5を反転させたらL体側に移ってしまう)。</p>
+<ul>
+<li><strong>C2エピマー</strong> → D-マンノース</li>
+<li><strong>C3エピマー</strong> → D-アロース</li>
+<li><strong>C4エピマー</strong> → D-ガラクトース</li>
+</ul>
+
+<figure>
+  <img src="slides/lec02/p-10.png" alt="練習問題②解答 エピマー">
+  <figcaption>▶ 第2回スライド p10【練習問題②解答】エピマーは D-アロース(C3)・D-マンノース(C2)・D-ガラクトース(C4)の3つ。青字が反転している場所</figcaption>
+</figure>
+
+<div class="example">
+生物学でよく出るのは <strong>D-グルコースとD-ガラクトース</strong> の関係(C4エピマー)。牛乳の乳糖はグルコースとガラクトースが繋がったものだが、体内では酵素(UDP-ガラクトース 4-エピメラーゼ)がまさに C4 の <code>-OH</code> を反転させて相互変換している。<strong>エピマー = 1個違い = 酵素1つで行き来できる</strong> と覚えるとよい。
+</div>
+
+<div class="caution">
+「L-グルコース」はエピマーではなく<strong>エナンチオマー</strong>(4つ全部逆)。同じ D 系列(全て D体)に留まる中で1つだけ違うのがエピマー、系列そのものが反転するのがエナンチオマー。ここを混同しない。
+</div>
+
+<p class="bridge">→ ここまで鎖状のFischer投影式で議論した。だが水溶液中のグルコースは、ほとんどが環状構造をとる。なぜか?</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+<h2>5. 鎖状 → 環状:ヘミアセタール形成の反応機構</h2>
+
+<div class="key-point">
+<strong>結論:</strong> 単糖のCHO(アルデヒド)と、同じ分子内のOH(アルコール)が反応して、<span class="tag">ヘミアセタール</span> という官能基を作る。これで環ができる。<br>
+アルコール1個との反応 → <strong>ヘミアセタール</strong>(半アセタール。C に <code>-OH</code> と <code>-OR</code> が両方付いた形)<br>
+アルコール2個との反応 → <strong>アセタール</strong>(C に <code>-OR</code> と <code>-OR'</code> の2つ)
+</div>
+
+<figure>
+  <img src="slides/lec02/p-11.png" alt="単糖の環状構造 平衡">
+  <figcaption>▶ 第2回スライド p11:鎖状D-グルコース ⇌ 環状ヘミアセタール。分子内のC1(CHO)とC5(OH)が反応して6員環ができる</figcaption>
+</figure>
+
+<h3>反応機構(電子の動きを追う)</h3>
+
+<figure>
+  <img src="slides/lec02/p-16.png" alt="ヘミアセタール形成 求核攻撃">
+  <figcaption>▶ 第2回スライド p16:C5の水酸基の酸素の<strong>孤立電子対(lone pair)</strong>が求核剤として、電子欠乏状態のカルボニル炭素(C1)を攻撃(矢印①)。同時にC=O二重結合が切れて酸素側に電子が流れる(矢印②)</figcaption>
+</figure>
+
+<div class="example">
+<strong>核心のロジック:</strong><br>
+・アルデヒドC=Oは電気陰性度が C &lt; O なので、Cが δ+、Oが δ- に分極する。<br>
+・Cは<strong>電子欠乏 = 求電子剤</strong>。<br>
+・アルコールのOには<strong>孤立電子対</strong>があり、<strong>電子供与 = 求核剤</strong>として働く。<br>
+・電子対が O から C に流れ込むと、C=O の二重結合はもはや不要になるので酸素側に電子が退避 → C-O 単結合と O<sup>-</sup> になる。
+</div>
+
+<figure>
+  <img src="slides/lec02/p-17.png" alt="ヘミアセタール 中間体">
+  <figcaption>▶ 第2回スライド p17:ヘミアセタール形成の①〜④の全体像(右下は水分子を介したプロトン移動の別ルート)。攻撃後の中間体として、環内Oの O<sup>+</sup> とカルボニル由来の O<sup>-</sup> を併せ持つ双性イオンが生じる</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-18.png" alt="ヘミアセタール プロトン移動">
+  <figcaption>▶ 第2回スライド p18:分子内(または水分子を介して)プロトン(H<sup>+</sup>)が O(+) から O<sup>-</sup> に移動 → 中性のヘミアセタールが完成</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-13.png" alt="矢印のルール">
+  <figcaption>▶ 第2回スライド p13:曲がり矢印 = 電子の移動を示す。曲がり矢印1本で電子2個(電子対)の移動、半矢(片羽)1本で電子1個(ラジカル種)の移動を表す。反応機構を描く際の共通ルール</figcaption>
+</figure>
+
+<div class="caution">
+<strong>2つの矢印を混同しない:</strong> 「曲がり矢印」は<strong>電子の動き</strong>を示す(反応機構の中で使う)。「直線の矢印」は<strong>反応そのものの進行方向</strong>(反応式全体で使う)。試験で機構を書けと言われたら、曲がり矢印を確実に電子対1個分ずつ描くこと。
+</div>
+
+<p class="bridge">→ 環ができるとC1(旧CHO)が新しい不斉炭素になる。ここでα/βの2種類ができる。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+<h2>6. Haworth式と α/β アノマー</h2>
+
+<div class="key-point">
+<strong>アノメリック炭素:</strong> 環状化でカルボニル炭素(C1)は、環の中でも<code>-OH</code>・<code>-OR</code>・<code>-H</code>・環内O の4本が違う置換基になる → <strong>新しい不斉炭素</strong> になる。この特別な炭素を<span class="tag">アノメリック炭素</span>と呼ぶ。<br>
+・アノメリックOHが環の <strong>下</strong>(D体では)= <span class="tag">αアノマー</span><br>
+・アノメリックOHが環の <strong>上</strong>(D体では)= <span class="tag">βアノマー</span><br>
+α と β を合わせて <strong>アノマー</strong> と呼び、両者は <strong>C1だけが違うエピマー</strong> でもある。
+</div>
+
+<figure>
+  <img src="slides/lec02/p-22.png" alt="ヘミアセタール 2種の環">
+  <figcaption>▶ 第2回スライド p22:C1への求核攻撃は環の<strong>上下どちらから</strong>でも起こる → OHが「下向き」と「上向き」の2つの環ができる。これがα/βの正体</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-23.png" alt="αアノマーとβアノマー">
+  <figcaption>▶ 第2回スライド p23:D-グルコースのαとβ。Fischer投影式に戻すと、C1のOHとC5のOがFischer上で「同じ向き」ならα、「逆向き」ならβ(D体の場合)</figcaption>
+</figure>
+
+<h3>Haworth式の描き方</h3>
+<div class="key-point">
+<strong>ルール:</strong>
+<ul>
+<li>酸素原子を環の<strong>右奥</strong>(または上奥)に置く</li>
+<li>炭素番号が<strong>時計回り</strong>になるようにC1〜C5(またはC6)を並べる</li>
+<li>環の<strong>手前</strong>の結合は<strong>太いくさび</strong>で示す(奥行きを表現)</li>
+<li>置換基は環の平面から<strong>上・下</strong>に垂直に伸ばして描く</li>
+<li>D体では <code>-CH<sub>2</sub>OH</code>(C6) は<strong>上向き</strong>。L体では下向き</li>
+</ul>
+</div>
+
+<h3>Fischer投影式 → Haworth式の変換ルール</h3>
+<table>
+<tr><th>Fischerでの位置</th><th>Haworthでの位置(D体)</th></tr>
+<tr><td>右側の <code>-OH</code></td><td>環の<strong>下</strong>向き</td></tr>
+<tr><td>左側の <code>-OH</code></td><td>環の<strong>上</strong>向き</td></tr>
+<tr><td>末端の <code>-CH<sub>2</sub>OH</code>(C6, D体)</td><td>C5の位置から<strong>上</strong>向き</td></tr>
+</table>
+<p>C1のOHはこのルールに乗らない(環化で新しくできた不斉炭素のため α/β を指定する必要がある)。</p>
+
+<figure>
+  <img src="slides/lec02/p-24.png" alt="練習問題③ D-マンノースのアノマー">
+  <figcaption>▶ 第2回スライド p24【練習問題③】D-マンノースの α/β アノマーをHaworth式で書く</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-25.png" alt="練習問題③解答 D-マンノース">
+  <figcaption>▶ 第2回スライド p25【練習問題③解答】D-グルコースとの違いは C2 の <code>-OH</code> の向き(D-マンノースはC2エピマー)。Haworth式では C2 の OH が上向きになる</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-27.png" alt="練習問題④解答 D-ガラクトース">
+  <figcaption>▶ 第2回スライド p27【練習問題④解答・D-ガラクトース】D-グルコースのC4エピマーなので、Haworthで C4 の <code>-OH</code> が上向き</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-29.png" alt="練習問題④解答 L-グルコース 鏡像">
+  <figcaption>▶ 第2回スライド p29【練習問題④解答・L-グルコース】D-グルコースのエナンチオマー(全ての立体が逆)。Haworth式にすると D-グルコースの<strong>鏡像</strong>になる</figcaption>
+</figure>
+
+<div class="caution">
+<strong>L体の描き方の注意:</strong> L-グルコースはD-グルコースの完全な鏡像なので、Haworth式では C6 の <code>-CH<sub>2</sub>OH</code> が<strong>下</strong>向きになる(D体は上向き)。「D体は上、L体は下」を覚える。<br>
+また、α/β の判定基準も、D体では「下 = α、上 = β」だが、L体では逆。<strong>アノメリックOHとC6の <code>-CH<sub>2</sub>OH</code> が反対側 → α、同じ側 → β</strong> と覚えると D/L 両方に通じる。
+</div>
+
+<p class="bridge">→ Haworth式は平坦に描くが、実際の6員環は平面ではない。本当の立体形状は?</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+<h2>7. 単糖の立体配座(いす形・舟形、アキシアル/エクアトリアル)</h2>
+
+<div class="key-point">
+6員環はシクロヘキサンと同じく<strong>いす形(chair)</strong>を取ると最安定。もう1つの候補である<strong>舟形(boat)</strong>は、上向きの置換基どうしが接近して<strong>混み合い(立体反発)</strong>を起こすため不安定 → 実際の分子はほぼいす形。
+</div>
+
+<figure>
+  <img src="slides/lec02/p-30.png" alt="単糖の立体配座 いす形と舟形">
+  <figcaption>▶ 第2回スライド p30:Haworth式(左)を3次元的に見るといす形(上右)。舟形(下)は「橋のように両端の置換基が近づく」ため混み合い、エネルギーが高くて不安定</figcaption>
+</figure>
+
+<h3>アキシアルとエクアトリアル</h3>
+<figure>
+  <img src="slides/lec02/p-31.png" alt="アキシアルとエクアトリアル">
+  <figcaption>▶ 第2回スライド p31:いす形の置換基には2種類。<strong>アキシアル(axial)</strong>= 環の軸方向(上または下)にほぼ垂直、<strong>エクアトリアル(equatorial)</strong>= 環の赤道方向にほぼ水平</figcaption>
+</figure>
+
+<div class="example">
+<strong>電気系でのアナロジー:</strong> 円形コイルの軸(z方向)= アキシアル、コイル面上(xy方向)= エクアトリアル、と考えると位置関係が掴みやすい。かさばる置換基(<code>-OH</code>や<code>-CH<sub>2</sub>OH</code>)は<strong>エクアトリアル位</strong>にある方が空間的に余裕があるので安定。<br>
+β-D-グルコースが自然界で最も豊富な糖なのは、<strong>全てのOHがエクアトリアル位</strong>に配置される「最も混雑の少ない」構造だから、と言われる。
+</div>
+
+<div class="caution">
+Haworth式で「上向き」の置換基が、いす形にしたときに<strong>必ずアキシアルになるとは限らない</strong>。環の炭素ごとにアキシアル方向は上・下と交互に変わる。試験でこの対応を細かく問われることは少ないが、「β-D-グルコースは全部エクアトリアル」だけは覚えておく価値がある。
+</div>
+
+<p class="bridge">→ ここまで単糖の「形」を扱った。ここからは単糖が起こす「反応」に進む。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+<h2>8. 単糖の反応:5種類の分岐</h2>
+
+<div class="key-point">
+単糖(環状のヘミアセタール型)から出る反応は大きく<strong>5種類</strong>:<br>
+① <span class="tag">配糖体形成</span> — アノメリックOHが R-OH と置換 → アセタール化(最重要)<br>
+② <span class="tag">酸化</span> — C1のヘミアセタール炭素などが酸化されカルボン酸/ラクトンへ<br>
+③ <span class="tag">還元</span> — C=O が CH<sub>2</sub>OH に還元されて<strong>糖アルコール</strong>(全C炭素がsp<sup>3</sup>)へ<br>
+④ <span class="tag">異性化</span> — C2周辺のプロトン移動でアルドース ⇌ ケトース(例:グルコース ⇌ フルクトース)<br>
+⑤ <span class="tag">炭素鎖の切断</span> — 長い糖が2つに割れる
+</div>
+
+<figure>
+  <img src="slides/lec02/p-33.png" alt="単糖の反応 全体像">
+  <figcaption>▶ 第2回スライド p33:単糖の5つの反応分岐。中心にあるのがヘミアセタール型のD-グルコース</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-34.png" alt="単糖の反応 配糖体形成にフォーカス">
+  <figcaption>▶ 第2回スライド p34:今回はこのうち<strong>配糖体形成</strong>を機構レベルで扱う(他は次回以降で個別に)</figcaption>
+</figure>
+
+<p>この回では配糖体形成の機構だけを深く見る。他4つは反応の名前と何が起きるかを押さえておけばよい。</p>
+
+<p class="bridge">→ 配糖体形成の機構は要点5(ヘミアセタール形成)の延長にある。「もう1歩進めてアセタールにする」という話。</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section>
+<h2>9. 配糖体形成の反応機構(酸触媒)</h2>
+
+<div class="key-point">
+<strong>配糖体(glycoside):</strong> 単糖のアノメリックOHが、別のアルコール分子 R-OH の OR に置換された化合物。アセタール型(<code>-O-C-O-R</code>)の結合を持つ。<strong>酸触媒(H<sup>+</sup>)</strong>下で進む。<br>
+出発:ヘミアセタール(C1 に <code>-OH</code> と環内 <code>-O-</code>)<br>
+生成:アセタール(C1 に <code>-OR</code> と環内 <code>-O-</code>)+ 水
+</div>
+
+<figure>
+  <img src="slides/lec02/p-35.png" alt="配糖体の形成 全体">
+  <figcaption>▶ 第2回スライド p35:配糖体の定義。単糖 + R-OH → アノメリックOHが OR に置換されアセタールになる</figcaption>
+</figure>
+
+<h3>反応機構:4ステップ</h3>
+
+<figure>
+  <img src="slides/lec02/p-36.png" alt="配糖体形成 ステップ1 プロトン化">
+  <figcaption>▶ 第2回スライド p36【①プロトン化】酸触媒の H<sup>+</sup> が、アノメリックOHの酸素(孤立電子対を持つ)に結合し <code>-OH<sub>2</sub><sup>+</sup></code> になる。これで「離れやすい脚(=水)」に変わる</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-37.png" alt="配糖体形成 ステップ2 脱水">
+  <figcaption>▶ 第2回スライド p37【②脱水(オキソカルベニウム生成)】環内Oの孤立電子対がC1に押し込み、同時に <code>H<sub>2</sub>O</code> が抜ける。C1と環内Oの間に二重結合ができ、酸素が+電荷を持つ「オキソカルベニウムイオン」中間体になる</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-38.png" alt="配糖体形成 ステップ3 求核攻撃">
+  <figcaption>▶ 第2回スライド p38【③求核攻撃】外から来たアルコール R-OH の酸素の孤立電子対がオキソカルベニウムのC1を攻撃。C1-O(+) 二重結合が単結合に戻り、Oは環内Oに戻る</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-39.png" alt="配糖体形成 ステップ4 脱プロトン化">
+  <figcaption>▶ 第2回スライド p39【④脱プロトン化】C1に付いた <code>-O<sup>+</sup>H-R</code> から H<sup>+</sup> が抜けて中性化(触媒 H<sup>+</sup> を再生)。アセタール(配糖体)完成</figcaption>
+</figure>
+
+<div class="example">
+<strong>4ステップの覚え方:「くっつく → 抜ける → 差し込む → 戻す」</strong><br>
+① H<sup>+</sup> がくっつく(プロトン化)<br>
+② 水が抜ける(オキソカルベニウム生成)<br>
+③ R-OHが差し込む(求核攻撃)<br>
+④ H<sup>+</sup> を戻す(脱プロトン化)<br>
+① で入った触媒 H<sup>+</sup> が ④ で戻るので、H<sup>+</sup> は<strong>反応式全体では消費されない = 触媒</strong>である。
+</div>
+
+<h3>練習問題⑤(要点5と要点9の統合問題)</h3>
+
+<figure>
+  <img src="slides/lec02/p-40.png" alt="練習問題⑤ アセタール形成">
+  <figcaption>▶ 第2回スライド p40【練習問題⑤】酸触媒下でアルデヒド R-CHO → ヘミアセタール → アセタール の反応機構を巻矢印付きで書け</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec02/p-41.png" alt="練習問題⑤解答">
+  <figcaption>▶ 第2回スライド p41【練習問題⑤解答】前半(アルデヒド→ヘミアセタール)は「C=Oのプロトン化 → R'-OHの求核攻撃 → 脱プロトン化」、後半(ヘミアセタール→アセタール)は「OHのプロトン化 → H<sub>2</sub>O脱離でオキソカルベニウム → R'-OH求核攻撃 → 脱プロトン化」</figcaption>
+</figure>
+
+<div class="caution">
+<strong>試験で機構を描くときの注意点:</strong><br>
+① 矢印は<strong>電子2個(電子対)の動き</strong>を1本の曲がり矢印で表す。矢の始点は電子の元(結合線 or 孤立電子対)、終点は電子の行き先(原子 or 結合)。<br>
+② オキソカルベニウム中間体を必ず描く。ここが「アセタール化のヤマ場」で、共鳴で安定化されているからこの経路が成り立つ。<br>
+③ 酸触媒 H<sup>+</sup> は<strong>最初と最後で対応</strong>する(触媒の定義)。「消えたまま」にしないこと。<br>
+④ ヘミアセタールとアセタールの見分け:<strong>ヘミ=OH半分残り(<code>-OH</code> と <code>-OR</code>)、フル=完全置換(<code>-OR</code> が2つ)</strong>。名前の「ヘミ = 半分」がヒント。
+</div>
+
+<div class="example">
+<strong>生体でのつながり:</strong> 配糖体形成は「単糖どうしを繋いで二糖・多糖にする」化学の本質そのもの。<br>
+・スクロース(ショ糖) = グルコースのα-アノメリックOH + フルクトースのアノメリックOH<br>
+・ラクトース(乳糖) = ガラクトースのβ-アノメリックOH + グルコースのC4-OH<br>
+・グリコシド結合(DNAで塩基と糖を繋ぐ結合)も同じ<strong>アノメリックOHの置換</strong>反応で作られる。<br>
+つまり今日学ぶ「配糖体形成」= 生体高分子を組み立てる中心反応。次回以降の二糖・多糖の話にそのまま繋がる。
+</div>
+
+<p class="bridge">→ ここまでで第2回の全要点。次回(糖II)は二糖・多糖・還元糖と非還元糖・単糖の酸化還元反応。今日の「アノメリックOHとアセタール」がそのままキーになる。</p>
+</section>
+
+<hr style="margin:3em 0 1.5em;border:none;border-top:1px solid #ddd;">
+<p style="font-size:0.85em;color:#789;">元資料: 生物有機化学 第2回講義資料(どど 孝介 先生, 2026.4.21)/ スライド画像は <code>notes/slides/lec02/</code> に格納。</p>
+
+</body>
+</html>

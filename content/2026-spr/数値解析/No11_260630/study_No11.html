@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>数値解析 第11回 - 誤差</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 780px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2em;
+  color: #333;
+  border-left: 5px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.blank-note {
+  background: #e3f2fd;
+  border-left: 4px solid #1976d2;
+  padding: 0.6em 0.9em;
+  margin: 0.8em 0;
+  font-size: 0.93em;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.8em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; }
+.slide-cut{margin:1em 0;text-align:center}
+.slide-cut img{max-width:100%;border:1px solid #ccc;border-radius:4px}
+.slide-cut figcaption{font-size:.85em;color:#666;margin-top:.3em}
+.digit-box {
+  display: inline-block;
+  border: 1px solid #999;
+  padding: 0.15em 0.4em;
+  margin: 0 1px;
+  font-family: monospace;
+  background: #fafafa;
+}
+.digit-lost {
+  background: #ffcdd2;
+  color: #b71c1c;
+}
+.digit-noise {
+  background: #ffe0b2;
+  color: #6d4c00;
+}
+.digit-kept {
+  background: #c8e6c9;
+}
+.exam-table th:first-child { width: 25%; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 第11回: 誤差</h1>
+
+<p>この講義は「なぜ計算機は間違えるか」を体系化する回。数値解析全体で登場する「誤差」を扱う総括的な位置づけで、これまで学んだ数値積分・補間・非線形方程式・反復法などのすべてに関わる。</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border-left:none; padding-left:0;">学習ロードマップ</h2>
+  <p>前提依存（数の表現 → 丸め → 溢れ → 特殊な誤差）に沿って進める。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. 浮動小数点数の構造（仮数部・指数部・基数） [★★★]</strong> — 計算機が実数を有限桁で表す枠組み<br>
+      <span class="why">なぜ最初: 以降のすべての誤差は「有限桁の表現」から派生する。前提。</span>
+    </li>
+    <li>
+      <strong>2. 丸め と 丸め誤差 [★★★]</strong> — \(t\)桁を超える結果を\(t\)桁に切り詰める操作と、そこで生じる誤差<br>
+      <span class="why">なぜここ: 浮動小数点の直接の帰結。定義問題として出しやすい典型テーマ。</span>
+    </li>
+    <li>
+      <strong>3. オーバーフロー と アンダーフロー [★★]</strong> — 表現できる絶対値の限界を超えたときの挙動<br>
+      <span class="why">なぜここ: 数体系の「両端」の話。丸めと並列だが仕組みは単純で軽い。</span>
+    </li>
+    <li>
+      <strong>4. 桁落ち [★★★]</strong> — 絶対値が近い2数の減算で有効桁が失われる現象と、その回避法<br>
+      <span class="why">なぜここ: 例題（2次方程式）と回避法（根と係数の関係）まで含めた計算問題の中心。空欄も多く出題確度が高い。</span>
+    </li>
+    <li>
+      <strong>5. 情報埋没 [★★★]</strong> — 絶対値が著しく異なる2数の加減算で小さい方が失われる現象<br>
+      <span class="why">なぜここ: 桁落ちと対になる概念で、桁合わせの実演が典型計算問題。数値積分との接続もある。</span>
+    </li>
+    <li>
+      <strong>6. これまでの単元との接続（打切り誤差など） [★★]</strong> — 補間・数値積分・NR法・反復法で見た誤差の再整理<br>
+      <span class="why">なぜここ: 総括の位置づけ。定義・分類の論述で出るとすればここ。資料には明示は無いが試験では横断出題の可能性。</span>
+    </li>
+  </ol>
+
+  <h3>試験ウェイト観の要約</h3>
+  <ul>
+    <li>資料の空欄（穴埋め）は「丸め」「オーバーフロー/アンダーフロー」「桁落ち」「情報埋没」「根と係数の関係」に集中している。<strong>用語を答えさせる定義問題として最有力。</strong></li>
+    <li>桁落ちの回避（例題の2次方程式）は<strong>計算問題として最有力</strong>。</li>
+    <li>情報埋没の桁合わせ（\(10^5\) に揃える）も<strong>計算問題として有力</strong>。</li>
+  </ul>
+</section>
+
+<!-- ============ 深掘り 1: 浮動小数点数 ============ -->
+<section>
+  <h2>1. 浮動小数点数の構造</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> 実数を「(仮数部) × (基数)<sup>(指数部)</sup>」の形で表す方式。仮数部・指数部ともに有限桁のため、表現できる数の個数は<strong>有限</strong>。
+  </div>
+
+  <h3>資料の例</h3>
+  <div class="example">
+  \[
+  20.31 \;=\; \underbrace{0.2031}_{\text{仮数部}} \times \underbrace{10}_{\text{基数}}^{\,\underbrace{2}_{\text{指数部}}}
+  \]
+  さらに仮数部を分解すると
+  \[
+  0.2031 = 2\cdot 10^{-1} + 0 \cdot 10^{-2} + 3 \cdot 10^{-3} + 1 \cdot 10^{-4}
+  \]
+  と、桁ごとの重み付き和になっている。
+  </div>
+
+  <h3>3つの要素</h3>
+  <table>
+    <tr><th>要素</th><th>意味</th><th>資料の例での値</th></tr>
+    <tr><td>仮数部</td><td>「有効数字」に相当。桁数 \(t\) が精度を決める。</td><td>0.2031（4桁）</td></tr>
+    <tr><td>基数</td><td>指数の底。10進なら10、2進なら2。</td><td>10</td></tr>
+    <tr><td>指数部</td><td>小数点をどれだけずらすか。値の大小レンジを決める。</td><td>2</td></tr>
+  </table>
+
+  <h3>アナロジー（電気系）</h3>
+  <div class="example">
+    測定器の「有効数字 × レンジ切替」と同じ構造。マルチメータで <code>2.031 V</code> と表示されるとき、
+    <ul>
+      <li>「2031」は仮数部（表示できる桁数が有限）</li>
+      <li>「V（あるいは mV, μV）」がレンジ = 指数部（10<sup>0</sup>, 10<sup>-3</sup>, 10<sup>-6</sup>）</li>
+    </ul>
+    表示桁数 = 仮数部の精度、レンジ切替 = 指数部の可動域。この2つが独立に有限で、それぞれの限界が違う種類の誤差を生む。
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <ul>
+    <li><strong>定義問題:</strong>「浮動小数点数の仮数部・指数部・基数はそれぞれ何か」→ 上表を答える。</li>
+    <li><strong>分解問題:</strong> 与えられた数を <code>(仮数部) × (基数)<sup>(指数部)</sup></code> の形に書き直す。</li>
+    <li>桁数 \(t\) を仮数部の長さと結びつけて説明する（後の丸めで再登場）。</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 仮数部と指数部が別々に「有限」であること。単に「表現できる数が有限」だけではなく、
+    <ul>
+      <li>仮数部が有限 → <strong>丸め誤差</strong>の原因（精度の限界）</li>
+      <li>指数部が有限 → <strong>オーバーフロー / アンダーフロー</strong>の原因（レンジの限界）</li>
+    </ul>
+    という2種類の限界が別々にあることを区別する。
+  </div>
+
+  <p class="bridge">→ 次は「仮数部の有限性」がもたらす<strong>丸め誤差</strong>を見る。</p>
+</section>
+
+<!-- ============ 深掘り 2: 丸め ============ -->
+<section>
+  <h2>2. 丸め と 丸め誤差</h2>
+
+  <div class="key-point">
+    <strong>定義（丸め）:</strong> 四則演算により仮数部に関して \(t\)桁より長い桁数の結果が得られたとき、それを \(t\)桁にする操作を<strong>丸め</strong>という。<br>
+    <strong>定義（丸め誤差）:</strong> 実数 \(x\) を計算機表現 \(x^{*}\) に置き換えたときに生じる差。近傍の実数すべてを1つの \(x^{*}\) が代表することから発生する。
+  </div>
+
+  <div class="blank-note">
+    <strong>この講義資料の空欄箇所:</strong>「四則演算により仮数部に関して \(t\) 桁より長い桁数の結果が得られたとき、それを \(t\) 桁にする操作を〔　　〕という → 〔丸め誤差〕」。試験で用語を答える形で問われる可能性が高い。
+  </div>
+
+  <h3>資料の図（1つの \(x^{*}\) が近傍を代表する）</h3>
+  <figure class="slide-cut"><img src="slides/p03.png" alt="計算機内部の x* が近傍の実数 x を代表するイメージ図と、丸めの定義文"><figcaption>講義スライド p.3（第11回）</figcaption></figure>
+  <p style="text-align:center; font-size:0.9em; color:#666;">
+    赤い破線の左（\(t=7\) 桁目）までしか計算機は保持しない。破線より右の実数はすべて \(x^{*}=0.3141593 \times 10^{1}\) に丸められる。
+  </p>
+
+  <h3>アナロジー（情報系）</h3>
+  <div class="example">
+    画像の量子化と同じ。連続階調のグレースケールを 8bit（256階調）に落とすと、真の値 <code>132.7</code> や <code>133.2</code> はどちらも <code>133</code> に置き換わる。近傍の連続値を1つの整数値が代表する構造は丸めと同一。
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <ul>
+    <li><strong>定義問題:</strong>「丸めとは何か」「丸め誤差はなぜ生じるか」→ 上の定義文をそのまま。<em>ここは資料に空欄として明示されている。</em></li>
+    <li><strong>誤差の大きさ:</strong> 仮数部を \(t\)桁で丸めたときの相対誤差は概ね基数 \(\beta\) と桁数 \(t\) で \(\varepsilon \le \frac{1}{2}\beta^{1-t}\) 程度（マシンイプシロン）。資料には明示無いが、講義で口頭補足された可能性がある。</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「切り捨て」だけが丸めではない。四捨五入・偶数丸めなど複数方式があるが、いずれも \(t\)桁に落とす操作全般を指す。</li>
+      <li>丸め誤差は<strong>1回の演算で発生する誤差</strong>。これが繰り返し計算で累積するかどうかは別の話。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 仮数部を絞ることによる誤差が「丸め」。次は指数部の限界による「溢れ」を見る。</p>
+</section>
+
+<!-- ============ 深掘り 3: overflow/underflow ============ -->
+<section>
+  <h2>3. オーバーフロー と アンダーフロー</h2>
+
+  <div class="key-point">
+    <strong>オーバーフロー:</strong> 扱う数値が計算機の数体系の絶対値<strong>最大数</strong>よりも大きくなったとき → <strong>強制終了</strong>。<br>
+    <strong>アンダーフロー:</strong> 扱う数値が計算機の数体系の絶対値<strong>最小数</strong>よりも小さくなったとき → <strong>0に置換</strong>。
+  </div>
+
+  <div class="blank-note">
+    <strong>この講義資料の空欄箇所:</strong> 「絶対値<span style="color:#2e7d32">最大数</span>より大きくなったとき → 〔強制終了〕」「絶対値<span style="color:#1976d2">最小数</span>より小さくなったとき → 〔0に置換〕」。<strong>挙動の違い（強制終了 vs 0置換）</strong>が問われやすい。
+  </div>
+
+  <h3>数直線イメージ</h3>
+  <figure class="slide-cut"><img src="slides/p04.png" alt="浮動小数点数の分解式と、絶対値最大数を超えた場合・絶対値最小数を下回った場合の挙動を示す資料"><figcaption>講義スライド p.4（第11回）</figcaption></figure>
+
+  <h3>アナロジー（電気系）</h3>
+  <div class="example">
+    ADC（アナログ・デジタル変換器）と同じ発想。
+    <ul>
+      <li>入力電圧がフルスケール上限を超える → クリップ（オーバーフロー相当）</li>
+      <li>入力電圧が最下位ビット未満 → 全部0に量子化される（アンダーフロー相当）</li>
+    </ul>
+    数体系の両端を超えるとどう振る舞うかを規定するのがこの2つ。
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <ul>
+    <li><strong>定義問題:</strong>「オーバーフローとは / アンダーフローとは何か。それぞれの計算機の挙動を答えよ」→ <em>最大数 / 強制終了、最小数 / 0置換</em> の2組を答える。</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「最大数を超える → オーバーフロー」は<strong>絶対値</strong>で見る。負数側にも対称にある。</li>
+      <li>アンダーフローは「絶対値が最小より小さい」領域（0の近く）で、負の巨大数のことではない。</li>
+      <li>この2つは「仮数部の有限性」ではなく「指数部の有限性」による誤差 / 例外である点で、丸めとは原因が違う。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ ここまでが「数の表現の限界」による誤差。次は「特定の演算パターン」で起きる誤差、まず<strong>桁落ち</strong>。</p>
+</section>
+
+<!-- ============ 深掘り 4: 桁落ち ============ -->
+<section>
+  <h2>4. 桁落ち</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> 絶対値が<strong>ごく近い</strong>2数を加減算した結果、結果の絶対値が<strong>小さくなる</strong>ような計算をすると、<strong>有効桁数</strong>が減少し、相対的に誤差が大きくなる現象。
+  </div>
+
+  <div class="blank-note">
+    <strong>この講義資料の空欄箇所:</strong>「絶対値が〔ごく近い〕2数を加減算した結果、結果の絶対値が〔小さくなる〕ような計算をすると、〔有効桁数〕が減少し、相対的に誤差が大きくなる → 〔桁落ち〕」。<strong>用語穴埋めが最有力の出題形。</strong>
+  </div>
+
+  <h3>なぜ有効桁が減るか（イメージ）</h3>
+  <div class="example">
+    有効数字7桁で、上位の桁ほど信頼できる状況を想定。近い2数の引き算では、上位から共通桁が消えてしまい、下位の「もともと丸めで曖昧だった桁」だけが残る。資料の桁落ち・情報埋没の定義文は下記スライド参照。
+    <figure class="slide-cut"><img src="slides/p07.png" alt="桁落ちの定義文（絶対値がごく近い2数の加減算で結果の絶対値が小さくなる → 有効桁数が減る）と情報埋没の桁合わせ例を示す資料"><figcaption>講義スライド p.7（第11回）</figcaption></figure>
+  </div>
+
+  <h3>資料の例題: 桁落ちが起きる2次方程式</h3>
+  <div class="example">
+    有効数字7桁で
+    \[
+    2.718282\, x^{2} - 684.4566\, x + 0.3161592 = 0
+    \]
+    を解く。素朴に解の公式に代入すると、\(b = -684.4566\), \(4ac = 4 \cdot 2.718282 \cdot 0.3161592 \approx 3.437\) から
+    \[
+    \sqrt{b^{2}-4ac} \;\approx\; \sqrt{684.4566^{2}-3.437} \;\approx\; 684.4541
+    \]
+    となり、\(x_{2}\) の分子は
+    \[
+    -b - \sqrt{b^{2}-4ac} \;=\; 684.4566 - 684.4541 \;=\; 0.0025
+    \]
+    <strong>ここで桁落ちが発生</strong>。7桁もあったのに実質2〜3桁に落ちる。
+  </div>
+
+  <h3>回避法: 根と係数の関係</h3>
+  <div class="key-point">
+    <strong>基本方針:</strong> 桁落ちしない側（絶対値が大きくなる分子）で片方の根を計算し、もう片方は根と係数の関係で導く。
+  </div>
+
+  <div class="blank-note">
+    <strong>この講義資料の空欄箇所:</strong> 「〔根と係数の関係〕を用いて計算」。回避法の名称そのものが空欄。試験で「桁落ち回避に用いた関係式の名前を答えよ」形式で出やすい。
+  </div>
+
+  <div class="example">
+    2次方程式 \(ax^{2}+bx+c=0\) の2解を \(x_{1}, x_{2}\) とすると、根と係数の関係より
+    \[
+    x_{1} x_{2} = \frac{c}{a}, \qquad x_{1}+x_{2} = -\frac{b}{a}.
+    \]
+    資料の例では、桁落ちの起きない側（同符号の和になる側）で
+    \[
+    x_{1} = \frac{-b+\sqrt{b^{2}-4ac}}{2a} = \frac{684.4566 + 684.4541}{2 \times 2.718282} = 251.7971.
+    \]
+    次に \(x_{2}\) は割り算で
+    \[
+    x_{2} = \frac{c}{a\, x_{1}} = \frac{0.3161592}{2.718282 \times 251.7971} \approx 4.617 \times 10^{-4}.
+    \]
+    こちらは引き算を含まないので桁落ちしない。<br>
+    <span style="font-size:0.9em; color:#666;">※資料には \(x_2\) の最終値は書かれておらず、途中式まで。上の数値は資料の数字から順に計算した値。</span>
+  </div>
+
+  <h3>「どちらの符号で計算するか」の判定</h3>
+  <p>2次方程式の解の公式で、桁落ちが起きるのは <span style="font-family:monospace;">−b と √(b²−4ac)</span> が「引き合う側」。</p>
+  <ul>
+    <li>\(b > 0\) の場合: \(-b\) が負、\(\sqrt{\cdot}\) が正 → \(-b + \sqrt{\cdot}\) が引き算 → \(x_1\) が桁落ちの危険側。</li>
+    <li>\(b < 0\) の場合: \(-b\) が正、\(\sqrt{\cdot}\) が正 → \(-b - \sqrt{\cdot}\) が引き算 → \(x_2\) が桁落ちの危険側。<em>資料の例はこちら（\(b=-684.4566\)）。</em></li>
+  </ul>
+  <p>桁落ちしない側で1つ解を出し、もう1つは <span style="font-family:monospace;">x₁ x₂ = c/a</span> で割って求める、が定石。</p>
+
+  <h3>典型問題と解法パターン</h3>
+  <ul>
+    <li><strong>用語問題:</strong>「絶対値がごく近い2数を引き算して有効桁数が減る現象は？」→ 桁落ち。</li>
+    <li><strong>計算問題:</strong> 数値付き2次方程式を、桁落ちの起きない側で1解を出し、根と係数の関係でもう1解を出す。<em>資料そのままの出題可能性が高い。</em></li>
+    <li><strong>論述:</strong>「桁落ちの回避法を1つ挙げよ」→ 根と係数の関係、あるいは分子有理化（\(\sqrt{a}-\sqrt{b}=\frac{a-b}{\sqrt{a}+\sqrt{b}}\)）など。</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>桁落ちは<strong>減算そのもの</strong>で起きるのではなく、「近い2数を引いて結果が小さくなる」ときに起きる。同符号の和では起きない。</li>
+      <li>丸め誤差と混同しない。丸め誤差は「1つの数を有限桁にする」誤差、桁落ちは「複数の数を演算した結果、有効桁が失われる」現象。桁落ちの原因は既に入り込んでいた丸め誤差だが、両者は別レイヤ。</li>
+      <li>「有効桁が減る」のであって、絶対誤差そのものはあまり変わらない場合が多い。<strong>相対誤差</strong>が急激に増える。</li>
+    </ul>
+  </div>
+
+  <div class="blank-note">
+    <strong>資料の課題（提出物ではなく検討課題）:</strong>「本例題以外に桁落ちが生じる事例を、その回避方法とあわせて各自考えてみよう」。試験で「桁落ち事例と回避法を1組挙げよ」と論述で出る可能性がある。準備しておくべき典型例:
+    <ul>
+      <li>\(\sqrt{x+\delta} - \sqrt{x}\)（分子有理化で回避）</li>
+      <li>\(1 - \cos\theta\) （\(2\sin^{2}(\theta/2)\) に変形して回避）</li>
+      <li>テイラー展開 \(e^{x}-1\) を素直に計算すると桁落ち（\(x\) が小さいとき、<code>expm1</code> 相当の直接計算に置き換える）</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 桁落ちが「近すぎる2数」の問題なら、次は逆に「離れすぎた2数」の問題である<strong>情報埋没</strong>。</p>
+</section>
+
+<!-- ============ 深掘り 5: 情報埋没 ============ -->
+<section>
+  <h2>5. 情報埋没</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> 絶対値が<strong>著しく異なる</strong>2数を加減算したときに生じる誤差。小さい方の数の情報が、大きい方の下位桁に埋もれて消える。
+  </div>
+
+  <div class="blank-note">
+    <strong>この講義資料の空欄箇所:</strong> 「絶対値が〔著しく異なる〕2数を加減算したときに生じる → 〔情報埋没〕」。桁落ちと対で用語穴埋め出題の可能性が高い。
+  </div>
+
+  <h3>資料の例（桁合わせの実演）</h3>
+  <div class="example">
+    有効数字7桁で
+    \[
+    0.2465387 \times 10^{5} \;+\; 0.3825891 \times 10^{-3}
+    \]
+    を計算する。加算のためには指数部を大きい方に揃える必要がある（浮動小数点数の加減算は指数を合わせてから仮数部を足す）。
+    <br><br>
+    小さい方の指数を \(10^{5}\) に揃えると、仮数部は \(10^{-8}\) 倍される:
+    \[
+    0.3825891 \times 10^{-3} = 0.0000000003825891 \times 10^{5}
+    \]
+    ところが有効数字は7桁までしか保持できないので、揃えた時点で
+    \[
+    0.0000000 \times 10^{5} = 0
+    \]
+    となる。したがって
+    \[
+    0.2465387 \times 10^{5} + 0.3825891 \times 10^{-3} \;\approx\; 0.2465387 \times 10^{5}.
+    \]
+    <strong>足したはずの小さい数が、桁揃えの時点で全部消えた。</strong>これが情報埋没。
+  </div>
+
+  <h3>桁合わせのイメージ（資料）</h3>
+  <figure class="slide-cut"><img src="slides/p07.png" alt="情報埋没の桁合わせ例。0.2465387×10^5 に 0.3825891×10^-3 を足すと、指数を 10^5 に揃えた時点で小さい方が7桁の外に落ちる"><figcaption>講義スライド p.7（第11回）</figcaption></figure>
+  <p style="font-size:0.9em; color:#666; text-align:center;">右側の空欄が「桁揃えの結果」。7桁の外は保持されず、小さい方は0に潰れる。</p>
+
+  <h3>アナロジー（電気・情報系）</h3>
+  <div class="example">
+    ADCの量子化ノイズと同じ発想。フルスケール5Vの12bit ADCでは1LSB = 1.22 mV。ここに1μVの微弱信号を足しても、量子化の粒度より下なので0として記録される。「大きい信号のスケールで見ると小さい信号が0に丸まる」構造は情報埋没と一致。
+  </div>
+
+  <h3>数値積分との接続（資料の課題）</h3>
+  <div class="example">
+    第3回で扱った数値積分 \(\sum_{k} f(x_{k}) \Delta x\) では、分割数 \(n\) を大きくして精度を上げようとする。ところが総和が積み上がって大きくなった段階で、各項 \(f(x_{k})\Delta x\) は<strong>相対的に小さい</strong>ため、後半の項が総和に埋没していく。これも情報埋没。
+    <br><br>
+    <strong>回避の考え方（資料の課題）:</strong>
+    <ul>
+      <li>小さい順に足す（積み上がった総和に対して次の項が最悪でも大きめの相対サイズを保つ）</li>
+      <li>区間ごとに部分和を作って最後に合算する（分割統治）</li>
+      <li>Kahanの補正和のように「切り捨てられた分」を別変数に貯めておく（一般知識。資料には明示無し）</li>
+    </ul>
+  </div>
+
+  <div class="blank-note">
+    <strong>資料の課題:</strong>「数値積分で情報埋没を回避するために、どのような工夫が考えられるか、各自考えてみよう」。試験で「数値積分における情報埋没の回避策を述べよ」の形で出る可能性がある。上の3つが答えとして安全。
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <ul>
+    <li><strong>用語問題:</strong>「絶対値の大きく異なる2数を足した結果、小さい方が消える現象は？」→ 情報埋没。</li>
+    <li><strong>計算問題:</strong> 資料そのままの \(0.2465387 \times 10^{5} + 0.3825891 \times 10^{-3}\) を有効数字7桁で計算せよ → 桁合わせを実演し、小さい方が0に潰れることを示す。</li>
+    <li><strong>論述:</strong>「情報埋没が起きる状況と回避法を述べよ」→ 数値積分での小→大順の足し算、部分和法など。</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「情報埋没 = アンダーフロー」ではない。アンダーフローは1つの数の絶対値が表現最小を下回ること。情報埋没は<strong>相手の指数に揃えた結果</strong>0になること。</li>
+      <li>桁落ちとの対比を必ず整理する:
+        <ul>
+          <li>桁落ち = 近い2数の<strong>引き算</strong>で有効桁が減る</li>
+          <li>情報埋没 = 遠い2数の<strong>加減算</strong>で小さい方が消える</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 最後に、これまで学んだ各回で登場した「打切り誤差」なども含めて誤差の全体像を整理する。</p>
+</section>
+
+<!-- ============ 深掘り 6: 誤差の全体像 ============ -->
+<section>
+  <h2>6. これまでの単元との接続</h2>
+
+  <div class="key-point">
+    <strong>要点:</strong> 数値解析で扱う誤差は大別して「入力誤差 / 丸め誤差 / 打切り誤差」の3種類。第11回資料は<strong>丸め誤差系</strong>に集中している。打切り誤差はこれまでの各回で既出。試験で「誤差の種類を分類せよ」と出た場合はこの3分類で答える。
+  </div>
+
+  <p style="font-size:0.9em; color:#666;">※この節の内容は資料に明示されていないが、既習単元との対応付けとして重要。試験で誤差論全体の論述が出た場合の準備として。</p>
+
+  <h3>誤差の分類（大枠）</h3>
+  <table>
+    <tr><th>種類</th><th>原因</th><th>資料での該当</th><th>これまでの単元</th></tr>
+    <tr>
+      <td>入力誤差 / 観測誤差</td>
+      <td>入力データ自体が近似（測定精度）</td>
+      <td>資料には明示無し</td>
+      <td>実験計測全般</td>
+    </tr>
+    <tr>
+      <td>丸め誤差</td>
+      <td>有限桁の浮動小数点表現</td>
+      <td><strong>第11回のメイン</strong></td>
+      <td>すべての数値計算</td>
+    </tr>
+    <tr>
+      <td>桁落ち / 情報埋没</td>
+      <td>丸め誤差入りの数どうしの特定の演算パターン</td>
+      <td><strong>第11回のメイン</strong></td>
+      <td>非線形方程式・数値積分</td>
+    </tr>
+    <tr>
+      <td>打切り誤差 (truncation error)</td>
+      <td>無限級数・極限を有限で打ち切る</td>
+      <td>資料には明示無し（第1回で「誤差論は第13回」と言及）</td>
+      <td>第2回 補間 / 第3回 数値積分 / 第5回 差分 / 第6回 反復法 / 第8回 NR法</td>
+    </tr>
+    <tr>
+      <td>離散化誤差</td>
+      <td>連続を離散化して近似</td>
+      <td>資料には明示無し</td>
+      <td>数値積分の刻み幅 h / 差分近似の h</td>
+    </tr>
+  </table>
+
+  <h3>絶対誤差と相対誤差（試験で問われうる用語）</h3>
+  <div class="example">
+    真値を \(x\)、近似値を \(x^{*}\) とする。
+    \[
+    \text{絶対誤差} = |x - x^{*}|, \qquad
+    \text{相対誤差} = \frac{|x - x^{*}|}{|x|}.
+    \]
+    桁落ちは「絶対誤差はほぼ変わらないのに相対誤差が急増する」現象。この用語で説明できるとよい。
+  </div>
+
+  <h3>既習テーマとの接続</h3>
+  <ul>
+    <li><strong>第2回 補間:</strong> ラグランジュ補間の誤差項は打切り誤差。多項式次数を上げると打切り誤差は減るが丸め誤差は増える → トレードオフ。</li>
+    <li><strong>第3回 数値積分:</strong> シンプソン則の誤差は \(\mathcal{O}(h^{4})\) の打切り誤差。ただし \(h\) を細かくしすぎると総和で情報埋没が起きうる。</li>
+    <li><strong>第5回 差分近似:</strong> 中心差分 \(\frac{f(x+h)-f(x-h)}{2h}\) は打切り誤差 \(\mathcal{O}(h^{2})\)。しかし \(h\) を小さくしすぎると分子で桁落ちが起きる。<strong>最適 \(h\) は打切り誤差と丸め誤差の交点で決まる。</strong></li>
+    <li><strong>第6回 反復法 / 第8回 NR法:</strong> 収束判定 \(|x_{n+1}-x_{n}| < \varepsilon\) を厳しくしすぎると桁落ちで無限ループになる。反復回数上限も併用する理由。</li>
+  </ul>
+
+  <div class="caution">
+    <strong>試験で誤解しやすい点:</strong>
+    <ul>
+      <li>「刻み幅を小さくすればいくらでも精度が上がる」わけではない。差分・数値積分では最適 \(h\) がある。</li>
+      <li>「丸め誤差」と「打切り誤差」は原因が違う（有限桁 vs 有限項）。分けて答える。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ ここまでで第11回の内容は総ざらい。次は出題予測をまとめる。</p>
+</section>
+
+<!-- ============ 出題予測 ============ -->
+<section>
+  <h2>出題予測</h2>
+
+  <p>資料の穴埋め箇所（青枠で示した部分）と赤字強調、および例題の構造から推定。</p>
+
+  <table class="exam-table">
+    <tr><th>問題タイプ</th><th>該当要点</th><th>具体的な予想問題</th></tr>
+    <tr>
+      <td>定義・用語穴埋め</td>
+      <td>要点1〜5</td>
+      <td>
+        <ul>
+          <li>浮動小数点数の3要素（仮数部・指数部・基数）を答えよ</li>
+          <li>「\(t\)桁より長い結果を\(t\)桁にする操作」を何というか → <strong>丸め</strong></li>
+          <li>絶対値最大数を超えたとき / 絶対値最小数を下回ったときの挙動 → <strong>オーバーフロー・強制終了 / アンダーフロー・0置換</strong></li>
+          <li>「絶対値がごく近い2数の減算で有効桁数が減少」→ <strong>桁落ち</strong></li>
+          <li>「絶対値が著しく異なる2数の加減算で小さい方が消える」→ <strong>情報埋没</strong></li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>計算問題(A)</td>
+      <td>要点4</td>
+      <td>資料の2次方程式 \(2.718282 x^{2} - 684.4566 x + 0.3161592 = 0\) を有効数字7桁で解け。桁落ちを回避すること。<br>→ \(x_{1}\) を非減算側で計算 → \(x_{2}=c/(a x_{1})\)。<br>資料に空欄が残っている「\(x_{2}\)」の答えを埋めさせる形で出やすい。</td>
+    </tr>
+    <tr>
+      <td>計算問題(B)</td>
+      <td>要点5</td>
+      <td>\(0.2465387 \times 10^{5} + 0.3825891 \times 10^{-3}\) を有効数字7桁で計算せよ。<br>→ 桁合わせで小さい方が0に潰れ、答えは \(0.2465387 \times 10^{5}\)。過程（桁合わせ）を書かせる。</td>
+    </tr>
+    <tr>
+      <td>論述</td>
+      <td>要点4, 5</td>
+      <td>
+        <ul>
+          <li>桁落ちが生じる事例を1つ挙げ、回避法を説明せよ。（資料の課題そのまま）</li>
+          <li>数値積分で情報埋没を回避するための工夫を1つ述べよ。（資料の課題そのまま）</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>用語の名前</td>
+      <td>要点4</td>
+      <td>資料の空欄になっている「〔　　　　〕を用いて計算」→ <strong>根と係数の関係</strong>。桁落ち回避の名称。</td>
+    </tr>
+    <tr>
+      <td>分類・比較</td>
+      <td>要点6</td>
+      <td>
+        <ul>
+          <li>丸め誤差と打切り誤差の違いを述べよ</li>
+          <li>桁落ちと情報埋没の違いを述べよ</li>
+          <li>絶対誤差と相対誤差の定義を式で示せ</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <h3>優先度の高い覚え物リスト（試験前の想起用）</h3>
+  <ol>
+    <li>浮動小数点の3要素と、それぞれの有限性が生む誤差の対応</li>
+    <li>丸め・オーバーフロー・アンダーフロー・桁落ち・情報埋没 の5用語の定義</li>
+    <li>桁落ちの標準的な回避 = <strong>根と係数の関係</strong>／分子有理化</li>
+    <li>情報埋没の回避 = <strong>小→大の順で足す</strong>／部分和</li>
+    <li>絶対誤差・相対誤差の式</li>
+    <li>差分近似・数値積分での「最適 \(h\)」の理屈（打切り vs 丸めのトレードオフ）</li>
+  </ol>
+</section>
+
+</body>
+</html>

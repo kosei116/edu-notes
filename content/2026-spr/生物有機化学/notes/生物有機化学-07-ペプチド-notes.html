@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物有機化学 第7回: ペプチド・タンパク質</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 880px;
+  margin: 2em auto;
+  padding: 0 1.2em 4em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 0.3em;
+}
+h1 .sub { display:block; font-size:0.6em; color:#666; font-weight:normal; margin-top:0.4em; }
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #0d47a1;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.08em; margin-top: 1.6em; color:#333; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point { background:#fff8e1; border-left:4px solid #f9a825; padding:0.8em 1em; margin:1.1em 0; }
+.example   { background:#e8f5e9; border-left:4px solid #43a047; padding:0.8em 1em; margin:1.1em 0; }
+.caution   { background:#ffebee; border-left:4px solid #e53935; padding:0.8em 1em; margin:1.1em 0; }
+.roadmap-section { background:#f5f7fa; border:1px solid #d5dde5; padding:1em 1.5em; margin:1.4em 0 2.4em; border-radius:6px; }
+.roadmap { padding-left:1.2em; }
+.roadmap li { margin:0.7em 0; }
+.roadmap .why { font-size:0.88em; color:#667; display:inline-block; margin-top:0.15em; }
+.badge { font-size:0.78em; font-weight:bold; color:#fff; background:#1565c0; border-radius:4px; padding:0.05em 0.45em; margin-left:0.3em; }
+.badge.b3 { background:#c62828; }
+.badge.b2 { background:#ef6c00; }
+.bridge { font-size:0.95em; color:#555; margin-top:1.4em; padding-top:0.5em; border-top:1px dashed #ccc; }
+figure { margin:1.3em 0; text-align:center; }
+figure img { max-width:100%; border:1px solid #cfd8dc; border-radius:6px; box-shadow:0 1px 8px rgba(0,0,0,0.13); }
+figcaption { font-size:0.82em; color:#789; margin-top:0.45em; }
+table { border-collapse:collapse; margin:1.2em 0; width:100%; }
+th, td { border:1px solid #b0bec5; padding:0.5em 0.8em; text-align:left; vertical-align:top; }
+th { background:#eceff1; }
+.tag { color:#c2185b; font-weight:bold; }
+.rs { font-style:italic; }
+</style>
+</head>
+<body>
+
+<h1>生物有機化学 第7回: ペプチド・タンパク質
+<span class="sub">教科書 第7章〜第8章 / スライド画像は講義資料から抜粋(下部に元スライド番号を記載)</span></h1>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;color:#0d47a1;">学習ロードマップ</h2>
+  <p>アミノ酸を「つなぐ結合 → 並べる表記 → 折り畳む階層 → 逆向きに配列を読む分析」という川下方向で理解する。書き手(生体)と読み手(解析装置)を往復するイメージ。</p>
+  <ol class="roadmap">
+    <li><strong>ペプチド結合の性質</strong><span class="badge b3">★★★</span> — アミド結合、平面性、trans優位。<br>
+      <span class="why">なぜ最初: 以降のすべて(二次構造の水素結合・分析での切断)がここに乗る</span></li>
+    <li><strong>ペプチドの表記法(3文字/1文字, N末→C末)</strong><span class="badge b3">★★★</span> — 練習問題①②の直接ターゲット。<br>
+      <span class="why">なぜここ: 練習問題2問がここに集中しており出題確率が最も高い</span></li>
+    <li><strong>環状ペプチドと特殊C末端</strong><span class="badge b2">★★</span> — オキシトシンのS-S架橋、C末端アミド。<br>
+      <span class="why">なぜここ: 表記の応用。読める幅を広げる</span></li>
+    <li><strong>タンパク質の階層構造(一次〜四次)</strong><span class="badge b3">★★★</span> — 4段階の定義。<br>
+      <span class="why">なぜここ: 定義問題として最頻出パターン</span></li>
+    <li><strong>二次構造: αヘリックスとβシート</strong><span class="badge b3">★★★</span> — 主鎖の水素結合による周期構造。<br>
+      <span class="why">なぜここ: 二次構造の実体。水素結合が主役</span></li>
+    <li><strong>三次構造を支える側鎖間相互作用</strong><span class="badge b3">★★★</span> — 水素結合・イオン結合・疎水・S-S。<br>
+      <span class="why">なぜここ: 「なぜ折り畳めるか」の答え。論述で狙われる</span></li>
+    <li><strong>Edman分解</strong><span class="badge b3">★★★</span> — N末端から1残基ずつPTHとして切り出す。<br>
+      <span class="why">なぜここ: 配列決定の古典。ペプチド結合の性質(要点1)を反応で使う</span></li>
+    <li><strong>質量分析: 前処理〜MALDI/ESI</strong><span class="badge b3">★★★</span> — キャッピング → 酵素消化 → ソフトイオン化。<br>
+      <span class="why">なぜここ: 現代の主流。MALDIとESIの違いは頻出</span></li>
+    <li><strong>MS/MS解析による配列決定</strong><span class="badge b2">★★</span> — 分子量の差からアミノ酸を読む。<br>
+      <span class="why">なぜ最後: 質量分析の応用。要点8の続き</span></li>
+  </ol>
+  <h3>この回の出題予測</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当トピック</th></tr>
+    <tr><td>構造式からペプチドを3文字/1文字表記せよ</td><td>要点2(練習問題①②型・最頻出)</td></tr>
+    <tr><td>ペプチド結合がなぜ平面か / trans優位の理由</td><td>要点1</td></tr>
+    <tr><td>一次〜四次構造の定義を答えよ</td><td>要点4</td></tr>
+    <tr><td>αヘリックス・βシートの水素結合パターン</td><td>要点5</td></tr>
+    <tr><td>三次構造を安定化する相互作用を4つ挙げよ</td><td>要点6</td></tr>
+    <tr><td>Edman分解の各段階を図示せよ / 切り出される残基は?</td><td>要点7</td></tr>
+    <tr><td>MALDIとESIの違いを説明せよ</td><td>要点8</td></tr>
+    <tr><td>MSスペクトルの分子量差から配列を推定せよ</td><td>要点9</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+<h2>1. ペプチド結合(アミド結合)の性質</h2>
+
+<div class="key-point">
+<strong>核心:</strong> アミノ酸のカルボキシ基(-COOH)と別のアミノ酸のアミノ基(-NH₂)から H₂O が抜けて出来る C-N 結合を<span class="tag">ペプチド結合</span>(=アミド結合)と呼ぶ。特徴は<strong>①平面性 ②単結合と二重結合の中間的性質 ③trans優位</strong>の3つ。この3つが後のすべての現象に効いてくる。
+</div>
+
+<figure>
+  <img src="slides/lec07/p-02.png" alt="ペプチド結合の形成と特徴">
+  <figcaption>▶ 第7回スライド p02:アミノ酸同士の脱水縮合でペプチド結合が生じる。共鳴・平面性・trans優位</figcaption>
+</figure>
+
+<h3>なぜ平面になるのか(共鳴)</h3>
+<p>C=O のOに電子が寄った極限構造と、その電子がN側に流れて C=N⁺ になった極限構造の重ね合わせで安定化する。この共鳴により<strong>C-N結合に部分的な二重結合性</strong>が生まれ、回り自由な単結合ではなくなる。結果、<code>C(=O)-N-H</code> の6原子(C, O, N, H と両側の Cα)がほぼ<strong>同一平面</strong>に固定される。</p>
+
+<div class="example">
+<strong>電気系アナロジー:</strong> 二本の伝送線に電荷が振動的に往復すると、その区間の実効インダクタンスが変わって信号の伝播特性が変わる — これに似て、電子が2つの極限構造を往復することで結合の「見かけの次数」が単結合と二重結合の中間になる。回転しにくくなるのが「動きにくい実効慣性」に相当。
+</div>
+
+<h3>trans が cis より圧倒的に多い理由</h3>
+<p>C-N軸まわりの回転が固定される結果、両側のα炭素(=Rが付いた炭素)が<strong>同じ側にある(cis)</strong>か<strong>反対側にある(trans)</strong>かの2択になる。cis だと両側のα炭素(および側鎖)が同じ側に来てぶつかり合い<span class="tag">立体障害</span>が大きい。よって天然のペプチドは<strong>ほぼ100% trans</strong>。</p>
+
+<div class="caution">
+<strong>例外はプロリン:</strong> プロリンは側鎖がα-Nまで戻って環をなす特殊なアミノ酸。前のアミノ酸-Proのペプチド結合では<strong>trans も cis も立体障害が生じ</strong>、cis の存在比が上がる(それでも trans が多いが数%〜十数%が cis)。タンパク質の折り畳みでプロリンが「くの字」のキンクを作る根拠。
+</div>
+
+<figure>
+  <img src="slides/lec07/p-03.png" alt="プロリンの例外">
+  <figcaption>▶ 第7回スライド p03:プロリンではtransでもcisでも立体障害があるため、cisの比率が他のアミノ酸より高くなる</figcaption>
+</figure>
+
+<p class="bridge">→ この平面性が二次構造の水素結合幾何を決め、trans優位が主鎖のジグザグ骨格を作る。次はまず「並べたペプチドをどう書くか」という表記の話。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+<h2>2. ペプチドの表記法(3文字/1文字、N末→C末)</h2>
+
+<figure>
+  <img src="slides/lec07/p-04.png" alt="ペプチドの表記法">
+  <figcaption>▶ 第7回スライド p04:6残基ペプチドの3文字/1文字表記。左端がN末端、右端がC末端</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>ルール:</strong>
+<ul>
+<li><strong>N末端(遊離のNH₂側)を左、C末端(遊離のCOOH側)を右</strong>に書く。この向きは絶対。</li>
+<li>3文字表記: <code>Ser-Tyr-Gln-His-Val-Cys</code>(<code>H-...-OH</code> と両端を書くこともある)</li>
+<li>1文字表記: <code>SYQHVC</code>(残基を1文字ずつ連結)</li>
+<li><strong>アミノ酸残基</strong>: ペプチド中の1つのアミノ酸に相当する部分。両端を除けば水1分子分軽くなっている。</li>
+</ul>
+</div>
+
+<h3>典型問題(練習問題①型): 構造式→3文字表記</h3>
+<p>手順は毎回同じ:</p>
+<ol>
+<li><strong>N末端(遊離H₂N-)を探す</strong>。ここが左端。</li>
+<li>そこから右へペプチド結合を辿り、<strong>各α炭素についている側鎖R</strong>を1つずつ同定する。</li>
+<li>側鎖ごとにアミノ酸を3文字コードに変換して、間を <code>-</code> で繋ぐ。</li>
+</ol>
+
+<figure>
+  <img src="slides/lec07/p-06.png" alt="練習問題1">
+  <figcaption>▶ p06【練習問題①】4残基ペプチドの構造から <code>A-B-Gly-C</code> の空欄を埋める</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec07/p-07.png" alt="練習問題1解答">
+  <figcaption>▶ p07【練習問題①解答】A = Tyr(側鎖 = ベンゼン環+OH)、B = Gln(側鎖 = -CH₂CH₂-CONH₂)、C = Trp(側鎖 = インドール環)。答え: <code>Tyr-Gln-Gly-Trp</code></figcaption>
+</figure>
+
+<div class="example">
+<strong>側鎖の見分け方(頻出だけ):</strong>
+<ul>
+<li>ベンゼン環+パラOH → <span class="tag">Tyr (Y)</span></li>
+<li>ベンゼン環のみ → <span class="tag">Phe (F)</span></li>
+<li>インドール環 → <span class="tag">Trp (W)</span></li>
+<li>イミダゾール環 → <span class="tag">His (H)</span></li>
+<li>-CH₂-CH₂-CONH₂(側鎖アミド) → <span class="tag">Gln (Q)</span>、1つ短ければ <span class="tag">Asn (N)</span></li>
+<li>-CH₂-CH₂-COOH → <span class="tag">Glu (E)</span>、1つ短ければ <span class="tag">Asp (D)</span></li>
+<li>-CH₂-SH → <span class="tag">Cys (C)</span>、-CH₂-OH → <span class="tag">Ser (S)</span></li>
+<li>側鎖に何もない(-H) → <span class="tag">Gly (G)</span>、-CH₃ → <span class="tag">Ala (A)</span></li>
+<li>分岐アルキル -CH(CH₃)₂ → <span class="tag">Val (V)</span></li>
+</ul>
+</div>
+
+<h3>典型問題(練習問題②型): C末端がメチルエステルの場合</h3>
+
+<figure>
+  <img src="slides/lec07/p-08.png" alt="練習問題2">
+  <figcaption>▶ p08【練習問題②】<code>H₂N-CH(CH₂COOH)-CO-NH-CH(CH₂-C₆H₅)-CO-OCH₃</code> の3文字表記</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec07/p-09.png" alt="練習問題2解答 アスパルテーム">
+  <figcaption>▶ p09【練習問題②解答】Asp(側鎖 = -CH₂-COOH)- Phe(側鎖 = -CH₂-フェニル)- OCH₃。これはアスパルテーム(人工甘味料)</figcaption>
+</figure>
+
+<div class="caution">
+<strong>要注意:</strong> C末端が <code>-COOH</code> ではなく <code>-CO-OCH₃</code>(メチルエステル)や <code>-CO-NH₂</code>(アミド)になっていることがある。表記末尾に <code>-OCH₃</code> や <code>-NH₂</code> と明記する。この修飾は「C末端を化学的に保護している」印。
+</div>
+
+<p class="bridge">→ 次は直鎖の変形版、環状ペプチドとC末端アミド。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+<h2>3. 環状ペプチドと特殊C末端(オキシトシン)</h2>
+
+<figure>
+  <img src="slides/lec07/p-05.png" alt="環状ペプチドの表記">
+  <figcaption>▶ 第7回スライド p05:環状ペプチドの2種類 — N末とC末をペプチド結合で閉じたもの(Trp-Leu)と、システイン同士がジスルフィド架橋したもの(オキシトシン)</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>環状にする方法は2通り:</strong>
+<ol>
+<li><strong>頭尾ペプチド結合</strong> — N末端と C末端の間で新たにペプチド結合を作る。表記では上に横棒を引いて閉じる。</li>
+<li><strong>ジスルフィド結合(S-S)</strong> — 別々の位置にある2つのCysの-SH同士が酸化されて -S-S- 架橋になる。オキシトシンでは1番目と6番目のCysが結ばれている。</li>
+</ol>
+</div>
+
+<div class="example">
+<strong>オキシトシン</strong>(視床下部で作られる9残基ペプチドホルモン、子宮収縮・愛着形成)の表記:<br>
+<code>Cys-Tyr-Ile-Gln-Asn-Cys-Pro-Leu-Gly-NH₂</code><br>
+1番目のCysと6番目のCysの間に S-S 架橋(表記上部の横棒)。末尾の <code>NH₂</code> は<strong>C末端がカルボキシ基ではなくアミドに変わっている</strong>ことを示す(<code>-COOH</code> → <code>-CONH₂</code>)。C末端アミド化はホルモンペプチドで頻出の修飾。
+</div>
+
+<div class="caution">
+<strong>試験の狙われ方:</strong> 「オキシトシンの表記で<code>-NH₂</code> は何を意味するか」という定義確認と、「-S-S-結合はどのアミノ酸同士か」の2点セット。答え: 前者は<strong>C末端アミド化</strong>、後者は<strong>Cys同士</strong>。
+</div>
+
+<p class="bridge">→ ここまでで1本のペプチド鎖を「書く」ことができるようになった。次はこれを折り畳んだ立体構造の話。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+<h2>4. タンパク質の階層構造(一次〜四次)</h2>
+
+<figure>
+  <img src="slides/lec07/p-11.png" alt="タンパク質の階層構造">
+  <figcaption>▶ 第7回スライド p11:一次 → 二次 → 三次 → 四次 の4段階</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>4段階の定義</strong>(暗記必須。定義問題頻出):
+<table>
+<tr><th>階層</th><th>定義</th><th>主に何で決まるか</th></tr>
+<tr><td>一次構造</td><td>アミノ酸の<strong>配列</strong>そのもの(N→C順)</td><td>共有結合(ペプチド結合)</td></tr>
+<tr><td>二次構造</td><td><strong>主鎖</strong>により形づくられる<strong>部分</strong>構造(αヘリックス、βシートなど)</td><td>主鎖の C=O …H-N 水素結合</td></tr>
+<tr><td>三次構造</td><td>1本のタンパク質全体で形づくられる<strong>立体</strong>構造</td><td>側鎖間の相互作用(4種類)</td></tr>
+<tr><td>四次構造</td><td><strong>複数</strong>のタンパク質サブユニットが集まった<strong>複合体</strong>構造</td><td>サブユニット同士の相互作用</td></tr>
+</table>
+</div>
+
+<div class="example">
+<strong>情報系アナロジー:</strong> 一次=ソースコードの文字列、二次=関数内の局所ブロック構造、三次=1つのプログラムの全体構造、四次=複数プロセスが連携するシステム。粒度が上がるほど扱う単位が大きくなる。
+</div>
+
+<div class="caution">
+<strong>混同ポイント:</strong> 「二次構造は主鎖、三次構造は側鎖」と覚える。二次構造の水素結合は主鎖のC=OとN-Hだけを使う(側鎖の種類に依存しない)、一方三次構造は側鎖の個性(疎水性・電荷・S含有など)で決まる。
+</div>
+
+<p class="bridge">→ 二次構造の代表2つ、αヘリックスとβシートを主鎖水素結合という共通言語で見る。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+<h2>5. 二次構造: αヘリックスとβシート</h2>
+
+<h3>αヘリックス — 螺旋型</h3>
+
+<figure>
+  <img src="slides/lec07/p-13.png" alt="αヘリックスの構造">
+  <figcaption>▶ 第7回スライド p13:αヘリックスは主鎖が螺旋を描き、4残基ごとに主鎖の C=O …H-N 水素結合が入る。1周3.6残基、ピッチ5.4 Å、直径5 Å</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>αヘリックスの数字と結合パターン:</strong>
+<ul>
+<li>主鎖が右巻きの螺旋を描く</li>
+<li><strong>1周 = 3.6残基</strong>、<strong>ピッチ = 5.4 Å</strong>、直径 = 5 Å</li>
+<li><strong>i番目の残基のC=O</strong> と <strong>i+4番目の残基のN-H</strong> が水素結合(<span class="tag">4残基ごと</span>)</li>
+<li>側鎖(R)は螺旋の外側に向く</li>
+</ul>
+</div>
+
+<h3>水素結合とは何だったか(復習)</h3>
+<p>電気陰性度の差から、O や N に結合したHはわずかにδ⁺になる。この H が、別の O や N の孤立電子対(δ⁻)と弱く引き合う相互作用が<span class="tag">水素結合</span>。共有結合よりずっと弱いが、たくさん束ねるとタンパク質の骨組みを支えられる。二次構造では<strong>主鎖の C=O(受容体)と N-H(供与体)</strong>が使われる。</p>
+
+<div class="example">
+<strong>電気アナロジー:</strong> 双極子どうしの静電相互作用(δ⁺-δ⁻)。個々は弱いが、螺旋1周ごとに規則正しく並列に何本も入るので、直列合成された弾性のように全体としてしっかりした構造になる。
+</div>
+
+<h3>βシート — 平面型</h3>
+
+<figure>
+  <img src="slides/lec07/p-14.png" alt="βシートの構造">
+  <figcaption>▶ 第7回スライド p14:βシートは伸びた主鎖(ストランド)が横に並び、隣どうしで主鎖水素結合が入る。平行(向きが同じ)と逆平行(向きが逆)の2種</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>βシート:</strong>
+<ul>
+<li>主鎖が伸びきった(β)構造で、隣り合うストランド同士の C=O …H-N が水素結合</li>
+<li>ストランドの向きが揃っているのが<span class="tag">平行βシート</span>、逆向きが<span class="tag">逆平行βシート</span></li>
+<li>(発展)逆平行βシートは N–H···O 水素結合がより直線的(≈180°に近くひずみが小さい)ため、平行βシートより安定になりやすい</li>
+</ul>
+</div>
+
+<h3>三次構造の骨組み</h3>
+
+<figure>
+  <img src="slides/lec07/p-15.png" alt="三次構造 αヘリックス束とβシート+αヘリックス">
+  <figcaption>▶ p15:実際のタンパク質はαヘリックス束(左:膜貫通型など)、あるいはβシートとαヘリックスの混合(右:酵素の触媒ドメインなど)の三次構造をとる</figcaption>
+</figure>
+
+<div class="caution">
+<strong>覚え方:</strong> 「αヘリックスは<strong>螺旋、i と i+4 の主鎖水素結合</strong>」「βシートは<strong>平面、隣り合うストランド間の主鎖水素結合、平行/逆平行の2種</strong>」。どちらも主鎖の話であって側鎖ではないのが二次構造の定義に一致する。
+</div>
+
+<p class="bridge">→ 二次構造で「主鎖」を使い切ったので、次は「側鎖」で三次構造を作る話。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+<h2>6. 三次構造を支える側鎖間相互作用</h2>
+
+<figure>
+  <img src="slides/lec07/p-17.png" alt="三次構造における相互作用">
+  <figcaption>▶ 第7回スライド p17:三次構造を安定化する4種の側鎖間相互作用 — 水素結合・イオン結合・疎水性相互作用・ジスルフィド結合</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>4種の相互作用(全部覚える):</strong>
+<table>
+<tr><th>種類</th><th>関与する側鎖</th><th>強さ / 結合種</th></tr>
+<tr><td><strong>水素結合</strong></td><td>-OH をもつ S, T, Y / カルボン酸 D, E など</td><td>弱い(非共有)</td></tr>
+<tr><td><strong>イオン結合</strong></td><td>酸性 D, E(-COO⁻)と塩基性 R, K, H(-NH₃⁺)</td><td>中程度(非共有・静電)</td></tr>
+<tr><td><strong>疎水性相互作用</strong></td><td>アルキル鎖 V, L, I / 芳香環 F, W</td><td>非常に重要(水を避ける効果)</td></tr>
+<tr><td><strong>ジスルフィド結合</strong></td><td>Cys同士(-SH の酸化で -S-S-)</td><td>強い<strong>共有結合</strong>(唯一の共有結合)</td></tr>
+</table>
+</div>
+
+<h3>疎水性相互作用が実は主役</h3>
+<p>細胞内は水だらけ。アルキル鎖や芳香環のような疎水性側鎖は水に囲まれると水分子側が不利な配向を強いられる。そこで疎水性側鎖同士が寄り集まって「水に接する面積を最小化」しに行く — これが<span class="tag">疎水性相互作用</span>。個別の側鎖どうしに「引力」があるというより、<strong>水が排除される方向にエントロピー的に駆動される</strong>のが正体。多くの球状タンパク質はこの効果で内側に疎水コアを作り、外側に親水性側鎖を配置する。</p>
+
+<div class="example">
+<strong>生物系アナロジー:</strong> 油を水に落とすと勝手に集まって玉になる。あれと同じで、疎水性側鎖はタンパク質内部で「玉」を作り、その周囲を親水性側鎖が包む — これがタンパク質の一般的な折り畳みパターン。
+</div>
+
+<div class="caution">
+<strong>ジスルフィド結合だけ性質が違う:</strong> 他の3種は非共有結合(弱く、変性で切れる)。ジスルフィドは<strong>共有結合</strong>なので還元剤(DTT など)を入れないと切れない。<strong>質量分析の前処理でシステインをヨードアセトアミドでキャップする(要点8)</strong>のは、この-SH が解析中に勝手に酸化されて S-S になるのを防ぐため。全部繋がっている話。
+</div>
+
+<h3>四次構造(参考)</h3>
+
+<figure>
+  <img src="slides/lec07/p-18.png" alt="四次構造 ATP合成酵素">
+  <figcaption>▶ p18:四次構造の実例。ミトコンドリアATP合成酵素は複数サブユニットが集まった分子モーター(赤軸を中心に6ユニットが回転)</figcaption>
+</figure>
+
+<p>複数のタンパク質サブユニットが会合して1つの機能ユニットになる階層。ATP合成酵素は<strong>プロトン勾配 → 回転 → ATP合成</strong>という完全に機械的な機能を四次構造で実装している好例(生物系の必修知識)。</p>
+
+<p class="bridge">→ ここまでで「タンパク質が出来上がるまで」の話が終わり。次は逆向き — 出来上がったタンパク質から配列を読み出す分析法。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+<h2>7. Edman分解 — N末端から1残基ずつ切り出す</h2>
+
+<figure>
+  <img src="slides/lec07/p-20.png" alt="アミノ酸配列の同定 Edman法と質量分析">
+  <figcaption>▶ 第7回スライド p20:配列決定の2大手法 — Edman分解と質量分析</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>目的:</strong> ペプチドを構成するアミノ酸の<strong>種類と順番</strong>を決定する(一次構造決定)。
+<strong>Edman分解の核心:</strong> N末端に反応する試薬(<span class="tag">フェニルイソチオシアネート、PhNCS</span>)を使い、N末端の残基だけを環状の誘導体として切り離す。切り離された環状化合物をHPLCで同定 → 1残基分かる → 短くなったペプチドを次のサイクルに回す。<strong>N末端から1つずつ、10数残基まで自動で決められる</strong>。
+</div>
+
+<figure>
+  <img src="slides/lec07/p-21.png" alt="Edman分解のメカニズム">
+  <figcaption>▶ 第7回スライド p21:Edman分解の3段階 — PhNCSと縮合してPTCペプチド → 酸で環化して分離 → PTHアミノ酸としてHPLCで同定</figcaption>
+</figure>
+
+<h3>反応を段階で追う</h3>
+<ol>
+<li><strong>縮合:</strong> ペプチドのN末端 -NH₂ にフェニルイソチオシアネート(<code>Ph-N=C=S</code>)が付加し、<span class="tag">フェニルチオカルバモイル(PTC)ペプチド</span>ができる。N末端がPTC化される。</li>
+<li><strong>環化・切断(酸性条件):</strong> PTC基のS原子がN末端残基のカルボニルC(次のペプチド結合)を攻撃し、5員環中間体を作る。ここでN末端残基が本体から切り離され、切り離された断片は不安定な環状中間体(チアゾリノン)を経て、より安定な<span class="tag">フェニルチオヒダントイン(PTH)アミノ酸</span>に転位する。</li>
+<li><strong>同定:</strong> PTHアミノ酸を<span class="tag">HPLC</span>で分離してどのアミノ酸だったかを判定。残ったペプチド(1残基短くなった)は新たなN末端を持つので、そのまま次のサイクルに回せる。</li>
+</ol>
+
+<div class="example">
+<strong>電気系アナロジー:</strong> シリアル通信の「1ビットずつ読み出してシフトする」動作にそっくり。読んだ後は元のレジスタが1つ縮んで、次のビットが先頭に来る。Edman分解の「読み出しと1残基短縮」は、これのアミノ酸バージョン。
+</div>
+
+<div class="caution">
+<strong>限界:</strong> ①N末端が化学修飾で塞がれていると使えない(たとえばアセチル化されたN末端)。②<strong>10数残基までしか読めない</strong> — サイクルごとに副反応が蓄積し、S/N比が悪化する。長いタンパク質全長を読むには「酵素消化で短い断片にしてから」やる必要があり、それがまさに次の質量分析法での戦略と重なる。
+</div>
+
+<p class="bridge">→ Edmanは古典的な手法。現代の主流は感度と対応可能サイズが桁違いの質量分析。次はその前処理からイオン化まで。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+<h2>8. 質量分析法 — 前処理とソフトイオン化(MALDI/ESI)</h2>
+
+<h3>前処理: キャッピングと酵素消化</h3>
+
+<figure>
+  <img src="slides/lec07/p-22.png" alt="質量分析の前処理">
+  <figcaption>▶ 第7回スライド p22:質量分析の前処理 — システインのヨードアセトアミド化(-SHのキャッピング)と、トリプシン等による酵素消化</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>前処理2段階:</strong>
+<ol>
+<li><strong>システインのキャッピング(ヨードアセトアミド化):</strong> Cysの-SHにヨードアセトアミド(<code>I-CH₂-CONH₂</code>)を反応させ、-S-CH₂-CONH₂ の形に変える。解析中に-SHが酸化されてS-S結合を作り直してしまうのを防ぐ。</li>
+<li><strong>酵素消化:</strong> 質量分析で扱いやすいサイズ(数〜十数残基のペプチド断片)に切り分ける。以下の2種類の酵素が典型:
+<ul>
+<li><strong>トリプシン</strong>: Lys, Arg の<strong>C末端側</strong>で切る(特異性が高い)</li>
+<li><strong>リジルエンドペプチダーゼ</strong>: Lys のC末端側だけを切る(より狭い特異性)</li>
+</ul>
+</li>
+</ol>
+</div>
+
+<div class="example">
+<strong>なぜ Lys, Arg で切るのが便利か:</strong> Lys の側鎖 -NH₃⁺ と Arg の側鎖 -C(NH₂)=NH₂⁺(グアニジウム)は<strong>常に正電荷</strong>を持つ。トリプシンで切った断片は必ず C末端付近に Lys/Arg を含む → その正電荷を種にして<strong>イオン化しやすい</strong>ペプチドになる(→ 次のMALDI/ESIで感度が上がる)。前処理は全てその後の質量分析につながっている。
+</div>
+
+<h3>ソフトイオン化: MALDIとESI</h3>
+
+<figure>
+  <img src="slides/lec07/p-23.png" alt="MALDIとESI">
+  <figcaption>▶ 第7回スライド p23:ソフトイオン化法の2大手法 — MALDI(マトリックス支援レーザー脱離)とESI(エレクトロスプレー)</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>なぜ「ソフト」か:</strong> タンパク質・ペプチドは巨大分子。強くイオン化する(電子衝撃法など)と分子が壊れて質量が読めない。「壊さずにイオン化する」のが<span class="tag">ソフトイオン化</span>。以下2種類が代表(参考: ソフトイオン化法の開発は2002年ノーベル化学賞)。
+<table>
+<tr><th></th><th>MALDI</th><th>ESI</th></tr>
+<tr><td>正式名</td><td>マトリックス支援レーザー脱離イオン化</td><td>エレクトロスプレーイオン化</td></tr>
+<tr><td>試料</td><td>マトリックス(小分子有機化合物)に混ぜて固体化</td><td>溶液のまま毛細管から噴霧</td></tr>
+<tr><td>励起</td><td><strong>レーザー照射</strong> → マトリックスが吸収し試料も気化・イオン化</td><td>強電場で帯電した霧に → 溶媒蒸発で液滴が縮んで分子が飛び出す</td></tr>
+<tr><td>電荷</td><td><strong>1価</strong>のイオンが主</td><td><strong>多価</strong>のイオン([M+nH]ⁿ⁺)</td></tr>
+<tr><td>相性</td><td>小〜中サイズのペプチドの高感度検出、簡便</td><td>LC(液体クロマト)との直接接続、多価化で高分子でも狭いm/z範囲で見える</td></tr>
+</table>
+</div>
+
+<div class="caution">
+<strong>試験で狙われるポイント:</strong>
+<ul>
+<li>「MALDIとESIの違い」は<strong>電荷の価数(1価 vs 多価)</strong>と<strong>気化のさせ方(レーザー vs 電場噴霧)</strong>の2点セットで答える。</li>
+<li>ESIが多価になる理由は「タンパク質の複数の塩基性部位が同時にプロトン化されるから」。前処理で Lys/Arg を含む断片にしておくと多価化しやすい。</li>
+<li>MALDIの「マトリックス」の役割は<strong>①レーザーエネルギーの吸収 ②試料の希釈(分子同士の分解を防ぐ) ③プロトン供与体</strong>の3つ。</li>
+</ul>
+</div>
+
+<p class="bridge">→ イオン化してm/zが取れたら、次は「1個のペプチドの中身」を読む。ここでMS/MSが登場。</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section>
+<h2>9. MS/MS解析 — 分子量の差から配列を読む</h2>
+
+<figure>
+  <img src="slides/lec07/p-24.png" alt="MS/MS解析の原理">
+  <figcaption>▶ 第7回スライド p24:MSでペプチド全体の分子量が分かり、特定のイオンを閉じ込めて不活性ガスで衝突させてペプチド結合を切ると、MS/MSで断片イオンが並ぶ。隣り合うピークの差が1残基分の質量 → 配列が読める</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>2段階の質量分析:</strong>
+<ol>
+<li><strong>MS(1段目):</strong> ペプチド全体をイオン化してm/zを測る。<strong>ペプチドの分子量が分かる</strong>(=どのペプチド断片か特定できる)。</li>
+<li><strong>MS/MS(2段目):</strong> 目当てのイオンだけを衝突セルに閉じ込め、不活性ガス(He など)と衝突させて<span class="tag">ペプチド結合を切断</span>。生じた断片イオンをもう一度質量分析にかける。<strong>隣り合うピークの差 = 1残基分の質量</strong>となり、その質量からアミノ酸を同定できる。</li>
+</ol>
+</div>
+
+<h3>「質量の差」がなぜ配列を教えてくれるか</h3>
+<p>ペプチドをN末端側から順に切っていくと、切断点ごとに<strong>1残基ずつ長くなっていく断片</strong>ができる。それらをm/zの小さい方から並べると、各段階での増分がその位置に居たアミノ酸の質量になる。<strong>アミノ酸ごとに残基質量(=分子量から水18を引いた値)が異なる</strong>ので、増分の値から「この位置は Gly (57) だ」「次は Ala (71) だ」と特定できる。</p>
+
+<div class="example">
+<strong>情報系アナロジー:</strong> ハフマン符号やハミング距離のように、<strong>アミノ酸ごとに固有の質量値が「デジタル値」として割り当てられている</strong>と考えると分かりやすい。ペプチドの配列は、その質量値の列でエンコードされている。MS/MSは1バイトずつデコードする作業。
+</div>
+
+<h3>覚えておくと便利な残基質量(概算値)</h3>
+<table>
+<tr><th>残基</th><th>質量(Da)</th><th>残基</th><th>質量(Da)</th></tr>
+<tr><td>Gly (G)</td><td>57</td><td>Val (V)</td><td>99</td></tr>
+<tr><td>Ala (A)</td><td>71</td><td>Leu/Ile (L/I)</td><td>113</td></tr>
+<tr><td>Ser (S)</td><td>87</td><td>Phe (F)</td><td>147</td></tr>
+<tr><td>Pro (P)</td><td>97</td><td>Trp (W)</td><td>186</td></tr>
+</table>
+<p>試験で数値を丸暗記する必要はないが、「差が57ならG、113ならL/I」といった感覚は持っておくと解ける問題がある。</p>
+
+<div class="caution">
+<strong>Leu と Ile は質量が同じ(113):</strong> どちらも C₆H₁₁NO なので質量分析だけでは区別できない。試験の穴埋めで「MS/MSで区別できないアミノ酸は?」と聞かれたら Leu/Ile が答え。この曖昧さを埋めるには他の手法(Edmanなど)を併用する。
+</div>
+
+<p class="bridge">→ ここまでの流れ全体を1本の柱で見ると: ペプチド結合(要点1)→ 書ける(要点2, 3)→ 折り畳める(要点4-6)→ 読める(要点7-9)。テストではこの流れの各段に対応する問題が並ぶ。</p>
+</section>
+
+<hr style="margin:3em 0 1.5em;border:none;border-top:1px solid #ddd;">
+<p style="font-size:0.85em;color:#789;">元資料: 生物有機化学 第7回講義資料(どど 孝介先生, 2026.6.1〜6.8)/ スライド画像は <code>notes/slides/lec07/</code> に格納。</p>
+
+</body>
+</html>

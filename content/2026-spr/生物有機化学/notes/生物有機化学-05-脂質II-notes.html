@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物有機化学 第5回: 脂質II</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 880px;
+  margin: 2em auto;
+  padding: 0 1.2em 4em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 0.3em;
+}
+h1 .sub { display:block; font-size:0.6em; color:#666; font-weight:normal; margin-top:0.4em; }
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #0d47a1;
+  border-left: 6px solid #1565c0;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.08em; margin-top: 1.6em; color:#333; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point { background:#fff8e1; border-left:4px solid #f9a825; padding:0.8em 1em; margin:1.1em 0; }
+.example   { background:#e8f5e9; border-left:4px solid #43a047; padding:0.8em 1em; margin:1.1em 0; }
+.caution   { background:#ffebee; border-left:4px solid #e53935; padding:0.8em 1em; margin:1.1em 0; }
+.roadmap-section { background:#f5f7fa; border:1px solid #d5dde5; padding:1em 1.5em; margin:1.4em 0 2.4em; border-radius:6px; }
+.roadmap { padding-left:1.2em; }
+.roadmap li { margin:0.7em 0; }
+.roadmap .why { font-size:0.88em; color:#667; display:inline-block; margin-top:0.15em; }
+.badge { font-size:0.78em; font-weight:bold; color:#fff; background:#1565c0; border-radius:4px; padding:0.05em 0.45em; margin-left:0.3em; }
+.badge.b3 { background:#c62828; }
+.badge.b2 { background:#ef6c00; }
+.bridge { font-size:0.95em; color:#555; margin-top:1.4em; padding-top:0.5em; border-top:1px dashed #ccc; }
+figure { margin:1.3em 0; text-align:center; }
+figure img { max-width:100%; border:1px solid #cfd8dc; border-radius:6px; box-shadow:0 1px 8px rgba(0,0,0,0.13); }
+figcaption { font-size:0.82em; color:#789; margin-top:0.45em; }
+table { border-collapse:collapse; margin:1.2em 0; width:100%; }
+th, td { border:1px solid #b0bec5; padding:0.5em 0.8em; text-align:left; vertical-align:top; }
+th { background:#eceff1; }
+.tag { color:#c2185b; font-weight:bold; }
+.rs { font-style:italic; }
+</style>
+</head>
+<body>
+
+<h1>生物有機化学 第5回: 脂質II
+<span class="sub">教科書 第4章・第5章 / スライド画像は講義資料から抜粋(下部に元スライド番号を記載)</span></h1>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none;padding:0;margin-top:0;color:#0d47a1;">学習ロードマップ</h2>
+  <p>第5回は「イソプレン(C₅)からステロイドまで、生体はどう組み立てているか」と「その脂質分子がどんな形で集合して膜になるか」の2軸。生合成メカニズムに<strong>S<sub>N</sub>1/S<sub>N</sub>2</strong>が絡むので、そこを先に固める。</p>
+  <ol class="roadmap">
+    <li><strong>イソプレノイドとは何か</strong><span class="badge b3">★★★</span> — C₅のイソプレン単位が積み木のように連結してできる天然物。<br>
+      <span class="why">なぜ最初: 以降のステロイドもコレステロールもすべて「イソプレンの連結体」から出発するから</span></li>
+    <li><strong>求核置換反応(S<sub>N</sub>1・S<sub>N</sub>2)</strong><span class="badge b3">★★★</span> — 反応機構の2大パターン。カルボカチオンの安定性/立体障害で選択される。<br>
+      <span class="why">なぜここ: イソプレノイド生合成の炭素-炭素結合形成が S<sub>N</sub>1 と S<sub>N</sub>2 の両方の顔を持つ。反応の言葉が要る</span></li>
+    <li><strong>イソプレノイドの生合成機構</strong><span class="badge b3">★★★</span> — イソペンテニル2リン酸(IPP)とジメチルアリル2リン酸(DMAPP)の縮合。<br>
+      <span class="why">なぜここ: 要点1+2の組み合わせ問題。head-to-tail連結の原理と S<sub>N</sub>1/S<sub>N</sub>2 の使い分けが同時に問われる</span></li>
+    <li><strong>イソプレン単位で区切る(head-to-tail規則)</strong><span class="badge b3">★★★</span> — 練習問題①②の典型パターン。<br>
+      <span class="why">なぜここ: 生合成の理解が定着したら、逆に「与えられた分子をイソプレン単位に分解する」の練習。ほぼ確実に出題される</span></li>
+    <li><strong>ステロイドの骨格</strong><span class="badge b3">★★★</span> — 4環(A・B・C・D)の剛直な平面構造。C₃₀のスクワレン → C₃₀のラノステロール → C₂₇のコレステロール。<br>
+      <span class="why">なぜここ: イソプレノイドの応用として、ステロイドが生合成される流れ</span></li>
+    <li><strong>ステロイドホルモン</strong><span class="badge b2">★★</span> — コレステロール由来。性ホルモン(プロゲステロン・テストステロン・エストラジオール)と副腎皮質ホルモン。<br>
+      <span class="why">なぜここ: 構造の共通性(4環骨格)+違い(側鎖の官能基)で機能が変わる典型例。環境ホルモンとの関連も出やすい</span></li>
+    <li><strong>脂質の集合構造</strong><span class="badge b3">★★★</span> — 分子の形(円錐 vs 円柱)がミセル/2分子膜を決める。<br>
+      <span class="why">なぜここ: 生体膜の物理を「幾何学」で説明する視点。図示問題として頻出</span></li>
+    <li><strong>コレステロールの膜内での役割</strong><span class="badge b2">★★</span> — 単体では集合体を作れないが、脂質2分子膜に潜り込んで膜を剛直化。<br>
+      <span class="why">なぜ最後: ステロイド + 脂質集合構造の統合。第5回のフィナーレ</span></li>
+  </ol>
+  <h3>この回の出題予測</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当トピック</th></tr>
+    <tr><td>与えられた分子をイソプレン単位で区切れ</td><td>要点4(練習問題①型)</td></tr>
+    <tr><td>スクワレン中で head-to-tail でない位置を答えよ</td><td>要点4(練習問題②型)</td></tr>
+    <tr><td>S<sub>N</sub>1 と S<sub>N</sub>2 の違い(立体・速度式・選択性)を説明せよ</td><td>要点2</td></tr>
+    <tr><td>イソプレノイド生合成の反応機構を書け</td><td>要点3</td></tr>
+    <tr><td>ステロイド骨格の A/B/C/D 環を図示せよ・炭素番号を答えよ</td><td>要点5</td></tr>
+    <tr><td>コレステロールから主要なホルモンへの変換経路を答えよ</td><td>要点6</td></tr>
+    <tr><td>脂肪酸とリン脂質の集合構造の違いを図で示せ</td><td>要点7</td></tr>
+    <tr><td>コレステロールが生体膜で果たす役割を説明せよ</td><td>要点8</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ============ -->
+<section>
+<h2>1. イソプレノイド(テルペン)とは何か</h2>
+
+<div class="key-point">
+<strong>定義:</strong> <span class="tag">イソプレン</span>(2-メチル-1,3-ブタジエン、C₅H₈)を構成単位として組み立てられた天然有機化合物の総称を<span class="tag">イソプレノイド</span>(またはテルペン・テルペノイド)と呼ぶ。生体内での実際の出発材料は活性化された形の <span class="tag">イソペンテニル2リン酸(IPP)</span> と、その異性体 <span class="tag">ジメチルアリル2リン酸(DMAPP)</span>。
+</div>
+
+<figure>
+  <img src="slides/lec05/p-02.png" alt="イソプレノイド テルペン テルペノイド">
+  <figcaption>▶ 第5回スライド p02:イソプレン(C₅)を単位として、C₁₀/C₁₅/C₂₀/C₂₅/C₃₀ の各種テルペンが作られる</figcaption>
+</figure>
+
+<h3>C数による命名(丸暗記でOK)</h3>
+<table>
+<tr><th>炭素数</th><th>名称</th><th>代表例</th></tr>
+<tr><td>C₁₀</td><td>モノテルペン</td><td>ゲラニオール(バラの香り)、ミルセン</td></tr>
+<tr><td>C₁₅</td><td>セスキテルペン</td><td>ファルネシル2リン酸、フムレン</td></tr>
+<tr><td>C₂₀</td><td>ジテルペン</td><td>ゲラニルゲラニル2リン酸</td></tr>
+<tr><td>C₂₅</td><td>セスタテルペン</td><td>(比較的まれ)</td></tr>
+<tr><td>C₃₀</td><td>トリテルペン</td><td>スクワレン → コレステロール前駆体</td></tr>
+</table>
+
+<div class="example">
+<strong>電気・情報系のアナロジー:</strong> イソプレン(C₅)は<strong>「LEGOブロックの1個」</strong>。それを2個つなげたら C₁₀ = モノテルペン、6個つなげたら C₃₀ = スクワレン。生体は同じ規格のブロックを使い回して、香料からステロイドまで全部作っている。「炭素数が5の倍数」というのは、実は「イソプレンから作られた証拠」。
+</div>
+
+<div class="caution">
+<strong>紛らわしい点:</strong> 「テルペン」「テルペノイド」「イソプレノイド」はほぼ同義で使われるが、厳密には<br>
+・<strong>テルペン</strong> = 純粋な炭化水素(C, Hのみ)<br>
+・<strong>テルペノイド</strong> = OH, C=O などの酸化を受けたもの<br>
+・<strong>イソプレノイド</strong> = 両者を含む包括的な呼び名<br>
+試験では区別せずに使われることも多いので、文脈で判断。
+</div>
+
+<p class="bridge">→ イソプレン単位を「どうやって」連結するのか。その仕組みが分かるには、まず有機化学の基本反応 S<sub>N</sub>1/S<sub>N</sub>2 を押さえる必要がある。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+<h2>2. 求核置換反応:S<sub>N</sub>1 と S<sub>N</sub>2</h2>
+
+<figure>
+  <img src="slides/lec05/p-07.png" alt="求核置換反応">
+  <figcaption>▶ 第5回スライド p07:求核置換反応の一般式。Substitution(置換) + Nucleophilic(求核的) で S<sub>N</sub></figcaption>
+</figure>
+
+<div class="key-point">
+<strong>求核置換反応:</strong> 電子豊富な試薬(<span class="tag">求核剤 Nu⁻</span>)が、基質 R-X の X(<span class="tag">脱離基</span>)を追い出して自分がその位置に入り込む反応。反応機構の違いから <strong>S<sub>N</sub>1</strong> と <strong>S<sub>N</sub>2</strong> の2種類に大別される。
+</div>
+
+<figure>
+  <img src="slides/lec05/p-08.png" alt="SN1反応とSN2反応">
+  <figcaption>▶ 第5回スライド p08:S<sub>N</sub>1 と S<sub>N</sub>2 の反応機構と立体化学の違い</figcaption>
+</figure>
+
+<h3>S<sub>N</sub>1 と S<sub>N</sub>2 の比較</h3>
+<table>
+<tr><th></th><th>S<sub>N</sub>1</th><th>S<sub>N</sub>2</th></tr>
+<tr><td>段階数</td><td><strong>2段階</strong>(まず X が抜けてから Nu が入る)</td><td><strong>1段階</strong>(Nu の付加と X の脱離が同時)</td></tr>
+<tr><td>中間体</td><td><span class="tag">カルボカチオン C⁺</span> が生成</td><td>五配位の遷移状態のみ(中間体なし)</td></tr>
+<tr><td>速度式</td><td>1次: v = k[R-X]<br>基質1種類の濃度で決まる</td><td>2次: v = k[R-X][Nu]<br>両者の濃度で決まる</td></tr>
+<tr><td>立体化学</td><td><strong>ラセミ化</strong>(平面カチオンの両面から入る)</td><td><strong>反転</strong>(Nu が X の逆側から入る)</td></tr>
+<tr><td>好む基質</td><td>3級 > 2級 > 1級<br>(カチオンが安定な方が有利)</td><td>1級 > 2級 > 3級<br>(周りが空いている方が有利)</td></tr>
+</table>
+
+<figure>
+  <img src="slides/lec05/p-11.png" alt="SN1とSN2の選択性">
+  <figcaption>▶ 第5回スライド p11:置換基が増える(1級→2級→3級)につれて S<sub>N</sub>2 → S<sub>N</sub>1 へ切り替わる。左は「カルボカチオンの安定性」で押される力、下は「炭素周りの混み具合」で押される力</figcaption>
+</figure>
+
+<div class="example">
+<strong>電気回路のアナロジー:</strong> S<sub>N</sub>1 は<strong>「RC回路の直列2段」</strong>(まず C が充電されてから次の動作)、S<sub>N</sub>2 は<strong>「同時タイミングの XOR ゲート」</strong>(2入力が揃った瞬間に出力が変わる)と思うと、速度式が「1つの分子で決まる vs 2つの分子で決まる」の意味が身体で分かる。
+</div>
+
+<div class="caution">
+<strong>覚え間違い注意:</strong> 「1」と「2」は<strong>反応次数(=律速段階に関与する分子の数)</strong>を表す。反応段階の数ではない。S<sub>N</sub>1 は2段階反応だが「律速段階に関与する分子は1種類」。S<sub>N</sub>2 は1段階反応で「関与する分子が2種類」。
+</div>
+
+<p class="bridge">→ この2つの機構が、実はイソプレノイド生合成の反応で共存している。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+<h2>3. イソプレノイドの生合成機構</h2>
+
+<figure>
+  <img src="slides/lec05/p-03.png" alt="イソプレノイドの生合成 基本">
+  <figcaption>▶ 第5回スライド p03:IPP と DMAPP の縮合。①のH引き抜き + ②のC-C結合形成 で C₁₀ が生成(C₅単位で伸長)</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>反応の全体像:</strong> IPP(イソペンテニル2リン酸)の C=C二重結合と、DMAPP(ジメチルアリル2リン酸)のC-OPP炭素が反応して炭素-炭素結合が新しくできる。生成物では新しい二重結合が形成され、リン酸(OPP⁻)が脱離基として抜ける。<br>
+スライド p03 のラベルを見ると、新しくできた C-C 結合は「<span class="tag">DMAPP の尾(tail)</span>」と「<span class="tag">IPP の頭(head)</span>」の間にできている = <strong>head-to-tail 連結</strong>。C₅単位で伸長していく。
+</div>
+
+<h3>反応機構は2通り</h3>
+
+<figure>
+  <img src="slides/lec05/p-04.png" alt="イソプレノイドの生合成 反応機構1">
+  <figcaption>▶ 第5回スライド p04:<strong>反応機構①(S<sub>N</sub>2型)</strong> — IPP の二重結合(求核剤)が DMAPP の炭素を攻撃するのと同時に OPP⁻ が脱離</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec05/p-05.png" alt="イソプレノイドの生合成 反応機構2 カルボカチオン">
+  <figcaption>▶ 第5回スライド p05:<strong>反応機構②(S<sub>N</sub>1型)</strong> — 先に OPP⁻ が抜けてアリル型カルボカチオンが生成。共鳴で安定化しているため S<sub>N</sub>1 が成立する</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec05/p-09.png" alt="イソプレノイドの生合成 SN1とSN2">
+  <figcaption>▶ 第5回スライド p09:同じ縮合反応が「S<sub>N</sub>2 で進む解釈」と「S<sub>N</sub>1 で進む解釈」の両方で書ける。実際の生合成ではカルボカチオン中間体を経る S<sub>N</sub>1 的な機構が有力とされる</figcaption>
+</figure>
+
+<h3>なぜ S<sub>N</sub>1 で進みやすいのか</h3>
+<p>DMAPP から OPP⁻ が抜けてできるカチオンは、<strong>アリル型カチオン</strong>(C=C-C⁺ ↔ C⁺-C=C の共鳴)なので非常に安定。要点2の「カルボカチオンの安定性が高いほど S<sub>N</sub>1 が有利」の条件を満たす。生体は酵素の活性中心でこの反応を制御し、望ましい位置に IPP の二重結合を突っ込ませる。</p>
+
+<div class="example">
+<strong>直感的な理解:</strong> DMAPP は「発射準備の整った銃(カルボカチオンになりやすいアリル位)」で、IPP は「弾を撃ち込みに来る飛び道具(電子豊富な二重結合)」。head-to-tail の順序は、酵素が両者の向きを固定することで保証される。
+</div>
+
+<p class="bridge">→ 生合成の原理を押さえたら、逆問題:「与えられたイソプレノイドをイソプレン単位で分解する」練習に入る。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+<h2>4. イソプレン単位で区切る(head-to-tail 規則)</h2>
+
+<div class="key-point">
+<strong>区切りのルール(スライド p13 の指示):</strong><br>
+① <strong>1重結合で切る</strong>(二重結合は同じイソプレン単位の内側だから切らない)<br>
+② <strong>枝分かれの隣で切る</strong>(メチル分岐の位置がイソプレン単位の目印)<br>
+基本は <span class="tag">head(3級側=メチル分岐側)</span> と <span class="tag">tail(1級側=直鎖の端)</span> が交互に連結している。
+</div>
+
+<figure>
+  <img src="slides/lec05/p-12.png" alt="練習問題1 イソプレン単位で区切る">
+  <figcaption>▶ 第5回スライド p12:練習問題①。ミルセン(A)、ゲラニオール(B)、フムレン(C)をイソプレン単位で区切る</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec05/p-13.png" alt="練習問題1 解答">
+  <figcaption>▶ 第5回スライド p13:練習問題①の解答。head と tail のラベル付き。C(フムレン)は環状だが、枝分かれの隣で切っていけば C₅ × 3単位に分けられる</figcaption>
+</figure>
+
+<h3>解き方のステップ</h3>
+<ol>
+<li><strong>メチル基の分岐点を全部マーク</strong>する。これが各イソプレン単位の「head 側」の目印。</li>
+<li>分岐点から炭素4個先を追い、5個目に来た1重結合で切る。</li>
+<li>切った両端に <code>head</code>(分岐側)と <code>tail</code>(反対端)のラベルを付けて、head-to-tail になっているかを確認。</li>
+</ol>
+
+<h3>例外:スクワレンの中央は tail-to-tail</h3>
+
+<figure>
+  <img src="slides/lec05/p-14.png" alt="練習問題2 スクワレン head-tail でない箇所">
+  <figcaption>▶ 第5回スライド p14:練習問題②。スクワレン(C₃₀)の中で head-to-tail になっていない場所を探す</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec05/p-15.png" alt="練習問題2 解答 tail-tail結合">
+  <figcaption>▶ 第5回スライド p15:練習問題②の解答。スクワレンの<strong>中央だけ tail-to-tail</strong>。これはファルネシル2リン酸(C₁₅)2分子が尾同士で結合してできるため</figcaption>
+</figure>
+
+<div class="caution">
+<strong>試験定番の引っ掛け:</strong> スクワレン(C₃₀)は「C₅ × 6個の head-to-tail 連結」だと単純化して覚えると<strong>間違える</strong>。中央だけは <strong>tail-to-tail</strong>。理由は生合成上、C₁₅ のファルネシル2リン酸(FPP)が2分子、それぞれの tail 側で結合してスクワレンになるから。「対称な分子は tail-tail 結合を疑え」がヒント。
+</div>
+
+<p class="bridge">→ スクワレンからさらに環化するとステロイド骨格が生まれる。次はステロイドの構造。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+<h2>5. ステロイドの骨格</h2>
+
+<figure>
+  <img src="slides/lec05/p-17.png" alt="ステロイド骨格">
+  <figcaption>▶ 第5回スライド p17:ステロイド骨格。A・B・C 環は6員環、D 環は5員環。全体が剛直な平面構造</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>ステロイド骨格:</strong> <strong>4つの環</strong>(6-6-6-5)が縮合した炭素骨格。慣用的に <span class="tag">A・B・C・D</span> と名前が付いており、炭素は1〜17番までナンバリングされる。18番・19番は環に付く<strong>アンギュラーメチル基</strong>(C-13、C-10)、17番の位置には側鎖 R が付く。<br>
+全体が<strong>剛直な平面構造</strong>(トランス配置のシクロヘキサン環が縮合しているため)。この剛直さがコレステロールの膜内での役割(要点8)に直結する。
+</div>
+
+<figure>
+  <img src="slides/lec05/p-18.png" alt="コレステロール スクワレンからの生合成">
+  <figcaption>▶ 第5回スライド p18:スクワレン(直鎖 C₃₀)→ ラノステロール(環化した C₃₀)→ コレステロール(C₂₇、メチル基3つが外れる)</figcaption>
+</figure>
+
+<h3>スクワレンからコレステロールへ</h3>
+<ol>
+<li><strong>スクワレン(C₃₀、直鎖)</strong> — 要点4で見た head-tail 連結体。</li>
+<li><strong>ラノステロール(C₃₀、環化直後)</strong> — 酸素化+多段階の環化反応でステロイド骨格が一気に形成される。まだメチル基が3つ余分に付いている。</li>
+<li><strong>コレステロール(C₂₇)</strong> — 余分なメチル基3つが酸化的に取り除かれ、二重結合の位置も調整される。動物の生体膜の主要成分。</li>
+</ol>
+
+<div class="example">
+<strong>視点:</strong> 「直鎖のスクワレン」と「複雑なステロイド骨格」は、見た目は全然違うが炭素数(C₃₀)は同じ。生体は<strong>結合を組み替えるだけ</strong>で機能を根本的に変えている。同じ回路素子でも配線を変えると別の回路になるのと同じ発想。
+</div>
+
+<div class="caution">
+<strong>混同注意:</strong> ラノステロール(C₃₀)とコレステロール(C₂₇)は「炭素数が違う」。ステロイド骨格の C 数は<strong>17個(骨格そのもの)+ 側鎖の炭素数</strong>で決まる。試験でC数を問われたら、骨格 vs 側鎖を切り分ける。
+</div>
+
+<p class="bridge">→ コレステロールから、体内で多様なホルモンが作られる。「側鎖と官能基の違い」だけで機能が劇的に変わる例を次に見る。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+<h2>6. ステロイドホルモン</h2>
+
+<figure>
+  <img src="slides/lec05/p-19.png" alt="ステロイドホルモン 性ホルモン">
+  <figcaption>▶ 第5回スライド p19:性ホルモンの生合成。コレステロール → プレグネロン → プロゲステロン(女性)/テストステロン(男性)/エストラジオール(女性、芳香環化)</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>ポイント:</strong> ステロイドホルモンはすべて<strong>同じ4環骨格</strong>を持ち、違いは<strong>側鎖(C17位)の長さ・環内の官能基(OH や C=O)・A環の芳香化</strong>だけ。にもかかわらず、生理作用は男性ホルモン/女性ホルモン/糖代謝/電解質代謝と全く別。
+</div>
+
+<h3>性ホルモン(スライド p19)</h3>
+<ul>
+<li><strong>コレステロール</strong> → 側鎖を短く切る → <strong>プレグネロン</strong>(C21、C17位にアセチル基)</li>
+<li>プレグネロン → <strong>プロゲステロン</strong>(黄体ホルモン、A環の3位がケトンに、二重結合位置変化)</li>
+<li>プロゲステロン → 側鎖を除去 → <strong>テストステロン</strong>(男性ホルモン、C17位が OH に)</li>
+<li>テストステロン → 更に還元 → <strong>アンドロステロン</strong>(男性ホルモン代謝物)</li>
+<li>テストステロン → A環の芳香化 → <strong>エストラジオール</strong>(女性ホルモン、A環が芳香環になり C3 が OH のフェノールに)</li>
+</ul>
+
+<figure>
+  <img src="slides/lec05/p-20.png" alt="女性ホルモンと環境ホルモン">
+  <figcaption>▶ 第5回スライド p20:芳香環を持つ女性ホルモン(エストラジオール)と、構造がそれに似ているためホルモン様の作用をする「環境ホルモン」(ビスフェノールA、ポリ塩化ビフェニル、ダイオキシン類)</figcaption>
+</figure>
+
+<div class="example">
+<strong>環境ホルモン(内分泌かく乱物質):</strong> プラスチック原料の<strong>ビスフェノールA</strong>、絶縁油に使われた<strong>ポリ塩化ビフェニル(PCB)</strong>、ゴミ焼却で生じる<strong>ダイオキシン類</strong>。ただし作用機序は一様ではない。<strong>ビスフェノールA</strong>はフェノール性の OH を持ちエストラジオールに構造が似ているため、女性ホルモン受容体に結合してエストロゲン様作用を示す。一方<strong>PCB・ダイオキシン類</strong>は平面的な塩素化芳香族化合物で、内分泌かく乱作用は示すものの作用機序は異なる(ダイオキシン類は AhR という別の受容体に結合するなど)。「芳香環に OH を持つ」がこれら全部に当てはまるわけではない。
+</div>
+
+<figure>
+  <img src="slides/lec05/p-21.png" alt="副腎皮質ホルモン">
+  <figcaption>▶ 第5回スライド p21:副腎皮質ホルモン。糖質代謝を担う<strong>グルココルチコイド(コルチゾール)</strong>と、電解質代謝を担う<strong>鉱質コルチコイド(アルドステロン)</strong></figcaption>
+</figure>
+
+<h3>副腎皮質ホルモン(スライド p21)</h3>
+<table>
+<tr><th>名称</th><th>役割</th><th>構造上の特徴</th></tr>
+<tr><td><strong>コルチゾール</strong>(グルココルチコイド)</td><td>糖質代謝(血糖上昇)、抗炎症作用</td><td>C17に OH、C11に OH、側鎖に <code>-CO-CH₂OH</code></td></tr>
+<tr><td><strong>アルドステロン</strong>(鉱質コルチコイド)</td><td>電解質代謝(Naの再吸収、水分保持)</td><td>C18が<strong>アルデヒド</strong>に酸化されている</td></tr>
+</table>
+
+<div class="caution">
+<strong>覚え方のコツ:</strong> ステロイドホルモンの名前・構造を全部丸暗記するのは大変。「<strong>スタート地点はコレステロール</strong>」「<strong>プレグネロン→プロゲステロンが分岐点</strong>」「<strong>芳香環化するのはエストラジオール(女性)</strong>」「<strong>アルデヒドがあるのはアルドステロン(電解質)</strong>」の4つを軸に、細部は構造式を見て判断する。
+</div>
+
+<p class="bridge">→ ここまでは分子1個ずつの話。次は「これらの脂質分子がどう集まって膜になるか」の視点。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+<h2>7. 脂質の集合構造:分子の形が構造を決める</h2>
+
+<figure>
+  <img src="slides/lec05/p-23.png" alt="脂質と生体膜">
+  <figcaption>▶ 第5回スライド p23:ヒトは60兆個の細胞から成り、各細胞は脂質2分子膜+膜タンパク質でできた「生体膜」で仕切られている</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>核心の原理:</strong> 脂質分子は<strong>親水性の頭(頭部)</strong>と<strong>疎水性の尾(炭素鎖)</strong>を持つ<span class="tag">両親媒性分子</span>。頭と尾の断面積のバランスで、水中での集合構造が「ミセル(球)」「2分子膜(平面)」「リポソーム(袋)」と自動的に決まる。集合構造は<strong>分子の幾何形状の帰結</strong>。
+</div>
+
+<figure>
+  <img src="slides/lec05/p-24.png" alt="脂肪酸 ミセル">
+  <figcaption>▶ 第5回スライド p24:脂肪酸(炭素鎖1本、頭がカルボン酸)は「円錐形」→ 球状ミセルを作る</figcaption>
+</figure>
+
+<figure>
+  <img src="slides/lec05/p-25.png" alt="リン脂質 2分子膜 リポソーム">
+  <figcaption>▶ 第5回スライド p25:リン脂質(炭素鎖2本)は「円柱形」→ 平面的な脂質2分子膜を作る。閉じれば球殻状のリポソーム</figcaption>
+</figure>
+
+<h3>形と集合構造の対応</h3>
+<table>
+<tr><th>分子</th><th>形状</th><th>頭:尾の断面積比</th><th>集合構造</th></tr>
+<tr><td><strong>脂肪酸</strong>(炭素鎖1本)</td><td>円錐形<br>(頭が広く、尾が細い)</td><td>頭 > 尾</td><td><strong>球状ミセル</strong><br>(頭が外向き、尾が内側に隠れる)</td></tr>
+<tr><td><strong>リン脂質</strong>(炭素鎖2本、複合脂質)</td><td>円柱形<br>(頭と尾の幅がほぼ同じ)</td><td>頭 ≈ 尾</td><td><strong>脂質2分子膜</strong><br>(平面)→ 閉じて<strong>リポソーム</strong></td></tr>
+</table>
+
+<div class="example">
+<strong>幾何的な直感:</strong> 円錐(コーンアイスの容器)を集めると自然に球体になる。円柱(缶ジュース)を集めると自然に平面が並ぶ。頭が広ければ外側に凸(球ミセル)、頭と尾が同じ幅なら平坦(2分子膜)。これは<strong>石鹸の泡と生体膜が同じ物理で説明できる</strong>ということ。
+</div>
+
+<div class="caution">
+<strong>ここが試験で聞かれる:</strong> 「脂肪酸(炭素鎖1本)は生体膜を作れない」。なぜなら形が円錐だから、平面的な2分子膜にならず必ずミセルになってしまう。生体膜には<strong>炭素鎖を2本持つリン脂質</strong>が必要。この理由を「頭と尾の断面積のバランス」で説明できるようにする。
+</div>
+
+<p class="bridge">→ では、コレステロール(炭素鎖のような「尾」を持たない、剛直なステロイド)は膜に対してどう振る舞うのか?</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section>
+<h2>8. コレステロールの膜内での役割</h2>
+
+<figure>
+  <img src="slides/lec05/p-26.png" alt="コレステロールの役割 膜を剛直に">
+  <figcaption>▶ 第5回スライド p26:コレステロールは単体では集合体を作れないが、脂質2分子膜に取り込まれて膜を剛直化する</figcaption>
+</figure>
+
+<div class="key-point">
+<strong>ポイント:</strong> コレステロールは<strong>親水性部位が小さすぎ(C3位の OH ひとつだけ)、疎水性部位が剛直</strong>なので、単独では両親媒性がバランスせず<span class="tag">集合体は作れない</span>。だが脂質2分子膜には潜り込むことができて、剛直なステロイド骨格が炭素鎖の運動を制限し、<strong>膜構造を剛直にする</strong>(=流動性を下げる)。同時に、コレステロールの側鎖側は柔軟性を保つので、膜が硬くなりすぎもしない。
+</div>
+
+<h3>コレステロールが膜に与える効果</h3>
+<ul>
+<li><strong>剛直化</strong>:脂質2分子膜がゆるくなりすぎるのを、コレステロールが炭素鎖の間に潜り込んでガタつきを抑え、膜の適度な硬さを保つ。<strong>本スライド(p26)が述べているのはこの剛直化の働き</strong>。</li>
+<li><strong>※発展(本スライドの範囲外):</strong> コレステロールには、逆に<strong>低温では膜を流動化させる</strong>働きもあることが知られている。低温では炭素鎖が結晶のように詰まって膜が固くなりすぎるが、コレステロールの剛直な骨格が「かたまり」を邪魔することで膜が完全に凍らないようにする。結果として温度によらず膜の物性を一定に保つバッファとして働く、という二面性がある。ただしこれはスライドの範囲を超えた発展的な内容。</li>
+</ul>
+
+<div class="example">
+<strong>制御工学のアナロジー:</strong> コレステロールは<strong>フィードバック制御でいう「PD補償器」</strong>のような働き。膜が柔らかくなろうとすれば剛性を足し、硬くなろうとすれば結晶化を邪魔する。「動作点を一定に保つバイアス素子」と考えると分かりやすい。ちょうど回路の負帰還がゲインを一定に保つのと同じ発想。
+</div>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> コレステロールは「膜を作る主成分」ではない。<strong>膜を作るのはあくまでリン脂質</strong>で、コレステロールはその中に埋め込まれる「膜物性の調整剤」。C3位の OH が親水面(膜表面)に近い側を向き、剛直なステロイド骨格が炭素鎖のあたりに埋まる、という配置になる(スライド p26 の断面図)。
+</div>
+
+<p class="bridge">→ ここまでで「イソプレンから始まる生合成 → ステロイド骨格 → コレステロールの膜内機能」が1つの物語として繋がる。次回以降の生体膜輸送・シグナル伝達も、この土台の上で理解する。</p>
+</section>
+
+<hr style="margin:3em 0 1.5em;border:none;border-top:1px solid #ddd;">
+<p style="font-size:0.85em;color:#789;">元資料: 生物有機化学 第5回講義資料(どど 孝介 先生, 2026.5.19)/ スライド画像は <code>notes/slides/lec05/</code> に格納。</p>
+
+</body>
+</html>

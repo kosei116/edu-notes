@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>数値解析 - 偏微分方程式(その2) : ラプラス方程式の連立一次方程式解法</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 780px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: 0.3em; }
+h2 { font-size: 1.3em; margin-top: 2em; color: #333; border-left: 6px solid #1976d2; padding-left: 0.5em; }
+h3 { font-size: 1.05em; margin-top: 1.4em; color: #444; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.9em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+.blank {
+  display: inline-block;
+  min-width: 2.2em;
+  border-bottom: 2px solid #d32f2f;
+  color: #d32f2f;
+  font-weight: bold;
+  text-align: center;
+  padding: 0 0.2em;
+}
+.blank-note {
+  font-size: 0.85em;
+  color: #d32f2f;
+  margin-left: 0.4em;
+}
+table { border-collapse: collapse; margin: 1em 0; font-size: 0.95em; }
+th, td { border: 1px solid #999; padding: 0.35em 0.7em; text-align: center; }
+th { background: #f0f0f0; }
+.matrix-tbl td { font-family: "SF Mono", Menlo, monospace; }
+.pred-tbl th { background: #e3f2fd; }
+svg { display: block; margin: 0.5em auto; }
+.tag {
+  display: inline-block;
+  background: #1976d2;
+  color: #fff;
+  font-size: 0.75em;
+  padding: 0.1em 0.5em;
+  border-radius: 3px;
+  margin-left: 0.4em;
+  vertical-align: middle;
+}
+.tag-blank { background: #d32f2f; }
+.tag-emph  { background: #ef6c00; }
+.slide-cut { margin: 1em 0; text-align: center; }
+.slide-cut img { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+.slide-cut figcaption { font-size: .85em; color: #666; margin-top: .3em; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 第6回: 偏微分方程式(その2) — ラプラス方程式から連立一次方程式へ</h1>
+
+<p style="color:#666; font-size:0.9em;">若尾 真治 / 2026-05-26 講義資料に基づく学習ノート。<span class="tag tag-blank">空欄</span> は資料上で穴埋めになっている箇所(=試験で問われる可能性が高い)。<span class="tag tag-emph">強調</span> は資料内で赤字/黄マーカーになっている箇所。</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border:none; padding:0; margin-top:0;">学習ロードマップ</h2>
+  <p>この回のコアは <strong>「差分化されたラプラス方程式 → 連立一次方程式 → その解き方(直接法 / 反復法)」</strong> の1本道。前回(その1)で「5点差分式」まで作り、今回はそれを行列にまとめて解くフェーズに入る。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. 復習:ラプラス方程式の5点差分式 [★★]</strong> — 「中心値 = 4隣接点の平均」。今日の全内容の出発点。<br>
+      <span class="why">なぜ最初: 差分式を書けないと連立方程式が組めない。前回既習なので手短に。</span>
+    </li>
+    <li>
+      <strong>2. 4×4 練習問題:差分式 → 連立方程式の組み立て [★★★]</strong> — 内部4点に境界値を代入し、\(A\mathbf{f}=\mathbf{b}\) の形に整える。<br>
+      <span class="why">なぜここ: 今日の講義の入口。手計算で係数行列と右辺ベクトルを作る訓練は試験直撃。</span>
+    </li>
+    <li>
+      <strong>3. 係数行列の性質:疎行列と対称帯行列 [★★★]</strong> — 対角に4、隣に-1が並ぶ疎な帯行列。n=101分割での疎密度を数える。<br>
+      <span class="why">なぜここ: 課題1に該当。「なぜ反復法を使いたくなるのか」の動機になる。</span>
+    </li>
+    <li>
+      <strong>4. 直接法:ガウス消去法(前進消去+後退代入) [★★★]</strong> — 有限回で厳密解。行列を上三角化してから代入。<br>
+      <span class="why">なぜここ: 連立一次方程式の基本解法。第9回でLU分解などに発展する下地。</span>
+    </li>
+    <li>
+      <strong>5. 反復法:ヤコビ法とガウス・ザイデル法 [★★★]</strong> — 更新式を繰り返して収束させる。空欄穴埋めの本丸。<br>
+      <span class="why">なぜここ: 直接法との対比で理解しやすく、疎行列に強い。ガウス・ザイデルはヤコビより速い理由を掴む。</span>
+    </li>
+    <li>
+      <strong>6. 直接法 vs 反復法:比較と使い分け [★★]</strong> — 課題2・課題3の答え。良い点/留意点の対比。<br>
+      <span class="why">なぜここ: 定性的な論述問題として出やすい。ここまでを言葉でまとめる。</span>
+    </li>
+    <li>
+      <strong>7. 初期値の工夫:反復回数を減らす [★]</strong> — 良い初期推定値を与えると反復回数が半分程度に。<br>
+      <span class="why">なぜここ: 課題3の後半「工夫して解いてみよう」への回答。他要点の理解が前提。</span>
+    </li>
+  </ol>
+
+  <h3>出題予測(問題タイプ × 該当要点)</h3>
+  <table class="pred-tbl">
+    <tr><th>問題タイプ</th><th>該当要点</th><th>ウェイト</th></tr>
+    <tr><td>手計算:4×4連立方程式の組立</td><td>要点1→2</td><td>★★★</td></tr>
+    <tr><td>数え上げ:非ゼロ成分の個数・疎密度</td><td>要点3</td><td>★★★</td></tr>
+    <tr><td>手順:ガウス消去法の1ステップ実行</td><td>要点4</td><td>★★</td></tr>
+    <tr><td>穴埋め:反復法更新式の \((k)\) / \((k+1)\) の別</td><td>要点5</td><td>★★★</td></tr>
+    <tr><td>論述:直接法 vs 反復法の長短</td><td>要点6</td><td>★★</td></tr>
+    <tr><td>論述:ヤコビ vs ガウス・ザイデルの違いと収束の速さ</td><td>要点5</td><td>★★★</td></tr>
+    <tr><td>穴埋め:ヤコビ法で「何を記憶すればよい」か</td><td>要点5</td><td>★★</td></tr>
+  </table>
+</section>
+
+<!-- ============ 深掘り 1 ============ -->
+<section>
+  <h2>1. 復習:ラプラス方程式の5点差分式</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> 2次元ラプラス方程式 \(\nabla^2 V = V_{xx}+V_{yy}=0\) を格子幅 \(h=k\) で差分化すると、
+    \[
+    f_{i,j}=\frac{1}{4}\bigl(f_{i+1,j}+f_{i-1,j}+f_{i,j+1}+f_{i,j-1}\bigr)
+    \]
+    「格子点の値 = 上下左右4点の平均」。
+  </div>
+
+  <figure class="slide-cut">
+    <img src="slides/p03.png" alt="ラプラス方程式を差分化して f_ij = (1/4)(4隣接点の和) を導く流れ">
+    <figcaption>講義スライド p.3(第6回) — 差分近似と5点差分式の導出</figcaption>
+  </figure>
+
+  <h3>復習の要点(前回の到達点)</h3>
+  <ul>
+    <li>2階中心差分: \(V_{xx}\approx (f_{i+1,j}-2f_{i,j}+f_{i-1,j})/h^2\)、\(V_{yy}\) も同様。</li>
+    <li>両者を足して \(=0\) と置き、\(h=k\) と仮定して整理すると上の平均式が出る。</li>
+    <li>この性質は <strong>アーンショーの定理(Earnshaw&#39;s theorem)</strong> と結びつく — ラプラス場は内部に極値を持たない(周囲の平均になるから)。</li>
+  </ul>
+
+  <h3>電気系の具体例</h3>
+  <div class="example">
+    <p>導体で囲まれた真空中の静電ポテンシャル \(V\) はラプラス方程式 \(\nabla^2 V = 0\) を満たす。差分式は「ある格子点の電位は、隣り合う4つの電位を平均したもの」を意味する。<br>
+    → 定常熱伝導(内部熱源なし)、電位分布、非圧縮性流体の速度ポテンシャルなど、<em>拡散が定常に達した状態</em>すべてに同じ式が使える。</p>
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <p>「1階微分の中心差分から2階差分を導け」「なぜ \(h=k\) と置くと係数が \(1/4\) になるか」を1〜2行で説明できるようにしておく。前回のテイラー展開の流れは丸ごと再導出できるようにしておくべきだが、この回の試験対策としては<strong>結論式 \(f_{i,j}=\tfrac{1}{4}\sum\)</strong> を暗記し、直ちに使えれば十分。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> \(h\ne k\) のときは係数が \(1/4\) にならない。もとの式
+    \(\displaystyle \frac{f_{i+1,j}-2f_{i,j}+f_{i-1,j}}{h^2}+\frac{f_{i,j+1}-2f_{i,j}+f_{i,j-1}}{k^2}=0\)
+    から \(f_{i,j}\) について解き直す必要がある。試験では \(h=k\) の前提が明記されているか確認する。
+  </div>
+
+  <p class="bridge">→ 次は、この式を4つの内部点に適用して具体的な連立方程式を作る。</p>
+</section>
+
+<!-- ============ 深掘り 2 ============ -->
+<section>
+  <h2>2. 差分式から連立一次方程式へ(4×4練習問題)</h2>
+
+  <div class="key-point">
+    <strong>手順:</strong> 各内部格子点に「= 4隣接点の平均」の式を1本ずつ書く → 隣接点のうち<strong>境界にある値は既知(数値)</strong>、内部にある値は未知(変数)として整理する → \(A\mathbf{f}=\mathbf{b}\) の形に並べ替える。
+  </div>
+
+  <figure class="slide-cut">
+    <img src="slides/p04.png" alt="4×4格子と境界値、内部4点 f1~f4 の平均式と空欄の行列">
+    <figcaption>講義スライド p.4(第6回) — 練習問題:4×4格子の連立方程式化(行列は空欄)</figcaption>
+  </figure>
+
+  <h3>資料の例題(4分割・内部4点)</h3>
+  <p>4×4分割の正方領域で、境界値が図のように与えられているとき、内部の4点 \(f_1,f_2,f_3,f_4\) について次の4式が立つ。</p>
+  <div class="example">
+    <p style="font-family:monospace; line-height:1.4;">
+      f<sub>1</sub> = (1/4)(f<sub>2</sub> + f<sub>3</sub> + 2000 + 1000)<br>
+      f<sub>2</sub> = (1/4)(f<sub>1</sub> + f<sub>4</sub> + 1000 + 500)<br>
+      f<sub>3</sub> = (1/4)(f<sub>1</sub> + f<sub>4</sub> + 2000 + 500)<br>
+      f<sub>4</sub> = (1/4)(f<sub>2</sub> + f<sub>3</sub> + 0 + 0)
+    </p>
+    <p>境界に接する各点で「上下左右のうち境界に触れている辺」が既知の数値として右辺に入る(左上の \(f_1\) なら上=1000、左=2000)。整理して \(4f_i - \sum(\text{隣接内部点})=\text{境界寄与}\) の形にすると、</p>
+    <p>
+    \[
+    \begin{bmatrix} 4 & -1 & -1 & 0 \\ -1 & 4 & 0 & -1 \\ -1 & 0 & 4 & -1 \\ 0 & -1 & -1 & 4 \end{bmatrix}
+    \begin{bmatrix} f_1 \\ f_2 \\ f_3 \\ f_4 \end{bmatrix}
+    =
+    \begin{bmatrix} 3000 \\ 1500 \\ 2500 \\ 0 \end{bmatrix}
+    \]
+    </p>
+    <p>右辺は各点の境界寄与の和(例: \(f_1\) 行は \(2000+1000=3000\))。<br>
+    <span style="color:#d32f2f;">※資料ではこの行列と右辺ベクトルの中身は空欄になっており、講義中に埋める形式。試験で問われる可能性が特に高い。</span></p>
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <ol>
+    <li>格子図と境界値を見る。</li>
+    <li>各内部点で「4×自分 − 隣接内部点の和 = 境界の和」の式を書く。</li>
+    <li>係数を並べて行列の左半分を、境界の和を並べて右辺を作る。</li>
+    <li>行列の対角は必ず 4、非対角は 0 か -1 のどちらか(隣接していれば -1、していなければ 0)。</li>
+  </ol>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>「対角上の隣接」は5点差分には含まれない。\(f_1\) と \(f_4\) は斜め隣なので係数は 0。</li>
+      <li>境界値には \(1/4\) を掛けたまま残さず、両辺を4倍して整数化した形が資料の行列。式を丸暗記より「意味 → 導出」で対応できる方が事故が少ない。</li>
+      <li>行列は <strong>対称</strong>(この構造では \(A=A^\top\))。これは後で「疎対称行列」として反復法・共役勾配法などの前提になる。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次はこの行列そのものの性質を n 分割の一般ケースで見る。</p>
+</section>
+
+<!-- ============ 深掘り 3 ============ -->
+<section>
+  <h2>3. 係数行列の性質:疎な帯行列</h2>
+
+  <div class="key-point">
+    <strong>核心:</strong> 差分法で得られる連立方程式の係数行列は <strong>対称・対角優位・疎(スパース)な帯行列</strong>。対角に 4、その両隣と「n個離れた位置」に -1、他はほぼ全部 0。
+  </div>
+
+  <figure class="slide-cut">
+    <img src="slides/p05.png" alt="n×n分割の格子上で f1・f2・f3 の位置と、対応する疎な帯行列、課題1の問い">
+    <figcaption>講義スライド p.5(第6回) — 差分法で得られる係数行列の構造と課題1(非ゼロ成分の数え上げ)</figcaption>
+  </figure>
+
+  <h3>1行の非ゼロ成分は最大でも5個</h3>
+  <p>5点差分は自分 + 4隣接なので、1つの式には未知数が最大5つしか現れない。境界に接する点はそのうち何本かが既知の数値(境界条件)として右辺に移されるため、行列の1行の非ゼロ成分はさらに減る。</p>
+
+  <div class="example">
+    <p><strong>資料の「課題1」の答え(内部が n×n 格子のとき):</strong></p>
+    <table>
+      <tr><th>点の位置</th><th>非ゼロ成分の数</th><th>理由</th></tr>
+      <tr><td>第1行 = \(f_1\)(角の点、上と左が境界)</td><td>3個</td><td>自分 + 内部側の隣2本(右・下)。上・左は境界で右辺に移る。</td></tr>
+      <tr><td>第2行 = \(f_2\)(辺上、上だけ境界)</td><td>4個</td><td>自分 + 隣3本(左・右・下)。上だけ右辺に移る。</td></tr>
+      <tr><td>第3行 = \(f_3\)(辺上、上だけ境界)</td><td>4個</td><td>同上(左→内部側の隣、右→内部側の隣、下→内部側の隣)。</td></tr>
+      <tr><td>内部の点(境界に触れない)</td><td>5個</td><td>自分 + 4隣接、すべて内部。</td></tr>
+    </table>
+  </div>
+
+  <h3>n=101分割での疎密度(課題1の第4問)</h3>
+  <p>領域を n 分割すると内部点は \((n-1)^2\) 個(境界を除く格子点数)。行列サイズは \(N\times N\)、\(N=(n-1)^2\)。1行あたりの非ゼロ成分は多くても 5 個なので、非ゼロ要素の総数は高々 \(5N\)。</p>
+  <div class="example">
+    <p>n = 101 なら内部点は \(N = 100\times 100 = 10{,}000\) 個。行列は \(10{,}000 \times 10{,}000 = 10^8\) 要素。<br>
+    非ゼロは高々 \(5\times 10^4 = 50{,}000\) 個。<br>
+    <strong>非ゼロ割合 ≒ 50,000 / 100,000,000 = 0.05 % 程度。</strong></p>
+    <p>つまり <strong>99.95 % がゼロ</strong>。この「ほとんど空っぽ」という性質が、反復法や疎行列専用ソルバの動機になる。</p>
+  </div>
+
+  <h3>電気/情報系の直観</h3>
+  <p>これは「電気回路のノード方程式」と同じ形。ある節点の電位は隣接するノードとしか結線されていないので、ノードアドミッタンス行列も同様にスパースになる。回路シミュレータ(SPICEなど)が疎行列ソルバを使うのはこのため。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> 「10000×10000だから記憶容量が10^8で無理」ではない。実務では非ゼロ要素だけ格納する疎行列形式(CSR等)を使えば 5N 個で済む。この講義では詳細に立ち入らないが、動機として押さえておく。
+  </div>
+
+  <p class="bridge">→ この行列を解く方法は大きく2つ:直接法と反復法。まず直接法から。</p>
+</section>
+
+<!-- ============ 深掘り 4 ============ -->
+<section>
+  <h2>4. 直接法:ガウス消去法</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> ガウスの消去法は \(A\mathbf{f}=\mathbf{b}\) を <strong>「前進消去」で上三角行列に変形</strong> → <strong>「後退代入」で解を順に確定</strong> する方法。有限回の演算で(理論上は)厳密解が得られる。
+  </div>
+
+  <figure class="slide-cut">
+    <img src="slides/p06.png" alt="ガウスの消去法の前進消去、初期行列から上三角行列までの全ステップの表">
+    <figcaption>講義スライド p.6(第6回) — 直接法(ガウスの消去法)前進消去の各ステップ</figcaption>
+  </figure>
+
+  <h3>2段階の流れ(4×4の例)</h3>
+
+  <p><strong>前進消去(Forward elimination)</strong>: 各列について、対角成分の下側をすべて 0 にする行基本変形を繰り返す。同時に対角成分を 1 に規格化する。資料の例だと</p>
+  <div class="example">
+    <p>初期行列(拡大係数行列):</p>
+    <table class="matrix-tbl">
+      <tr><td>4</td><td>-1</td><td>-1</td><td>0</td><td>|</td><td>3000</td></tr>
+      <tr><td>-1</td><td>4</td><td>0</td><td>-1</td><td>|</td><td>1500</td></tr>
+      <tr><td>-1</td><td>0</td><td>4</td><td>-1</td><td>|</td><td>2500</td></tr>
+      <tr><td>0</td><td>-1</td><td>-1</td><td>4</td><td>|</td><td>0</td></tr>
+    </table>
+    <p>↓ 数手順の行基本変形の後、対角がすべて 1、下三角がすべて 0 の上三角行列に到達:</p>
+    <table class="matrix-tbl">
+      <tr><td>1</td><td>-0.250</td><td>-0.250</td><td>0</td><td>|</td><td>750.000</td></tr>
+      <tr><td>0</td><td>1</td><td>-0.067</td><td>-0.267</td><td>|</td><td>600.000</td></tr>
+      <tr><td>0</td><td>0</td><td>1</td><td>-0.286</td><td>|</td><td>910.714</td></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>|</td><td>458.333</td></tr>
+    </table>
+  </div>
+
+  <figure class="slide-cut">
+    <img src="slides/p07.png" alt="前進消去後の上三角行列と、f4→f3→f2→f1 の順に確定していく後退代入、課題2の問い">
+    <figcaption>講義スライド p.7(第6回) — 後退代入と課題2(直接法の良い点/留意する点)</figcaption>
+  </figure>
+
+  <p><strong>後退代入(Back substitution)</strong>: 上三角の最下行から順に代入して未知数を確定する。</p>
+  <div class="example">
+    \[
+    \begin{aligned}
+    f_4 &= 458.333 \\
+    f_3 &= 910.714 - (-0.286)\times f_4 = 1041.667 \\
+    f_2 &= 600.000 - (-0.267)\times f_4 - (0.067)\times f_3 \\
+        &\quad \text{(※資料の記載どおり。符号は上三角行列の非対角成分に対応)} = 791.667 \\
+    f_1 &= 750.000 - (0.000)\times f_4 - (-0.250)\times f_3 - (-0.250)\times f_2 = 1208.333
+    \end{aligned}
+    \]
+    <p>解: \((f_1,f_2,f_3,f_4)=(1208.333,\ 791.667,\ 1041.667,\ 458.333)\)。</p>
+  </div>
+
+  <h3>典型問題と解法パターン</h3>
+  <ul>
+    <li>「1行目のピボット \(a_{11}\) で1行目を割って対角を 1 にする」→ 「2行目以下から、その1行目のスカラー倍を引いて第1列を消す」→ 次のピボット、というリズムを1〜2ステップだけ書けるようにする。</li>
+    <li>後退代入は「一番下から」であることを間違えない。</li>
+    <li>試験で数値計算を求められたら小数第3位くらいで揃える(資料はそのオーダー)。</li>
+  </ul>
+
+  <div class="caution">
+    <strong>誤解しやすい点(課題2:直接法の良い点/留意する点):</strong>
+    <ul>
+      <li><strong>良い点:</strong> 有限回の演算で厳密解(丸め誤差の範囲で)。反復収束の判定が不要。</li>
+      <li><strong>留意点1(演算量):</strong> \(N\times N\) 行列に対して演算量は \(O(N^3)\)、記憶は \(O(N^2)\)。n=101分割の \(N=10^4\) では実質的に破綻する。</li>
+      <li><strong>留意点2(疎性の破壊):</strong> 前進消去の途中で「もとは 0 だった位置」に非ゼロが埋まる(fill-in)。せっかくの疎行列が密行列化してしまう。</li>
+      <li><strong>留意点3(ピボット選択):</strong> 対角要素に 0 や極小値が出ると割り算で破綻する。ピボット交換が必要。今回の行列は対角優位なので幸いこの問題は出にくい。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 疎行列の性質を壊さない別のアプローチが反復法。次でそれを学ぶ。</p>
+</section>
+
+<!-- ============ 深掘り 5 ============ -->
+<section>
+  <h2>5. 反復法:ヤコビ法とガウス・ザイデル法</h2>
+
+  <div class="key-point">
+    <strong>定義:</strong> 各未知数について「= 4隣接点の平均」の式をそのまま <strong>更新規則</strong> と見て、初期値から順次書き換え、収束するまで繰り返す。行列を明示的に分解しないので疎性が保たれ、必要な記憶量は \(O(N)\)。
+  </div>
+
+  <figure class="slide-cut">
+    <img src="slides/p08.png" alt="ヤコビ反復法の更新式(k・k+1 が空欄)、収束判定のフローチャート、「◯◯のみを記憶すればよい」の空欄">
+    <figcaption>講義スライド p.8(第6回) — ヤコビ反復法の枠組み(講義中に空欄を埋める形式)</figcaption>
+  </figure>
+
+  <h3>ヤコビ反復法(Jacobi)</h3>
+  <p>「1ステップ全体で、次の値は<strong>全て古い値</strong>から計算する」方式。上付き括弧 \((k)\) は反復回数を表す。</p>
+  <div class="example">
+    \[
+    \begin{aligned}
+    f_1^{(k+1)} &= \tfrac{1}{4}\bigl(f_2^{\color{red}(k)} + f_3^{\color{red}(k)} + 2000 + 1000\bigr) \\
+    f_2^{(k+1)} &= \tfrac{1}{4}\bigl(f_1^{\color{red}(k)} + f_4^{\color{red}(k)} + 1000 + 500\bigr) \\
+    f_3^{(k+1)} &= \tfrac{1}{4}\bigl(f_1^{\color{red}(k)} + f_4^{\color{red}(k)} + 2000 + 500\bigr) \\
+    f_4^{(k+1)} &= \tfrac{1}{4}\bigl(f_2^{\color{red}(k)} + f_3^{\color{red}(k)} + 0 + 0\bigr)
+    \end{aligned}
+    \]
+    <p><strong>資料の空欄:</strong> 上式の左辺は <span class="blank">(k+1)</span>、右辺の \(f_j\) はすべて <span class="blank">(k)</span> と入れるのが正解。<span class="blank-note">※資料はここが全て空欄で講義中に補完する形式。試験直撃箇所。</span></p>
+    <p><strong>穴埋め問題:</strong> ヤコビ反復法では「<span class="blank">1ステップ前</span>」のみを記憶すればよい。<span class="blank-note">※資料末尾の「◯◯のみを記憶すればよい」の空欄。</span></p>
+  </div>
+
+  <figure class="slide-cut">
+    <img src="slides/p10.png" alt="上段:ヤコビ更新式と k=1 で f2=375.000 の収束表。下段:ガウス・ザイデル更新式(空欄)と k=1 で f2=562.500・約半分の反復回数で収束する表">
+    <figcaption>講義スライド p.10(第6回) — ヤコビ→ガウス・ザイデルの比較(反復回数がおよそ半減)</figcaption>
+  </figure>
+
+  <h3>ガウス・ザイデル反復法(Gauss-Seidel)</h3>
+  <p>「同じステップ内で既に更新した値があれば、それを使ってしまう」方式。順序 \(f_1\to f_2\to f_3\to f_4\) で更新するなら、</p>
+  <div class="example">
+    \[
+    \begin{aligned}
+    f_1^{(k+1)} &= \tfrac{1}{4}\bigl(f_2^{\color{red}(k)} + f_3^{\color{red}(k)} + 2000 + 1000\bigr) \\
+    f_2^{(k+1)} &= \tfrac{1}{4}\bigl(f_1^{\color{blue}(k+1)} + f_4^{\color{red}(k)} + 1000 + 500\bigr) \\
+    f_3^{(k+1)} &= \tfrac{1}{4}\bigl(f_1^{\color{blue}(k+1)} + f_4^{\color{red}(k)} + 2000 + 500\bigr) \\
+    f_4^{(k+1)} &= \tfrac{1}{4}\bigl(f_2^{\color{blue}(k+1)} + f_3^{\color{blue}(k+1)} + 0 + 0\bigr)
+    \end{aligned}
+    \]
+    <p><strong>資料の空欄:</strong> 上式は「更新済みには \((k+1)\)、まだ古いままには \((k)\)」を入れる。<br>
+    左辺は全て \((k+1)\)。右辺は <em>更新順で見て既に決まっている変数だけ</em> \((k+1)\) を使う点がヤコビとの唯一の違い。</p>
+  </div>
+
+  <h3>2つの違いを数値で見る(資料の収束表より)</h3>
+  <p>同じ初期値 \((0,0,0,0)\) から出発して、収束閾値付近に達するまでの反復回数を比較する。</p>
+  <table>
+    <tr><th>方法</th><th>k=1 の \(f_2\) 値</th><th>収束に必要な反復回数(資料の表より)</th></tr>
+    <tr><td>ヤコビ</td><td>375.000(古い \(f_1=0\) を使う)</td><td>約16回</td></tr>
+    <tr><td>ガウス・ザイデル</td><td>562.500(更新後の \(f_1=750\) を使う)</td><td>約8〜10回</td></tr>
+  </table>
+  <p><strong>ガウス・ザイデルはヤコビのおよそ半分の反復回数で収束</strong> する。理由: 更新の直後の情報を即座に反映するので情報伝搬が速いため。</p>
+
+  <figure class="slide-cut">
+    <img src="slides/p09.png" alt="ヤコビ反復の空欄式と、初期値 0,0,0,0 から k=16 で収束していく数表(f1,f2,f3,f4 の推移)">
+    <figcaption>講義スライド p.9(第6回) — ヤコビ反復の収束の様子(ゼロ初期値からおよそ16回で収束)</figcaption>
+  </figure>
+
+  <h3>反復の流れ(共通)</h3>
+  <div class="example">
+    <p>資料のフローチャートを言葉で書き下すと:</p>
+    <ol>
+      <li>初期推定値 \((f_1^{(0)}, f_2^{(0)}, \ldots)\) を設定</li>
+      <li>更新式で全点を1回更新</li>
+      <li>収束判定(前回値との差が閾値以下か)</li>
+      <li>収束していなければ 2 に戻る、収束していれば終了</li>
+    </ol>
+    <p>収束判定は例えば \(\max_i |f_i^{(k+1)}-f_i^{(k)}| < \varepsilon\) を使う。</p>
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li><strong>収束の保証:</strong> 反復法は常に収束するわけではない。ラプラス方程式の差分行列は「対角優位(<em>strictly diagonally dominant</em>)」または「正定値対称」なので、ヤコビ・ガウス・ザイデルの両方が収束することが保証されている。</li>
+      <li><strong>更新順序に依存:</strong> ガウス・ザイデルは \(f_1\to f_2\to \ldots\) の順に依存するので、順序を変えると収束の速さが変わる(結果自体は同じに収束)。ヤコビは順序に無依存。</li>
+      <li><strong>穴埋めの \((k)\) と \((k+1)\) の使い分け</strong> は必ず頭で追える状態にしておく。<em>ヤコビは右辺すべて \((k)\) / ガウス・ザイデルは既に更新した変数だけ \((k+1)\)</em>。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ ここまでを踏まえて、直接法と反復法をどう使い分けるかを整理する。</p>
+</section>
+
+<!-- ============ 深掘り 6 ============ -->
+<section>
+  <h2>6. 直接法 vs 反復法:使い分け(課題2・課題3のまとめ)</h2>
+
+  <div class="key-point">
+    <strong>使い分けの原則:</strong> 小さくて密な問題 → 直接法。大きくて疎な問題(まさに今回の PDE 差分行列) → 反復法。
+  </div>
+
+  <table>
+    <tr><th>観点</th><th>直接法(ガウス消去)</th><th>反復法(ヤコビ / ガウス・ザイデル)</th></tr>
+    <tr><td>解の性質</td><td>有限回で厳密解(丸め誤差のみ)</td><td>近似解を反復で更新、収束判定が必要</td></tr>
+    <tr><td>演算量</td><td>\(O(N^3)\)</td><td>1反復あたり \(O(\text{非ゼロ数})=O(N)\)。反復回数 × これで、合計は問題依存</td></tr>
+    <tr><td>記憶量</td><td>\(O(N^2)\)。疎行列でも fill-in で密化する</td><td>\(O(N)\)。行列を明示的に作らず更新式だけ持てばよい</td></tr>
+    <tr><td>疎性の扱い</td><td>消去中に埋まる(fill-in)</td><td>更新式ベースなので保存される</td></tr>
+    <tr><td>初期値依存</td><td>不要</td><td>初期値の良し悪しで反復回数が大きく変わる(要点7参照)</td></tr>
+    <tr><td>収束保証</td><td>常に得られる(可逆なら)</td><td>行列が対角優位か正定値対称なら収束</td></tr>
+    <tr><td>大規模問題(n=101分割など)</td><td>非現実的</td><td>実用的</td></tr>
+  </table>
+
+  <h3>論述問題テンプレート</h3>
+  <p><strong>直接法の良い点:</strong> 厳密解が有限回で得られる/収束判定が不要/理論的な扱いがしやすい。<br>
+  <strong>直接法の留意点:</strong> 演算量 \(O(N^3)\) と記憶量 \(O(N^2)\) が大きい/疎性が消去過程で失われる(fill-in)/大規模問題には不向き。</p>
+  <p><strong>反復法の良い点:</strong> 記憶量が \(O(N)\) と小さい/疎行列の構造をそのまま活用できる/大規模問題向き/更新規則が単純で並列化しやすい(特にヤコビ)。<br>
+  <strong>反復法の留意点:</strong> 収束するかどうかは行列の性質に依存/収束判定の閾値を設定する必要/反復回数は初期値と条件数に依存/得られるのは近似解。</p>
+
+  <div class="caution">
+    <strong>試験での書き分け:</strong> 「良い点と留意する点」を聞かれたら、必ず<em>両方</em>書く。片方だけでは減点対象になりやすい。定量的な話(演算量・記憶量のオーダー)と定性的な話(疎性の保存など)を1つずつ入れると強い。
+  </div>
+
+  <p class="bridge">→ 最後に、反復法をさらに速くする工夫を見る。</p>
+</section>
+
+<!-- ============ 深掘り 7 ============ -->
+<section>
+  <h2>7. 初期値の工夫:反復回数を減らす</h2>
+
+  <div class="key-point">
+    <strong>核心:</strong> 反復法は「初期値からどれだけ真の解に近いところから出発できるか」で反復回数が決まる。<strong>境界値から素直な推定値を作って初期値にする</strong> と、ゼロ初期値より半分近くまで反復回数を落とせる。
+  </div>
+
+  <figure class="slide-cut">
+    <img src="slides/p11.png" alt="格子内に赤丸で描かれた良い初期推定値の位置、反復のフローチャート、k=0 で 1187.5 等から始めて8回で収束する数表、課題3">
+    <figcaption>講義スライド p.11(第6回) — 初期値の工夫(赤丸:近傍境界の平均を初期値に)と課題3</figcaption>
+  </figure>
+
+  <h3>資料の一例(課題3後半)</h3>
+  <p>資料では、内部の各点について「その点に最も近い境界値の平均値」のような <strong>境界値から作った良い初期推定値</strong> を使うことが提示されている(赤丸で示された「近い境界の平均」)。</p>
+  <div class="example">
+    <p>資料の初期値(赤丸で示された箇所の意味):</p>
+    <table>
+      <tr><th>k</th><th>f<sub>1</sub></th><th>f<sub>2</sub></th><th>f<sub>3</sub></th><th>f<sub>4</sub></th></tr>
+      <tr><td>0(良い初期値)</td><td>1187.5</td><td>812.5</td><td>1062.5</td><td>437.5</td></tr>
+      <tr><td>1</td><td>1218.75</td><td>789.06</td><td>1039.06</td><td>457.03</td></tr>
+      <tr><td>...</td><td colspan="4">数ステップで収束</td></tr>
+      <tr><td>8(収束)</td><td>1208.333</td><td>791.667</td><td>1041.667</td><td>458.333</td></tr>
+    </table>
+    <p>ゼロ初期値では16回程度かかったヤコビも、こうした「境界の平均」から始めると <strong>8回程度</strong> まで縮まる。</p>
+  </div>
+
+  <h3>どうやって初期値を作るか(このスライドの読み方)</h3>
+  <p>資料の赤丸は、各内部点を中心とする「近傍の境界値」を選んで平均している。物理的には<strong>「その点付近の電位は、その周りの境界電位の平均に近いはず」</strong> という当たり前の予想を初期値に使う戦略。</p>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong>
+    <ul>
+      <li>初期値を変えても<em>最終的な解は同じ</em>(収束先は一意)。変わるのは<em>収束までの反復回数</em>だけ。</li>
+      <li>初期値の設計は問題依存。ラプラス方程式では「境界値の平均・平滑化」がよく使われるが、他のPDEでは事情が違う。</li>
+      <li>より本格的な高速化としては、SOR法(逐次過緩和)や多重格子法(マルチグリッド)があるが、この講義では扱わない。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次回(その3)では熱伝導方程式(時間発展あり)に進む。時間方向にどう差分を取るか(陽解法・陰解法)がテーマになるはず。</p>
+</section>
+
+<!-- ============ 最終まとめ表 ============ -->
+<section>
+  <h2>出題予測の総まとめ</h2>
+  <table class="pred-tbl">
+    <tr><th>タイプ</th><th>予想される問い</th><th>該当要点</th></tr>
+    <tr><td>手計算</td><td>4×4格子の連立方程式を組み立てよ(空欄の行列を埋める)</td><td>要点2</td></tr>
+    <tr><td>手計算</td><td>ガウス消去法で前進消去1〜2ステップを実行</td><td>要点4</td></tr>
+    <tr><td>穴埋め</td><td>ヤコビ / ガウス・ザイデルの更新式で \((k)\) か \((k+1)\) を判別</td><td>要点5</td></tr>
+    <tr><td>穴埋め</td><td>「ヤコビ反復法は◯◯のみを記憶すればよい」→ 1ステップ前</td><td>要点5</td></tr>
+    <tr><td>数え上げ</td><td>「n=101分割で非ゼロ成分の割合を求めよ」</td><td>要点3</td></tr>
+    <tr><td>論述(短)</td><td>「直接法の長所と留意点を各2つ述べよ」</td><td>要点6</td></tr>
+    <tr><td>論述(短)</td><td>「ヤコビとガウス・ザイデルの違いを式で説明せよ」</td><td>要点5</td></tr>
+    <tr><td>論述(短)</td><td>「反復法で初期値の工夫が反復回数に与える影響を説明せよ」</td><td>要点7</td></tr>
+    <tr><td>横断</td><td>「ラプラス方程式の差分化行列が疎になる理由と、それが解法選択に与える意味を述べよ」</td><td>要点1→3→6</td></tr>
+  </table>
+
+  <h3>試験前日の最短復習リスト</h3>
+  <ol>
+    <li>「\(f_{i,j}=\tfrac{1}{4}\sum\)」の平均式(要点1) — 5秒</li>
+    <li>4×4の係数行列と右辺ベクトル(要点2) — 手で1回書けるように</li>
+    <li>1行の非ゼロ成分の数え方(要点3)</li>
+    <li>ガウス消去法の2段階(前進消去+後退代入)の名称と役割(要点4)</li>
+    <li>ヤコビ / ガウス・ザイデルの式で \((k)\) と \((k+1)\) の使い分け(要点5)</li>
+    <li>直接法・反復法の長短の各2項目(要点6)</li>
+  </ol>
+</section>
+
+</body>
+</html>

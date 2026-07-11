@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>数値解析 第9回 - 連立一次方程式・傾斜法(最急降下法)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #333;
+  border-left: 6px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.05em;
+  margin-top: 1.5em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.key-point {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.example {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.roadmap-section {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 1em 1.5em;
+  margin: 1em 0 2em;
+  border-radius: 4px;
+}
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.9em 0; }
+.roadmap .why {
+  font-size: 0.9em;
+  color: #666;
+  display: inline-block;
+  margin-top: 0.2em;
+}
+.bridge {
+  font-size: 0.95em;
+  color: #555;
+  margin-top: 1.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #ccc;
+}
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; vertical-align: top; }
+th { background: #f0f0f0; }
+.blank-fill {
+  background: #fff3cd;
+  padding: 0.15em 0.35em;
+  border: 1px dashed #b8860b;
+  font-weight: bold;
+}
+.emphasis-red { color: #c62828; font-weight: bold; }
+.small { font-size: 0.9em; color: #666; }
+.derive {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  border-radius: 4px;
+}
+.slide-cut { margin: 1em 0; text-align: center; }
+.slide-cut img { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+.slide-cut figcaption { font-size: 0.85em; color: #666; margin-top: 0.3em; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 第9回: 連立一次方程式・傾斜法 (最急降下法)</h1>
+
+<p class="small">担当: 若尾真治 / 日付: 2026-06-16 / 電気・情報生命工学科 2年<br>
+資料内の <span class="blank-fill">黄色マーカー</span> は元スライドの穴埋め箇所 (講義中の口頭補完 → 試験に出やすい)。</p>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+  <h2 style="border-left:none; padding-left:0; margin-top:0.5em;">学習ロードマップ</h2>
+  <p>この順で進める。前提依存 (問題設定 → 反復スキーム → 物差し → $V_k$ → $s_k$ → まとめ) を最優先にした。</p>
+  <ol class="roadmap">
+    <li>
+      <strong>1. 問題設定: なぜ連立一次方程式か / 対称正定値行列 A [★★☆]</strong> — 偏微分方程式の離散化から $Ax=b$ が出てくる。$A$ が対称正定値であることが以降の議論の前提。<br>
+      <span class="why">なぜ最初: 全ての導出が「$A$ は対称正定値」に依存するため、この前提を落とすと後の式変形が意味を失う。</span>
+    </li>
+    <li>
+      <strong>2. 傾斜法の一般形 $y_{k+1} = y_k + s_k V_k$ [★★★]</strong> — 反復1ステップを「大きさ$s_k$ × 方向$V_k$」に分解する枠組み。<br>
+      <span class="why">なぜここ: 最急降下法・共役勾配法の共通骨格。この式を暗記していると全体が繋がる。</span>
+    </li>
+    <li>
+      <strong>3. 「近さ」の物差し $f(y) = (y - \tilde x,\, A(y - \tilde x))$ [★★★]</strong> — 誤差の A-ノルム二乗。これを最小化する問題に翻訳する。<br>
+      <span class="why">なぜここ: $s_k$ の決定に $f$ の展開が使われる。$f$ の意味を掴んでいないと次の展開がブラックボックスになる。</span>
+    </li>
+    <li>
+      <strong>4. 修正方向 $V_k$ = 残差 $r_k = b - Ay_k$ [★★★]</strong> — なぜ残差方向に降りるのか。$r$ と真の誤差 $y - \tilde x$ の関係。<br>
+      <span class="why">なぜここ: $V_k = r_k$ と決めた瞬間に「最急降下法」に確定する。残差を計算に使える (真の誤差は計算できない) 点が実装上の要。</span>
+    </li>
+    <li>
+      <strong>5. 修正の大きさ $s_k = (r_k, r_k) / (r_k, A r_k)$ の導出 [★★★]</strong> — $f(y + sr)$ を $s$ の二次関数に展開して最小化。対称性 $(c, Ae) = (Ac, e)$ を使う。<br>
+      <span class="why">なぜここ: <b>穴埋め空欄</b>の箇所。導出 (二次関数の頂点) を丸ごと書かせる論証問題として狙われやすい。</span>
+    </li>
+    <li>
+      <strong>6. 最急降下法アルゴリズム全体 [★★★]</strong> — 手順(1)〜(4) + 収束判定 $|r_k| &lt; \varepsilon |b|$ を通し。<br>
+      <span class="why">なぜここ: 課題2 (3×3の具体計算) の型。試験の計算問題として最有力。</span>
+    </li>
+    <li>
+      <strong>7. 幾何イメージ (等高線と修正ベクトル) [★★☆]</strong> — $f(y)$ の等高線を降りていく絵。<br>
+      <span class="why">なぜここ: 図示問題対策。「最急降下」という名前の由来がここで初めて腑に落ちる。</span>
+    </li>
+    <li>
+      <strong>8. 疎行列とメモリ (課題1) [★★☆]</strong> — 反復法では非ゼロ成分だけ持てば十分な理由。<br>
+      <span class="why">なぜここ: 直接法(ガウス消去=fill-in発生)との対比。論述問題向け。</span>
+    </li>
+    <li>
+      <strong>9. 共役勾配法との位置付け (参考) [★☆☆]</strong> — 最急降下法の弱点と、CG法での改善点を一言。<br>
+      <span class="why">なぜここ: 講義では「※参考」扱い。試験では出にくいが、方向 $V_k$ の取り方が違うだけ、という認識だけ持っておく。</span>
+    </li>
+  </ol>
+
+  <h3>出題予測 (問題タイプ × 該当要点)</h3>
+  <table>
+    <tr><th>問題タイプ</th><th>該当要点</th><th>予想配点感</th></tr>
+    <tr><td>定義・穴埋め</td><td>要点2 ($y_{k+1}=y_k+s_kV_k$ の各項の名前), 要点3 ($f$ の定義), 要点4 ($r$ の定義)</td><td>低〜中</td></tr>
+    <tr><td>論証・導出</td><td><b>要点5</b> ($s_k$ の閉形式導出 = 空欄箇所), 要点8 (疎行列でメモリ削減できる理由)</td><td>高</td></tr>
+    <tr><td>計算</td><td><b>要点6</b> (3×3行列で $k=0,1$ を手計算 = 課題2の型)</td><td>高</td></tr>
+    <tr><td>図示</td><td>要点7 (等高線と $y_k \to y_{k+1}$ のベクトル)</td><td>低</td></tr>
+  </table>
+</section>
+
+<!-- ============ 深掘り 1 ============ -->
+<section>
+<h2>1. 問題設定: なぜ連立一次方程式か / 対称正定値行列 A</h2>
+
+<div class="key-point">
+<strong>結論:</strong> 偏微分方程式の離散化 (第6回) からは $n \times n$ 行列 $A$ をもつ連立一次方程式 $Ax = b$ が出る。本回では $A$ が <b>対称かつ正定値</b> であることを前提にする。
+</div>
+
+<h3>復習: PDE → 連立一次方程式</h3>
+<div class="example">
+<p>ラプラス方程式 $\nabla^2 f = 0$ を格子上で離散化すると、各内部節点で「4隣接節点平均」の式ができる。冒頭スライドの $3\times 3$ 内部節点例では:</p>
+\[
+f_1 = \frac{1}{4}(f_2 + f_3 + 2000 + 1000), \quad \dots
+\]
+<p>これを整理すると次の $4\times 4$ 連立一次方程式になる:</p>
+\[
+\begin{bmatrix} 4 & -1 & -1 & 0 \\ -1 & 4 & 0 & -1 \\ -1 & 0 & 4 & -1 \\ 0 & -1 & -1 & 4 \end{bmatrix}
+\begin{bmatrix} f_1 \\ f_2 \\ f_3 \\ f_4 \end{bmatrix}
+= \begin{bmatrix} 3000 \\ 1500 \\ 2500 \\ 0 \end{bmatrix}
+\]
+<p>対角に4、非対角に-1がぱらぱら → 対称・疎・対角優位。これが「電気系で頻出する $A$」の典型例。</p>
+</div>
+
+<h3>対称正定値の定義 (この講義での定義)</h3>
+<p>行列 $A \in \mathbb R^{n\times n}$ が <b>対称正定値</b> とは、次の2条件を満たすこと:</p>
+<ul>
+  <li>対称: $A^T = A$</li>
+  <li>正定値: 任意の $n$ 次元ベクトル $x$ に対して $(x, Ax) \geq 0$、かつ等号成立は $x = 0$ の場合のみ</li>
+</ul>
+<p>ここで $(x, y) = x^T y = x_1 y_1 + \cdots + x_n y_n$ は内積 (スライドのメモ)。</p>
+
+<h3>典型問題</h3>
+<p>「与えられた行列が対称正定値であることを示せ」→ 対称は $A^T=A$ を確認、正定値は $(x, Ax)$ を成分計算して完全平方の和にまとめるか、固有値が全て正であることを示す。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> $A$ が対称正定値でない場合、最急降下法をそのまま適用しても収束保証が崩れる。$f(y) = (y - \tilde x, A(y - \tilde x))$ が「$y = \tilde x$ で唯一最小」となるのは正定値のときだけ。この前提は導入時に必ず断ってあり、試験でも省略しない。
+</div>
+
+<p class="bridge">→ 次: この $Ax=b$ をどうやって反復で解くか。1ステップの一般形を押さえる。</p>
+</section>
+
+<!-- ============ 深掘り 2 ============ -->
+<section>
+<h2>2. 傾斜法の一般形 $y_{k+1} = y_k + s_k V_k$</h2>
+
+<div class="key-point">
+<strong>核となる更新式 (暗記):</strong>
+\[
+y_{k+1} = y_k + s_k V_k
+\]
+$y_k$ = 反復 $k$ 回目の近似解、$s_k$ = 修正の <b>大きさ (スカラ)</b>、$V_k$ = 修正の <b>方向 (ベクトル)</b>。
+</div>
+
+<h3>アナロジー: 山下りゲーム</h3>
+<div class="example">
+<p>目隠しで山の中に立っている。ゴールは谷底 $\tilde x$。一歩踏み出すとき、決めることは2つしかない:</p>
+<ul>
+  <li><b>どっちに踏み出すか</b> (方向 $V_k$)</li>
+  <li><b>どのくらいの歩幅で踏み出すか</b> (大きさ $s_k$)</li>
+</ul>
+<p>方向を「一番急な下り坂」に取り、歩幅を「その方向で一番下まで行ける長さ」に取ると <b>最急降下法</b>。方向の取り方を工夫すると共役勾配法などの別の手法になる。</p>
+</div>
+
+<h3>典型問題</h3>
+<p>穴埋め「$y_{k+1} = y_k + $ □ □ について、□ にそれぞれ何が入り、それぞれ何と呼ぶか答えよ」→ $s_k$ (修正の大きさ・スカラ)、$V_k$ (修正の方向・ベクトル)。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> $s_k$ はスカラ、$V_k$ はベクトル。単なる掛け算ではなく <b>スカラ倍</b>。$y_{k+1}, y_k, V_k$ は全て $n$ 次元ベクトル。
+</div>
+
+<p class="bridge">→ 次: 「良い方向」「良い大きさ」を決めるためには、まず「良い」を定義する物差しが要る。</p>
+</section>
+
+<!-- ============ 深掘り 3 ============ -->
+<section>
+<h2>3. 「近さ」の物差し $f(y)$</h2>
+
+<div class="key-point">
+<strong>定義:</strong>
+\[
+f(y) = (y - \tilde x,\, A(y - \tilde x)) \quad \cdots \text{①}
+\]
+真の解 $\tilde x$ と近似解 $y$ の <b>ずれのA-ノルム二乗</b>。$f(y) \to 0$ となる $y$ を見つければ $y \to \tilde x$。
+</div>
+
+<h3>この物差しの気持ち</h3>
+<div class="example">
+<p>単純なユークリッド距離 $|y - \tilde x|^2$ ではなく、間に $A$ を挟むのがポイント。$A$ が対称正定値なので $f(y) \geq 0$ が保証され、等号成立は $y = \tilde x$ の場合のみ (正定値の定義そのもの)。</p>
+<p>幾何的には $f(y) = \text{const}$ が楕円 (2次元の場合) を描き、$\tilde x$ を中心とする同心楕円の等高線になる。要点7の図がこれ。</p>
+</div>
+
+<h3>この物差しの都合が良い理由</h3>
+<ul>
+  <li>$y$ について <b>二次関数</b> (最小値問題を頂点計算に帰着できる)</li>
+  <li>$A$ の対称性から $\nabla f(y) = 2A(y - \tilde x) = -2r$ になり、勾配が残差で書ける</li>
+</ul>
+
+<h3>典型問題</h3>
+<p>「$f(y)$ を書き下し、これを最小化することが $Ax=b$ を解くことと同値である理由を述べよ」→ $A$ が対称正定値なので $f(y) \geq 0$、等号は $y - \tilde x = 0$ すなわち $y = \tilde x$ のみ。よって $f$ の最小化 ⇔ 真の解の探索。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> $f$ の定義には <b>真の解 $\tilde x$ 自体が入っている</b>。$\tilde x$ は未知なのに $f$ が計算できるのか? → 答: $f$ の値そのものは計算しない。$f$ の <b>比較・展開</b> だけを使い、最終的には残差 $r = b - Ay$ に書き換えて計算可能な量にする (次項)。
+</div>
+
+<p class="bridge">→ 次: $f$ を実際に使うため、$y - \tilde x$ を計算可能な量 (残差) に置き換える。</p>
+</section>
+
+<!-- ============ 深掘り 4 ============ -->
+<section>
+<h2>4. 修正方向 $V_k$ = 残差 $r_k = b - A y_k$</h2>
+
+<div class="key-point">
+<strong>残差ベクトルの定義と性質:</strong>
+\[
+r = b - Ay = A\tilde x - Ay = -A(y - \tilde x) \quad \cdots \text{②}
+\]
+残差は「(誤差)を$-A$倍したもの」。最急降下法では <b>$V_k = r_k$</b> と取る。
+</div>
+
+<h3>なぜ残差方向か</h3>
+<div class="example">
+<p>物差し $f(y)$ の勾配は</p>
+\[
+\nabla f(y) = 2 A (y - \tilde x) = -2 r
+\]
+<p>すなわち $-\nabla f$ (最も速く $f$ が減る方向) が $r$ と同じ向き。「最急降下」とは「勾配の逆向きに進む」こと。</p>
+<p>加えて実装上の利点: <b>$r$ は $b - Ay$ で計算可能</b> ($\tilde x$ を使わない)。真の誤差 $y - \tilde x$ は $\tilde x$ が未知なので直接計算できないが、残差なら計算できる。</p>
+</div>
+
+<h3>誤差と残差の関係 (等式②)</h3>
+<div class="derive">
+\[
+r = b - Ay
+\]
+両辺で $b = A \tilde x$ を使うと
+\[
+r = A\tilde x - Ay = -A(y - \tilde x)
+\]
+これを覚えておくと要点5の展開で「$(y - \tilde x)$」と「$r$」の変換ができる。
+</div>
+
+<h3>典型問題</h3>
+<p>「残差ベクトル $r_k$ を定義し、誤差 $y_k - \tilde x$ との関係を示せ」→ 上の等式② を書く。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong>
+<ul>
+  <li>残差 $r = b - Ay$ と誤差 $y - \tilde x$ は <b>別物</b>。混同すると符号を落とす。$r = -A(y-\tilde x)$。</li>
+  <li>$V_k = r_k$ は <b>最急降下法の選択</b> であって、傾斜法一般の性質ではない。共役勾配法では $V_k$ に別の方向 (過去の方向との「A-直交」を要求) を取る。</li>
+</ul>
+</div>
+
+<p class="bridge">→ 次: 方向が決まったので、次はその方向にどれだけ進むか ($s_k$) を最適化する。</p>
+</section>
+
+<!-- ============ 深掘り 5 ============ -->
+<section>
+<h2>5. 修正の大きさ $s_k$ の導出 (最重要・穴埋め箇所)</h2>
+
+<div class="key-point">
+<strong>結論 (④の穴埋め):</strong>
+\[
+\boxed{\; s_k = \frac{(r_k, r_k)}{(r_k, A r_k)} \;}
+\]
+「今の残差の自分自身との内積」を「残差の$A$による重み付き内積」で割ったもの。<b>スライドで空欄になっていた式</b>。
+</div>
+
+<h3>導出フロー (③の展開 → ④の $s$ で最小化)</h3>
+
+<p>方向を $V = r$ に固定し、$f(y + sr)$ を $s$ の関数として展開する。</p>
+
+<div class="derive">
+<p>①より、$f(y+sr) = (y+sr-\tilde x,\, A(y+sr-\tilde x))$。$(y-\tilde x)$ と $sr$ に分けて内積の双線形性で展開:</p>
+\[
+\begin{aligned}
+f(y+sr) &= (y-\tilde x + sr,\, A(y-\tilde x) + sAr) \\
+&= (y-\tilde x, A(y-\tilde x)) + (y-\tilde x, sAr) + (sr, A(y-\tilde x)) + (sr, sAr)
+\end{aligned}
+\]
+<p>ここで <b>$A$ の対称性</b> より $(c, Ae) = (Ae, c) = (Ac, e)$ が成り立つので、真ん中の2項をまとめる:</p>
+\[
+(y-\tilde x, sAr) + (sr, A(y-\tilde x)) = 2s\,(r, A(y-\tilde x))
+\]
+<p>②より $A(y - \tilde x) = -r$ を使うと $(r, A(y-\tilde x)) = -(r, r)$。したがって:</p>
+\[
+f(y+sr) = f(y) - 2s(r, r) + s^2 (r, Ar) \quad \cdots \text{③}
+\]
+</div>
+
+<p>③は <b>$s$ の二次関数</b> ($s^2$ の係数 $(r,Ar) &gt; 0$ なので下に凸)。頂点で最小になる。$s$ で微分して0とおくと:</p>
+
+<div class="derive">
+\[
+\frac{d}{ds} f(y+sr) = -2(r, r) + 2s(r, Ar) = 0
+\]
+\[
+\Rightarrow \quad s = \frac{(r, r)}{(r, Ar)} \quad \cdots \text{④}
+\]
+</div>
+
+<h3>④を③に代入するとどうなるか (もう一つの空欄)</h3>
+<div class="derive">
+<p>$s$ に④を代入:</p>
+\[
+\begin{aligned}
+f(y+sr) &= f(y) - 2\cdot\frac{(r,r)}{(r,Ar)}(r,r) + \left(\frac{(r,r)}{(r,Ar)}\right)^2 (r,Ar) \\
+&= f(y) - \frac{2(r,r)^2}{(r,Ar)} + \frac{(r,r)^2}{(r,Ar)} \\
+&= f(y) - \frac{(r,r)^2}{(r,Ar)}
+\end{aligned}
+\]
+<p>$(r,r)^2 / (r,Ar) \geq 0$ なので、必ず $f(y+sr) \leq f(y)$。等号は $r = 0$ (=$y=\tilde x$) のときのみ。<b>各反復で $f$ が単調減少する</b> ことがここで示される。</p>
+</div>
+
+<div class="example">
+<strong>覚え方:</strong> 「$s = (r,r) / (r,Ar)$」= 分子は残差の長さ二乗、分母は残差を $A$ で重み付けした二次形式。<b>次元的にも $s$ = (長さ²)/(長さ²) = 無次元</b>のスカラになる。
+</div>
+
+<h3>典型問題</h3>
+<p><b>この導出丸ごとが試験に出る可能性が最も高い。</b> 「$f(y+sr)$ を $s$ の関数として展開し、$f$ を最小にする $s$ を求めよ」→ ③の展開 → 微分 → ④ の3ステップを書き切る。$A$ の対称性を使う箇所 (2つの内積の項の統合) を明示すること。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong>
+<ul>
+  <li>展開の途中で $(c, Ae) = (Ac, e)$ を使う。これは <b>$A$ が対称</b> だからこそ成立。対称でなければこの導出は破綻する (要点1の前提が効いてくる)。</li>
+  <li>$s^2$ の係数 $(r, Ar) &gt; 0$ が言えるのは <b>$A$ が正定値</b> だから (かつ $r \neq 0$)。$(r,Ar) \leq 0$ なら最小値ではなく最大値になってしまう。</li>
+  <li>展開の $s^0$, $s^1$, $s^2$ の係数を書き分ける。$f(y)$ 部分は $s$ に依らないので微分で消える。</li>
+</ul>
+</div>
+
+<p class="bridge">→ 次: $V_k = r_k$ と $s_k$ が確定したので、これをアルゴリズムとして通しで並べる。</p>
+</section>
+
+<!-- ============ 深掘り 6 ============ -->
+<section>
+<h2>6. 最急降下法アルゴリズム全体</h2>
+
+<div class="key-point">
+<strong>手順 (資料原文):</strong>
+<ol>
+  <li>第0近似解 $y_0$ を用意</li>
+  <li>$r_0 = b - A y_0$</li>
+  <li>ループ (while $|r_k| &gt; \varepsilon |b|$ do):
+    <ol>
+      <li>$s_k = \dfrac{(r_k, r_k)}{(r_k, A r_k)}$</li>
+      <li>$y_{k+1} = y_k + s_k r_k$</li>
+      <li>$r_{k+1} = b - A y_{k+1}$ (次の反復用)</li>
+      <li>$k \leftarrow k+1$</li>
+    </ol>
+  </li>
+</ol>
+</div>
+
+<h3>1反復あたりの計算コスト</h3>
+<table>
+<tr><th>演算</th><th>コスト (密行列)</th><th>コスト (疎行列で非ゼロ数 $\mathrm{nnz}$)</th></tr>
+<tr><td>$Ar_k$ (行列-ベクトル積)</td><td>$O(n^2)$</td><td>$O(\mathrm{nnz})$</td></tr>
+<tr><td>$(r_k, r_k)$, $(r_k, Ar_k)$ (内積)</td><td>$O(n)$</td><td>$O(n)$</td></tr>
+<tr><td>$y_{k+1} = y_k + s_k r_k$ (ベクトル和)</td><td>$O(n)$</td><td>$O(n)$</td></tr>
+</table>
+<p>支配項は $Ar_k$。疎行列なら1反復 $O(\mathrm{nnz})$ で済み、ガウス消去の $O(n^3)$ より圧倒的に安い (要点8で詳述)。</p>
+
+<h3>課題2の型 (試験でこの型が出る想定)</h3>
+<div class="example">
+<p>問題:</p>
+\[
+A = \begin{bmatrix} 4 & 1 & 1 \\ 1 & 3 & 1 \\ 1 & 1 & 2 \end{bmatrix}, \quad
+b = \begin{bmatrix} 16.41 \\ 10.42 \\ 12.44 \end{bmatrix}, \quad
+y_0 = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}
+\]
+<p>収束判定 $|r_k| &lt; 0.1$。</p>
+
+<p><b>ステップ0 (初期):</b></p>
+\[
+A y_0 = \begin{bmatrix}6 \\ 5 \\ 4\end{bmatrix}, \quad
+r_0 = b - Ay_0 = \begin{bmatrix}10.41 \\ 5.42 \\ 8.44\end{bmatrix}
+\]
+\[
+|r_0| = \sqrt{10.41^2 + 5.42^2 + 8.44^2} \approx \sqrt{108.4 + 29.4 + 71.2} \approx \sqrt{209.0} \approx 14.46
+\]
+<p><b>ステップ1 ($s_0$ と $y_1$):</b></p>
+\[
+(r_0, r_0) \approx 209.0
+\]
+\[
+A r_0 \approx \begin{bmatrix}4\cdot10.41 + 5.42 + 8.44 \\ 10.41 + 3\cdot5.42 + 8.44 \\ 10.41 + 5.42 + 2\cdot8.44\end{bmatrix}
+= \begin{bmatrix}55.5 \\ 35.1 \\ 32.7\end{bmatrix}
+\]
+\[
+(r_0, Ar_0) \approx 10.41\cdot55.5 + 5.42\cdot35.1 + 8.44\cdot32.7 \approx 578 + 190 + 276 = 1044
+\]
+\[
+s_0 = \frac{209.0}{1044} \approx 0.200
+\]
+\[
+y_1 = y_0 + s_0 r_0 \approx \begin{bmatrix}1 \\ 1 \\ 1\end{bmatrix} + 0.200 \begin{bmatrix}10.41 \\ 5.42 \\ 8.44\end{bmatrix}
+\approx \begin{bmatrix}3.08 \\ 2.08 \\ 2.69\end{bmatrix}
+\]
+<p>資料の収束グラフによれば $k=6$ 頃に $|r_k| &lt; 0.1$ を達成する。厳密な真の解は $\tilde x = (3.41, 2.42, 4.44)^T$ 近辺。</p>
+</div>
+
+<h3>典型問題</h3>
+<p>3×3 の $A, b, y_0$ を与えられて「反復 $k=0, 1$ を計算せよ」。手計算パターン: $Ay_k \to r_k \to |r_k| \to Ar_k \to (r_k,r_k), (r_k,Ar_k) \to s_k \to y_{k+1}$。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong>
+<ul>
+  <li>収束判定は $|r_k| &lt; \varepsilon \cdot |b|$ (相対誤差) が本来の形。課題2では $|r_k| &lt; 0.1$ の絶対値指定なので混同しない。</li>
+  <li>$y_{k+1}$ を出したら次のループ頭で <b>$r_{k+1}$ を再計算する必要がある</b>。$r_{k+1} = r_k - s_k A r_k$ で漸化的に更新することもできる (行列-ベクトル積を1回節約する定石)。</li>
+  <li>$Ar_k$ は $s_k$ の計算にも $y_{k+1}$ の残差更新にも使うので、<b>1反復で1回だけ計算して使い回す</b>。</li>
+</ul>
+</div>
+
+<p class="bridge">→ 次: この反復を絵にすると、$f$ の等高線を下っていく様子が見える。</p>
+</section>
+
+<!-- ============ 深掘り 7 ============ -->
+<section>
+<h2>7. 幾何イメージ (等高線と修正ベクトル)</h2>
+
+<div class="key-point">
+$f(y)$ は $A$ の固有ベクトルを軸とする楕円面 (2次元なら楕円)。反復は「等高線 $f = \text{const}$」を1つずつ内側の楕円に乗り換えていく動き。中心が真の解 $\tilde x$。
+</div>
+
+<h3>資料の図の読み方</h3>
+<div class="example">
+<p>資料11ページの絵:</p>
+<ul>
+  <li>楕円の同心リング = $f(y) = \text{const}$ の等高線 (中心が $\tilde x$)</li>
+  <li>$y_0$ から出発。ベクトル $s_0 V_0$ で1歩進んで $y_1$ に到着</li>
+  <li>$y_1$ で再度残差方向 (=そこでの最急降下方向) に $s_1 V_1$ 進んで $y_2$ ...</li>
+  <li>だんだん内側の楕円に降りていき、最終的に中心 $\tilde x$ へ収束</li>
+</ul>
+<p>「1歩を、その方向で行けるところまで最大限進む」 = 直線探索を厳密解で行う = 最急降下法の定義そのもの。</p>
+</div>
+
+<h3>資料の等高線図</h3>
+<figure class="slide-cut"><img src="slides/p10.png" alt="f(y) の楕円等高線と、原点 o からの y_0, y_k, y_{k+1} の位置ベクトル、修正ベクトル s_k V_k、真の解 x̃ を描いた図"><figcaption>講義スライド p.10（第9回）</figcaption></figure>
+
+<h3>典型問題</h3>
+<p>「最急降下法の反復過程を、$f(y)$ の等高線と修正ベクトル $s_k V_k$ を用いて図示せよ」→ 楕円の同心等高線 + $y_0, y_1, y_2, \ldots, \tilde x$ とそれを結ぶ矢印を描く。</p>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong>
+<ul>
+  <li>最急降下法の連続する修正ベクトル $s_k r_k$ と $s_{k+1} r_{k+1}$ は <b>互いに直交する</b> (一般ユークリッド内積で)。理由: 直線探索で最小に達した点では、その直線方向の勾配成分がゼロになるから。等高線に接するように進み、次のステップは前のステップと直角に折れる。</li>
+  <li>楕円が細長い (=$A$ の固有値比が大きい) ほど、この直角ジグザグが激しくなり収束が遅い。この弱点を解消したのが共役勾配法 (要点9)。</li>
+</ul>
+</div>
+
+<p class="bridge">→ 次: 反復法の実装上のメリット、疎行列とメモリの話 (課題1)。</p>
+</section>
+
+<!-- ============ 深掘り 8 ============ -->
+<section>
+<h2>8. 疎行列とメモリ (課題1)</h2>
+
+<div class="key-point">
+最急降下法では計算中に $A$ の <b>ゼロ成分を触らない</b>。したがってゼロ成分のメモリを確保する必要はなく、<b>非ゼロ成分だけ</b>を圧縮形式 (CSR/CSCなど) で持てば十分。
+</div>
+
+<h3>課題1の答え (論述型)</h3>
+<div class="example">
+<p><b>問い:</b> 最急降下法で連立一次方程式を解く過程で、行列 $A$ 中のゼロ成分についてメモリを確保する必要があるか?</p>
+<p><b>答え:</b> 不要。非ゼロ成分のみ記憶しておけば十分。</p>
+<p><b>理由:</b></p>
+<ul>
+  <li>1反復で $A$ が現れるのは、$Ay_k$ (残差計算) と $Ar_k$ ($s_k$ 計算と次の残差更新) の <b>行列-ベクトル積 $A \times \text{vec}$ の形だけ</b>。</li>
+  <li>行列-ベクトル積は $(A\text{vec})_i = \sum_j A_{ij} \text{vec}_j$ で、$A_{ij} = 0$ の項は加算しても結果を変えない。よってゼロ成分は計算にも記憶にも登場する必要がない。</li>
+  <li>反復中に $A$ 自体が書き換わることもない (直接法のようにfill-inで新しい非ゼロが生まれない)。</li>
+  <li>したがって $n = 101 \times 101$ のPDE離散化行列 (非ゼロ約0.05%) なら、非ゼロ約5000個だけ持てば十分で、密行列として $n^2 \approx 10^8$ 個持つ必要はない。</li>
+</ul>
+</div>
+
+<h3>ガウス消去法 (直接法) との対比</h3>
+<table>
+<tr><th></th><th>ガウス消去法 (直接法)</th><th>最急降下法 (反復法)</th></tr>
+<tr><td>1反復コスト</td><td>—</td><td>$O(\mathrm{nnz})$</td></tr>
+<tr><td>全体コスト</td><td>$O(n^3)$</td><td>$O(\mathrm{nnz} \cdot k_{\mathrm{iter}})$</td></tr>
+<tr><td>疎性の保存</td><td><b>崩れる</b> (fill-in で新しい非ゼロ発生)</td><td><b>保たれる</b> ($A$ 自体を変更しない)</td></tr>
+<tr><td>必要メモリ</td><td>$O(n^2)$ (fill-in 後の密度で)</td><td>$O(\mathrm{nnz}) + O(n)$ (作業ベクトル数本)</td></tr>
+<tr><td>大規模疎行列</td><td>不向き</td><td>向いている</td></tr>
+</table>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> 「疎行列に強い」のは反復法の一般的特徴だが、収束の速さは行列の <b>条件数</b> (固有値比) に依存する。条件数が悪いと反復回数 $k_{\mathrm{iter}}$ が爆発し、直接法より遅くなることもある。「メモリ効率」と「計算時間」は別次元の話。
+</div>
+
+<p class="bridge">→ 次 (参考): 最急降下法のジグザグ問題を解決する共役勾配法。</p>
+</section>
+
+<!-- ============ 深掘り 9 ============ -->
+<section>
+<h2>9. 共役勾配法との位置付け (参考)</h2>
+
+<div class="key-point">
+最急降下法は「直交ジグザグ」で収束が遅くなる場合がある。<b>共役勾配法 (CG)</b> は方向 $V_k$ を「$A$-直交 (共役)」に選び直すことで、$n$ 次元問題なら理論上 $n$ ステップで収束する。
+</div>
+
+<h3>違いを一言で</h3>
+<table>
+<tr><th></th><th>最急降下法</th><th>共役勾配法 (CG)</th></tr>
+<tr><td>方向 $V_k$</td><td>残差 $r_k$ そのまま</td><td>$r_k$ と過去の方向を混ぜて「$A$-共役 ($p_i^T A p_j = 0, i \neq j$)」を作る</td></tr>
+<tr><td>大きさ $s_k$</td><td>$(r_k, r_k)/(r_k, A r_k)$</td><td>$(r_k, r_k)/(p_k, A p_k)$ (方向が変わる分だけ違う)</td></tr>
+<tr><td>収束</td><td>条件数が悪いと遅い</td><td>理論上 $n$ 反復 (数値誤差で実際はもう少し)</td></tr>
+</table>
+
+<p><span class="small">※資料では「※参考: 共役勾配法」の1行のみ。試験に詳細な計算問題として出る可能性は低いが、「傾斜法一般の枠組みで方向の取り方が違う手法」として名前だけ押さえておく。</span></p>
+
+<p class="bridge">これで第9回の全要点をカバー。次回 (第10回) は常微分方程式に移る。傾斜法で培った「反復で近似する」考え方は継続する。</p>
+</section>
+
+<!-- ============ 出題予測まとめ ============ -->
+<section>
+<h2>出題予測まとめ (再掲・優先度順)</h2>
+<table>
+<tr><th>#</th><th>問題タイプ</th><th>該当要点</th><th>出題確率感</th></tr>
+<tr><td>1</td><td>導出: $s_k$ の閉形式を導け (③展開 → 微分 → ④)</td><td>要点5</td><td><b>高</b> (穴埋め空欄)</td></tr>
+<tr><td>2</td><td>計算: 3×3 で $k=0,1$ 反復 (課題2型)</td><td>要点6</td><td><b>高</b> (課題2と同型)</td></tr>
+<tr><td>3</td><td>論述: 疎行列でメモリ削減できる理由 (課題1型)</td><td>要点8</td><td><b>中〜高</b> (課題1と同型)</td></tr>
+<tr><td>4</td><td>穴埋め: $y_{k+1}=y_k+s_kV_k$ の各項の名称、$f$ の定義、$r$ の定義</td><td>要点2, 3, 4</td><td>中</td></tr>
+<tr><td>5</td><td>論述: 対称正定値の意味 / なぜ必要か</td><td>要点1, 5</td><td>中</td></tr>
+<tr><td>6</td><td>図示: 等高線と修正ベクトルの絵</td><td>要点7</td><td>低〜中</td></tr>
+<tr><td>7</td><td>比較: 直接法 vs 反復法 (ガウス消去との違い)</td><td>要点8</td><td>低</td></tr>
+</table>
+
+<h3>直前に唱えて覚える3行</h3>
+<div class="key-point">
+<ol>
+  <li>更新式: $y_{k+1} = y_k + s_k V_k$ (最急降下では $V_k = r_k$)</li>
+  <li>残差: $r_k = b - Ay_k = -A(y_k - \tilde x)$</li>
+  <li>最適歩幅: $s_k = (r_k, r_k) / (r_k, A r_k)$</li>
+</ol>
+</div>
+</section>
+
+</body>
+</html>
