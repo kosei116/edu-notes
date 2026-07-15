@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学D 期末対策 演習問題</title>
+<style>
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+  font-size:16px; line-height:1.75; max-width:760px; margin:2em auto; padding:0 1em;
+  color:#222; background:#fff;
+}
+h1{font-size:1.6em; border-bottom:3px solid #1565c0; padding-bottom:0.3em;}
+h2{font-size:1.35em; margin-top:2.2em; color:#0d47a1; border-left:6px solid #1565c0; padding-left:0.5em;}
+h3{font-size:1.12em; margin-top:1.6em; color:#333;}
+h4{font-size:1.02em; margin:1.2em 0 0.3em; color:#0d47a1;}
+ol,ul{padding-left:1.5em;} li{margin:0.35em 0;}
+code{background:#f4f4f4; padding:0.1em 0.3em; border-radius:3px; font-size:0.9em;}
+.key-point{background:#fff8e1; border-left:4px solid #f9a825; padding:0.7em 1em; margin:1em 0; border-radius:0 4px 4px 0;}
+.caution{background:#ffebee; border-left:4px solid #e53935; padding:0.7em 1em; margin:1em 0; border-radius:0 4px 4px 0;}
+.strategy{background:#e8f5e9; border-left:4px solid #43a047; padding:0.7em 1em; margin:1em 0; border-radius:0 4px 4px 0;}
+.roadmap-section{background:#f5f7fa; border:1px solid #d5dde5; padding:1em 1.5em; margin:1em 0 2em; border-radius:6px;}
+.prob{border:1px solid #e0e0e0; border-radius:6px; padding:0.6em 1em 0.8em; margin:1.1em 0; background:#fcfcfc;}
+.prob .q{margin:0.3em 0 0.2em;}
+.tag{display:inline-block; background:#1565c0; color:#fff; font-size:0.8em; font-weight:bold; padding:0.1em 0.6em; border-radius:4px; margin-right:0.5em; vertical-align:middle;}
+.tag.exam{background:#c62828;}
+details{margin-top:0.6em; border-top:1px dashed #ccc; padding-top:0.4em;}
+summary{cursor:pointer; color:#1565c0; font-weight:bold; font-size:0.95em; user-select:none;}
+summary:hover{text-decoration:underline;}
+details[open] summary{margin-bottom:0.4em;}
+.step{margin:0.35em 0 0.15em; color:#444;}
+.ans{background:#e3f2fd; border:1px solid #90caf9; padding:0.5em 0.9em; margin:0.7em 0; border-radius:4px;}
+.ans-label{font-weight:bold; color:#0d47a1;}
+table{border-collapse:collapse; margin:1em 0; width:100%; font-size:0.93em;}
+th,td{border:1px solid #bbb; padding:0.4em 0.7em; text-align:left; vertical-align:top;}
+th{background:#eef2f7;}
+.stars{color:#f9a825; font-weight:bold;}
+hr{border:none; border-top:2px solid #eee; margin:2.5em 0;}
+.mini{font-size:0.9em; color:#555;}
+.tablewrap{overflow-x:auto;}
+mjx-container{overflow-x:auto; overflow-y:hidden; max-width:100%;}
+mjx-container[display="true"]{margin:0.6em 0;}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数学D 前期末試験 対策演習</h1>
+<p class="mini">出題予告・過去問（2023）・授業ノートに基づく。解答は途中式を省略せず1ステップずつ書いた。各問の「解答・解説」をクリックで展開。</p>
+
+<!-- ================= 試験マップ ================= -->
+<section class="roadmap-section">
+<h2 style="border:none;color:#0d47a1;margin-top:0;padding-left:0;">試験の構成と戦略</h2>
+<p>本番は<strong>大問2題</strong>。効率よく点を取るなら、大問1(1)〜(3)の型判定を一瞬で終わらせ、証明（大問2）と計算量の多い連立・未定係数法に時間を回す。</p>
+
+<div class="tablewrap">
+<table>
+<tr><th>大問</th><th>内容</th><th>配点の勘所</th></tr>
+<tr>
+  <td><strong>大問1</strong></td>
+  <td>(1)(2)(3) 下表の型から3問（複合あり）＋ (4) 連立1階同次線形（3変数・対角化可能）</td>
+  <td>型を即判定 → 定石通りに処理。連立はベクトル値のまま書く</td>
+</tr>
+<tr>
+  <td><strong>大問2</strong></td>
+  <td>3階線形 \(Ly=y'''+P_2y''+P_1y'+P_0y=Q\) の (1)(2)(3) 証明 ＋ (4) 未定係数法</td>
+  <td>「1階連立への翻訳」を書けるかが証明の起点。未定係数法は \(f(D)\) 公式で時短</td>
+</tr>
+</table>
+</div>
+
+<h3>型判定表（大問1(1)〜(3)の第一手）</h3>
+<div class="tablewrap">
+<table>
+<tr><th>見た目</th><th>型</th><th>最初の一手</th></tr>
+<tr><td>\(y'=f(y/x)\)（右辺が \(y/x\) だけで書ける）</td><td>0次同次形</td><td>\(u=y/x\) と置く</td></tr>
+<tr><td>\(y'=f(ax+by+c)\)</td><td>平行移動型</td><td>\(u=ax+by+c\) と置く</td></tr>
+<tr><td>\(y'=ky\left(1-\dfrac{y}{L}\right)\)</td><td>ロジスティック</td><td>変数分離＋部分分数</td></tr>
+<tr><td>\(y'+P(x)y=Q(x)y^{n}\)</td><td>ベルヌーイ</td><td>\(u=y^{1-n}\) で線形化</td></tr>
+<tr><td>\(y'=P(x)+Q(x)y+R(x)y^{2}\)（特殊解 \(y_1\) が既知/推測可）</td><td>リッカチ</td><td>\(y=y_1+\dfrac{1}{u}\) で線形化</td></tr>
+<tr><td>\(F(y,y',y'')=0\)（\(x\) を陽に含まない2階）</td><td>特殊2階 type II</td><td>\(p=y'\)、\(y''=p\dfrac{dp}{dy}\)</td></tr>
+</table>
+</div>
+
+<div class="caution">
+<strong>2023年度との違い（要注意）</strong>
+<ul>
+<li><strong>クレロー型・全微分方程式・1次微分形式は出題されない。</strong> 2023の \((y')^2-xy'+y=0\) のような問題は対象外。</li>
+<li><strong>連立は「対角化可能」なタイプに限定。</strong> 2023の連立3問は係数行列がすべて<em>対角化不可能（Jordan型）</em>だったが、2026は固有ベクトルが揃うものだけ。固有値・固有ベクトルを求めて終わり。</li>
+<li>解は必ず<strong>ベクトル値関数のまま</strong>書く（成分にバラさない）。</li>
+</ul>
+</div>
+</section>
+
+<hr>
+
+<!-- ============================================================= -->
+<!-- 第1部 ドリル -->
+<!-- ============================================================= -->
+<h1>第1部　論点別ドリル</h1>
+<p class="mini">各論点の冒頭に「型の見分け方・定石」を置いた。まず自力で解き、答え合わせのときに解説を読む。</p>
+
+<!-- ------- 論点1 ------- -->
+<h2>1. 変数分離とその仲間 <span class="stars">★★★</span></h2>
+<div class="key-point">
+<strong>定石：</strong>
+変数分離は \(\dfrac{dy}{dx}=g(x)h(y)\) の形にできれば \(\displaystyle\int\frac{dy}{h(y)}=\int g(x)\,dx\)。
+そのままでは分離できなくても、<strong>0次同次形なら \(u=y/x\)</strong>、<strong>\(f(ax+by+c)\) 型なら \(u=ax+by+c\)</strong> と置けば分離形に落ちる。ロジスティックは部分分数分解が鍵。
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問1-1</span> 変数分離：\(y'=2xy^{2}\)、\(y(0)=1\) を解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step"><strong>型：</strong>右辺 \(2xy^{2}\) は「\(x\) の関数」\(\times\)「\(y\) の関数」の積 → 変数分離。</p>
+<p class="step">まず \(y\equiv0\) は方程式の解だが、初期条件 \(y(0)=1\neq0\) に反する。だから \(y\neq0\) の範囲で考えてよい。両辺を \(y^{2}\) で割り、\(dx\) を掛けて \(x\) と \(y\) を左右に分ける。</p>
+\[\frac{dy}{y^{2}}=2x\,dx.\]
+<p class="step">両辺を積分する。左辺は \(\displaystyle\int y^{-2}\,dy=-y^{-1}\)、右辺は \(\displaystyle\int 2x\,dx=x^{2}\)。</p>
+\[-\frac{1}{y}=x^{2}+C.\]
+<p class="step">初期条件 \(x=0,\ y=1\) を代入して \(C\) を決める。</p>
+\[-\frac{1}{1}=0+C,\qquad\text{よって}\quad C=-1.\]
+<p class="step">よって \(-\dfrac{1}{y}=x^{2}-1\)。両辺の符号を反転して \(\dfrac{1}{y}=1-x^{2}\)、逆数をとる。</p>
+<div class="ans"><span class="ans-label">答　</span>\(\displaystyle y=\frac{1}{1-x^{2}}\)</div>
+</details>
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問1-2</span> 0次同次形：\(y'=\dfrac{x^{2}+y^{2}}{2xy}\) を解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step"><strong>型：</strong>分子 \(x^{2}+y^{2}\) も分母 \(2xy\) も2次同次（各項が2次）。だから右辺は \(y/x\) だけで書け、0次同次形。</p>
+<p class="step">右辺の分子・分母を \(x^{2}\) で割ると \(y/x\) が現れる。</p>
+\[\frac{x^{2}+y^{2}}{2xy}=\frac{1+(y/x)^{2}}{2\,(y/x)}.\]
+<p class="step">\(u=\dfrac{y}{x}\) とおく。\(y=ux\) なので、積の微分より \(y'=u+xu'\)。方程式は</p>
+\[u+xu'=\frac{1+u^{2}}{2u}.\]
+<p class="step">\(xu'\) だけを左辺に残すため \(u\) を移項し、通分する。</p>
+\[xu'=\frac{1+u^{2}}{2u}-u=\frac{1+u^{2}-2u^{2}}{2u}=\frac{1-u^{2}}{2u}.\]
+<p class="step">変数分離する。\(u\) を左、\(x\) を右へ。</p>
+\[\frac{2u}{1-u^{2}}\,du=\frac{dx}{x}.\]
+<p class="step">左辺を積分する。分子 \(2u\) は分母 \(1-u^{2}\) の微分の \(-1\) 倍（\(\frac{d}{du}(1-u^{2})=-2u\)）なので、\(\displaystyle\int\frac{2u}{1-u^{2}}du=-\ln|1-u^{2}|\)。右辺は \(\ln|x|\)。</p>
+\[-\ln|1-u^{2}|=\ln|x|+C_0.\]
+<p class="step">両辺に \(-1\) を掛け、対数をまとめて指数に戻す（\(C=\pm e^{-C_0}\) とおく）。</p>
+\[\begin{aligned}
+\ln|1-u^{2}| &=-\ln|x|-C_0\\
+&\Longrightarrow\ 1-u^{2}=\frac{C}{x}.
+\end{aligned}\]
+<p class="step">\(u=y/x\) を戻し、両辺に \(x^{2}\) を掛ける。</p>
+\[\begin{aligned}
+1-\frac{y^{2}}{x^{2}} &=\frac{C}{x}\\
+&\Longrightarrow\ x^{2}-y^{2}=Cx.
+\end{aligned}\]
+<div class="ans"><span class="ans-label">答　</span>\(x^{2}-y^{2}=Cx\)</div>
+</details>
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問1-3</span> 平行移動型：\(y'=(x+y+1)^{2}\) を解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step"><strong>型：</strong>右辺が「\(x+y\) のかたまり」の関数 → \(u=x+y+1\)。</p>
+<p class="step">\(u=x+y+1\) とおき、\(x\) で微分する。\(x,\,1\) の微分は \(1,\,0\) なので</p>
+\[u'=1+y',\qquad\text{すなわち}\quad y'=u'-1.\]
+<p class="step">元の式 \(y'=(x+y+1)^2=u^2\) に代入する。</p>
+\[u'-1=u^{2},\qquad\text{つまり}\quad u'=1+u^{2}.\]
+<p class="step">これは変数分離形。両辺を \(1+u^2\) で割る。</p>
+\[\frac{du}{1+u^{2}}=dx.\]
+<p class="step">積分する。左辺は \(\arctan u\)。</p>
+\[\begin{aligned}
+\arctan u &=x+C\\
+&\Longrightarrow\ u=\tan(x+C).
+\end{aligned}\]
+<p class="step">\(u=x+y+1\) を戻し、\(y\) について解く。</p>
+\[x+y+1=\tan(x+C),\qquad\text{よって}\quad y=\tan(x+C)-x-1.\]
+<div class="ans"><span class="ans-label">答　</span>\(y=\tan(x+C)-x-1\)</div>
+</details>
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問1-4</span> ロジスティック：\(\dfrac{dy}{dt}=y(3-y)\)、\(y(0)=1\) を解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step"><strong>型：</strong>\(y'=y(\text{定数}-y)\) → ロジスティック。変数分離して部分分数で積分する。</p>
+<p class="step">\(y\neq0,\ y\neq3\) として変数分離する。</p>
+\[\frac{dy}{y(3-y)}=dt.\]
+<p class="step">左辺の被積分関数を部分分数に分ける。\(\dfrac{1}{y(3-y)}=\dfrac{A}{y}+\dfrac{B}{3-y}\) とおくと \(A(3-y)+By=1\)。\(y=0\) で \(3A=1\)、\(y=3\) で \(3B=1\)。ゆえに \(A=B=\dfrac13\)。</p>
+\[\frac{1}{y(3-y)}=\frac{1}{3}\!\left(\frac{1}{y}+\frac{1}{3-y}\right).\]
+<p class="step">両辺を積分する。\(\displaystyle\int\frac{dy}{3-y}=-\ln|3-y|\) に注意。</p>
+\[\frac{1}{3}\bigl(\ln|y|-\ln|3-y|\bigr)=t+C_0.\]
+<p class="step">対数をまとめ、両辺を3倍して指数に戻す（\(C=\pm e^{3C_0}\)）。</p>
+\[\begin{aligned}
+\frac{1}{3}\ln\left|\frac{y}{3-y}\right| &=t+C_0\\
+&\Longrightarrow\ \frac{y}{3-y}=Ce^{3t}.
+\end{aligned}\]
+<p class="step">\(y\) について解く。両辺に \(3-y\) を掛けて展開・整理する。</p>
+\[\begin{aligned}
+y &= Ce^{3t}(3-y)\\
+&\Longrightarrow\ y+Ce^{3t}y=3Ce^{3t}\\
+&\Longrightarrow\ y=\frac{3Ce^{3t}}{1+Ce^{3t}}.
+\end{aligned}\]
+<p class="step">分子・分母を \(Ce^{3t}\) で割ると初期条件を入れやすい形になる。</p>
+\[y=\frac{3}{1+\frac{1}{C}e^{-3t}}.\]
+<p class="step">\(y(0)=1\) を代入：\(1=\dfrac{3}{1+\frac1C}\) より \(1+\dfrac1C=3\)、すなわち \(\dfrac1C=2\)。</p>
+<div class="ans"><span class="ans-label">答　</span>\(\displaystyle y=\frac{3}{1+2e^{-3t}}\)</div>
+<p class="mini">確認：\(t\to\infty\) で \(y\to3\)（=平衡値 \(L\)）。ロジスティックは必ずこの極限を持つのでチェックに使える。</p>
+</details>
+</div>
+
+<!-- ------- 論点2 ------- -->
+<h2>2. ベルヌーイ型 <span class="stars">★★★</span></h2>
+<div class="key-point">
+<strong>定石：</strong> \(y'+P(x)y=Q(x)y^{n}\ (n\neq0,1)\) は <strong>\(u=y^{1-n}\)</strong> と置くと
+\(u'+(1-n)P(x)u=(1-n)Q(x)\) という<strong>1階線形</strong>になる。あとは積分因子 \(e^{\int(1-n)P\,dx}\)。<br>
+<span class="mini">手順は毎回同じ：①両辺を \(y^{n}\) で割る → ②\(u=y^{1-n}\) と \(u'=(1-n)y^{-n}y'\) を代入 → ③積分因子を掛けて \((\mu u)'=\mu\cdot(\text{右辺})\) の形にする。</span>
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問2-1</span> \(y'+\dfrac{1}{x}y=xy^{2}\)（\(x>0\)）を解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step"><strong>①両辺を \(y^{2}\) で割る</strong>（\(n=2\)）。</p>
+\[y^{-2}y'+\frac{1}{x}y^{-1}=x.\]
+<p class="step"><strong>②置換。</strong> \(u=y^{1-2}=y^{-1}\) とおくと \(u'=-y^{-2}y'\)、つまり \(y^{-2}y'=-u'\)。また \(y^{-1}=u\)。代入して両辺 \(\times(-1)\)。</p>
+\[\begin{aligned}
+-u'+\frac{1}{x}u &=x\\
+&\Longrightarrow\ u'-\frac{1}{x}u=-x.
+\end{aligned}\]
+<p class="step"><strong>③積分因子。</strong> \(\mu=\exp\!\left(\displaystyle\int-\frac1x\,dx\right)=e^{-\ln x}=\dfrac1x\)。両辺に掛けると左辺は \(\left(\dfrac{u}{x}\right)'\) にまとまる。</p>
+\[\frac1x u'-\frac{1}{x^{2}}u=-1,\qquad\text{すなわち}\quad \left(\frac{u}{x}\right)'=-1.\]
+<p class="step">両辺を積分する。</p>
+\[\frac{u}{x}=-x+C,\qquad\text{よって}\quad u=Cx-x^{2}.\]
+<p class="step">\(u=1/y\) を戻す。</p>
+<div class="ans"><span class="ans-label">答　</span>\(\displaystyle \frac{1}{y}=Cx-x^{2}\)</div>
+</details>
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問2-2</span> \(y'+xy=xy^{3}\) を解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step"><strong>①両辺を \(y^{3}\) で割る</strong>（\(n=3\)）。</p>
+\[y^{-3}y'+xy^{-2}=x.\]
+<p class="step"><strong>②置換。</strong> \(u=y^{1-3}=y^{-2}\)、\(u'=-2y^{-3}y'\) より \(y^{-3}y'=-\tfrac12 u'\)。\(y^{-2}=u\) を使い、両辺 \(\times(-2)\)。</p>
+\[\begin{aligned}
+-\tfrac12 u'+xu &=x\\
+&\Longrightarrow\ u'-2xu=-2x.
+\end{aligned}\]
+<p class="step"><strong>③積分因子。</strong> \(\mu=\exp\!\left(\displaystyle\int-2x\,dx\right)=e^{-x^{2}}\)。両辺に掛けて左辺をまとめる。</p>
+\[\left(ue^{-x^{2}}\right)'=-2x\,e^{-x^{2}}.\]
+<p class="step">右辺を積分する。\(s=-x^{2}\) と置換すると \(ds=-2x\,dx\) なので \(\displaystyle\int -2x\,e^{-x^{2}}dx=\int e^{s}\,ds=e^{-x^{2}}\)。</p>
+\[ue^{-x^{2}}=e^{-x^{2}}+C,\qquad\text{よって}\quad u=1+Ce^{x^{2}}.\]
+<p class="step">\(u=1/y^{2}\) を戻す。</p>
+<div class="ans"><span class="ans-label">答　</span>\(\displaystyle \frac{1}{y^{2}}=1+Ce^{x^{2}}\)</div>
+</details>
+</div>
+
+<!-- ------- 論点3 ------- -->
+<h2>3. リッカチ型 <span class="stars">★★</span></h2>
+<div class="key-point">
+<strong>定石：</strong> \(y'=P+Qy+Ry^{2}\) は一般には解けないが、<strong>特殊解 \(y_1\) が1つ分かれば</strong>
+\(y=y_1+\dfrac{1}{u}\) と置くと \(u\) について<strong>1階線形</strong>
+\[u'+\bigl(Q+2Ry_1\bigr)u=-R\]
+になる。試験では \(y_1\) が与えられるか、\(y_1=x\) や定数などで<strong>当てられる</strong>形で出る。
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問3-1</span> \(y'=y^{2}-2xy+x^{2}+1\)。特殊解 \(y_1=x\) を用いて解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step"><strong>特殊解の確認：</strong>右辺は \((y-x)^{2}+1\) と書ける。\(y_1=x\) なら \(y_1'=1\)、右辺 \(=(x-x)^{2}+1=1\)。両辺一致するので \(y_1=x\) は確かに解。</p>
+<p class="step"><strong>係数の読み取り：</strong>\(P=x^{2}+1,\ Q=-2x,\ R=1\)。</p>
+<p class="step"><strong>公式の導出（毎回書けるように）：</strong>\(y=y_1+\dfrac1u\) とおくと \(y'=y_1'-\dfrac{u'}{u^{2}}\)。これらを \(y'=P+Qy+Ry^2\) に代入すると</p>
+\[y_1'-\frac{u'}{u^{2}}=P+Q\Bigl(y_1+\frac1u\Bigr)+R\Bigl(y_1+\frac1u\Bigr)^{2}.\]
+<p class="step">右辺を展開し、\(y_1\) が解であること（\(y_1'=P+Qy_1+Ry_1^{2}\)）を使うと、<strong>\(y_1\) だけの項（\(u\) を含まない項）が両辺で相殺</strong>する。残った式に \(-u^{2}\) を掛けて整理すると</p>
+\[u'+(Q+2Ry_1)u=-R.\]
+<p class="step"><strong>代入：</strong>\(Q+2Ry_1=-2x+2\cdot1\cdot x=0\)。</p>
+\[u'+0\cdot u=-1,\qquad\text{つまり}\quad u'=-1.\]
+<p class="step">積分して \(u=C-x\)。\(y=y_1+\dfrac1u\) に戻す。</p>
+<div class="ans"><span class="ans-label">答　</span>\(\displaystyle y=x+\frac{1}{\,C-x\,}\)</div>
+<p class="mini">別解：\(w=y-x\) と置くと \(w'=y'-1=(y-x)^2=w^2\)。これは変数分離で解けて同じ答えになる。</p>
+</details>
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問3-2</span> \(y'=y^{2}-(2x+1)y+x^{2}+x+1\)。特殊解を推測して解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step"><strong>特殊解の推測：</strong>最高次を消せそうな \(y_1=x\) を試す。右辺に代入すると</p>
+\[x^{2}-(2x+1)x+x^{2}+x+1=x^{2}-2x^{2}-x+x^{2}+x+1=1,\]
+<p class="step">左辺 \(y_1'=1\)。一致するので \(y_1=x\) は特殊解。</p>
+<p class="step"><strong>係数：</strong>\(Q=-(2x+1),\ R=1,\ y_1=x\)。公式 \(u'+(Q+2Ry_1)u=-R\) に代入する。</p>
+\[Q+2Ry_1=-(2x+1)+2x=-1,\qquad\text{よって}\quad u'-u=-1.\]
+<p class="step">積分因子 \(\mu=e^{-\int dx}=e^{-x}\)。両辺に掛けて左辺をまとめる。</p>
+\[\left(ue^{-x}\right)'=-e^{-x}.\]
+<p class="step">両辺を積分する（\(\int -e^{-x}dx=e^{-x}\)）。</p>
+\[ue^{-x}=e^{-x}+C,\qquad\text{よって}\quad u=1+Ce^{x}.\]
+<p class="step">\(y=y_1+\dfrac1u\) に戻す。</p>
+<div class="ans"><span class="ans-label">答　</span>\(\displaystyle y=x+\frac{1}{\,1+Ce^{x}\,}\)</div>
+</details>
+</div>
+
+<!-- ------- 論点4 ------- -->
+<h2>4. 特殊な2階方程式 type II：\(F(y,y',y'')=0\) <span class="stars">★★★</span></h2>
+<div class="key-point">
+<strong>定石：</strong> \(x\) を陽に含まない2階方程式は、<strong>\(p=y'\) を \(y\) の関数とみなす</strong>。
+連鎖律から
+\[y''=\frac{dp}{dx}=\frac{dp}{dy}\frac{dy}{dx}=p\frac{dp}{dy}.\]
+これで \(y\) と \(p\) の<strong>1階方程式</strong>に落ち、解いて \(p=y'\) を<strong>もう一度積分</strong>する（積分定数が2つ出る）。
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問4-1</span> \(yy''=(y')^{2}\) を解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step">\(x\) を含まないので \(p=y'\)、\(y''=p\dfrac{dp}{dy}\) を代入する。</p>
+\[y\cdot p\frac{dp}{dy}=p^{2}.\]
+<p class="step">右辺を移項して \(p\) でくくる。</p>
+\[p\left(y\frac{dp}{dy}-p\right)=0.\]
+<p class="step"><strong>場合分け。</strong> \(p=0\) は \(y'=0\)、すなわち定数解 \(y=\text{const}\)。以下 \(p\neq0\) とすると \(y\dfrac{dp}{dy}=p\)。変数分離する。</p>
+\[\frac{dp}{p}=\frac{dy}{y}.\]
+<p class="step">両辺を積分する。</p>
+\[\ln|p|=\ln|y|+c,\qquad\text{よって}\quad p=C_1y.\]
+<p class="step">\(p=y'\) に戻すと \(y'=C_1y\)。これを変数分離してもう一度積分する。</p>
+\[\begin{aligned}
+\frac{dy}{y}=C_1\,dx
+&\Longrightarrow\ \ln|y|=C_1x+c'\\
+&\Longrightarrow\ y=C_2e^{C_1x}.
+\end{aligned}\]
+<div class="ans"><span class="ans-label">答　</span>\(y=C_2e^{C_1x}\)</div>
+<p class="mini">定数解 \(y=\text{const}\) は \(C_1=0\) の場合として含まれる。</p>
+</details>
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問4-2</span> \(y''+(y')^{2}=0\) を解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step">\(p=y'\)、\(y''=p\dfrac{dp}{dy}\) を代入する。</p>
+\[p\frac{dp}{dy}+p^{2}=0,\qquad\text{つまり}\quad p\left(\frac{dp}{dy}+p\right)=0.\]
+<p class="step">\(p=0\)（定数解）以外では \(\dfrac{dp}{dy}=-p\)。変数分離して積分する。</p>
+\[\begin{aligned}
+\frac{dp}{p}=-\,dy
+&\Longrightarrow\ \ln|p|=-y+c\\
+&\Longrightarrow\ p=C_1e^{-y}.
+\end{aligned}\]
+<p class="step">\(p=y'\) に戻し、変数分離してもう一度積分する。</p>
+\[\begin{aligned}
+\frac{dy}{dx}=C_1e^{-y}
+&\Longrightarrow\ e^{y}\,dy=C_1\,dx\\
+&\Longrightarrow\ e^{y}=C_1x+C_2.
+\end{aligned}\]
+<p class="step">両辺の対数をとる。</p>
+<div class="ans"><span class="ans-label">答　</span>\(y=\ln\left(C_1x+C_2\right)\)</div>
+</details>
+</div>
+
+<!-- ------- 論点5 ------- -->
+<h2>5. 連立1階同次線形（対角化） <span class="stars">★★★</span></h2>
+<div class="key-point">
+<strong>定石：</strong> \(\dfrac{d\boldsymbol{x}}{dt}=A\boldsymbol{x}\) で \(A\) が対角化可能なら、
+固有値 \(\lambda_i\) と固有ベクトル \(\boldsymbol{v}_i\) を求めて
+\[\boldsymbol{x}(t)=c_1e^{\lambda_1 t}\boldsymbol{v}_1+c_2e^{\lambda_2 t}\boldsymbol{v}_2+c_3e^{\lambda_3 t}\boldsymbol{v}_3.\]
+複素固有値 \(\alpha\pm i\beta\) は複素解 \(e^{(\alpha+i\beta)t}\boldsymbol{v}\) の<strong>実部・虚部</strong>を取って実数解2本にする。
+<strong>答はベクトルのまま</strong>書くこと。
+<br><span class="mini">授業の枠組みでは \(P^{-1}AP=\Lambda\)（対角）と対角化し、\(\boldsymbol{x}(t)=e^{tA}\boldsymbol{c}=Pe^{t\Lambda}P^{-1}\boldsymbol{c}\)。これを展開すると上の \(\sum c_i e^{\lambda_i t}\boldsymbol{v}_i\) と同じ。固有ベクトルを並べるだけで済むので、試験ではこちらが速い。</span>
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問5-1</span> 実固有値（重解あり）：
+\(\dfrac{dx}{dt}=2x+y+z,\ \dfrac{dy}{dt}=x+2y+z,\ \dfrac{dz}{dt}=x+y+2z\) を解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step"><strong>行列を書く。</strong></p>
+\[A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}=I+J,\qquad J=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}.\]
+<p class="step"><strong>固有値。</strong> \(J\) はランク1で固有値 \(3,0,0\)（\(J\) は「全成分の和」を測る行列で、\((1,1,1)^\top\) に3倍、和が0の方向には0倍）。\(A=I+J\) の固有値は各々に1を足して \(4,1,1\)。</p>
+<p class="step"><strong>\(\lambda=4\) の固有ベクトル。</strong> \((A-4I)\boldsymbol v=\boldsymbol0\)。行はどれも \(-2v_1+v_2+v_3=0\) 型で、対称性から全成分が等しい \(\boldsymbol v_1=(1,1,1)^\top\) が解。</p>
+<p class="step"><strong>\(\lambda=1\)（重複度2）の固有ベクトル。</strong> \(A-I=J\) なので \(J\boldsymbol v=\boldsymbol0\)、すなわち \(v_1+v_2+v_3=0\)（1枚の平面）。ここから独立な2本を選ぶ。</p>
+\[\boldsymbol v_2=(1,-1,0)^\top,\qquad \boldsymbol v_3=(1,0,-1)^\top.\]
+<p class="step">固有ベクトルが必要な3本そろった（重解だが対角化可能）。一般解を組む。</p>
+<div class="ans"><span class="ans-label">答　</span>
+\[
+\begin{pmatrix}x\\y\\z\end{pmatrix}
+= c_1e^{4t}\begin{pmatrix}1\\1\\1\end{pmatrix}
++ c_2e^{t}\begin{pmatrix}1\\-1\\0\end{pmatrix}
++ c_3e^{t}\begin{pmatrix}1\\0\\-1\end{pmatrix}
+\]
+</div>
+</details>
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問5-2</span> 複素固有値：
+\(\dfrac{dx}{dt}=x-y,\ \dfrac{dy}{dt}=x+y,\ \dfrac{dz}{dt}=3z\) を解け。</p>
+<details><summary>解答・解説</summary>
+<p class="step"><strong>行列を書く。</strong> \(z\) は他と結合していない。</p>
+\[A=\begin{pmatrix}1&-1&0\\1&1&0\\0&0&3\end{pmatrix}.\]
+<p class="step"><strong>\(z\) 成分。</strong> \(z'=3z\) より \(z=c_3e^{3t}\)。</p>
+<p class="step"><strong>左上ブロック \(B=\begin{pmatrix}1&-1\\1&1\end{pmatrix}\) の固有値。</strong></p>
+\[\begin{aligned}
+\det(B-\lambda I)=(1-\lambda)^{2}+1=0
+&\Longrightarrow\ (1-\lambda)^{2}=-1\\
+&\Longrightarrow\ \lambda=1\pm i.
+\end{aligned}\]
+<p class="step"><strong>\(\lambda=1+i\) の固有ベクトル。</strong> \((B-(1+i)I)\boldsymbol v=\boldsymbol0\)。</p>
+\[\begin{pmatrix}-i&-1\\1&-i\end{pmatrix}\boldsymbol v=\boldsymbol0.\]
+<p class="step">第1行 \(-i\,v_1-v_2=0\) より \(v_2=-i\,v_1\)。\(v_1=1\) とすれば \(\boldsymbol v=(1,-i)^\top\)。</p>
+<p class="step"><strong>複素解を実部・虚部に分ける。</strong> \(e^{(1+i)t}=e^{t}(\cos t+i\sin t)\) を掛け、各成分を展開する。第2成分は \(-i(\cos t+i\sin t)=\sin t-i\cos t\)。</p>
+\[\begin{aligned}
+e^{(1+i)t}\begin{pmatrix}1\\-i\end{pmatrix}
+&=e^{t}\begin{pmatrix}\cos t+i\sin t\\ \sin t-i\cos t\end{pmatrix}\\[2pt]
+&=e^{t}\begin{pmatrix}\cos t\\ \sin t\end{pmatrix}
++i\,e^{t}\begin{pmatrix}\sin t\\ -\cos t\end{pmatrix}.
+\end{aligned}\]
+<p class="step">実部 \(e^{t}(\cos t,\sin t)^\top\)・虚部 \(e^{t}(\sin t,-\cos t)^\top\) がそれぞれ実数解になる。\(z\) と合わせて一般解を組む。</p>
+<div class="ans"><span class="ans-label">答　</span>
+\[
+\begin{pmatrix}x\\y\\z\end{pmatrix}
+= c_1e^{t}\begin{pmatrix}\cos t\\ \sin t\\ 0\end{pmatrix}
++ c_2e^{t}\begin{pmatrix}\sin t\\ -\cos t\\ 0\end{pmatrix}
++ c_3e^{3t}\begin{pmatrix}0\\0\\1\end{pmatrix}
+\]
+</div>
+</details>
+</div>
+
+<!-- ------- 論点6 ------- -->
+<h2>6. 3階線形の理論・証明 <span class="stars">★★★</span></h2>
+<div class="key-point">
+<strong>証明のすべての起点：</strong> 3階同次方程式を<strong>1階連立に翻訳</strong>する。
+\(\boldsymbol{v}=(y,y',y'')^{\top}\) とおくと \(Ly=0\) は
+\[\frac{d\boldsymbol{v}}{dx}=A(x)\boldsymbol{v},\quad
+A(x)=\begin{pmatrix}0&1&0\\0&0&1\\-P_0&-P_1&-P_2\end{pmatrix}.\]
+これで前提（☆）の存在・一意性定理が使える。ノート3章 Thm.3.0/3.1/3.4/3.5 に対応。
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問6</span> \(Ly=y'''+P_2y''+P_1y'+P_0y\)（\(P_j\in C^{0}(\mathbb R)\)）の同次方程式 \(Ly=0\) について、(1)〜(3)を示せ。前提（☆）は用いてよい。<br>
+(1) 解全体は3次元線形空間になる。<br>
+(2) 方程式 \(Ly=Q\) は特異解を持たない（解集合を特定して示せ）。<br>
+(3) 基本解のロンスキアンは定義区間上決して \(0\) にならない。</p>
+<details><summary>解答・解説</summary>
+
+<h4>準備：1階連立への翻訳</h4>
+<p class="step">\(\boldsymbol{v}=(y,y',y'')^{\top}\) とおく。各成分を微分すると \(\boldsymbol v'=(y',y'',y''')^\top\)。ここで \(y'''=-P_2y''-P_1y'-P_0y\)（元の方程式）を第3成分に入れると</p>
+\[\boldsymbol{v}'=A(x)\boldsymbol{v},\qquad
+A=\begin{pmatrix}0&1&0\\0&0&1\\-P_0&-P_1&-P_2\end{pmatrix}\in M_3(C^{0}).\]
+<p class="step">逆に、この連立系の解 \(\boldsymbol v\) の第1成分は元の \(Ly=0\) を満たす。だから「\(Ly=0\) の解 \(y\)」と「連立系の解 \(\boldsymbol v\)」は1対1に対応する。\(A\in M_3(C^0)\) なので前提（☆）（\(\boldsymbol b=\boldsymbol0\) の場合）が使える：<strong>任意の \(x_0\)、任意の \(\boldsymbol c\in\mathbb R^{3}\) に対し \(\boldsymbol v(x_0)=\boldsymbol c\) を満たす大域解がただ一つ存在する。</strong></p>
+
+<h4>(1) 解空間が3次元</h4>
+<p class="step">同次方程式の解全体を \(V=\{y\in C^{3}:Ly=0\}\)、連立系の解全体を \(W\) とする。写像 \(y\mapsto\boldsymbol v=(y,y',y'')^{\top}\) は \(V\to W\) の線形同型（逆写像は第1成分を取るだけ）。よって \(\dim V=\dim W\)。</p>
+<p class="step">次に点 \(x_0\) を固定し、<strong>評価写像</strong> \(E:W\to\mathbb R^{3},\ \boldsymbol v\mapsto\boldsymbol v(x_0)\) を考える。これは線形。</p>
+<ul>
+<li><strong>単射：</strong> \(E(\boldsymbol v)=\boldsymbol 0\) なら \(\boldsymbol v(x_0)=\boldsymbol0\)。零関数も同じ初期条件の解だから、一意性より \(\boldsymbol v\equiv\boldsymbol0\)。核は \(\{\boldsymbol0\}\)。</li>
+<li><strong>全射：</strong> 任意の \(\boldsymbol c\in\mathbb R^3\) に対し、存在定理より \(\boldsymbol v(x_0)=\boldsymbol c\) となる解がある。</li>
+</ul>
+<p class="step">よって \(E\) は同型で \(\dim W=\dim\mathbb R^{3}=3\)。したがって \(\dim V=3\)。</p>
+
+<h4>(2) 特異解を持たない</h4>
+<p class="step">基本解 \(y_1,y_2,y_3\)（\(V\) の基底）を1組取り、非同次 \(Ly=Q\) の特殊解を \(y_p\) とする。任意の解 \(y\) について \(L\) の線形性から</p>
+\[L(y-y_p)=Ly-Ly_p=Q-Q=0,\]
+<p class="step">つまり \(y-y_p\in V\)。(1) より \(y-y_p=c_1y_1+c_2y_2+c_3y_3\)。移項して</p>
+\[y=y_p+c_1y_1+c_2y_2+c_3y_3\qquad(c_i\in\mathbb R).\]
+<p class="step">ゆえに解集合は \(S=\{\,y_p+c_1y_1+c_2y_2+c_3y_3\,\}\) にちょうど一致し、この3パラメータ族の外に解は存在しない。<strong>一般解の枠外に出る特異解は存在しない。</strong>（同次の場合は \(y_p=0\)。）</p>
+
+<h4>(3) ロンスキアン \(\neq0\)</h4>
+<p class="step">基本解 \(y_1,y_2,y_3\) に対し、ロンスキー行列式を</p>
+\[W(x)=\det\bigl[\boldsymbol{v}_1(x)\ \boldsymbol{v}_2(x)\ \boldsymbol{v}_3(x)\bigr],\qquad
+\boldsymbol{v}_i=(y_i,y_i',y_i'')^{\top}\]
+<p class="step">と書く（列ベクトル \(\boldsymbol v_i\) を横に並べた行列の行列式）。</p>
+<p class="step"><strong>対偶を示す。</strong> ある1点 \(x_1\) で \(W(x_1)=0\) と仮定する。すると3本の列 \(\boldsymbol v_1(x_1),\boldsymbol v_2(x_1),\boldsymbol v_3(x_1)\) は \(\mathbb R^3\) で1次従属だから、非自明な係数 \((c_1,c_2,c_3)\neq\boldsymbol0\) が存在して</p>
+\[c_1\boldsymbol v_1(x_1)+c_2\boldsymbol v_2(x_1)+c_3\boldsymbol v_3(x_1)=\boldsymbol0.\]
+<p class="step">ここで \(\boldsymbol v=c_1\boldsymbol v_1+c_2\boldsymbol v_2+c_3\boldsymbol v_3\) は連立系の解で、いま \(\boldsymbol v(x_1)=\boldsymbol0\)。零関数も \(x_1\) で \(\boldsymbol0\) をとる解だから、<strong>一意性より</strong> \(\boldsymbol v\equiv\boldsymbol0\)。第1成分を見れば \(c_1y_1+c_2y_2+c_3y_3\equiv0\)。</p>
+<p class="step">これは \(y_1,y_2,y_3\) が1次独立（基本解）であることに反する。よって、どの \(x\) でも \(W(x)\neq0\)。∎</p>
+
+<div class="strategy">
+<strong>別証（授業でやった Abel の公式）：</strong>
+ロンスキアン \(W\) は1階微分方程式 \(W'=-P_2(x)\,W\) を満たす（授業の2階版 \(W'=-P\,W\) の3階拡張。最高次の次の係数 \(P_2\) が出る）。これを変数分離で解くと
+\[W(x)=W(x_0)\exp\!\left(-\int_{x_0}^{x}P_2(t)\,dt\right).\]
+指数関数は決して \(0\) にならないので、ある1点 \(x_0\) で \(W(x_0)\neq0\) なら全区間で \(W\neq0\)。基本解なら \(W(x_0)\neq0\) だから結論が出る。出題予告のヒントは「対偶＋一意性」なので上の本証を書けばよいが、この別証も知っておくと速い。
+</div>
+
+<div class="strategy">
+<strong>補足（大問2(4)が定数変化法で出た場合の答え）：</strong>
+基本解 \(y_1,y_2,y_3\) が既知なら、\(Ly=Q\) の特殊解は
+\[y_p=\sum_{i=1}^{3}y_i\int\frac{W_i(x)}{W(x)}\,Q(x)\,dx\]
+で表せる。ここで \(W_i\) は \(W\) の第 \(i\) 列を \((0,0,1)^{\top}\) で置き換えた行列式。2026予告は(4)が<strong>未定係数法</strong>なので下の論点7が本命。
+</div>
+</details>
+</div>
+
+<!-- ------- 論点7 ------- -->
+<h2>7. 定数係数・非同次3階：未定係数法（\(f(D)\) 公式） <span class="stars">★★★</span></h2>
+<div class="key-point">
+<strong>演算子法の要：</strong> \(D=\dfrac{d}{dx}\)、特性多項式を \(f(D)\) とすると特殊解は
+\(y_p=\dfrac{1}{f(D)}Q(x)\)。指数を含むときは<strong>シフト公式</strong>
+\[f(D)\bigl(e^{\lambda x}\Phi(x)\bigr)=e^{\lambda x}f(D+\lambda)\Phi(x),\]
+\[\frac{1}{f(D)}e^{\lambda x}\Phi(x)=e^{\lambda x}\frac{1}{f(D+\lambda)}\Phi(x).\]
+<strong>特殊解の設定の理由：</strong>\(Q=e^{\lambda x}\) で \(\lambda\) が特性根（重複度 \(k\)）のとき \(f(D+\lambda)\) は \(D^{k}\) を因子に持つ。
+授業の公式 \(\dfrac{1}{(D-a)^{k}}e^{ax}=\dfrac{1}{k!}x^{k}e^{ax}\) のとおり、\(\dfrac1{D^{k}}\) は \(k\) 回積分で \(x^{k}\) を生む。だから特殊解に <strong>\(x^{k}\)</strong> が現れる（共鳴）。
+</div>
+<p class="mini">下の2問は同じ特性方程式（根 \(1,2,3\)）で、右辺だけを変えてある。共鳴の有無で答えがどう変わるか見比べる。</p>
+
+<div class="prob">
+<p class="q"><span class="tag">問7-1</span> 非共鳴：\(y'''-6y''+11y'-6y=e^{4x}\) を解け。</p>
+<details><summary>解答・解説</summary>
+<h4>余関数（同次解）</h4>
+<p class="step">特性方程式を因数分解する。</p>
+\[\lambda^{3}-6\lambda^{2}+11\lambda-6=(\lambda-1)(\lambda-2)(\lambda-3)=0.\]
+<p class="step">根は \(1,2,3\)（相異なる）。各根に \(e^{\lambda x}\) を対応させて</p>
+\[y_c=c_1e^{x}+c_2e^{2x}+c_3e^{3x}.\]
+<h4>特殊解</h4>
+<p class="step">\(f(D)=(D-1)(D-2)(D-3)\)。右辺 \(e^{4x}\) の指数 \(\lambda=4\) は根でない（\(f(4)\neq0\)）→ <strong>共鳴なし</strong>。このときは \(D\) にそのまま \(4\) を代入してよい。</p>
+\[y_p=\frac{1}{f(D)}e^{4x}=\frac{1}{f(4)}e^{4x}.\]
+<p class="step">分母を計算する。</p>
+\[f(4)=(4-1)(4-2)(4-3)=3\cdot2\cdot1=6.\]
+<p class="step">よって \(y_p=\dfrac{e^{4x}}{6}\)。一般解は \(y=y_c+y_p\)。</p>
+<div class="ans"><span class="ans-label">答　</span>\(\displaystyle y=c_1e^{x}+c_2e^{2x}+c_3e^{3x}+\frac{1}{6}e^{4x}\)</div>
+</details>
+</div>
+
+<div class="prob">
+<p class="q"><span class="tag">問7-2</span> 共鳴（単根）：\(y'''-6y''+11y'-6y=e^{2x}\) を解け。特殊解の設定理由も述べよ。</p>
+<details><summary>解答・解説</summary>
+<h4>余関数</h4>
+<p class="step">特性方程式は問7-1と同じ \((\lambda-1)(\lambda-2)(\lambda-3)=0\)、根 \(1,2,3\)。</p>
+\[y_c=c_1e^{x}+c_2e^{2x}+c_3e^{3x}.\]
+<h4>特殊解の設定理由</h4>
+<p class="step">右辺 \(e^{2x}\) の指数 \(\lambda=2\) は特性根（単根）なので \(f(2)=0\)。分母が0になり、そのまま代入はできない。<strong>シフト公式</strong>で \(e^{2x}\) を演算子の外へ出す。</p>
+\[y_p=\frac{1}{f(D)}e^{2x}=e^{2x}\,\frac{1}{f(D+2)}\cdot1.\]
+<p class="step">\(f(D+2)\) を計算する。各因子の \(D\) を \(D+2\) に置き換える。</p>
+\[f(D+2)=(D+2-1)(D+2-2)(D+2-3)=(D+1)\,D\,(D-1)=D(D^{2}-1).\]
+<p class="step">分母に \(D\) が1個出た（\(\lambda=2\) が単根だから）。\(\dfrac1D\) は1回の積分＝\(x\) を生む。これが「\(x\) を掛ける」理由。</p>
+<h4>計算</h4>
+<p class="step">内側から順に定数 \(1\) に作用させる。まず \(\dfrac{1}{D^{2}-1}\cdot1\)：定数 \(c\) に対し \((D^2-1)c=-c\) なので \(-c=1\)、すなわち \(c=-1\)。</p>
+\[\frac{1}{D^{2}-1}\cdot1=-1.\]
+<p class="step">次に \(\dfrac1D(-1)=\displaystyle\int(-1)\,dx=-x\)。よって</p>
+\[\frac{1}{f(D+2)}\cdot1=-x,\qquad y_p=e^{2x}\cdot(-x)=-x\,e^{2x}.\]
+<div class="ans"><span class="ans-label">答　</span>\(\displaystyle y=c_1e^{x}+c_2e^{2x}+c_3e^{3x}-x\,e^{2x}\)</div>
+<p class="mini">検算：単根なら \(y_p=\dfrac{x e^{\lambda x}}{f'(\lambda)}\)。\(f'(\lambda)=(\lambda-2)(\lambda-3)+(\lambda-1)(\lambda-3)+(\lambda-1)(\lambda-2)\)、\(f'(2)=0+(1)(-1)+0=-1\) なので \(y_p=-xe^{2x}\) と一致。</p>
+</details>
+</div>
+
+<hr>
+
+<!-- ============================================================= -->
+<!-- 第2部 模試 -->
+<!-- ============================================================= -->
+<h1>第2部　本番形式 模試（大問2題）</h1>
+<div class="strategy">
+<strong>使い方：</strong>時間を計って（目安60分）まず解答を見ずに通しで解く。大問1(1)〜(3)は型判定→定石で手早く、連立と大問2に時間を残す。終わったら各解答を開いて採点。
+</div>
+
+<h2>大問1</h2>
+<div class="prob">
+<p class="q"><span class="tag exam">1</span> 次の微分方程式（未知関数は \(\mathbb R\) 値 \(y(x)\)）を解け。</p>
+<p>(1)&nbsp; \(y'+\dfrac{1}{x}y=x^{2}y^{2}\)（\(x>0\)）</p>
+<p>(2)&nbsp; \(yy''+(y')^{2}=0\)</p>
+<p>(3)&nbsp; \(y'=(x+y)^{2}\)</p>
+<p>(4)&nbsp; 連立系 \(\dfrac{dx}{dt}=y,\quad \dfrac{dy}{dt}=z,\quad \dfrac{dz}{dt}=6x-11y+6z\) の解 \(x(t),y(t),z(t)\) を求めよ（ベクトル値のまま記せ）。</p>
+
+<details><summary>大問1 解答・解説</summary>
+
+<h3>(1) ベルヌーイ型（\(n=2\)）</h3>
+<p class="step">両辺を \(y^{2}\) で割る。</p>
+\[y^{-2}y'+\frac1x y^{-1}=x^{2}.\]
+<p class="step">\(u=y^{-1},\ u'=-y^{-2}y'\)（すなわち \(y^{-2}y'=-u'\)）、\(y^{-1}=u\) を代入し、両辺 \(\times(-1)\)。</p>
+\[\begin{aligned}
+-u'+\frac1x u &=x^{2}\\
+&\Longrightarrow\ u'-\frac1x u=-x^{2}.
+\end{aligned}\]
+<p class="step">積分因子 \(\mu=e^{-\int dx/x}=1/x\) を掛け、左辺をまとめて積分する。</p>
+\[\begin{aligned}
+\left(\frac{u}{x}\right)'=-x^{2}\cdot\frac1x=-x
+&\Longrightarrow\ \frac{u}{x}=-\frac{x^{2}}{2}+C\\
+&\Longrightarrow\ u=Cx-\frac{x^{3}}{2}.
+\end{aligned}\]
+<div class="ans"><span class="ans-label">答　</span>\(\displaystyle \frac1y=Cx-\frac{x^{3}}{2}\)</div>
+
+<h3>(2) type II（\(x\) を含まない2階）</h3>
+<p class="step">\(p=y',\ y''=p\dfrac{dp}{dy}\) を代入し、\(p\) でくくる。</p>
+\[yp\frac{dp}{dy}+p^{2}=0,\qquad\text{つまり}\quad p\left(y\frac{dp}{dy}+p\right)=0.\]
+<p class="step">\(p\neq0\) で \(y\dfrac{dp}{dy}=-p\)。変数分離して積分する。</p>
+\[\begin{aligned}
+\frac{dp}{p}=-\frac{dy}{y}
+&\Longrightarrow\ \ln|p|=-\ln|y|+c\\
+&\Longrightarrow\ p=\frac{C_1}{y}.
+\end{aligned}\]
+<p class="step">\(p=y'\) に戻し、変数分離してもう一度積分する。</p>
+\[y\,dy=C_1\,dx,\qquad\text{よって}\quad \frac{y^{2}}{2}=C_1x+C_2.\]
+<div class="ans"><span class="ans-label">答　</span>\(y^{2}=ax+b\)（\(a,b\) は任意定数）</div>
+<p class="mini">別解：\(\dfrac{d}{dx}(yy')=(y')^2+yy''=0\) なので \(yy'=\)一定、と一発で気づいてもよい。</p>
+
+<h3>(3) 平行移動型</h3>
+<p class="step">\(u=x+y\)、\(u'=1+y'\) より \(y'=u'-1\)。元の式 \(y'=u^2\) に代入する。</p>
+\[u'-1=u^{2},\qquad\text{つまり}\quad u'=1+u^{2}.\]
+<p class="step">変数分離して積分する。</p>
+\[\begin{aligned}
+\frac{du}{1+u^{2}}=dx
+&\Longrightarrow\ \arctan u=x+C\\
+&\Longrightarrow\ u=\tan(x+C).
+\end{aligned}\]
+<p class="step">\(u=x+y\) を戻す。</p>
+<div class="ans"><span class="ans-label">答　</span>\(y=\tan(x+C)-x\)</div>
+
+<h3>(4) 連立1階同次線形</h3>
+<p class="step"><strong>行列を書く。</strong> \(x'=y,\ y'=z,\ z'=6x-11y+6z\) より</p>
+\[A=\begin{pmatrix}0&1&0\\0&0&1\\6&-11&6\end{pmatrix}\quad(\text{コンパニオン形}).\]
+<p class="step"><strong>特性方程式。</strong> コンパニオン行列の特性方程式は最下行の係数から直接読める。</p>
+\[\lambda^{3}-6\lambda^{2}+11\lambda-6=(\lambda-1)(\lambda-2)(\lambda-3)=0.\]
+<p class="step">根は \(1,2,3\)（相異なる → 対角化可能）。</p>
+<p class="step"><strong>固有ベクトル。</strong> コンパニオン行列では、固有値 \(\lambda\) の固有ベクトルは \((1,\lambda,\lambda^{2})^{\top}\)（\(A\boldsymbol v=\lambda\boldsymbol v\) を成分計算すると確かにこの形になる）。</p>
+\[\lambda=1:\ (1,1,1)^{\top},\quad
+\lambda=2:\ (1,2,4)^{\top},\quad
+\lambda=3:\ (1,3,9)^{\top}.\]
+<div class="ans"><span class="ans-label">答　</span>
+\[
+\begin{pmatrix}x\\y\\z\end{pmatrix}
+= c_1e^{t}\begin{pmatrix}1\\1\\1\end{pmatrix}
++ c_2e^{2t}\begin{pmatrix}1\\2\\4\end{pmatrix}
++ c_3e^{3t}\begin{pmatrix}1\\3\\9\end{pmatrix}
+\]
+</div>
+<p class="mini">検算：\(x=c_1e^t+c_2e^{2t}+c_3e^{3t}\) は \(x'''-6x''+11x'-6x=0\) の解で、\(y=x',\ z=x''\) になっている。</p>
+</details>
+</div>
+
+<h2>大問2</h2>
+<div class="prob">
+<p class="q"><span class="tag exam">2</span> 前提（☆）「\(\mathbb R^{n}\) 値関数 \(\boldsymbol v\) の線形方程式
+\(\dfrac{d}{dx}\boldsymbol v=A(x)\boldsymbol v+\boldsymbol b(x)\)（\(A\in M_n(C^{0}),\ \boldsymbol b\in C^{0}\)）は、任意の \(x_0\)・任意の \(\boldsymbol c\in\mathbb R^{n}\) に対し初期条件 \(\boldsymbol v(x_0)=\boldsymbol c\) を満たす大域解を一意に持つ」を認める。
+実数値関数 \(y(x)\) の3階線形方程式
+\[Ly:=y'''+P_2(x)y''+P_1(x)y'+P_0(x)y=Q(x)\quad(P_j,Q\in C^{0})\]
+について答えよ。</p>
+<p>(1) 対応する同次方程式を同値な1階連立方程式に翻訳し、同次方程式の解全体が3次元線形空間になることを示せ。</p>
+<p>(2) 方程式 \(Ly=Q\) は特異解を持たないことを、解集合を特定して示せ。</p>
+<p>(3) 同次方程式の基本解のロンスキアンは定義区間上決して \(0\) にならないことを示せ。</p>
+<p>(4) \(y'''-3y''+3y'-y=e^{x}\) を未定係数法で解け。余関数を求め、特殊解の設定とその理由を明記すること。（(1)〜(3)の事実は既知として用いてよい。）</p>
+
+<details><summary>大問2 解答・解説</summary>
+
+<p class="step"><strong>(1)〜(3) は論点6の証明と同一の議論。</strong>本番で書く形に要点を再掲する。</p>
+
+<h4>(1)</h4>
+<p class="step">\(\boldsymbol v=(y,y',y'')^{\top}\) とおくと、\(y'''=-P_2y''-P_1y'-P_0y\) を使って</p>
+\[\boldsymbol v'=A(x)\boldsymbol v,\quad
+A=\begin{pmatrix}0&1&0\\0&0&1\\-P_0&-P_1&-P_2\end{pmatrix}\in M_3(C^{0}).\]
+<p class="step">\(y\mapsto\boldsymbol v\) は解空間 \(V\) から連立系の解空間 \(W\) への線形同型。評価写像 \(E:W\to\mathbb R^{3},\ \boldsymbol v\mapsto\boldsymbol v(x_0)\) は（☆）の一意性で単射・存在で全射だから同型。よって \(\dim V=\dim W=3\)。</p>
+
+<h4>(2)</h4>
+<p class="step">特殊解 \(y_p\) を1つ取ると、任意の解 \(y\) は \(L(y-y_p)=Q-Q=0\) より \(y-y_p\in V\)。基本解 \(y_1,y_2,y_3\) を用いて</p>
+\[y=y_p+c_1y_1+c_2y_2+c_3y_3.\]
+<p class="step">解集合は \(S=\{\,y_p+\textstyle\sum c_iy_i\,\}\) にちょうど一致する。この一般解の外に解はないので特異解なし。</p>
+
+<h4>(3)</h4>
+<p class="step">\(W(x)=\det[\boldsymbol v_1\ \boldsymbol v_2\ \boldsymbol v_3]\)。対偶：ある \(x_1\) で \(W(x_1)=0\) なら列が1次従属で、非自明な \(\sum c_i\boldsymbol v_i(x_1)=\boldsymbol0\)。\(\boldsymbol v=\sum c_i\boldsymbol v_i\) は \(\boldsymbol v(x_1)=\boldsymbol0\) の解で、零解と初期条件が一致するから一意性より \(\boldsymbol v\equiv\boldsymbol0\)、すなわち \(y_1,y_2,y_3\) が1次従属。これは基本解に矛盾。ゆえに常に \(W(x)\neq0\)。∎</p>
+<p class="mini">（Abel の公式 \(W(x)=W(x_0)e^{-\int P_2\,dt}\) を使い、指数が0にならないことから示してもよい。）</p>
+
+<h4>(4) 未定係数法</h4>
+<p class="step"><strong>余関数。</strong> 特性方程式を因数分解する。</p>
+\[\lambda^{3}-3\lambda^{2}+3\lambda-1=(\lambda-1)^{3}=0.\]
+<p class="step">\(\lambda=1\) が<strong>三重根</strong>。重根のときは \(e^{x},\,xe^{x},\,x^{2}e^{x}\) が独立解になるので</p>
+\[y_c=(c_1+c_2x+c_3x^{2})e^{x}.\]
+<p class="step"><strong>特殊解の設定と理由。</strong> \(f(D)=(D-1)^{3}\)、右辺 \(e^{x}\) の \(\lambda=1\) は三重根なので \(f(1)=0\)。シフト公式で \(e^{x}\) を外へ出す。</p>
+\[y_p=\frac{1}{(D-1)^{3}}e^{x}=e^{x}\,\frac{1}{f(D+1)}\cdot1.\]
+<p class="step">\(f(D+1)=((D+1)-1)^{3}=D^{3}\)。分母が \(D^{3}\) になる（三重根だから）。\(\dfrac{1}{D^{3}}\) は3回積分で \(x^{3}\) を生むので、特殊解に \(x^{3}\) が現れる。余関数の \((1,x,x^{2})e^x\) と重ならない \(y_p=Ax^{3}e^{x}\) の形になるのはこのため。</p>
+<p class="step">実際に計算する。</p>
+\[\frac{1}{D^{3}}\cdot1=\frac{x^{3}}{3!}=\frac{x^{3}}{6},\qquad\text{よって}\quad y_p=\frac{x^{3}}{6}e^{x}.\]
+<div class="ans"><span class="ans-label">答　</span>\(\displaystyle y=(c_1+c_2x+c_3x^{2})e^{x}+\frac{x^{3}}{6}e^{x}\)</div>
+<p class="mini">重ね合わせの原理を使わず \(f(D)\) 公式で一気に出せる。共鳴の重複度＝掛ける \(x\) の次数、が要点。</p>
+</details>
+</div>
+
+<hr>
+
+<!-- ============================================================= -->
+<!-- 直前チェック -->
+<!-- ============================================================= -->
+<h1>直前チェックリスト</h1>
+<div class="key-point">
+<ul>
+<li><strong>型判定表</strong>を暗記：見た瞬間に置換が出るように（\(u=y/x\) / \(u=ax+by+c\) / \(u=y^{1-n}\) / \(y=y_1+1/u\) / \(p=y',\,y''=p\,dp/dy\)）。</li>
+<li><strong>連立</strong>：固有値→固有ベクトル→<strong>ベクトルのまま</strong>。複素根は実部・虚部で実数解2本。答を成分にバラさない。</li>
+<li><strong>証明</strong>：最初に必ず \(\boldsymbol v=(y,y',y'')^\top\) で1階連立に翻訳。あとは（☆）の存在＝全射、一意性＝単射。ロンスキアンは<strong>対偶＋一意性</strong>（または Abel の公式）。</li>
+<li><strong>未定係数法</strong>：シフト公式 \(\frac{1}{f(D)}e^{\lambda x}\Phi=e^{\lambda x}\frac{1}{f(D+\lambda)}\Phi\)。共鳴の重複度 \(k\) ＝ \(x^{k}\) を掛ける理由。重ね合わせは極力使わない。</li>
+<li><strong>検算</strong>：ロジスティックは極限値、連立は1成分だけ元式に戻す、未定係数法は単根なら \(xe^{\lambda x}/f'(\lambda)\)。</li>
+</ul>
+</div>
+
+<p class="mini" style="margin-top:2em;">出典：出題予告（2026前期末）／過去問（2023期末・手書き解答）／授業ノート。数値・係数はすべて解が綺麗になるよう調整済み。</p>
+
+</body>
+</html>

@@ -1,7 +1,10 @@
+2026-spr/AR1/notes/AR1-test-taisaku.html
 2026-spr/回路理論/notes/演習_理解度確認2.html
 2026-spr/回路理論/notes/試験3_出題予測と学習ロードマップ.html
 2026-spr/回路理論/演習/演習_07_重点練習問題.html
 2026-spr/回路理論/演習/演習_試験3直前演習.html
+2026-spr/回路理論/演習/演習_講義演習_解き直し.html
+2026-spr/回路理論/演習/演習_類題15問.html
 2026-spr/回路理論/第10講/演習問題.html
 2026-spr/回路理論/第11講/演習問題.html
 2026-spr/回路理論/第2講/演習問題.html
@@ -25,7 +28,12 @@
 2026-spr/数値解析/No8_260609/study_No8.html
 2026-spr/数値解析/No9_260616/report_No9.html
 2026-spr/数値解析/No9_260616/study_No9.html
+2026-spr/数値解析/notes/assignments.html
 2026-spr/数値解析/notes/exam-review.html
+2026-spr/数値解析/notes/exercises.html
+2026-spr/数値解析/notes/index.html
+2026-spr/数値解析/notes/kakomon2023_問題と解答.html
+2026-spr/数学D/演習問題_期末対策.html
 2026-spr/生物有機化学/notes/DPP4-触媒トライアドと糖修飾-notes.html
 2026-spr/生物有機化学/notes/生物有機化学-01-立体化学-notes.html
 2026-spr/生物有機化学/notes/生物有機化学-02-糖I-notes.html
@@ -38,6 +46,7 @@
 2026-spr/生物有機化学/notes/生物有機化学-09-核酸I-notes.html
 2026-spr/生物有機化学/notes/生物有機化学-10-核酸II-notes.html
 2026-spr/生物有機化学/notes/生物有機化学-11-核酸III-notes.html
+2026-spr/生物有機化学/notes/生物有機化学_要点まとめ.html
 2026-spr/生理学/season1_細胞という単位.html
 2026-spr/生理学/season2_エネルギー.html
 2026-spr/生理学/season3_動く細胞.html
@@ -48,7 +57,10 @@
 2026-spr/生理学/期末1_脳の構造_記述対策.html
 2026-spr/生理学/期末2_感覚受容.html
 2026-spr/生理学/期末3_ホメオスタシス.html
+2026-spr/生理学/期末4_脊髄と工学.html
+2026-spr/生理学/期末_感覚器官図版.html
 2026-spr/生理学/期末カンペ原稿.html
+2026-spr/生理学/期末模試.html
 2026-spr/生理学/模試.html
 2026-spr/生理学/演習全問.html
 2026-spr/生理学/演習問題.html
@@ -75,6 +87,8 @@
 2026-spr/統計熱力学/演習_A_熱力学.html
 2026-spr/統計熱力学/演習_B_統計力学.html
 2026-spr/統計熱力学/演習_R_レポート課題ベース.html
+2026-spr/統計熱力学/演習_弾性体.html
+2026-spr/統計熱力学/演習_総まとめ_全範囲.html
 2026-spr/統計熱力学/演習_計算特訓.html
 2026-spr/統計熱力学/要点整理_統計熱力学.html
 2026-spr/量子力学/演習/演習_00_使い方と1日プラン.html
@@ -84,9 +98,9 @@
 2026-spr/量子力学/演習/演習_04_模擬試験B.html
 2026-spr/量子力学/演習/演習_05_中間直前7問.html
 2026-spr/量子力学/演習/演習_99_付録_線形代数.html
-2026-spr/量子力学/演習/演習_期末_01_頻出テーマ別ドリル.html
-2026-spr/量子力学/演習/演習_期末_02_模擬試験AB.html
 2026-spr/量子力学/演習/演習_期末_03_スピンと角運動量の合成.html
+2026-spr/量子力学/演習/演習_課題_数学的構造.html
+2026-spr/量子力学/演習/演習_課題_軌道角運動量.html
 2026-spr/量子力学/第一回/report.html
 2026-spr/量子力学/第七回/第7回演習問題レポート.html
 2026-spr/量子力学/第七回/表紙.html

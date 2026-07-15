@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物有機化学 要点まとめ</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root { --acc:#1565c0; }
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 14.5px; line-height: 1.55; color:#1a1a1a; background:#fff;
+  max-width: 1000px; margin: 1.2em auto; padding: 0 1em 3em;
+}
+h1 { font-size: 1.4em; margin:0 0 .2em; border-bottom:3px solid var(--acc); padding-bottom:.2em; }
+h1 small { font-weight:normal; font-size:.6em; color:#666; }
+h2 {
+  font-size:1.12em; margin:1.6em 0 .5em; color:#fff; background:var(--acc);
+  padding:.25em .6em; border-radius:4px; scroll-margin-top:.5em;
+}
+h3 { font-size:.98em; margin:.9em 0 .3em; color:#0d47a1; border-bottom:1px solid #cdd7e5; padding-bottom:.1em; }
+ul,ol { margin:.3em 0; padding-left:1.35em; }
+li { margin:.15em 0; }
+p { margin:.4em 0; }
+table { border-collapse:collapse; margin:.5em 0; width:100%; font-size:.94em; }
+th,td { border:1px solid #b0bec5; padding:.25em .5em; text-align:left; vertical-align:top; }
+th { background:#eceff1; white-space:nowrap; }
+code { background:#f0f2f5; padding:.05em .3em; border-radius:3px; font-size:.92em; }
+.k { background:#fff8e1; border-left:4px solid #f9a825; padding:.4em .7em; margin:.5em 0; }
+.c { background:#ffebee; border-left:4px solid #e53935; padding:.4em .7em; margin:.5em 0; }
+.k b, .c b { color:#000; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4em; }
+nav.idx { background:#f5f7fa; border:1px solid #d5dde5; border-radius:6px; padding:.6em .9em; margin:.8em 0 1.4em; font-size:.95em; }
+nav.idx a { color:var(--acc); text-decoration:none; margin-right:.2em; white-space:nowrap; }
+nav.idx a:hover { text-decoration:underline; }
+.tag { color:#c2185b; font-weight:bold; }
+.rs { font-style:italic; }
+.small { font-size:.88em; color:#555; }
+
+#ai-panel { border:1px solid var(--acc); border-radius:6px; margin:1.2em 0 1.6em; overflow:hidden; scroll-margin-top:.5em; }
+#ai-panel .ai-head { display:flex; align-items:center; gap:.5em; background:var(--acc); color:#fff; padding:.28em .6em; font-weight:bold; font-size:1.05em; }
+#ai-panel .ai-head .dot { width:.62em; height:.62em; border-radius:50%; background:#90caf9; flex:none; transition:background .2s; }
+#ai-panel .ai-head .dot.on { background:#69f0ae; }
+#ai-panel .ai-head .dot.busy { background:#ffd54f; }
+#ai-panel .ai-head .dot.err { background:#ff5252; }
+#ai-panel .ai-body { padding:.55em .8em; }
+#ai-panel .ai-body > :first-child { margin-top:0; }
+#ai-panel .ai-body > :last-child { margin-bottom:0; }
+@media print { #ai-panel { display:none; } }
+@media print {
+  body { max-width:none; font-size:10.5pt; }
+  h2 { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .k,.c,th { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  section { break-inside:avoid; }
+  nav.idx { break-after:avoid; }
+}
+@media (max-width:700px){ .grid2{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<h1>生物有機化学 要点まとめ <small>全11回(教科書『生体分子の化学』相本・赤路)</small></h1>
+
+<nav class="idx">
+<b>索引:</b>
+<a href="#ai-panel">まとめ</a>・
+<a href="#l1">1 立体化学</a>・
+<a href="#l2">2 糖I</a>・
+<a href="#l3">3 糖II</a>・
+<a href="#l4">4 脂質I</a>・
+<a href="#l5">5 脂質II</a>・
+<a href="#l6">6 アミノ酸</a>・
+<a href="#l7">7 ペプチド/タンパク質</a>・
+<a href="#l8">8 酵素</a>・
+<a href="#l9">9 核酸I</a>・
+<a href="#l10">10 核酸II</a>・
+<a href="#l11">11 核酸III</a>
+</nav>
+
+
+<section id="ai-panel" aria-live="polite">
+<div class="ai-head">
+<span class="dot" id="ai-dot" aria-hidden="true"></span>
+</div>
+</section>
+
+<!-- ===== 1 ===== -->
+<section id="l1">
+<h2>1. 立体化学</h2>
+<div class="grid2">
+<div>
+<h3>不斉炭素・鏡像体</h3>
+<ul>
+<li><b>不斉炭素(キラル中心)</b>=4置換基が全て異なるC。<span class="small">見つけ方: Hが1個以下のCだけ調べる。</span></li>
+<li><b>鏡像体(エナンチオマー)</b>=重ね合わせ不可の鏡像。物理的性質は同じ、<b>旋光性が逆</b>、<b>生理活性が異なる</b>。</li>
+<li>不斉炭素あり→旋光性(光学活性/キラル)。</li>
+</ul>
+<h3>R/S 表示(CIP順位則)</h3>
+<ol>
+<li>原子番号が大きい置換基ほど上位(S&gt;O&gt;N&gt;C&gt;H)。</li>
+<li>直結原子が同じ→次の原子で比較(大きい原子番号が多い方が上位)。</li>
+<li>二重結合は<b>複製</b>して数える(<code>-COOH</code>=O3つ、<code>-CHO</code>=O2つ)。</li>
+</ol>
+<p>最下位を<b>奥</b>に→残り3つを高い順にたどる:<b>時計回り=<span class="rs">R</span></b>／<b>反時計回り=<span class="rs">S</span></b>。</p>
+<div id="ai-answer"></div>
+</div>
+
+<div>
+<h3>D/L 表示(Fischer投影式)</h3>
+<ul>
+<li>Fischer=縦線が奥・横線が手前、カルボニルを上に置く。</li>
+<li>最下の不斉炭素(カルボニルから最遠)のH以外の基が<b>右=D／左=L</b>。</li>
+<li>天然アミノ酸=<b>L体</b>、天然の糖=<b>D体</b>。</li>
+</ul>
+<div class="c"><b>R/SとD/Lは別ルール(一致しない)</b>:L-Ala=S、L-Ser=S だが <b>L-Cys=R</b>(側鎖CH₂SHのSで順位が入替)。</div>
+<h3>Fischer操作 / 複数不斉炭素</h3>
+<ul>
+<li>紙面内<b>180°回転=同一</b>、<b>90°回転=鏡像(別物)</b>。1基固定で残り3つ回転=同一。</li>
+<li>n個の不斉炭素→立体異性体は最大 2<sup>n</sup>。</li>
+</ul>
+<table>
+<tr><th>用語</th><th>関係</th></tr>
+<tr><td>エナンチオマー</td><td>全不斉炭素が逆の鏡像</td></tr>
+<tr><td>ジアステレオマー</td><td>鏡像でない立体異性体(一部だけ逆)</td></tr>
+<tr><td>エピマー</td><td>1つの不斉炭素だけ逆</td></tr>
+<tr><td>メソ体</td><td>分子内に対称面→鏡像が自分と同一、<b>光学不活性</b></td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section id="l2">
+<h2>2. 糖 I(単糖の構造)</h2>
+<div class="grid2">
+<div>
+<ul>
+<li>単糖=<b>アルドース</b>(-CHO)／<b>ケトース</b>(C=O)× 炭素数(トリオース…ヘキソース)。</li>
+<li><b>D/L</b>=カルボニルから最遠の不斉炭素(アルドヘキソースはC5)で判定。天然=D。</li>
+<li>光学異性体数=2<sup>n</sup>。アルドヘキソース(不斉炭素4)=<b>16(D8/L8)</b>。</li>
+<li><b>エピマー(グルコース基準)</b>:C2→マンノース、C4→ガラクトース。</li>
+</ul>
+<div class="k"><b>環化</b>:分子内で カルボニル+OH → <b>ヘミアセタール</b>。6員環=<b>ピラノース</b>、5員環=<b>フラノース</b>。</div>
+</div>
+<div>
+<h3>アノマー・変旋光</h3>
+<ul>
+<li>環化で生じる新しい不斉炭素=<b>アノメリック炭素</b>(アルドースはC1)。ここに<b>α/βアノマー</b>。</li>
+<li><b>変旋光</b>=水中で α⇌鎖状⇌β の平衡に達し比旋光度が一定値へ。</li>
+</ul>
+<div class="k"><b>Haworth(D体)</b>:アノメリックOHが<b>下=α／上=β</b>。<br>一般則:アノメリックOHと C6(CH₂OH)が<b>反対側=α／同側=β</b>(D・L両対応)。</div>
+<p class="small">β-D-グルコピラノースは全OHがエクアトリアル(最安定)。</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section id="l3">
+<h2>3. 糖 II(反応・二糖・多糖)</h2>
+<h3>単糖の反応</h3>
+<table>
+<tr><th>反応</th><th>内容</th></tr>
+<tr><td>酸化</td><td>-CHO→-COOH。<b>還元糖の検出</b>=Tollens(銀鏡)/Fehling。</td></tr>
+<tr><td>還元</td><td>カルボニル→OH(糖アルコール)。</td></tr>
+<tr><td>異性化(塩基)</td><td>エンジオール中間体経由でアルドース⇌ケトース、C2エピ化。</td></tr>
+<tr><td>炭素鎖切断(塩基)</td><td><b>retro-aldol</b>でα-β間のC-Cが切れ<b>2断片に割れる</b>(アルドース=2C+残り、ケトース=3C+3C)。※1炭素ずつではない。</td></tr>
+</table>
+<div class="grid2">
+<div>
+<h3>グリコシド結合・二糖</h3>
+<ul>
+<li><b>グリコシド結合</b>=アノメリックOH + OH/NH → アセタール(配糖体)。</li>
+</ul>
+<table>
+<tr><th>二糖</th><th>結合</th><th>還元性</th></tr>
+<tr><td>マルトース</td><td>Glc α(1→4)Glc</td><td>還元糖</td></tr>
+<tr><td>セロビオース</td><td>Glc β(1→4)Glc</td><td>還元糖</td></tr>
+<tr><td>ラクトース</td><td>Gal β(1→4)Glc</td><td>還元糖</td></tr>
+<tr><td>スクロース</td><td>Glc α1↔2β Fru</td><td><b>非</b>還元糖</td></tr>
+<tr><td>トレハロース</td><td>Glc α1↔1 Glc</td><td><b>非</b>還元糖</td></tr>
+</table>
+<p class="c"><b>還元糖の判定</b>:遊離のアノメリックOH(ヘミアセタール)が残れば還元糖。両方のアノメリック炭素が結合に使われると非還元糖(スクロース・トレハロース)。</p>
+</div>
+<div>
+<h3>多糖</h3>
+<table>
+<tr><th>多糖</th><th>単位・結合</th></tr>
+<tr><td>アミロース</td><td>Glc α(1→4) 直鎖(らせん)</td></tr>
+<tr><td>アミロペクチン</td><td>α(1→4)+α(1→6)分岐</td></tr>
+<tr><td>グリコーゲン</td><td>α(1→4)+α(1→6) 高分岐</td></tr>
+<tr><td>セルロース</td><td>Glc β(1→4) 直鎖(強固)</td></tr>
+<tr><td>キチン</td><td>GlcNAc β(1→4)</td></tr>
+<tr><td>ペプチドグリカン</td><td>糖鎖+ペプチド架橋(細菌細胞壁)</td></tr>
+</table>
+<p class="small">α結合=消化可(デンプン)、β結合=ヒトは分解不可(セルロース)。</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section id="l4">
+<h2>4. 脂質 I(脂肪酸・単純/複合脂質)</h2>
+<div class="grid2">
+<div>
+<h3>脂肪酸</h3>
+<ul>
+<li>表記 <b>C数:二重結合数(位置)</b>。例 オレイン酸 <code>18:1(9)</code>、リノール酸 <code>18:2</code>。</li>
+<li><b>融点</b>:炭素鎖が長い→高い/不飽和(cis)が多い→低い(cisの折れ曲がりで分子が詰まれない)。</li>
+<li>二重結合は<b>cis/trans(E/Z)</b>。天然はcis。必須脂肪酸=ヒトが作れない(リノール酸等)。</li>
+</ul>
+<h3>脂肪酸の反応(条件依存)</h3>
+<table>
+<tr><th>試薬</th><th>生成物</th></tr>
+<tr><td>H₂ / Pd</td><td>C=C→C-C(水素添加, syn)</td></tr>
+<tr><td>O₃→還元的後処理(Me₂S)</td><td>アルデヒド</td></tr>
+<tr><td>O₃→酸化的後処理(H₂O₂)</td><td>カルボン酸</td></tr>
+<tr><td>KMnO₄ 冷・希・塩基性</td><td>ジオール</td></tr>
+<tr><td>KMnO₄ 熱・酸性</td><td>開裂→カルボン酸</td></tr>
+<tr><td>CH₂N₂</td><td>メチルエステル</td></tr>
+</table>
+<p class="small">O₃・KMnO₄開裂は C=C の位置決定に使う。</p>
+</div>
+<div>
+<h3>単純脂質</h3>
+<ul>
+<li><b>ろう(ワックス)</b>=長鎖アルコール+脂肪酸(エステル)。</li>
+<li><b>中性脂肪</b>=グリセロール+脂肪酸×3(トリアシルグリセロール)。</li>
+</ul>
+<h3>複合脂質</h3>
+<ul>
+<li><b>グリセロリン脂質</b>=グリセロール+脂肪酸×2+リン酸+頭部基X。頭部で分類:<br>
+<span class="small">PA(なし)/ PE(エタノールアミン)/ PC(コリン)/ PS(セリン)/ PI(イノシトール)。膜の主成分。</span></li>
+<li><b>スフィンゴ脂質</b>=スフィンゴシン骨格(アミド結合)。<br>
+<span class="small">スフィンゴミエリン(頭部ホスホコリン)/ スフィンゴ糖脂質(頭部が糖)。</span></li>
+</ul>
+<p class="small">両親媒性(親水頭部+疎水尾)=生体膜の基本。</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section id="l5">
+<h2>5. 脂質 II(イソプレノイド・ステロイド・膜)</h2>
+<div class="grid2">
+<div>
+<h3>イソプレノイド</h3>
+<ul>
+<li><b>イソプレン単位(C5)</b>の繰り返し→炭素数は5の倍数。</li>
+<li>連結は<b>head-to-tail</b>が基本(スクワレン中央のみ tail-to-tail)。</li>
+<li>活性イソプレン=<b>IPP / DMAPP</b>。DMAPPの<b>tail</b>+IPPの<b>head</b>が結合(SN1、カルボカチオン経由)。</li>
+</ul>
+<h3>ステロイド</h3>
+<ul>
+<li>骨格=<b>6-6-6-5 の4環</b>(A/B/C/D)。</li>
+<li>スクワレン(C30)→ラノステロール→<b>コレステロール(C27)</b>。</li>
+<li>ステロイドホルモン:性ホルモン、副腎皮質ホルモン(コルチゾール、アルドステロン=C18アルデヒド)。</li>
+</ul>
+</div>
+<div>
+<h3>脂質の集合構造(分子の形で決まる)</h3>
+<table>
+<tr><th>分子</th><th>形</th><th>集合体</th></tr>
+<tr><td>脂肪酸(尾1本)</td><td>円錐</td><td>ミセル</td></tr>
+<tr><td>リン脂質(尾2本)</td><td>円柱</td><td>二分子膜・リポソーム</td></tr>
+</table>
+<div class="k"><b>コレステロール</b>:剛直な環構造で膜に埋まり、膜の流動性を調整=<b>膜を剛直化</b>する。<span class="small">(発展:低温では流動化させる働きも)</span></div>
+</div>
+</div>
+</section>
+
+<!-- ===== 6 ===== -->
+<section id="l6">
+<h2>6. アミノ酸</h2>
+<div class="grid2">
+<div>
+<ul>
+<li>α炭素に <b>-NH₂, -COOH, -H, 側鎖R</b>。生理pHで<b>両性イオン</b>(-NH₃⁺ / -COO⁻)。</li>
+<li>天然タンパク質のアミノ酸=<b>L体</b>(Glyのみ不斉炭素なし)。</li>
+</ul>
+<h3>分類(側鎖)</h3>
+<ul>
+<li><b>非極性</b>(疎水:Ala,Val,Leu,Ile,Phe,Trp,Met,Pro,Gly)</li>
+<li><b>極性・中性</b>(Ser,Thr,Cys,Tyr,Asn,Gln)</li>
+<li><b>酸性</b>(Asp,Glu)／<b>塩基性</b>(Lys,Arg,His)</li>
+</ul>
+<p class="small">側鎖に不斉点をもう1つ持つ=<b>Ile, Thr</b>。</p>
+</div>
+<div>
+<h3>酸解離・等電点</h3>
+<table>
+<tr><th>基</th><th>pKa目安</th></tr>
+<tr><td>α-COOH</td><td>≈2</td></tr>
+<tr><td>Asp/Glu 側鎖</td><td>≈4</td></tr>
+<tr><td>His 側鎖</td><td>≈6</td></tr>
+<tr><td>α-NH₃⁺</td><td>≈9</td></tr>
+<tr><td>Cys/Tyr</td><td>≈8/10</td></tr>
+<tr><td>Lys/Arg</td><td>≈10.5/12</td></tr>
+</table>
+<div class="k"><b>等電点 pI</b>=正味電荷0のpH。中性アミノ酸は \( \mathrm{pI}=\frac{\mathrm{p}K_{a1}+\mathrm{p}K_{a2}}{2} \)。酸性/塩基性は電荷0を挟む2つのpKaの平均。</div>
+<h3>翻訳後修飾・反応性</h3>
+<ul>
+<li>リン酸化=<b>Ser/Thr/Tyr</b> の-OH(生理pHでおよそ-2の電荷)。</li>
+<li>糖鎖付加=O型(Ser/Thr)・N型(Asn)。アセチル化/メチル化=<b>Lys</b>。</li>
+<li><b>Cys</b>:2つの-SH→<b>ジスルフィド結合(S-S)</b>。SHは強い求核剤。</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section id="l7">
+<h2>7. ペプチド・タンパク質</h2>
+<div class="grid2">
+<div>
+<h3>ペプチド結合</h3>
+<ul>
+<li>アミド結合。共鳴で<b>平面・回転制限</b>。<b>trans優先</b>(cisは両側のα炭素が衝突。Proは例外)。</li>
+<li>表記は<b>N末→C末</b>。</li>
+</ul>
+<h3>階層構造</h3>
+<table>
+<tr><th>次</th><th>内容</th></tr>
+<tr><td>一次</td><td>アミノ酸配列</td></tr>
+<tr><td>二次</td><td>αヘリックス・βシート</td></tr>
+<tr><td>三次</td><td>側鎖相互作用による立体</td></tr>
+<tr><td>四次</td><td>サブユニット会合</td></tr>
+</table>
+<ul>
+<li><b>αヘリックス</b>:1周<b>3.6残基</b>(100°/残基)、i と i+4 で水素結合。</li>
+<li><b>βシート</b>:平行/逆平行。逆平行は N–H···O が直線的で安定。</li>
+<li>三次構造の力:水素結合・イオン結合・疎水性相互作用・ジスルフィド。</li>
+</ul>
+</div>
+<div>
+<h3>一次構造決定</h3>
+<ul>
+<li><b>Edman分解</b>:N末端から1残基ずつ切り出し同定(PITC)。</li>
+<li><b>質量分析(ソフトイオン化)</b>:MALDI=主に1価イオン/ESI=多価イオン。分解せず巨大分子を測定。</li>
+<li><b>MS/MS</b>:断片の<b>質量差</b>からアミノ酸を読む。残基質量=アミノ酸分子量−18(H₂O)。</li>
+</ul>
+<div class="c"><b>Leu と Ile は同じ質量</b>(C₆H₁₁NO, 113)→質量分析だけでは区別不可。</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 8 ===== -->
+<section id="l8">
+<h2>8. 酵素(分離・速度論)</h2>
+<div class="grid2">
+<div>
+<h3>分離・分析</h3>
+<table>
+<tr><th>手法</th><th>分離原理</th></tr>
+<tr><td>ゲルろ過</td><td>分子の大きさ(大が先に溶出)</td></tr>
+<tr><td>イオン交換</td><td>電荷</td></tr>
+<tr><td>アフィニティー</td><td>特異的結合</td></tr>
+<tr><td>SDS-PAGE</td><td>分子量(SDSで負電荷を均一化)</td></tr>
+</table>
+<h3>酵素</h3>
+<ul>
+<li>活性化エネルギーを下げる触媒。<b>活性中心</b>で<b>基質特異性</b>。</li>
+<li>セリンプロテアーゼ:触媒三残基 <b>Ser-His-Asp</b>、<b>アシル酵素中間体</b>を経由。</li>
+</ul>
+</div>
+<div>
+<h3>ミカエリス・メンテン</h3>
+<div class="k">\[ v=\frac{V_{max}[S]}{K_m+[S]} \]
+<b>Km</b>=\(v=V_{max}/2\) となる基質濃度。<b>Km小=親和性高</b>(\(k_2\ll k_{-1}\)のとき)。\(V_{max}=k_2[E]_0\)。</div>
+<h3>Lineweaver–Burk(二重逆数)</h3>
+<div class="k">\[ \frac{1}{v}=\frac{K_m}{V_{max}}\cdot\frac{1}{[S]}+\frac{1}{V_{max}} \]
+<b>y切片</b>=\(1/V_{max}\)、<b>x切片</b>=\(-1/K_m\)、<b>傾き</b>=\(K_m/V_{max}\)。</div>
+<p class="small">直線化して Km・Vmax を求める。</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section id="l9">
+<h2>9. 核酸 I(構造)</h2>
+<div class="grid2">
+<div>
+<ul>
+<li><b>ヌクレオチド</b>=塩基+糖+リン酸。<b>ヌクレオシド</b>=塩基+糖。</li>
+<li>糖:<b>リボース</b>(RNA)/<b>2'-デオキシリボース</b>(DNA)。</li>
+<li>塩基:<b>プリン(A,G=二環)</b>、<b>ピリミジン(C,T,U=一環)</b>。DNA=A/T/G/C、RNA=A/U/G/C。</li>
+<li>骨格=5'-3' <b>ホスホジエステル結合</b>。</li>
+</ul>
+<div class="c">RNAの<b>2'-OH</b>は反応性が高く、塩基性でアルカリ加水分解(2',3'-環状リン酸経由)。DNAが遺伝情報保存に向くのはこの2'-OHが無いため。</div>
+</div>
+<div>
+<h3>二重らせん</h3>
+<ul>
+<li>2本鎖は<b>逆平行</b>。塩基対 <b>A=T(水素結合2本)</b>、<b>G≡C(3本)</b>。</li>
+<li><b>π-πスタッキング</b>で安定化。</li>
+</ul>
+<h3>配列決定(サンガー法)</h3>
+<ul>
+<li><b>ddNTP</b>(3'-OHなし)が取り込まれると伸長停止→断片長で配列を読む。</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ===== 10 ===== -->
+<section id="l10">
+<h2>10. 核酸 II(複製・修復・転写)</h2>
+<div class="grid2">
+<div>
+<div class="k"><b>セントラルドグマ</b>:DNA →(転写)→ RNA →(翻訳)→ タンパク質(逆転写もあり)。</div>
+<h3>複製</h3>
+<ul>
+<li><b>半保存的複製</b>(娘=鋳型1本+新生1本)。</li>
+<li>合成は常に<b>5'→3'</b>。<b>リーディング鎖</b>=連続/<b>ラギング鎖</b>=不連続(<b>岡崎フラグメント</b>)。</li>
+<li><b>DNAリガーゼ</b>が断片を連結(ATP または NAD⁺ 依存)。</li>
+</ul>
+</div>
+<div>
+<h3>変異・修復</h3>
+<ul>
+<li><b>チミンダイマー</b>(UVによる[2+2]付加)。</li>
+</ul>
+<div class="c"><b>亜硝酸(HNO₂)による脱アミノ化</b>:<br>・<b>A → ヒポキサンチン</b>(Cと誤対合)<br>・<b>C → U</b>(Aと誤対合)<br>→ 水素結合の相手がずれ、次の複製で点変異が固定。<span class="small">(プリン↔ピリミジンの変換は起きない)</span></div>
+<h3>転写・mRNA修飾(真核)</h3>
+<ul>
+<li>転写:DNA→mRNA(RNAポリメラーゼ)。</li>
+<li>修飾:5'<b>キャップ</b>/3'<b>ポリA(20〜50)</b>/<b>スプライシング</b>(イントロン除去、2回のエステル交換、投げ縄)。</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ===== 11 ===== -->
+<section id="l11">
+<h2>11. 核酸 III(翻訳・エピゲノム)</h2>
+<div class="grid2">
+<div>
+<h3>翻訳</h3>
+<ul>
+<li><b>コドン</b>=mRNA上の3塩基=1アミノ酸。</li>
+<li><b>tRNA</b>:アンチコドンがコドンと<b>逆平行</b>に対合。</li>
+<li><b>リボソーム(rRNA)</b>がペプチド結合を形成。</li>
+</ul>
+<div class="k"><b>遺伝暗号</b>:64通り。<b>開始=AUG(Met)</b>、<b>終止=UAA/UAG/UGA</b>。縮重あり(複数コドン→同一アミノ酸)。</div>
+<p class="small">アンチコドン例:コドン 5'-CCA-3' → アンチコドン 3'-GGU-5'(=5'-UGG-3')。文字だけでなく<b>向き</b>を必ず添える。</p>
+</div>
+<div>
+<h3>翻訳後修飾(電荷変化)</h3>
+<ul>
+<li>リン酸化=負電荷を付加。</li>
+<li>アセチル化=Lysの正電荷を打ち消す。メチル化=かさ・相互作用を変える。</li>
+</ul>
+<h3>ゲノムとエピゲノム</h3>
+<ul>
+<li><b>ゲノム</b>=DNAの塩基配列そのもの。</li>
+<li><b>エピゲノム</b>=配列を変えずに発現を制御する化学修飾(<b>DNAメチル化・ヒストン修飾</b>)。</li>
+</ul>
+</div>
+</div>
+</section>
+
+<p class="small" style="margin-top:2em;border-top:1px solid #ddd;padding-top:.6em;">
+生物有機化学 全11回 要点まとめ。第12・13回(ケミカルバイオロジー)は配信後に追記予定。詳細版は各回の解説HTML参照。
+</p>
+
+<!-- screenai live client: receives answers over WebSocket and renders them in #ai-answer -->
+<script>
+(function(){
+  "use strict";
+  var dot=document.getElementById("ai-dot");
+  var answerEl=document.getElementById("ai-answer");
+  var reconnectTimer=null;
+
+  // The colored dot is the only status indicator (no text).
+  function setDot(cls){ dot.className="dot"+(cls?(" "+cls):""); }
+
+  function retypeset(){
+    // Re-render any LaTeX (\( \) / \[ \]) the answer contains.
+    if(window.MathJax&&window.MathJax.typesetPromise){
+      try{ window.MathJax.typesetClear([answerEl]); }catch(e){}
+      window.MathJax.typesetPromise([answerEl]).catch(function(){});
+    }
+  }
+
+  function onMessage(ev){
+    var data;
+    try{ data=JSON.parse(ev.data); }catch(e){ return; }
+    switch(data.status){
+      case "processing":
+        setDot("busy"); break;
+      case "busy":
+        setDot("busy"); break;
+      case "done":
+        // HTML is sanitized server-side (nh3) before it is sent.
+        answerEl.innerHTML=data.html||"";
+        setDot("on"); retypeset(); break;
+      case "error":
+        // Use textContent so an error string can never inject markup.
+        answerEl.textContent=data.message||"エラーが発生しました。";
+        setDot("err"); break;
+    }
+  }
+
+  function connect(){
+    if(reconnectTimer){ clearTimeout(reconnectTimer); reconnectTimer=null; }
+    setDot("");
+    var proto=(location.protocol==="https:")?"wss://":"ws://";
+    var ws=new WebSocket(proto+location.host+"/ws");
+    ws.addEventListener("open",function(){ setDot("on"); });
+    ws.addEventListener("message",onMessage);
+    ws.addEventListener("close",function(){
+      setDot("err");
+      reconnectTimer=setTimeout(connect,1000);
+    });
+    ws.addEventListener("error",function(){ /* close handler reconnects */ });
+  }
+
+  connect();
+})();
+</script>
+
+</body>
+</html>

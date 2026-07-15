@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生理学 期末4 — 脊髄と電気・情報生命工学（第13回）</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.75;max-width:780px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.55em;border-bottom:3px solid #1565c0;padding-bottom:.3em;color:#0d47a1;}
+h2{font-size:1.28em;margin-top:2.2em;color:#0d47a1;border-left:5px solid #1565c0;padding-left:.5em;}
+h3{font-size:1.06em;margin-top:1.4em;color:#0d47a1;}
+ol,ul{padding-left:1.5em;}li{margin:.4em 0;}
+p{margin:.7em 0;}
+.season-nav{background:#e3f2fd;border:1px solid #90caf9;border-radius:6px;padding:.8em 1.1em;font-size:.95em;margin:1em 0;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+.roadmap{padding-left:1.2em;}.roadmap li{margin:.7em 0;}
+.roadmap .why{font-size:.88em;color:#666;display:inline-block;margin-top:.2em;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.bridge{font-size:.95em;color:#555;margin-top:1.5em;padding-top:.5em;border-top:1px dashed #ccc;}
+table{border-collapse:collapse;margin:1em 0;width:100%;}
+th,td{border:1px solid #999;padding:.45em .7em;font-size:.92em;vertical-align:top;}
+th{background:#e3f2fd;color:#0d47a1;}
+.mastertable th,.mastertable td{font-size:.88em;padding:.4em .55em;}
+.mastertable th{background:#0d47a1;color:#fff;}
+figure{margin:1em 0;text-align:center;}
+figure img{max-width:400px;width:100%;border:1px solid #ccc;border-radius:4px;}
+figure.wide img{max-width:600px;}
+figcaption{font-size:.82em;color:#666;margin-top:.3em;}
+.tag{display:inline-block;font-size:.75em;background:#1565c0;color:#fff;border-radius:3px;padding:1px 6px;vertical-align:middle;margin-left:.3em;}
+.exam{display:inline-block;font-size:.75em;background:#c62828;color:#fff;border-radius:3px;padding:1px 6px;margin-right:.3em;}
+.sys{display:inline-block;font-size:.78em;color:#fff;border-radius:3px;padding:1px 7px;margin-right:.3em;font-weight:bold;}
+.sys.den{background:#1565c0;}.sys.jo{background:#00838f;}.sys.sei{background:#2e7d32;}
+.term{background:#fff3c4;padding:0 .15em;border-radius:2px;font-weight:bold;}
+.mini{font-size:.9em;color:#555;}
+.ans{color:#0d47a1;font-weight:bold;background:#e3f2fd;padding:0 .2em;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<h1>期末4 — 脊髄と電気・情報生命工学（第13回）</h1>
+
+<div class="season-nav">
+  <b>この回の位置づけ：</b>坂内先生の学科（電気・情報生命工学）と生理学の<b>融合回</b>。テーマは「脊髄の<b>生理</b>と<b>病理</b>＋<b>工学的治療</b>」。<br>
+  <b>試験での扱い：</b>演習は<b>脊髄の穴埋め</b>（下の §4 に全解答）。それ以外は<b>総合問題（第8〜13回横断・思考問題）</b>の一部として問われる。<br>
+  <b>貫く一言：</b>「正常（生理）を知ってこそ、どこが異常（病理）かがわかる。異常のメカニズムを理解した上で、電気・情報・生命の力で克服する」——これが第13回の骨。
+</div>
+
+<section class="roadmap-section">
+  <h2 style="border:none;color:#333;margin-top:0;padding-left:0">学習ロードマップ</h2>
+  <p>この順で進める（講義の流れ「正常 → 異常 → 克服」＝前提依存そのもの）。</p>
+  <ol class="roadmap">
+    <li><b>1. 脊髄の生理 <span class="tag">★★★</span></b> — 脊椎の中の中枢神経／後根＝感覚・前根＝運動（ベル・マジャンディ）／支配領域（C1-4横隔膜・頸髄上肢・胸髄体幹・腰仙髄下肢）<br>
+      <span class="why">なぜ最初：穴埋め1〜11の土台。ここが「正常」の基準で、病理・治療すべての前提</span></li>
+    <li><b>2. 脊髄の病理 <span class="tag">★★★</span></b> — 脊髄損傷／脊柱脊髄疾患／SMA／ALS。障害部位より<b>下位</b>が失われる<br>
+      <span class="why">なぜここ：生理を裏返すと病理になる。穴埋め12〜21。工学治療が「何を直すか」の前提</span></li>
+    <li><b>3. 工学的治療 <span class="tag">★★★</span></b> — 人工神経接続（情報系）／iPS細胞（生命系）／BMI（電気系）<br>
+      <span class="why">なぜここ：この回の<b>主題</b>でレポート課題の対象。生理・病理を知った上で初めて意味が分かる</span></li>
+    <li><b>4. 演習の穴埋め整理 <span class="tag">★★</span></b> — 全21空欄を表で確認＋解答<br>
+      <span class="why">なぜここ：試験に直結。1〜3で理解した内容の再生チェック</span></li>
+    <li><b>5. 総合問題の視点 <span class="tag">★★★</span></b> — 脊髄＝第8〜13を繋ぐ「ハブ」<br>
+      <span class="why">なぜ最後：思考問題対策。全体を工学のセンサ→伝送路→制御→アクチュエータで俯瞰</span></li>
+  </ol>
+  <h3 style="margin-top:1em">出題予測</h3>
+  <ul>
+    <li><span class="exam">穴埋め</span> 演習の21語を正確に：<span class="term">脊椎</span>／<span class="term">後根＝感覚・前根＝運動</span>／<span class="term">横隔膜（C1-4）</span>／<span class="term">下位</span>／<span class="term">脊髄損傷／脊柱脊髄疾患</span>／<span class="term">SMN1</span>／<span class="term">運動ニューロン</span>／<span class="term">人工呼吸器</span></li>
+    <li><span class="exam">正誤・選択</span> 「後根＝運動」（誤）／「ALSで感覚・思考は保たれる」（正）／「SMA＝SMN1遺伝子」（正）／「C1-4損傷で自発呼吸不能」（正）</li>
+    <li><span class="exam">思考（総合）</span> なぜ損傷部位より<b>下位</b>が麻痺するか／3つの工学治療が<b>どの異常</b>を<b>どう</b>克服するか（電気=BMI／情報=人工神経接続／生命=iPS）／脊髄が第8〜13の内容をどう繋ぐか</li>
+  </ul>
+</section>
+
+<div class="example" style="background:#e8f0f7;border-left-color:#1565c0">
+<b>この回を一息で：</b>
+脊髄は<b>脊椎（背骨）の中を縦に走るケーブル兼交換局</b>。<b>後ろ（後根）から感覚が入り、前（前根）から運動が出る</b>。脳と末梢の間を上下する唯一の太い通り道なので、ここが<b>切れる・潰れる・部品が壊れる</b>と、その<b>高さより下</b>が動かなくなる・感じなくなる。壊れ方は4つ——外力（<b>脊髄損傷</b>）、圧迫（<b>脊柱脊髄疾患</b>）、遺伝子欠損（<b>SMA</b>）、運動ニューロン変性（<b>ALS</b>）。人類の反撃が3つ——切れた線を迂回する<b>人工神経接続（情報系）</b>、細胞を作り直す<b>iPS細胞（生命系）</b>、脳信号を読み出す<b>BMI（電気系）</b>。
+</div>
+
+<hr>
+
+<!-- ============ 1. 脊髄の生理 ============ -->
+<section>
+<h2>1. 脊髄の生理 <span class="tag">★★★</span></h2>
+
+<div class="key-point">
+<b>脊髄とは：</b> <span class="term">脊椎（背骨）</span>の中を通る<b>中枢神経</b>。<b>脳と末梢を双方向に結ぶ</b>伝達路であり、脊髄自身も反射などの処理を担う。役割は3つ——<b>感覚</b>（末梢→脳）、<b>運動</b>（脳→筋）、<b>自律</b>神経の中枢。
+</div>
+
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-11.png" alt="脊髄の役割と脊髄神経の分布">
+  <figcaption>講義スライド p.11：脊髄の3つの役割（感覚・運動・自律）と、31対の脊髄神経（頸C8対／胸T12／腰L5／仙S5／尾骨1）。</figcaption>
+</figure>
+
+<h3>入出力の向き：ベル・マジャンディの法則</h3>
+<div class="key-point">
+<b>後根＝感覚（入力・求心性）、前根＝運動（出力・遠心性）</b>。これが<span class="term">ベル・マジャンディの法則</span>。後ろから情報が入り、前から指令が出る。
+</div>
+
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-12.png" alt="脊髄の情報の出入力（後根感覚・前根運動）">
+  <figcaption>講義スライド p.12：後根＝感覚ニューロンの求心性線維、前根＝運動ニューロンの遠心性線維。側角からは自律（交感）が出る。</figcaption>
+</figure>
+
+<div class="example">
+<b>情報工学のアナロジー：</b> 脊髄は脳と末梢をつなぐ<b>バス配線＋ローカルコントローラ</b>。<b>後根＝入力ポート（センサ入力）</b>、<b>前根＝出力ポート（アクチュエータ駆動）</b>。ポートが前後で物理的に分かれている＝<b>入力線と出力線が別配線</b>のきれいな設計。
+</div>
+
+<h3>支配領域：高さで担当する体の部位が決まる</h3>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-14.png" alt="脊髄の場所によって支配する体の部位が決まる">
+  <figcaption>講義スライド p.14：脊髄の<b>上＝体の上、下＝体の下、外側＝体幹から離れた部位</b>を支配。位置と体の部位が対応している。</figcaption>
+</figure>
+
+<table>
+<tr><th>脊髄の高さ</th><th>主な支配領域</th><th>覚え方</th></tr>
+<tr><td><b>C1〜C4</b>（頸髄上部）</td><td>首・後頭部・<span class="term">横隔膜</span></td><td>ここが横隔膜＝呼吸の要</td></tr>
+<tr><td><b>頸髄 C</b>（C5〜C8）</td><td><span class="term">上肢</span>（肩・腕・手）</td><td>上の方＝上肢</td></tr>
+<tr><td><b>胸髄 T</b>（T1〜T12）</td><td><span class="term">体幹</span>（胸・背・腹筋・肋間筋）</td><td>真ん中＝体幹</td></tr>
+<tr><td><b>腰髄 L・仙髄 S</b></td><td><span class="term">下肢</span>／骨盤・膀胱・直腸（排尿排便）</td><td>下の方＝下肢</td></tr>
+</table>
+
+<div class="example">
+<b>情報工学のアナロジー：</b> 支配領域＝<b>アドレスマッピング</b>。脊髄の「番地（高さ）」ごとに担当する体節（デバイス）が固定されている。だから「どの番地が壊れたか」で「どの機能が落ちるか」が予測できる（＝病理へ直結）。
+</div>
+
+<div class="caution">
+<b>誤解しやすい点：</b><br>
+・<b>後根＝運動、前根＝感覚</b> は<b>逆で誤り</b>。<b>後根＝感覚（入力）、前根＝運動（出力）</b>。<br>
+・<b>C1〜C4損傷で横隔膜が麻痺</b>→<b>自発呼吸ができなくなる</b>（人工呼吸器が必要。§2・§4で回収）。<br>
+・自律神経：<b>交感神経＝胸髄・腰髄（側角）</b>、<b>副交感神経＝仙髄</b>（と脳幹）。全部が脊髄というわけではない。
+</div>
+
+<p class="bridge">→ この「正常」を裏返すと病理になる。次は、脊髄のどこが・どう壊れるか。</p>
+</section>
+
+<!-- ============ 2. 脊髄の病理 ============ -->
+<section>
+<h2>2. 脊髄の病理 <span class="tag">★★★</span></h2>
+
+<div class="key-point">
+<b>共通ルール：</b> 脊髄に障害が起こると、<b>障害部位より<span class="term">下位</span>にある神経機能が失われる</b>（運動麻痺＋感覚障害）。脊髄は縦一本のケーブルなので、切れた所より<b>末端側</b>が全部届かなくなる。
+</div>
+
+<h3>4つの壊れ方（比較表）</h3>
+<table class="mastertable">
+<tr><th>疾患</th><th>原因（どこが・なぜ）</th><th>壊れる場所</th><th>主な症状</th></tr>
+<tr>
+  <td><b>脊髄損傷</b></td>
+  <td>事故・転落など<b>強い外力</b>で脊椎が損傷（外傷性 約90%／非外傷性 約10%）</td>
+  <td>物理的に脊髄が断裂・挫傷</td>
+  <td>損傷高位<b>より下</b>の麻痺・感覚障害</td>
+</tr>
+<tr>
+  <td><b>脊柱脊髄疾患</b></td>
+  <td><b>椎間板</b>や骨の変形（加齢・病気）が脊髄神経を<b>圧迫</b>。椎間板ヘルニア・変形性頸椎症</td>
+  <td>圧迫された高さ</td>
+  <td>巧緻運動障害・四肢しびれ・歩行障害・<b>排尿排便</b>障害</td>
+</tr>
+<tr>
+  <td><b>SMA</b><br>（脊髄性筋萎縮症）</td>
+  <td><b><span class="term">SMN1</span>遺伝子</b>の欠損・変異→運動ニューロン生存タンパクが作れない</td>
+  <td><b>運動ニューロン</b>が変性・脱落</td>
+  <td>筋萎縮の進行（乳幼児で発症する型も）</td>
+</tr>
+<tr>
+  <td><b>ALS</b><br>（筋萎縮性側索硬化症）</td>
+  <td><b>運動ニューロン</b>（上位＝錐体路＋下位）の変性・細胞死</td>
+  <td>錐体路の上位＋筋へ送る下位</td>
+  <td>筋力低下・筋萎縮、<b>呼吸筋・嚥下筋</b>も。感覚・思考は保たれる</td>
+</tr>
+</table>
+
+<h3>(1) 脊髄損傷／(2) 脊柱脊髄疾患：伝送路そのものの障害</h3>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-16.png" alt="脊髄損傷">
+  <figcaption>講義スライド p.16：強い外力で脊椎が損傷し内部の脊髄が傷つく。損傷を受けた高さより下に麻痺・感覚障害。</figcaption>
+</figure>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-17.png" alt="脊柱脊髄疾患（椎間板・骨による圧迫）">
+  <figcaption>講義スライド p.17：椎間板や骨の変形が脊髄を圧迫（頸椎椎間板ヘルニア・変形性頸椎症）。服薬や手術で対応。</figcaption>
+</figure>
+
+<h3>(3) SMA／ALS：運動ニューロンという「部品」の故障</h3>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-18.png" alt="SMA（SMN1遺伝子欠損）">
+  <figcaption>講義スライド p.18：SMAはSMN1遺伝子の欠損・変異で運動神経の生存に必要なタンパクが不足→運動ニューロンが脱落。</figcaption>
+</figure>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-24.png" alt="ALSの原因（錐体路・上位/下位ニューロン）">
+  <figcaption>講義スライド p.24：ALSは運動を司るニューロンの死。<b>上位ニューロン（錐体路＝脊髄側面の神経束）</b>と<b>筋へ指令を送る下位ニューロン</b>が障害される。</figcaption>
+</figure>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-26.png" alt="ALSで残る機能とダメージを受けやすい機能">
+  <figcaption>講義スライド p.26：ALSで<b>ダメージを受けやすい＝運動神経</b>。<b>残る＝知能・五感（見る/聞く/嗅ぐ/味わう/触れる）・尿意便意と排泄・眼球運動</b>。</figcaption>
+</figure>
+
+<div class="example">
+<b>電気・情報システムのアナロジー：</b><br>
+・<b>脊髄損傷／脊柱脊髄疾患 ＝ 伝送路（ケーブル）の断線・圧迫</b>。線が切れれば末端に信号が届かない。<br>
+・<b>SMA／ALS ＝ 末端の部品（運動ニューロン）そのものの故障</b>。配線は正常でもドライバICが死ぬ。<br>
+特にALSは<b>入力系（感覚）と中央演算（思考）が無事で、出力ドライバ（運動ニューロン）だけが壊れる</b>。だから「頭は動くのに体が動かない」——これが後述の<b>BMIが効く理由</b>（脳から直接読めば出力を回復できる）。
+</div>
+
+<div class="caution">
+<b>頻出のひっかけ：</b><br>
+・<b>ALSは「筋肉の病気」ではない</b>→筋肉に指令を送る<b>運動ニューロンの病気</b>。<br>
+・<b>ALSで感覚・思考・五感・眼球運動・排泄は比較的保たれる</b>（正）。「五感も失う」は誤。<br>
+・SMAとALSはどちらも<b>運動ニューロン</b>が標的だが、<b>SMAは原因遺伝子が明確（SMN1）</b>、ALSは多くが孤発性。<br>
+・呼吸筋・嚥下筋の麻痺は「終末」ではなく<b>一つの過程</b>→<b>人工呼吸器・胃ろう</b>で乗り越えられる（§4-21）。
+</div>
+
+<p class="bridge">→ 「どこが・どう壊れるか」が分かった。次は主題——人類がこれを電気・情報・生命の力でどう克服するか。</p>
+</section>
+
+<!-- ============ 3. 工学的治療 ============ -->
+<section>
+<h2>3. 工学的治療（この回の主題） <span class="tag">★★★</span></h2>
+
+<div class="key-point">
+<b>3つのアプローチ＝3つの系統に1対1対応：</b><br>
+<span class="sys jo">情報系</span><b>人工神経接続</b>＝切れた線を<b>迂回・中継</b>／
+<span class="sys sei">生命系</span><b>iPS細胞</b>＝壊れた細胞を<b>作り直す</b>／
+<span class="sys den">電気系</span><b>BMI</b>＝脳信号を<b>読み出す</b>。
+</div>
+
+<table class="mastertable">
+<tr><th>技術</th><th>系統</th><th>克服する異常</th><th>仕組み</th><th>立ち位置</th></tr>
+<tr>
+  <td><b>人工神経接続</b></td>
+  <td><span class="sys jo">情報系</span></td>
+  <td>脊髄損傷（伝送路の断線）</td>
+  <td>脳の信号を取得→<b>コンピュータで筋への信号に変換</b>→損傷部より下へ送る</td>
+  <td>切れた線を<b>迂回</b></td>
+</tr>
+<tr>
+  <td><b>iPS細胞</b></td>
+  <td><span class="sys sei">生命系</span></td>
+  <td>脊髄損傷（細胞の欠損）</td>
+  <td>体細胞を<b>リセット→多能性幹細胞</b>→神経細胞に分化→損傷部へ<b>移植して再生</b></td>
+  <td>部品を<b>作り直す</b></td>
+</tr>
+<tr>
+  <td><b>BMI</b><br>(Brain Machine Interface)</td>
+  <td><span class="sys den">電気系</span></td>
+  <td>ALS（出力ドライバの喪失）</td>
+  <td>脳波・神経信号を<b>読み取ってデコード</b>→機器を操作（文字入力・意思疎通）</td>
+  <td>別の<b>出力ポートを増設</b></td>
+</tr>
+</table>
+
+<h3>(1) 人工神経接続 <span class="sys jo">情報系</span></h3>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-30.png" alt="人工神経接続（切れた脊髄を迂回）">
+  <figcaption>講義スライド p.30：脳に電極を埋めて信号を取り出し、コンピュータで電気信号に変換、損傷部の先の脊髄へ送って筋肉を動かす。</figcaption>
+</figure>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-31.png" alt="磁気刺激で歩行的運動を誘起">
+  <figcaption>講義スライド p.31：外科手術をしない<b>非侵襲的</b>な方法。手の動きに合わせて<b>磁気刺激で腰髄を刺激</b>し、麻痺した両脚で歩行的なステッピング運動を誘起（東京都プレスリリース 2025）。</figcaption>
+</figure>
+<div class="example">
+<b>情報工学のアナロジー：</b> 断線したバスに<b>中継器（リピータ／バイパス回路）</b>を挿入するイメージ。脳側で信号を拾い、コンピュータで再エンコードして、損傷の下流へ再送信する。非侵襲版は損傷が刺激部位（腰髄）<b>より上</b>にある頸髄・胸髄損傷の人に有効。
+</div>
+
+<h3>(2) iPS細胞 <span class="sys sei">生命系</span></h3>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-33.png" alt="iPS細胞（多能性幹細胞）">
+  <figcaption>講義スライド p.33：血液や皮膚の細胞を「リセット」して<b>多能性幹細胞（iPS細胞）</b>に。神経・心筋・肝細胞など様々に分化でき、<b>再生医療</b>と<b>薬の開発</b>に使う。</figcaption>
+</figure>
+<p>マウスの脊髄損傷を治療でき、ヒト患者への移植（重い脊髄損傷）でも一定の安全性が確認され、<b>1人が立てるようになる</b>など改善もみられた（岡野栄之・中村雅也ら、慶應）。今後は慢性期患者への治験が始まる。</p>
+<div class="example">
+<b>ものづくりのアナロジー：</b> 壊れた基板の部品を<b>新品に交換・再実装</b>する発想。伝送路を迂回するのでなく、<b>ハード（細胞・組織）そのものを作り直して埋め込む</b>。3つの中で唯一「治す（再生する）」方向。
+</div>
+
+<h3>(3) BMI（Brain Machine Interface） <span class="sys den">電気系</span></h3>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-39.png" alt="Brain Machine Interface">
+  <figcaption>講義スライド p.39：脳波・神経信号を読み取って出力する技術。ALS患者を支援。<b>治療はできないが、できることを増やしQOLを上げる</b>（文字入力・意思疎通）。</figcaption>
+</figure>
+
+<h4 style="color:#0d47a1;margin-bottom:.3em">侵襲的 vs 非侵襲的（トレードオフが頻出）</h4>
+<table>
+<tr><th></th><th>侵襲的BMI</th><th>非侵襲的BMI</th></tr>
+<tr><td>方式</td><td>脳に<b>電極を埋め込む</b></td><td>頭皮で<b>脳波(EEG)を測定</b></td></tr>
+<tr><td>メリット</td><td><b>強い信号・部位特異的</b>な信号が取れる</td><td><b>手術不要・いつでも測定</b>できる</td></tr>
+<tr><td>デメリット</td><td>手術が必要／電源・通信／電極接続パーツ</td><td>いろんな部位の信号が<b>混ざる・分解能が低い</b>／ジェルで洗髪必要</td></tr>
+<tr><td>例</td><td>Neuralink社（米）運動野に刺すタイプ</td><td>g.tec社（オーストリア）脳波キャップ</td></tr>
+</table>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-40.png" alt="侵襲的BMI（Neuralink）">
+  <figcaption>講義スライド p.40：侵襲的BMIの例（Neuralink）。頭蓋骨に穴を開けて運動野に電極をインプラント。強信号だが手術・電源・通信のコスト。</figcaption>
+</figure>
+<figure class="wide">
+  <img src="13_生理学と電気情報生命工学/slides/p-41.png" alt="非侵襲的BMI（g.tec）">
+  <figcaption>講義スライド p.41：非侵襲的BMIの例（g.tec）。脳波キャップで測定。文字入力・描画・昏睡状態やALS患者とのコミュニケーションに。</figcaption>
+</figure>
+<div class="example">
+<b>信号処理のアナロジー：</b> BMIは<b>センサ（電極）＋デコーダ（分類器）</b>。壊れた出力段（運動ニューロン）を諦め、<b>生きている入力（脳の電気信号）から意図を読み取って別の出力に流す</b>。侵襲的＝S/N比が高いが実装コスト大、非侵襲的＝手軽だが混信・低分解能。<b>典型的なトレードオフ</b>。
+</div>
+
+<div class="caution">
+<b>誤解しやすい点：</b><br>
+・<b>BMIは「治療」ではない</b>。脊髄・神経は治らない。<b>できることを増やしQOLを上げる</b>のが目的。<br>
+・3系統の狙いを混同しない：<b>情報系＝迂回（信号を通す）／生命系＝再生（細胞を作る）／電気系＝読み出し（脳から取る）</b>。<br>
+・人工神経接続の非侵襲版（磁気刺激）は、損傷が刺激部位<b>より上</b>にあるケース向け。どこを刺激し・どこが切れているかの位置関係が肝。
+</div>
+
+<p class="bridge">→ ここまでが講義の3本柱。次は演習の穴埋めを一気に確認する。</p>
+</section>
+
+<!-- ============ 4. 演習の穴埋め整理 ============ -->
+<section>
+<h2>4. 演習の穴埋め整理（全21空欄＋解答） <span class="tag">★★</span></h2>
+
+<p>演習の本文を<b>解答入り</b>で再構成（<span class="ans">青</span>＝解答）。まず通しで読み、その後の表で1語ずつ確認する。</p>
+
+<div class="example" style="background:#f5f5f5;border-left-color:#999">
+<p>脊髄は<span class="ans">脊椎</span>の中を通る中枢神経であり、末梢と<span class="ans">脳</span>を結ぶ重要な情報伝達路である。脊髄の役割は、末梢からの<span class="ans">感覚</span>情報を脳へ伝え、脳からの<span class="ans">運動</span>情報を末梢へ伝えることである。また、<span class="ans">自律</span>神経の中枢としても働く。脊髄では、感覚情報は<span class="ans">後</span>根から入り、運動情報は<span class="ans">前</span>根から出る。脊髄には部位ごとに支配領域が存在する。頸髄Cは主に<span class="ans">上肢</span>を、胸髄Tは<span class="ans">体幹</span>を、腰髄・仙髄は<span class="ans">下肢</span>を支配している。頸髄のうちC1〜C4は首や後頭部だけでなく<span class="ans">横隔膜</span>も支配しているため、この部位の重度損傷では自力での呼吸（＝横隔膜の運動）が困難になることがある。</p>
+<p>脊髄に障害が起こると、障害部位より<span class="ans">下位</span>にある神経機能が失われるため、運動麻痺や感覚障害が生じる。事故や転落などの強い外力により脊髄が損傷する疾患を<span class="ans">脊髄損傷</span>という。一方、加齢や病気による圧迫で生じるものは<span class="ans">脊柱脊髄疾患</span>に分類される。椎間板ヘルニアや変形性頸椎症では、<span class="ans">椎間板</span>や骨が変形して脊髄神経を圧迫する。その結果、巧緻運動障害、歩行障害、四肢のしびれ、<span class="ans">排尿排便</span>障害などがみられる。脊髄性筋萎縮症（SMA）は、運動神経の生存に必要なタンパク質をコードする<span class="ans">SMN1</span>遺伝子の欠損や変異によって起こる。その結果、<span class="ans">運動</span>ニューロンが変性・脱落し、筋萎縮が進行する。</p>
+<p>筋萎縮性側索硬化症（ALS）は、<span class="ans">運動</span>ニューロンが障害される疾患であり、筋力低下や筋萎縮が進行する。一方で<span class="ans">感覚</span>神経や<span class="ans">思考</span>機能は比較的保たれることが多い。ALSでは、呼吸筋や嚥下筋も障害されるが、<span class="ans">人工呼吸器</span>や胃ろうなどの医療技術によって生命予後や生活の質を改善することができる。</p>
+</div>
+
+<table class="mastertable">
+<tr><th>#</th><th>解答</th><th>ひとこと確認</th></tr>
+<tr><td>1</td><td><b>脊椎</b></td><td>脊髄が通るトンネル（背骨）</td></tr>
+<tr><td>2</td><td><b>脳</b></td><td>上流の中枢。脊髄が脳と末梢を結ぶ</td></tr>
+<tr><td>3</td><td><b>感覚</b></td><td>末梢→脳（求心性・後根）</td></tr>
+<tr><td>4</td><td><b>運動</b></td><td>脳→筋（遠心性・前根）</td></tr>
+<tr><td>5</td><td><b>自律</b></td><td>交感＝胸腰髄、副交感＝仙髄</td></tr>
+<tr><td>6</td><td><b>後</b>（根）</td><td>感覚入力（ベル・マジャンディ）</td></tr>
+<tr><td>7</td><td><b>前</b>（根）</td><td>運動出力（ベル・マジャンディ）</td></tr>
+<tr><td>8</td><td><b>上肢</b></td><td>頸髄C（C5〜C8）</td></tr>
+<tr><td>9</td><td><b>体幹</b></td><td>胸髄T（胸・背・腹筋・肋間筋）</td></tr>
+<tr><td>10</td><td><b>下肢</b></td><td>腰髄L・仙髄S</td></tr>
+<tr><td>11</td><td><b>横隔膜</b></td><td>C1〜C4支配→損傷で自発呼吸が困難（→21へ）</td></tr>
+<tr><td>12</td><td><b>下位</b></td><td>損傷高位<b>より下</b>が麻痺・感覚障害</td></tr>
+<tr><td>13</td><td><b>脊髄損傷</b></td><td>強い外力（外傷性 約90%）</td></tr>
+<tr><td>14</td><td><b>脊柱脊髄疾患</b></td><td>加齢・圧迫（非外傷性）。服薬・手術</td></tr>
+<tr><td>15</td><td><b>椎間板</b></td><td>ヘルニアで脊髄神経を圧迫</td></tr>
+<tr><td>16</td><td><b>排尿排便</b></td><td>障害（仙髄＝膀胱・直腸の支配）</td></tr>
+<tr><td>17</td><td><b>SMN1</b></td><td>SMAの原因遺伝子</td></tr>
+<tr><td>18</td><td><b>運動</b></td><td>SMA・ALSとも運動ニューロンが標的</td></tr>
+<tr><td>19</td><td><b>感覚</b></td><td>ALSで比較的保たれる</td></tr>
+<tr><td>20</td><td><b>思考</b></td><td>ALSで比較的保たれる（知能）</td></tr>
+<tr><td>21</td><td><b>人工呼吸器</b></td><td>呼吸筋麻痺を補助（胃ろうと並ぶ）</td></tr>
+</table>
+
+<div class="caution">
+<b>細かい注意（表記ゆれ）：</b> 演習本文の「腰髄S・仙髄C0」は表記の乱れ。正しくは<b>頸C(8対)・胸T(12)・腰L(5)・仙S(5)・尾骨(1)</b>（p.11の図で確認）。答え自体（下肢）は変わらない。<br>
+また空欄11は「横隔膜」が公式解答だが、意味は<b>C1-4が横隔膜を支配する→損傷で自発呼吸が困難</b>という文脈。横隔膜＝呼吸の主役、とセットで押さえる。
+</div>
+
+<p class="bridge">→ 用語が固まったら、最後に全体を「脊髄＝ハブ」として俯瞰する。ここが総合問題の勝負所。</p>
+</section>
+
+<!-- ============ 5. 総合問題の視点 ============ -->
+<section>
+<h2>5. 総合問題の視点：脊髄は第8〜13を繋ぐ「ハブ」 <span class="tag">★★★</span></h2>
+
+<div class="key-point">
+<b>脊髄＝全範囲の交差点。</b> 感覚（第10・11）を脳へ<b>上げ</b>、脳（第8・9）の運動指令を筋へ<b>下ろし</b>、自律（第12）の出力も担う<b>通り道</b>。だから第13回の脊髄は、期末の総合問題で<b>他の全回を束ねるハブ</b>として問える。
+</div>
+
+<table class="mastertable">
+<tr><th>回</th><th>内容</th><th>脊髄との関係（信号の流れ）</th></tr>
+<tr><td>第8・9</td><td>脳・中枢／運動</td><td>脳の運動指令 → 錐体路 → 脊髄<b>前角</b> → 前根 → 筋（下り）</td></tr>
+<tr><td>第10・11</td><td>感覚受容</td><td>受容器 → 感覚神経 → <b>後根</b> → 脊髄 → 脳（上り）</td></tr>
+<tr><td>第12</td><td>ホメオスタシス／自律神経</td><td>交感＝胸腰髄（側角）、副交感＝仙髄。内臓・血管・排尿排便を制御</td></tr>
+<tr><td><b>第13</b></td><td><b>脊髄と工学</b></td><td>断線・故障した脊髄を<b>電気(BMI)／情報(人工神経接続)／生命(iPS)</b>で克服</td></tr>
+</table>
+
+<div class="example">
+<b>生体を電気・情報システムとして俯瞰：</b><br>
+<b>センサ（受容器：第10・11）→ 伝送路（脊髄・末梢神経）→ 制御・演算（脳：第8・9）→ アクチュエータ（筋）</b>。自律系（第12）はこのループの<b>自動制御チャンネル</b>。<br>
+脊髄はこの図の<b>伝送路のバックボーン</b>。工学治療は、断線した伝送路を——<b>中継（情報系）／再敷設（生命系）／別ポート増設（電気系）</b>——で回復させる試み。
+</div>
+
+<h3>思考問題の型（想定Q＆要点）</h3>
+<ul>
+<li><b>Q「脊髄○○損傷でなぜ損傷部位より下位が麻痺するか」</b>→ 脊髄は縦一本の伝送路。切れた高さ<b>より末端側</b>に上り（感覚）も下り（運動）も届かなくなるから。高さ＝支配領域（アドレス）で症状が決まる。</li>
+<li><b>Q「3つの工学治療はどの異常をどう克服するか」</b>→ <b>情報系(人工神経接続)＝切れた線を迂回して信号を届ける／生命系(iPS)＝欠損した細胞を作り直して再生／電気系(BMI)＝生きている脳信号を読み出して別の出力にする</b>。</li>
+<li><b>Q「ALS患者でBMIが有効なのはなぜか」</b>→ ALSは<b>出力（運動ニューロン）だけ</b>が壊れ、<b>入力（感覚）と演算（思考）は保たれる</b>。だから脳の信号を直接読めば意思を出力に変換できる。</li>
+<li><b>Q「感覚・運動・自律のどれが障害されるか」</b>→ 損傷高さと後根/前根/側角のどこかで判断（後根＝感覚、前根＝運動、側角＝自律）。</li>
+</ul>
+
+<div class="caution">
+<b>総合問題での落とし穴：</b> 各回を<b>バラバラの暗記</b>で捉えると思考問題に対応できない。<b>「刺激→受容→伝送(脊髄)→中枢→出力」の1本の流れ</b>に全回を並べ、脊髄を軸に位置づけると、横断的な問いに答えられる。
+</div>
+</section>
+
+<hr>
+
+<!-- ============ Take home ============ -->
+<section>
+<h2 style="color:#c62828;border-left-color:#c62828">Take home message（最終確認）</h2>
+
+<div class="key-point">
+<b>生理 → 病理 → 工学の3段構え：</b>
+<ol>
+<li><b>生理：</b>脊髄＝脊椎の中の中枢神経。<b>後根＝感覚・前根＝運動</b>（ベル・マジャンディ）。高さで支配領域が決まる（<b>C1-4横隔膜／頸髄上肢／胸髄体幹／腰仙髄下肢</b>）。</li>
+<li><b>病理：</b>障害部位<b>より下位</b>が失われる。壊れ方4つ＝<b>脊髄損傷（外力）／脊柱脊髄疾患（圧迫）／SMA（SMN1）／ALS（運動ニューロン変性、感覚・思考は保たれる）</b>。</li>
+<li><b>工学：</b><span class="sys jo">情報系</span>人工神経接続（迂回）／<span class="sys sei">生命系</span>iPS細胞（再生）／<span class="sys den">電気系</span>BMI（読み出し）。</li>
+</ol>
+</div>
+
+<div class="caution">
+<b>穴埋め最重要（正確に書けるか）：</b>
+<span class="term">脊椎</span>／<span class="term">後根＝感覚</span>／<span class="term">前根＝運動</span>／<span class="term">自律神経</span>／<span class="term">横隔膜（C1-4）</span>／<span class="term">下位</span>／<span class="term">脊髄損傷</span>／<span class="term">脊柱脊髄疾患</span>／<span class="term">椎間板</span>／<span class="term">排尿排便</span>／<span class="term">SMN1</span>／<span class="term">運動ニューロン</span>／<span class="term">人工呼吸器</span>
+</div>
+
+<div class="season-nav" style="background:#fff3e0;border-color:#ffb74d">
+<b>期末に向けて：</b> 第13回は単独の暗記より、<b>脊髄をハブにして第8〜13を1本の信号の流れに繋ぐ</b>のがコツ。<b>センサ(受容器)→伝送路(脊髄)→演算(脳)→出力(筋)</b>の図を1枚描ければ、思考問題は解ける。工学治療は「どの系統が・どの異常を・どう」の3点セットで即答できるように。
+</div>
+</section>
+
+<!-- ============ ライトボックスJS ============ -->
+<style>
+  figure img{cursor:zoom-in;transition:opacity .2s}
+  figure img:hover{opacity:.85}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:20px}
+  #lb.on{display:flex}
+  #lb img{max-width:96%;max-height:96%;border:2px solid #fff;background:#fff}
+</style>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+<script>
+  document.querySelectorAll('figure img').forEach(im=>{
+    im.addEventListener('click',()=>{document.getElementById('lbimg').src=im.src;document.getElementById('lb').classList.add('on')});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+</script>
+
+</body>
+</html>

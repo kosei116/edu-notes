@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>量子力学 期末対策 演習ドリル — §6 軌道角運動量（課題全14問）</title>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(','\\)'], ['$','$']],
+      displayMath: [['\\[','\\]'], ['$$','$$']]
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 820px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.6em;
+  border-bottom: 3px solid #1976d2;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.4em;
+  color: #0d47a1;
+  border-left: 6px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 { font-size: 1.08em; margin-top: 1.4em; color: #444; }
+h4 { font-size: 1.0em; margin-top: 1.0em; color: #555; }
+ol, ul { padding-left: 1.6em; }
+li { margin: 0.35em 0; }
+code {
+  background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.9em;
+}
+table { border-collapse: collapse; margin: 1em 0; font-size: 0.93em; width: 100%; }
+th, td { border: 1px solid #bbb; padding: 0.4em 0.7em; text-align: left; }
+th { background: #e3f2fd; }
+.usage {
+  background: #f5f5f5; border: 1px solid #ddd; border-radius: 6px;
+  padding: 1em 1.4em; margin: 1.2em 0;
+}
+.scope {
+  background: #fff8e1; border-left: 5px solid #f9a825;
+  padding: 0.8em 1.1em; margin: 1.2em 0; border-radius: 0 6px 6px 0;
+}
+.scope strong { color: #e65100; }
+.goal {
+  background: linear-gradient(90deg,#e8f5e9 0%, #c8e6c9 100%);
+  border: 2px solid #43a047; border-radius: 6px;
+  padding: 0.9em 1.3em; margin: 1.2em 0;
+}
+.goal strong { color: #1b5e20; }
+.qcard {
+  border: 1px solid #d0d0d0; border-radius: 8px;
+  margin: 1.6em 0; padding: 0.2em 1.2em 1.1em;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.qhead {
+  display: flex; align-items: center; gap: 0.6em;
+  margin: 0.9em 0 0.4em;
+}
+.qhead h2 { margin: 0; border: none; padding: 0; font-size: 1.22em; }
+.badge {
+  display: inline-block; background: #1976d2; color: #fff;
+  font-size: 0.72em; font-weight: bold; padding: 0.15em 0.6em;
+  border-radius: 4px; white-space: nowrap;
+}
+.badge.r11 { background: #6a1b9a; }
+.badge.eq { background: #455a64; }
+.problem {
+  background: #fafafa; border: 1px dashed #90a4ae;
+  padding: 0.8em 1.1em; margin: 0.7em 0; border-radius: 4px;
+}
+.problem .ptitle { font-weight: bold; color: #b71c1c; }
+details {
+  margin: 0.8em 0; border: 1px solid #cfd8dc; border-radius: 6px;
+  background: #fafcff; overflow: hidden;
+}
+summary {
+  cursor: pointer; padding: 0.6em 1em; font-weight: bold;
+  color: #0d47a1; background: #e3f2fd; user-select: none; list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▶ "; font-size: 0.8em; }
+details[open] summary::before { content: "▼ "; }
+details[open] summary { border-bottom: 1px solid #cfd8dc; }
+.inner { padding: 0.4em 1.2em 0.8em; }
+.derivation {
+  background: #f3f8ff; border-left: 4px solid #1976d2;
+  padding: 0.6em 1em; margin: 0.8em 0;
+}
+.grading {
+  background: #e8f5e9; border-left: 4px solid #43a047;
+  padding: 0.6em 1em; margin: 0.9em 0;
+}
+.grading .lbl { font-weight: bold; color: #1b5e20; }
+.pitfall {
+  background: #ffebee; border-left: 4px solid #e53935;
+  padding: 0.6em 1em; margin: 0.9em 0;
+}
+.pitfall .lbl { font-weight: bold; color: #b71c1c; }
+mjx-container { overflow-x: auto; overflow-y: hidden; }
+.nav ol { columns: 2; -webkit-columns: 2; }
+@media (max-width: 600px){ .nav ol { columns: 1; } }
+</style>
+</head>
+<body>
+
+<h1>量子力学 期末対策 演習ドリル<br>§6 軌道角運動量（課題全14問）</h1>
+
+<div class="goal">
+<strong>これは「課題として出た問題＝試験範囲そのもの」です。</strong>
+教授が「試験は課題として出た問題だけ」と明言している。本ドリルは
+<strong>第10回演習(8問)＋第11回演習(6問)の全14問を忠実に再現・網羅</strong>する。
+到達点は<strong>昇降演算子を固有関数に作用させた係数 (6.89)–(6.90) \(\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\,|Y_{l,m\pm1}\rangle\) と剛体回転子の応用まで</strong>。ここまで自力で導ければ試験範囲は完成。
+</div>
+
+<div class="usage">
+<strong>使い方（1問ごとに回す）</strong>
+<ol>
+<li><strong>問題を見て、まず自力で紙に導出</strong>する。式番号は教科書(講義スライド)のもの。</li>
+<li><strong>「解答・採点・誤答を開く」を押す</strong>。導出は一切省略していない。答え合わせする。</li>
+<li><strong>採点ポイント</strong>で「書くべき決め手」が抜けていないか自己採点する。ここが試験の部分点の分かれ目。</li>
+<li><strong>よくある誤答</strong>で自分が踏みかけた罠を確認する。</li>
+</ol>
+証明・導出問題なので、<strong>答えの式が合っているだけでは不十分</strong>。「どの前提から」「どの順で」導いたかの筋を再現できるかを毎回チェックすること。
+</div>
+
+<div class="scope">
+<strong>範囲（§6 軌道角運動量に限定）</strong><br>
+本ドリルは<strong>第11回演習全6問</strong>まで扱う。すなわち<strong>演算子の座標変換・代数関係</strong>(問1–12)に加え、<strong>昇降演算子を固有関数に作用させた係数 (6.89)–(6.90)</strong>(問13)と<strong>剛体回転子の応用</strong>(問14)まで。副産物として量子化 \(-l\le m\le l\)、固有値 \(l(l+1)\hbar^2,\ m\hbar\) もここで確立する。
+含めないのは<strong>スピン</strong>。<br><span style="color:#c0392b;font-weight:bold;">⚠️ 追記：教授から「球面調和関数は出ない」と伝えられたため、球面調和関数 \(Y_{l,m}\) を使う<strong>問14（剛体回転子）は出題されない可能性が高い</strong>（課題としては出たが範囲外扱い）。問13は \(Y_{l,m}\) を扱うが証明は昇降演算子の代数のみ（具体形・角度積分は不要）なので範囲内。</span>
+</div>
+
+<!-- ============ 一覧 ============ -->
+<h2>全14問マップ</h2>
+<div class="nav">
+<ol>
+<li><a href="#q1">2体問題→換算質量→相対運動の方程式 (6.1)→(6.4)</a></li>
+<li><a href="#q2">デカルト⇔球座標変換 (6.9)–(6.14)</a></li>
+<li><a href="#q3">ラプラシアンの球座標表示 (6.15)→(6.16)</a></li>
+<li><a href="#q4">\(\hat{\mathbf L}=\mathbf r\times\hat{\mathbf p}\) の成分（行列式） (6.17)→(6.18)–(6.20)</a></li>
+<li><a href="#q5">\(\hat{\mathbf L}\) の球座標表示 (6.18)–(6.20)→(6.21)–(6.23)</a></li>
+<li><a href="#q6">\(\hat L^2\) の角度部分 (6.29)</a></li>
+<li><a href="#q7">デカルト表示の交換関係 (6.47)–(6.49)</a></li>
+<li><a href="#q8">\([\hat L_i,\hat L^2]=0\) (6.50)–(6.52)</a></li>
+<li><a href="#q9">昇降演算子のエルミート共役 (6.77)–(6.78)</a></li>
+<li><a href="#q10">\(\hat L^2=\hat L_\pm\hat L_\mp+\hat L_z^2\mp\hbar\hat L_z\) (6.79)–(6.80)</a></li>
+<li><a href="#q11">\([\hat L_+,\hat L_-]\) 等の交換関係 (6.81)–(6.83)</a></li>
+<li><a href="#q12">\([\hat L_\pm,\hat L^2]=0\) (6.84)</a></li>
+<li><a href="#q13">\(\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\,|Y_{l,m\pm1}\rangle\) (6.89)–(6.90)</a></li>
+<li><a href="#q14">剛体回転子（規格化・確率・時間発展・エネルギー/パリティ期待値）</a> <span style="color:#c0392b;font-weight:bold;">⚠️球面調和関数を使う→出ない可能性</span></li>
+</ol>
+</div>
+<p style="font-size:0.9em;color:#555;">問1〜8＝第10回演習、問9〜14＝第11回演習(全6問)。第11回の問5=昇降演算子の係数 (6.89)–(6.90) が本ドリルの問13、問6=剛体回転子が問14。ここまでで課題（＝試験範囲）を完全に網羅する。</p>
+
+<!-- ==================== 問1 ==================== -->
+<div class="qcard" id="q1">
+<div class="qhead"><span class="badge">第10回-1</span><h2>問1. 相対運動の Schrödinger 方程式</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.1)から式(6.4)を導出しなさい。〔Hint: 量子力学第9回補遺〕<br>
+(6.1) \(\displaystyle \hat H=\frac{\hat p_1^2}{2m_1}+\frac{\hat p_2^2}{2m_2}+V(\mathbf r_1-\mathbf r_2)\)、
+到達目標 (6.4) \(\displaystyle \left(\frac{\hat{\mathbf p}^2}{2\mu}+V(\mathbf r)\right)\psi(\mathbf r)=E\,\psi(\mathbf r)\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>全質量と換算質量を</p>
+\[ M \equiv m_1 + m_2, \qquad \mu \equiv \frac{m_1 m_2}{m_1+m_2} \]
+<p>と定義する。重心座標 \(\mathbf R=(m_1\mathbf r_1+m_2\mathbf r_2)/M\) と相対座標 \(\mathbf r=\mathbf r_1-\mathbf r_2\)（(6.2)(6.3)）を用いると、逆変換は</p>
+\[ \mathbf r_1 = \mathbf R + \frac{m_2}{M}\mathbf r, \qquad \mathbf r_2 = \mathbf R - \frac{m_1}{M}\mathbf r \]
+<p>連鎖律で \(\nabla_1,\nabla_2\) を \(\nabla_R,\nabla_r\) で表す。\(\mathbf r_1\) を動かすと \(\mathbf R\) は \(m_1/M\) 倍だけ、\(\mathbf r\) はそのまま動くので</p>
+\[ \nabla_1 = \frac{m_1}{M}\nabla_R + \nabla_r, \qquad \nabla_2 = \frac{m_2}{M}\nabla_R - \nabla_r \]
+<p>これを2乗して</p>
+\[ \nabla_1^2 = \left(\frac{m_1}{M}\right)^2 \nabla_R^2 + 2\frac{m_1}{M}\nabla_R\!\cdot\!\nabla_r + \nabla_r^2 \]
+\[ \nabla_2^2 = \left(\frac{m_2}{M}\right)^2 \nabla_R^2 - 2\frac{m_2}{M}\nabla_R\!\cdot\!\nabla_r + \nabla_r^2 \]
+<p>運動エネルギーは \(\hat p_i=(\hbar/i)\nabla_i\) より \(\hat T_1+\hat T_2 = -\dfrac{\hbar^2}{2}\!\left[\dfrac{1}{m_1}\nabla_1^2 + \dfrac{1}{m_2}\nabla_2^2\right]\)。3種類の項の係数を順に見る。</p>
+<div class="derivation">
+<p>\(\nabla_R^2\) の係数:</p>
+\[ \frac{1}{m_1}\!\left(\frac{m_1}{M}\right)^{\!2} + \frac{1}{m_2}\!\left(\frac{m_2}{M}\right)^{\!2} = \frac{m_1+m_2}{M^2} = \frac{1}{M} \]
+<p>交差項 \(\nabla_R\!\cdot\!\nabla_r\) の係数（<strong>ここが分離の肝</strong>）:</p>
+\[ \frac{1}{m_1}\cdot 2\frac{m_1}{M} - \frac{1}{m_2}\cdot 2\frac{m_2}{M} = \frac{2}{M} - \frac{2}{M} = 0 \]
+<p>\(\nabla_r^2\) の係数:</p>
+\[ \frac{1}{m_1} + \frac{1}{m_2} = \frac{m_1+m_2}{m_1 m_2} = \frac{1}{\mu} \]
+</div>
+<p>したがって</p>
+\[ \hat T_1 + \hat T_2 = -\frac{\hbar^2}{2M}\nabla_R^2 - \frac{\hbar^2}{2\mu}\nabla_r^2 = \frac{\hat P^2}{2M} + \frac{\hat p^2}{2\mu} \]
+<p>（\(\hat P=(\hbar/i)\nabla_R\) は重心運動量、\(\hat p=(\hbar/i)\nabla_r\) は相対運動量）。ポテンシャルは \(V(\mathbf r_1-\mathbf r_2)=V(\mathbf r)\) で \(\mathbf R\) を含まないので</p>
+\[ \hat H = \frac{\hat P^2}{2M} + \frac{\hat p^2}{2\mu} + V(\mathbf r) \]
+<p>波動関数を \(\Psi(\mathbf R,\mathbf r)=\Phi(\mathbf R)\psi(\mathbf r)\) と変数分離して定常方程式に代入し \(\Phi\psi\) で割ると</p>
+\[ \frac{\hat P^2}{2M}\Phi(\mathbf R) = E_{\mathrm{CM}}\,\Phi(\mathbf R), \qquad
+\left(\frac{\hat p^2}{2\mu} + V(\mathbf r)\right)\psi(\mathbf r) = E\,\psi(\mathbf r) \]
+<p>の2本に分かれる。前者は自由粒子(平面波)、注目すべき後者が (6.4)。\(m_1 \ll m_2\) のとき \(\mu = m_1 m_2/M \to m_1\) となり、換算質量は軽い方の質量（電子系なら電子質量）に一致する。</p>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>\(M=m_1+m_2\)、\(\mu=m_1m_2/M\) を定義した</li>
+<li>連鎖律で \(\nabla_1,\nabla_2\) を \(\nabla_R,\nabla_r\) で表し、係数 \(m_i/M\) を正しく置いた</li>
+<li><strong>交差項 \(\nabla_R\!\cdot\!\nabla_r\) が完全に消えることを計算で示した</strong>（これが重心と相対の分離の根拠）</li>
+<li>変数分離 \(\Psi=\Phi(\mathbf R)\psi(\mathbf r)\) で相対運動方程式 (6.4) に到達した</li>
+<li>\(\mu\to m_1\)（\(m_1\ll m_2\)）の物理的意味に触れた</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>交差項の消去を示さず「なんとなく分離できる」で済ませる → 消えることを明示計算する</li>
+<li>\(\nabla_1\) の係数を \(m_2/M\) と取り違える（\(\mathbf r_1\) を動かすと \(\mathbf R\) は \(m_1/M\) 倍）</li>
+<li>換算質量を \(\mu=m_1+m_2\) や \(\mu=m_1m_2\) と誤る（正: \(m_1m_2/(m_1+m_2)\)）</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問2 ==================== -->
+<div class="qcard" id="q2">
+<div class="qhead"><span class="badge">第10回-2</span><h2>問2. デカルト⇔球座標変換</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> デカルト座標系の独立変数と球座標系の独立変数の間に、式(6.9)–(6.14)が成立することを確認しなさい。<br>
+(6.9)–(6.11): \(x=r\sin\theta\cos\phi,\ y=r\sin\theta\sin\phi,\ z=r\cos\theta\)。
+(6.12)–(6.14): \(r=\sqrt{x^2+y^2+z^2},\ \tan\phi=y/x,\ \cos\theta=z/r\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>(6.9)〜(6.11) を代入して直接確かめる。まず</p>
+\[ x^2+y^2+z^2 = r^2\sin^2\!\theta(\cos^2\!\phi+\sin^2\!\phi) + r^2\cos^2\!\theta = r^2\sin^2\!\theta + r^2\cos^2\!\theta = r^2 \]
+<p>ゆえに \(r=\sqrt{x^2+y^2+z^2}\)（\(r\ge0\)）で (6.12)。次に</p>
+\[ \frac{y}{x} = \frac{r\sin\theta\sin\phi}{r\sin\theta\cos\phi} = \tan\phi \]
+<p>で (6.13)。最後に \(z/r = r\cos\theta/r = \cos\theta\) で (6.14) を得る。</p>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>(6.9)–(6.11) を (6.12)–(6.14) に代入して恒等的に成立することを示した（逆に解く必要はない）</li>
+<li>\(\sin^2+\cos^2=1\) を \(\phi\) と \(\theta\) で2段階に使った</li>
+<li>\(r\ge0\) を断って平方根の符号を確定した</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>(6.12)–(6.14) から (6.9)–(6.11) を逆に導こうとして象限の場合分けで詰まる → 代入確認の方が速い</li>
+<li>平方根で \(r=\pm\sqrt{\cdots}\) と符号を残す（\(r\) は動径なので非負）</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問3 ==================== -->
+<div class="qcard" id="q3">
+<div class="qhead"><span class="badge">第10回-3</span><h2>問3. ラプラシアンの球座標表示</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.15)から式(6.16)を導出しなさい。<br>
+(6.15) \(\displaystyle \hat T=-\frac{\hbar^2}{2m}\!\left(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}\right)\)、
+(6.16) \(\displaystyle \hat T=-\frac{\hbar^2}{2m}\!\left\{\frac{\partial^2}{\partial r^2}+\frac{2}{r}\frac{\partial}{\partial r}+\frac{1}{r^2}\!\left[\frac{\partial^2}{\partial\theta^2}+\cot\theta\frac{\partial}{\partial\theta}+\frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right]\right\}\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>連鎖律から、各デカルト変数 \(x_i=x,y,z\) について</p>
+\[ \frac{\partial}{\partial x_i} = \frac{\partial r}{\partial x_i}\frac{\partial}{\partial r} + \frac{\partial \theta}{\partial x_i}\frac{\partial}{\partial \theta} + \frac{\partial \phi}{\partial x_i}\frac{\partial}{\partial \phi} \]
+<p>各偏導関数を (6.12)–(6.14) から求める。\(r^2=x^2+y^2+z^2\) を \(x\) で偏微分すると \(2r(\partial r/\partial x)=2x\) から</p>
+\[ \frac{\partial r}{\partial x} = \frac{x}{r} = \sin\theta\cos\phi,\quad \frac{\partial r}{\partial y} = \sin\theta\sin\phi,\quad \frac{\partial r}{\partial z} = \cos\theta \]
+<p>\(\cos\theta=z/r\) を \(x\) で偏微分すると \(-\sin\theta(\partial\theta/\partial x) = -z(\partial r/\partial x)/r^2\)、整理して</p>
+\[ \frac{\partial\theta}{\partial x} = \frac{\cos\theta\cos\phi}{r},\quad \frac{\partial\theta}{\partial y} = \frac{\cos\theta\sin\phi}{r},\quad \frac{\partial\theta}{\partial z} = -\frac{\sin\theta}{r} \]
+<p>\(\tan\phi=y/x\) から \(\sec^2\!\phi\,(\partial\phi/\partial x) = -y/x^2\) で</p>
+\[ \frac{\partial\phi}{\partial x} = -\frac{\sin\phi}{r\sin\theta},\quad \frac{\partial\phi}{\partial y} = \frac{\cos\phi}{r\sin\theta},\quad \frac{\partial\phi}{\partial z} = 0 \]
+<p>まとめると</p>
+\[ \frac{\partial}{\partial x} = \sin\theta\cos\phi\,\partial_r + \frac{\cos\theta\cos\phi}{r}\,\partial_\theta - \frac{\sin\phi}{r\sin\theta}\,\partial_\phi \]
+\[ \frac{\partial}{\partial y} = \sin\theta\sin\phi\,\partial_r + \frac{\cos\theta\sin\phi}{r}\,\partial_\theta + \frac{\cos\phi}{r\sin\theta}\,\partial_\phi \]
+\[ \frac{\partial}{\partial z} = \cos\theta\,\partial_r - \frac{\sin\theta}{r}\,\partial_\theta \]
+
+<h4>動径部分</h4>
+<p>3つの演算子を \(\partial/\partial x_i = A_i\,\partial_r + B_i\,\partial_\theta + C_i\,\partial_\phi\) と略記する（係数は上式そのもの）。\(\sum_i\partial^2/\partial x_i^2\) を作ると、<strong>外側の微分が内側の係数 \(A_i,B_i,C_i\) にも作用する</strong>ことに注意する。最高階 \(\partial_r^2\) の係数は</p>
+\[ \sum_i A_i^2 = \sin^2\!\theta(\cos^2\!\phi+\sin^2\!\phi) + \cos^2\!\theta = 1 \]
+<p>で \(\partial^2/\partial r^2\) が1つ残る。\(\partial_r\) の1階項の係数は \(\sum_i(B_i\,\partial_\theta A_i + C_i\,\partial_\phi A_i)\) で</p>
+\[ \sum_i B_i\,\partial_\theta A_i = \frac{1}{r},\qquad \sum_i C_i\,\partial_\phi A_i = \frac{1}{r} \]
+<p>合わせて \(2/r\)。動径部分は \(\dfrac{\partial^2}{\partial r^2} + \dfrac{2}{r}\dfrac{\partial}{\partial r}\)。</p>
+
+<h4>角度部分</h4>
+<p>\(\partial_\theta^2,\ \partial_\phi^2\) の係数は</p>
+\[ \sum_i B_i^2 = \frac{1}{r^2},\qquad \sum_i C_i^2 = \frac{1}{r^2\sin^2\!\theta} \]
+<p>\(\partial_\theta\) の1階項の係数は \(\sum_i(A_i\,\partial_r B_i + B_i\,\partial_\theta B_i + C_i\,\partial_\phi B_i)\)。前2つは \(0\) になり、</p>
+\[ \sum_i C_i\,\partial_\phi B_i = \frac{\cos\theta}{r^2\sin\theta} = \frac{\cot\theta}{r^2} \]
+<p>\(\partial_\phi\) の1階項は \(0\)。2階の交差項 \(\partial_r\partial_\theta,\ \partial_r\partial_\phi,\ \partial_\theta\partial_\phi\) の係数はそれぞれ \(\sum_i A_iB_i,\ \sum_i A_iC_i,\ \sum_i B_iC_i\) に比例するが</p>
+\[ \sum_i A_iB_i = \sum_i A_iC_i = \sum_i B_iC_i = 0 \]
+<p>ですべて消える。以上を集めると</p>
+\[ \nabla^2 = \frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r} + \frac{1}{r^2}\!\left[\frac{\partial^2}{\partial\theta^2} + \cot\theta\,\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\!\theta}\frac{\partial^2}{\partial\phi^2}\right] \]
+<p>\(\hat T=-\hbar^2\nabla^2/(2m)\) に代入すれば (6.16) を得る。</p>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>連鎖律の骨格 \(\partial_{x_i}=(\partial_{x_i}r)\partial_r+(\partial_{x_i}\theta)\partial_\theta+(\partial_{x_i}\phi)\partial_\phi\) を書いた</li>
+<li>9個の偏導関数（特に \(\partial\theta/\partial x,\ \partial\phi/\partial x\)）を正しく求めた</li>
+<li><strong>2階微分で「外側の微分が係数にも作用する」</strong>ことを落とさず、1階項 \(2/r\)、\(\cot\theta/r^2\) を出した</li>
+<li>\(\sum A_i^2=1\)、交差項がすべて0になることを確認した</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>係数 \(A_i,B_i,C_i\) を定数扱いして外側微分を作用させない → 1階項（\(2/r,\ \cot\theta/r^2\)）が出ず不完全</li>
+<li>\(\partial\phi/\partial z=0\) を忘れる／\(\partial\theta/\partial z=-\sin\theta/r\) の符号ミス</li>
+<li>交差項 \(\partial_r\partial_\theta\) 等が消えることを確認しない</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問4 ==================== -->
+<div class="qcard" id="q4">
+<div class="qhead"><span class="badge">第10回-4</span><h2>問4. 外積の行列式による成分表示</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.17) \(\hat{\mathbf L}=\mathbf r\times\hat{\mathbf p}\) の成分表示が式(6.18)–(6.20)で与えられることを、外積の行列式計算法を用いて示しなさい。<br>
+(6.18)–(6.20): \(\hat L_x=y\hat p_z-z\hat p_y,\ \hat L_y=z\hat p_x-x\hat p_z,\ \hat L_z=x\hat p_y-y\hat p_x\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>\(\hat{\mathbf L}=\mathbf r\times\hat{\mathbf p}\) を単位ベクトル \(\mathbf e_x,\mathbf e_y,\mathbf e_z\) を用いた行列式で書くと</p>
+\[ \hat{\mathbf L} = \begin{vmatrix} \mathbf{e}_x & \mathbf{e}_y & \mathbf{e}_z \\ x & y & z \\ \hat p_x & \hat p_y & \hat p_z \end{vmatrix} \]
+<p>第1行で余因子展開する。\(\mathbf e_y\) の余因子には \((-1)^{1+2}=-1\) の符号がつくことに注意して</p>
+\[ \hat{\mathbf L} = \mathbf{e}_x(y\hat p_z - z\hat p_y) - \mathbf{e}_y(x\hat p_z - z\hat p_x) + \mathbf{e}_z(x\hat p_y - y\hat p_x) \]
+<p>各成分を読み取ると</p>
+\[ \hat L_x = y\hat p_z - z\hat p_y,\qquad \hat L_y = z\hat p_x - x\hat p_z,\qquad \hat L_z = x\hat p_y - y\hat p_x \]
+<p>で (6.18)–(6.20) と一致する。ここで積は<strong>異なる成分の座標と運動量の組合せ</strong>（\(x\) と \(\hat p_y\) など）しか現れず、\([x,\hat p_y]=0\) 等が成り立つので、掛ける順序を入れ替えても曖昧さは生じない。</p>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>1行目=単位ベクトル、2行目=座標、3行目=運動量 の3×3行列式を書いた</li>
+<li>第1行余因子展開で <strong>\(\mathbf e_y\) 項の符号 \(-1\)</strong> を正しく付けた</li>
+<li>3成分を読み取り (6.18)–(6.20) に一致させた</li>
+<li>順序の曖昧さがない理由（\([x,\hat p_y]=0\) 等）に言及した</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>\(\mathbf e_y\) の符号を落とし \(\hat L_y=x\hat p_z-z\hat p_x\) と逆符号にする</li>
+<li>座標行と運動量行の順序を入れ替えて全体の符号を反転させる</li>
+<li>\(x\hat p_x\) のような同成分積が現れると思い込み順序問題を過剰に心配する（実際は現れない）</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問5 ==================== -->
+<div class="qcard" id="q5">
+<div class="qhead"><span class="badge">第10回-5</span><h2>問5. 角運動量の球座標表示</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.18)–(6.20)を変数変換して、式(6.21)–(6.23)を導出しなさい。<br>
+(6.21) \(\hat L_z=\dfrac{\hbar}{i}\dfrac{\partial}{\partial\phi}\)、
+(6.22) \(\hat L_x=\dfrac{\hbar}{i}\!\left(-\sin\phi\,\partial_\theta-\cot\theta\cos\phi\,\partial_\phi\right)\)、
+(6.23) \(\hat L_y=\dfrac{\hbar}{i}\!\left(\cos\phi\,\partial_\theta-\cot\theta\sin\phi\,\partial_\phi\right)\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>問3で得た偏微分の変換と \(x=r\sin\theta\cos\phi\) 等を、\(\hat L_i=(\hbar/i)(\cdots)\) の各成分に代入する。どの成分でも \(\partial_r\) 項は相殺する。</p>
+
+<h4>\(\hat L_z=(\hbar/i)(x\,\partial_y - y\,\partial_x)\)</h4>
+<p>\(\partial_\theta\) 項も消え、\(\partial_\phi\) の係数だけが</p>
+\[ r\sin\theta\cos\phi\cdot\frac{\cos\phi}{r\sin\theta} - r\sin\theta\sin\phi\cdot\!\left(-\frac{\sin\phi}{r\sin\theta}\right) = \cos^2\!\phi + \sin^2\!\phi = 1 \]
+<p>と残るので \(\hat L_z=(\hbar/i)\,\partial_\phi\)（(6.21)）。</p>
+
+<h4>\(\hat L_x=(\hbar/i)(y\,\partial_z - z\,\partial_y)\)</h4>
+<p>\(y=r\sin\theta\sin\phi,\ z=r\cos\theta\) と \(\partial_z,\partial_y\) を代入する。</p>
+\[ y\,\partial_z = r\sin\theta\sin\phi\cos\theta\,\partial_r - \sin^2\!\theta\sin\phi\,\partial_\theta \]
+\[ z\,\partial_y = r\cos\theta\sin\theta\sin\phi\,\partial_r + \cos^2\!\theta\sin\phi\,\partial_\theta + \frac{\cos\theta\cos\phi}{\sin\theta}\,\partial_\phi \]
+<p>差を取ると \(\partial_r\) 項が相殺し、\(\partial_\theta\) の係数は \(-\sin\phi(\sin^2\!\theta+\cos^2\!\theta)=-\sin\phi\)、\(\partial_\phi\) の係数は \(-\cot\theta\cos\phi\)。よって \(\hat L_x=(\hbar/i)(-\sin\phi\,\partial_\theta-\cot\theta\cos\phi\,\partial_\phi)\)（(6.22)）。</p>
+
+<h4>\(\hat L_y=(\hbar/i)(z\,\partial_x - x\,\partial_z)\)</h4>
+<p>同じ計算で \(\partial_r\) 項が相殺し、\(\partial_\theta\) の係数は \(\cos^2\!\theta\cos\phi+\sin^2\!\theta\cos\phi=\cos\phi\)、\(\partial_\phi\) の係数は \(-\cot\theta\sin\phi\)。よって \(\hat L_y=(\hbar/i)(\cos\phi\,\partial_\theta-\cot\theta\sin\phi\,\partial_\phi)\)（(6.23)）。</p>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>問3の \(\partial_x,\partial_y,\partial_z\) の球座標表示と \(x,y,z\) の球座標表示を代入した</li>
+<li>どの成分でも <strong>\(\partial_r\) 項が相殺する</strong>ことを示した</li>
+<li>\(\hat L_z\) は \(\partial_\phi\) のみ残り係数が \(\cos^2\phi+\sin^2\phi=1\) になることを示した</li>
+<li>\(\hat L_x,\hat L_y\) の \(\partial_\theta,\partial_\phi\) 係数を符号込みで正しく出した</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>\(\partial_r\) 項の相殺を確認せず放置する</li>
+<li>\(\cos\theta/\sin\theta=\cot\theta\) の整理を忘れて係数が汚いまま残す</li>
+<li>\(\hat L_x\leftrightarrow\hat L_y\) の \(\sin\phi\)/\(\cos\phi\) を取り違える</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問6 ==================== -->
+<div class="qcard" id="q6">
+<div class="qhead"><span class="badge">第10回-6</span><h2>問6. \(\hat L^2\) の角度部分</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.29)を導出しなさい。<br>
+(6.29) \(\displaystyle \hat L^2=-\hbar^2\!\left(\frac{\partial^2}{\partial\theta^2}+\cot\theta\frac{\partial}{\partial\theta}+\frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>\(\hat L^2 = \hat L_x^2 + \hat L_y^2 + \hat L_z^2\)。(6.21)–(6.23) を \(\hat L_i=(\hbar/i)\Lambda_i\) と略記すると</p>
+\[ \Lambda_z=\partial_\phi,\quad \Lambda_x=-\sin\phi\,\partial_\theta-\cot\theta\cos\phi\,\partial_\phi,\quad \Lambda_y=\cos\phi\,\partial_\theta-\cot\theta\sin\phi\,\partial_\phi \]
+<p>で \(\hat L^2=-\hbar^2(\Lambda_x^2+\Lambda_y^2+\Lambda_z^2)\)。\(\Lambda_x,\Lambda_y\) は<strong>演算子の積</strong>なので、外側の微分が内側の \(\sin\phi,\cos\phi,\cot\theta\) に作用する項（\(\partial_\theta\cot\theta=-1/\sin^2\!\theta\) 等）を残し、\(\partial_\theta\partial_\phi=\partial_\phi\partial_\theta\) を使って展開すると</p>
+\[ \Lambda_x^2 = \sin^2\!\phi\,\partial_\theta^2 + \cot\theta\cos^2\!\phi\,\partial_\theta + \cot^2\!\theta\cos^2\!\phi\,\partial_\phi^2 + 2\cot\theta\sin\phi\cos\phi\,\partial_\theta\partial_\phi - \sin\phi\cos\phi\,\frac{1+\cos^2\!\theta}{\sin^2\!\theta}\,\partial_\phi \]
+\[ \Lambda_y^2 = \cos^2\!\phi\,\partial_\theta^2 + \cot\theta\sin^2\!\phi\,\partial_\theta + \cot^2\!\theta\sin^2\!\phi\,\partial_\phi^2 - 2\cot\theta\sin\phi\cos\phi\,\partial_\theta\partial_\phi + \sin\phi\cos\phi\,\frac{1+\cos^2\!\theta}{\sin^2\!\theta}\,\partial_\phi \]
+<p>両者を足すと \(\partial_\theta\partial_\phi\) の交差項と \(\partial_\phi\) の1階項は符号が逆で相殺し、\(\partial_\theta^2,\ \partial_\theta,\ \partial_\phi^2\) の係数はそれぞれ \(1,\ \cot\theta,\ \cot^2\!\theta\) になる。\(\Lambda_z^2=\partial_\phi^2\) を加えれば \(\partial_\phi^2\) の係数は</p>
+\[ \cot^2\!\theta+1=\frac{1}{\sin^2\!\theta} \]
+<p>ゆえに</p>
+\[ \hat L^2 = -\hbar^2\!\left[\frac{\partial^2}{\partial\theta^2} + \cot\theta\,\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\!\theta}\frac{\partial^2}{\partial\phi^2}\right] \]
+<p>で (6.29)。</p>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>\(\hat L^2=\hat L_x^2+\hat L_y^2+\hat L_z^2\)、\(\hat L_i=(\hbar/i)\Lambda_i\) と置き \(\hat L^2=-\hbar^2\sum\Lambda_i^2\) とした</li>
+<li>\(\Lambda_x,\Lambda_y\) の2乗を演算子の積として展開し、<strong>微分が係数に作用する項</strong>（\(\partial_\theta\cot\theta=-1/\sin^2\theta\)）を残した</li>
+<li>和で \(\partial_\theta\partial_\phi\) 交差項と \(\partial_\phi\) 1階項が相殺することを示した</li>
+<li>\(\cot^2\theta+1=1/\sin^2\theta\) で \(\partial_\phi^2\) の係数をまとめた</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>演算子の積を単なる関数の2乗のように扱い、微分が係数に作用する項を落とす</li>
+<li>\(\partial_\theta\partial_\phi\) 交差項の相殺を見落とす</li>
+<li>\(\cot^2\theta+1=1/\sin^2\theta\ (=\csc^2\theta)\) を使えず \(\partial_\phi^2\) の係数が合わない</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問7 ==================== -->
+<div class="qcard" id="q7">
+<div class="qhead"><span class="badge">第10回-7</span><h2>問7. デカルト表示の交換関係</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> デカルト座標系表示を用いて、式(6.47)–(6.49)を導出しなさい。<br>
+(6.47) \([\hat L_x,\hat L_y]=i\hbar\hat L_z\)、(6.48) \([\hat L_y,\hat L_z]=i\hbar\hat L_x\)、(6.49) \([\hat L_z,\hat L_x]=i\hbar\hat L_y\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>正準交換関係 \([\hat x_i,\hat p_j]=i\hbar\delta_{ij}\)（他はゼロ）を用いる。代表として \([\hat L_x,\hat L_y]\) を計算する。</p>
+\[ [\hat L_x,\hat L_y] = [y\hat p_z - z\hat p_y,\ z\hat p_x - x\hat p_z] \]
+<p>\([A-B,C-D]=[A,C]-[A,D]-[B,C]+[B,D]\) で4つの交換子に展開する。座標どうし・運動量どうしは可換で、異なる成分の座標と運動量も可換だから、\([z,\hat p_z]=i\hbar\) を含む2項だけが残る。</p>
+\[ [y\hat p_z, z\hat p_x] = y\,[\hat p_z, z]\,\hat p_x = -i\hbar\, y\hat p_x \]
+\[ [z\hat p_y, x\hat p_z] = x\,[z,\hat p_z]\,\hat p_y = i\hbar\, x\hat p_y \]
+<p>残る \([y\hat p_z, x\hat p_z]\) と \([z\hat p_y, z\hat p_x]\) は \(0\)。展開式でこの2項の符号はともに \(+\) だから</p>
+\[ [\hat L_x,\hat L_y] = -i\hbar\, y\hat p_x + i\hbar\, x\hat p_y = i\hbar\,(x\hat p_y - y\hat p_x) = i\hbar\,\hat L_z \]
+<p>で (6.47)。残る (6.48) \([\hat L_y,\hat L_z]=i\hbar\hat L_x\)、(6.49) \([\hat L_z,\hat L_x]=i\hbar\hat L_y\) は \(x\to y\to z\to x\) の巡回置換で同型の計算をすれば同じ形で得られる。</p>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>正準交換関係 \([\hat x_i,\hat p_j]=i\hbar\delta_{ij}\) を前提として明示した</li>
+<li>4項展開のうち <strong>\([z,\hat p_z]\) を含む2項だけが残る</strong>ことを示した</li>
+<li>符号を正しく追って \(i\hbar\hat L_z\) に到達した</li>
+<li>残り2式は巡回置換 \(x\to y\to z\) で同型と述べた</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>\([A-B,C-D]\) の4項の符号を取り違える</li>
+<li>\([y\hat p_z,x\hat p_z]\)（同じ \(\hat p_z\)、異成分座標→可換）を消し忘れる</li>
+<li>巡回の向き \(x\to y\to z\) を逆にして符号を誤る</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問8 ==================== -->
+<div class="qcard" id="q8">
+<div class="qhead"><span class="badge">第10回-8</span><h2>問8. \([\hat L_i,\hat L^2]=0\)</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.50)–(6.52)を導出しなさい。<br>
+(6.50) \([\hat L_x,\hat L^2]=0\)、(6.51) \([\hat L_y,\hat L^2]=0\)、(6.52) \([\hat L_z,\hat L^2]=0\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>代表として \([\hat L_z,\hat L^2]\) を示す。\(\hat L^2=\hat L_x^2+\hat L_y^2+\hat L_z^2\)。公式 \([A,B^2]=[A,B]B+B[A,B]\) を用い、(6.47)–(6.49) から \([\hat L_z,\hat L_x]=i\hbar\hat L_y,\ [\hat L_z,\hat L_y]=-i\hbar\hat L_x\) を読み取る。</p>
+\[ [\hat L_z,\hat L_x^2] = [\hat L_z,\hat L_x]\hat L_x + \hat L_x[\hat L_z,\hat L_x] = i\hbar(\hat L_y\hat L_x + \hat L_x\hat L_y) \]
+\[ [\hat L_z,\hat L_y^2] = [\hat L_z,\hat L_y]\hat L_y + \hat L_y[\hat L_z,\hat L_y] = -i\hbar(\hat L_x\hat L_y + \hat L_y\hat L_x) \]
+\[ [\hat L_z,\hat L_z^2] = 0 \]
+<p>3つを足すと反対称な組合せ \((\hat L_y\hat L_x+\hat L_x\hat L_y)-(\hat L_x\hat L_y+\hat L_y\hat L_x)\) が消え合って</p>
+\[ [\hat L_z,\hat L^2]=0 \]
+<p>\([\hat L_x,\hat L^2],\ [\hat L_y,\hat L^2]\) も同じ手続きで（あるいは巡回対称性から直ちに）\(0\)。よって (6.50)–(6.52)。</p>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>\(\hat L^2\) を3成分の2乗和に展開した</li>
+<li>公式 \([A,B^2]=[A,B]B+B[A,B]\)（\(A,B\) 非可換なので順序を保つ）を使った</li>
+<li>\([\hat L_z,\hat L_x]=i\hbar\hat L_y\)、\([\hat L_z,\hat L_y]=-i\hbar\hat L_x\) を<strong>符号込みで正しく</strong>読んだ</li>
+<li>反対称項が相殺して \(0\) になることを示した</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>\([\hat L_z,\hat L_y]\) を \(+i\hbar\hat L_x\) と誤る（正: \(-i\hbar\hat L_x\)）</li>
+<li>\([A,B^2]=2B[A,B]\) としてしまう（\(\hat L_x,\hat L_y\) は非可換なので順序を保つ必要）</li>
+<li>相殺を示さず「対称性から0のはず」で終える</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問9 ==================== -->
+<div class="qcard" id="q9">
+<div class="qhead"><span class="badge r11">第11回-1</span><h2>問9. 昇降演算子のエルミート共役</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.77)と式(6.78)が成立することを示しなさい。<br>
+昇降演算子 \(\hat L_+\equiv\hat L_x+i\hat L_y,\ \hat L_-\equiv\hat L_x-i\hat L_y\) について、
+(6.77) \(\hat L_+^\dagger=\hat L_-\)、(6.78) \(\hat L_-^\dagger=\hat L_+\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>\(\hat L_x,\hat L_y\) はエルミート演算子である。実際 \(\hat L_z=x\hat p_y-y\hat p_x\) で、\(x\) と \(\hat p_y\) はエルミートかつ \([x,\hat p_y]=0\) ゆえ積 \(x\hat p_y\) もエルミート（\((x\hat p_y)^\dagger=\hat p_y^\dagger x^\dagger=\hat p_y x=x\hat p_y\)）、他成分も同様。したがって \(\hat L_x^\dagger=\hat L_x,\ \hat L_y^\dagger=\hat L_y\)。</p>
+<p>\((A+B)^\dagger=A^\dagger+B^\dagger\)、\((cA)^\dagger=c^*A^\dagger\)、\(i^*=-i\) から</p>
+\[ \hat L_+^\dagger = (\hat L_x + i\hat L_y)^\dagger = \hat L_x^\dagger - i\hat L_y^\dagger = \hat L_x - i\hat L_y = \hat L_- \]
+\[ \hat L_-^\dagger = (\hat L_x - i\hat L_y)^\dagger = \hat L_x^\dagger + i\hat L_y^\dagger = \hat L_x + i\hat L_y = \hat L_+ \]
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>\(\hat L_x,\hat L_y\) がエルミートであることを<strong>根拠つきで</strong>述べた（成分がエルミートの積、かつ可換なので積もエルミート）</li>
+<li>\((cA)^\dagger=c^*A^\dagger\) と \(i^*=-i\) を使った（虚数単位の複素共役がキー）</li>
+<li>(6.77)(6.78) の両方を示した</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>虚数の複素共役を忘れ \(\hat L_+^\dagger=\hat L_x+i\hat L_y=\hat L_+\) としてしまう</li>
+<li>\(\hat L_x,\hat L_y\) のエルミート性を無根拠に仮定する</li>
+<li>\((x\hat p_y)^\dagger=\hat p_y x\) から \(x\hat p_y\) に戻る確認（\([x,\hat p_y]=0\)）を飛ばす</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問10 ==================== -->
+<div class="qcard" id="q10">
+<div class="qhead"><span class="badge r11">第11回-2</span><h2>問10. \(\hat L^2\) と昇降演算子の関係</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.79)と式(6.80)が成立することを示しなさい。<br>
+(6.79) \(\hat L^2=\hat L_+\hat L_-+\hat L_z^2-\hbar\hat L_z\)、
+(6.80) \(\hat L^2=\hat L_-\hat L_++\hat L_z^2+\hbar\hat L_z\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>まず積を展開する。</p>
+\[ \hat L_+\hat L_- = (\hat L_x + i\hat L_y)(\hat L_x - i\hat L_y) = \hat L_x^2 + \hat L_y^2 - i[\hat L_x,\hat L_y] \]
+<p>\([\hat L_x,\hat L_y]=i\hbar\hat L_z\) を用いれば \(-i(i\hbar\hat L_z)=\hbar\hat L_z\) なので</p>
+\[ \hat L_+\hat L_- = \hat L_x^2 + \hat L_y^2 + \hbar\hat L_z \quad\Longrightarrow\quad \hat L_x^2+\hat L_y^2 = \hat L_+\hat L_- - \hbar\hat L_z \]
+<p>\(\hat L^2=\hat L_x^2+\hat L_y^2+\hat L_z^2\) に代入して</p>
+\[ \hat L^2 = \hat L_+\hat L_- + \hat L_z^2 - \hbar\hat L_z \]
+<p>で (6.79)。逆順の積は</p>
+\[ \hat L_-\hat L_+ = (\hat L_x - i\hat L_y)(\hat L_x + i\hat L_y) = \hat L_x^2 + \hat L_y^2 + i[\hat L_x,\hat L_y] = \hat L_x^2 + \hat L_y^2 - \hbar\hat L_z \]
+<p>から \(\hat L_x^2+\hat L_y^2 = \hat L_-\hat L_+ + \hbar\hat L_z\) で、代入して</p>
+\[ \hat L^2 = \hat L_-\hat L_+ + \hat L_z^2 + \hbar\hat L_z \]
+<p>で (6.80)。</p>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>\(\hat L_+\hat L_-,\ \hat L_-\hat L_+\) を展開して \(\mp i[\hat L_x,\hat L_y]\) の項を出した</li>
+<li>\([\hat L_x,\hat L_y]=i\hbar\hat L_z\) を代入して \(\pm\hbar\hat L_z\) を正しく得た</li>
+<li>\(\hat L^2=\hat L_x^2+\hat L_y^2+\hat L_z^2\) に戻して2式を導いた</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>展開の交差項 \(-i\hat L_x\hat L_y+i\hat L_y\hat L_x\) の符号を誤り \(\hbar\hat L_z\) の符号が反転する</li>
+<li>\(\hat L_+\hat L_-\) と \(\hat L_-\hat L_+\) を可換扱いして同じ式にする（非可換、差は \(2\hbar\hat L_z\)）</li>
+<li>\(\hat L_x^2+\hat L_y^2=\cdots\) の中間段を飛ばして符号を間違える</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問11 ==================== -->
+<div class="qcard" id="q11">
+<div class="qhead"><span class="badge r11">第11回-3</span><h2>問11. 昇降演算子の交換関係</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.81)–(6.83)が成立することを示しなさい。<br>
+(6.81) \([\hat L_+,\hat L_-]=2\hbar\hat L_z\)、(6.82) \([\hat L_+,\hat L_z]=-\hbar\hat L_+\)、(6.83) \([\hat L_-,\hat L_z]=\hbar\hat L_-\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>(6.47)–(6.49) から \([\hat L_x,\hat L_y]=i\hbar\hat L_z,\ [\hat L_y,\hat L_z]=i\hbar\hat L_x,\ [\hat L_z,\hat L_x]=i\hbar\hat L_y\)。したがって左右入替で \([\hat L_x,\hat L_z]=-i\hbar\hat L_y\)。</p>
+<p><strong>(6.81):</strong> \([\hat L_x,\hat L_x]=[\hat L_y,\hat L_y]=0\) を使い</p>
+\[ [\hat L_+,\hat L_-] = [\hat L_x + i\hat L_y,\ \hat L_x - i\hat L_y] = -i[\hat L_x,\hat L_y] + i[\hat L_y,\hat L_x] = -2i[\hat L_x,\hat L_y] = -2i(i\hbar\hat L_z) = 2\hbar\hat L_z \]
+<p><strong>(6.82):</strong></p>
+\[ [\hat L_+,\hat L_z] = [\hat L_x,\hat L_z] + i[\hat L_y,\hat L_z] = -i\hbar\hat L_y + i(i\hbar\hat L_x) = -\hbar(\hat L_x + i\hat L_y) = -\hbar\hat L_+ \]
+<p><strong>(6.83):</strong></p>
+\[ [\hat L_-,\hat L_z] = [\hat L_x,\hat L_z] - i[\hat L_y,\hat L_z] = -i\hbar\hat L_y - i(i\hbar\hat L_x) = \hbar(\hat L_x - i\hat L_y) = \hbar\hat L_- \]
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>(6.49) の左右入替で \([\hat L_x,\hat L_z]=-i\hbar\hat L_y\) を正しく導いた</li>
+<li>双線形性で展開し、\([\hat L_x,\hat L_x]=[\hat L_y,\hat L_y]=0\) を使った</li>
+<li>\(i\cdot i=-1\) など虚数と符号を丁寧に処理した</li>
+<li>結果を \(\hat L_\pm=\hat L_x\pm i\hat L_y\) の形にまとめた</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>\([\hat L_x,\hat L_z]\) の符号を \(+i\hbar\hat L_y\) と誤る（正: \(-i\hbar\hat L_y\)）</li>
+<li>\([\hat L_+,\hat L_z]=+\hbar\hat L_+\) と符号を逆にする（正: \(-\hbar\hat L_+\)）</li>
+<li>\([\hat L_x,\hat L_x],[\hat L_y,\hat L_y]=0\) を使わず余計な項を残す</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問12 ==================== -->
+<div class="qcard" id="q12">
+<div class="qhead"><span class="badge r11">第11回-4</span><h2>問12. \([\hat L_\pm,\hat L^2]=0\)（到達点）</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.84)を証明しなさい。<br>
+(6.84) \([\hat L_+,\hat L^2]=[\hat L_-,\hat L^2]=0\)。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>問8の結果 (6.50) \([\hat L_x,\hat L^2]=0\)、(6.51) \([\hat L_y,\hat L^2]=0\) を、交換子の第1引数についての線形性 \([A+B,C]=[A,C]+[B,C]\) で結合すればよい。</p>
+\[ [\hat L_+,\hat L^2] = [\hat L_x,\hat L^2] + i[\hat L_y,\hat L^2] = 0 + i\cdot 0 = 0 \]
+\[ [\hat L_-,\hat L^2] = [\hat L_x,\hat L^2] - i[\hat L_y,\hat L^2] = 0 \]
+<p>で (6.84)。<strong>これで§6軌道角運動量の代数（試験範囲）は完成。</strong></p>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>交換子の第1引数についての線形性 \([A+B,C]=[A,C]+[B,C]\) を使った</li>
+<li>問8 (6.50)(6.51) の \([\hat L_x,\hat L^2]=[\hat L_y,\hat L^2]=0\) を引用した</li>
+<li>両方0の線形結合だから \(\hat L_\pm\) とも可換、と結論した</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>\(\hat L^2\) を成分展開して一から計算し直し時間を浪費（(6.50)–(6.52) を引用すれば一瞬）</li>
+<li>線形性が第2引数だけと誤解する（第1引数についても線形）</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問13 ==================== -->
+<div class="qcard" id="q13">
+<div class="qhead"><span class="badge r11">第11回-5</span><h2>問13. \(\hat L_\pm|Y_{l,m}\rangle\) の係数（証明の主役）</h2></div>
+<div class="problem">
+<span class="ptitle">問題:</span> 式(6.89)と式(6.90)を証明しなさい。すなわち<br>
+\[ \hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\,|Y_{l,m\pm1}\rangle \]
+を示す。〔前提として使ってよい: 問9 (6.77) \(\hat L_+^\dagger=\hat L_-\)、問10 (6.79)(6.80)、問11 (6.82)(6.83)、問12 (6.84)、および \(\hat L^2|Y_{l,m}\rangle=l(l+1)\hbar^2|Y_{l,m}\rangle,\ \hat L_z|Y_{l,m}\rangle=m\hbar|Y_{l,m}\rangle\)〕
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<h4>ステップ1: \(\hat L_\pm|Y_{l,m}\rangle\) が \(|Y_{l,m\pm1}\rangle\) に比例することを示す</h4>
+<p>まず \(\hat L_\pm|Y_{l,m}\rangle\) が \(\hat L_z\) と \(\hat L^2\) の同時固有関数であることを確かめる。問11 (6.82)(6.83) は \([\hat L_\pm,\hat L_z]=\mp\hbar\hat L_\pm\)、すなわち \(\hat L_z\hat L_\pm=\hat L_\pm\hat L_z\pm\hbar\hat L_\pm\)。これを作用させると</p>
+\[ \hat L_z\bigl(\hat L_\pm|Y_{l,m}\rangle\bigr)=(\hat L_\pm\hat L_z\pm\hbar\hat L_\pm)|Y_{l,m}\rangle=\hat L_\pm(m\hbar\pm\hbar)|Y_{l,m}\rangle=(m\pm1)\hbar\,\bigl(\hat L_\pm|Y_{l,m}\rangle\bigr) \]
+<p>ゆえに \(\hat L_\pm|Y_{l,m}\rangle\) は \(\hat L_z\) の固有値 \((m\pm1)\hbar\) の固有関数。また問12 (6.84) \([\hat L_\pm,\hat L^2]=0\) より</p>
+\[ \hat L^2\bigl(\hat L_\pm|Y_{l,m}\rangle\bigr)=\hat L_\pm\hat L^2|Y_{l,m}\rangle=l(l+1)\hbar^2\,\bigl(\hat L_\pm|Y_{l,m}\rangle\bigr) \]
+<p>で \(\hat L^2\) の固有値 \(l(l+1)\hbar^2\) は変わらない。よって \(\hat L_\pm|Y_{l,m}\rangle\) は \((l,m\pm1)\) の同時固有関数と同じ固有値を持ち、規格化された \(|Y_{l,m\pm1}\rangle\) に定数倍で比例する:</p>
+\[ \hat L_\pm|Y_{l,m}\rangle=c_\pm(l,m)\,|Y_{l,m\pm1}\rangle \]
+<p>残る仕事は係数 \(c_\pm\) を決めること。</p>
+
+<h4>ステップ2: ノルムの2乗から \(|c_\pm|^2\) を出す</h4>
+<p>問9 (6.77)(6.78) より \(\hat L_+^\dagger=\hat L_-,\ \hat L_-^\dagger=\hat L_+\)、まとめて \(\hat L_\pm^\dagger=\hat L_\mp\)。したがって</p>
+\[ \bigl\|\hat L_\pm|Y_{l,m}\rangle\bigr\|^2=\langle Y_{l,m}|\hat L_\pm^\dagger\hat L_\pm|Y_{l,m}\rangle=\langle Y_{l,m}|\hat L_\mp\hat L_\pm|Y_{l,m}\rangle \]
+<p>ここで問10 (6.79)(6.80) を \(\hat L_\mp\hat L_\pm\) について解く。(6.79) \(\hat L^2=\hat L_+\hat L_-+\hat L_z^2-\hbar\hat L_z\)、(6.80) \(\hat L^2=\hat L_-\hat L_++\hat L_z^2+\hbar\hat L_z\) をまとめると</p>
+\[ \hat L_\mp\hat L_\pm=\hat L^2-\hat L_z^2\mp\hbar\hat L_z \]
+<p>（上の符号: \(\hat L_-\hat L_+=\hat L^2-\hat L_z^2-\hbar\hat L_z\)、下の符号: \(\hat L_+\hat L_-=\hat L^2-\hat L_z^2+\hbar\hat L_z\)）。これを代入し、\(\hat L^2,\hat L_z\) の固有値を使うと</p>
+\[ \bigl\|\hat L_\pm|Y_{l,m}\rangle\bigr\|^2=\langle Y_{l,m}|\hat L^2-\hat L_z^2\mp\hbar\hat L_z|Y_{l,m}\rangle=\bigl[l(l+1)-m^2\mp m\bigr]\hbar^2=\bigl[l(l+1)-m(m\pm1)\bigr]\hbar^2 \]
+
+<h4>ステップ3: 係数を確定</h4>
+<p>一方、ステップ1の比例関係と \(\langle Y_{l,m\pm1}|Y_{l,m\pm1}\rangle=1\)（規格化済）から</p>
+\[ \bigl\|\hat L_\pm|Y_{l,m}\rangle\bigr\|^2=|c_\pm|^2\,\langle Y_{l,m\pm1}|Y_{l,m\pm1}\rangle=|c_\pm|^2 \]
+<p>2式を等置して</p>
+\[ |c_\pm|^2=\hbar^2\bigl[l(l+1)-m(m\pm1)\bigr] \]
+<p>位相の自由度を実正に取れば \(c_\pm=\hbar\sqrt{l(l+1)-m(m\pm1)}\)。よって</p>
+\[ \hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\,|Y_{l,m\pm1}\rangle \]
+<p>で (6.89)(6.90) を得る。</p>
+
+<div class="derivation">
+<p><strong>副産物（余裕があれば書く）:</strong> ノルムの2乗は非負なので \(l(l+1)-m(m\pm1)\ge0\)。\(m(m+1)\le l(l+1)\) かつ \(m(m-1)\le l(l+1)\) を同時に満たす条件から \(-l\le m\le l\)（量子化）。さらに上限で \(\hat L_+|Y_{l,l}\rangle=0\)、下限で \(\hat L_-|Y_{l,-l}\rangle=0\)（係数の根号が \(0\) になる）。</p>
+</div>
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>\(\hat L_\pm|Y_{l,m}\rangle=c_\pm|Y_{l,m\pm1}\rangle\) とおく前に、<strong>\((6.82)(6.83)\) と \((6.84)\) で \(\hat L_z,\hat L^2\) の固有値がそれぞれ \((m\pm1)\hbar,\ l(l+1)\hbar^2\) と分かる</strong>ことを示した（比例の根拠）</li>
+<li>ノルムを \(\hat L_\pm^\dagger=\hat L_\mp\)（問9）で \(\langle Y_{l,m}|\hat L_\mp\hat L_\pm|Y_{l,m}\rangle\) に書き換えた</li>
+<li>問10 (6.79)(6.80) から \(\hat L_\mp\hat L_\pm=\hat L^2-\hat L_z^2\mp\hbar\hat L_z\) を<strong>符号込みで</strong>正しく導いた</li>
+<li>\(|c_\pm|^2=\hbar^2[l(l+1)-m(m\pm1)]\) を出し、位相を実正に取って根号を確定した</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>係数を \(\hbar\sqrt{l(l+1)-m^2}\) と書く → 正しくは \(m^2\) ではなく \(m(m\pm1)\)（\(\hat L_z^2\) だけでなく \(\mp\hbar\hat L_z\) の項が効く）</li>
+<li>\(\hat L_\mp\hat L_\pm\) と \(\hat L_\pm\hat L_\mp\) を取り違え、最後の \(\mp\hbar\hat L_z\) の符号を誤る（ノルムに現れるのは \(\hat L_\pm^\dagger\hat L_\pm=\hat L_\mp\hat L_\pm\)）</li>
+<li>比例関係を「\(\hat L_\pm\) は \(m\) を上げるから」と言うだけで済ませ、\(\hat L_z\) 固有値が \((m\pm1)\hbar\) になる計算を書かない</li>
+<li>\(|c_\pm|^2\) から \(c_\pm\) を取るとき絶対値・位相の断りを飛ばす</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== 問14 ==================== -->
+<div class="qcard" id="q14">
+<div class="qhead"><span class="badge r11">第11回-6</span><h2>問14. 剛体回転子（総合応用）</h2></div>
+<div style="border:2px solid #e67e22; background:#fef5e7; color:#9c640c; padding:10px 14px; border-radius:8px; margin:8px 0; font-weight:bold;">⚠️ 「球面調和関数は<u>基本的な問題は出そう／複雑なものは出ない</u>」との情報。この剛体回転子の<strong>重い計算（②の確率を全部・③時間発展・④⑤期待値）は優先度低</strong>。ただし <strong>①規格化・固有値 \(l(l+1)\hbar^2,\ m\hbar\) の判定・パリティ \((-1)^l\) といった基本は押さえる</strong>こと。</div>
+<div class="problem">
+<span class="ptitle">問題:</span> ハミルトニアン \(\hat H=\hat{\mathbf L}^2/2I\)（\(I\) は慣性モーメント）の系で、波動関数が
+\[ \psi(\theta,\phi)=N\bigl\{Y_{0,0}+(1+3i)Y_{1,-1}+2Y_{2,-1}+Y_{2,0}\bigr\} \]
+で与えられている。以下を求めよ。<br>
+① 規格化因子 \(N\)。<br>
+② 確率 \(\mathrm{Prob}(l=0)\)、\(\mathrm{Prob}(m=0)\)、\(\mathrm{Prob}(L_z=-\hbar)\)、\(\mathrm{Prob}(\mathbf L^2=6\hbar^2)\)。<br>
+③ 時間 \(t\) が経過したときの波動関数。<br>
+④ 任意の時刻のエネルギー期待値。<br>
+⑤ 任意の時刻におけるパリティ演算子の期待値。
+</div>
+
+<details>
+<summary>解答・採点・誤答を開く</summary>
+<div class="inner">
+
+<p>球面調和関数は直交規格化されている（\(\langle Y_{l',m'}|Y_{l,m}\rangle=\delta_{ll'}\delta_{mm'}\)）。各項の係数の絶対値2乗、量子数、エネルギー \(E_l=l(l+1)\hbar^2/2I\)、パリティ \((-1)^l\) を先に表にまとめる。</p>
+<table>
+<tr><th>項</th><th>係数 \(c\)</th><th>\(|c|^2\)</th><th>\(l\)</th><th>\(m\)</th><th>\(E_l=l(l+1)\hbar^2/2I\)</th><th>\((-1)^l\)</th></tr>
+<tr><td>\(Y_{0,0}\)</td><td>\(1\)</td><td>\(1\)</td><td>0</td><td>0</td><td>\(0\)</td><td>\(+1\)</td></tr>
+<tr><td>\(Y_{1,-1}\)</td><td>\(1+3i\)</td><td>\(1^2+3^2=10\)</td><td>1</td><td>\(-1\)</td><td>\(\hbar^2/I\)</td><td>\(-1\)</td></tr>
+<tr><td>\(Y_{2,-1}\)</td><td>\(2\)</td><td>\(4\)</td><td>2</td><td>\(-1\)</td><td>\(3\hbar^2/I\)</td><td>\(+1\)</td></tr>
+<tr><td>\(Y_{2,0}\)</td><td>\(1\)</td><td>\(1\)</td><td>2</td><td>0</td><td>\(3\hbar^2/I\)</td><td>\(+1\)</td></tr>
+</table>
+<p>係数の2乗和は \(\sum|c|^2=1+10+4+1=16\)。ここで \(|1+3i|^2=1^2+3^2=10\)（\((1+3i)^2\) ではない）に注意。以降この表だけで全問が機械的に解ける。</p>
+
+<h4>① 規格化因子</h4>
+\[ \int|\psi|^2\,d\Omega=|N|^2\sum|c|^2=16|N|^2=1 \quad\Longrightarrow\quad N=\frac{1}{4} \]
+<p>（位相は任意なので実正に取る）。</p>
+
+<h4>② 確率</h4>
+<p>状態 \(X\) の観測確率は「\(X\) を満たす項の \(|c|^2\) の和」×\(|N|^2\)。</p>
+<div class="derivation">
+<ul>
+<li>\(\mathrm{Prob}(l=0)\): \(l=0\) は \(Y_{0,0}\) のみ → \(\dfrac{1}{16}\)</li>
+<li>\(\mathrm{Prob}(m=0)\): \(m=0\) は \(Y_{0,0}\) と \(Y_{2,0}\) → \(\dfrac{1+1}{16}=\dfrac{2}{16}=\dfrac{1}{8}\)</li>
+<li>\(\mathrm{Prob}(L_z=-\hbar)\): \(L_z=m\hbar=-\hbar\) は \(m=-1\)、すなわち \(Y_{1,-1}\) と \(Y_{2,-1}\) → \(\dfrac{10+4}{16}=\dfrac{14}{16}=\dfrac{7}{8}\)</li>
+<li>\(\mathrm{Prob}(\mathbf L^2=6\hbar^2)\): \(\mathbf L^2=l(l+1)\hbar^2=6\hbar^2\Rightarrow l=2\)、すなわち \(Y_{2,-1}\) と \(Y_{2,0}\) → \(\dfrac{4+1}{16}=\dfrac{5}{16}\)</li>
+</ul>
+</div>
+
+<h4>③ 時刻 \(t\) の波動関数</h4>
+<p>各項はエネルギー固有状態なので、時間発展は位相 \(e^{-iE_l t/\hbar}\) を掛けるだけ。\(E_0=0,\ E_1=\hbar^2/I,\ E_2=3\hbar^2/I\) だから \(e^{-iE_0t/\hbar}=1,\ e^{-iE_1t/\hbar}=e^{-i\hbar t/I},\ e^{-iE_2t/\hbar}=e^{-3i\hbar t/I}\)。</p>
+\[ \psi(\theta,\phi,t)=\frac{1}{4}\Bigl\{Y_{0,0}+(1+3i)Y_{1,-1}\,e^{-i\hbar t/I}+\bigl(2Y_{2,-1}+Y_{2,0}\bigr)e^{-3i\hbar t/I}\Bigr\} \]
+<p>\(l=2\) の2項（\(Y_{2,-1},Y_{2,0}\)）は縮退していて同じ位相 \(e^{-3i\hbar t/I}\) を持つのでまとめられる。</p>
+
+<h4>④ エネルギー期待値</h4>
+<p>\(\langle E\rangle=|N|^2\sum|c|^2E_l\)。時間位相 \(e^{-iE_lt/\hbar}\) は \(|\cdot|^2\) で消えるので<strong>時間に依存しない</strong>（\([\hat H,\hat H]=0\) で保存量）。</p>
+\[ \langle E\rangle=\frac{1}{16}\Bigl[1\cdot0+10\cdot\frac{\hbar^2}{I}+4\cdot\frac{3\hbar^2}{I}+1\cdot\frac{3\hbar^2}{I}\Bigr]=\frac{1}{16}(0+10+12+3)\frac{\hbar^2}{I}=\frac{25\hbar^2}{16I} \]
+
+<h4>⑤ パリティ期待値</h4>
+<p>\(\hat P Y_{l,m}=(-1)^lY_{l,m}\) で \(Y_{l,m}\) はパリティの固有関数。直交性から交差項が消え、時間位相も \(l\) が等しい項どうしで打ち消すので<strong>これも時間に依存しない</strong>（\(\hat P\) は \(\hat L^2\) と可換で \([\hat H,\hat P]=0\)、保存量）。</p>
+\[ \langle\hat P\rangle=|N|^2\sum|c|^2(-1)^l=\frac{1}{16}\bigl[1(+1)+10(-1)+4(+1)+1(+1)\bigr]=\frac{1-10+4+1}{16}=-\frac{4}{16}=-\frac{1}{4} \]
+
+<div class="grading">
+<span class="lbl">採点ポイント</span>
+<ul>
+<li>\(|1+3i|^2=1^2+3^2=10\) を正しく計算した（複素係数の絶対値2乗）。\(\sum|c|^2=16\) が出発点</li>
+<li>①で規格化 \(16|N|^2=1\Rightarrow N=1/4\)</li>
+<li>②で条件ごとに<strong>該当する全項</strong>を漏れなく集めた（\(m=0\) は2項、\(L_z=-\hbar\) は \(l\) を問わず \(m=-1\) の2項、\(\mathbf L^2=6\hbar^2\) は \(l=2\) の2項）</li>
+<li>③で位相は \(E_l\) すなわち<strong>\(l\) だけで決まり \(m\) に依らない</strong>とし、\(E_0=0,E_1=\hbar^2/I,E_2=3\hbar^2/I\) を正しく置いた</li>
+<li>④ \(\langle E\rangle=25\hbar^2/16I\)、⑤ \(\langle\hat P\rangle=-1/4\)。ともに<strong>時間非依存（保存量）</strong>と述べた</li>
+</ul>
+</div>
+<div class="pitfall">
+<span class="lbl">よくある誤答</span>
+<ul>
+<li>\(|1+3i|^2\) を \((1+3i)^2=-8+6i\) や \(1+3=4\) と誤る（正: \(1^2+3^2=10\)）</li>
+<li>\(\mathrm{Prob}(L_z=-\hbar)\) で \(l\) を \(1\) だけに絞り \(Y_{2,-1}\) を落とす（\(L_z\) は \(m\) だけで決まる）</li>
+<li>③で位相に \(m\) 依存を入れる（\(E_l\) は \(m\) 非依存。\(Y_{2,-1}\) と \(Y_{2,0}\) は同位相）／符号を \(e^{+iE_lt/\hbar}\) と誤る</li>
+<li>④⑤で規格化因子 \(|N|^2=1/16\) を掛け忘れ、\(\sum|c|^2\) で割らない</li>
+<li>④⑤を「時間に依存する」と誤解（\(\hat H,\hat P\) とも \(\hat H\) と可換で保存量）</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+
+<!-- ==================== まとめ ==================== -->
+<h2>試験直前チェック（14問の骨）</h2>
+<table>
+<tr><th>問</th><th>示すこと</th><th>決め手（これが書けないと点が来ない）</th></tr>
+<tr><td>1</td><td>(6.1)→(6.4)</td><td>交差項 \(\nabla_R\!\cdot\!\nabla_r\) が消える／換算質量 \(\mu=m_1m_2/M\)</td></tr>
+<tr><td>2</td><td>(6.9)–(6.14)</td><td>球座標を代入して恒等式で確認（逆解きしない）</td></tr>
+<tr><td>3</td><td>(6.15)→(6.16)</td><td>外側の微分が係数にも作用→1階項 \(2/r,\ \cot\theta/r^2\)</td></tr>
+<tr><td>4</td><td>(6.17)→(6.18)–(6.20)</td><td>3×3行列式・第1行展開、\(\mathbf e_y\) の符号 \(-1\)</td></tr>
+<tr><td>5</td><td>(6.21)–(6.23)</td><td>\(\partial_r\) 項の相殺、\(\hat L_z=(\hbar/i)\partial_\phi\)</td></tr>
+<tr><td>6</td><td>(6.29)</td><td>演算子積の展開、\(\cot^2\theta+1=1/\sin^2\theta\)</td></tr>
+<tr><td>7</td><td>(6.47)–(6.49)</td><td>\([z,\hat p_z]=i\hbar\) を含む2項だけ残る、巡回置換</td></tr>
+<tr><td>8</td><td>(6.50)–(6.52)</td><td>\([A,B^2]=[A,B]B+B[A,B]\)、反対称項の相殺</td></tr>
+<tr><td>9</td><td>(6.77)–(6.78)</td><td>\(\hat L_x,\hat L_y\) がエルミート、\(i^*=-i\)</td></tr>
+<tr><td>10</td><td>(6.79)–(6.80)</td><td>\(\hat L_\pm\hat L_\mp\) 展開、\(\mp i[\hat L_x,\hat L_y]=\pm\hbar\hat L_z\)</td></tr>
+<tr><td>11</td><td>(6.81)–(6.83)</td><td>\([\hat L_x,\hat L_z]=-i\hbar\hat L_y\)、双線形性と虚数処理</td></tr>
+<tr><td>12</td><td>(6.84)</td><td>(6.50)(6.51) を線形結合するだけ</td></tr>
+<tr><td>13</td><td>(6.89)–(6.90)</td><td>ずらし作用で \(\propto Y_{l,m\pm1}\)、ノルム \(=\langle Y|\hat L_\mp\hat L_\pm|Y\rangle\)、\(\hat L_\mp\hat L_\pm=\hat L^2-\hat L_z^2\mp\hbar\hat L_z\)</td></tr>
+<tr><td>14</td><td>剛体回転子</td><td>係数表 → \(N=1/4\)、確率は該当項の \(|c|^2\) 合算、\(\langle E\rangle=25\hbar^2/16I\)、\(\langle\hat P\rangle=-1/4\)（保存量）</td></tr>
+</table>
+<p style="font-size:0.9em;color:#555;">
+共通の武器は<strong>正準交換関係 \([\hat x_i,\hat p_j]=i\hbar\delta_{ij}\)</strong> と<strong>基本交換関係 \([\hat L_x,\hat L_y]=i\hbar\hat L_z\)（巡回）</strong>。
+問7でこれを作り、問8→問10→問11→問12はすべてその代数計算。問13はその代数を固有関数に作用させて係数を出す証明の主役で、問9(共役)・問10(積の恒等式)・問11–12(交換関係)が全部前提として効く。問14は問13の結論（固有値・パリティ）を使った総合計算で、係数表さえ書ければ機械作業。座標変換系（問1–6）は連鎖律と三角恒等式の丁寧さが勝負。
+</p>
+
+</body>
+</html>

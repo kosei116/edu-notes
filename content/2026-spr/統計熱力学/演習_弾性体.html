@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>基礎統計熱力学 — 演習: 弾性体(ゴム紐・バネ)の熱力学</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fafafa;
+}
+h1 {
+  font-size: 1.5em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.2em;
+  margin-top: 2em;
+  color: #333;
+}
+.intro {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin-bottom: 2em;
+}
+.intro h2 { margin-top: 0.4em; font-size: 1.1em; }
+.intro ul { padding-left: 1.4em; }
+.intro li { margin: 0.3em 0; font-size: 0.95em; }
+
+/* ミニ辞典 */
+.glossary {
+  background: #fff8e1;
+  border: 1px solid #f6c453;
+  border-left: 5px solid #f9a825;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin-bottom: 2em;
+}
+.glossary h2 {
+  margin-top: 0.2em;
+  font-size: 1.1em;
+  color: #7a5a00;
+}
+.glossary dl { margin: 0.4em 0; }
+.glossary dt {
+  font-weight: 700;
+  margin-top: 0.7em;
+  color: #5a3d00;
+}
+.glossary dd {
+  margin: 0.15em 0 0 0;
+  padding-left: 1em;
+  font-size: 0.95em;
+}
+
+/* 問題設定ブロック */
+.setup {
+  background: #fff;
+  border: 1px solid #cfd8dc;
+  border-left: 5px solid #00897b;
+  border-radius: 6px;
+  margin: 1.6em 0 2em;
+  padding: 1em 1.3em;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.setup h2 { margin-top: 0.3em; color: #00695c; font-size: 1.15em; }
+.setup p { margin: 0.6em 0; }
+
+/* 装置図 */
+figure.slidefig {
+  margin: 1em auto;
+  text-align: center;
+}
+figure.slidefig img {
+  max-width: 300px;
+  width: 60%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+figure.slidefig figcaption {
+  font-size: 0.85em;
+  color: #666;
+  margin-top: 0.4em;
+  text-align: left;
+}
+
+/* 問題ブロック */
+.q {
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-left: 5px solid #1565c0;
+  border-radius: 6px;
+  margin: 1.6em 0;
+  padding: 1em 1.3em 0.6em;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.q-head {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #0d3b66;
+  margin-bottom: 0.4em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+.q-head .num { margin-right: 0.4em; }
+.q-body { margin: 0.5em 0 0.8em; }
+.q-body p { margin: 0.5em 0; }
+
+/* タグ */
+.tag {
+  display: inline-block;
+  font-size: 0.72em;
+  font-weight: 600;
+  padding: 0.12em 0.6em;
+  border-radius: 10px;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+.tag.type-def { background: #6a1b9a; }
+.tag.type-calc { background: #0288d1; }
+.tag.type-arg { background: #ef6c00; }
+.tag.lv.l1 { background: #66bb6a; }
+.tag.lv.l2 { background: #fb8c00; }
+.tag.lv.l3 { background: #c62828; }
+
+/* 解答トグル */
+details.ans {
+  margin-top: 0.6em;
+  border-top: 1px dashed #ccc;
+  padding-top: 0.4em;
+}
+details.ans > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.55em 0.9em;
+  background: #eef4fb;
+  border: 1px solid #b6cee6;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95em;
+  color: #0d3b66;
+  user-select: none;
+  transition: background 0.15s;
+}
+details.ans > summary:hover { background: #dcebf9; }
+details.ans > summary::-webkit-details-marker { display: none; }
+details.ans > summary::before {
+  content: "▶ ";
+  display: inline-block;
+  margin-right: 0.3em;
+  transition: transform 0.15s;
+}
+details.ans[open] > summary::before { content: "▼ "; }
+details.ans[open] > summary {
+  background: #d8e9f8;
+  border-color: #7fa9d0;
+}
+details.ans .ans-body {
+  padding: 0.8em 1em 0.4em;
+  background: #fbfcfe;
+  border: 1px solid #e3ecf5;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+}
+.ans-body h4 {
+  font-size: 0.98em;
+  margin: 1em 0 0.4em;
+  color: #0d3b66;
+  border-bottom: 1px solid #e0e6ed;
+  padding-bottom: 0.2em;
+}
+.ans-body h4:first-child { margin-top: 0; }
+.ans-body p { margin: 0.4em 0; }
+
+/* 高校生向け補足ボックス */
+.hs-note {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.6em 0.9em;
+  margin: 0.7em 0;
+  font-size: 0.93em;
+  border-radius: 0 4px 4px 0;
+}
+.hs-note .label {
+  display: inline-block;
+  font-weight: 700;
+  color: #1b5e20;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  margin-right: 0.4em;
+}
+.hs-note p { margin: 0.3em 0; }
+
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>演習 — 弾性体(ゴム紐・バネ)の熱力学 【7/17 教場試験・最重要】</h1>
+
+<div class="intro">
+<h2>使い方</h2>
+<ul>
+<li>弾性体(ゴム紐・バネ)の大問1つ。<strong>問題設定 + 小問(1)〜(5)</strong>。</li>
+<li>教員が「テストはここから大きく出す」と明言した問題。<strong>同じ問題が出る前提</strong>で、答えを自力で再現できる状態にするのがゴール。</li>
+<li>各小問は「問題文 → トグル『解答・解説を見る』」の順。<strong>まずノートに手を動かして解ききってから</strong> トグルを開く。</li>
+<li>解答は <strong>模範解答(途中式) → なぜ(物理的意味) → つまずきポイント</strong> の順に並ぶ。</li>
+<li>間違えた・詰まった箇所は <code>mistakes.md</code> に追記し、直前見直しで再チェック。</li>
+<li>数式の \(\log\) はすべて自然対数(底 \(e\))。</li>
+</ul>
+</div>
+
+<!-- ================= ミニ辞典 ================= -->
+<div class="glossary">
+<h2>この演習で使う記号・用語ミニ辞典(高校生向け)</h2>
+<p style="font-size:0.9em; color:#5a3d00; margin-top:0.2em;">弾性体の熱力学に特化してまとめる。上4つ(仕事・第一法則・\(F\) の関係・エネルギー方程式)がこの演習の心臓部。既習の項目は末尾に凝縮して再掲する。</p>
+
+<dl>
+  <dt>弾性体の仕事 \(\delta W = X\,dl\)</dt>
+  <dd>気体の \(\delta W = -P\,dV\)(膨張で系が仕事をする)に対応する弾性体版。張力 \(X\)(示強変数、気体の圧力 \(P\) に対応)と長さの変化 \(dl\)(示量変数、気体の体積 \(V\) に対応)の積。ここでは \(X\,dl\) を「<strong>系にされる仕事</strong>」の向きにとる(伸ばすほど内部エネルギーが増える)。伸び \(x\) を使っても \(dl = dx\) なので同じ。</dd>
+
+  <dt>弾性体の第一法則(基本式) \(dU = T\,dS + X\,dl\)</dt>
+  <dd>気体の \(dU = T\,dS - P\,dV\) の \(-P\,dV\) を \(X\,dl\) に置き換えた形。この演習の全ての関係式はここから出発する。右辺第1項 \(T\,dS\) が熱、第2項 \(X\,dl\) が仕事。</dd>
+
+  <dt>\(F\) と \(X\)・\(S\) の関係</dt>
+  <dd>ヘルムホルツ自由エネルギー \(F = U - TS\)。全微分は \(dF = -S\,dT + X\,dl\)。ここから2つの読み出し公式が出る:
+  \[ \left(\frac{\partial F}{\partial l}\right)_T = X, \qquad \left(\frac{\partial F}{\partial T}\right)_l = -S. \]
+  「\(F\) を長さで微分すると張力、温度で微分すると \(-S\)」。(1) の主役。</dd>
+
+  <dt>マクスウェル関係 \(\left(\dfrac{\partial S}{\partial l}\right)_T = -\left(\dfrac{\partial X}{\partial T}\right)_l\)</dt>
+  <dd>\(F\) の2階偏微分が微分の順序によらない(\(\partial^2 F/\partial l\,\partial T = \partial^2 F/\partial T\,\partial l\))ことから出る。測りにくい「長さによる \(S\) の変化」を、測りやすい「温度による張力の変化」に翻訳する道具。</dd>
+
+  <dt>エネルギー方程式 \(\left(\dfrac{\partial U}{\partial l}\right)_T = -T\left(\dfrac{\partial X}{\partial T}\right)_l + X\)</dt>
+  <dd>基本式 \(dU = T\,dS + X\,dl\) を長さ \(l\) で偏微分し、マクスウェル関係を代入すると出る。気体版 \(\left(\partial U/\partial V\right)_T = T\left(\partial P/\partial T\right)_V - P\) の弾性体版。<strong>張力 \(X\) の測定から内部エネルギーの長さ依存性が分かる</strong>、この演習の看板の式。</dd>
+
+  <dt>定長熱容量 \(C_l\)(ゴム \(C_r\) / バネ \(C_s\))</dt>
+  <dd>長さを一定に保ったまま温度を上げるのに要する熱と温度上昇の比。\(C_l = \left(\dfrac{\partial U}{\partial T}\right)_l = T\left(\dfrac{\partial S}{\partial T}\right)_l\)。この演習では定数として扱う。</dd>
+
+  <dt>エントロピー弾性(ゴム)</dt>
+  <dd>ゴムを伸ばすと、丸まっていた高分子鎖が引き伸ばされて並び、取りうる形の数が減る = エントロピーが下がる。ゴムの張力は主にこの \(S\) の変化から生じる(\(U\) の変化ではない)。金属バネの「\(U\) 由来(エネルギー弾性)」と対照的で、(1)(3)(4) のゴムの不思議な振る舞いの根っこ。</dd>
+
+  <dt>断熱準静 = 等エントロピー</dt>
+  <dd>\(dS = dQ_{\mathrm{max}}/T\) で、断熱(\(dQ = 0\))かつ準静(可逆)なら \(dS = 0\)。(3)(5) はこの「\(S\) 一定の線」に沿った温度・長さの変化を追う問題。</dd>
+
+  <dt>\(U(T;l)\) のセミコロン記法(再掲)</dt>
+  <dd>「温度 \(T\)、長さ \(l\) の平衡状態での内部エネルギー」を表すラベル。\((T;l)\) は状態の名前で、深い意味はない。</dd>
+
+  <dt>偏微分の下付き添字(再掲)</dt>
+  <dd>\(\left(\partial f/\partial T\right)_l\) は「\(l\) を固定して \(T\) だけで微分」。固定する変数を下に書く。計算自体は高校の微分と同じで、固定した変数を定数扱いするだけ。</dd>
+
+  <dt>準静 / 断熱 / 等温操作(再掲)</dt>
+  <dd>準静 = 常に平衡を保つほどゆっくり(可逆)。断熱 = 熱の出入りなし。等温 = 始・終の温度が同じ。<strong>断熱と等温は別物</strong>で、断熱では温度が変わりうる。</dd>
+
+  <dt>対数 \(\log\)(再掲)</dt>
+  <dd>物理では底 \(e\) の自然対数。\(\displaystyle\int \frac{dT}{T} = \log T\)。常用対数 \(\log_{10}\) ではない。</dd>
+</dl>
+</div>
+
+<!-- ================= 問題設定 ================= -->
+<section class="setup">
+<h2>問題設定</h2>
+<p>下図のように、天井から <strong>ゴム紐</strong>(左)と <strong>バネ</strong>(右)を吊るし、それぞれの下端におもりを付ける。どちらも自然長からおもりと釣り合う位置まで伸び、温度 \(T_0\) の平衡状態にある。</p>
+
+<figure class="slidefig">
+  <img src="弾性体演習/fig_apparatus.png" alt="ゴム紐とバネの装置">
+  <figcaption>天井から吊るしたゴム紐(左)とバネ(右)。それぞれ自然長 \(l_0\) から伸び \(x_0\) だけ伸び、おもりの重力と張力が釣り合って温度 \(T_0\) の平衡状態にある。おもり付きを扱う (4)(5) もこの図で考える。</figcaption>
+</figure>
+
+<p><strong>(i) ゴム紐:</strong> 自然長から \(x\) だけ引き伸ばしたときの張力は絶対温度 \(T\) に比例し、
+\[ X = A(l)\,T\,x \]
+と表される。\(A(l) \gt 0\) は長さ \(l\) の単調増加関数。伸縮による体積変化は無視でき、長さを一定に保ったときの熱容量は \(C_r\)。</p>
+
+<p><strong>(ii) バネ:</strong> 自然長から \(x\) だけ引き伸ばしたときの張力は
+\[ X = k(T)\,x, \qquad k(T) \approx k_0 - \varepsilon T \quad (0 \lt \varepsilon T \lt k_0). \]
+バネ定数 \(k(T)\) は絶対温度の関数。体積変化は無視でき、長さ一定の熱容量は \(C_s\)。</p>
+
+<div class="hs-note">
+<span class="label">記号の約束</span>
+<p><strong>長さ変数:</strong> \(l\) はゴム紐の全長で、自然長 \(l_0\) と伸び \(x\) の和 \(l = l_0 + x\)。伸びは記号 \(x\) と \(L\) のどちらで書いても同じもの(\(dl = dx = dL\))。エネルギー方程式や (2) では伸びを \(L\)、(4)(5) では \(x\) と書く。平衡での伸びは \(x_0\)。</p>
+<p><strong>張力の扱い(ゴム紐):</strong> 問題文の \(X = A(l)Tx\) で熱力学的に効くのは「張力が \(T\) に比例する」という構造。模範解答(スライド)は伸びの因子も \(A(l)\) にまとめ、\(X = A(l)T\) の形で計算を進める(\(A(l)\) が長さの関数として伸びの効果も担う)。以下スライドの記法・答えに合わせる。試験でもこの形で書けば問題ない。</p>
+</div>
+</section>
+
+<!-- ================= (1) ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">(1)</span><span class="tag type-arg">論証</span><span class="tag lv l2">L2</span> ゴム紐の \(U\) は \(l\) によらず、\(S\) は \(l\) とともに減る</div>
+  <div class="q-body">
+    <p>ゴム紐の内部エネルギー \(U\) が長さ \(l\) によらない(温度だけの関数である)こと、およびエントロピー \(S\) が長さ \(l\) とともに減少することを示せ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <p><strong>【方針】</strong> 示すことは2つ。「\(U\) は長さによらない(温度だけの関数)」と「\(S\) は伸ばすと減る」。前者は <strong>エネルギー方程式</strong>(張力の温度依存から \(U\) の長さ依存を読む式)、後者は <strong>マクスウェル関係</strong>(張力の温度依存から \(S\) の長さ依存を読む式)を使う。どちらも「張力が温度に比例する \(X \propto T\)」を入れると片が付く — \(U\) 側はちょうど \(0\)、\(S\) 側は負になる。</p>
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>使う道具は3つ。<strong>基本式</strong> \(dU = T\,dS + X\,dl\)(弾性体版の第一法則。右辺は「熱 \(T\,dS\)」+「伸ばすときにされる仕事 \(X\,dl\)」)、<strong>自由エネルギー \(F=U-TS\) の読み出し公式</strong> \((\partial F/\partial l)_T = X\)(\(F\) を長さで微分すると張力)・\(S = -(\partial F/\partial T)_l\)(温度で微分すると \(-S\))、両者を繋ぐ <strong>マクスウェル関係</strong> \((\partial S/\partial l)_T = -(\partial X/\partial T)_l\)。エネルギー方程式は丸暗記せず、「\(dU = T\,dS + X\,dl\) を \(l\) で微分してマクスウェルを入れる」という作り方で覚えるのが安全。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><strong>結論を先に:</strong> \(\left(\dfrac{\partial U}{\partial l}\right)_T = 0\)(だから \(U=U(T)\))、\(\left(\dfrac{\partial S}{\partial l}\right)_T = -A(l) \lt 0\)。以下、この2つを導く。</p>
+      <p><em>① \(U\) が長さによらないこと。</em> 基本式 \(dU = T\,dS + X\,dl\) を温度一定で長さについて偏微分する(温度を固定して両辺を \(dl\) で割るイメージ。\(T\) は固定なので前に出せる)。</p>
+      \[ \left(\frac{\partial U}{\partial l}\right)_T = T\left(\frac{\partial S}{\partial l}\right)_T + X. \]
+      <p>右辺の「長さで \(S\) がどう変わるか」\((\partial S/\partial l)_T\) は直接測りにくい。これを測りやすい「温度で張力がどう変わるか」に翻訳するのが <strong>マクスウェル関係</strong> \(\left(\dfrac{\partial S}{\partial l}\right)_T = -\left(\dfrac{\partial X}{\partial T}\right)_l\)。代入するとエネルギー方程式になる。</p>
+      \[ \left(\frac{\partial U}{\partial l}\right)_T = -T\left(\frac{\partial X}{\partial T}\right)_l + X. \]
+      <p>ここでゴム紐の \(X = A(l)\,T\) を入れる。\(X\) は \(T\) の1次(比例)だから、\(T\) で微分すると係数だけ残り \(\left(\dfrac{\partial X}{\partial T}\right)_l = A(l)\)。しかも \(A(l) = X/T\)(\(X\) を \(T\) で割っただけ)なので、</p>
+      \[ \left(\frac{\partial U}{\partial l}\right)_T = -T\cdot\frac{X}{T} + X = -X + X = 0. \]
+      <p>\(T\) が約分で消え、2項がちょうど打ち消す。よって \(U\) は長さによらず \(U = U(T)\)。</p>
+      <p><em>② \(S\) が伸ばすと減ること。</em> \(F = U - TS\) の読み出し公式 \(\left(\dfrac{\partial F}{\partial l}\right)_T = X\)、\(S = -\left(\dfrac{\partial F}{\partial T}\right)_l\) を使う。\(F\) を \(l\) と \(T\) で1回ずつ微分する順序は入れ替えてよい(\(\partial^2 F/\partial l\,\partial T = \partial^2 F/\partial T\,\partial l\))から、</p>
+      \[ \left(\frac{\partial S}{\partial l}\right)_T = -\frac{\partial}{\partial l}\left(\frac{\partial F}{\partial T}\right)_l = -\frac{\partial}{\partial T}\left(\frac{\partial F}{\partial l}\right)_T = -\left(\frac{\partial X}{\partial T}\right)_l = -A(l). \]
+      <p>設定より \(A(l) \gt 0\) なので \(\left(\dfrac{\partial S}{\partial l}\right)_T = -A(l) \lt 0\)。伸ばすほど \(S\) は減る。</p>
+      <h4>なぜ</h4>
+      <p>効いているのは「張力が温度に比例する(\(X \propto T\))」の一点だけ。これで \(T\,(\partial X/\partial T) = X\) となり、エネルギー方程式の2項が相殺して \(U\) は長さによらなくなる。理想気体の \(U\) が体積によらないのと同じ仕組み(理想気体も \(P \propto T\))。</p>
+      <p>\(S\) が伸ばすと減るのは <strong>エントロピー弾性</strong> の現れ。丸まった高分子の鎖を引き伸ばすと鎖が並び、「取れる形の数」が減る = 乱雑さ(エントロピー)が下がる。だからゴムは「縮んで乱雑さを取り戻そう」として張力を出す。ゴムの張力の正体は \(U\) ではなく \(S\) の変化、というのがこの問題の芯。</p>
+      <h4>つまずきポイント</h4>
+      <p><strong>符号ミス(最頻出)。</strong> マクスウェルのマイナスを落として \((\partial S/\partial l)_T = +A(l) \gt 0\) とすると「伸ばすと乱雑さが増える」という真逆の答えになる。正しくは伸ばすと分子が整列して \(S\) は<strong>減る</strong>。\((\partial S/\partial l)_T = -(\partial X/\partial T)_l\) のマイナスは必ず付ける。</p>
+      <p><strong>\(X \propto T\) の見落とし。</strong> 効くのは \(\partial X/\partial T \gt 0\)(→ \(S\) は減る)と \(X \propto T\)(→ \(U\) の項が相殺)の2つ。問題文どおり \(X = A(l)Tx\) のまま \(T\) 微分しても \((\partial X/\partial T)_l = A(l)x \gt 0\) で結論(\(\partial U/\partial l = 0\)、\(\partial S/\partial l \lt 0\))は同じ。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= (2) ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">(2)</span><span class="tag type-calc">計算</span><span class="tag lv l2">L2</span> バネのエントロピー \(S(T;L)\)</div>
+  <div class="q-body">
+    <p>温度が \(T\) で、自然長から伸びが \(L\) の平衡状態にあるバネのエントロピーを求めよ。ただし、温度が \(T^{*}\) で自然長(\(L=0\))の平衡状態にあるバネのエントロピーを \(S_0\) とする。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <p><strong>【方針】</strong> 求めるのはバネのエントロピー \(S(T;L)\)。\(S\) は <strong>状態量</strong>(始点と終点だけで決まる)なので、基準点 \((T^{*},0)\) から目的地 \((T,L)\) まで計算しやすい道で積分すればよい。使うのは温度方向に熱容量の定義 \(C_s = T(\partial S/\partial T)_L\)、伸び方向にマクスウェル関係の2本。答えは \(S = S_0 + \frac{1}{2}\varepsilon L^2 + C_s\log(T/T^{*})\) の形になる。</p>
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>\(S\) が <strong>状態量</strong>(途中の道によらず始・終だけで決まる量。標高のようなもので、どの登山道を通っても山頂の標高は同じ)なのがミソ。だから始点 \((T^{*},0)\) から終点 \((T,L)\) へ、好きな道を選べる。ここでは「先に温度を上げてから伸ばす」というカクカクした道を選ぶ。そのほうが各区間で片方の変数が固定でき、普通の1変数積分になるので楽。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><strong>結論を先に:</strong> \(\;S(T;L) = S_0 + \dfrac{1}{2}\varepsilon L^2 + C_s\log\dfrac{T}{T^{*}}\)。以下導出。</p>
+      <p>独立変数を \((T, L)\) にとり、\(S\) の全微分(温度が \(dT\)・伸びが \(dL\) だけ動いたときの \(S\) の変化)を書く。</p>
+      \[ dS = \left(\frac{\partial S}{\partial T}\right)_L dT + \left(\frac{\partial S}{\partial L}\right)_T dL. \]
+      <p>2つの係数を別々に求める。<em>温度方向</em>は定長熱容量(長さを固定して温めるときの熱容量)の定義 \(C_s = T\left(\dfrac{\partial S}{\partial T}\right)_L\) を移項して</p>
+      \[ \left(\frac{\partial S}{\partial T}\right)_L = \frac{C_s}{T}. \]
+      <p><em>伸び方向</em>は直接測りにくいので <strong>マクスウェル関係</strong> \(\left(\dfrac{\partial S}{\partial L}\right)_T = -\left(\dfrac{\partial X}{\partial T}\right)_L\) で張力の温度依存に翻訳する。バネは \(X = (k_0 - \varepsilon T)L\) なので、\(T\) で微分すると定数項 \(k_0 L\) は消えて \(\left(\dfrac{\partial X}{\partial T}\right)_L = -\varepsilon L\)。マクスウェルのマイナスと合わさって符号が反転し、</p>
+      \[ \left(\frac{\partial S}{\partial L}\right)_T = -(-\varepsilon L) = \varepsilon L. \]
+      <p>あとは基準点 \((T^{*},0)\) から、まず温度を \(T^{*}\to T\)(このとき \(L=0\) 固定)、次に伸びを \(0\to L\)(このとき \(T\) 固定)と2段階で積分する。各段階で動く変数は1つだけなので普通の積分になる。</p>
+      \[ S(T;L) - S_0 = \int_{T^{*}}^{T}\frac{C_s}{T'}\,dT' + \int_{0}^{L}\varepsilon L'\,dL' = C_s\log\frac{T}{T^{*}} + \frac{1}{2}\varepsilon L^2. \]
+      <p>移項して</p>
+      \[ S(T;L) = S_0 + \frac{1}{2}\varepsilon L^2 + C_s\log\frac{T}{T^{*}}. \]
+      <p>(スライドは \(C_s\) を \(C_0\) と書いているが、中身は「長さ一定の熱容量」で同じもの。)</p>
+      <h4>なぜ</h4>
+      <p>温度項 \(C_s\log(T/T^{*})\) は気体の \(C\log(T/T^{*})\) と同じ形(温めれば乱雑さが増える)。伸び項 \(\frac{1}{2}\varepsilon L^2 \gt 0\) は <strong>このバネは伸ばすと \(S\) が増える</strong> ことを表す。原因はバネ定数 \(k(T) = k_0 - \varepsilon T\) が温度とともに弱くなる設定だから。ゴム紐(伸ばすと \(S\) 減)とは逆向きで、この符号の違いが (5) の「伸ばすと冷える」に効いてくる。</p>
+      <h4>つまずきポイント</h4>
+      <p><strong>符号の二重反転を追い切る。</strong> \(X = (k_0-\varepsilon T)L\) の \(T\) 微分は \(-\varepsilon L\)(定数項 \(k_0 L\) は温度に無関係なので消える)。ここにマクスウェルのマイナスが掛かって \((\partial S/\partial L)_T = +\varepsilon L\)。マイナスを1回しか使わないと符号を落とす。</p>
+      <p><strong>積分の中身を混同しない。</strong> 温度積分は \(\int C_s\,dT'/T' = C_s\log(T/T^{*})\)(\(1/T\) の積分が \(\log\))、伸び積分は \(\int_0^L \varepsilon L'\,dL' = \frac{1}{2}\varepsilon L^2\)。下端 \(T^{*}\)・\(0\) と上端 \(T\)・\(L\) を取り違えない。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= (3) ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">(3)</span><span class="tag type-calc">計算</span><span class="tag lv l3">L3</span> ゴム紐を断熱準静的に引き伸ばしたときの \(\Delta T/T_0\)</div>
+  <div class="q-body">
+    <p>ゴム紐をゆっくりと準静的に下方へ引っ張り、平衡位置から \(\Delta l\) だけ変位させたところ、ゴム紐の温度は \(\Delta T\) だけ変化した。\(\dfrac{\Delta T}{T_0}\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <p><strong>【方針】</strong> 「準静的に引く」+「温度が変化した」= 熱の出入りのない <strong>断熱</strong>。断熱準静は \(S\) 一定(等エントロピー)で、第一法則は熱の項が消えて \(dU = X\,dl\) になる。(1)で \(U=U(T)\) と分かっているので \(dU = C_r\,dT\)。これを \(X\,dl\) と等しいとおいて積分すれば \(\Delta T/T_0\) が出る。答えは指数関数の形(\(\exp(\cdots)-1\))。</p>
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>なぜ断熱と分かるか。もし熱浴(温度一定の大きな相手)に触れていれば温度は変わらず \(\Delta T = 0\) のはず。\(\Delta T\) を問うている時点で「熱の出入りがない=断熱」しかない。断熱かつゆっくり(準静)なら乱雑さは増えも減りもせず <strong>\(S\) 一定</strong>。このとき第一法則 \(dU = T\,dS + X\,dl\) の熱の項 \(T\,dS\) が \(0\) になり、\(dU = X\,dl\)(された仕事がまるごと内部エネルギーになる)。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><strong>結論を先に:</strong> \(\;\dfrac{\Delta T}{T_0} = \exp\!\left(\dfrac{1}{C_r}\displaystyle\int_{l_0+x_0}^{\,l_0+x_0+\Delta l} A(l)\,dl\right) - 1 \;\gt 0\)(引き伸ばすと温まる)。以下導出。</p>
+      <p>(1) より \(U\) は温度だけの関数で、\(\left(\dfrac{\partial U}{\partial T}\right)_l = C_r\)(定長熱容量)が定数だから、温度で積分して</p>
+      \[ U(T;l) = C_r T + u \qquad (u:\text{定数}). \]
+      <p>断熱なので第一法則は \(dU = X\,dl\)。左辺は上式より \(dU = C_r\,dT\)、右辺は \(X = A(l)T\) を入れる。</p>
+      \[ C_r\,dT = A(l)\,T\,dl. \]
+      <p>変数を左右に分けたい(左に \(T\)、右に \(l\))ので両辺を \(T\) で割る。</p>
+      \[ C_r\,\frac{dT}{T} = A(l)\,dl. \]
+      <p>始点は平衡 \((T_0;\,l_0+x_0)\)、終点は変位後 \((T_0+\Delta T;\,l_0+x_0+\Delta l)\)。両辺を対応する区間で積分する(左辺の \(\int dT/T\) が \(\log\) を生む)。</p>
+      \[ C_r\log\frac{T_0+\Delta T}{T_0} = \int_{l_0+x_0}^{\,l_0+x_0+\Delta l} A(l)\,dl. \]
+      <p>\(\log\) を外すため両辺を \(C_r\) で割って \(\exp\) をとり、\(\Delta T/T_0\) について解く。</p>
+      \[ \frac{\Delta T}{T_0} = \exp\!\left(\frac{1}{C_r}\int_{l_0+x_0}^{\,l_0+x_0+\Delta l} A(l)\,dl\right) - 1. \]
+      <h4>なぜ</h4>
+      <p>\(A(l) \gt 0\) なので指数の中身は正、よって \(\Delta T \gt 0\): <strong>ゴムを断熱で引き伸ばすと温まる</strong>。伸ばした輪ゴムをすぐ唇に当てると温かく感じる、あの現象。(1) の「伸ばすと \(S\) が減る」と辻褄が合う — \(S\) を一定に保ったまま長さを増やすには、温度を上げて減った分の \(S\) を埋め合わせるしかない。だから温度が上がる。</p>
+      <h4>つまずきポイント</h4>
+      <p><strong>断熱と等温を混同しない。</strong> これは \(dQ=0\) の断熱。「準静的=ゆっくり=等温」と早合点して \(\Delta T = 0\) とするのが典型的な誤答。ゆっくり引いても、熱を逃がさなければ温度は上がる。</p>
+      <p><strong>仕事の向き(符号)。</strong> 第一法則の仕事項 \(X\,dl\) は「系にされる仕事」で、伸ばす向きを正にとる。これを \(-X\,dl\) と逆にすると \(\Delta T\) の符号が反転し、「伸ばすと冷える」と誤る。</p>
+      <p><strong>1次近似との関係。</strong> 変位が小さければ \(C_r\,\Delta T \approx A(l_0+x_0)\,T_0\,\Delta l\)。答えの指数形はこれを有限変位まできちんと積分したもの。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= (4) ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">(4)</span><span class="tag type-calc">計算</span><span class="tag lv l3">L3</span> 定荷重ゴム紐に熱 \(Q\) を与えたときの長さ変化 \(\Delta l\)</div>
+  <div class="q-body">
+    <p>ゴム紐を平衡位置に戻し、温度も \(T_0\) に戻した後、ゴム紐にゆっくりと熱 \(Q\) を与えた。この間、張力は常におもりの重力とつり合っている。ゴム紐の長さの変化 \(\Delta l\) を求めよ。ただし \(\Delta l \ll l_0 + x_0\) なので \(A(l_0+x_0+\Delta l) \approx A(l_0+x_0) + A'(l_0+x_0)\Delta l\) と近似でき、長さ変化による熱容量の変化は無視できるとする。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <p><strong>【方針】</strong> カギは「張力がおもりの重力とつり合う=<strong>張力が一定</strong>」。おもりの重さは変わらないので、加熱で \(T\) と \(l\) が動いても \(X = A(l)T\) は始めの値に固定される。この拘束から加熱後の温度 \(T_1\) が \(\Delta l\) の関数として決まる。あとは第一法則 \(\Delta U = Q + (\text{された仕事})\) に入れて \(\Delta l\) を解く。答えは \(\Delta l \propto -Q\)(温めると縮む)。</p>
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>(3) は「長さを操作して熱の出入りをなくす(断熱)」問題だったが、(4) は逆に「熱 \(Q\) を与えて張力を一定に保つ」問題。張力一定という縛りがすべての出発点。\(A'(l) = dA/dl\) は \(A\) の傾きで、\(A\) は単調増加だから \(A' \gt 0\)。以下 \(A \equiv A(l_0+x_0)\)、\(A' \equiv A'(l_0+x_0)\) と略記する。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><strong>結論を先に:</strong> \(\;\Delta l \approx -\dfrac{A}{T_0 A'}\cdot\dfrac{Q}{\,C_r + \dfrac{A^2}{A'}\,}\)。\(A' \gt 0\) なので \(\Delta l\) は \(-Q\) と同符号 — 加熱(\(Q \gt 0\))で<strong>縮む</strong>。以下導出。</p>
+      <p>戻した平衡を始点 \((T_0;\,l_0+x_0)\)、加熱後を \((T_1;\,l_0+x_0+\Delta l)\) とする。(1) より \(U = C_r T + u\)。</p>
+      <p><em>① 拘束条件(張力一定)から \(T_1\) を出す。</em> 加熱後も張力が始点と同じ値だから</p>
+      \[ A(l_0+x_0+\Delta l)\,T_1 = A\,T_0. \]
+      <p>\(\Delta l\) が小さいので \(A(l_0+x_0+\Delta l) \approx A + A'\Delta l\)(接線近似)を入れて \(T_1\) を解く。</p>
+      \[ T_1 = \frac{A}{A + A'\Delta l}\,T_0. \]
+      <p>温度差 \(T_1 - T_0\) を作り、\(\Delta l\) の1次まで近似する(\(\Delta l\) が小さいので分母の \(A'\Delta l\) は落とせる)。</p>
+      \[ C_r(T_1 - T_0) = -\frac{C_r A'\Delta l}{A + A'\Delta l}\,T_0 \approx -\frac{C_r A'}{A}\,T_0\,\Delta l. \]
+      <p><em>② 第一法則で \(Q\) と \(\Delta l\) を結ぶ。</em> 張力一定 \(X = A T_0\) のもとで系にされる仕事は \(\displaystyle\int X\,dl = A T_0\,\Delta l\)。加えた熱 \(Q\) と合わせて内部エネルギー変化は \(\Delta U = Q + A T_0\,\Delta l\)。左辺は \(\Delta U = C_r(T_1-T_0)\) なので、\(Q\) について解くと</p>
+      \[ Q = \Delta U - A T_0\,\Delta l = C_r(T_1 - T_0) - A T_0\,\Delta l. \]
+      <p>①の \(C_r(T_1-T_0)\) を代入する。</p>
+      \[ Q = -\frac{C_r A'}{A}T_0\,\Delta l - A T_0\,\Delta l = -\left(A + \frac{C_r A'}{A}\right)T_0\,\Delta l. \]
+      <p>\(\Delta l\) について解きやすいよう、係数を \(A'/A\) でくくり出す(\(A + \dfrac{C_r A'}{A} = \left(\dfrac{A^2}{A'} + C_r\right)\dfrac{A'}{A}\))。</p>
+      \[ Q = -\left(\frac{A^2}{A'} + C_r\right)\frac{A'}{A}\,T_0\,\Delta l \;\Longrightarrow\; \Delta l \approx -\frac{A}{T_0 A'}\cdot\frac{Q}{\,C_r + \dfrac{A^2}{A'}\,}. \]
+      <p>\(\bigl(A = A(l_0+x_0),\; A' = A'(l_0+x_0)\bigr)\)。</p>
+      <h4>なぜ</h4>
+      <p>\(A' \gt 0\) なので \(\Delta l\) の符号は \(-Q\) と同じ。\(Q \gt 0\)(加熱)なら \(\Delta l \lt 0\): <strong>荷重をかけたゴムは温めると縮む</strong>(Gough–Joule 効果)。金属バネなら温めると伸びるのが普通で、それと真逆。温度が上がると分子鎖の熱運動が激しくなり、もっと縮もうとするというエントロピー弾性の帰結。しかも温度自体は上がる(\(T_1 \gt T_0\))のに長さは縮む、という一見矛盾する挙動が両立する。</p>
+      <h4>つまずきポイント</h4>
+      <p><strong>「張力一定(= 荷重一定)」を使わないと解けない。</strong> ここが問題全体の要。これを忘れると \(T_1\) が決まらず手が止まる。</p>
+      <p><strong>符号を疑わない。</strong> 加熱 \(Q \gt 0\) で温度は上昇、長さは<strong>収縮</strong>(\(\Delta l \lt 0\))。「熱を与えたのに縮むのはおかしい」と符号をいじるのが誤答。ゴムではこれが正しい。</p>
+      <p><strong>最後の因数分解。</strong> \(A + \dfrac{C_r A'}{A} = \left(\dfrac{A^2}{A'} + C_r\right)\dfrac{A'}{A}\) は分母分子を \(A'/A\) でくくっただけ。ここで詰まったら展開して検算すればよい。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= (5) ================= -->
+<section class="q">
+  <div class="q-head"><span class="num">(5)</span><span class="tag type-calc">計算</span><span class="tag lv l3">L3</span> おもり付きバネを断熱準静的に引いたときの \(\Delta T/T_0\)</div>
+  <div class="q-body">
+    <p>おもり付きバネをゆっくり準静的に下方へ引っ張り、平衡位置から \(\Delta l\) だけ変位させたところ、バネの温度は \(\Delta T\) だけ変化した。\(\dfrac{\Delta T}{T_0}\) を求めよ。</p>
+  </div>
+  <details class="ans">
+    <summary>解答・解説を見る</summary>
+    <div class="ans-body">
+      <p><strong>【方針】</strong> (3) のバネ版。やはり <strong>断熱準静=等エントロピー</strong> で \(dU = X\,dx\)。ただしバネは \(U\) が伸びにも依存するので、まずエネルギー方程式で \(U(T;x)\) を作る必要がある。\(dU\) と \(X\,dx\) を等しくおくと弾性項が相殺し、温度と伸びを結ぶ簡単な式が残る。答えは指数形で、符号は (3) と逆(伸ばすと冷える)。</p>
+      <div class="hs-note">
+        <span class="label">高校生向け補足</span>
+        <p>(3) のゴムでは \(U=U(T)\) と長さによらなかったが、バネは違う。エネルギー方程式 \(\left(\dfrac{\partial U}{\partial x}\right)_T = -T\left(\dfrac{\partial X}{\partial T}\right)_x + X\) に \(X = (k_0-\varepsilon T)x\)(\((\partial X/\partial T)_x = -\varepsilon x\))を入れると、\(-T(-\varepsilon x) = +\varepsilon Tx\) が \(X\) の中の \(-\varepsilon Tx\) を消し、\(k_0 x\) だけ残る。だから \(U\) に伸びの弾性項 \(\frac{1}{2}k_0 x^2\) が付く。</p>
+      </div>
+      <h4>模範解答</h4>
+      <p><strong>結論を先に:</strong> \(\;\dfrac{\Delta T}{T_0} = \exp\!\left(-\dfrac{\varepsilon}{2C_s}\left\{(x_0+\Delta l)^2 - x_0^2\right\}\right) - 1 \;\lt 0\)(引き伸ばすと冷える)。以下導出。</p>
+      <p><em>① \(U(T;x)\) を作る。</em> エネルギー方程式に \(X=(k_0-\varepsilon T)x\)、\((\partial X/\partial T)_x = -\varepsilon x\) を入れると伸び方向は</p>
+      \[ \left(\frac{\partial U}{\partial x}\right)_T = -T(-\varepsilon x) + (k_0-\varepsilon T)x = k_0 x, \]
+      <p>温度方向は \(\left(\dfrac{\partial U}{\partial T}\right)_x = C_s\)。両方を積分して</p>
+      \[ U(T;x) = \frac{1}{2}k_0 x^2 + C_s T + u. \]
+      <p><em>② 断熱準静 \(dU = X\,dx\) に入れる。</em> 左辺は上式の全微分 \(dU = k_0 x\,dx + C_s\,dT\)、右辺は \(X\,dx = (k_0 - \varepsilon T)x\,dx\)。等しいとおくと両辺の \(k_0 x\,dx\) が相殺する。</p>
+      \[ C_s\,dT = -\varepsilon T x\,dx. \]
+      <p>変数分離のため両辺を \(T\) で割る。</p>
+      \[ C_s\,\frac{dT}{T} = -\varepsilon x\,dx. \]
+      <p>平衡 \((T_0;\,x_0)\) から \((T_0+\Delta T;\,x_0+\Delta l)\) まで積分する(右辺は \(\int x\,dx = \frac{1}{2}x^2\))。</p>
+      \[ C_s\log\frac{T_0+\Delta T}{T_0} = -\frac{\varepsilon}{2}\left\{(x_0+\Delta l)^2 - x_0^2\right\}. \]
+      <p>両辺を \(C_s\) で割り \(\exp\) をとって \(\Delta T/T_0\) を解く。</p>
+      \[ \frac{\Delta T}{T_0} = \exp\!\left(-\frac{\varepsilon}{2C_s}\left\{(x_0+\Delta l)^2 - x_0^2\right\}\right) - 1. \]
+      <h4>なぜ</h4>
+      <p>さらに引き伸ばす(\(x_0+\Delta l \gt x_0\))と中カッコは正、指数の中身は負、よって \(\Delta T \lt 0\): <strong>断熱でバネを伸ばすと冷える</strong>。ゴム紐 (3) が温まったのと真逆。原因は \(k(T) = k_0 - \varepsilon T\) が温度とともに弱くなる設定で、(2) の「このバネは伸ばすと \(S\) が増える」ことと表裏一体 — \(S\) を一定に保って伸ばすには温度を下げるしかない。等エントロピー線は \(T(x) = T(0)\exp\!\left(-\dfrac{\varepsilon}{2C_s}x^2\right)\) と書ける。</p>
+      <h4>つまずきポイント</h4>
+      <p><strong>弾性項の相殺を見落とさない。</strong> \(U\) に温度によらない \(\frac{1}{2}k_0 x^2\) が入るのがバネの特徴。\(dU\) と \(X\,dx\) を引くと \(k_0 x\,dx\) が消え、残る \(-\varepsilon T x\,dx\) がすべてを決める。ここを飛ばすと式が立たない。</p>
+      <p><strong>断熱であって等温ではない。</strong> (3) 同様、ゆっくり引いても熱を逃がさなければ温度は動く。積分は \(\int x\,dx = \frac{1}{2}x^2\)。</p>
+      <p><strong>(3) と符号が逆。</strong> 同じ「断熱準静=等エントロピー」の型でも、ゴムは温まりこのバネは冷える。原因は \(X\) の温度依存の向き(ゴム \(X\propto +T\)、バネは \(-\varepsilon T\) の項)。<strong>符号の向きを取り違えない</strong>のが得点差になる。</p>
+    </div>
+  </details>
+</section>
+
+</body>
+</html>

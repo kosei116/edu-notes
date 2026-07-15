@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR1 - 期末テスト対策（要点まとめ＋模擬テスト）</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px; line-height: 1.7; max-width: 760px;
+  margin: 2em auto; padding: 0 1em; color: #222; background: #fff;
+}
+h1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: 0.3em; }
+h2 { font-size: 1.3em; margin-top: 2.2em; color: #1a237e; border-bottom: 1px solid #ccc; padding-bottom: 0.2em; }
+h3 { font-size: 1.1em; margin-top: 1.5em; color: #333; }
+h4 { font-size: 1.0em; margin-top: 1.2em; color: #444; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.35em 0; }
+code { background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.9em; }
+.en { font-style: italic; }
+.key-point { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.8em 1em; margin: 1em 0; }
+.example { background: #e8f5e9; border-left: 4px solid #43a047; padding: 0.8em 1em; margin: 1em 0; }
+.caution { background: #ffebee; border-left: 4px solid #e53935; padding: 0.8em 1em; margin: 1em 0; }
+.roadmap-section { background: #f5f5f5; border: 1px solid #ddd; padding: 1em 1.5em; margin: 1em 0 2em; border-radius: 6px; }
+.roadmap { padding-left: 1.2em; }
+.roadmap li { margin: 0.7em 0; }
+.roadmap .why { font-size: 0.9em; color: #666; display: inline-block; margin-top: 0.2em; }
+table { border-collapse: collapse; margin: 1em 0; width: 100%; font-size: 0.95em; }
+th, td { border: 1px solid #999; padding: 0.4em 0.7em; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; }
+.passage { background: #f7f9ff; border: 1px solid #c5cae9; padding: 0.8em 1.1em; margin: 1em 0; border-radius: 4px; }
+.passage .en { font-style: normal; }
+.q { margin: 1.1em 0; padding-left: 0.2em; }
+.q .qnum { font-weight: bold; color: #1a237e; }
+.choices { list-style: upper-alpha; padding-left: 1.8em; margin: 0.4em 0; }
+details { background: #eef7ee; border: 1px solid #a5d6a7; border-radius: 4px; padding: 0.5em 0.9em; margin: 0.5em 0 1.4em; }
+summary { cursor: pointer; font-weight: bold; color: #2e7d32; }
+details p, details ul { margin: 0.5em 0; }
+.ans { font-weight: bold; color: #c62828; }
+.badge { display: inline-block; background: #1a237e; color: #fff; font-size: 0.75em; padding: 0.1em 0.5em; border-radius: 10px; vertical-align: middle; margin-left: 0.4em; }
+.pts { color: #666; font-size: 0.85em; font-weight: normal; }
+hr.big { border: none; border-top: 3px double #999; margin: 2.5em 0; }
+.toc a { color: #1a237e; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<h1>AR1 期末テスト対策</h1>
+<p><em>Academic Reading in Science and Engineering — Book 1 (ARiSE 1) / 授業録音「大久保3丁目4」のテスト範囲説明にもとづく</em></p>
+
+<!-- ============ テスト構成 ============ -->
+<section class="roadmap-section">
+  <h2 style="margin-top:0;border:none;">📋 テスト構成（CELESEシラバス＋公式サンプルで確定）</h2>
+  <p>60分 / 今年度は<strong>MoodleのGoogleフォーム</strong>（録音より。公式サンプルは紙のマークシート）/ 合計 <strong>34点</strong>。<strong>辞書不可</strong>。成績の<strong>34%</strong>を占める。</p>
+  <table>
+    <tr><th>Part</th><th>Goal</th><th>配点</th><th>問われる力（公式サンプルで確認）</th><th>教科書</th></tr>
+    <tr><td>I</td><td><strong>G6</strong></td><td>4</td><td><strong>Science News</strong>：学期中に指定された科学ニュース記事の内容（事実確認の4択）</td><td>—（CELESEの科学ニュース）</td></tr>
+    <tr><td>II</td><td><strong>G2</strong></td><td>10</td><td>言語的特徴：文脈での語義・topic sentence・topic・専門用語の定義・代名詞/指示語の指すもの</td><td>Section 2（2.1〜2.7）</td></tr>
+    <tr><td>III</td><td><strong>G5</strong></td><td>2</td><td>参考文献：引用を置く位置・reference に欠けている要素</td><td>Unit 3.5</td></tr>
+    <tr><td>IV</td><td><strong>G3</strong></td><td>8</td><td>読解：topic・main ideaの位置・paraphrase・分類・含意（長文2本）</td><td>Unit 3.1〜3.3</td></tr>
+    <tr><td>V</td><td><strong>G4</strong></td><td>10</td><td>高次の認知スキル：正しい記述の選択・批判/評価・paraphrase・次の研究ステップ・語句の含意</td><td>Section 3〜5</td></tr>
+  </table>
+  <p style="font-size:0.9em;color:#555;">※ <strong>Goal定義（シラバス）:</strong> G1=300語のアカデミック語彙 / G2=学術テキストの言語的特徴 / G3=短文・長文の要旨読解 / G4=読解の戦略・高次認知スキル / G5=参考文献の管理 / G6=科学・工学の最新トピック。<br>
+  ※ 最終テストは <strong>G2〜G6 の5パート</strong>。<strong>G1（AWL語彙）は最終テストに出ず</strong>、隔週のAWL小テスト（成績20%）で評価される。<br>
+  ※ <strong>配点はGoalごとに固定</strong>（G6=4, G2=10, G5=2, G3=8, G4=10）。<strong>問数は年度で変動</strong>（公式サンプルは 8/10/2/8/10＝計38問。録音では今年度Part IVが3問との発言＝読解の長文問題を絞った構成の可能性。配点34点は不変）。</p>
+  <h3>復習すべき教材（録音＋シラバスの指示）</h3>
+  <ul>
+    <li><strong>CELESEの科学ニュース記事</strong>（毎週更新）— Part I の出題元。各記事の基本的事実を押さえる</li>
+    <li>授業スライド（宿題スライド含む）・教科書・小テスト・intensive/extensive readingの課題</li>
+    <li><strong>「AR1 Reference（配布された厚紙カード）」</strong> — Moodle → Important Documents にデジタル版。段落構造・cohesive expressions・paraphrasing/quoting の要点</li>
+    <li><strong>公式サンプル期末テスト3種</strong>（下の「公式サンプル」節にリンクと解答キー）</li>
+  </ul>
+</section>
+
+<!-- ============ 公式サンプル ============ -->
+<section class="roadmap-section" style="background:#eef4ff;border-color:#c5cae9;">
+  <h2 style="margin-top:0;border:none;">🎯 公式サンプルテスト（CELESE）＝最優先の練習素材</h2>
+  <p>本番と<strong>同一構成</strong>の実物。まず解いて、下の解答キーで採点するのが最も効果的。各PDFの最終ページにも解答（マークシート）が付いている。</p>
+  <ul>
+    <li><a href="https://celese.jp/courses/undergraduate/ar1/">AR1コースページ</a>（シラバス・AWL・推薦記事へのリンク集）</li>
+    <li><a href="https://celese.jp/wp-content/uploads/2021/03/CELESE-AR1-Sample-Final-Test-1.pdf">Sample Final Test 1 (PDF)</a> / <a href="https://celese.jp/wp-content/uploads/2021/03/CELESE-AR1-Sample-Final-Test-2.pdf">Test 2</a> / <a href="https://celese.jp/wp-content/uploads/2021/03/CELESE-AR1-Sample-Final-Test-3.pdf">Test 3</a></li>
+  </ul>
+  <div class="caution" style="margin-bottom:0;background:#fff8e1;border-color:#f9a825;">
+    <strong>重要（PDF冒頭の注記）:</strong> サンプルの Part I（Science News）は <strong>AY2015以前</strong>の問題。本番は<strong>今年度のCELESE科学ニュース一覧</strong>から出る。Part I は「出題<em>形式</em>」の見本とし、内容は今年度の記事で対策すること。Part II〜V の技能（語義推測・段落・引用・読解・認知スキル）はサンプルでそのまま練習できる。
+  </div>
+  <h3>公式サンプルテスト 解答キー</h3>
+  <p style="font-size:0.9em;color:#555;">（各PDF最終ページのマークシートより転記。Part I=Q1〜8は科学ニュース内容依存なので参考程度に）</p>
+  <table style="font-size:0.82em;">
+    <tr><th>Q</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr>
+    <tr><td><strong>T1</strong></td><td>b</td><td>b</td><td>b</td><td>d</td><td>c</td><td>c</td><td>d</td><td>b</td><td>a</td><td>a</td><td>b</td><td>a</td><td>d</td><td>a</td><td>c</td><td>a</td><td>c</td><td>d</td><td>b</td></tr>
+    <tr><td><strong>T2</strong></td><td>d</td><td>b</td><td>a</td><td>c</td><td>d</td><td>c</td><td>b</td><td>d</td><td>b</td><td>a</td><td>c</td><td>d</td><td>b</td><td>a</td><td>c</td><td>a</td><td>b</td><td>d</td><td>a</td></tr>
+    <tr><td><strong>T3</strong></td><td>a</td><td>c</td><td>b</td><td>c</td><td>b</td><td>c</td><td>b</td><td>d</td><td>c</td><td>c</td><td>a</td><td>d</td><td>b</td><td>a</td><td>d</td><td>b</td><td>a</td><td>a</td><td>c</td></tr>
+  </table>
+  <table style="font-size:0.82em;">
+    <tr><th>Q</th><th>20</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th><th>31</th><th>32</th><th>33</th><th>34</th><th>35</th><th>36</th><th>37</th><th>38</th></tr>
+    <tr><td><strong>T1</strong></td><td>c</td><td>d</td><td>b</td><td>a</td><td>d</td><td>d</td><td>a</td><td>a</td><td>d</td><td>c</td><td>d</td><td>b</td><td>c</td><td>c</td><td>c</td><td>b</td><td>a</td><td>b</td><td>c</td></tr>
+    <tr><td><strong>T2</strong></td><td>d</td><td>c</td><td>a</td><td>d</td><td>a</td><td>d</td><td>d</td><td>b</td><td>b</td><td>a</td><td>c</td><td>c</td><td>b</td><td>c</td><td>c</td><td>b</td><td>c</td><td>a</td><td>d</td></tr>
+    <tr><td><strong>T3</strong></td><td>c</td><td>d</td><td>d</td><td>a</td><td>b</td><td>c</td><td>a</td><td>d</td><td>a</td><td>b</td><td>d</td><td>b</td><td>d</td><td>c</td><td>d</td><td>c</td><td>a</td><td>b</td><td>a</td></tr>
+  </table>
+</section>
+
+<!-- ============ 目次 ============ -->
+<section class="toc">
+  <h2>目次</h2>
+  <p><strong>第1部：要点まとめ</strong></p>
+  <p style="margin:0.3em 0;">▶ <a href="#sn"><strong>0. 科学ニュース10本 要点（Part I / G6・最優先）</strong></a></p>
+  <ol>
+    <li><a href="#s21">語の種類と構成（content/function words, 接頭辞・接尾辞）</a></li>
+    <li><a href="#s22">アカデミック語彙（GSL / AWL）</a></li>
+    <li><a href="#s23">専門用語・略語と、その定義の見つけ方</a></li>
+    <li><a href="#s24">文脈手がかり（context clues）</a></li>
+    <li><a href="#s25">段落の構造（topic / supporting / concluding）</a></li>
+    <li><a href="#s27">cohesive expressions（結束表現）</a></li>
+    <li><a href="#s31">topic と main idea</a></li>
+    <li><a href="#s32">要約（summarizing）</a></li>
+    <li><a href="#s33">paraphrase と quotation</a></li>
+    <li><a href="#s34">アカデミックテキストの種類</a></li>
+    <li><a href="#s35">参考文献と引用（references & citations）</a></li>
+    <li><a href="#s4">精読（intensive reading）：5W1H・accuracy / precision / uncertainty</a></li>
+    <li><a href="#s51">reaction statement（反応文）＝要約＋自分の反応</a></li>
+  </ol>
+  <p><strong>第2部：<a href="#exam">模擬テスト（計48問）</a></strong> — 科学ニュース10＋技能33＋追加5。解答・解説は各問の「▶ 解答」を開くと表示</p>
+</section>
+
+<hr class="big">
+<h1 id="guide">第1部：要点まとめ</h1>
+
+<!-- ===== 科学ニュース (Part I / G6) ===== -->
+<section id="sn">
+<h2>0. 科学ニュース10本 要点 <span class="pts">(Part I / G6 — 最優先)</span></h2>
+<div class="key-point">
+Part I は<strong>今年度（2026 Season 1）にCELESEで指定された科学ニュース10本</strong>の内容から出題（各記事の基本的事実・主な発見・数字・因果を4択で問う）。以下は各記事の要点。元記事は <a href="https://celese.jp/2026/?post_type=science_news&season=1">CELESE科学ニュース一覧</a> から読める。
+</div>
+
+<h3>#01 炭酸水でゲーム集中力アップ <span class="pts">(Science Alert)</span></h3>
+<ul>
+<li><strong>主な発見:</strong> 長時間ゲーム中の集中維持は、ただの水より<strong>炭酸水（sparkling water）</strong>が効果的。</li>
+<li>筑波大（日本）／<em>Computers in Human Behavior Reports</em> (2026)。</li>
+<li>14人が3時間バーチャルサッカーを、水／炭酸水で2回。反応時間・瞳孔径・ストレス・疲労感で炭酸水が優位。</li>
+<li>機序＝炭酸のCO₂が口内の <strong>TRPチャネル</strong>を刺激し脳の覚醒を高める。炭酸水時は<strong>ファウルが減少</strong>（攻守の成績自体は不変）。</li>
+<li>ソフトドリンク企業が一部出資（著者2名が同社所属）。</li>
+</ul>
+
+<h3>#02 日本、使用済み紙おむつのリサイクル <span class="pts">(Popular Science)</span></h3>
+<ul>
+<li><strong>主な発見:</strong> 使用済み紙おむつを<strong>プラ・パルプ・高吸水性ポリマー</strong>に分離する効率的手法。2028年までに新おむつへ再利用予定。</li>
+<li>日本の技術者＋<strong>ユニチャム</strong>。鹿児島県<strong>志布志市・大崎町</strong>での成功が基盤。</li>
+<li>おむつは完全分解に<strong>500年超</strong>。米国は年<strong>1兆枚超</strong>廃棄（埋立第3位）。</li>
+<li>志布志・大崎は埋立ごみを<strong>20%</strong>に削減（全国の約4倍のリサイクル率）、埋立寿命+40年。</li>
+<li><strong>オゾン処理</strong>でパルプを漂白・殺菌・脱臭。高齢化（80歳超が10%）で大人用需要増。</li>
+</ul>
+
+<h3>#03 暗号化した量子ビットは複製できる <span class="pts">(The Quantum Insider)</span></h3>
+<ul>
+<li><strong>主な発見:</strong> <strong>暗号化した qubit は複製可能</strong>と判明。<strong>no-cloning定理</strong>を回避して量子データのバックアップが可能に。</li>
+<li>Waterloo大の Achim Kempf・Koji Yamaguchi／<em>Physical Review Letters</em>。</li>
+<li>復号で使い捨てになる鍵（<strong>one-time-use keys</strong>）を使う。</li>
+<li>100 qubitは <strong>2¹⁰⁰通り</strong>で同時に情報共有。従来は量子情報を直接コピー不可。</li>
+<li>応用＝<strong>量子クラウドストレージ</strong>（量子版Dropbox/Google Drive）。</li>
+</ul>
+
+<h3>#04 魚が小型化し食物網が変化 <span class="pts">(EurekAlert)</span></h3>
+<ul>
+<li><strong>主な発見:</strong> <strong>種数が変わらなくても</strong>、魚の食物網は<strong>小型種・generalist（雑食的）</strong>へ再編。</li>
+<li>独 iDiv／Halle-Wittenberg大／Jena大。<em>Science Advances</em>（2026/2/18）。</li>
+<li>約<strong>15,000</strong>の海水・淡水魚群集、最長<strong>70年</strong>のデータ。</li>
+<li>機序＝「大きい魚が小さい魚を食べる」体サイズが捕食関係を決める。大型頂点捕食者（サメ・ハタ等）減、中位・一次消費者増。</li>
+<li>食物網が密に連結→撹乱（perturbation）が速く伝播しうる。</li>
+</ul>
+
+<h3>#05 ポジティブな自己肯定は効くか <span class="pts">(The Conversation)</span></h3>
+<ul>
+<li><strong>主な結論:</strong> <strong>affirmations（自己肯定）</strong>は状況次第で<strong>小さな効果</strong>。硬直的に使うと <strong>toxic positivity</strong> のリスク。</li>
+<li>著者 Madeleine Fraser（豪カトリック大・臨床心理）。</li>
+<li>2025年の<strong>67研究</strong>レビューで自己認識・人間関係に「小さい」効果。</li>
+<li>2009年研究では<strong>低自尊心の人には逆効果</strong>（気分悪化）。乳がん患者は音楽併用でうつ軽減。</li>
+<li>代替＝<strong>self-compassion</strong>、三人称の自己対話（emotional distance）。</li>
+</ul>
+
+<h3>#06 トイレでのスマホは痔のリスク <span class="pts">(Science Daily)</span></h3>
+<ul>
+<li><strong>主な発見:</strong> トイレでのスマホ使用は<strong>痔（hemorrhoids）リスク46%増</strong>と関連。</li>
+<li>Beth Israel Deaconess医療センター、Chethan Ramprasad／<em>PLOS One</em>（2025）。</li>
+<li>大腸内視鏡を受けた<strong>125人</strong>を調査。スマホ使用者の約<strong>37%</strong>が1回5分超（非使用者は7.1%）。</li>
+<li>多くはニュース閲覧・SNS。痔は米で年約400万受診・医療費8億ドル超。</li>
+<li>機序＝長時間の着座が肛門組織に圧力。スマホが滞在時間を延ばす。</li>
+</ul>
+
+<h3>#07 NASA、2032年の月への小惑星衝突を否定 <span class="pts">(Universe Today)</span></h3>
+<ul>
+<li><strong>主な発見:</strong> 小惑星 <strong>2024 YR4</strong> は2032年に<strong>月へ衝突しない</strong>と確定（リスク0%）。</li>
+<li>NASA近地球天体研究センター（JPL）＋<strong>James Webb宇宙望遠鏡</strong>の観測。</li>
+<li>2024年末に <strong>ATLAS</strong>（チリ）が発見。以前は月衝突確率<strong>4.3%</strong>（2025春）。</li>
+<li>2026年2月のJWST観測で<strong>0%</strong>に。2032/12/22に月から<strong>13,200マイル</strong>を通過。</li>
+<li>直径約200フィート。</li>
+</ul>
+
+<h3>#08 まったく新しい冷却法 <span class="pts">(Science Alert)</span></h3>
+<ul>
+<li><strong>主な発見:</strong> イオンで物質の融点を変える新冷却法 <strong>ionocaloric cooling</strong>。有害な従来冷媒を置換しうる。</li>
+<li>Lawrence Berkeley国立研＋UC Berkeley／<em>Science</em>（2023/1）、2025年に硝酸塩版の追随研究。</li>
+<li>イオン（荷電粒子）と塩で流体の相を変え、熱を吸収。<strong>1V未満で25°C</strong>の温度変化。</li>
+<li>ヨウ素+ナトリウムの塩で ethylene carbonate を融解。</li>
+<li>環境優位＝GWPマイナスの可能性、Kigali改正のHFC 80%削減目標に合致。</li>
+</ul>
+
+<h3>#09 古代エジプトのミイラの「匂い」を分析 <span class="pts">(Science Alert)</span></h3>
+<ul>
+<li><strong>主な発見:</strong> ミイラ周囲の空気中の<strong>揮発性有機化合物</strong>を捉える<strong>非破壊分析法</strong>（物理採取が不要）。</li>
+<li>Bristol大の有機地球化学者／<em>Journal of Archaeological Science</em>。</li>
+<li>試料をチャンバーでガス放出→<strong>ガスクロマトグラフィ＋質量分析</strong>。</li>
+<li>香りは「<strong>木質・スパイシー・甘い</strong>」。防腐は初期＝脂・油、後に松・杜松・杉の樹脂や bitumen。</li>
+<li><strong>19体から35試料</strong>（約BC2000〜AD295）。利点＝低侵襲・迅速。</li>
+</ul>
+
+<h3>#10 ゴールデンレトリバーの遺伝子と行動 <span class="pts">(Science Daily)</span></h3>
+<ul>
+<li><strong>主な発見:</strong> ゴールデンレトリバーとヒトは、<strong>不安・攻撃性・知能</strong>などに影響する遺伝子を共有。</li>
+<li>Cambridge大の Eleanor Raffan／<em>PNAS</em>（2025; 122(48)）。</li>
+<li><strong>1,300頭</strong>（3〜7歳）のDNAを解析（Golden Retriever Lifetime Study）。</li>
+<li><strong>12遺伝子</strong>が犬の行動とヒトの情動に関連。<strong>PTPN1</strong>＝犬の対犬攻撃性／ヒトの知能・うつに関連。</li>
+<li>行動データは飼い主調査（73行動・14カテゴリ）。不安傾向の犬の「問題行動」は苦痛の表れの可能性。</li>
+</ul>
+
+<div class="caution"><strong>対策法:</strong> 各記事の①主な発見 ②誰が/どこで ③特徴的な数字 ④因果関係 を押さえる。サンプルテストのPart Iと同様、細かい事実を選ばせる4択が出る。記事は入れ替わることがあるので<strong>本番直前にCELESE一覧を再確認</strong>すること。</div>
+</section>
+
+<!-- ===== 2.1 ===== -->
+<section id="s21">
+<h2>1. 語の種類と構成 <span class="pts">(Unit 2.1)</span></h2>
+
+<div class="key-point">
+<strong>content words（内容語）</strong>＝文の中身を伝える語：<br>
+名詞 noun / 動詞 verb / 形容詞 adjective / 副詞 adverb<br><br>
+<strong>function words（機能語）</strong>＝文の構造と語の関係を示す語：<br>
+代名詞 pronoun（it, they, this）／前置詞 preposition（to, against, by, since）／接続詞 conjunction（and, but, or）／冠詞 article（a(n), the, some）
+</div>
+
+<h3>語は「接頭辞＋語幹＋接尾辞」でできる</h3>
+<div class="example">
+例: <span class="en">intra-cell-ular-ity</span><br>
+・prefix <code>intra-</code>（between, within）<br>
+・stem <code>cell</code>（生物の基本単位）<br>
+・suffix <code>-ular</code>（名詞→形容詞）<br>
+・suffix <code>-ity</code>（形容詞→名詞）<br>
+→ 「細胞の内部で存在・生起する性質」。難語も<strong>パーツに分解すれば意味が推測できる</strong>。
+</div>
+
+<h4>覚えておきたい接頭辞・接尾辞（教科書掲載）</h4>
+<table>
+<tr><th>よく出る接頭辞</th><td>agri-, ambi-, anti-, auto-, baro-, bi-, bio-, con-, cycl-, di-, dys-, equi-, exo-, geo-, hemi-, homo-, hypo-, inter-, macro-, micro-, multi-, neo-, oct-, pent-, proto-, quasi-, radi-, semi-, super-, tele-, tri-, un-, uni-, zoo-</td></tr>
+<tr><th>よく出る接尾辞</th><td>-able, -aceous, -age, -ate, -ation, -bot, -centric, -cide, -derm, -ee, -eous, -ese, -fold, -ful, -gram, -graph, -hood, -ial, -ic, -ify, -ism, -ize, -like, -log, -ment, -meter, -morph, -nomy, -ode, -ous, -ship, -tion, -ward</td></tr>
+</table>
+
+<div class="caution">
+<strong>混同注意:</strong> 接尾辞は「品詞を変える」働きが重要。<code>-ity/-tion/-ment</code>→名詞、<code>-ize/-ify</code>→動詞、<code>-ic/-ular/-ous/-able</code>→形容詞、<code>-ly</code>→副詞。品詞が分かれば文中の役割も推測できる。
+</div>
+</section>
+
+<!-- ===== 2.2 ===== -->
+<section id="s22">
+<h2>2. アカデミック語彙（GSL / AWL） <span class="pts">(Unit 2.2)</span></h2>
+<div class="key-point">
+学術テキストの語彙は3層に分かれる（下の割合は暗記推奨）。
+</div>
+<table>
+<tr><th>語のグループ</th><th>説明</th><th>テキスト中の割合</th></tr>
+<tr><td><strong>GSL</strong>（General Service List, West 1953）</td><td>高頻度語 約2,000 word families。これを押さえるだけで大半が読める</td><td><strong>80–85%</strong></td></tr>
+<tr><td><strong>AWL</strong>（Academic Word List, Coxhead 2000）</td><td>学術で高頻度の追加 570 word families（例: analyze, observe）</td><td><strong>8–10%</strong></td></tr>
+<tr><td>rare / specialist</td><td>まれな語・専門用語（technical terms）</td><td><strong>5–10%</strong></td></tr>
+</table>
+<p>GSL＋AWL で約 <strong>90–95%</strong> をカバー。word family とは1つの headword とその派生形すべて（例: <span class="en">make → made, makes, making, maker, unmaking</span>）。</p>
+</section>
+
+<!-- ===== 2.3 ===== -->
+<section id="s23">
+<h2>3. 専門用語・略語と定義の見つけ方 <span class="pts">(Unit 2.3)</span></h2>
+<div class="key-point">
+<strong>technical term</strong>＝ある分野で特別な意味をもつ語・句。<br>
+<strong>abbreviation</strong>＝語の一部/全部を省略した短縮形（例: HRI = Human-Robot Interaction）。<br>
+これらは多くの場合<strong>本文中で定義（defined in context）</strong>されている。
+</div>
+<h4>定義を示す「マーカー」（暗記推奨）</h4>
+<ul>
+<li><strong>順序:</strong> 用語が先か、定義が先か</li>
+<li><strong>書体:</strong> <b>bold</b> / <em>italic</em> / <u>underline</u> で強調</li>
+<li><strong>引用符:</strong> 用語を “ ” で囲む（※略語には使わない）</li>
+<li><strong>句読点:</strong> 定義を ( ) 括弧・コロン(:)・セミコロン(;)・ダッシュ(—)で示す</li>
+<li><strong>defining verbs:</strong> <span class="en">is defined as, refers to, is called, or</span></li>
+</ul>
+<div class="example">
+例: <span class="en">…the mechanisms by which content spreads from person to person (or “<u>diffuses</u>,” adopting the term from the academic literature).</span><br>
+→ 用語 <span class="en">diffuses</span> が後に、引用符＋括弧＋defining word "or" で示されている。
+</div>
+</section>
+
+<!-- ===== 2.4 ===== -->
+<section id="s24">
+<h2>4. 文脈手がかり（context clues） <span class="pts">(Unit 2.4)</span></h2>
+<div class="key-point">
+辞書を引かなくても、<strong>周囲の文</strong>から未知語の意味を推測できる。手がかりの型を意識する。
+</div>
+<table>
+<tr><th>手がかりの型</th><th>説明・例</th></tr>
+<tr><td>品詞の位置</td><td>前後の語から品詞が分かる（例: 形容詞 small に続けば名詞、be V+ed なら動詞）</td></tr>
+<tr><td>対比 / 逆接</td><td>while, however, whereas などの後は反対の内容</td></tr>
+<tr><td>言い換え・例示</td><td>such as, for example, i.e. の後に具体例や説明</td></tr>
+<tr><td>並列「x or y」</td><td>似た意味の語を or で並べる（imperil ≈ threaten）</td></tr>
+<tr><td>キーワードの繰り返し</td><td>何度も出る語は主題語。周辺情報から意味が集まる</td></tr>
+</table>
+<div class="example">
+<span class="en">carnivore</span> の推測：small（形容詞）に続く＝名詞／humans が増えると carnivore は decline＝人間ではない動物／prey をもつ＝他の動物を狩る → 「他の動物を捕食する非ヒト動物」＝実際の定義 <span class="en">"any animal that feeds on flesh"</span> にほぼ一致。
+</div>
+</section>
+
+<!-- ===== 2.5 ===== -->
+<section id="s25">
+<h2>5. 段落の構造 <span class="pts">(Unit 2.5 / 2.6)</span></h2>
+<div class="key-point">
+典型的な段落は3部構成：<br>
+① <strong>topic sentence</strong>（主題文）— 段落の topic を示し、しばしば main idea も述べる<br>
+② <strong>supporting sentences</strong>（支持文）— topic に直結し main idea を支える<br>
+③ <strong>concluding sentence</strong>（結論文, 任意）— main idea の再述や、より広い文脈へのつなぎ
+</div>
+<div class="caution">
+<strong>変則パターンに注意（Unit 2.6）:</strong>
+<ul>
+<li>topic sentence が<strong>最後</strong>に来ることもある（前半は背景、最後で main idea）</li>
+<li>topic sentence が<strong>無い</strong>こともある（例：研究論文の "Participants" / Methods 節）。その場合は見出しや文脈で topic を判断</li>
+<li>難しい段落は「前後の段落の topic は？」「どんな種類のテキスト／どの節か？」を自問して読む</li>
+</ul>
+</div>
+</section>
+
+<!-- ===== 2.7 ===== -->
+<section id="s27">
+<h2>6. cohesive expressions（結束表現） <span class="pts">(Unit 2.7)</span></h2>
+<div class="key-point">
+文と文をなめらかに繋ぐ語句。意味が<strong>文脈依存</strong>で、多くは<strong>直前の名詞句を指す</strong>。何を指すか正しく解釈することが読解のカギ。
+</div>
+<table>
+<tr><th>Pronouns（代名詞）</th><th>Demonstratives（指示語）</th><th>その他の依存表現</th></tr>
+<tr>
+<td>本文内: he, she, it, they<br>本文外: I, you, we<br>数量: all, most, many, half, some, few, one, two, another, the other</td>
+<td>this, that, these, those, such<br>this/that/these/those/such (a) + 名詞句</td>
+<td>the + 名詞句<br>do so<br>previous, later, opposite, alternate …</td>
+</tr>
+</table>
+<div class="example">
+<span class="en">I have two sons. <u>One</u>'s a doctor and <u>the other</u>'s a lawyer.</span> → One=息子の一人、the other=もう一人。<br>
+<span class="en">…the discovery of the Higgs Boson particle. Many expect <u>the scientists</u> to win a Nobel Prize for <u>their</u> work.</span> → the scientists＝ヒッグス粒子を発見した科学者、their＝その科学者たちの。
+</div>
+<div class="caution"><strong>注意:</strong> 「直近の名詞句を見る」は基本ルールだが常に成り立つわけではない。数・性・意味の整合性で判断する。</div>
+</section>
+
+<!-- ===== 3.1 ===== -->
+<section id="s31">
+<h2>7. topic と main idea <span class="pts">(Unit 3.1)</span></h2>
+<div class="key-point">
+<table style="margin:0;">
+<tr><th></th><th>topic（主題）</th><th>main idea（主旨）</th></tr>
+<tr><td>定義</td><td>そのテキストが「何について」か。最小の主題領域</td><td>著者が伝えたい<strong>中心的な一点</strong></td></tr>
+<tr><td>形</td><td><strong>名詞句</strong>（noun phrase）</td><td><strong>完全な文</strong>（sentence）</td></tr>
+<tr><td>例</td><td>dogs / recent advances in microbiology</td><td>Dogs are an important part of human culture and society.</td></tr>
+</table>
+</div>
+<p>採点基準：topic は「最小の主題領域＝名詞句」、main idea は「著者の意図＝文」で書けているか。</p>
+</section>
+
+<!-- ===== 3.2 ===== -->
+<section id="s32">
+<h2>8. 要約（summarizing） <span class="pts">(Unit 3.2)</span></h2>
+<div class="key-point">
+<strong>良い要約のチェックポイント（Summary checkpoints）:</strong>
+<ol>
+<li>topic を示している（identifies topic）</li>
+<li>main idea を伝えている（gives main idea）</li>
+<li>適切な量の詳細（has appropriate detail）</li>
+<li><strong>客観的なトーン</strong>（objective tone）— 評価語を入れない</li>
+<li><strong>自分の言葉</strong>（is original text）— 原文コピー禁止</li>
+</ol>
+</div>
+<div class="caution">
+<strong>減点ポイント:</strong>
+<ul>
+<li>評価語（<span class="en">"this exciting research", "the author's silly point", "brilliant", "ingeniously"</span>）→ 主観的でNG。評価は reaction statement（Unit 5.1）で行う</li>
+<li>原文をそのまま写す → 理解を示せていないのでNG</li>
+<li>詳細が多すぎ／少なすぎ → 目的に合った量に</li>
+</ul>
+</div>
+</section>
+
+<!-- ===== 3.3 ===== -->
+<section id="s33">
+<h2>9. paraphrase と quotation <span class="pts">(Unit 3.3)</span></h2>
+<div class="key-point">
+<strong>paraphrase（言い換え）</strong>＝原文の<strong>アイデア</strong>を自分の言葉で書き直す。理科・工学系ではこちらが<strong>主流</strong>。<br>
+<strong>quotation（引用）</strong>＝原文の語句を<strong>そのまま</strong> “ ” で囲んで写す。正確な言い回しが重要なときだけ使う（sci/engではまれ）。
+</div>
+<h4>quotation のルール</h4>
+<ul>
+<li>語句を “ ” で囲む。印刷物ならページ番号を添える（例: 'p. 287'）</li>
+<li>語形など軽微な変更 → <strong>角括弧 [ ]</strong> で示す</li>
+<li>一部削除 → <strong>省略記号 (...)</strong> で示す</li>
+</ul>
+<h4>paraphrase のコツ（tips）</h4>
+<ul>
+<li>語ではなく<strong>アイデアを思い描く</strong></li>
+<li><strong>焦点をずらす</strong>：原文の目的語を主語にするなど（能動⇄受動）<br>
+<span class="en">The grinders polished the glass to the desired specifications.</span> → <span class="en">The glass was polished by grinders until they met certain conditions.</span></li>
+<li>複雑なアイデアは分割・再構成する</li>
+<li><strong>類義語</strong>を使う（反意語＋not も可: <span class="en">55% failed → A little more than half did not work</span>）</li>
+<li>アイデアを<strong>広げも狭めもしない</strong>（意味を変えない）</li>
+<li>他人のアイデアなので<strong>出典を示す</strong></li>
+</ul>
+<div class="caution"><strong>剽窃（plagiarism）注意:</strong> 語を1〜2個変えただけ／数語以上を写すのは paraphrase ではない。文の構造ごと書き換える。</div>
+</section>
+
+<!-- ===== 3.4 ===== -->
+<section id="s34">
+<h2>10. アカデミックテキストの種類 <span class="pts">(Unit 3.4)</span></h2>
+<p>教科書の公式記述（トーン＝<strong>objective客観／subjective主観</strong>、専門用語の密度が見分けのカギ）。</p>
+<table>
+<tr><th>種類</th><th>特徴（密度・トーン）</th><th>役立つ場面</th></tr>
+<tr><td>research article（研究論文）</td><td>専門用語・専門語彙が<strong>非常に密</strong>。<strong>客観的</strong>トーン。中〜長段落</td><td>研究分野を深く理解し、自分の論文の引用元を得たいとき</td></tr>
+<tr><td>science news article</td><td>平易。専門用語は<strong>文中で定義</strong>される。ほぼ客観的だが時に主観的。短〜中段落</td><td>最新の発見を手早く・分かりやすく知りたいとき</td></tr>
+<tr><td>Wikipedia article</td><td>専門用語は多いが他記事への<strong>hyperlink</strong>あり。乾いた客観的トーン。中〜長段落</td><td>話題の概観把握、一次資料（論文）へのリンク探し</td></tr>
+<tr><td>textbook chapter</td><td><strong>非常に密</strong>・網羅的。用語定義が多い。客観的。図・練習問題つき</td><td>分野の基礎を順序立てて学ぶとき</td></tr>
+<tr><td>scientist's blog post</td><td>難度はまちまち。<strong>やや主観的・評価的</strong>な言葉。中〜長段落</td><td>専門家（面白い書き手）の視点を知りたいとき</td></tr>
+<tr><td>book review（書評）</td><td>引用・言い換え・要約を多用。<strong>評価的だが理由は明確</strong></td><td>本を読む前に概要と評価を知り、読むか判断したいとき</td></tr>
+</table>
+</section>
+
+<!-- ===== 3.5 ===== -->
+<section id="s35">
+<h2>11. 参考文献と引用 <span class="pts">(Unit 3.5)</span></h2>
+<div class="key-point">
+どの reference にも最低限これらが必要（暗記）：<br>
+① <strong>authors' names</strong>（著者名）② <strong>year of publication</strong>（発行年）③ <strong>title of the text</strong>（タイトル）④ <strong>where published</strong>（掲載元）
+</div>
+<h4>文献の種類ごとの追加情報</h4>
+<table>
+<tr><th>Book</th><th>Journal article</th><th>Conference paper</th><th>Web page</th></tr>
+<tr>
+<td>出版社名<br>出版地</td>
+<td>雑誌名<br>巻(volume)<br>号(issue)<br>ページ</td>
+<td>会議名<br>予稿集のページ</td>
+<td>サイト名<br>URL<br>取得日(date retrieved)</td>
+</tr>
+</table>
+<h4>本文中の引用（citation）の3パターン</h4>
+<table>
+<tr><th></th><th>IEEE（番号）</th><th>Chicago（著者-年）</th></tr>
+<tr><td>1. 著者名と一緒に</td><td>Coyne et al [3] investigated…</td><td>Coyne et al (2011) investigated…</td></tr>
+<tr><td>2. 著者名の代わりに</td><td>…was investigated by [3]…</td><td>（Chicagoは著者名を必ず出すため、この形はしない）</td></tr>
+<tr><td>3. 情報の後に</td><td>…effective for children [3].</td><td>…effective for children (Coyne et al 2011).</td></tr>
+</table>
+<p>スタイルは IEEE, Chicago, Harvard, MLA, APA など多数。基本の並び順は「著者→年→タイトル→掲載元」。</p>
+<div class="caution"><strong>ポイント:</strong> IEEE＝角括弧の<strong>番号</strong> [3]。Chicago/APA系＝<strong>著者名＋年</strong>。この見分けが問われやすい。</div>
+
+<h4>citation の2大方式（Appendix 2）</h4>
+<ul>
+<li><strong>Author-year citations</strong>：著者の姓＋発行年を括弧で。例: (Smith 2006), (Sato and Brown 1997), (Reid et al 2011)</li>
+<li><strong>Numeric citations</strong>：角括弧の番号／連番。例: [3], [2,5], [4–7]。番号は末尾の<strong>番号付き文献リスト</strong>に対応する</li>
+</ul>
+
+<h4>reference の書式サンプル（Appendix 2）</h4>
+<table>
+<tr><th>種類</th><th>例</th></tr>
+<tr><td>Book</td><td>J.W. Hill, T.W. McCreary, D.K. Kolb (2010) <em>Chemistry for Changing Times, 12th ed</em>, Pearson Education Inc.</td></tr>
+<tr><td>Journal article</td><td>S. Schwarz, R. Olsson, and M. Sjostrom (2013) Depth Sensing for 3DTV: A Survey. <em>IEEE Multimedia</em>, vol. 20, no. 4, pp. 10–17.</td></tr>
+<tr><td>Conference paper</td><td>H. Masuda &amp; T. Arai (2013) "Preliminary analysis…", <em>Proceedings of the Autumn Meeting of Acoustical Society of Japan</em>, pp.417–420.</td></tr>
+<tr><td>Web page</td><td>University of Texas at Arlington. "Electronics that need very little energy?" <em>ScienceDaily</em>, 10 September 2014. &lt;URL&gt;.</td></tr>
+</table>
+<div class="key-point" style="margin-bottom:0;"><strong>便利tip（教科書）:</strong> ネットから記事をDLすると、Web上に reference 情報が整形済みで載っていることが多い。コピペして自分の文献リストに使えば手間とミスを減らせる。</div>
+</section>
+
+<!-- Bloom -->
+<section>
+<h2>補足：Bloom's Taxonomy（認知の6段階）</h2>
+<p>Section 2 は下位2段階（Remember, Understand）、Section 3 は上位（Apply〜Create）に対応。</p>
+<table>
+<tr><th>段階</th><th>意味</th></tr>
+<tr><td>Remember</td><td>長期記憶から情報を思い出す</td></tr>
+<tr><td>Understand</td><td>説明（文・図）の意味を理解する</td></tr>
+<tr><td>Apply</td><td>枠組み・手順を状況に適用する</td></tr>
+<tr><td>Analyze</td><td>要素に分け、構造・目的との関係を捉える</td></tr>
+<tr><td>Evaluate</td><td>基準にもとづき判断する</td></tr>
+<tr><td>Create</td><td>要素を組み合わせて新しいものを作る</td></tr>
+</table>
+</section>
+
+<!-- ===== Section 4 ===== -->
+<section id="s4">
+<h2>12. 精読（intensive reading）と science系の要点 <span class="pts">(Section 4)</span></h2>
+<div class="key-point">
+<strong>intensive reading</strong>＝限られた時間で<strong>細部まで注意深く</strong>読み、構造も内容も把握して<strong>文章で報告（要約）</strong>できるようにする読み方。同じ文章を<strong>複数回</strong>読む。
+</div>
+<h3>ニュース記事の 5W1H</h3>
+<p>news story は <strong>who / what / when / where / why / how</strong> を強調して書かれる。読解時はこの6点を押さえる。</p>
+<h3>科学の測定に関する必須語（Intensive Reading 2 より・出題されやすい）</h3>
+<table>
+<tr><th>語</th><th>意味</th></tr>
+<tr><td><strong>accuracy</strong>（正確度）</td><td>測定値が<strong>正しい値にどれだけ近いか</strong></td></tr>
+<tr><td><strong>precision</strong>（精度）</td><td>同条件で繰り返した測定値どうしが<strong>どれだけ一致するか</strong>（ばらつきの小ささ）</td></tr>
+<tr><td><strong>uncertainty</strong>（不確かさ）</td><td>測定値が基準値からどれだけずれうるかの<strong>定量的な指標</strong>（例: 45,000 miles ± 500 miles）</td></tr>
+</table>
+<div class="caution"><strong>混同注意:</strong> accuracy と precision は別物。的の中心＝正しい値。<br>・正確だが精度低い＝中心付近にばらつく<br>・精度は高いが不正確＝一箇所に固まるが中心からずれる（例：GPSの2図の対比）</div>
+</section>
+
+<!-- ===== Section 5.1 ===== -->
+<section id="s51">
+<h2>13. reaction statement（反応文）<span class="pts">(Unit 5.1)</span></h2>
+<div class="key-point">
+読んだあとは知識を使って<strong>何かをする</strong>＝他者に<strong>自分の反応（your reaction）</strong>を伝える。相手は本文を読んでいないので、<strong>要約＋反応</strong>をセットで示す。これを<strong>reaction statement</strong>という。
+</div>
+<h3>summary と reaction の違い（重要）</h3>
+<table>
+<tr><th></th><th>summary（要約）</th><th>reaction（反応）</th></tr>
+<tr><td>内容</td><td>本文の topic・main idea・要点</td><td>本文への自分の評価・意見・関連づけ</td></tr>
+<tr><td>トーン</td><td><strong>客観的</strong>（評価語なし）</td><td><strong>主観的</strong>（"I find…", "It seems…", "It would be useful…"）</td></tr>
+</table>
+<h3>reaction statement 文書の構成要素</h3>
+<ul>
+<li>document title（タイトル）／ student name（書き手名）／ date（日付）</li>
+<li>summary（客観的要約）</li>
+<li>reaction（主観的反応）</li>
+<li>in-text citation（本文中の引用）＋ list of references（文献リスト）</li>
+</ul>
+<h3>良い反応を導く問い（reaction を書くヒント）</h3>
+<ul>
+<li>著者は主張を支える十分な根拠を示しているか？足りないものは？</li>
+<li>この内容をもとにどんな追加研究ができるか？</li>
+<li>本文に書かれていない応用（applications）はあるか？</li>
+<li>他のどんな分野と関係するか？</li>
+<li>文章の出来はどうか／どこを改善できるか？</li>
+<li>この内容は自分自身とどう関係するか？</li>
+</ul>
+<div class="caution"><strong>試験での狙われ方:</strong> 「この文は summary か reaction か」「客観的トーンを守れているか」を見分けさせる問いが出やすい。評価語（great, superior, silly, exciting…）があれば reaction 側。</div>
+</section>
+
+<hr class="big">
+
+<!-- ============ 模擬テスト ============ -->
+<h1 id="exam">第2部：模擬テスト（科学ニュース10 ＋ 技能33 ＋ 追加5 ＝ 計48問）</h1>
+<p>本番と同じ5部構成。各問の「▶ 解答」を開くと答えと解説が出ます。まず閉じたまま解いて、あとで確認するのがおすすめ。<br>
+<strong>本番の対策優先度:</strong> ①公式サンプルテスト3種（最優先）→ ②この模擬（技能の反復）→ ③科学ニュース10本の事実暗記（Part I）。</p>
+
+<!-- Part I 本番型 科学ニュース -->
+<h2>Part I（本番型）— 科学ニュース <span class="pts">(G6 / 今年度の記事10本より)</span></h2>
+<p>「第1部 §0」でまとめた今年度の科学ニュース10本の内容確認。本番のPart Iはこの形式（事実確認の4択）。</p>
+
+<div class="q"><span class="qnum">SN1.</span> 炭酸水とゲーマーの研究で分かったことは？
+<ol class="choices"><li>攻撃・守備の成績が向上した</li><li>集中を保ち、ゲーム中のファウルが減った</li><li>3時間で疲労が増した</li><li>ただの水と差はなかった</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>筑波大の研究。炭酸のCO₂がTRPチャネルを刺激し覚醒↑。攻守成績は不変だがファウル減。</p></details>
+
+<div class="q"><span class="qnum">SN2.</span> 日本の紙おむつリサイクルについて正しいのは？
+<ol class="choices"><li>おむつは5年で自然分解する</li><li>プラ・パルプ・吸水ポリマーに分離し、2028年までに新おむつへ再利用予定</li><li>技術は東京で開発された</li><li>ベビーブームで乳児用需要が急増している</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>ユニチャム＋志布志市・大崎町。おむつ分解は500年超。高齢化で大人用需要増。</p></details>
+
+<div class="q"><span class="qnum">SN3.</span> Waterloo大の量子ビット研究の発見は？
+<ol class="choices"><li>量子情報は決して複製できない</li><li>使い捨ての鍵を使えば暗号化qubitを複製でき、バックアップが可能</li><li>初の量子コンピュータを製作した</li><li>古典計算機が量子情報を直接保存できる</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>no-cloning定理を one-time-use keys で回避。応用＝量子クラウドストレージ。</p></details>
+
+<div class="q"><span class="qnum">SN4.</span> 魚群集についての主な発見は？
+<ol class="choices"><li>魚の種数がどこでも激減した</li><li>種数が同じでも、小型・generalistな魚へ組成が変化している</li><li>大型頂点捕食者が増えた</li><li>食物網の連結が弱まった</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>約15,000群集・70年データ。大型捕食者減、中位・一次消費者増。食物網は密に連結。</p></details>
+
+<div class="q"><span class="qnum">SN5.</span> ポジティブな自己肯定（affirmations）についての証拠は？
+<ol class="choices"><li>使えば誰にでも強い効果がある</li><li>効果は小さく、低自尊心の人には逆効果になりうる</li><li>常に有害である</li><li>一人称で言うときだけ効く</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>67研究レビューで「小さい」効果。2009年研究で低自尊心の人は気分悪化。toxic positivityのリスク。</p></details>
+
+<div class="q"><span class="qnum">SN6.</span> トイレでのスマホ使用は何と関連していた？
+<ol class="choices"><li>消化の改善</li><li>痔（hemorrhoids）リスクの46%増</li><li>トイレ滞在時間の短縮</li><li>医療費の低下</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>125人の調査。スマホ使用者の約37%が5分超着座（非使用者7.1%）。長時間着座が肛門組織に圧力。</p></details>
+
+<div class="q"><span class="qnum">SN7.</span> 小惑星 2024 YR4 についてNASAの結論は？
+<ol class="choices"><li>2032年に確実に月へ衝突する</li><li>2032年に月へ衝突する確率は0%になった</li><li>2032年に地球へ衝突する</li><li>望遠鏡で破壊された</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>以前は月衝突4.3%→JWST観測で0%。2032/12/22に月から13,200マイルを通過。</p></details>
+
+<div class="q"><span class="qnum">SN8.</span> 新冷却法 ionocaloric cooling の仕組みは？
+<ol class="choices"><li>有害なHFCガスを圧縮する</li><li>イオン（と塩）で物質の融点を変え熱を吸収する</li><li>磁石を高速回転させる</li><li>ethylene carbonate を燃焼させる</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>1V未満で25°Cの温度変化。GWPマイナスの可能性で環境に優しい。</p></details>
+
+<div class="q"><span class="qnum">SN9.</span> 科学者がミイラの「匂い」を分析する理由は？
+<ol class="choices"><li>ミイラが何を食べたか調べるため</li><li>空気中の分子を捉え、防腐成分を非破壊で分析するため</li><li>博物館の悪臭を除くため</li><li>ミイラが偽物か調べるため</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>Bristol大。ガスクロマトグラフィ＋質量分析。香りは木質・スパイシー・甘い。19体35試料。</p></details>
+
+<div class="q"><span class="qnum">SN10.</span> ゴールデンレトリバーの遺伝子研究（Cambridge大）の発見は？
+<ol class="choices"><li>犬とヒトは行動遺伝子を全く共有しない</li><li>不安・攻撃性などに影響する遺伝子を犬とヒトが共有する</li><li>攻撃的な犬だけを調べた</li><li>PTPN1遺伝子はヒトの特性と無関係</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>1,300頭を解析。12遺伝子が犬の行動とヒトの情動に関連。PTPN1＝犬の対犬攻撃性／ヒトの知能・うつ。</p></details>
+
+<!-- Part 1 -->
+<h2>Part 1（補助）— 語の構成と語彙 <span class="pts">(8問・語彙対策)</span></h2>
+<div class="caution"><strong>本番の Part I（G6）はこれと違う:</strong> 実際の Part I は<strong>今年度のCELESE科学ニュース記事の内容</strong>を問う事実確認問題（本資料では再現不可）。ここは語の構成・語義推測の<strong>語彙練習</strong>として使うこと（Part II の語義問題にも効く）。本番のPart I対策は CELESEの科学ニュース一覧を読むこと。</div>
+<p>次の科学系の文を読み、語の意味を答えなさい。</p>
+<div class="passage">
+<span class="en">The <b>exoplanet</b> was detected by measuring the tiny, <b>periodic</b> dimming of its host star. Because the signal was <b>bidirectional</b>—repeating as the planet moved toward and away from us—astronomers were confident it was not <b>noise</b>. Its atmosphere appears <b>non-combustible</b>, and the <b>disintegration</b> of an earlier probe near a similar body had shown how <b>intracellular</b> water can survive in extreme cold.</span>
+</div>
+
+<div class="q"><span class="qnum">Q1.</span> 太字 <span class="en">exoplanet</span> の接頭辞 <code>exo-</code> の意味に最も近いのは？
+<ol class="choices"><li>inside（内側）</li><li>outside（外側）</li><li>between（間）</li><li>against（反対）</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B（outside）</p><p><code>exo-</code>＝outside。exoplanet＝太陽系<em>外</em>の惑星。教科書の例 exo-centric, exo-thermal と同じ。</p></details>
+
+<div class="q"><span class="qnum">Q2.</span> <span class="en">bidirectional</span> を語のパーツから分解し、意味として正しいものは？
+<ol class="choices"><li>方向が無い</li><li>1方向の</li><li>2方向の</li><li>方向を変える</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">C（2方向の）</p><p><code>bi-</code>（2）＋<code>direction</code>（方向）＋<code>-al</code>（形容詞化）。本文でも「planet が近づき／遠ざかる＝往復」と説明されている。</p></details>
+
+<div class="q"><span class="qnum">Q3.</span> <span class="en">non-combustible</span> の意味は？
+<ol class="choices"><li>燃えやすい</li><li>燃えない</li><li>再燃する</li><li>可燃性を高める</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B（燃えない）</p><p><code>non-</code>（否定）＋<code>combust</code>（燃焼）＋<code>-ible</code>（できる）＝「燃えない」。</p></details>
+
+<div class="q"><span class="qnum">Q4.</span> <span class="en">disintegration</span> の語幹は integrate（統合する）。この語の意味は？
+<ol class="choices"><li>再統合</li><li>統合の強化</li><li>崩壊・分解</li><li>統合できること</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">C（崩壊・分解）</p><p><code>dis-</code>（分離・否定）＋<code>integrate</code>＋<code>-tion</code>（名詞化）＝「まとまりが解ける＝崩壊」。probe（探査機）が壊れた話と整合。</p></details>
+
+<div class="q"><span class="qnum">Q5.</span> <span class="en">intracellular</span> の <code>intra-</code> と <code>-ular</code> の働きの組み合わせで正しいのは？
+<ol class="choices"><li>intra-=間で / -ular=名詞化</li><li>intra-=内部で / -ular=形容詞化</li><li>intra-=外で / -ular=動詞化</li><li>intra-=下で / -ular=副詞化</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p><code>intra-</code>＝within（内部で）、<code>-ular</code>＝名詞を形容詞に変える。intracellular＝「細胞<em>内</em>の」。</p></details>
+
+<div class="q"><span class="qnum">Q6.</span> <span class="en">periodic</span> の品詞は？（<code>-ic</code> の働きから判断）
+<ol class="choices"><li>名詞</li><li>動詞</li><li>形容詞</li><li>副詞</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">C（形容詞）</p><p>接尾辞 <code>-ic</code> は形容詞をつくる。periodic dimming＝「周期的な減光」。</p></details>
+
+<div class="q"><span class="qnum">Q7.</span> 本文で <span class="en">noise</span> は専門的な意味で使われている。ここでの意味は？
+<ol class="choices"><li>大きな音</li><li>意味のない信号・雑音（誤検出のもと）</li><li>惑星の名前</li><li>星の明るさ</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>文脈手がかり：signal（信号）と対比され、「本物の信号ではない」と述べる流れ＝観測上の「ノイズ（雑音）」。日常語 noise が分野特有の意味をもつ例。</p></details>
+
+<div class="q"><span class="qnum">Q8.</span> 次のうち content word（内容語）でないものは？
+<ol class="choices"><li>detect（動詞）</li><li>atmosphere（名詞）</li><li>extreme（形容詞）</li><li>toward（前置詞）</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">D（toward）</p><p>前置詞は function word（機能語）。他は名詞・動詞・形容詞＝content words。</p></details>
+
+<!-- Part 2 -->
+<h2>Part 2 — 言語的特徴 <span class="pts">(Goal 2 / 10問・10点)</span></h2>
+<div class="passage">
+<span class="en">
+[1] Coral reefs are among the most productive ecosystems on Earth. [2] They cover less than 1% of the ocean floor, yet they support about a quarter of all marine species. [3] The tiny animals that build reefs are called <b>polyps</b>, which secrete calcium carbonate to form hard skeletons. [4] These skeletons accumulate over thousands of years to create the reef structure. [5] However, rising sea temperatures cause polyps to expel the algae living in their tissue—a process known as bleaching (i.e. the loss of colour and, often, of the polyp itself). [6] While some reefs recover, many do not. [7] For this reason, protecting reefs has become a global priority.
+</span>
+</div>
+
+<div class="q"><span class="qnum">Q9.</span> この段落の topic sentence はどれ？
+<ol class="choices"><li>[1]</li><li>[3]</li><li>[5]</li><li>[7]</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">A（文[1]）</p><p>段落の topic（coral reefs）を示し、main idea（最も生産的な生態系の一つ）を述べる冒頭文＝topic sentence。</p></details>
+
+<div class="q"><span class="qnum">Q10.</span> この段落の topic（主題）として最も適切なのは？
+<ol class="choices"><li>marine species</li><li>coral reefs</li><li>sea temperature</li><li>calcium carbonate</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B（coral reefs）</p><p>topic は「何について」か＝名詞句。全体を通して coral reefs を扱っている。</p></details>
+
+<div class="q"><span class="qnum">Q11.</span> 文[7]の役割は？
+<ol class="choices"><li>topic sentence</li><li>supporting sentence</li><li>concluding sentence</li><li>title</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">C（concluding sentence）</p><p>"For this reason" で全体を受け、結論（保護が優先課題）を述べて締める。</p></details>
+
+<div class="q"><span class="qnum">Q12.</span> 文[3]で用語 <span class="en">polyps</span> の定義を示しているマーカーは？
+<ol class="choices"><li>引用符 “ ”</li><li>defining verb "are called" ＋ 関係詞による説明</li><li>コロン(:)</li><li>太字のみ</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p><span class="en">are called polyps, which secrete…</span>：defining verb "are called" で用語を導入し、which 以下で説明。</p></details>
+
+<div class="q"><span class="qnum">Q13.</span> 文[2]の <span class="en">They</span> が指すものは？
+<ol class="choices"><li>ecosystems</li><li>coral reefs</li><li>marine species</li><li>polyps</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B（coral reefs）</p><p>直前の主題名詞句 coral reefs を受ける代名詞。数（複数）も一致。</p></details>
+
+<div class="q"><span class="qnum">Q14.</span> 文[4]の <span class="en">These skeletons</span> は何を指す？
+<ol class="choices"><li>polyps の体</li><li>[3]で述べた hard skeletons（炭酸カルシウムの骨格）</li><li>marine species</li><li>the reef structure</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>指示語 these + 名詞 skeletons は直前の "hard skeletons" を指す（this/these (a)+名詞句の型）。</p></details>
+
+<div class="q"><span class="qnum">Q15.</span> 文[5]で <span class="en">bleaching</span> の定義を示す句読点マーカーは？
+<ol class="choices"><li>ダッシュ(—)と括弧( )＋"i.e."</li><li>セミコロン(;)</li><li>引用符</li><li>感嘆符</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">A</p><p>—a process known as bleaching (i.e. …)：ダッシュで導入し、括弧＋"i.e."（すなわち）で定義を補足。</p></details>
+
+<div class="q"><span class="qnum">Q16.</span> 文[6]の <span class="en">However / While</span> のような語が示すのは？
+<ol class="choices"><li>例示</li><li>対比・逆接</li><li>時間の順序</li><li>原因</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B（対比・逆接）</p><p>However/While は逆接の cohesive expression。前後で反対の内容（回復する／しない）をつなぐ。</p></details>
+
+<div class="q"><span class="qnum">Q17.</span> 文脈から <span class="en">secrete</span>（文[3]）の意味に最も近いのは？
+<ol class="choices"><li>隠す</li><li>（物質を）分泌して出す</li><li>破壊する</li><li>吸収する</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>"secrete calcium carbonate to form hard skeletons"＝骨格を作るために炭酸カルシウムを<em>分泌する</em>。目的（骨格形成）から推測できる。</p></details>
+
+<div class="q"><span class="qnum">Q18.</span> 文[7]の <span class="en">For this reason</span> の "this" が指す内容は？
+<ol class="choices"><li>reefが海底の1%未満しか覆わないこと</li><li>多くのreefが白化から回復しないこと</li><li>polypが骨格を作ること</li><li>海洋種が多いこと</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>直前の[5][6]＝白化で多くのreefが回復しない、という内容を this が受け、それゆえ保護が優先、と結ぶ。</p></details>
+
+<!-- Part 3 -->
+<h2>Part 3 — 参考文献・引用 <span class="pts">(Goal 5 / 2問・2点)</span></h2>
+
+<div class="q"><span class="qnum">Q19.</span> どの reference にも必要な4要素の並び順として、教科書の基本形は？
+<ol class="choices"><li>title → authors → where published → year</li><li>authors → year → title → where published</li><li>where published → year → title → authors</li><li>year → authors → where published → title</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>「著者名 → 発行年 → タイトル → 掲載元」が基本の並び。スタイル差はあるが順序の原則はこれ。</p></details>
+
+<div class="q"><span class="qnum">Q20.</span> 本文中の引用が <span class="en">"…was shown to be effective for children [3]."</span> となっている。この引用スタイルとパターンは？
+<ol class="choices"><li>Chicago / 著者名と一緒に</li><li>IEEE / 情報の後に番号</li><li>APA / 著者名の代わりに</li><li>MLA / ページ番号</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>角括弧の<strong>番号 [3]</strong>＝IEEE。位置は情報を述べた<strong>後</strong>に置く「after information from the source」パターン。</p></details>
+
+<!-- Part 4 -->
+<h2>Part 4 — 読解：topic / main idea / summary <span class="pts">(Goal 3 / 3問・8点)</span></h2>
+<div class="passage">
+<span class="en">
+Lithium-ion batteries power most of today's portable electronics, but they are not without drawbacks. During charging, lithium ions move from the positive electrode to the negative one; during use, they move back. Over hundreds of cycles, tiny structural changes build up inside the electrodes, and the battery gradually stores less energy. Researchers are now testing solid electrolytes, which replace the flammable liquid inside conventional cells. Early results suggest that solid-state batteries could be both safer and longer-lasting, though manufacturing them at low cost remains a serious challenge.
+</span>
+</div>
+
+<div class="q"><span class="qnum">Q21.</span> このテキストの topic として最も適切なのは？
+<ol class="choices"><li>portable electronics</li><li>lithium-ion (and solid-state) batteries</li><li>flammable liquids</li><li>manufacturing cost</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>topic は名詞句で最小の主題領域。全体が電池（Liイオン→固体電解質）について。A や D は一部に過ぎない。</p></details>
+
+<div class="q"><span class="qnum">Q22.</span> このテキストの main idea を最もよく表す文は？
+<ol class="choices">
+<li>Lithium ions move between two electrodes.</li>
+<li>Solid-state batteries could be safer and longer-lasting than conventional lithium-ion batteries, but cost is still a barrier.</li>
+<li>Batteries store less energy over time.</li>
+<li>Portable electronics need power.</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>main idea は著者の中心的主張を<strong>文</strong>で。「固体電池は安全で長寿命になりうるが、コストが課題」が全体の要点。A・Cは詳細、Dは背景。</p></details>
+
+<div class="q"><span class="qnum">Q23.</span> 次のうち、Summary checkpoints を最もよく満たす<strong>良い要約</strong>はどれ？
+<ol class="choices">
+<li>This amazing article brilliantly explains why lithium batteries are the best technology ever invented.</li>
+<li>Lithium ions move from the positive electrode to the negative one during charging, and they move back during use, and tiny structural changes build up.</li>
+<li>Conventional lithium-ion batteries lose capacity as they age. Researchers are developing solid-state batteries, which may be safer and last longer, although they are still expensive to manufacture.</li>
+<li>Batteries are important and everyone uses them in phones and laptops every day.</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">C</p><p>Cは topic・main idea・適量の詳細・客観的トーン・自分の言葉を満たす。<br>A＝評価語（amazing, brilliantly, best ever）で主観的。<br>B＝原文をほぼコピー＋詳細に偏り、main idea が無い。<br>D＝内容が薄く main idea を捉えていない。</p></details>
+
+<!-- Part 5 -->
+<h2>Part 5 — 認知スキルの運用 <span class="pts">(Goal 4 / 10問・10点)</span></h2>
+
+<h3>A. paraphrase の評価</h3>
+<p>原文：<span class="en">"Civil engineering is made up of many different areas or disciplines."</span></p>
+
+<div class="q"><span class="qnum">Q24.</span> 良い paraphrase はどれ？
+<ol class="choices">
+<li>Civil engineering is made up of many various areas or disciplines.</li>
+<li>The field of civil engineering consists of a number of distinct subfields.</li>
+<li>Civil engineering is made of many different areas.</li>
+<li>Many different areas or disciplines make up civil engineering.</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>Bは語彙（consists of / distinct subfields）と構造を十分に変え、意味も保持。<br>A・C＝1〜2語替えただけで剽窃に近い。D＝主語と目的語を入れ替えただけで語彙がほぼ同じ＝不十分。</p></details>
+
+<div class="q"><span class="qnum">Q25.</span> 原文 <span class="en">"55% of the devices failed during the initiation process."</span> の paraphrase として、教科書の「反意語＋not」テクニックを使った適切な例は？
+<ol class="choices">
+<li>55% of the devices did not succeed at first.</li>
+<li>A little more than half of the machines did not work when starting up.</li>
+<li>Most of the devices failed immediately.</li>
+<li>All the devices failed during initiation.</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>教科書の例そのもの。55%→"a little more than half"、failed→"did not work"（反意 work＋not）、initiation process→"starting up"。Cの"Most"・Dの"All"は数量を変えており意味がずれる。</p></details>
+
+<div class="q"><span class="qnum">Q26.</span> paraphrase と quotation の使い分けについて、正しい記述は？
+<ol class="choices">
+<li>理科・工学の文章では quotation が主流である</li>
+<li>正確な言い回しが重要なときだけ quotation を使い、普段は paraphrase を使う</li>
+<li>paraphrase では出典を示す必要がない</li>
+<li>quotation では引用符もページ番号も不要</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>sci/engでは paraphrase が主流で quotation はまれ。paraphrase でも出典は必須（C誤）。quotation は “ ” ＋（印刷物なら）ページ番号が必要（D誤）。</p></details>
+
+<h3>B. quotation の編集記号</h3>
+<div class="q"><span class="qnum">Q27.</span> 引用文の一部を<strong>削除</strong>したことを示す記号は？
+<ol class="choices"><li>角括弧 [ ]</li><li>省略記号 (...)</li><li>二重引用符 “ ”</li><li>アスタリスク *</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>削除は省略記号 (...)。角括弧 [ ] は語形変更など<strong>軽微な変更</strong>を示す記号。</p></details>
+
+<h3>C. テキストの種類（Unit 3.4）</h3>
+<div class="q"><span class="qnum">Q28.</span> 「専門用語が密で客観的、段落が中〜長、一次情報」— このテキストの種類は？
+<ol class="choices"><li>science news article</li><li>research article（研究論文）</li><li>book review</li><li>scientist's blog post</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B（research article）</p></details>
+
+<div class="q"><span class="qnum">Q29.</span> 「不慣れな話題の概要をすばやくつかみ、論文や教科書への<strong>リンク</strong>をたどりたい」ときに最適なのは？
+<ol class="choices"><li>Wikipedia article</li><li>research article</li><li>textbook chapter</li><li>book review</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">A（Wikipedia article）</p><p>教科書 Unit 3.4 の記述：概観把握＋他資料へのリンク探しに便利。</p></details>
+
+<div class="q"><span class="qnum">Q30.</span> くだけた一人称で、専門家個人の見解や裏話が書かれた短い文章。種類は？
+<ol class="choices"><li>research article</li><li>textbook chapter</li><li>scientist's blog post</li><li>science news article</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">C（scientist's blog post）</p></details>
+
+<h3>D. 変則的な段落の main idea（Unit 2.6 / 3.1）</h3>
+<div class="passage">
+<span class="en">
+Within a relatively short timespan, ride-sharing apps have transformed urban transport. Whether they reduce total car use over the long term, however, is still unknown. We addressed this question by analysing trip data from three cities. These analyses indicate that ride-sharing tends to replace public transport rather than private cars—an effect that may actually increase congestion.
+</span>
+</div>
+
+<div class="q"><span class="qnum">Q31.</span> この段落の main idea は主にどこで述べられている？
+<ol class="choices"><li>最初の文（topic sentence）</li><li>最後の文（末尾に main idea）</li><li>main idea は無い</li><li>見出しの中</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>Unit 2.6 のパターン：冒頭は topic 提示にとどまり、<strong>最終文</strong>で「配車アプリは自家用車でなく公共交通を代替し、渋滞を増やしうる」という main idea を述べる。</p></details>
+
+<div class="q"><span class="qnum">Q32.</span> 3文目の <span class="en">this question</span> が指す内容は？
+<ol class="choices">
+<li>配車アプリが都市交通を変えたか</li>
+<li>配車アプリが長期的に総自動車利用を減らすかどうか</li>
+<li>どの都市を分析するか</li>
+<li>渋滞をどう減らすか</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>直前の2文目の疑問（長期的に車の総利用を減らすかは不明）を this question が受ける。</p></details>
+
+<div class="q"><span class="qnum">Q33.</span> 4文目の <span class="en">These analyses</span> は何を指す？
+<ol class="choices">
+<li>他の研究者の分析</li>
+<li>3都市の走行データに対する（筆者らの）分析</li>
+<li>公共交通の統計</li>
+<li>渋滞の予測</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B</p><p>直前の "analysing trip data from three cities" を these + 名詞 analyses が受ける。</p></details>
+
+<h2>追加練習 — Section 4・5 <span class="pts">(reaction statement / 精読 / +5問)</span></h2>
+<p>Part 5「認知スキル（section 3・4・5関連）」の対策として、reaction statement・精読の要点も押さえる。</p>
+
+<div class="q"><span class="qnum">Q34.</span> 次の文は summary と reaction のどちら？<br>
+<span class="en">"I find the results of this experiment not very surprising, because I am a heavy coffee drinker myself."</span>
+<ol class="choices"><li>summary（客観的要約）</li><li>reaction（主観的反応）</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B（reaction）</p><p>"I find…"、"not very surprising"（評価）、自分の経験への関連づけ＝主観的な反応。要約は客観的に書く。</p></details>
+
+<div class="q"><span class="qnum">Q35.</span> reaction statement の文書に<strong>含めなくてよい</strong>ものは？
+<ol class="choices"><li>本文の summary</li><li>自分の reaction</li><li>list of references（文献リスト）</li><li>他の学生の採点コメント</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">D</p><p>reaction statement の構成要素は：document title / student name / date / summary / reaction / in-text citation / list of references。他人の採点は含まない。</p></details>
+
+<div class="q"><span class="qnum">Q36.</span> 良い reaction を引き出す問いとして<strong>不適切</strong>なのは？
+<ol class="choices"><li>著者は主張に十分な根拠を示しているか？</li><li>この内容から可能な追加研究は？</li><li>本文中の全単語のスペルは正しいか？</li><li>この内容は自分とどう関係するか？</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">C</p><p>スペル確認は反応（評価・関連づけ）を深める問いではない。他は教科書 Unit 5.1 の反応を促す問い。</p></details>
+
+<div class="q"><span class="qnum">Q37.</span> 「同じ物を繰り返し測ったとき、測定値どうしがよく一致している」— これは何が高い状態？
+<ol class="choices"><li>accuracy（正確度）が高い</li><li>precision（精度）が高い</li><li>uncertainty（不確かさ）が高い</li><li>いずれも低い</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">B（precision）</p><p>precision＝繰り返し測定値の一致度。正しい値に近いか（accuracy）とは別。両者は独立に高低しうる。</p></details>
+
+<div class="q"><span class="qnum">Q38.</span> ニュース記事を精読するとき特に押さえるべき6要素（5W1H）に<strong>含まれない</strong>のは？
+<ol class="choices"><li>who / what</li><li>when / where</li><li>why / how</li><li>how much（費用）</li></ol></div>
+<details><summary>▶ 解答</summary><p class="ans">D</p><p>5W1H＝who, what, when, where, why, how。"how much" は含まれない。</p></details>
+
+<hr class="big">
+<section>
+<h2>仕上げチェックリスト</h2>
+<ul>
+<li>□ <strong>今年度の科学ニュース10本</strong>の主な発見・研究者/機関・特徴的な数字を言える（Part I）</li>
+<li>□ <strong>公式サンプルテスト3種</strong>を解いて採点した（Part II〜Vの技能）</li>
+<li>□ 語の3パーツ（prefix/stem/suffix）で未知語を分解できる。主要な接頭辞・接尾辞を言える</li>
+<li>□ content words と function words を区別できる</li>
+<li>□ GSL 80–85% / AWL 8–10% / rare 5–10% の割合を暗記した</li>
+<li>□ 定義マーカー（順序・書体・引用符・句読点・defining verbs）を挙げられる</li>
+<li>□ topic（名詞句）と main idea（文）の違いを説明できる</li>
+<li>□ topic sentence が末尾／不在の段落にも対応できる</li>
+<li>□ cohesive expression が指す名詞句を特定できる</li>
+<li>□ 良い要約の5チェックポイント（特に「客観的」「自分の言葉」）を言える</li>
+<li>□ paraphrase の主要テクニック（焦点ずらし／類義語／反意語+not／再構成）を使える</li>
+<li>□ quotation の記号（[ ]＝変更, (...)＝削除）を区別できる</li>
+<li>□ referenceの4要素と並び順、IEEE(番号)とChicago/APA(著者-年)の違いが分かる。citationの2方式を区別できる</li>
+<li>□ 6種類のテキストの特徴（密度・客観/主観トーン）と使い分けを言える</li>
+<li>□ accuracy / precision / uncertainty を区別して説明できる</li>
+<li>□ summary（客観）と reaction（主観）を見分けられる。reaction statement の構成要素を言える</li>
+<li>□ ニュース記事の 5W1H を挙げられる</li>
+</ul>
+<p style="color:#666;font-size:0.9em;">※ 本資料は教科書 ARiSE 1（Ralph Rose, DTP Publishing）Section 2〜5・Appendix、授業録音、および CELESE公式（シラバス・サンプル期末テスト3種・今年度の科学ニュース一覧）にもとづく自作の対策教材。模擬問題・英文パッセージは学習用のオリジナル（本番の問題ではない）。公式サンプルの解答キーは各PDF最終ページのマークシートから転記。科学ニュースは入れ替わりうるので本番前にCELESE一覧を再確認すること。</p>
+</section>
+
+</body>
+</html>

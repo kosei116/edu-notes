@@ -130,183 +130,174 @@ svg { display: block; margin: 1em auto; }
 <body>
 
 <h1>量子力学 §6.3-6.4 スピンと角運動量の合成 — 期末試験対策</h1>
+<div style="border:2px solid #c0392b; background:#fdecea; color:#922b21; padding:12px 16px; border-radius:8px; margin:12px 0; font-weight:bold;">⚠️ 参考資料（課題外）：第12回のスピン・角運動量の合成には演習課題が出ていないため、「課題として出た問題だけ」という今年の試験範囲には含まれません。参考用に残しています。</div>
 
-<p>担当: 宗田／電生2年。第12回。<strong>期末の新範囲で重要度 ★★★</strong>。ここは「角運動量を<strong>行列</strong>で表す」→「2つの角運動量を<strong>足す</strong>」という2段構え。過去問のスピン合成（4×4 の対角化）と全角運動量 \(\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}\) 合成は、<strong>この回の行列表現＋合成の一般論＋対角化</strong>がそのまま土台になる。</p>
+<p>第12回。<strong>§6.3 スピンと角運動量（行列表現・パウリ行列）</strong> と <strong>§6.4 角運動量の加算（一般論）</strong>。重要度 <span class="badge star3">★★★</span>。過去問では「スピン合成（\(4\times4\) 対角化）」「全角運動量 \(\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}\) の合成」という形で毎年出る。<strong>その全部の土台がこの回の「行列表現＋対角化＋合成の一般論」</strong>。</p>
 
 <div class="spine">
-<h4>この回を貫く「一本道」</h4>
-<p>暗記ではなく、次の3つの道具を組み合わせれば全部その場で作れる。</p>
+<h4>暗記を捨てるための「一本道」</h4>
+<p>この回のすべては、たった1つの流れで貫かれている:</p>
 <ol>
-<li><strong>行列表現</strong>: 演算子は基底 \(\{|l,m\rangle\}\) 上の行列。\(\hat L_z\) は対角、非対角は昇降演算子 \(\hat L_\pm\) が作る。</li>
-<li><strong>対角化</strong>: \(\det[M-\lambda I]=0\)（永年方程式）で固有値、固有ベクトルで新基底。これが「合成状態を求める」の正体。</li>
-<li><strong>合成の一般論</strong>: 全角運動量 \(\hat{\mathbf J}=\hat{\mathbf L}_1+\hat{\mathbf L}_2\)。許容される \(J\) は \(|l_1-l_2|\) から \(l_1+l_2\)。状態は「最大 \(J_z\) から出発 → \(\hat J_-\) と直交化」で全部作る。</li>
+<li><strong>演算子を行列にする</strong> — 状態を縦ベクトル、演算子を正方行列で書く（球面調和関数が使えないスピンでもこれなら扱える）</li>
+<li><strong>固有値問題を対角化で解く</strong> — 永年方程式 \(\det[M-\lambda I]=0\) で固有値、そこから固有ベクトル（＝新しい基底）</li>
+<li><strong>合成は「最大 \(J_z\) から下ろす」</strong> — \(\hat J_z\) の固有状態は簡単に作れる。\(\hat{\mathbf J}^2\) の固有状態は、最大 \(J_z\) の状態に \(\hat J_-\) を掛けて下ろし、直交する残りを拾って埋める</li>
 </ol>
-<p>最頻出の証明「\(\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\,|Y_{l,m\pm1}\rangle\)」（前回のノート）はここでも主役。<strong>合成の行列要素は全部この係数から出る。</strong></p>
+<p>「摂動行列 \(\begin{pmatrix}E&\Delta\\\Delta&E\end{pmatrix}\) の対角化（過去問2015/2018）」と「スピン合成の \(\hat{\mathbf S}^2\) の対角化（過去問2010）」は<strong>数学的に完全に同じ形</strong>。片方が解ければ両方解ける。</p>
 </div>
 
 <!-- ============ 学習ロードマップ ============ -->
 <section class="roadmap-section">
   <h2 style="border:none;padding:0;margin-top:0;">学習ロードマップ</h2>
-  <p>下の順に進む。<strong>前提依存 → 試験ウェイト</strong> の順。対角化（4）は合成の応用（8）で使う道具なので、合成の前に置いた。</p>
+  <p>下の順に進む。<strong>前提依存 → 試験ウェイト</strong> の順。★★★ は過去問直結の最重要。要点4（対角化）と要点7（許容 \(J\)）が得点源。</p>
   <ol class="roadmap">
     <li>
-      <strong>なぜスピンには行列表現が要るか</strong><span class="badge star2">★★</span><br>
-      半整数 \(l=1/2\) だと球面調和関数 \(Y_{l,m}\) が破綻（式6.123-124）。<br>
-      <span class="why">なぜ最初: 「行列で書く」という発想の動機。ここが出発点</span>
+      <strong>なぜ行列表現が必要か</strong><span class="badge star2">★★</span><br>
+      スピン（\(l=1/2\)）では \(Y_{l,m}\) が破綻する（式6.123, 6.124）。<br>
+      <span class="why">なぜ最初: 「行列で書く」という発想の動機。ここが分かると全部が繋がる</span>
     </li>
     <li>
-      <strong>角運動量の行列表現（\(l=1\), 3×3）</strong><span class="badge star3">★★★</span><br>
-      \(\hat L_x,\hat L_y,\hat L_z,\hat L^2\) の行列、交換関係の行列確認、固有ベクトル、\(\hat L_\pm\) の行列。<br>
-      <span class="why">なぜここ: 行列表現の作り方の雛形。以降すべての土台</span>
+      <strong>角運動量の行列表現（\(l=1\), \(3\times3\)）</strong><span class="badge star2">★★</span><br>
+      \(L_x,L_y,L_z\) の行列、\(\hat L^2=2\hbar^2 I\)、交換関係の行列確認、昇降演算子。<br>
+      <span class="why">なぜここ: 行列表現の最初の実物。一般 \((2l+1)\) 次元の雛形</span>
     </li>
     <li>
       <strong>スピン1/2とパウリ行列</strong><span class="badge star3">★★★</span><br>
-      \(\hat{\mathbf S}=(\hbar/2)\boldsymbol\sigma\)、スピノル \(\chi^{(\pm)}\)、\(\hat S^2,\hat S_z\)（式6.136-144）。<br>
-      <span class="why">なぜここ: 2の 2×2 版。過去問スピン合成の部品そのもの</span>
+      \(\hat S_i=(\hbar/2)\sigma_i\)、\(\hat{\mathbf S}^2=\tfrac34\hbar^2 I\)、スピノル \(\chi^{(\pm)}\)、\(\boldsymbol\sigma\)。<br>
+      <span class="why">なぜここ: 最も使う行列。合成問題の部品。量子ビットそのもの</span>
     </li>
     <li>
-      <strong>行列の対角化と永年方程式</strong><span class="badge star3">★★★</span><br>
-      \(\det[M-\lambda I]=0\) で固有値、固有ベクトルで新基底。2×2で実演。<br>
-      <span class="why">なぜここ: 合成（8）・摂動の過去問で必須の線形代数。先に武器化する</span>
+      <strong>行列の対角化と永年方程式</strong><span class="badge star3">★★★ 得点源</span><br>
+      \(\det[M-\lambda I]=0\) → 固有値・固有ベクトル・新基底。摂動 \(\begin{pmatrix}E&\Delta\\\Delta&E\end{pmatrix}\) で実演。<br>
+      <span class="why">なぜここ: 合成問題を解く「道具」。過去問2010/2015/2018に直結</span>
     </li>
     <li>
-      <strong>角運動量の加算・直積と全角運動量</strong><span class="badge star2">★★</span><br>
-      \(\hat{\mathbf J}=\hat{\mathbf L}_1+\hat{\mathbf L}_2\)、\(\hat J^2,\hat J_z\)、直積状態（式6.145-152）。<br>
-      <span class="why">なぜここ: 合成問題の舞台設定。記号を固める</span>
+      <strong>角運動量の加算：枠組み</strong><span class="badge star2">★★</span><br>
+      直積（式6.145）、\(\hat{\mathbf J}=\hat{\mathbf L}_1+\hat{\mathbf L}_2\)、\(\hat{\mathbf J}^2\)（6.149）、\(\hat J_z\)（6.150）。<br>
+      <span class="why">なぜここ: 合成の設定。以降の議論の舞台を作る</span>
     </li>
     <li>
-      <strong>単純積は \(\hat J_z\) 固有だが \(\hat J^2\) 固有でない</strong><span class="badge star2">★★</span><br>
-      交差項 \(\hat{\mathbf L}_1\cdot\hat{\mathbf L}_2\) が犯人（式6.153-160）。<br>
-      <span class="why">なぜここ: 「なぜ線形結合が要るのか」の核心</span>
+      <strong>単純積の困難：\(\hat J_z\) 固有だが \(\hat{\mathbf J}^2\) 固有でない</strong><span class="badge star2">★★</span><br>
+      交差項（6.156）、\(\hat{\mathbf J}^2\) の展開（6.157, 6.158）。<br>
+      <span class="why">なぜここ: 「なぜ線形結合が要るか」の理由。要点7への動機</span>
     </li>
     <li>
-      <strong>Clebsch-Gordan級数と許容 \(J\)・数え上げ</strong><span class="badge star3">★★★</span><br>
-      \(J=|l_1-l_2|,\dots,l_1+l_2\)、\(\sum(2J+1)=(2l_1+1)(2l_2+1)\)（式6.161-165）。<br>
-      <span class="why">なぜここ: 「\(J\) は何を取れるか」は合成問題の第1問で必ず問われる</span>
+      <strong>Clebsch-Gordan級数・許容 \(J\)・数え上げ</strong><span class="badge star3">★★★ 得点源</span><br>
+      \(J=|l_1-l_2|,\dots,l_1+l_2\)（6.162）、\(\sum(2J+1)=(2l_1+1)(2l_2+1)\)（6.164）。<br>
+      <span class="why">なぜここ: 「\(J\) のとり得る値をすべて答えよ」は過去問の定番①</span>
     </li>
     <li>
-      <strong>対角化で合成状態を作る（2×2永年方程式）</strong><span class="badge star3">★★★</span><br>
-      最大 \(J_z\) は単一状態、次は2項→2×2の固有値問題（式6.166-182）。スピン合成で実演。<br>
-      <span class="why">なぜここ: 4と7を統合した本命。過去問4×4の縮小版</span>
+      <strong>最大 \(J_z\) からの対角化 → 三重項/一重項</strong><span class="badge star3">★★★</span><br>
+      \(2\times2\) の永年方程式（6.171-6.182）。スピン1/2×1/2を実例に。<br>
+      <span class="why">なぜここ: 要点4と要点7の統合。スピン合成の心臓部</span>
     </li>
     <li>
       <strong>全下降演算子 \(\hat J_-\) による系統的生成</strong><span class="badge star2">★★</span><br>
-      最大状態から \(\hat J_-\) を降ろす→直交状態が次の \(J\)（式6.183-185）。<br>
-      <span class="why">なぜここ: 対角化を使わずに全状態を作る手続き。過去問の別解法</span>
-    </li>
-    <li>
-      <strong>過去問への接続（スピン合成・\(J=L+S\)）</strong><span class="badge star3">★★★</span><br>
-      2007/2008/2010/2018 のスピン合成、2006/2018本試の \(J=L+S\)。<br>
-      <span class="why">なぜ最後: 全部の道具を統合。どこまでが第12回かの線引きも確認</span>
+      \(\hat J_-=\hat L_{1-}+\hat L_{2-}\)（6.183-6.185）で全状態を機械的に作る。<br>
+      <span class="why">なぜ最後: 対角化の代わりになる系統的手法。過去問の「\(\hat S_-\) を順次作用」型に直結</span>
     </li>
   </ol>
   <h3>出題予測（宗田・電生）</h3>
   <table>
-    <tr><th>問題タイプ</th><th>該当要点</th><th>年度</th></tr>
-    <tr><td>合成の一般論（\(J\) の値・\(J_z\)・固有値方程式）</td><td>要点5, 7</td><td>2006(5), 2018本試(1)</td></tr>
-    <tr><td>行列表現＋固有ベクトル（\(\hat S^2,\hat S_z\) 等）</td><td>要点2, 3, 8</td><td>2007(5), 2010(5)</td></tr>
-    <tr><td>行列の対角化・新基底（永年方程式）</td><td>要点4, 8</td><td>2010(5), 摂動: 2010(4)/2015(2)/2018本試(4)</td></tr>
-    <tr><td>\(\hat S_-\) による状態生成・直交化</td><td>要点9</td><td>2008(5), 2018救済(5)</td></tr>
+    <tr><th>問題タイプ</th><th>該当要点</th><th>過去問</th></tr>
+    <tr><td>「\(J\)(or \(S\)) のとり得る値をすべて」</td><td>要点7</td><td>2006(5), 2007(5), 2008(5), 2018本試(1)</td></tr>
+    <tr><td>行列表現を求める（\(\hat{\mathbf J}^2,\hat J_z,\hat J_x,\hat J_y\)）</td><td>要点2, 3, 5</td><td>2006(5), 2018本試(1)</td></tr>
+    <tr><td>行列の対角化（固有値・固有ベクトル・新基底）</td><td>要点4, 8</td><td>2010(4)(5), 2015(2), 2018本試(4)</td></tr>
+    <tr><td>\(\hat S_-\) を順次作用させて全状態生成・直交で残り</td><td>要点8, 9</td><td>2008(5), 2018救済(5)</td></tr>
+    <tr><td>パウリ行列・スピノルの性質</td><td>要点3</td><td>スピン合成問題の前提として全年度</td></tr>
   </table>
-  <p style="font-size:0.9em;color:#666;">注: 過去問の 2電子スピン（4×4）や \(J=L+S\) の<strong>具体形</strong>は次回講義の内容。第12回は「一般論と 2×2 の実演」まで（要点10で線引きする）。</p>
+  <div class="caution" style="margin-top:1em;">
+    <strong>この回のスコープ注意:</strong> 2電子スピンの \(4\times4\) 対角化や \(\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}\) の具体的な行列は、<strong>第12回では「一般論」まで</strong>（具体形は次回）。ただしスピン1/2×1/2 の三重項/一重項は \(2\times2\) 対角化の完全な実例として本ノートで扱う。過去問の \(4\times4\) はこの \(2\times2\) ブロックが心臓部。
+  </div>
 </section>
 
 <!-- ============ 1 ============ -->
 <section>
-  <h2>1. なぜスピンには行列表現が要るのか <span class="badge star2">★★</span></h2>
+  <h2>1. なぜ行列表現が必要か <span class="badge star2">★★</span></h2>
 
   <div class="key-point">
-    <strong>結論:</strong> スピンを「半整数の角運動量」\((l=\tfrac12,\,m=\pm\tfrac12)\) とみなすと、
-    球面調和関数 \(Y_{l,m}(\theta,\phi)\) が<strong>使えなくなる</strong>。だから座標関数 \(Y_{l,m}\) を捨て、
-    もっと抽象的な<strong>行列（＋列ベクトル）表現</strong>に切り替える。
+    <strong>結論:</strong> スピンは「\(l=1/2\) の角運動量」とみなせるが、<strong>半整数の \(l,m\) では球面調和関数 \(Y_{l,m}(\theta,\phi)\) が破綻する</strong>。だから \(\theta,\phi\) の関数（波動関数）ではなく、<strong>ベクトルと行列</strong>という別の表現が必要になる。
   </div>
 
-  <h3>破綻の具体例</h3>
+  <h3>破綻の具体的な中身（式6.123, 6.124）</h3>
+
+  <p>形式的に \(l=1/2,\ m=\pm1/2\) を \(Y_{l,m}\) の公式に突っ込むと</p>
+  \[ Y_{1/2,\pm1/2}(\theta,\phi)\propto \sin^{1/2}\theta\ e^{\pm i\phi/2} \]
+  <p>となる。これは球面調和関数が満たすべき関係式を<strong>どれも満たさない</strong>。たとえば下降演算子を作用させると</p>
+  \[ \hat L_-\,Y_{1/2,1/2}(\theta,\phi)\propto \frac{\cos\theta}{\sqrt{\sin\theta}}\,e^{-i\phi/2} \]
+  <p>これは \(Y_{1/2,-1/2}\) の形（\(\sin^{1/2}\theta\,e^{-i\phi/2}\)）と一致しない。昇降のはしごが閉じない。</p>
 
   <div class="derivation">
-    \(l=\tfrac12,\ m=\tfrac12\) を無理やり \(Y_{l,m}\) の公式に入れると
-    \[ Y_{1/2,\,1/2}(\theta,\phi)\propto \sin^{1/2}\theta\; e^{\,i\phi/2} \tag{6.123} \]
-    これに下降演算子 \(\hat L_-\) を作用させると
-    \[ \hat L_-\,Y_{1/2,\,1/2}(\theta,\phi)\propto \frac{\cos\theta}{\sqrt{\sin\theta}}\;e^{-i\phi/2} \tag{6.124} \]
-    <p>これは球面調和関数が満たすべき関係式のどれも満たさない。破綻の中身は2つ:</p>
-    <ul>
-      <li><strong>一価性が壊れる:</strong> \(e^{i\phi/2}\) は \(\phi\to\phi+2\pi\) で符号が反転（\(e^{i\pi}=-1\)）。同じ点で波動関数が2つの値をもち、Bornの解釈と矛盾。</li>
-      <li><strong>ハシゴが閉じない:</strong> \(m=-\tfrac12\) は最下段のはずで \(\hat L_-Y_{1/2,-1/2}=0\) であるべきなのに、座標関数として作るとゼロにならず整合しない。</li>
-    </ul>
+    <strong>なぜ壊れるか:</strong> \(Y_{l,m}\) の導出は「古典的な軌道運動（\(\hat{\mathbf L}=\hat{\mathbf r}\times\hat{\mathbf p}\)）を量子化する」ことに基づいていた。\(e^{im\phi}\) の一価性（\(\phi\to\phi+2\pi\) で不変）から \(m\) は整数に限られる。<br>
+    ところがスピンは「粒子が空間を回る」運動ではない。<strong>座標 \((\theta,\phi)\) を持たない、内部自由度</strong>だから、\(\theta,\phi\) の関数で書こうとすること自体が無理筋。半整数の \(m\) では \(e^{im\phi}\) が二価（\(\phi=0\) と \(2\pi\) で符号が逆）になり、一価性の要請と衝突する。
   </div>
 
   <div class="example">
-    <strong>理由（スライドの赤線）:</strong> \(Y_{l,m}\) は<strong>古典的な軌道運動（位置×運動量）を量子化して一般化した</strong>もの。スピンは「空間を回る運動」ではない<strong>固有角運動量</strong>なので、軌道由来の座標関数にはそもそも乗らない。<br>
-    <strong>情報系アナロジー:</strong> \(Y_{l,m}\) は「連続変数 \((\theta,\phi)\) 上の関数」という表現。スピンは連続的な向きをもたない内部自由度で、\(2\) 状態しかない \(\{{\uparrow},{\downarrow}\}\)。だから表現も「\(2\) 成分の列ベクトル」という<strong>離散的（有限次元）表現</strong>に替える。ちょうどアナログ信号 vs. 2値のフリップフロップ（1ビット）の違い。
+    <strong>情報系アナロジー:</strong> スピン1/2は<strong>量子ビット（qubit）そのもの</strong>。qubitの状態を「連続関数 \(\psi(x)\)」で書こうとする人はいない。\(|0\rangle,|1\rangle\) の2次元の縦ベクトル \(\begin{pmatrix}a\\b\end{pmatrix}\) で書く。スピンもまったく同じで、上向き \(\chi^{(+)}\) と下向き \(\chi^{(-)}\) の2次元ベクトルで表す。演算子は \(2\times2\) 行列（＝1量子ビットゲート）になる。
   </div>
 
   <div class="caution">
-    <strong>誤解しやすい点:</strong> 「スピンは小さなコマの自転」というイメージは<strong>比喩でしかない</strong>。実際に自転させて \(m=\pm\tfrac12\) を出そうとすると表面速度が光速を超える。スピンは「回転の交換関係 \([\hat S_x,\hat S_y]=i\hbar\hat S_z\) を満たす量」として<strong>代数的に定義</strong>される内部自由度。座標像を捨てるのが第一歩。
+    <strong>誤解しやすい点:</strong> 「\(Y_{1/2,1/2}\) が書けたじゃないか」と思うが、<strong>書けても意味がない</strong>（関係式を満たさないので使えない）。半整数角運動量は「関数として存在しない」のではなく「関数表現が適さない」だけ。行列表現なら何の問題もなく存在する。
   </div>
 
-  <p class="bridge">→ 次: 座標関数を捨てた表現とは何か。まず整数 \(l=1\)（座標像も成立する場合）で「行列表現」の作り方を練習し、その後スピンに転用する。</p>
+  <p class="bridge">→ 次: まず整数の \(l=1\) で「演算子を行列にする」やり方を練習する。ここが行列表現の雛形。</p>
 </section>
 
 <!-- ============ 2 ============ -->
 <section>
-  <h2>2. 角運動量の行列表現（\(l=1\), 3×3） <span class="badge star3">★★★</span></h2>
+  <h2>2. 角運動量の行列表現（\(l=1\), \(3\times3\)） <span class="badge star2">★★</span></h2>
 
   <div class="key-point">
-    <strong>発想:</strong> 演算子を、同時固有ベクトル \(\{|Y_{1,1}\rangle,|Y_{1,0}\rangle,|Y_{1,-1}\rangle\}\) を基底にとった<strong>行列</strong>で表す。行列要素は \((\hat O)_{ij}=\langle Y_{1,m_i}|\hat O|Y_{1,m_j}\rangle\)。
-    <br>基底は \(m=+1,0,-1\) の順に並べる（\(2l+1=3\) 個）。
+    <strong>考え方:</strong> \(\hat L^2\) と \(\hat L_z\) の同時固有状態 \(|Y_{l,m}\rangle\) を<strong>基底ベクトル</strong>に選ぶ。\(l=1\) なら \(m=1,0,-1\) の3状態が基底で、演算子は \(3\times3\) 行列になる。一般の \(l\) では \((2l+1)\times(2l+1)\)。
   </div>
 
-  <h3>3つの成分の行列（\(l=1\)）</h3>
+  <h3>基底の取り方（式6.131）</h3>
+
+  <p>\(l=1\) の同時固有ベクトルを、\(m=1,0,-1\) の順に単位ベクトルへ割り当てる:</p>
+  \[ \nu^{(+1)}=\begin{pmatrix}1\\0\\0\end{pmatrix},\quad \nu^{(0)}=\begin{pmatrix}0\\1\\0\end{pmatrix},\quad \nu^{(-1)}=\begin{pmatrix}0\\0\\1\end{pmatrix} \]
+  <p>一般状態は線形結合 \(\begin{pmatrix}\alpha\\\beta\\\gamma\end{pmatrix}=\alpha\nu^{(+1)}+\beta\nu^{(0)}+\gamma\nu^{(-1)}\)（式6.132）、規格化は \(|\alpha|^2+|\beta|^2+|\gamma|^2=1\)（式6.133）。</p>
+
+  <h3>行列の作り方（\(\hat L_z\) が一番簡単）</h3>
 
   <div class="derivation">
-    <p>\(\hat L_z\) は基底が固有ベクトルなので<strong>対角</strong>。対角成分に \(m\hbar=(+1,0,-1)\hbar\) が並ぶ:</p>
-    \[ L_z=\hbar\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}\tag{6.127} \]
-    <p>\(\hat L_x,\hat L_y\) は \(\hat L_\pm=\hat L_x\pm i\hat L_y\) から作る。関係式 \(\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\,|Y_{l,m\pm1}\rangle\) で \(l=1\) を入れると係数は全部 \(\sqrt{2}\,\hbar\)。ここから</p>
-    \[ L_x=\frac{\hbar}{2}\begin{pmatrix}0&\sqrt2&0\\ \sqrt2&0&\sqrt2\\ 0&\sqrt2&0\end{pmatrix}\!,\quad
-       L_y=\frac{\hbar}{2i}\begin{pmatrix}0&\sqrt2&0\\ -\sqrt2&0&\sqrt2\\ 0&-\sqrt2&0\end{pmatrix}\tag{6.125,6.126} \]
-    <p>（\(\hat L_x=\tfrac12(\hat L_++\hat L_-)\)、\(\hat L_y=\tfrac1{2i}(\hat L_+-\hat L_-)\) で合成すればこの形。）</p>
-    <p>大きさの2乗は</p>
-    \[ L^2=L_x^2+L_y^2+L_z^2=2\hbar^2\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}=l(l+1)\hbar^2\,I\quad(l=1)\tag{6.128,6.130} \]
-    <p>\(\hat L^2\) は<strong>単位行列に比例</strong>（すべての基底が同じ固有値 \(l(l+1)\hbar^2=2\hbar^2\)）。</p>
+    <p>行列要素は \((L_z)_{ij}=\langle i|\hat L_z|j\rangle\)。基底が \(\hat L_z\) の固有状態なので \(\hat L_z\nu^{(m)}=m\hbar\,\nu^{(m)}\)、つまり<strong>対角行列で対角に固有値 \(m\hbar\) が並ぶ</strong>だけ（式6.127）:</p>
+    \[ L_z=\hbar\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix} \]
+    <p>\(\hat L^2\) も同様に固有値 \(l(l+1)\hbar^2=2\hbar^2\) が全対角に並ぶ（式6.130）:</p>
+    \[ \hat L^2=2\hbar^2\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}=2\hbar^2 I \]
+    <p>\(\hat L^2\) が単位行列の定数倍なのは、基底が全部 \(l=1\)（同じ \(\hat L^2\) 固有値）だから。</p>
   </div>
 
-  <h3>行列でも交換関係が成り立つ</h3>
+  <h3>\(L_x, L_y\) は昇降演算子から作る</h3>
 
   <div class="derivation">
-    行列の積で直接
-    \[ [L_x,L_y]=L_xL_y-L_yL_x=i\hbar L_z\tag{6.129} \]
-    が確認できる（各自1回は手で計算しておくと自信になる）。<strong>交換関係は表現によらず成り立つ</strong>のがポイント。座標表示（微分演算子）でも行列表示でも同じ代数。
+    <p><strong>昇降演算子の行列（式6.134）</strong>: \(\hat L_+=\hat L_x+i\hat L_y\) は \(m\to m+1\) にずらす。前回の係数 \(\hat L_+|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m+1)}\,|Y_{l,m+1}\rangle\) で、\(l=1\) の場合の係数は \(\hbar\sqrt{2}\)（\(m=-1\to0\) も \(m=0\to1\) も）。よって</p>
+    \[ L_+=\sqrt{2}\,\hbar\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix} \]
+    <p>「基底を1つ上へずらす」＝超対角線に成分が乗る。確認（式6.135）: \(L_+\nu^{(-1)}=\sqrt2\hbar(0,1,0)^{\mathsf T}=\sqrt2\hbar\,\nu^{(0)}\)。最上段 \(\nu^{(+1)}\) はもう上げられないので \(L_+\nu^{(+1)}=0\)（1列目が全部ゼロ）。下降は転置:</p>
+    \[ L_-=\sqrt{2}\,\hbar\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix} \]
+    <p><strong>そして \(\hat L_x, \hat L_y\) は足し引きで出る</strong>（\(\hat L_\pm=\hat L_x\pm i\hat L_y\) を逆に解く）:</p>
+    \[ \hat L_x=\frac{\hat L_++\hat L_-}{2}=\frac{\hbar}{2}\begin{pmatrix}0&\sqrt2&0\\\sqrt2&0&\sqrt2\\0&\sqrt2&0\end{pmatrix} \]
+    \[ \hat L_y=\frac{\hat L_+-\hat L_-}{2i}=\frac{\hbar}{2i}\begin{pmatrix}0&\sqrt2&0\\-\sqrt2&0&\sqrt2\\0&-\sqrt2&0\end{pmatrix} \]
+    <p>これが式6.125, 6.126。</p>
   </div>
 
-  <h3>固有ベクトルと昇降演算子の行列</h3>
+  <h3>交換関係を行列で確認（式6.129）</h3>
 
-  <div class="derivation">
-    <p>\(\hat L^2\) と \(\hat L_z\) の同時固有ベクトル（\(l=1\)）は単位ベクトル:</p>
-    \[ \chi^{(+1)}=\begin{pmatrix}1\\0\\0\end{pmatrix},\;
-       \chi^{(0)}=\begin{pmatrix}0\\1\\0\end{pmatrix},\;
-       \chi^{(-1)}=\begin{pmatrix}0\\0\\1\end{pmatrix}\tag{6.131} \]
-    <p>一般状態はその重ね合わせ、規格化つき:</p>
-    \[ \chi=\alpha\chi^{(+1)}+\beta\chi^{(0)}+\gamma\chi^{(-1)}=\begin{pmatrix}\alpha\\\beta\\\gamma\end{pmatrix},\quad
-       |\alpha|^2+|\beta|^2+|\gamma|^2=1\tag{6.132,6.133} \]
-    <p>昇降演算子も行列になる。\(\hat L_+=\hat L_x+i\hat L_y\) は</p>
-    \[ L_+=\sqrt2\,\hbar\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},\qquad
-       L_+\chi^{(-1)}=\sqrt2\,\hbar\,\chi^{(0)}\tag{6.134,6.135} \]
-    <p>\(L_+\) は「1段上げる」ので<strong>超対角（対角の1つ上）</strong>だけに成分をもつ。最上段 \(\chi^{(+1)}\) にかけると \(0\)（もう上げられない）。</p>
-  </div>
+  <p>行列でも \([L_x,L_y]=i\hbar L_z\) が成り立つことは、実際に積を計算すれば確かめられる。<strong>これが「この行列たちは確かに角運動量である」ことの証明</strong>。演算子が満たすべき関係式（交換関係）を満たしていれば、それは正しい表現になっている。</p>
 
   <div class="example">
-    <strong>電気系アナロジー:</strong> 行列表現は「基底モードを縦ベクトルで表し、演算子を行列で表す」線形システムそのもの。\(\hat L_z\) が対角＝<strong>その基底が固有モード</strong>。\(\hat L_\pm\) は隣のモードへ移す<strong>結合（カップリング）項</strong>で、対角のすぐ隣にだけ現れる（最近接結合の帯行列）。導波管の隣接モード結合と同じ構造。
+    <strong>覚え方（試験で行列を書けと言われたら）:</strong>
+    <ol>
+      <li>\(L_z\) = 対角に \(m\hbar\) を並べる（一番ラク）</li>
+      <li>\(L_+\) = 超対角に \(\hbar\sqrt{l(l+1)-m(m+1)}\)、\(L_-\) はその転置</li>
+      <li>\(L_x=(L_++L_-)/2\)、\(L_y=(L_+-L_-)/2i\)</li>
+    </ol>
+    この3手順で任意の \(l\) の行列が作れる。丸暗記は不要。
   </div>
 
   <div class="caution">
-    <strong>誤解しやすい点:</strong>
-    <ul>
-      <li>基底の順序で行列は変わる。ここでは \(m=+1,0,-1\) の順。逆順なら \(L_z\) の対角は \((-1,0,1)\) になる。試験では順序を明記する。</li>
-      <li>\(\hat L^2\) の固有値は \(l(l+1)\hbar^2=2\hbar^2\)（\(l=1\)）。\((l\hbar)^2=\hbar^2\) では<strong>ない</strong>。行列 \(L^2\) の対角に \(2\) が並ぶことで確認できる。</li>
-    </ul>
+    <strong>誤解しやすい点:</strong> \(\hat L^2=2\hbar^2 I\) は \(l=1\) だから \(2\hbar^2\)。一般には \(l(l+1)\hbar^2\) が対角に並ぶ<strong>単位行列の定数倍</strong>（1つの \(l\) だけを扱う限り）。\(L_z\) の対角が \((1,0,-1)\) で \((2,1,0)\) 等ではないことにも注意（\(m\) は \(l\) から \(-l\) まで）。
   </div>
 
-  <p class="bridge">→ 次: この作り方をそのまま最小サイズ \(2\times2\)（\(l=s=\tfrac12\)）に適用すると、パウリ行列が出てくる。</p>
+  <p class="bridge">→ 次: 同じ手順を \(l=s=1/2\) に適用すると、\(2\times2\) のパウリ行列が出る。合成問題の主役。</p>
 </section>
 
 <!-- ============ 3 ============ -->
@@ -314,330 +305,355 @@ svg { display: block; margin: 1em auto; }
   <h2>3. スピン1/2とパウリ行列 <span class="badge star3">★★★</span></h2>
 
   <div class="key-point">
-    <strong>スピン1/2の行列表現（2×2）:</strong> \(s=\tfrac12\) なので基底は2つ \(\{\chi^{(+)},\chi^{(-)}\}\)（\(m_s=+\tfrac12,-\tfrac12\)）。3成分は
-    \[ \hat{\mathbf S}=\frac{\hbar}{2}\boldsymbol\sigma,\qquad
-       S_x=\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix},\;
-       S_y=\frac{\hbar}{2i}\begin{pmatrix}0&1\\-1&0\end{pmatrix},\;
-       S_z=\frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix} \tag{6.136-138,6.141} \]
-    ここで \(\boldsymbol\sigma=(\sigma_x,\sigma_y,\sigma_z)\) は<strong>パウリ行列</strong>:
-    \[ \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
-       \sigma_y=\begin{pmatrix}0&-i\\ i&0\end{pmatrix},\quad
-       \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\tag{6.142-144} \]
+    <strong>核心（丸暗記してよい少数の行列）:</strong> スピン1/2の演算子はパウリ行列 \(\boldsymbol\sigma\) を使って \(\hat{\mathbf S}=\dfrac{\hbar}{2}\boldsymbol\sigma\)（式6.141）と書ける。
+    \[ \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\ \ \sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\ \ \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix} \]
+    （式6.142-6.144）。基底は上向き \(\chi^{(+)}=\begin{pmatrix}1\\0\end{pmatrix}\)、下向き \(\chi^{(-)}=\begin{pmatrix}0\\1\end{pmatrix}\)。
   </div>
 
-  <h3>要点2の 3×3 と全く同じ作り</h3>
+  <h3>要点2の手順を \(s=1/2\) に適用するだけ</h3>
 
   <div class="derivation">
-    <p>\(\hat S_z\) は対角、対角成分は \(m_s\hbar=(+\tfrac12,-\tfrac12)\hbar\)。スピノル（列ベクトル）は</p>
-    \[ \chi^{(+)}=\begin{pmatrix}1\\0\end{pmatrix}\;(S_z=+\tfrac{\hbar}{2}),\qquad
-       \chi^{(-)}=\begin{pmatrix}0\\1\end{pmatrix}\;(S_z=-\tfrac{\hbar}{2}) \]
-    <p>これらは \(\hat S_z\chi^{(\pm)}=\pm\tfrac{\hbar}{2}\chi^{(\pm)}\) を満たす。交換関係と大きさの2乗:</p>
-    \[ [\hat S_x,\hat S_y]=i\hbar\hat S_z\tag{6.139} \]
-    \[ \hat S^2=\frac{3}{4}\hbar^2\,I=\underbrace{\tfrac12\!\left(\tfrac12+1\right)}_{s(s+1)}\hbar^2\,I\tag{6.140} \]
-    <p>\(\hat S^2\) は単位行列に比例（要点2の \(\hat L^2\) と同じ性質）。固有値は \(s(s+1)\hbar^2=\tfrac34\hbar^2\)。</p>
+    <p>基底は \(m=+\tfrac12,-\tfrac12\) の2状態。要点2の手順に従うと:</p>
+    \[ \hat S_z=\frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}=\frac{\hbar}{2}\sigma_z \]
+    <p>（対角に \(m\hbar=\pm\tfrac\hbar2\)）。昇降演算子は \(s=\tfrac12\) で \(\hbar\sqrt{s(s+1)-m(m\pm1)}=\hbar\) なので</p>
+    \[ \hat S_+=\hbar\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad \hat S_-=\hbar\begin{pmatrix}0&0\\1&0\end{pmatrix} \]
+    <p>足し引きで（式6.136, 6.137）</p>
+    \[ \hat S_x=\frac{\hat S_++\hat S_-}{2}=\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad \hat S_y=\frac{\hat S_+-\hat S_-}{2i}=\frac{\hbar}{2}\begin{pmatrix}0&-i\\i&0\end{pmatrix} \]
+    <p>これで \(\hat S_i=(\hbar/2)\sigma_i\) が確認できた。</p>
   </div>
 
-  <h3>昇降演算子（2×2版）</h3>
+  <h3>覚えておくべき性質</h3>
 
-  <div class="derivation">
-    \[ \hat S_+=\hat S_x+i\hat S_y=\hbar\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
-       \hat S_-=\hat S_x-i\hat S_y=\hbar\begin{pmatrix}0&0\\1&0\end{pmatrix} \]
-    作用は \(\hat S_+\chi^{(-)}=\hbar\chi^{(+)}\)、\(\hat S_-\chi^{(+)}=\hbar\chi^{(-)}\)、そして端では消える \(\hat S_+\chi^{(+)}=0,\ \hat S_-\chi^{(-)}=0\)。
-    <br>（係数 \(\hbar\) は \(\hbar\sqrt{s(s+1)-m(m\pm1)}=\hbar\sqrt{\tfrac34-(-\tfrac12)(\tfrac12)}=\hbar\) から。）
+  <ul>
+    <li><strong>固有値方程式（式6.140）:</strong> \(\hat{\mathbf S}^2=\hat S_x^2+\hat S_y^2+\hat S_z^2=\tfrac34\hbar^2 I\)。これは \(s(s+1)\hbar^2=\tfrac12\cdot\tfrac32\,\hbar^2=\tfrac34\hbar^2\) の単位行列倍。</li>
+    <li><strong>固有関数（式5.36, 5.37）:</strong> \(\hat S_z\chi^{(\pm)}=\pm\tfrac\hbar2\chi^{(\pm)}\)。\(\chi^{(+)}=(1,0)^{\mathsf T}\)、\(\chi^{(-)}=(0,1)^{\mathsf T}\)。</li>
+    <li><strong>交換関係（式6.139）:</strong> \([\hat S_x,\hat S_y]=i\hbar\hat S_z\)（角運動量である証拠）。パウリ行列では \([\sigma_x,\sigma_y]=2i\sigma_z\)。</li>
+    <li><strong>パウリ行列の代数:</strong> \(\sigma_i^2=I\)、異なる成分は反可換 \(\sigma_i\sigma_j=-\sigma_j\sigma_i\ (i\ne j)\)。</li>
+  </ul>
+
+  <div class="example">
+    <strong>情報系アナロジー（強力）:</strong> パウリ行列は<strong>1量子ビットの基本ゲート</strong>そのもの。
+    <table>
+      <tr><th>行列</th><th>量子ゲート</th><th>作用</th></tr>
+      <tr><td>\(\sigma_x\)</td><td>X（NOT）</td><td>\(|0\rangle\leftrightarrow|1\rangle\)（ビット反転）</td></tr>
+      <tr><td>\(\sigma_z\)</td><td>Z</td><td>\(|1\rangle\) の符号を反転（位相反転）</td></tr>
+      <tr><td>\(\sigma_y\)</td><td>Y</td><td>ビット反転＋位相反転</td></tr>
+    </table>
+    \(\sigma_x^2=I\) は「NOTを2回で元に戻る」。スピン up/down を qubit の \(|0\rangle/|1\rangle\) と読み替えると、量子力学のスピンと量子情報がそのまま同じ数学だと分かる。
+  </div>
+
+  <div class="caution">
+    <strong>試験でよくあるミス:</strong>
+    <ul>
+      <li>\(\hat S_i=(\hbar/2)\sigma_i\) の \(\hbar/2\) を落とす。パウリ行列 \(\sigma_i\) は無次元、スピン演算子 \(\hat S_i\) は \(\hbar\) の次元を持つ。</li>
+      <li>\(\hat{\mathbf S}^2\) を \(\tfrac14\hbar^2\) や \(\tfrac12\hbar^2\) と間違える。正しくは \(s(s+1)\hbar^2=\tfrac34\hbar^2\)。</li>
+      <li>\(\sigma_y\) の \(i\) の位置と符号（左上から右下に \(0,-i,i,0\)）。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次: 合成問題では「行列を対角化して固有値・固有ベクトルを出す」操作が必ず要る。その道具を先に固める。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4. 行列の対角化と永年方程式 <span class="badge star3">★★★ 得点源</span></h2>
+
+  <div class="key-point">
+    <strong>やること:</strong> 演算子の行列 \(M\) の固有値 \(\lambda\) と固有ベクトルを求める。手順は完全に機械的:
+    <ol>
+      <li><strong>永年方程式</strong> \(\det[M-\lambda I]=0\) を解いて固有値 \(\lambda\) を出す</li>
+      <li>各 \(\lambda\) について \((M-\lambda I)\mathbf v=0\) を解いて固有ベクトル \(\mathbf v\)（規格化する）</li>
+      <li>固有ベクトルの組が<strong>「対角化する新しい基底」</strong>。この基底では \(M\) が対角行列になる</li>
+    </ol>
   </div>
 
   <div class="example">
-    <strong>覚え方（パウリ行列の顔）:</strong>
-    <ul>
-      <li>\(\sigma_x\): 反対角に \(1\)（「入れ替え」＝NOTゲート）。</li>
-      <li>\(\sigma_z\): 対角に \(+1,-1\)（「位相の基準」＝どちらが上か）。</li>
-      <li>\(\sigma_y\): \(\sigma_x\) の反対角に \(\mp i\) を挿す。</li>
-    </ul>
-    <strong>情報系:</strong> \(\sigma_x,\sigma_y,\sigma_z\) は量子ビットの \(X,Y,Z\) ゲートそのもの。\(\chi^{(+)}=|0\rangle\)、\(\chi^{(-)}=|1\rangle\) と読み替えると、\(\sigma_x|0\rangle=|1\rangle\)（ビット反転）。スピン1/2＝1量子ビット。
+    <strong>電気系アナロジー（結合共振器）:</strong> 同じ2つの LC 共振器を弱く結合させると、単独では同じ周波数 \(\omega_0\)（＝縮退）だったのが、<strong>同相モード</strong>と<strong>逆相モード</strong>の2つに分裂する（周波数 \(\omega_0\pm\delta\)）。結合の強さが \(\Delta\)、モードが固有ベクトル、分裂した周波数が固有値。<br>
+    行列 \(\begin{pmatrix}E&\Delta\\\Delta&E\end{pmatrix}\) はまさにこの「2つの同一系＋結合」の数学。対角化＝結合系の正規モードを見つけること。
+  </div>
+
+  <h3>過去問と同型の \(2\times2\) を完全実演（2015問2 / 2018本試問4）</h3>
+
+  <div class="problem">
+    <strong>問題:</strong> 縮退した2状態 \(|1\rangle,|2\rangle\)（\(\hat H_0|i\rangle=E|i\rangle\)）に摂動が加わり
+    \[ \mathbf H=\begin{pmatrix}E&\Delta\\\Delta&E\end{pmatrix} \]
+    となった。①エネルギー固有値を求め、無摂動からの変化を図示せよ。②固有ベクトルを求めよ。
+  </div>
+
+  <div class="solstep">
+    <strong>① 永年方程式</strong>
+    \[ \det\begin{pmatrix}E-\lambda&\Delta\\\Delta&E-\lambda\end{pmatrix}=(E-\lambda)^2-\Delta^2=0 \]
+    <p>これは \((E-\lambda)^2=\Delta^2\)、すなわち \(E-\lambda=\pm\Delta\)。よって</p>
+    \[ \lambda_+=E+\Delta,\qquad \lambda_-=E-\Delta \]
+    <p><strong>縮退していた \(E\) が \(E\pm\Delta\) の2つに分裂した</strong>（下の図）。</p>
+  </div>
+
+  <!-- エネルギー準位分裂の図（具体量の関係なのでSVGで） -->
+  <svg width="420" height="180" viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg">
+    <!-- 無摂動 -->
+    <line x1="40" y1="90" x2="150" y2="90" stroke="#555" stroke-width="3"/>
+    <text x="60" y="80" font-size="14" fill="#555">\(E\) (2重縮退)</text>
+    <text x="55" y="120" font-size="13" fill="#999">無摂動</text>
+    <!-- 分裂線 -->
+    <line x1="150" y1="90" x2="270" y2="45" stroke="#1976d2" stroke-width="1.5" stroke-dasharray="4"/>
+    <line x1="150" y1="90" x2="270" y2="135" stroke="#1976d2" stroke-width="1.5" stroke-dasharray="4"/>
+    <!-- 摂動後 上 -->
+    <line x1="270" y1="45" x2="380" y2="45" stroke="#e53935" stroke-width="3"/>
+    <text x="290" y="38" font-size="14" fill="#e53935">\(E+\Delta\)</text>
+    <text x="290" y="63" font-size="12" fill="#999">\((1,1)/\sqrt2\)</text>
+    <!-- 摂動後 下 -->
+    <line x1="270" y1="135" x2="380" y2="135" stroke="#43a047" stroke-width="3"/>
+    <text x="290" y="128" font-size="14" fill="#43a047">\(E-\Delta\)</text>
+    <text x="290" y="153" font-size="12" fill="#999">\((1,-1)/\sqrt2\)</text>
+    <text x="300" y="170" font-size="13" fill="#999">摂動後</text>
+  </svg>
+
+  <div class="solstep">
+    <strong>② 固有ベクトル</strong>
+    <p><u>\(\lambda_+=E+\Delta\):</u> \((M-\lambda_+ I)\mathbf v=0\) は \(\begin{pmatrix}-\Delta&\Delta\\\Delta&-\Delta\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=0\)。1行目 \(-\Delta a+\Delta b=0\Rightarrow a=b\)。規格化して</p>
+    \[ \mathbf v_+=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}\quad(\text{同相・対称}) \]
+    <p><u>\(\lambda_-=E-\Delta\):</u> \(\Delta a+\Delta b=0\Rightarrow a=-b\)。</p>
+    \[ \mathbf v_-=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}\quad(\text{逆相・反対称}) \]
+    <p>この \(\mathbf v_\pm\) が「対角化する新基底」。この基底では \(\mathbf H=\mathrm{diag}(E+\Delta,\ E-\Delta)\)。</p>
+  </div>
+
+  <div class="spine">
+    <h4>対角化の暗記最小セット（\(2\times2\) 対称行列）</h4>
+    <p>\(\begin{pmatrix}a&c\\c&b\end{pmatrix}\) の固有値は</p>
+    \[ \lambda=\frac{a+b}{2}\pm\sqrt{\Big(\frac{a-b}{2}\Big)^2+c^2} \]
+    <p>特に \(a=b\) なら \(\lambda=a\pm c\)、固有ベクトルは必ず \(\dfrac1{\sqrt2}(1,\pm1)\)。<strong>過去問の摂動行列もスピン合成の \(\hat{\mathbf S}^2\) も、この \(a=b\) の形に落ちる。</strong></p>
   </div>
 
   <div class="caution">
     <strong>誤解しやすい点:</strong>
     <ul>
-      <li>\(\hat S^2\) の固有値は \(\tfrac34\hbar^2\) で、\(\left(\tfrac{\hbar}{2}\right)^2=\tfrac14\hbar^2\) では<strong>ない</strong>。\(s(s+1)\) を使う（\(s^2\) ではない）。</li>
-      <li>パウリ行列は \(\hbar\) を含まない<strong>無次元</strong>。角運動量にするには \(\hbar/2\) を掛ける（\(\hat{\mathbf S}=\tfrac{\hbar}{2}\boldsymbol\sigma\)）。</li>
-      <li>\(\sigma_i^2=I\)（各パウリ行列の2乗は単位行列）。これは \(\hat S_i^2=\tfrac{\hbar^2}{4}I\) を意味し、和が \(\hat S^2=\tfrac34\hbar^2 I\)。</li>
+      <li>永年方程式は \(\det[M-\lambda I]=0\)。\(\det[M]-\lambda=0\) ではない（\(\lambda I\) を各対角から引く）。</li>
+      <li>固有ベクトルは規格化を忘れない（\(1/\sqrt2\) をつける）。過去問は「規格化された固有ベクトル」を要求する。</li>
+      <li>「新しい基底」＝固有ベクトルの組。それを問われたら \(\mathbf v_+,\mathbf v_-\) を並べて答える。</li>
     </ul>
   </div>
 
-  <p class="bridge">→ 次: 2つのスピンや \(L\) と \(S\) を「足す」と、状態を求める作業が必ず「行列の対角化」に化ける。その線形代数を先に道具化する。</p>
-</section>
-
-<!-- ============ 4 ============ -->
-<section>
-  <h2>4. 行列の対角化と永年方程式 — 合成・摂動の共通エンジン <span class="badge star3">★★★</span></h2>
-
-  <div class="key-point">
-    <strong>やること:</strong> 与えられた行列 \(M\) の<strong>固有値</strong>と<strong>固有ベクトル</strong>を求める。
-    <ol>
-      <li><strong>固有値:</strong> 永年方程式 \(\det[M-\lambda I]=0\) を解く。</li>
-      <li><strong>固有ベクトル:</strong> 各 \(\lambda\) について \((M-\lambda I)\mathbf v=0\) を解く（規格化する）。</li>
-      <li><strong>新基底:</strong> 固有ベクトルを並べた基底に移ると \(M\) は対角になる。物理的には「\(M\) が表す量が確定値をもつ状態」。</li>
-    </ol>
-  </div>
-
-  <h3>2×2 で完全実演（過去問の摂動 \(\begin{smallmatrix}E&\Delta\\\Delta&E\end{smallmatrix}\) と同型）</h3>
-
-  <div class="problem">
-    <strong>例題（2010(4)/2015(2)/2018本試(4) の 2状態版）:</strong> 縮退した2状態に摂動が入り
-    \[ M=\begin{pmatrix}E&\Delta\\ \Delta&E\end{pmatrix} \]
-    となった。固有値・固有ベクトル・新基底を求めよ。
-  </div>
-
-  <div class="solstep">
-    <strong>① 固有値（永年方程式）</strong>
-    \[ \det[M-\lambda I]=\det\begin{pmatrix}E-\lambda&\Delta\\ \Delta&E-\lambda\end{pmatrix}=(E-\lambda)^2-\Delta^2=0 \]
-    \[ \Rightarrow\;(E-\lambda)=\pm\Delta\;\Rightarrow\;\boxed{\lambda_\pm=E\pm\Delta} \]
-    縮退していた \(E\) が \(\pm\Delta\) に<strong>分裂</strong>した。
-  </div>
-
-  <div class="solstep">
-    <strong>② 固有ベクトル</strong>&nbsp; \((M-\lambda I)\mathbf v=0\) に代入。<br>
-    \(\lambda_+=E+\Delta\): 上段は \(-\Delta v_1+\Delta v_2=0\Rightarrow v_1=v_2\)。よって \(\mathbf v_+=\tfrac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}\)（対称）。<br>
-    \(\lambda_-=E-\Delta\): \(\Delta v_1+\Delta v_2=0\Rightarrow v_1=-v_2\)。よって \(\mathbf v_-=\tfrac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}\)（反対称）。
-  </div>
-
-  <div class="solstep">
-    <strong>③ 新基底で対角化</strong>&nbsp; 固有ベクトルを列に並べた \(U=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\) で
-    \[ U^\dagger M\,U=\begin{pmatrix}E+\Delta&0\\0&E-\Delta\end{pmatrix} \]
-    非対角（結合 \(\Delta\)）が消えた。この \(\{\mathbf v_+,\mathbf v_-\}\) が「エネルギーが確定する状態」。
-  </div>
-
-  <div class="example">
-    <strong>電気系アナロジー（超重要な直感）:</strong> これは<strong>同一の2つの共振器を弱く結合</strong>させた系と全く同じ。\(E\) が単体の共振周波数、\(\Delta\) が結合の強さ。結合すると縮退が解け、<strong>同相モード（\(1,1\)）</strong>と<strong>逆相モード（\(1,-1\)）</strong>の2つの規準モードに分裂し、周波数が \(E\pm\Delta\) にずれる。連成振り子・結合LC回路・2準位系のすべて同じ数学。<br>
-    <strong>だから:</strong> 「対角化」＝「結合した系の規準モードを探す」。角運動量の合成でも、\(\hat J^2\) の非対角項（交差項）を消す規準モードが「確定した \(J\) をもつ状態」になる。
-  </div>
-
-  <div class="caution">
-    <strong>試験でのミス:</strong>
-    <ul>
-      <li>固有ベクトルの<strong>規格化を忘れる</strong>（\(1/\sqrt2\) を落とす）。</li>
-      <li>\(\det[M-\lambda I]=0\) を \(\det M-\lambda=0\) と書く（\(\lambda\) は対角全部から引く）。</li>
-      <li>\(2\times2\) の固有値は「和＝トレース、積＝行列式」で検算できる: \(\lambda_++\lambda_-=2E=\mathrm{tr}\,M\)、\(\lambda_+\lambda_-=E^2-\Delta^2=\det M\)。</li>
-    </ul>
-  </div>
-
-  <p class="bridge">→ 次: 舞台を合成に移す。2つの角運動量を足すと \(\hat J^2\) に交差項が現れ、その対角化がここでやった線形代数そのものになる。</p>
+  <p class="bridge">→ ここから合成の本論。まず2つの角運動量を「足す」枠組みを作る。</p>
 </section>
 
 <!-- ============ 5 ============ -->
 <section>
-  <h2>5. 角運動量の加算・直積と全角運動量 <span class="badge star2">★★</span></h2>
+  <h2>5. 角運動量の加算：枠組み <span class="badge star2">★★</span></h2>
 
   <div class="key-point">
-    <strong>設定:</strong> 相互作用しない2つの粒子（あるいは軌道とスピン）。波動関数は<strong>直積</strong>で書ける:
-    \[ \psi(x_1,x_2,t)=\psi(x_1)e^{-iE_1t/\hbar}\,\psi(x_2)e^{-iE_2t/\hbar}\tag{6.145} \]
-    全角運動量は各成分を足したもの:
-    \[ \hat{\mathbf J}=\hat{\mathbf L}_1+\hat{\mathbf L}_2,\quad
-       \hat J^2=(\hat{\mathbf L}_1+\hat{\mathbf L}_2)^2=\hat L_1^2+2\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2+\hat L_2^2\tag{6.149} \]
-    \[ \hat J_z=\hat L_{1z}+\hat L_{2z}\tag{6.150} \]
+    <strong>設定:</strong> 相互作用しない2つの角運動量 \(\hat{\mathbf L}_1,\hat{\mathbf L}_2\)（スピン同士でも軌道＋スピンでもよい）。全角運動量を
+    \[ \hat{\mathbf J}=\hat{\mathbf L}_1+\hat{\mathbf L}_2 \]
+    で定義する。知りたいのは \(\hat{\mathbf J}^2\) と \(\hat J_z\) の固有状態 \(\psi_{(J,J_z)}\)。
   </div>
 
-  <h3>足し算が単純なもの・単純でないもの</h3>
+  <h3>直積（テンソル積）で状態空間を作る（式6.145）</h3>
 
-  <div class="derivation">
-    <p>運動量やエネルギーは<strong>ただ足すだけ</strong>で済む。たとえば全運動量は</p>
-    \[ \hat P_\text{tot}=\frac{\hbar}{i}(\nabla_1+\nabla_2),\qquad
-       \hat P_\text{tot}\,e^{ip_1\cdot r_1/\hbar}e^{ip_2\cdot r_2/\hbar}=(p_1+p_2)\,e^{ip_1\cdot r_1/\hbar}e^{ip_2\cdot r_2/\hbar}\tag{6.147,6.148} \]
-    <p>ところが<strong>角運動量は事情が違う</strong>。求めたいのは、全角運動量の固有状態 \(\psi_{(J,J_z)}\):</p>
-    \[ \hat J^2\psi_{(J,J_z)}=J(J+1)\hbar^2\psi_{(J,J_z)}\tag{6.151} \]
-    \[ \hat J_z\psi_{(J,J_z)}=J_z\hbar\,\psi_{(J,J_z)}\tag{6.152} \]
-    <p>基底には各粒子が \(\hat L_1^2,\hat L_2^2,\hat L_{1z},\hat L_{2z}\) の固有状態であるもの、すなわち単純積 \(Y_{l_1,m_1}Y_{l_2,m_2}\) をとる。\(l_1,l_2\) は固定し、\(m_1,m_2\) を動かす。</p>
-  </div>
+  <p>相互作用しない2粒子の波動関数は、それぞれの状態の<strong>積</strong>で書ける:</p>
+  \[ \psi(x_1,x_2)=\psi(x_1)\,\psi(x_2) \]
+  <p>角運動量では、粒子1が \(Y_{l_1,m_1}\)、粒子2が \(Y_{l_2,m_2}\) の状態なら、合成系の基底は積 \(Y_{l_1,m_1}Y_{l_2,m_2}\)。\(l_1,l_2\) を固定すると、\(m_1\) が \(2l_1+1\) 通り、\(m_2\) が \(2l_2+1\) 通りで、<strong>合計 \((2l_1+1)(2l_2+1)\) 個の積状態</strong>が状態空間の基底になる。</p>
+
+  <h3>\(\hat{\mathbf J}^2\) と \(\hat J_z\)（式6.149, 6.150）</h3>
+
+  \[ \hat{\mathbf J}^2=(\hat{\mathbf L}_1+\hat{\mathbf L}_2)^2=\hat{\mathbf L}_1^2+2\,\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2+\hat{\mathbf L}_2^2 \]
+  \[ \hat J_z=\hat L_{1z}+\hat L_{2z} \]
+  <p>求めたい固有値方程式（式6.151, 6.152）は</p>
+  \[ \hat{\mathbf J}^2\psi_{(J,J_z)}=J(J+1)\hbar^2\,\psi_{(J,J_z)} \]
+  \[ \hat J_z\psi_{(J,J_z)}=J_z\hbar\,\psi_{(J,J_z)} \]
 
   <div class="example">
-    <strong>直積の意味（情報系）:</strong> 2粒子の状態空間は、各粒子の空間の<strong>テンソル積</strong>。\(l_1=1\)（3状態）と \(l_2=\tfrac12\)（2状態）なら合成空間は \(3\times2=6\) 次元。基底は \(|m_1\rangle\otimes|m_2\rangle\) の全組み合わせ。2ビットのレジスタが \(2\times2=4\) 状態を張るのと同じ数え方。
+    <strong>情報系アナロジー:</strong> 2つの qubit を組むと状態空間は \(2\times2=4\) 次元（テンソル積）。この4次元が「三重項（\(J=1\)、3状態）＋一重項（\(J=0\)、1状態）」に分かれるのが、まさにスピン1/2×1/2の合成。<strong>直積空間を \(J\) ごとのブロックに組み替える</strong>のが角運動量合成の正体。
   </div>
 
   <div class="caution">
-    <strong>誤解しやすい点:</strong> 「相互作用しない」＝「2粒子が無関係」ではない。角運動量の<strong>合成</strong>という視点では、\(\hat J^2\) を通じて2つは代数的に絡む（次の要点）。相互作用ゼロでも \(\hat J^2\) の固有状態は単純積の重ね合わせになる。
+    <strong>誤解しやすい点:</strong> \(\hat J_z=\hat L_{1z}+\hat L_{2z}\) は単純な和でよい（\(z\) 成分は足すだけ）。だが \(\hat{\mathbf J}^2\ne\hat{\mathbf L}_1^2+\hat{\mathbf L}_2^2\)。<strong>交差項 \(2\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2\) が邪魔をする</strong>。ここが次の要点の核心。
   </div>
 
-  <p class="bridge">→ 次: なぜ単純積では済まないのか。犯人は \(\hat J^2\) の交差項 \(\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2\)。</p>
+  <p class="bridge">→ 次: なぜ単純な積 \(Y_{l_1,m_1}Y_{l_2,m_2}\) だけでは \(\hat{\mathbf J}^2\) の固有状態にならないのか。交差項の中身を見る。</p>
 </section>
 
 <!-- ============ 6 ============ -->
 <section>
-  <h2>6. 単純積は \(\hat J_z\) 固有だが \(\hat J^2\) 固有でない <span class="badge star2">★★</span></h2>
+  <h2>6. 単純積の困難：\(\hat J_z\) 固有だが \(\hat{\mathbf J}^2\) 固有でない <span class="badge star2">★★</span></h2>
 
   <div class="key-point">
-    <strong>核心:</strong> 単純積 \(Y_{l_1,m_1}Y_{l_2,m_2}\) は
+    <strong>結論:</strong> 単純積 \(Y_{l_1,m_1}Y_{l_2,m_2}\) は
     <ul>
-      <li>\(\hat J_z\) の固有状態<strong>である</strong>（固有値 \(J_z=(m_1+m_2)\hbar\)）</li>
-      <li>\(\hat J^2\) の固有状態<strong>ではない</strong>（交差項 \(\hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2\) が \(m_1,m_2\) を動かすため）</li>
+      <li>\(\hat J_z\) の固有状態<strong>である</strong>（固有値 \((m_1+m_2)\hbar\)）</li>
+      <li>\(\hat{\mathbf J}^2\) の固有状態<strong>ではない</strong>（交差項が \(m_1,m_2\) を混ぜる）</li>
     </ul>
+    だから \(\hat{\mathbf J}^2\) の固有状態は、単純積の<strong>線形結合</strong>で作る必要がある。
   </div>
 
-  <h3>\(\hat J_z\) は素直</h3>
+  <h3>\(\hat J_z\) は簡単（式6.153-6.155）</h3>
+
+  \[ \hat J_z\,Y_{l_1,m_1}Y_{l_2,m_2}=(\hat L_{1z}+\hat L_{2z})Y_{l_1,m_1}Y_{l_2,m_2}=(m_1+m_2)\hbar\,Y_{l_1,m_1}Y_{l_2,m_2} \]
+  <p>各因子が自分の \(\hat L_z\) の固有関数だから、和 \(J_z=m_1+m_2\) が固有値。<strong>これはいつでも成り立つ</strong>。</p>
+
+  <h3>\(\hat{\mathbf J}^2\) は交差項で壊れる（式6.156-6.158）</h3>
 
   <div class="derivation">
-    \[ \hat J_z\,Y_{l_1,m_1}Y_{l_2,m_2}=(\hat L_{1z}+\hat L_{2z})Y_{l_1,m_1}Y_{l_2,m_2}=(m_1+m_2)\hbar\,Y_{l_1,m_1}Y_{l_2,m_2}\tag{6.153-155} \]
-    \(\hat L_{1z},\hat L_{2z}\) はそれぞれの \(Y\) に固有値を返すだけ。だから \(J_z=m_1+m_2\) は即座に確定する。
-  </div>
-
-  <h3>\(\hat J^2\) は素直でない — 交差項が犯人</h3>
-
-  <div class="derivation">
-    <p>交差項をあらわに書くと</p>
-    \[ \hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2=\hat L_{1x}\hat L_{2x}+\hat L_{1y}\hat L_{2y}+\hat L_{1z}\hat L_{2z}\tag{6.156} \]
-    <p>\(\hat L_x,\hat L_y\) を昇降演算子で書き換える（\(\hat L_x=\tfrac12(\hat L_++\hat L_-),\ \hat L_y=\tfrac1{2i}(\hat L_+-\hat L_-)\)）と、交差項は</p>
-    \[ \hat J^2=\hat L_1^2+\hat L_2^2+2\hat L_{1z}\hat L_{2z}+\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}\tag{6.157,6.158} \]
-    <p>ここで \(\hat L_{1+}\hat L_{2-}\) は「粒子1の \(m_1\) を \(+1\)、粒子2の \(m_2\) を \(-1\)」ずらす。つまり</p>
-    \[ \hat L_{1+}\hat L_{2-}\,Y_{l_1,m_1}Y_{l_2,m_2}\ \propto\ Y_{l_1,m_1+1}Y_{l_2,m_2-1} \]
-    <p>と<strong>別の積へ移す</strong>。だから単純積は \(\hat J^2\) をかけると自分自身に戻らない＝固有状態でない。移り先の係数は前回の関係式（6.159,6.160）:</p>
-    \[ \hat L_\pm Y_{l,m}=\hbar\sqrt{l(l+1)-m(m\pm1)}\,Y_{l,m\pm1} \]
+    <p>交差項をベクトル成分で書くと</p>
+    \[ \hat{\mathbf L}_1\!\cdot\!\hat{\mathbf L}_2=\hat L_{1x}\hat L_{2x}+\hat L_{1y}\hat L_{2y}+\hat L_{1z}\hat L_{2z} \]
+    <p>\(x,y\) 成分を昇降演算子で書き直す（\(\hat L_x=\tfrac12(\hat L_++\hat L_-)\), \(\hat L_y=\tfrac1{2i}(\hat L_+-\hat L_-)\)）と、\(\hat{\mathbf J}^2\) は</p>
+    \[ \hat{\mathbf J}^2=\hat{\mathbf L}_1^2+\hat{\mathbf L}_2^2+2\hat L_{1z}\hat L_{2z}+\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+} \]
+    <p>（式6.158）。ここで \(\hat L_{1+}\hat L_{2-}\) は「粒子1の \(m_1\) を \(+1\)、粒子2の \(m_2\) を \(-1\)」ずらす。<strong>これが状態を別の \((m_1',m_2')\) の積に移す</strong>ので、単純積は \(\hat{\mathbf J}^2\) の固有状態でない。</p>
   </div>
 
   <div class="example">
-    <strong>直感:</strong> \(\hat L_{1z}\hat L_{2z}\) の部分は \(m_1,m_2\) を保つ（対角）。\(\hat L_{1+}\hat L_{2-}\) と \(\hat L_{1-}\hat L_{2+}\) は「合計 \(m_1+m_2\) は保ったまま、内訳を \((m_1,m_2)\to(m_1\pm1,m_2\mp1)\) と交換する」項（非対角）。<strong>同じ \(J_z=m_1+m_2\) をもつ単純積どうしを混ぜる</strong>。これがまさに要点4の「結合＝非対角項」。
+    <strong>直感:</strong> \(\hat L_{1+}\hat L_{2-}\) は「粒子1が量子を1つ受け取り、粒子2が1つ手放す」。合計 \(m_1+m_2\) は保存する（だから \(\hat J_z\) は無事）が、内訳が入れ替わる。<strong>同じ \(J_z\) を持つ複数の積状態が、この交差項で混ざり合う</strong>。だから同じ \(J_z\) の中で対角化が必要になる。
   </div>
 
   <div class="caution">
-    <strong>誤解しやすい点:</strong> \(\hat L_{1+}\hat L_{2-}\) は \(J_z\) を変えない（\(+1-1=0\)）。だから混ざるのは<strong>同じ \(J_z\) の状態だけ</strong>。合成の対角化が \(J_z\) ごとに小さなブロックに分かれる理由がこれ。
+    <strong>誤解しやすい点:</strong> 「\(\hat{\mathbf J}^2\) が固有でない」＝「\(J\) が定まらない」。単純積は複数の \(J\) の重ね合わせ。逆に \(J_z=m_1+m_2\) だけは常に確定する。この非対称性（\(J_z\) はラク、\(J\) は難しい）が、合成問題の全構造を決める。
   </div>
 
-  <p class="bridge">→ 次: では「混ぜ方」の答え。許される \(J\) の値と、状態の総数がどうなるかを先に押さえる。</p>
+  <p class="bridge">→ 次: では許される \(J\) の値は何か。答えは「ベクトル和の最大〜最小」で、Clebsch-Gordan級数として書ける。</p>
 </section>
 
 <!-- ============ 7 ============ -->
 <section>
-  <h2>7. Clebsch-Gordan級数と許容 \(J\)・数え上げ <span class="badge star3">★★★</span></h2>
+  <h2>7. Clebsch-Gordan級数・許容 \(J\)・数え上げ <span class="badge star3">★★★ 得点源</span></h2>
 
   <div class="key-point">
-    <strong>Clebsch-Gordan（CG）級数:</strong> 全角運動量の固有状態は、単純積の線形結合で書ける:
-    \[ \psi_{(J,J_z)}=\sum_{m_1=-l_1}^{l_1}\sum_{m_2=-l_2}^{l_2}
-       C(J,J_z:l_1,m_1,l_2,m_2)\,Y_{l_1,m_1}Y_{l_2,m_2}\tag{6.161} \]
-    係数 \(C(\cdots)\) が<strong>Clebsch-Gordan係数</strong>。<br>
-    <strong>許される \(J\) の値（丸暗記の対象）:</strong>
-    \[ J=|l_1-l_2|,\ |l_1-l_2|+1,\ \dots,\ l_1+l_2 \qquad(|l_1-l_2|\le J\le l_1+l_2)\tag{6.162,6.163} \]
+    <strong>覚える結論（式6.162, 6.163）:</strong> \(l_1,l_2\) を合成したとき、全角運動量量子数 \(J\) がとり得る値は
+    \[ J=|l_1-l_2|,\ |l_1-l_2|+1,\ \dots,\ l_1+l_2 \]
+    つまり \(|l_1-l_2|\le J\le l_1+l_2\) を1刻みで。<strong>各 \(J\) は1回ずつ現れる。</strong>
   </div>
 
-  <h3>2つの制約でCG係数はほぼ絞られる</h3>
+  <h3>Clebsch-Gordan級数（式6.161）</h3>
+
+  <p>固有状態は単純積の線形結合で書ける:</p>
+  \[ \psi_{(J,J_z)}=\sum_{m_1}\sum_{m_2}C(J,J_z;l_1,m_1,l_2,m_2)\,Y_{l_1,m_1}Y_{l_2,m_2} \]
+  <p>係数 \(C\) が<strong>Clebsch-Gordan係数</strong>。要点6より、\(J_z\ne m_1+m_2\) の項は必ず係数ゼロ（式6.165）。だから和は実質「\(m_1+m_2=J_z\)」の項だけ。</p>
+
+  <div class="example">
+    <strong>なぜ最大が \(l_1+l_2\)、最小が \(|l_1-l_2|\) か（ベクトル和の直感）:</strong> 古典ベクトルの和で、2本の矢印 \(\hat{\mathbf L}_1,\hat{\mathbf L}_2\) が
+    <ul>
+      <li>同じ向き（平行）→ 長さ最大 → \(J=l_1+l_2\)</li>
+      <li>逆向き（反平行）→ 長さ最小 → \(J=|l_1-l_2|\)</li>
+    </ul>
+    その間の角度が量子化されて、\(J\) は1刻みの整数（or 半整数）ステップで並ぶ。講義スライドの3本の矢印図（Norm最大＝平行、Norm最小＝反平行）がこれ。
+  </div>
+
+  <h3>数え上げ：次元は保存する（式6.164）</h3>
 
   <div class="derivation">
-    <ul>
-      <li><strong>\(J_z\) 保存:</strong> \(C=0\) unless \(J_z=m_1+m_2\)（6.165）。だから和は実質1重。要点6の「\(J_z\) が変わらない」の帰結。</li>
-      <li><strong>三角条件:</strong> \(J\) は \(|l_1-l_2|\) から \(l_1+l_2\) まで、1刻み。</li>
-    </ul>
+    <p>単純積の総数は \((2l_1+1)(2l_2+1)\)。組み替え後の \(J\) ブロックの状態数の合計もこれに一致しなければならない（次元は基底を変えても不変）:</p>
+    \[ \sum_{J=|l_1-l_2|}^{l_1+l_2}(2J+1)=(2l_1+1)(2l_2+1) \]
+    <p><strong>これが「許容 \(J\) が正しいか」の検算</strong>。試験で \(J\) の値を並べたら、この和で必ず検算する。</p>
   </div>
 
-  <div class="example">
-    <strong>ベクトル模型（スライドの矢印図）:</strong> 古典的にベクトル \(\hat{\mathbf L}_1,\hat{\mathbf L}_2\) を足すと、合成 \(\hat{\mathbf J}\) の長さは相対角度で変わる。
-    <ul>
-      <li>2本が<strong>平行</strong>（同じ向き）: \(|\mathbf J|\) 最大 → \(J=l_1+l_2\)（Norm最大）。</li>
-      <li>2本が<strong>反平行</strong>（逆向き）: \(|\mathbf J|\) 最小 → \(J=|l_1-l_2|\)（Norm最小）。</li>
-      <li>その中間が1刻みで許される。</li>
-    </ul>
-    量子版では「向き」が飛び飛びなので \(J\) も飛び飛び。
+  <h3>典型問題（過去問の定番①）</h3>
+
+  <div class="problem">
+    <strong>例A（2006問5・2018本試問1）:</strong> \(p\) 軌道の電子（\(l=1\)）とスピン（\(s=1/2\)）。\(\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}\) で \(J\) のとり得る値をすべて答えよ。
+  </div>
+  <div class="solstep">
+    \(l_1=1,\ l_2=\tfrac12\)。\(|1-\tfrac12|\le J\le 1+\tfrac12\) より
+    \[ J=\tfrac12,\ \tfrac32 \]
+    <strong>検算:</strong> \((2\cdot1+1)(2\cdot\tfrac12+1)=3\cdot2=6\)。一方 \(\sum(2J+1)=(2\cdot\tfrac12+1)+(2\cdot\tfrac32+1)=2+4=6\)。✓ 一致。
   </div>
 
-  <h3>数え上げ（状態数の保存）— 検算に必須</h3>
-
-  <div class="key-point">
-    合成しても状態の総数は変わらない:
-    \[ \sum_{J=|l_1-l_2|}^{l_1+l_2}(2J+1)=(2l_1+1)(2l_2+1)\tag{6.164} \]
-    左辺は「各 \(J\) が \(2J+1\) 個の \(J_z\) をもつ」和、右辺は「元の単純積の総数（直積の次元）」。
+  <div class="problem">
+    <strong>例B（2007/2008/2010/2018救済のスピン合成）:</strong> スピン \(s_1=s_2=\tfrac12\) の合成 \(\hat{\mathbf S}=\hat{\mathbf S}_1+\hat{\mathbf S}_2\)。\(S\) のとり得る値をすべて答えよ。
   </div>
-
-  <div class="example">
-    <strong>具体例1: スピン合成 \(l_1=l_2=\tfrac12\)</strong><br>
-    許容 \(J\): \(|{\tfrac12}-{\tfrac12}|=0\) から \(\tfrac12+\tfrac12=1\) まで → \(J=0,1\)。<br>
-    数え上げ: \((2\cdot1+1)+(2\cdot0+1)=3+1=4=(2\cdot\tfrac12+1)^2=2\times2\)。✓<br>
-    → \(J=1\)（<strong>三重項</strong>, 3状態）＋ \(J=0\)（<strong>一重項</strong>, 1状態）。<br><br>
-    <strong>具体例2: \(J=L+S\)（\(l=1,\ s=\tfrac12\)）＝過去問2006(5)/2018本試(1)</strong><br>
-    許容 \(J\): \(|1-\tfrac12|=\tfrac12\) から \(1+\tfrac12=\tfrac32\) まで → \(J=\tfrac12,\tfrac32\)。<br>
-    数え上げ: \((2\cdot\tfrac32+1)+(2\cdot\tfrac12+1)=4+2=6=(2\cdot1+1)(2\cdot\tfrac12+1)=3\times2\)。✓<br>
-    → \(J=\tfrac32\)（4状態）＋ \(J=\tfrac12\)（2状態）。「\(p_{3/2}\) と \(p_{1/2}\)」の起源。
+  <div class="solstep">
+    \(|\tfrac12-\tfrac12|\le S\le \tfrac12+\tfrac12\) より
+    \[ S=0,\ 1 \]
+    <strong>検算:</strong> \((2)(2)=4\)。\(\sum(2S+1)=(2\cdot0+1)+(2\cdot1+1)=1+3=4\)。✓ <strong>\(S=1\)（三重項、3状態）＋ \(S=0\)（一重項、1状態）</strong>。
   </div>
 
   <div class="caution">
-    <strong>試験でのミス:</strong>
+    <strong>試験でよくあるミス:</strong>
     <ul>
-      <li>許容 \(J\) の下限を \(0\) と早合点する → 正しくは \(|l_1-l_2|\)。\(l_1\ne l_2\) なら \(0\) にならない。</li>
-      <li>「\(J\) の値を全部答えよ」は合成問題の第1問の定番。数え上げ \(\sum(2J+1)=(2l_1+1)(2l_2+1)\) で必ず検算する。</li>
-      <li>\(J\) は整数とは限らない（半整数どうしの和は整数、整数＋半整数は半整数）。</li>
+      <li>最小値を \(l_1-l_2\)（負になりうる）と書く → 正しくは<strong>絶対値</strong> \(|l_1-l_2|\)。</li>
+      <li>刻み幅を間違える。\(J\) は<strong>1刻み</strong>（\(l_1+l_2,\ l_1+l_2-1,\dots\)）。整数＋半整数なら \(J\) は半整数、整数＋整数なら整数。</li>
+      <li>数え上げの検算を省く。\(\sum(2J+1)=(2l_1+1)(2l_2+1)\) を書けば部分点も取りやすい。</li>
     </ul>
   </div>
 
-  <p class="bridge">→ 次: では実際に状態を作る。要点4の対角化が、ここで \(2\times2\) の永年方程式として現れる。</p>
+  <p class="bridge">→ 次: 実際に \(\hat{\mathbf J}^2\) の固有状態を作る。最大 \(J_z\) から始めて対角化する（要点4の道具を使う）。</p>
 </section>
 
 <!-- ============ 8 ============ -->
 <section>
-  <h2>8. 対角化で合成状態を作る（2×2永年方程式） <span class="badge star3">★★★ 本命</span></h2>
+  <h2>8. 最大 \(J_z\) からの対角化 → 三重項/一重項 <span class="badge star3">★★★</span></h2>
 
   <div class="key-point">
-    <strong>手続き:</strong> \(J_z\) の値ごとに、その \(J_z\) をもつ単純積を基底にして \(\hat J^2\) を行列 \(M\) で表し、対角化する。固有値 \(=J(J+1)\hbar^2\) から \(J\) が、固有ベクトルから \(\psi_{(J,J_z)}\) が出る。
-  </div>
-
-  <h3>ステップ構造（一般論, 式6.166-182）</h3>
-
-  <div class="spine">
-    <h4>合成状態の作り方（対角化ルート）</h4>
+    <strong>戦略:</strong> \(J_z=m_1+m_2\) を大きい方から見ていく。
     <ol>
-      <li><strong>最大 \(J_z=l_1+l_2\) は単一状態:</strong> \(\psi_{(J,J_{z,\max})}=Y_{l_1,l_1}Y_{l_2,l_2}\)（6.166）。混ざる相手がいないので、これ自体が \(\hat J^2\) の固有状態で \(J=l_1+l_2\)（6.167-170）。</li>
-      <li><strong>次の \(J_z=l_1+l_2-1\) は2項:</strong> \(\psi=\alpha\,Y_{l_1,l_1-1}Y_{l_2,l_2}+\beta\,Y_{l_1,l_1}Y_{l_2,l_2-1}\)（6.171）。同じ \(J_z\) をもつ単純積が2つあるので混ざる。</li>
-      <li><strong>\(\hat J^2\psi=J(J+1)\hbar^2\psi\) を課すと 2×2 の固有値問題:</strong>
-        \[ M\begin{pmatrix}\alpha\\\beta\end{pmatrix}=J(J+1)\begin{pmatrix}\alpha\\\beta\end{pmatrix}\tag{6.173} \]
-        \[ \det[M-J(J+1)I]=0\tag{6.174} \]
-        （\(M\) の要素は要点6の交差項を単純積に作用させて出す。単位は \(\hbar^2\)。）</li>
-      <li><strong>固有値は2つ:</strong> \(J=l_1+l_2\) と \(J=l_1+l_2-1\)（6.178-180）。固有ベクトルが直交する2状態 \(\psi_{(l_1+l_2,\,l_1+l_2-1)}\) と \(\psi_{(l_1+l_2-1,\,l_1+l_2-1)}\)（6.181,6.182）。</li>
-      <li><strong>さらに下の \(J_z\) へ:</strong> 3項→3×3、と次元が増える。各ブロックを対角化していく。</li>
+      <li>最大 \(J_z=l_1+l_2\) は<strong>積が1個だけ</strong> → それが \(J=l_1+l_2\) の最上位状態（対角化不要）</li>
+      <li>次の \(J_z=l_1+l_2-1\) は<strong>積が2個</strong> → この \(2\times2\) を対角化して \(J=l_1+l_2\) と \(J=l_1+l_2-1\) に分ける</li>
+      <li>以下、\(J_z\) を下げるごとに部分空間が大きくなり、順に対角化して新しい \(J\) を拾う</li>
     </ol>
-    <p style="font-size:0.9em;color:#a15;"><strong>注（スライドの誤植）:</strong> 配布スライドの \(M_{11},M_{22}\)（式6.175,6.177）は添字 \(l_1/l_2\) の取り違えがある。正しくは要点6の交差項を \(Y_{l_1,l_1-1}Y_{l_2,l_2}\) と \(Y_{l_1,l_1}Y_{l_2,l_2-1}\) に作用させて求める（下の実演で正しい手順を示す）。固有値が \(J=l_1+l_2,\ l_1+l_2-1\) になる結論は正しい。</p>
   </div>
 
-  <h3>完全実演: 2つのスピン1/2の合成（\(J_z=0\) ブロック）</h3>
+  <h3>最大状態（式6.166-6.170）</h3>
 
-  <p>過去問（2007/2008/2010/2018）のスピン合成の心臓部。\(l_1=l_2=\tfrac12\)。記号 \(|{\uparrow\downarrow}\rangle\equiv\chi_1^{(+)}\chi_2^{(-)}\)、\(|{\downarrow\uparrow}\rangle\equiv\chi_1^{(-)}\chi_2^{(+)}\)。両方 \(S_z=(+\tfrac12-\tfrac12)\hbar=0\)。この2状態が混ざる。</p>
+  <p>\(J_z=l_1+l_2\)（最大）を作れる積は \(Y_{l_1,l_1}Y_{l_2,l_2}\) の1個だけ。これは \(\hat{\mathbf J}^2\) の固有状態でもあり、直接計算で</p>
+  \[ \hat{\mathbf J}^2\,\psi_{(J,J_{z,\max})}=(l_1+l_2)(l_1+l_2+1)\hbar^2\,\psi_{(J,J_{z,\max})} \]
+  <p>となる（交差項 \(\hat L_{1+}\hat L_{2-}\) 等は最大状態を消す）。よって \(J=l_1+l_2\)（式6.170）。<strong>最大 \(J\) はここで確定</strong>。</p>
+
+  <h3>次の \(J_z\) で \(2\times2\) 対角化（式6.171-6.182）</h3>
 
   <div class="derivation">
-    <p>合成の \(\hat S^2\)（要点6の形, \(L\to S\)）:</p>
-    \[ \hat S^2=\hat S_1^2+\hat S_2^2+2\hat S_{1z}\hat S_{2z}+\hat S_{1+}\hat S_{2-}+\hat S_{1-}\hat S_{2+} \]
-    <p>各部品: \(\hat S_1^2=\hat S_2^2=\tfrac34\hbar^2\)、\(\hat S_{iz}\) は \(\pm\tfrac\hbar2\)、\(\hat S_\pm\) は \(\hbar\) を掛けて反転（要点3）。</p>
-    <p><strong>\(\hat S^2|{\uparrow\downarrow}\rangle\) を計算:</strong></p>
-    \[ \begin{aligned}
-    (\hat S_1^2+\hat S_2^2)|{\uparrow\downarrow}\rangle&=\tfrac{3}{2}\hbar^2|{\uparrow\downarrow}\rangle\\
-    2\hat S_{1z}\hat S_{2z}|{\uparrow\downarrow}\rangle&=2\!\left(\tfrac{\hbar}{2}\right)\!\left(-\tfrac{\hbar}{2}\right)|{\uparrow\downarrow}\rangle=-\tfrac{\hbar^2}{2}|{\uparrow\downarrow}\rangle\\
-    \hat S_{1+}\hat S_{2-}|{\uparrow\downarrow}\rangle&=0\quad(\hat S_{2-}|{\downarrow}\rangle_2=0)\\
-    \hat S_{1-}\hat S_{2+}|{\uparrow\downarrow}\rangle&=\hbar^2|{\downarrow\uparrow}\rangle\quad(\hat S_{2+}|{\downarrow}\rangle_2=\hbar|{\uparrow}\rangle_2,\ \hat S_{1-}|{\uparrow}\rangle_1=\hbar|{\downarrow}\rangle_1)
-    \end{aligned} \]
-    \[ \therefore\ \hat S^2|{\uparrow\downarrow}\rangle=\left(\tfrac32-\tfrac12\right)\hbar^2|{\uparrow\downarrow}\rangle+\hbar^2|{\downarrow\uparrow}\rangle=\hbar^2|{\uparrow\downarrow}\rangle+\hbar^2|{\downarrow\uparrow}\rangle \]
-    <p>対称的に \(\hat S^2|{\downarrow\uparrow}\rangle=\hbar^2|{\downarrow\uparrow}\rangle+\hbar^2|{\uparrow\downarrow}\rangle\)。基底 \(\{|{\uparrow\downarrow}\rangle,|{\downarrow\uparrow}\rangle\}\) での行列（単位 \(\hbar^2\)）:</p>
-    \[ M=\begin{pmatrix}1&1\\1&1\end{pmatrix} \]
+    <p>\(J_z=l_1+l_2-1\) を作れる積は<strong>2個</strong>: \(Y_{l_1,l_1-1}Y_{l_2,l_2}\) と \(Y_{l_1,l_1}Y_{l_2,l_2-1}\)。線形結合（式6.171）</p>
+    \[ \psi_{(J,J_z)}=\alpha\,Y_{l_1,l_1-1}Y_{l_2,l_2}+\beta\,Y_{l_1,l_1}Y_{l_2,l_2-1} \]
+    <p>に \(\hat{\mathbf J}^2\) を作用させると、\(\alpha,\beta\) に対する固有値問題（式6.173）</p>
+    \[ M\begin{pmatrix}\alpha\\\beta\end{pmatrix}=J(J+1)\begin{pmatrix}\alpha\\\beta\end{pmatrix} \]
+    <p>になる。意味のある解を持つ条件が<strong>永年方程式</strong>（式6.174、要点4と同じ形）:</p>
+    \[ \det[M-J(J+1)I]=0 \]
+    <p>行列 \(M\)（\(\hbar^2\) 単位）の要素は、\(\hat{\mathbf J}^2=\hat{\mathbf L}_1^2+\hat{\mathbf L}_2^2+2\hat L_{1z}\hat L_{2z}+\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}\) を2つの積状態に作用させて求める:</p>
+    \[ M_{11}=l_1(l_1+l_2+1)+l_2(l_1+l_2-1),\qquad M_{22}=l_2(l_1+l_2+1)+l_1(l_1+l_2-1) \]
+    \[ M_{12}=M_{21}=2\sqrt{l_1 l_2} \]
+    <p>（対角は \(\hat{\mathbf L}_1^2+\hat{\mathbf L}_2^2+2\hat L_{1z}\hat L_{2z}\) から、非対角は交差項 \(\hat L_{1\pm}\hat L_{2\mp}\) から出る）。この \(2\times2\) を対角化すると2つの固有値が出て（式6.178, 6.179）</p>
+    \[ J(J+1)=(l_1+l_2)(l_1+l_2+1)\ \Rightarrow\ J=l_1+l_2 \]
+    \[ J(J+1)=(l_1+l_2)(l_1+l_2-1)\ \Rightarrow\ J=l_1+l_2-1 \]
+    <p>固有ベクトルから規格化状態（式6.181, 6.182）が決まり、2つは<strong>互いに直交</strong>する:</p>
+    \[ \psi_{(l_1+l_2,\,l_1+l_2-1)}=\sqrt{\tfrac{l_1}{l_1+l_2}}\,Y_{l_1,l_1-1}Y_{l_2,l_2}+\sqrt{\tfrac{l_2}{l_1+l_2}}\,Y_{l_1,l_1}Y_{l_2,l_2-1} \]
+    \[ \psi_{(l_1+l_2-1,\,l_1+l_2-1)}=\sqrt{\tfrac{l_2}{l_1+l_2}}\,Y_{l_1,l_1-1}Y_{l_2,l_2}-\sqrt{\tfrac{l_1}{l_1+l_2}}\,Y_{l_1,l_1}Y_{l_2,l_2-1} \]
   </div>
 
+  <h3>完全な実例：スピン1/2 × スピン1/2（三重項/一重項）</h3>
+
+  <p>\(l_1=l_2=\tfrac12\) で上の一般論をなぞる。\(|{\uparrow}\rangle=\chi^{(+)}\), \(|{\downarrow}\rangle=\chi^{(-)}\) と略記。<strong>過去問2010の \(4\times4\) 対角化の心臓部がこの \(2\times2\)</strong>。</p>
+
   <div class="derivation">
-    <p><strong>対角化（要点4と全く同じ手順）:</strong></p>
-    \[ \det[M-\lambda I]=(1-\lambda)^2-1=0\;\Rightarrow\;\lambda=2,\,0 \]
+    <p><strong>Step 1（最大 \(S_z=1\)）:</strong> 積は \(|{\uparrow}{\uparrow}\rangle\) の1個だけ → これが \(|S=1,S_z=1\rangle\)。</p>
+    <p><strong>Step 2（\(S_z=0\) の部分空間）:</strong> 積は \(|{\uparrow}{\downarrow}\rangle\) と \(|{\downarrow}{\uparrow}\rangle\) の2個。\(\hat{\mathbf S}^2=\hat{\mathbf S}_1^2+\hat{\mathbf S}_2^2+2\hat S_{1z}\hat S_{2z}+\hat S_{1+}\hat S_{2-}+\hat S_{1-}\hat S_{2+}\) を作用させると（\(\hbar^2\) 単位）:</p>
+    \[ \hat{\mathbf S}^2|{\uparrow}{\downarrow}\rangle=\big(\tfrac34+\tfrac34+2\cdot\tfrac12\cdot(-\tfrac12)\big)|{\uparrow}{\downarrow}\rangle+|{\downarrow}{\uparrow}\rangle=1\cdot|{\uparrow}{\downarrow}\rangle+|{\downarrow}{\uparrow}\rangle \]
+    <p>（対角 \(=\tfrac34+\tfrac34-\tfrac12=1\)、非対角は \(\hat S_{1-}\hat S_{2+}|{\uparrow}{\downarrow}\rangle=\hbar^2|{\downarrow}{\uparrow}\rangle\)）。同様に \(\hat{\mathbf S}^2|{\downarrow}{\uparrow}\rangle=1\cdot|{\downarrow}{\uparrow}\rangle+|{\uparrow}{\downarrow}\rangle\)。基底 \(\{|{\uparrow}{\downarrow}\rangle,|{\downarrow}{\uparrow}\rangle\}\) で</p>
+    \[ M=\begin{pmatrix}1&1\\1&1\end{pmatrix}\ (\text{単位}\ \hbar^2) \]
+    <p><strong>これは要点4の \(a=b=1,\ c=1\) そのもの</strong>。永年方程式 \(\det[M-\lambda I]=(1-\lambda)^2-1=0\) → \(\lambda=0,2\)。</p>
     <ul>
-      <li>\(\lambda=2\): \(J(J+1)=2\Rightarrow J=1\)。固有ベクトル \(\tfrac1{\sqrt2}(1,1)\) → \(\psi_{(1,0)}=\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle)\)（<strong>三重項</strong>の \(S_z=0\) 成分）。</li>
-      <li>\(\lambda=0\): \(J(J+1)=0\Rightarrow J=0\)。固有ベクトル \(\tfrac1{\sqrt2}(1,-1)\) → \(\psi_{(0,0)}=\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)\)（<strong>一重項</strong>）。</li>
+      <li>\(\lambda=2\): \(J(J+1)=2\Rightarrow J=1\)、固有ベクトル \(\tfrac1{\sqrt2}(1,1)\) → \(|S=1,S_z=0\rangle=\tfrac1{\sqrt2}(|{\uparrow}{\downarrow}\rangle+|{\downarrow}{\uparrow}\rangle)\)</li>
+      <li>\(\lambda=0\): \(J(J+1)=0\Rightarrow J=0\)、固有ベクトル \(\tfrac1{\sqrt2}(1,-1)\) → \(|S=0,S_z=0\rangle=\tfrac1{\sqrt2}(|{\uparrow}{\downarrow}\rangle-|{\downarrow}{\uparrow}\rangle)\)</li>
     </ul>
-    <p>残りの状態は端の単一状態: \(\psi_{(1,1)}=|{\uparrow\uparrow}\rangle\)、\(\psi_{(1,-1)}=|{\downarrow\downarrow}\rangle\)。合わせて</p>
-    \[ \underbrace{\{|{\uparrow\uparrow}\rangle,\ \tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle),\ |{\downarrow\downarrow}\rangle\}}_{J=1\ (\text{三重項, 対称})}\ ,\quad
-       \underbrace{\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)}_{J=0\ (\text{一重項, 反対称})} \]
+    <p><strong>Step 3（最下位 \(S_z=-1\)）:</strong> \(|{\downarrow}{\downarrow}\rangle\) → \(|S=1,S_z=-1\rangle\)。</p>
   </div>
+
+  <table>
+    <tr><th>\(S\)</th><th>\(S_z\)</th><th>状態</th><th>名前</th></tr>
+    <tr><td>1</td><td>\(+1\)</td><td>\(|{\uparrow}{\uparrow}\rangle\)</td><td rowspan="3">三重項<br>(triplet)</td></tr>
+    <tr><td>1</td><td>\(0\)</td><td>\(\tfrac1{\sqrt2}(|{\uparrow}{\downarrow}\rangle+|{\downarrow}{\uparrow}\rangle)\)</td></tr>
+    <tr><td>1</td><td>\(-1\)</td><td>\(|{\downarrow}{\downarrow}\rangle\)</td></tr>
+    <tr><td>0</td><td>\(0\)</td><td>\(\tfrac1{\sqrt2}(|{\uparrow}{\downarrow}\rangle-|{\downarrow}{\uparrow}\rangle)\)</td><td>一重項<br>(singlet)</td></tr>
+  </table>
 
   <div class="example">
-    <strong>要点4との対応:</strong> 摂動の \(\begin{smallmatrix}E&\Delta\\\Delta&E\end{smallmatrix}\) とスピン合成の \(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\) は<strong>同じ数学</strong>（対称行列の対角化）。同相モード \((1,1)\)＝三重項、逆相モード \((1,-1)\)＝一重項。<strong>結合LC回路の規準モード＝合成角運動量の確定状態</strong>、と1対1対応で覚えると忘れない。
+    <strong>過去問2010（\(4\times4\)）との接続:</strong> 基底 \(\{|{\uparrow}{\uparrow}\rangle,|{\uparrow}{\downarrow}\rangle,|{\downarrow}{\uparrow}\rangle,|{\downarrow}{\downarrow}\rangle\}\) での \(\hat{\mathbf S}^2\) は（\(\hbar^2\) 単位）\(|{\uparrow}{\uparrow}\rangle,|{\downarrow}{\downarrow}\rangle\) が固有値2の対角、真ん中の \(\{|{\uparrow}{\downarrow}\rangle,|{\downarrow}{\uparrow}\rangle\}\) が上の \(\begin{pmatrix}1&1\\1&1\end{pmatrix}\) ブロック。だから \(4\times4\) の固有値は \(2,2,2,0\)（\(J=1\) が3つ＝三重項、\(J=0\) が1つ＝一重項）。<strong>4×4を解く＝この2×2ブロックを解くこと</strong>。具体的な \(4\times4\) の完全な計算は次回のスコープだが、心臓部はここで完結している。
   </div>
 
   <div class="caution">
-    <strong>試験でのミス:</strong>
+    <strong>誤解しやすい点:</strong>
     <ul>
-      <li>\(\hat S^2\) の交差項を \(\hat S_{1x}\hat S_{2x}+\hat S_{1y}\hat S_{2y}\) のまま計算しようとして詰まる → 昇降演算子形 \(\hat S_{1+}\hat S_{2-}+\hat S_{1-}\hat S_{2+}\) に直すと機械的。</li>
-      <li>端の \(|{\uparrow\uparrow}\rangle,|{\downarrow\downarrow}\rangle\) は混ざらない（同じ \(J_z\) の相手がいない）→ そのまま \(J=1\) の固有状態。忘れず数える。</li>
-      <li>三重項＝対称・空間反対称、一重項＝反対称。Pauli原理（2電子問題）と直結するので符号を正確に。</li>
+      <li>\(S_z=0\) の状態が「2つある」ことを見落とす。三重項の \(S_z=0\)（対称・\(+\)）と一重項（反対称・\(-\)）は別物。符号が逆。</li>
+      <li>\(\hat{\mathbf S}^2\) の対角要素を \(\tfrac34+\tfrac34=\tfrac32\) で止めない。\(2\hat S_{1z}\hat S_{2z}\) の項（\(-\tfrac12\)）を必ず足す → 対角は1。</li>
+      <li>固有値 \(\lambda\) は \(J(J+1)\) であって \(J\) ではない。\(\lambda=2\to J=1\)、\(\lambda=0\to J=0\) と逆算する。</li>
     </ul>
   </div>
 
-  <p class="bridge">→ 次: 対角化を使わずに全状態を作る「\(\hat J_-\) を降ろす」ルート。過去問2008(5)/2018救済(5)はこちらの流儀で問われる。</p>
+  <p class="bridge">→ 次: 対角化の代わりに \(\hat J_-\) を「順次作用」させても同じ状態が作れる。過去問2008/2018救済の「\(\hat S_-\) を順次作用」型はこちら。</p>
 </section>
 
 <!-- ============ 9 ============ -->
@@ -645,100 +661,103 @@ svg { display: block; margin: 1em auto; }
   <h2>9. 全下降演算子 \(\hat J_-\) による系統的生成 <span class="badge star2">★★</span></h2>
 
   <div class="key-point">
-    <strong>もう一つのルート:</strong> 最大状態 \(\psi_{(J_\max,J_\max)}\) から出発し、全下降演算子 \(\hat J_-=\hat L_{1-}+\hat L_{2-}\) を繰り返し作用させて \(J_z\) を1ずつ下げる。同じ \(J_z\) の<strong>直交状態</strong>が次に小さい \(J\) の最大状態。これを繰り返すと全 \(\psi_{(J,J_z)}\) が出る。
+    <strong>もう一つの解法:</strong> 全下降演算子 \(\hat J_-=\hat L_{1-}+\hat L_{2-}\) を最上位状態に繰り返し作用させると、対角化なしで各 \(J\) の状態がはしご状に全部作れる（式6.183-6.185）。<strong>過去問の「\(\hat S_-\) を順次作用させて残りの波動関数を求めよ」型はこの手順そのもの。</strong>
   </div>
 
-  <h3>手順（式6.183-185）</h3>
+  <h3>手順（式6.183-6.185）</h3>
 
-  <div class="spine">
-    <h4>ハシゴ降ろし法</h4>
+  <div class="derivation">
     <ol>
-      <li><strong>出発:</strong> 最大 \(J_z=J_\max=l_1+l_2\) の単一状態 \(\psi_{(J_\max,J_\max)}=Y_{l_1,l_1}Y_{l_2,l_2}\)。</li>
-      <li><strong>降ろす:</strong> \(\hat J_-\) を作用。\(\hat J_-\) は通常の角運動量の性質を保つので
-        \[ \hat J_-\psi_{(J_\max,J_\max)}=\sqrt{2(l_1+l_2)}\,\hbar\,\psi_{(J_\max,J_\max-1)}\tag{6.183} \]
-        一方、右辺を直接計算すると（6.184,6.185）
-        \[ \hat J_-\psi_{(J_\max,J_\max)}=(\hat L_{1-}+\hat L_{2-})Y_{l_1,l_1}Y_{l_2,l_2}
-           =\sqrt{2l_1}\,Y_{l_1,l_1-1}Y_{l_2,l_2}+\sqrt{2l_2}\,Y_{l_1,l_1}Y_{l_2,l_2-1} \]
-        （\(\hbar\) 略）。両者を突き合わせて規格化係数を割ると \(\psi_{(J_\max,J_\max-1)}\) が確定。</li>
-      <li><strong>直交状態＝次の \(J\):</strong> 同じ \(J_z=J_\max-1\) をもち、上で作った状態に<strong>直交</strong>する線形結合が \(\psi_{(J_\max-1,\,J_\max-1)}\)（次に小さい \(J\) の頂点）。</li>
-      <li><strong>繰り返す:</strong> これら2状態に \(\hat J_-\) を作用させて \(J_z=J_\max-2\) を作り、直交状態が \(\psi_{(J_\max-2,J_\max-2)}\)。全状態ができるまで反復。</li>
+      <li><strong>最上位から出発:</strong> \(\psi_{(J_{\max},J_{\max})}=Y_{l_1,l_1}Y_{l_2,l_2}\)（\(J_{\max}=l_1+l_2\)）</li>
+      <li><strong>\(\hat J_-\) を作用:</strong> \(\hat J_-\) は「通常の角運動量」なので係数付きで1段下ろす:
+        \[ \hat J_-\,\psi_{(l_1+l_2,\,l_1+l_2)}=\sqrt{2(l_1+l_2)}\,\hbar\,\psi_{(l_1+l_2,\,l_1+l_2-1)} \]
+        一方 \(\hat J_-=\hat L_{1-}+\hat L_{2-}\) を右辺の積に直接作用させると
+        \[ (\hat L_{1-}+\hat L_{2-})Y_{l_1,l_1}Y_{l_2,l_2}=\sqrt{2l_1}\,Y_{l_1,l_1-1}Y_{l_2,l_2}+\sqrt{2l_2}\,Y_{l_1,l_1}Y_{l_2,l_2-1} \]
+        両者を突き合わせて規格化すると、要点8の式6.181と同じ \(\psi_{(l_1+l_2,\,l_1+l_2-1)}\) が出る。</li>
+      <li><strong>直交状態を拾う:</strong> 同じ \(J_z\) の部分空間で、いま作った状態に<strong>直交する</strong>線形結合が、1つ下の \(J\) の最上位状態 \(\psi_{(J_{\max}-1,\,J_{\max}-1)}\)（式6.182）。</li>
+      <li><strong>繰り返す:</strong> これら全部に再び \(\hat J_-\) を掛けて下ろし、直交で新しい \(J\) を拾う。全 \(\psi_{(J,J_z)}\) が埋まるまで続ける。</li>
     </ol>
-    <p><strong>注意:</strong> \(\hat J_-\) は最下段 \(J_z=-J\) にかけると \(0\)（状態を消す）。降ろしすぎに注意。</p>
+    <div class="caution" style="margin-top:0.6em;">
+      <strong>注意:</strong> \(\hat J_-\) は最下位 \(J_z=-J\) の状態に作用すると<strong>状態を消す</strong>（\(\hat J_-\psi_{(J,-J)}=0\)）。下ろしすぎに注意。
+    </div>
+  </div>
+
+  <h3>スピン1/2×1/2 での実演（過去問2008問5 / 2018救済問5）</h3>
+
+  <div class="problem">
+    <strong>問題:</strong> ①最大の \(S\) に対する \(\psi_{(S,S)}\) を求めよ。②これに \(\hat S_-\) を順次作用させて残りを求めよ。③途中で得る \(\psi_{(S,0)}\) に直交する波動関数を求めよ（＝小さい \(S\) の状態）。
+  </div>
+  <div class="solstep">
+    <p><strong>①</strong> 最大 \(S=1\)、\(\psi_{(1,1)}=|{\uparrow}{\uparrow}\rangle\)。</p>
+    <p><strong>②</strong> \(\hat S_-=\hat S_{1-}+\hat S_{2-}\) を作用（\(\hat S_-|{\uparrow}\rangle=\hbar|{\downarrow}\rangle\)）:</p>
+    \[ \hat S_-|{\uparrow}{\uparrow}\rangle=\hbar(|{\downarrow}{\uparrow}\rangle+|{\uparrow}{\downarrow}\rangle)\ \Rightarrow\ \psi_{(1,0)}=\tfrac1{\sqrt2}(|{\uparrow}{\downarrow}\rangle+|{\downarrow}{\uparrow}\rangle) \]
+    <p>もう一度で \(\psi_{(1,-1)}=|{\downarrow}{\downarrow}\rangle\)。</p>
+    <p><strong>③</strong> \(\psi_{(1,0)}\) に直交する \(S_z=0\) の状態:</p>
+    \[ \psi_{(0,0)}=\tfrac1{\sqrt2}(|{\uparrow}{\downarrow}\rangle-|{\downarrow}{\uparrow}\rangle) \]
+    <p>これが \(S=0\)（一重項）。要点8の対角化と<strong>まったく同じ答え</strong>に到達する。</p>
   </div>
 
   <div class="example">
-    <strong>スピン合成でなぞる（過去問2008(5)/2018救済(5)の流れ）:</strong>
-    <ol>
-      <li>頂点: \(\psi_{(1,1)}=|{\uparrow\uparrow}\rangle\)。</li>
-      <li>\(\hat S_-\) を作用: \(\hat S_-|{\uparrow\uparrow}\rangle=\hbar(|{\downarrow\uparrow}\rangle+|{\uparrow\downarrow}\rangle)\)。規格化して \(\psi_{(1,0)}=\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle)\)。</li>
-      <li>\(\psi_{(1,0)}\) に直交する \(S_z=0\) 状態が \(\psi_{(0,0)}=\tfrac1{\sqrt2}(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)\)（一重項）。</li>
-      <li>もう一度 \(\hat S_-\): \(\psi_{(1,-1)}=|{\downarrow\downarrow}\rangle\)。</li>
-    </ol>
-    要点8の対角化と<strong>同じ答え</strong>に着く。過去問の設問が「\(\psi_{(S,S)}\) を求め、\(\hat S_-\) を順次作用させ、\(\psi_{(S,0)}\) に直交する状態を求めよ」と誘導しているのは、このルートを踏ませているから。
+    <strong>2つの解法の使い分け:</strong>
+    <table>
+      <tr><th>問われ方</th><th>使う手法</th></tr>
+      <tr><td>「行列表現・固有値・固有ベクトルを求めよ」</td><td>要点4/8の対角化</td></tr>
+      <tr><td>「\(\hat S_-\) を順次作用させて求めよ」「直交する状態を求めよ」</td><td>要点9の \(\hat J_-\) 生成</td></tr>
+    </table>
+    どちらも答えは一致する。問題文の指定に合わせて選ぶ。
   </div>
 
   <div class="caution">
-    <strong>誤解しやすい点:</strong>
-    <ul>
-      <li>\(\hat J_-\) は<strong>両粒子に足し算で作用</strong>: \((\hat L_{1-}+\hat L_{2-})\)。片方だけにかけない。</li>
-      <li>直交状態を作るとき、位相・規格化を必ず整える。三重項と一重項の相対符号を間違えない。</li>
-      <li>「対角化ルート（要点8）」と「\(\hat J_-\) ルート（要点9）」は同じものの別解。過去問の設問文で<strong>どちらを要求しているか</strong>を読み取る（「行列表現・固有ベクトル」なら8、「\(\hat S_-\) を順次作用」なら9）。</li>
-    </ul>
+    <strong>誤解しやすい点:</strong> \(\hat S_-\) の係数を忘れて規格化が狂う。\(\hat S_-|{\uparrow}{\uparrow}\rangle\) は \(|{\downarrow}{\uparrow}\rangle+|{\uparrow}{\downarrow}\rangle\)（係数 \(\hbar\) が両項に）で、規格化定数 \(1/\sqrt2\) をつけて \(\psi_{(1,0)}\) にする。直交状態は「符号を逆にして規格化」で作る。
   </div>
-
-  <p class="bridge">→ 最後: これらの道具が過去問のどの問題にどう刺さるかを一望する。</p>
 </section>
 
-<!-- ============ 10 ============ -->
+<!-- ============ まとめ ============ -->
 <section>
-  <h2>10. 過去問への接続と第12回の守備範囲 <span class="badge star3">★★★</span></h2>
-
-  <div class="key-point">
-    <strong>この回で解ける土台:</strong> 行列表現（要点2,3）＋対角化（要点4,8）＋合成の一般論（要点5-7,9）で、過去問の合成系はすべて<strong>手順が見える</strong>。ただし「2電子スピンの 4×4 具体形」「\(J=L+S\) の具体行列」は<strong>次回講義</strong>の内容。第12回は<strong>一般論と 2×2 の実演</strong>まで。
-  </div>
-
-  <h3>過去問マッピング</h3>
-
-  <table>
-    <tr><th>過去問</th><th>内容</th><th>使う要点</th><th>第12回で足りるか</th></tr>
-    <tr><td>2007(5), 2008(5), 2018救済(5)</td><td>2スピン合成 \(\hat{\mathbf S}=\hat{\mathbf S}_1+\hat{\mathbf S}_2\): \(S\) の値・\(\psi_{(S,S_z)}\)・\(\hat S_\pm,\hat S_x,\hat S_y\) 行列</td><td>3, 7, 8, 9</td><td>一般論と 2×2 実演でカバー（要点8,9で実演済）</td></tr>
-    <tr><td>2010(5)</td><td>2スピン合成の <strong>4×4</strong>: \(\hat S^2\) の 4×4 行列・固有値・固有ベクトル・新基底・\(\hat S_z\) 対角化</td><td>4, 8</td><td>手順は同じ（\(J_z\) ごとにブロック対角）。具体 4×4 の全要素は次回。頂点2状態＋中央2×2で構成</td></tr>
-    <tr><td>2006(5), 2018本試(1)</td><td>\(J=L+S\)（\(l=1,s=\tfrac12\)）: \(J\) の値・\(J_z\)・\(\hat J^2,\hat J_z\) 固有値方程式・行列表現・固有ベクトル・\(\hat J_z,\hat J_x,\hat J_y\)</td><td>5, 7, 8</td><td>\(J=\tfrac12,\tfrac32\) の決定は要点7で即答。具体行列（6次元）は次回</td></tr>
-    <tr><td>2010(4), 2015(2), 2018本試(4)</td><td>縮退摂動の対角化（2×2, 3×3）</td><td>4</td><td>完全にカバー（要点4が本体）</td></tr>
-  </table>
+  <h2>まとめ: 試験当日の思考順序</h2>
 
   <div class="spine">
-    <h4>合成問題が出たときの思考順序</h4>
+    <h4>「\(J\)(or \(S\)) のとり得る値をすべて」が出たら</h4>
     <ol>
-      <li><strong>\(J\) の値を全部:</strong> \(J=|l_1-l_2|\dots l_1+l_2\)。数え上げ \(\sum(2J+1)=(2l_1+1)(2l_2+1)\) で検算。</li>
-      <li><strong>各 \(J\) の \(J_z\):</strong> \(J_z=-J,\dots,J\)（\(2J+1\) 個）。</li>
-      <li><strong>固有値方程式:</strong> \(\hat J^2\psi=J(J+1)\hbar^2\psi\)、\(\hat J_z\psi=J_z\hbar\psi\)。</li>
-      <li><strong>状態を作る:</strong> 端の \(J_z=\pm(l_1+l_2)\) は単一積。中間の \(J_z\) は同じ \(J_z\) の積を基底に \(\hat J^2\) を行列化 → 対角化（要点8）。または \(\hat J_-\) 降ろし＋直交化（要点9）。</li>
-      <li><strong>\(\hat J_z\) は新基底で対角:</strong> 固有ベクトルが \(J_z\) の固有状態でもあるので、新基底で \(\hat J_z\) は対角。対角成分が \(J_z\hbar\)。</li>
+      <li>\(|l_1-l_2|\le J\le l_1+l_2\) を1刻みで並べる</li>
+      <li>数え上げ \(\sum(2J+1)=(2l_1+1)(2l_2+1)\) で検算（部分点も稼げる）</li>
     </ol>
   </div>
 
-  <h3>暗記の最小セット（あとは導出）</h3>
+  <div class="spine">
+    <h4>「行列を対角化」型が出たら</h4>
+    <ol>
+      <li>基底を明記（例: \(\{|{\uparrow}{\downarrow}\rangle,|{\downarrow}{\uparrow}\rangle\}\)）</li>
+      <li>\(\hat{\mathbf J}^2=\hat{\mathbf L}_1^2+\hat{\mathbf L}_2^2+2\hat L_{1z}\hat L_{2z}+\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}\) を各基底に作用 → 行列 \(M\)</li>
+      <li>永年方程式 \(\det[M-\lambda I]=0\) で固有値 \(\lambda\)</li>
+      <li>\(\lambda=J(J+1)\) から \(J\) を逆算</li>
+      <li>各 \(\lambda\) で \((M-\lambda I)\mathbf v=0\) → 固有ベクトル（規格化）＝新基底</li>
+    </ol>
+    <strong>\(a=b\) 型なら固有値 \(a\pm c\)、固有ベクトル \((1,\pm1)/\sqrt2\) が即答。</strong>
+  </div>
+
+  <div class="spine">
+    <h4>「\(\hat S_-\) を順次作用」型が出たら</h4>
+    <ol>
+      <li>最上位 \(\psi_{(J_{\max},J_{\max})}=\)（全部 \(\uparrow\) or 最大 \(m\) の積）</li>
+      <li>\(\hat J_-=\hat L_{1-}+\hat L_{2-}\) を作用して1段下ろす（規格化しなおす）</li>
+      <li>同じ \(J_z\) で直交する組み合わせ＝1つ小さい \(J\)</li>
+      <li>最下位で消えることに注意</li>
+    </ol>
+  </div>
+
+  <h3>暗記の最小セット（これ以外は導出で復元）</h3>
 
   <div class="key-point">
     <ol>
-      <li><strong>パウリ行列</strong> \(\sigma_x,\sigma_y,\sigma_z\) と \(\hat{\mathbf S}=\tfrac{\hbar}{2}\boldsymbol\sigma\)、スピノル \(\chi^{(\pm)}\)。</li>
-      <li><strong>昇降演算子の係数</strong> \(\hat L_\pm Y_{l,m}=\hbar\sqrt{l(l+1)-m(m\pm1)}\,Y_{l,m\pm1}\)（合成の行列要素はここから）。</li>
-      <li><strong>合成 \(\hat J^2\) の形</strong> \(=\hat L_1^2+\hat L_2^2+2\hat L_{1z}\hat L_{2z}+\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}\)。</li>
-      <li><strong>許容 \(J\)</strong> \(=|l_1-l_2|\dots l_1+l_2\)、<strong>数え上げ</strong> \(\sum(2J+1)=(2l_1+1)(2l_2+1)\)。</li>
-      <li><strong>対角化</strong> \(\det[M-\lambda I]=0\) → 固有値、\((M-\lambda I)\mathbf v=0\) → 固有ベクトル。</li>
+      <li>パウリ行列 \(\sigma_x,\sigma_y,\sigma_z\) と \(\hat S_i=(\hbar/2)\sigma_i\)、\(\chi^{(\pm)}=(1,0)^{\mathsf T},(0,1)^{\mathsf T}\)</li>
+      <li>行列の作り方: \(L_z\)=対角に \(m\hbar\)、\(L_\pm\)=超/下対角に \(\hbar\sqrt{l(l+1)-m(m\pm1)}\)、\(L_x=(L_++L_-)/2\)、\(L_y=(L_+-L_-)/2i\)</li>
+      <li>許容 \(J\): \(|l_1-l_2|\le J\le l_1+l_2\)、検算 \(\sum(2J+1)=(2l_1+1)(2l_2+1)\)</li>
+      <li>対角化: \(\det[M-\lambda I]=0\)、\(\lambda=J(J+1)\)、\(2\times2\) 対称・\(a=b\) 型は \(\lambda=a\pm c\)、\((1,\pm1)/\sqrt2\)</li>
+      <li>\(\hat{\mathbf J}^2=\hat{\mathbf L}_1^2+\hat{\mathbf L}_2^2+2\hat L_{1z}\hat L_{2z}+\hat L_{1+}\hat L_{2-}+\hat L_{1-}\hat L_{2+}\)</li>
+      <li>三重項/一重項: \(\{|{\uparrow}{\uparrow}\rangle,\tfrac1{\sqrt2}(|{\uparrow}{\downarrow}\rangle+|{\downarrow}{\uparrow}\rangle),|{\downarrow}{\downarrow}\rangle\}\)（\(S=1\)）、\(\tfrac1{\sqrt2}(|{\uparrow}{\downarrow}\rangle-|{\downarrow}{\uparrow}\rangle)\)（\(S=0\)）</li>
     </ol>
-    この5つがあれば、行列表現も合成も対角化もその場で組み立てられる。
-  </div>
-
-  <div class="caution">
-    <strong>試験直前の注意:</strong>
-    <ul>
-      <li>「\(J\) の値を答えよ」を落とさない（数え上げ検算まで）。合成問題の配点の入口。</li>
-      <li>行列を書くときは<strong>基底の順序を明記</strong>（\(m=+\to-\) の順など）。順序が違うと採点者と食い違う。</li>
-      <li>三重項（対称）／一重項（反対称）の符号。2電子＋Pauliの過去問と接続する要注意ポイント。</li>
-      <li>4×4 や \(J=L+S\) の<strong>具体形</strong>は次回講義。第12回範囲の試験なら一般論と 2×2 実演で答えの骨格を書けるようにする。</li>
-    </ul>
+    これだけ覚えれば、あとは全部その場で導ける。
   </div>
 </section>
 

@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数値解析 授業課題 解き直し集</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+  font-size:16px; line-height:1.7; max-width:820px; margin:2em auto; padding:0 1em;
+  color:#222; background:#fff;
+}
+h1{ font-size:1.7em; border-bottom:3px solid #1976d2; padding-bottom:0.3em; }
+h2{ font-size:1.3em; margin-top:0; padding-left:0.5em; border-left:6px solid #1976d2; color:#0d47a1; }
+h4{ font-size:1.05em; margin:1.2em 0 0.4em; color:#333; }
+.topic{ color:#888; font-size:0.7em; font-weight:normal; }
+a{ color:#1976d2; }
+
+/* 使い方・目次 */
+.howto{ background:#e3f2fd; border-left:5px solid #1976d2; padding:0.8em 1em; border-radius:4px; margin:1.2em 0; }
+.toc{ background:#fafafa; border:1px solid #e0e0e0; border-radius:6px; padding:1em 1.4em; margin:1.5em 0; }
+.toc h2{ border:none; padding:0; font-size:1.15em; margin:0 0 0.6em; }
+.toc ol{ margin:0; padding-left:1.4em; }
+.toc > ol > li{ margin-bottom:0.7em; }
+.toc .round-title{ font-weight:bold; }
+.toc ul{ list-style:none; padding-left:0.8em; margin:0.2em 0 0; }
+.toc ul li{ font-size:0.92em; margin:0.15em 0; }
+.toc ul li a{ text-decoration:none; color:#1565c0; }
+.toc ul li a:hover{ text-decoration:underline; }
+
+/* 回 */
+.round{ margin-top:2.5em; padding-top:1.5em; border-top:3px solid #ddd; }
+
+/* 課題ブロック */
+.assignment{ margin:1.5em 0 2em; padding-bottom:1em; border-bottom:1px dashed #ccc; }
+.q-title{ font-weight:bold; font-size:1.05em; margin-bottom:0.5em; }
+.qnum{ display:inline-block; background:#1976d2; color:#fff; font-size:0.8em; font-weight:bold;
+  padding:0.12em 0.6em; border-radius:999px; margin-right:0.4em; }
+.src{ display:block; color:#999; font-size:0.78em; font-weight:normal; margin-top:0.2em; }
+
+.q-statement{ background:#f7f9fc; border-left:4px solid #90caf9; padding:0.7em 1em; border-radius:0 4px 4px 0; margin:0.6em 0; }
+
+/* 解答 details */
+details.sol{ border:1px solid #cfd8dc; border-radius:6px; background:#fcfcfc; padding:0 1em; margin-top:0.6em; }
+details.sol summary{ cursor:pointer; font-weight:bold; color:#1976d2; padding:0.7em 0; list-style-position:inside; }
+details.sol[open] summary{ border-bottom:1px solid #e0e0e0; margin-bottom:0.6em; text-decoration:underline; }
+details.sol > *:last-child{ margin-bottom:1em; }
+
+/* 答え */
+.ans{ background:#fff3f3; border:1px solid #ffcdd2; border-radius:4px; padding:0.6em 0.9em; }
+.ans-tag{ display:inline-block; background:#e53935; color:#fff; font-size:0.78em; font-weight:bold;
+  padding:0.1em 0.55em; border-radius:4px; margin-right:0.5em; }
+
+/* 強調ボックス */
+.key-point{ background:#fff8e1; border-left:5px solid #f9a825; padding:0.7em 1em; border-radius:0 4px 4px 0; margin:1em 0; }
+.example{ background:#e8f5e9; border-left:5px solid #43a047; padding:0.7em 1em; border-radius:0 4px 4px 0; margin:1em 0; }
+.caution{ background:#ffebee; border-left:5px solid #e53935; padding:0.7em 1em; border-radius:0 4px 4px 0; margin:1em 0; }
+.check{ background:#eceff1; border-left:5px solid #607d8b; padding:0.7em 1em; border-radius:0 4px 4px 0; margin:1em 0; font-size:0.95em; }
+
+.intro{ background:#f5f5f5; border-radius:6px; padding:0.6em 1.1em; margin:1em 0; }
+
+/* 表 */
+table{ border-collapse:collapse; margin:0.6em 0; font-size:0.95em; }
+table th, table td{ border:1px solid #bbb; padding:0.35em 0.7em; text-align:center; }
+table th{ background:#eef3f8; }
+table.grid-t td, table.grid-t th{ border:1px solid #bbb; padding:0.3em 0.6em; }
+.grid-t .bc{ background:#e3f2fd; }
+.grid-t .init{ background:#fff9c4; font-weight:bold; }
+.grid-t .filled{ background:#f1f8e9; }
+
+/* 数式コピー可 */
+mjx-container{ user-select:text; }
+
+/* 末尾リンク */
+.footer-links{ margin-top:3em; padding-top:1.2em; border-top:2px solid #ddd; font-size:0.92em; color:#555; }
+.footer-links a{ margin-right:1.2em; }
+
+code{ background:#eee; padding:0.1em 0.35em; border-radius:3px; font-size:0.9em; }
+ul,ol{ padding-left:1.5em; }
+.slide-cut { margin: 0.8em 0; text-align: center; }
+.slide-cut img { max-width: 100%; border: 1px solid #ccc; border-radius: 6px; }
+.slide-cut figcaption { font-size: 0.82em; color: #777; margin-top: 0.3em; }
+</style>
+</head>
+<body>
+
+<h1>数値解析 授業課題 解き直し集</h1>
+
+<div class="howto">
+問題を先に自力で解き、「解答・詳しい解説を開く」で答え合わせ。数値は検算済み。
+</div>
+
+<!-- ============ 目次 ============ -->
+<nav class="toc">
+<h2>目次</h2>
+<ol>
+  <li>
+    <span class="round-title"><a href="#no1">No1 ガイダンス(数値解析の必要性)</a></span>
+    <ul>
+      <li><a href="#no1-a1">課題1 電磁気学の理論式を現実適用したときの難点</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no2">No2 補間(ラグランジュ補間・基底関数)</a></span>
+    <ul>
+      <li><a href="#no2-a1">課題① 区分2次補間の基底関数 N₀〜N₄ の概略を描く</a></li>
+      <li><a href="#no2-a2">課題② 4点から1次・3次(ラグランジュ)近似式を作り空欄の値を求める</a></li>
+      <li><a href="#no2-a3">課題③ 不均等分割へのラグランジュ補間公式の適用可否</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no3">No3 数値積分(台形・シンプソン・Gauss-Legendre)</a></span>
+    <ul>
+      <li><a href="#no3-a1">課題1 シンプソン則における y₁ の係数を導出(穴埋め)</a></li>
+      <li><a href="#no3-a2">課題2 ルジャンドル多項式の直交性を用いた ∫P₃(ax²+bx+c)dx=0 の証明</a></li>
+      <li><a href="#no3-a3">課題3 積分範囲を [−1,1] にする変数変換とその検算</a></li>
+      <li><a href="#no3-a4">課題4 n本の柱で何次の多項式まで正確に積分できるか</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no4">No4 数値積分(Gauss-Legendre公式の適用)</a></span>
+    <ul>
+      <li><a href="#no4-a1">課題1 3次関数のGauss-Legendre数値積分(n=2)と理論解の比較</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no5">No5 偏微分方程式・ラプラス方程式(差分近似)</a></span>
+    <ul>
+      <li><a href="#no5-a1">課題1 例題A(2次元ラプラス場)の差分解と解析解の比較</a></li>
+      <li><a href="#no5-a2">課題2 与えられた境界値から内部4点の連立一次方程式を立てる</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no6">No6 連立一次方程式(組立・ガウス消去・反復法)</a></span>
+    <ul>
+      <li><a href="#no6-a1">課題1 差分法で得られる係数行列の非ゼロ成分の数え上げと疎密度</a></li>
+      <li><a href="#no6-a2">課題2 直接法(ガウス消去法)の特徴 — 良い点と留意する点</a></li>
+      <li><a href="#no6-a3">課題3 反復法(ヤコビ/ガウス・ザイデル)の特徴と、工夫して例題を解く</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no7">No7 熱伝導方程式(陽解法・時間発展)</a></span>
+    <ul>
+      <li><a href="#no7-a1">課題1 u(x,t)の振る舞いをシミュレーションしてみよう</a></li>
+      <li><a href="#no7-a2">課題2 逆問題(両端温度を当てる)</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no8">No8 非線形方程式(ニュートン・ラフソン法)</a></span>
+    <ul>
+      <li><a href="#no8-a1">課題1 3次関数のニュートン・ラフソン法(初期値依存の考察)</a></li>
+      <li><a href="#no8-a2">課題2 多変数ニュートン・ラフソン法(ヤコビ行列)</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no9">No9 連立一次方程式・最急降下法</a></span>
+    <ul>
+      <li><a href="#no9-a1">課題1 疎行列のゼロ成分にメモリ確保が必要か</a></li>
+      <li><a href="#no9-a2">課題2 最急降下法で Ax=b を解く</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no10">No10 常微分方程式(オイラー・中点・RK2・RK4)</a></span>
+    <ul>
+      <li><a href="#no10-a1">課題1 オイラー法による非線形RL回路のシミュレーション(穴埋め表)</a></li>
+      <li><a href="#no10-a2">課題2 2次ルンゲ・クッタ法の係数導出(穴埋め)</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no11">No11 誤差解析(丸め・桁落ち・情報埋没)</a></span>
+    <ul>
+      <li><a href="#no11-a1">課題1 桁落ちが起きる2次方程式を有効数字7桁で解く</a></li>
+      <li><a href="#no11-a2">課題2 情報埋没の桁合わせを有効数字7桁で計算</a></li>
+      <li><a href="#no11-a3">課題3 桁落ちが生じる事例と回避方法を各自考える</a></li>
+      <li><a href="#no11-a4">課題4 数値積分で情報埋没を回避する工夫を各自考える</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="round-title"><a href="#no12">No12 オイラー法による非線形RL回路シミュレーション</a></span>
+    <ul>
+      <li><a href="#no12-a1">課題1 Rₐ=1+3i² の場合の電圧波形(オイラー法)</a></li>
+      <li><a href="#no12-a2">課題2 R_b=1+i³ の場合の電圧波形</a></li>
+      <li><a href="#no12-a3">課題3 v_R=v_L となる時刻の比較と時間差</a></li>
+    </ul>
+  </li>
+</ol>
+</nav>
+
+<!-- ===== No1 ガイダンス(数値解析の必要性) ===== -->
+
+
+<section class="round" id="no1">
+<h2>No1 ガイダンス(数値解析の必要性) <span class="topic">(講義内課題)</span></h2>
+
+<div class="assignment" id="no1-a1">
+  <p class="q-title"><span class="qnum">課題1</span> 電磁気学の理論式を現実適用したときの難点 <span class="src">出典: レポート課題(講義資料スライド p.15「課題(第1回)」)/ study_No1.html「6. 成績評価と第1回課題」</span></p>
+
+  <div class="q-statement">
+    <p>電磁気学の講義では様々な電磁現象を学び、それらの現象を表現する理論的な式を学んだ。それらから一つの理論式を選んで、それを現実の問題に適用するときに遭遇する難点を考えて、A4一枚以内に纏めて Moodle 経由で提出せよ。</p>
+    <p><strong>フォーマット:</strong></p>
+    <ul>
+      <li>冒頭に、学籍番号・氏名・課題番号を記載</li>
+      <li>ファイル名: <code>学籍番号_氏名_2026_No1.pdf</code></li>
+      <li>提出〆切: 4/14(火)14:30</li>
+    </ul>
+  </div>
+
+  <figure class="slide-cut"><img src="../No1_260414/slides/p15.png" alt="第1回 課題スライド"><figcaption>講義スライド 第1回 p.15 — 課題</figcaption></figure>
+
+  <details class="sol">
+    <summary>解答・詳しい解説を開く</summary>
+
+    <p class="ans"><span class="ans-tag">答え</span> 選ぶ理論式: <strong>静電界のポアソン方程式</strong> \( \nabla^2 V = -\dfrac{\rho}{\varepsilon} \)(電荷なしの領域ではラプラス方程式 \( \nabla^2 V = 0 \))。難点は「(1)境界形状が複雑、(2)誘電率 \( \varepsilon \) が非一様・非線形、(3)境界条件が単純でない」の3点で、これにより<strong>解析解が閉じた式で得られない</strong>。だから数値解析(離散化)が必要——という講義の趣旨(スライド p.10)に着地させるのが満点答案。以下にそのまま提出できるA4一枚の本文例を示す。</p>
+
+    <h4>方針</h4>
+    <p>この課題は<strong>論述</strong>。採点基準は「講義内容の視点と絡めて深く考察しているか」(スライド p.12)。電磁気の理論式を1つ挙げ、現実で解けなくなる事情を<strong>第1回で示された典型パターン</strong>(係数が定数でない・形状が複雑・境界条件が単純でない・非線形)に紐づけ、「だから数値解析が必要」で締める。</p>
+    <p>式はポアソン方程式が最適。理由は3つ。① 電磁気の基本式である。② 第7回で実際に数値的に解く対象そのもの(スライド p.14 が伏線)。③ 「解析解が希」の具体例として講義でも使われている。マクスウェル方程式などでも同じ論理は書けるが、講義との接続が最も強い。</p>
+
+    <h4>解答(そのまま提出できる本文例)</h4>
+    <p><strong>【冒頭に必ず記載】</strong> 学籍番号 1X23456X-7 / 氏名 土居 幸生 / 課題番号 No.1 <span class="caution" style="display:inline;padding:0.1em 0.4em;">(← 自分の学籍番号・氏名に差し替えること)</span></p>
+
+    <p><strong>1. 選んだ理論式</strong></p>
+    <p>静電界における電位 \( V \) を支配するポアソン方程式を選ぶ。真空・一様媒質中で電荷密度 \( \rho \)、誘電率 \( \varepsilon \) のとき</p>
+    \[ \nabla^2 V = \frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} + \frac{\partial^2 V}{\partial z^2} = -\frac{\rho}{\varepsilon} \]
+    <p>で与えられる。電荷の無い領域では右辺が \( 0 \) となりラプラス方程式 \( \nabla^2 V = 0 \) になる。電界は \( \boldsymbol{E} = -\nabla V \) で電位から求まる。</p>
+
+    <p><strong>2. 理想化された条件では解析的に解ける</strong></p>
+    <p>境界形状が長方形や円柱・球のように単純で、誘電率が一定、境界条件も単純であれば、変数分離やフーリエ級数によって次のような閉じた解析解が得られる。</p>
+    \[ V(x,y) = V_0 \, \frac{\sinh\!\left(\dfrac{\pi y}{a}\right)}{\sinh\!\left(\dfrac{\pi b}{a}\right)} \sin\!\left(\frac{\pi x}{a}\right) \]
+    <p>式一発でどの位置の電位も分かり、現象を定性的に理解するには極めて有効である。</p>
+
+    <p><strong>3. 現実の問題に適用するときに遭遇する難点</strong></p>
+    <p>実際の機器(コンデンサ、変圧器、絶縁設計、半導体デバイスなど)に上式をそのまま適用しようとすると、次の難点に遭遇する。</p>
+    <ul>
+      <li><strong>(1) 境界形状が複雑:</strong> 電極や導体の形状は矩形・円柱のような単純形ではなく、角(かど)を持つ複雑形状であることが多い。変数分離が使える座標系(直交・円柱・球)に境界が一致しないため、閉じた解析解が書けない。角部では電界が理論上発散し、解析式が扱いにくい。</li>
+      <li><strong>(2) 媒質定数が非一様・非線形:</strong> 誘電率 \( \varepsilon \) は場所によって異なり(空気と絶縁物の境界など)、強い電界下では \( \varepsilon \) が電界に依存して変化する場合もある。すると \( \nabla \cdot (\varepsilon \nabla V) = -\rho \) という<strong>変係数・非線形</strong>の方程式になり、一定 \( \varepsilon \) を前提とした解析解の枠組みが崩れる。</li>
+      <li><strong>(3) 境界条件が単純でない:</strong> 現実には電位が一定でない電極、時間変動する電源、複数導体が混在する境界などが同時に存在する。境界条件が \( \sin \) のようなきれいな形にならないため、フーリエ級数展開が有限項で閉じない。</li>
+    </ul>
+    <p>これらが重なると、支配方程式(ポアソン方程式)は<strong>書けても解析解(閉じた式)は得られない</strong>。これは第1回講義で示された「工学の現実問題では解析的な解が存在することは希である」という主張(シラバス抜粋)の具体例そのものである。</p>
+
+    <p><strong>4. 結論——数値解析の必要性</strong></p>
+    <p>したがって現実の静電界問題では、解析解に頼らず、領域を格子(離散点)に区切ってポアソン方程式を差分近似し、コンピュータで連立一次方程式として数値的に解く必要がある(本講義 第6・7回、第11・12回)。解析解は現象を<strong>定性的</strong>に理解するのに有効だが、具体的な機器の電位・電界を<strong>定量的</strong>に得るには数値解析が不可欠である。これが本講義の出発点であると理解した。(以上)</p>
+
+    <div class="key-point"><strong>詳しい解説:</strong> 第1回のメッセージは「解析式は定性的理解には最強だが、現実の定量解析では大抵使えない。だから数値解析を学ぶ」の一点に尽きる(study_No1.html の要点2・3)。課題文の「現実適用時の難点」は、このメッセージを学生自身の言葉で再現できるかを問うている。答案は<strong>「理想条件では解析解が書ける」→「現実の3事情でそれが崩れる」→「だから数値解析」</strong>という三段構成にすると、講義の論理とぴったり噛み合う。ポアソン方程式を \( \nabla \cdot (\varepsilon \nabla V) = -\rho \) の形で書けると、\( \varepsilon \) が定数でないと \( \nabla^2 \) の外に出せない=変数分離が壊れる、という難点が式の上で一目瞭然になり、考察が深く見える(採点で効く)。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> RL回路(スライド p.6-7)と全く同じ構図。RL回路も \( R \) が定数なら解析解 \( i(t)=\frac{E}{R}(1-e^{-Rt/L}) \) が書けるが、\( R \) が電流に依存して \( R=1+3i^2 \) のようになる(=非線形)と閉じた式が書けず、オイラー法などで数値的に解くしかなくなる(第9-12回)。「係数が定数でなくなった瞬間に解析解が壊れる」というのは、電気回路(ODE)でも静電界(PDE)でも共通のパターン。情報系のたとえなら、\( O(1) \) の公式で答えが出る問題(解析解)と、公式が無くて全マスをループで埋めて解く問題(数値解析)の違いに近い——後者は計算量はかかるが、公式が存在しない現実問題を唯一解ける手段になる。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+      <ul>
+        <li><strong>形式ミスで減点されるのが一番もったいない。</strong> 冒頭の「学籍番号・氏名・課題番号」の3点セット、ファイル名 <code>学籍番号_氏名_2026_No1.pdf</code>、締切 4/14(火)14:30 を必ず守る。本文がよくても形式で落とすと採点者心証が悪い。</li>
+        <li><strong>「難点=計算が面倒」ではない。</strong> 難点の本質は<strong>解析解(閉じた式)が存在しなくなること</strong>。単に「積分が大変」ではなく「そもそも解の式が書けない」と踏み込むこと。</li>
+        <li><strong>電磁気の式の羅列で終わらない。</strong> 式を書くだけでは「講義内容と絡めた考察」にならない。必ず「だから数値解析が必要」まで論を運ぶこと。ここが 20% レポートの評価軸(スライド p.12)。</li>
+        <li><strong>A4一枚以内を厳守。</strong> 盛り込みすぎない。式1〜2本+難点3点+結論で十分収まる。</li>
+        <li><strong>解析解 ≠ 不正確、ではない。</strong> むしろ解析解が使えるなら解析解の方が誤差ゼロで正確。数値解析は「解析解が得られない現実問題で仕方なく、しかし現実には大多数がそれ」という位置づけ(study_No1.html 要点2 caution)を取り違えないこと。</li>
+      </ul>
+    </div>
+
+    <p class="check"><strong>検算(課題要件チェック):</strong> この答案が課題文の全要求を満たすかを逐一照合する。① 電磁気の理論式を1つ選んだか → ポアソン方程式 \( \nabla^2 V=-\rho/\varepsilon \)(○)。② 現実適用時の難点を考えたか → 形状・媒質定数・境界条件の3点(○)。③ 講義内容と絡めたか → 「解析解は希」「定性的 vs 定量的」に接続(○)。④ 冒頭に学籍番号・氏名・課題番号(○、要差し替え)。⑤ ファイル名・締切を認識(○)。⑥ A4一枚以内に収まる分量か → 式2本+箇条書き3点+結論で収まる(○)。<strong>別の式で書く場合の検算:</strong> マクスウェル方程式 \( \nabla\times\boldsymbol{H}=\boldsymbol{J}+\partial\boldsymbol{D}/\partial t \) を選んでも、難点は「複雑形状の磁性体で透磁率 \( \mu \) が飽和して非線形」「境界が複雑」で同型に書け、同じく「だから電磁界シミュレーション(数値解析)が必要」に着地する。式が変わっても<strong>三段構成の骨格は不変</strong>——ここが崩れていなければ答案として成立している。</p>
+  </details>
+</div>
+</section>
+
+<section class="round" id="no2">
+<h2>No2 補間(ラグランジュ補間・基底関数) <span class="topic">(講義内課題)</span></h2>
+
+<div class="assignment" id="no2-a1">
+  <p class="q-title"><span class="qnum">課題①</span> 区分2次補間の基底関数 \(N_0\)〜\(N_4\) の概略を描く <span class="src">出典: スライドp8 / レポート課題①</span></p>
+  <div class="q-statement">
+    <p>\(n=2\) の場合の基底関数 \(N_0, N_1, N_2, N_3, N_4\) の概略を描いてみよう。</p>
+    <p>設定: 全範囲を節点 \(x_0, x_1, x_2, x_3, x_4\) の5点で考える。区間 \([x_0,x_2]\) と \([x_2,x_4]\) の2つの要素それぞれで2次近似を行い、全体を</p>
+    \[ f(x) = L_2(x) = \sum_{i=0}^{n} N_i(x)\,y_i = N_0 y_0 + N_1 y_1 + \cdots + N_n y_n \]
+    <p>で表す。各基底関数 \(N_i(x)\) は自分の節点 \(x_i\) で1、他の節点で0となる2次多項式である。縦軸を基底関数の値(値1に破線)として、\(N_0\)〜\(N_4\) の概形を図示せよ。</p>
+  </div>
+  <figure class="slide-cut"><img src="../No2_260421/slides/p08.png" alt="第2回 課題スライド"><figcaption>講義スライド 第2回 p.8 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span> 5つの基底関数はすべて「山が1つのなだらかな2次曲線」。自分の節点で高さ1、他の4つの節点でちょうど0を通る。広がり方は次の3タイプに分かれる。</p>
+
+    <h4>方針</h4>
+    <p>\(N_i(x)\) は「\(x_i\) で1、他の節点で0」で形が決まる。要素は左 \([x_0,x_2]\)・右 \([x_2,x_4]\) の2つ。節点がどちらの要素に属すかで広がる範囲が変わるので、そこで分類する。</p>
+
+    <h4>解答(概形の記述)</h4>
+    <p>各要素内は3節点の2次関数(放物線)。等間隔(間隔 \(h\))とすると要素内の節点は \(x_i,\ x_i+h,\ x_i+2h\)。</p>
+
+    <p><strong>(A) 端点の基底関数 \(N_0,\ N_4\)</strong> — 片側の要素だけに存在する。</p>
+    <p>\(N_0\) は左要素 \([x_0,x_2]\) だけで定義され、\(x_0\) で1、\(x_1,x_2\) で0。左端から下る放物線で、それ以外は0。式は</p>
+    \[ N_0(x) = \frac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)} = \frac{(x-x_1)(x-x_2)}{2h^2}\quad (x_0\le x\le x_2) \]
+    <p>\(N_4\) は左右反転で右要素 \([x_2,x_4]\) だけ、\(x_4\) で1、\(x_2,x_3\) で0。</p>
+
+    <p><strong>(B) 各要素の中央節点 \(N_1,\ N_3\)</strong> — 1つの要素の内側だけにある「ベル型(山型)」。</p>
+    <p>\(N_1\) は左要素中央 \(x_1\) で1、\(x_0,x_2\) で0の上に凸な放物線(要素外は0)。式は</p>
+    \[ N_1(x) = \frac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)} = -\frac{(x-x_0)(x-x_2)}{h^2}\quad (x_0\le x\le x_2) \]
+    <p>(分母 \(-h^2\) だが区間内で \((x-x_0)>0,\ (x-x_2)<0\) となり積は負 → 全体は正の山。) \(N_3\) は \(N_1\) を平行移動した、右要素中央 \(x_3\) のベル型。</p>
+
+    <p><strong>(C) 要素の境界節点 \(N_2\)</strong> — 左右2つの要素にまたがる。</p>
+    <p>\(x_2\) は左要素の右端かつ右要素の左端なので、\(N_2\) は左右両方に広がる。各要素内は「\(x_2\) 以外の2節点で0」の2次関数なので、\(x_0\) 側・\(x_4\) 側の端付近でわずかに負へへこむ。区分ごとの式は</p>
+    \[ N_2(x)=\begin{cases} \dfrac{(x-x_0)(x-x_1)}{2h^2} & (x_0\le x\le x_2,\ \text{左要素})\\[8pt] \dfrac{(x-x_3)(x-x_4)}{2h^2} & (x_2\le x\le x_4,\ \text{右要素})\end{cases} \]
+
+    <p><strong>図の描き方(概形)</strong>: 横軸に節点を等間隔に取り、縦軸1の高さに破線を引いた上に:</p>
+    <ul>
+      <li>\(N_0\): \(x_0\) で高さ1 → \(x_1,x_2\) で0(左端の下り坂型、右半分は0)</li>
+      <li>\(N_1\): \(x_1\) で高さ1のベル型(\(x_0\)〜\(x_2\) の外は0)</li>
+      <li>\(N_2\): \(x_2\) で高さ1、左右対称に広がり、\(x_1\) 付近と \(x_3\) 付近で軽く負にへこむ</li>
+      <li>\(N_3\): \(x_3\) で高さ1のベル型(\(x_2\)〜\(x_4\) の外は0)</li>
+      <li>\(N_4\): \(x_4\) で高さ1 → \(x_3,x_2\) で0(右端の上り坂型、左半分は0)</li>
+    </ul>
+    <p>を重ねて描く。5本を足すとどの \(x\) でも合計1になる(下の検算)。</p>
+
+    <div class="key-point"><strong>詳しい解説:</strong> \(N_i\) は「自分の節点だけを担当するスイッチ」。\(x_j\) では \(N_j\) のみ1で他は0だから、\(f(x)=\sum N_i(x)y_i\) は自動的に \(f(x_j)=y_j\) を満たす。区分2次にするのは、1本の高次多項式にせず低次を継ぎ足すことで課題③のルンゲ現象を避けるため。有限要素法(FEM)の形状関数も同じ発想。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> 基底関数はイコライザーのスライダーに近い。スライダー \(i\)(\(=y_i\))を動かすとその帯(節点 \(x_i\) 付近)だけが変化し隣にはほぼ影響しない。境界の \(N_2\) だけは左右2バンドにまたがって効く。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong> (1) \(N_0,N_4\) を全区間に広げて描く誤り(片側1要素のみ、反対側は0)。 (2) \(N_2\) を単純な山型と誤解(2要素にまたがり端でわずかに負)。 (3) ベル型の頂点を1未満に描く誤り(自分の節点では必ず1)。</div>
+
+    <p class="check"><strong>検算:</strong> 分割の総和性 \(\sum_{k=0}^{4}N_k(x)=1\) を確認する。全 \(y_i=1\) を補間すれば結果も恒等的に1になるはず。左要素で \(N_0+N_1+N_2\) は \(x_0,x_1,x_2\) で \(1,1,1\) を通る2次関数=定数1、\(N_3,N_4\) はこの区間で0なので合計1。右要素も同様。</p>
+  </details>
+</div>
+
+<div class="assignment" id="no2-a2">
+  <p class="q-title"><span class="qnum">課題②</span> 4点から1次・3次(ラグランジュ)近似式を作り空欄の値を求める <span class="src">出典: スライドp12 / レポート課題②</span></p>
+  <div class="q-statement">
+    <p>次の4点をもとに、\(0.5\le x\le 9.5\) の範囲で1次近似式および3次近似式を作成し、基底関数を用いて式で表現して、点の間の空欄の値を求めよ。</p>
+    <p>データ点(節点、等間隔 \(\Delta x=3\)):</p>
+    \[ (x_0,y_0)=(0.5,\,0),\quad (x_1,y_1)=(3.5,\,1.5),\quad (x_2,y_2)=(6.5,\,3.75),\quad (x_3,y_3)=(9.5,\,-20.25) \]
+    <p>空欄(求める点): \(x=2,\ 5,\ 8\)。表(与えられた値):</p>
+    \[ \begin{array}{c|ccccccc} x & 0.5 & 2 & 3.5 & 5 & 6.5 & 8 & 9.5\\\hline \text{1次} & 0 & \square & 1.5 & \square & 3.75 & \square & -20.25\\ \text{3次} & 0 & \square & 1.5 & \square & 3.75 & \square & -20.25\end{array} \]
+    <p>(1) 1次近似: \(N_i(x)=\dfrac{x_{i+1}-x}{x_{i+1}-x_i},\ N_{i+1}(x)=\dfrac{x-x_i}{x_{i+1}-x_i}\)。 (2) 3次近似: \(N_i(x)=\prod_{j\ne i}\dfrac{x-x_j}{x_i-x_j}\)。</p>
+  </div>
+  <figure class="slide-cut"><img src="../No2_260421/slides/p12.png" alt="第2回 課題スライド"><figcaption>講義スライド 第2回 p.12 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span>
+    1次近似: \(f(2)=0.75,\quad f(5)=2.625,\quad f(8)=-8.25\)。<br>
+    3次近似: \(f(2)=-1.03125,\quad f(5)=4.21875,\quad f(8)=-3.28125\)。</p>
+    <p>表を埋めると:</p>
+    \[ \begin{array}{c|ccccccc} x & 0.5 & 2 & 3.5 & 5 & 6.5 & 8 & 9.5\\\hline \text{1次} & 0 & \mathbf{0.75} & 1.5 & \mathbf{2.625} & 3.75 & \mathbf{-8.25} & -20.25\\ \text{3次} & 0 & \mathbf{-1.03125} & 1.5 & \mathbf{4.21875} & 3.75 & \mathbf{-3.28125} & -20.25\end{array} \]
+
+    <h4>方針</h4>
+    <p>線形補間は隣2点の1次基底、ラグランジュ補間は4点の3次基底。どちらも \(f(x)=\sum N_i(x)y_i\) の形は同じ。\(x=2,5,8\) は間隔3の区間の中点なので、1次基底は必ず \(1/2\) ずつ、3次基底も分子が同じ形の積になり計算が楽。</p>
+
+    <h4>解答(途中式)—(1) 1次近似(線形補間)</h4>
+    <p>\(x=2\) は区間 \([x_0,x_1]=[0.5,3.5]\) の中点。基底関数は</p>
+    \[ N_0(2)=\frac{x_1-2}{x_1-x_0}=\frac{3.5-2}{3.5-0.5}=\frac{1.5}{3}=\frac{1}{2} \]
+    \[ N_1(2)=\frac{2-x_0}{x_1-x_0}=\frac{2-0.5}{3}=\frac{1.5}{3}=\frac{1}{2} \]
+    \[ f(2)=N_0 y_0 + N_1 y_1 = \tfrac12\cdot 0 + \tfrac12\cdot 1.5 = 0.75 \]
+    <p>\(x=5\) は区間 \([x_1,x_2]=[3.5,6.5]\) の中点。基底はともに \(1/2\)。</p>
+    \[ f(5)=\tfrac12\cdot y_1 + \tfrac12\cdot y_2 = \tfrac12\cdot 1.5 + \tfrac12\cdot 3.75 = 2.625 \]
+    <p>\(x=8\) は区間 \([x_2,x_3]=[6.5,9.5]\) の中点。基底はともに \(1/2\)。</p>
+    \[ f(8)=\tfrac12\cdot y_2 + \tfrac12\cdot y_3 = \tfrac12\cdot 3.75 + \tfrac12\cdot(-20.25) = \tfrac12\cdot(-16.5) = -8.25 \]
+
+    <h4>解答(途中式)—(2) 3次近似(ラグランジュ補間)</h4>
+    <p>まず各基底の分母 \(\prod_{j\ne i}(x_i-x_j)\) を先に計算しておく(節点差は \(\pm3,\pm6,\pm9\))。</p>
+    \[ \textstyle\prod_{j\ne0}(x_0-x_j)=(-3)(-6)(-9)=-162 \]
+    \[ \textstyle\prod_{j\ne1}(x_1-x_j)=(3)(-3)(-6)=54 \]
+    \[ \textstyle\prod_{j\ne2}(x_2-x_j)=(6)(3)(-3)=-54 \]
+    \[ \textstyle\prod_{j\ne3}(x_3-x_j)=(9)(6)(3)=162 \]
+
+    <p><strong>\(x=2\)</strong>(節点からの差 \(x-x_j\) は \(1.5,\ -1.5,\ -4.5,\ -7.5\)):</p>
+    \[ N_0(2)=\frac{(2-3.5)(2-6.5)(2-9.5)}{-162}=\frac{(-1.5)(-4.5)(-7.5)}{-162}=\frac{-50.625}{-162}=\frac{5}{16} \]
+    \[ N_1(2)=\frac{(2-0.5)(2-6.5)(2-9.5)}{54}=\frac{(1.5)(-4.5)(-7.5)}{54}=\frac{50.625}{54}=\frac{15}{16} \]
+    \[ N_2(2)=\frac{(2-0.5)(2-3.5)(2-9.5)}{-54}=\frac{(1.5)(-1.5)(-7.5)}{-54}=\frac{16.875}{-54}=-\frac{5}{16} \]
+    \[ N_3(2)=\frac{(2-0.5)(2-3.5)(2-6.5)}{162}=\frac{(1.5)(-1.5)(-4.5)}{162}=\frac{10.125}{162}=\frac{1}{16} \]
+    <p>(検算: \(N_0+N_1+N_2+N_3=\tfrac{5+15-5+1}{16}=\tfrac{16}{16}=1\)。OK)</p>
+    \[ f(2)=\tfrac{5}{16}\cdot 0 + \tfrac{15}{16}\cdot 1.5 - \tfrac{5}{16}\cdot 3.75 + \tfrac{1}{16}\cdot(-20.25) \]
+    \[ =\frac{1}{16}\big(15\cdot1.5 - 5\cdot3.75 + 1\cdot(-20.25)\big)=\frac{22.5-18.75-20.25}{16}=\frac{-16.5}{16}=-1.03125 \]
+
+    <p><strong>\(x=5\)</strong>(差 \(x-x_j\) は \(4.5,\ 1.5,\ -1.5,\ -4.5\)):</p>
+    \[ N_0(5)=\frac{(-1.5)(-1.5)(-4.5)}{-162}=\frac{-10.125}{-162}=-\frac{1}{16} \]
+    <p>(\(x-x_1=1.5,\ x-x_2=-1.5,\ x-x_3=-4.5\) の積が分子)</p>
+    \[ N_1(5)=\frac{(4.5)(-1.5)(-4.5)}{54}=\frac{30.375}{54}=\frac{9}{16} \]
+    \[ N_2(5)=\frac{(4.5)(1.5)(-4.5)}{-54}=\frac{-30.375}{-54}=\frac{9}{16} \]
+    \[ N_3(5)=\frac{(4.5)(1.5)(-1.5)}{162}=\frac{-10.125}{162}=-\frac{1}{16} \]
+    <p>(検算: \(\tfrac{-1+9+9-1}{16}=\tfrac{16}{16}=1\)。OK)</p>
+    \[ f(5)=-\tfrac{1}{16}\cdot0 + \tfrac{9}{16}\cdot1.5 + \tfrac{9}{16}\cdot3.75 - \tfrac{1}{16}\cdot(-20.25) \]
+    \[ =\frac{9\cdot1.5 + 9\cdot3.75 + 20.25}{16}=\frac{13.5+33.75+20.25}{16}=\frac{67.5}{16}=4.21875 \]
+
+    <p><strong>\(x=8\)</strong>(差 \(x-x_j\) は \(7.5,\ 4.5,\ 1.5,\ -1.5\)):</p>
+    \[ N_0(8)=\frac{(4.5)(1.5)(-1.5)}{-162}=\frac{-10.125}{-162}=\frac{1}{16} \]
+    \[ N_1(8)=\frac{(7.5)(1.5)(-1.5)}{54}=\frac{-16.875}{54}=-\frac{5}{16} \]
+    \[ N_2(8)=\frac{(7.5)(4.5)(-1.5)}{-54}=\frac{-50.625}{-54}=\frac{15}{16} \]
+    \[ N_3(8)=\frac{(7.5)(4.5)(1.5)}{162}=\frac{50.625}{162}=\frac{5}{16} \]
+    <p>(検算: \(\tfrac{1-5+15+5}{16}=\tfrac{16}{16}=1\)。OK)</p>
+    \[ f(8)=\tfrac{1}{16}\cdot0 - \tfrac{5}{16}\cdot1.5 + \tfrac{15}{16}\cdot3.75 + \tfrac{5}{16}\cdot(-20.25) \]
+    \[ =\frac{-5\cdot1.5 + 15\cdot3.75 + 5\cdot(-20.25)}{16}=\frac{-7.5+56.25-101.25}{16}=\frac{-52.5}{16}=-3.28125 \]
+
+    <div class="key-point"><strong>詳しい解説:</strong> 1次は隣2点だけの直線で局所的・安定だが折れ線になる。3次は4点全てを通る滑らかな曲線だが、全点の情報を使う分、右端の極端な値 \(y_3=-20.25\) が離れた \(x=2\) まで波及する。実際 \(x=2\) は1次だと \(0.75\)(0と1.5の中間)だが3次は \(-1.03125\) と負に沈む。信号処理でいえば1次は「隣接平均フィルタ」、3次は「全サンプル補間フィルタ」で後者は外れ値でリンギングしやすい。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> 4点だけ測れた電圧-電流特性を補う状況にたとえられる。1次補間は隣接点の内分で常識的な値を返す。3次補間は全点を滑らかに貫くが、\(x_3=-20.25\) という跳ねた測定が手前の \(x=2\) まで伝わり不自然な負値を出す。高次ほど「全体で1本」の副作用が出る、課題③・ルンゲ現象の伏線。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong> (1) 中点だから1次と3次が同じ値になると誤解(次数が違うので一致しない)。 (2) 3次で分母の符号を落とす誤り(\(-162,54,-54,162\) と符号が変わる)。 (3) 分子に \(j=i\) を含めてしまう誤り。 (4) \(y_0=0\) で \(N_0\) の項は消えるが、検算のため \(N_0\) 自体は出しておくとよい。</div>
+
+    <p class="check"><strong>検算:</strong> 各 \(x\) で \(\sum_i N_i=1\) は上記の通り全て成立。端点再現性も \(x_0=0.5\) で \(f=0\)、\(x_3=9.5\) で \(f=-20.25\) と正しい。1次の \(f(8)=-8.25\) は \((3.75-20.25)/2=-8.25\) と一致し、すべて整合。</p>
+  </details>
+</div>
+
+<div class="assignment" id="no2-a3">
+  <p class="q-title"><span class="qnum">課題③</span> 不均等分割へのラグランジュ補間公式の適用可否 <span class="src">出典: スライドp13 / レポート課題③</span></p>
+  <div class="q-statement">
+    <p>課題②では3次近似式を作るとき、\(0.5\le x\le 9.5\) を均等分割して起点4点を \(x=0.5,\ 3.5,\ 6.5,\ 9.5\) に設定した。もし不均等に分割し、例えば \(x=0.5,\ 1.0,\ 8.5,\ 9.5\)(端に節点が偏る)とした場合、本日学んだ基底関数の式(ラグランジュ補間公式)は適用できるだろうか。</p>
+  </div>
+  <figure class="slide-cut"><img src="../No2_260421/slides/p13.png" alt="第2回 課題スライド"><figcaption>講義スライド 第2回 p.13 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span> <strong>適用できる。</strong> ラグランジュ補間公式 \(N_i(x)=\prod_{j\ne i}\dfrac{x-x_j}{x_i-x_j}\) は節点が等間隔であることを一切要求していない。節点が相異なり(重複しなければ)ばよく、不均等分割でもそのまま使える。ただし \(x=0.5,1.0,8.5,9.5\) のように節点が端に偏ると、間隔の広い中央部での補間が非常に不安定になり、実用上は望ましくない。</p>
+
+    <h4>方針</h4>
+    <p>「使えるか(定義できるか)」と「良い結果か(数値的に妥当か)」を分けて考える。前者は前提条件の確認、後者は間隔の偏りが誤差に与える影響。</p>
+
+    <h4>解答(理由)</h4>
+    <p><strong>1. 公式は等間隔を前提としていない。</strong> ラグランジュ基底の定義</p>
+    \[ N_i(x)=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j} \]
+    <p>この式に現れるのは節点座標 \(x_j\) のみで、間隔が一定という条件は入っていない。必要なのは分母 \(x_i-x_j\ (j\ne i)\ne0\)、つまり<strong>すべての節点が相異なる</strong>ことだけ。4点はすべて異なるので公式は定義できる。</p>
+    <p>実際、この節点で分母を計算しても有限の値になる:</p>
+    \[ \textstyle\prod_{j\ne0}(x_0-x_j)=(0.5-1.0)(0.5-8.5)(0.5-9.5)=(-0.5)(-8)(-9)=-36 \]
+    \[ \textstyle\prod_{j\ne1}(x_1-x_j)=(1.0-0.5)(1.0-8.5)(1.0-9.5)=(0.5)(-7.5)(-8.5)=31.875 \]
+    <p>どれも有限値なので基底関数は定義でき、\(f(x)=\sum_i N_i(x)y_i\) は4点を通る3次曲線になる。</p>
+
+    <p><strong>2. ただし精度・安定性は悪化する。</strong> 間隔が \(0.5,7.5,1.0\) と不均一だと、節点のない中央区間 \((1.0,8.5)\) の補間値は暴れやすい。分母に小さい差 \((x_0-x_1)=-0.5\) が混じると基底の値が大きくなり誤差が拡大される。これは<strong>ルンゲ現象</strong>と呼ばれ、抑えるには端を密にする(チェビシェフ点)工夫が要る。今回のように端2点をくっつけ中央を空ける配置は最も不安定な部類。</p>
+
+    <div class="key-point"><strong>詳しい解説:</strong> ラグランジュ公式は<strong>相異なる \(n+1\) 点を通る \(n\) 次多項式がただ一つ存在する</strong>という定理に基づき、間隔を問わない。等間隔専用なのは「ニュートンの前進差分」など別の公式。ただし「存在する=良い近似」ではなく、節点配置が悪いと点の間で大きく振動する。適用可否(定義できるか)と近似の質(誤差)は別問題、というのがこの課題の本質。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> \(t=0.5,1.0,8.5,9.5\) の4回だけ測って間を3次曲線で埋める状況にたとえられる。両端は密だが中央の \(1.0\)〜\(8.5\) 秒の長い空白は「推測」頼み。公式は必ず答えを返すが中央の値は信用できない——サンプリング定理(標本不足での復元は暴れる)と同じ教訓。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong> (1)「不均等だから使えない」という誤り(使えないのは等間隔専用の差分公式)。 (2)「使えるなら問題なし」という誤り(定義できることと精度は別)。 (3) 禁止条件は節点の重複のみ(同じ \(x\) が2つあると \(x_i-x_j=0\) で破綻)。</div>
+
+    <p class="check"><strong>検算:</strong> 適用可能性の確認は「全分母が非零か」。4点は相異なる \(\Rightarrow\) \(\prod_{j\ne i}(x_i-x_j)\ne0\)(\(-36,31.875\) 等で確認済み)\(\Rightarrow\) 全 \(N_i\) が定義可能 \(\Rightarrow\) 公式適用可。ラグランジュ補間の適用条件は「節点がすべて異なる」ことのみで、間隔の均等性は不要。</p>
+  </details>
+</div>
+
+</section>
+
+<section class="round" id="no3">
+<h2>No3 数値積分(台形・シンプソン・Gauss-Legendre) <span class="topic">(講義内課題)</span></h2>
+
+<!-- ===================== 課題1 ===================== -->
+<div class="assignment" id="no3-a1">
+  <p class="q-title"><span class="qnum">課題1</span> シンプソン則における \(y_1\) の係数を導出(穴埋め) <span class="src">出典: スライド p.5(第3回)</span></p>
+  <div class="q-statement">
+    <p>\(n=2\)(2次近似)について、ラグランジュの補間公式</p>
+    \[
+      \hat f(x)=N_0(x)y_0+N_1(x)y_1+N_2(x)y_2
+    \]
+    \[
+      =\frac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)}\,y_0
+       +\frac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)}\,y_1
+       +\frac{(x-x_0)(x-x_1)}{(x_2-x_0)(x_2-x_1)}\,y_2
+    \]
+    <p>より数値積分公式を導出し、次の \(\square\)(\(y_1\) にかかる係数)を求めよ。</p>
+    \[
+      \int_{x_0}^{x_2}\hat f(x)\,dx=h\!\left(\tfrac{1}{3}y_0+\square\,y_1+\tfrac{1}{3}y_2\right)
+    \]
+    <p>分点は等間隔 \(x_1-x_0=x_2-x_1=h\)。端点 \(y_0,y_2\) の係数はいずれも \(1/3\)。</p>
+  </div>
+  <figure class="slide-cut"><img src="../No3_260428/slides/p05.png" alt="第3回 課題スライド"><figcaption>講義スライド 第3回 p.5 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span> \(\displaystyle \square=\frac{4}{3}\)。\(\dfrac{h}{3}\) で括ると係数は \(4\)、すなわち \(\displaystyle \int_{x_0}^{x_2}\hat f\,dx=\frac{h}{3}\bigl(y_0+4y_1+y_2\bigr)\)(シンプソンの \(1/3\) 則)。</p>
+
+    <h4>方針</h4>
+    <p>求めるのは \(y_1\) の係数のみ。公式中の基底関数 \(N_1(x)\) を区間 \([x_0,x_2]\) で積分すればよい。置換 \(t=x-x_1\) で中央を原点に移すと被積分関数が偶関数になり、計算が簡単になる。</p>
+
+    <h4>解答(途中式)</h4>
+    <p>まず \(N_1(x)\) の分母を \(h\) で表す。</p>
+    \[ x_1-x_0=h,\qquad x_1-x_2=-h \]
+    \[ (x_1-x_0)(x_1-x_2)=h\cdot(-h)=-h^2 \]
+    <p>よって</p>
+    \[ N_1(x)=\frac{(x-x_0)(x-x_2)}{-h^2} \]
+    <p>ここで \(t=x-x_1\) と置く。すると</p>
+    \[ x-x_0=t+h,\qquad x-x_2=t-h \]
+    <p>積分範囲は \(x:x_0\to x_2\) すなわち \(t:-h\to h\)。また \(dx=dt\)。したがって</p>
+    \[ N_1=\frac{(t+h)(t-h)}{-h^2}=\frac{t^2-h^2}{-h^2}=\frac{h^2-t^2}{h^2} \]
+    <p>これを積分する。</p>
+    \[ \int_{x_0}^{x_2}N_1\,dx=\int_{-h}^{h}\frac{h^2-t^2}{h^2}\,dt \]
+    \[ =\frac{1}{h^2}\int_{-h}^{h}\bigl(h^2-t^2\bigr)\,dt \]
+    \[ =\frac{1}{h^2}\left[\,h^2 t-\frac{t^3}{3}\,\right]_{-h}^{h} \]
+    <p>上端 \(t=h\):</p>
+    \[ h^2\cdot h-\frac{h^3}{3}=h^3-\frac{h^3}{3}=\frac{2}{3}h^3 \]
+    <p>下端 \(t=-h\):</p>
+    \[ h^2\cdot(-h)-\frac{(-h)^3}{3}=-h^3+\frac{h^3}{3}=-\frac{2}{3}h^3 \]
+    <p>差をとると</p>
+    \[ \frac{2}{3}h^3-\left(-\frac{2}{3}h^3\right)=\frac{4}{3}h^3 \]
+    <p>よって</p>
+    \[ \int_{x_0}^{x_2}N_1\,dx=\frac{1}{h^2}\cdot\frac{4}{3}h^3=\frac{4}{3}h \]
+    <p>すなわち \(y_1\) の係数は \(\dfrac{4}{3}h\)。\(h(\;\cdots\;)\) の形で書くと \(\square=\dfrac{4}{3}\)。</p>
+
+    <div class="key-point"><strong>詳しい解説:</strong> シンプソン則は3点を放物線でつなぎ、その面積を厳密に求める方法。台形則(直線)より曲がりを拾える分、精度が高い。係数 \(1:4:1\) は中央 \(y_1\) の寄与が端点の4倍であることを示す。置換 \(t=x-x_1\) で中央を原点にすると被積分関数 \(h^2-t^2\) が偶関数になり、積分が簡単になる。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> 神輿を3人で担ぐイメージ。端が「1」ずつ、中央が「4」で合計 \(1+4+1=6\)。\(\dfrac{h}{3}\times 6=2h\) が区間幅に一致する。信号処理なら、中央を強く重み付けする3タップフィルタと同じ構造。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+    <ul>
+      <li>符号ミス:\((x_1-x_0)(x_1-x_2)=h^2\) としがちだが、\(x_1-x_2=-h\) なので正しくは \(-h^2\)。</li>
+      <li>積分範囲ミス:\([0,h]\) でなく \([-h,h]\)。</li>
+      <li>次元ミス:答えは \(x\) と同じ次元、すなわち \(h\) の1乗になるはず。</li>
+    </ul></div>
+
+    <p class="check"><strong>検算:</strong> 端点係数も同じ手順で確認する。\(N_0=\dfrac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)}\) で分母は \((-h)(-2h)=2h^2\)、分子は \(t(t+h)\)。\(\displaystyle\int_{-h}^{h}\frac{t(t+h)}{2h^2}dt=\frac{1}{2h^2}\left[\frac{t^3}{3}+\frac{h t^2}{2}\right]_{-h}^{h}=\frac{1}{2h^2}\cdot\frac{2}{3}h^3=\frac{h}{3}\)(\(ht^2/2\) は偶関数なので上下端で相殺)。確かに \(1/3\)。3係数の和で全区間幅を再現できるかも確認:\(\dfrac{h}{3}(1+4+1)=2h\) となり、区間 \([x_0,x_2]\) の幅 \(2h\) に一致。整合的。</p>
+  </details>
+</div>
+
+<!-- ===================== 課題2 ===================== -->
+<div class="assignment" id="no3-a2">
+  <p class="q-title"><span class="qnum">課題2</span> ルジャンドル多項式の直交性を用いた \(\int_{-1}^{1}P_3(ax^2+bx+c)\,dx=0\) の証明 <span class="src">出典: スライド p.10(第3回)</span></p>
+  <div class="q-statement">
+    <p>ルジャンドル多項式の直交性 \(\displaystyle\int_{-1}^{1}P_m(x)P_n(x)\,dx=0\ (m\neq n)\) を用いて、次を証明せよ。</p>
+    \[ \int_{-1}^{1}P_3(x)\,(ax^2+bx+c)\,dx=0 \]
+    <p>ここで \(a,b,c\) は任意の定数、\(P_3(x)=\dfrac{5x^3-3x}{2}\)。</p>
+    <p>参考:\(P_0(x)=1,\ P_1(x)=x,\ P_2(x)=\dfrac{3x^2-1}{2}\)。</p>
+  </div>
+  <figure class="slide-cut"><img src="../No3_260428/slides/p10.png" alt="第3回 課題スライド"><figcaption>講義スライド 第3回 p.10 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span> \(ax^2+bx+c\) を \(P_0,P_1,P_2\) の線形結合で書き直すと、\(P_3\) との積分は直交性より各項が \(0\)。ゆえに \(\displaystyle\int_{-1}^{1}P_3(ax^2+bx+c)\,dx=0\)。</p>
+
+    <h4>方針</h4>
+    <p>直交性 \(\int P_m P_n=0\ (m\neq n)\) は「番号が違えば積分ゼロ」という規則。\(ax^2+bx+c\) を \(P_0,P_1,P_2\) に分解すれば、すべて \(P_3\) と番号が異なるため、直交性で各項が消える。</p>
+
+    <h4>解答(途中式)</h4>
+    <p>まず \(x^2,\ x,\ 1\) をルジャンドル多項式で表す。\(P_2=\dfrac{3x^2-1}{2}\) を \(x^2\) について解く。</p>
+    \[ 2P_2=3x^2-1 \]
+    \[ 3x^2=2P_2+1 \]
+    \[ x^2=\frac{2}{3}P_2+\frac{1}{3} \]
+    <p>また明らかに</p>
+    \[ x=P_1,\qquad 1=P_0 \]
+    <p>よって \(ax^2+bx+c\) を書き直すと</p>
+    \[ ax^2+bx+c=a\!\left(\frac{2}{3}P_2+\frac{1}{3}\right)+b\,P_1+c\,P_0 \]
+    \[ =\frac{2a}{3}P_2+b\,P_1+\left(\frac{a}{3}+c\right)P_0 \]
+    <p>(定数項は \(\dfrac{a}{3}=\dfrac{a}{3}P_0\) と \(c=cP_0\) をまとめた)。これを \(P_3\) に掛けて積分する。</p>
+    \[ \int_{-1}^{1}P_3(ax^2+bx+c)\,dx
+       =\frac{2a}{3}\!\int_{-1}^{1}\!P_3P_2\,dx
+       +b\!\int_{-1}^{1}\!P_3P_1\,dx
+       +\left(\frac{a}{3}+c\right)\!\int_{-1}^{1}\!P_3P_0\,dx \]
+    <p>各積分は直交性(番号が \(3\neq 2,\ 3\neq 1,\ 3\neq 0\))よりすべて \(0\)。</p>
+    \[ \int_{-1}^{1}P_3P_2\,dx=0,\quad \int_{-1}^{1}P_3P_1\,dx=0,\quad \int_{-1}^{1}P_3P_0\,dx=0 \]
+    <p>したがって</p>
+    \[ \int_{-1}^{1}P_3(x)\,(ax^2+bx+c)\,dx=\frac{2a}{3}\cdot0+b\cdot0+\left(\frac{a}{3}+c\right)\cdot0=0 \qquad\blacksquare \]
+
+    <div class="key-point"><strong>詳しい解説:</strong> ルジャンドル多項式は区間 \([-1,1]\) で互いに直交する関数系で、直交ベクトルの内積 \(\vec e_x\cdot\vec e_y=0\) と同じ発想。\(\int_{-1}^{1}P_mP_n\,dx\) が関数版の"内積"にあたる。2次以下の多項式は \(P_0,P_1,P_2\) で完全に表せるため、\(P_3\) と2次以下の多項式との"内積"は必ず \(0\)。これがGauss-Legendre積分の高精度の根本原理(課題4に直結)。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> \(z\) 軸ベクトル \(\vec e_z\)(\(=P_3\))と \(xy\) 平面内の任意ベクトル(\(=ax^2+bx+c\))の内積が必ず \(0\) になるのと同じ構造。信号処理では、異なる周波数の正弦波どうしを1周期積分すると \(0\) になる直交性と同じ理屈。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+    <ul>
+      <li>\(x^2=\frac{2}{3}P_2+\frac{1}{3}\) の定数項 \(\frac13\) を落とすミス(\(P_2\ne x^2\))。</li>
+      <li>直交性が使えるのは番号が異なる場合のみ。相手が3次項 \(x^3\) を含むと \(P_3\) 成分が残り \(0\) にならない。</li>
+      <li>\(a,b,c\) が任意でも成り立つのは、各次数が独立に直交性で消えるため。</li>
+    </ul></div>
+
+    <p class="check"><strong>検算:</strong> 代表として \(a=1,b=0,c=0\)、すなわち \(\int_{-1}^{1}P_3\,x^2\,dx\) を直接計算する。\(P_3=\frac{5x^3-3x}{2}\) なので \(P_3 x^2=\frac{5x^5-3x^3}{2}\)。これは \(x\) の奇関数なので、対称区間 \([-1,1]\) の積分は \(0\)。次に \(a=0,b=1,c=0\):\(\int P_3\,x\,dx=\int\frac{5x^4-3x^2}{2}dx=\frac{1}{2}\left[x^5-x^3\right]_{-1}^{1}=\frac{1}{2}\{(1-1)-(-1+1)\}=0\)。さらに \(c=1\):\(\int P_3\,dx=\frac{1}{2}\left[\frac{5x^4}{4}-\frac{3x^2}{2}\right]_{-1}^{1}=0\)(偶関数の差が上下端で相殺)。すべて \(0\) で、証明と整合。</p>
+  </details>
+</div>
+
+<!-- ===================== 課題3 ===================== -->
+<div class="assignment" id="no3-a3">
+  <p class="q-title"><span class="qnum">課題3</span> 積分範囲を \([-1,1]\) にする変数変換とその検算 <span class="src">出典: スライド p.12(第3回)</span></p>
+  <div class="q-statement">
+    <p>次の積分で、積分範囲が \([-1,1]\) となるように変数変換せよ。また積分結果が一致することも確認せよ。</p>
+    \[ \int_{0}^{1}\bigl(4x^3+3x^2+2x\bigr)\,dx \]
+    <p>変換式(Step1)は \(x=\dfrac{1-t}{2}a+\dfrac{1+t}{2}b,\quad dx=\dfrac{b-a}{2}dt\)(\(x:a\to b\) のとき \(t:-1\to 1\))。これにより \(\displaystyle\int_a^b f(x)\,dx=\frac{b-a}{2}\int_{-1}^{1}f\bigl(x(t)\bigr)\,dt\)。</p>
+  </div>
+  <figure class="slide-cut"><img src="../No3_260428/slides/p12.png" alt="第3回 課題スライド"><figcaption>講義スライド 第3回 p.12 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span> \(a=0,b=1\) より \(x=\dfrac{1+t}{2},\ dx=\dfrac{1}{2}dt\)。変換後は
+    \(\displaystyle\int_{-1}^{1}\frac{1}{2}\left[4\Bigl(\tfrac{1+t}{2}\Bigr)^3+3\Bigl(\tfrac{1+t}{2}\Bigr)^2+2\Bigl(\tfrac{1+t}{2}\Bigr)\right]dt\)。
+    値はどちらも \(\boxed{3}\) で一致。</p>
+
+    <h4>方針</h4>
+    <p>Gauss-Legendreの積分範囲は \([-1,1]\) 固定なので、任意区間 \([a,b]\) を写す一次変換が必要。変換式に \(a=0,b=1\) を代入して \(x(t)\), \(dx\) を作り被積分関数へ代入、最後に理論値 \(3\) と一致するか確認する。</p>
+
+    <h4>解答(途中式)</h4>
+    <p><strong>Step1:変換式を作る。</strong> \(a=0,b=1\) を代入。</p>
+    \[ x=\frac{1-t}{2}\cdot 0+\frac{1+t}{2}\cdot 1=\frac{1+t}{2} \]
+    \[ dx=\frac{b-a}{2}\,dt=\frac{1-0}{2}\,dt=\frac{1}{2}\,dt \]
+    <p>対応は \(x:0\to1\ \Leftrightarrow\ t:-1\to1\)(\(t=-1\) で \(x=0\)、\(t=1\) で \(x=1\))。</p>
+
+    <p><strong>Step2:被積分関数へ代入。</strong></p>
+    \[ \int_{0}^{1}\!\bigl(4x^3+3x^2+2x\bigr)dx
+       =\int_{-1}^{1}\!\left[4\Bigl(\tfrac{1+t}{2}\Bigr)^{3}+3\Bigl(\tfrac{1+t}{2}\Bigr)^{2}+2\Bigl(\tfrac{1+t}{2}\Bigr)\right]\frac{1}{2}\,dt \]
+
+    <p><strong>Step3:検算(両辺を計算して一致を確認)。</strong></p>
+    <p>まず元の積分(理論値)。</p>
+    \[ \int_{0}^{1}\!\bigl(4x^3+3x^2+2x\bigr)dx=\Bigl[x^4+x^3+x^2\Bigr]_{0}^{1}=1+1+1=3 \]
+    <p>次に変換後の積分。計算を軽くするため \(u=1+t\) と置く(\(t:-1\to1\) は \(u:0\to2\)、\(du=dt\))。各項を \(u\) で表す。</p>
+    \[ 4\Bigl(\tfrac{u}{2}\Bigr)^3=4\cdot\frac{u^3}{8}=\frac{u^3}{2} \]
+    \[ 3\Bigl(\tfrac{u}{2}\Bigr)^2=3\cdot\frac{u^2}{4}=\frac{3u^2}{4} \]
+    \[ 2\Bigl(\tfrac{u}{2}\Bigr)=u \]
+    <p>これに \(dx\) の係数 \(\dfrac12\) を掛けた被積分関数を積分する。</p>
+    \[ \frac{1}{2}\int_{0}^{2}\!\left(\frac{u^3}{2}+\frac{3u^2}{4}+u\right)du \]
+    \[ =\frac{1}{2}\left[\frac{u^4}{8}+\frac{u^3}{4}+\frac{u^2}{2}\right]_{0}^{2} \]
+    <p>上端 \(u=2\) を代入。</p>
+    \[ \frac{2^4}{8}+\frac{2^3}{4}+\frac{2^2}{2}=\frac{16}{8}+\frac{8}{4}+\frac{4}{2}=2+2+2=6 \]
+    <p>よって</p>
+    \[ \frac{1}{2}\times 6=3 \]
+    <p>元の積分値 \(3\) と完全に一致した。\(\checkmark\)</p>
+
+    <div class="key-point"><strong>詳しい解説:</strong> この変換は区間 \([a,b]\) を伸縮・平行移動して \([-1,1]\) に合わせる操作。\(x=\frac{1-t}{2}a+\frac{1+t}{2}b\) は \(a,b\) の重み付き平均で、\(t=-1\to x=a\)、\(t=+1\to x=b\)、\(t=0\to\) 中点。係数 \(\frac{b-a}{2}\)(ヤコビアン)は幅の比で、縮めた分を掛け戻すため面積(積分値)は保存される。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> 地図の縮尺変換と同じ。幅1の土地を幅2の標準地図に描くと2倍に伸びるので、面積を戻すため \(\frac{1}{2}\) を掛ける。電気系なら時間軸を正規化周波数に規格化する操作と同じ発想。分点・重みは \([-1,1]\) 用に一度計算すれば、どの区間にも使い回せる。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+    <ul>
+      <li>\(dx=\frac{b-a}{2}dt\) の係数を掛け忘れると値が2倍(\(6\))になる。</li>
+      <li>対応の向き \(t=-1\to x=a\)、\(t=+1\to x=b\) を逆にしない。</li>
+      <li>\((\frac{1+t}{2})^3\) 展開で \(2^3=8\) を落とさない。置換 \(u=1+t\) を使うと安全。</li>
+    </ul></div>
+
+    <p class="check"><strong>検算:</strong> 上のStep3で理論値 \(3\) と変換後の値 \(3\) が一致することを既に示した。念のため下端 \(u=0\) の寄与も確認すると、すべての項が \(u\) の正べきなので \(u=0\) で \(0\)、上端のみが効く。また被積分関数の対称性チェック:元の関数 \(4x^3+3x^2+2x\) は区間 \([0,1]\) 上で単調増加(すべて正の係数)、変換後の \(\frac{u^3}{2}+\frac{3u^2}{4}+u\) も \(u\ge0\) で正なので、積分値が正の \(3\) になるのは妥当。</p>
+  </details>
+</div>
+
+<!-- ===================== 課題4 ===================== -->
+<div class="assignment" id="no3-a4">
+  <p class="q-title"><span class="qnum">課題4</span> n本の柱で何次の多項式まで正確に積分できるか(精度の考察・穴埋め) <span class="src">出典: スライド p.20(第3回)</span></p>
+  <div class="q-statement">
+    <p>\(n\) 次のルジャンドル多項式の零点にたてた \(n\) 本の柱で、何次の多項式まで正確に積分できるか。</p>
+    <p>・「\(n\) 本の柱で \(\square\) 次の関数まで正確に積分できる」の \(\square\) を求めよ。</p>
+    <p>・被積分関数 \(f(x)\) と近似関数の差について、次が成り立つ。</p>
+    \[ \int_{-1}^{1}\!\left(f(x)-\sum_{i=1}^{n}\frac{P_n(x)}{(x-x_i)P_n'(x_i)}\,y_i\right)dx=\int_{-1}^{1}P_n(x)\,G(x)\,dx \]
+    <p>左辺の被積分関数は各分点 \(x_1,\dots,x_n\) を代入すると \(0\) になるので \((x-x_1)(x-x_2)\cdots(x-x_n)\)、すなわち \(n\) 次のルジャンドル多項式 \(P_n(x)\) で割り切れる(商が \(G(x)\))。このとき「\(G(x)\) の次数が何次までなら上式は \(0\) になるか?」を答えよ。</p>
+  </div>
+  <figure class="slide-cut"><img src="../No3_260428/slides/p20.png" alt="第3回 課題スライド"><figcaption>講義スライド 第3回 p.20 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span> \(G(x)\) が \(n-1\) 次以下なら直交性より積分 \(=0\)。よって \(f\) が \(\boxed{2n-1}\) 次以下の多項式なら誤差ゼロ、すなわち「\(n\) 本の柱で \(2n-1\) 次の関数まで正確に積分できる」。</p>
+
+    <h4>方針</h4>
+    <p>誤差 \(E=\int_{-1}^{1}P_n(x)G(x)\,dx\) がいつ \(0\) になるかを課題2の直交性で考える。\(P_n\) は \(n-1\) 次以下のあらゆる多項式と直交するので、\(G\) が \(n-1\) 次以下なら \(E=0\)。あとは \(f\) と \(G\) の次数関係をつなげば \(\square\) が求まる。</p>
+
+    <h4>解答(途中式)</h4>
+    <p><strong>Step1:誤差が \(0\) になる \(G\) の次数を求める。</strong> 課題2で見たとおり、\(n-1\) 次以下の多項式 \(G(x)\) は \(P_0,P_1,\dots,P_{n-1}\) の線形結合で書ける。</p>
+    \[ G(x)=c_0P_0+c_1P_1+\cdots+c_{n-1}P_{n-1} \]
+    <p>これを誤差に代入する。</p>
+    \[ E=\int_{-1}^{1}P_n(x)G(x)\,dx=\sum_{k=0}^{n-1}c_k\!\int_{-1}^{1}P_n(x)P_k(x)\,dx \]
+    <p>各積分は \(n\neq k\)(\(k\le n-1\lt n\))より直交性で \(0\)。</p>
+    \[ \int_{-1}^{1}P_n P_k\,dx=0\quad(k=0,1,\dots,n-1) \]
+    <p>よって</p>
+    \[ E=\sum_{k=0}^{n-1}c_k\cdot 0=0 \]
+    <p>すなわち <strong>\(G\) が \(n-1\) 次以下なら誤差はゼロ</strong>。</p>
+
+    <p><strong>Step2:\(f\) の次数に翻訳する。</strong> 左辺の被積分関数(\(f-\)近似)は \(P_n\) で割り切れるので、商を \(G\) として次のように書ける。</p>
+    \[ f(x)-(\text{近似})=P_n(x)\,G(x) \]
+    <p>ここで \(\deg P_n=n\)。もし \(f\) が \(N\) 次多項式なら、左辺の次数も高々 \(N\) 次(近似は分点を通る \(n-1\) 次以下の多項式なので \(f\) の最高次が支配する)。次数の引き算より</p>
+    \[ \deg G=\deg(f-\text{近似})-\deg P_n\le N-n \]
+    <p>\(G\) が \(n-1\) 次以下、つまり \(\deg G\le n-1\) であればよいので</p>
+    \[ N-n\le n-1 \]
+    \[ N\le 2n-1 \]
+    <p>したがって \(f\) が \(2n-1\) 次以下の多項式なら誤差 \(=0\)。答えは \(\square=2n-1\)。</p>
+
+    <div class="key-point"><strong>詳しい解説:</strong> Gauss-Legendre法の核心はここ。台形則・シンプソン則と違い分点の位置も自由に選べる。未知数は「分点 \(n\) 個+重み \(n\) 個=\(2n\) 個」なので、\(2n\) 本の条件=単項式 \(1,x,\dots,x^{2n-1}\) を厳密積分できる。分点を \(P_n\) の零点に置くのが最適解で、誤差 \(P_n\cdot G\)(\(G\) は \(n-1\) 次以下)が直交性で自動的に消えるため。等間隔分点のNewton-Cotesでは届かない精度に、同じ点数で到達できる。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> \(n=2\) なら \(2n-1=3\) 次まで厳密。\(P_2=\frac{3x^2-1}{2}\) の零点 \(x=\pm\frac{1}{\sqrt3}\) に重み1ずつ置くと3次関数まで完全一致する。測定点数が限られる場面(センサー数が少ない電荷・流量の推定など)で威力を発揮する発想。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+    <ul>
+      <li>答えは \(n\) 次や \(2n\) 次ではなく \(2n-1\) 次。未知数 \(2n\) 個=\(0\)〜\(2n-1\) 次の \(2n\) 個の条件。</li>
+      <li>「\(G\) が \(n-1\) 次以下で消える」根拠は対称性ではなく直交性。</li>
+      <li>近似関数の次数は \(n\) 次ではなく \(n-1\) 次以下(分点は \(n\) 個)。</li>
+    </ul></div>
+
+    <p class="check"><strong>検算:</strong> \(n=2\) で直接確認する。分点は \(P_2=\frac{3x^2-1}{2}=0\) より \(x_1=-\frac{1}{\sqrt3},\ x_2=+\frac{1}{\sqrt3}\)、重みは \(w_1=w_2=1\)。3次までの単項式で厳密性を検証する。\(\int_{-1}^{1}1\,dx=2\) と近似 \(1\cdot1+1\cdot1=2\) 一致。\(\int_{-1}^{1}x\,dx=0\) と \(-\frac{1}{\sqrt3}+\frac{1}{\sqrt3}=0\) 一致。\(\int_{-1}^{1}x^2dx=\frac{2}{3}\) と \(\frac{1}{3}+\frac{1}{3}=\frac{2}{3}\) 一致。\(\int_{-1}^{1}x^3dx=0\) と \(-\frac{1}{3\sqrt3}+\frac{1}{3\sqrt3}=0\) 一致。一方4次では \(\int_{-1}^{1}x^4dx=\frac{2}{5}=0.4\) に対し近似は \(\frac{1}{9}+\frac{1}{9}=\frac{2}{9}\approx0.222\) でズレる。よって \(n=2\) は「\(2n-1=3\) 次まで厳密、\(4\) 次からは誤差」で公式どおり。\(\checkmark\)</p>
+  </details>
+</div>
+
+</section>
+
+<section class="round" id="no4">
+<h2>No4 数値積分 <span class="topic">(Gauss-Legendre公式の適用)</span></h2>
+
+<div class="assignment" id="no4-a1">
+<p class="q-title"><span class="qnum">課題1</span> 3次関数のGauss-Legendre数値積分（n=2, 1次近似）と理論解の比較 <span class="src">出典: レポート課題（4数値解析_260512課題.pdf）</span></p>
+
+<div class="q-statement">
+<p>第3回講義資料中の練習で用いたのと異なる3次の被積分関数 \(ax^{3}+bx^{2}+c\)（ただし \(a,b,c\neq 0\)、積分範囲は \(\left[-\tfrac{1}{2},\,\tfrac{1}{2}\right]\) とする）を各自設定し、\(n=2\) 次の Gauss-Legendre 積分公式を用いて（1次近似により）数値積分して、理論解と比較してみよう。積分結果と合わせて、被積分関数 \(ax^{3}+bx^{2}+c\)、および積分範囲を \([-1,1]\) となるように変数変換した後の関数のグラフも描いて示すこと。</p>
+<p>【フォーマット】pdf ファイル形式で提出。冒頭に学籍番号・氏名・課題番号を記載。ファイル名：学籍番号_氏名_2026_No4.pdf。提出〆切：5/12（火）14:50。</p>
+</div>
+
+<figure class="slide-cut"><img src="../No4_260512/slides/p01.png" alt="第4回 課題(数値積分)"><figcaption>講義配布 第4回 課題PDF</figcaption></figure>
+
+<details class="sol"><summary>解答・詳しい解説を開く</summary>
+
+<p class="ans"><span class="ans-tag">答え</span> 被積分関数を \(f(x)=2x^{3}+3x^{2}+1\)（\(a=2,\ b=3,\ c=1\)）と設定すると、理論値は \(I_{\text{exact}}=\dfrac{5}{4}=1.25\)、\(n=2\) の Gauss-Legendre による数値積分値は \(I_{\text{num}}=\dfrac{5}{4}=1.25\)。両者は<strong>完全に一致</strong>する（誤差ゼロ）。</p>
+
+<h4>方針</h4>
+<p><strong>2点（\(n=2\)）の Gauss-Legendre 公式は3次多項式を誤差ゼロで積分できる</strong>。だから理論値と数値値は一致する。手順は次の4段階。</p>
+<ol>
+<li>被積分関数を自分で決める（第3回の練習と違う係数）。</li>
+<li>理論値 \(I_{\text{exact}}\) を不定積分で求める。</li>
+<li>積分区間 \([-\tfrac12,\tfrac12]\) を標準区間 \([-1,1]\) へ変数変換し、\(g(t)\) を作る。</li>
+<li>2点公式 \(\displaystyle\int_{-1}^{1}g(t)\,dt \approx g\!\left(-\tfrac{1}{\sqrt3}\right)+g\!\left(\tfrac{1}{\sqrt3}\right)\) で \(I_{\text{num}}\) を計算し、(2) と比較。</li>
+</ol>
+
+<h4>解答(途中式)</h4>
+
+<p><strong>Step 0. 被積分関数の設定</strong></p>
+<p>第3回と異なる係数を選ぶ（\(a,b,c\) すべて非ゼロ）。</p>
+\[ f(x)=2x^{3}+3x^{2}+1 \qquad (a=2,\ b=3,\ c=1) \]
+\[ \text{積分区間：}\quad \left[-\tfrac{1}{2},\ \tfrac{1}{2}\right] \]
+
+<p><strong>Step 1. 理論値 \(I_{\text{exact}}\)（不定積分）</strong></p>
+\[ I_{\text{exact}}=\int_{-1/2}^{1/2}\left(2x^{3}+3x^{2}+1\right)dx \]
+\[ \int 2x^{3}\,dx=\frac{x^{4}}{2},\qquad \int 3x^{2}\,dx=x^{3},\qquad \int 1\,dx=x \]
+\[ I_{\text{exact}}=\left[\frac{x^{4}}{2}+x^{3}+x\right]_{-1/2}^{1/2} \]
+<p>上端 \(x=\tfrac12\) を代入：</p>
+\[ \frac{(1/2)^{4}}{2}+\left(\tfrac12\right)^{3}+\tfrac12=\frac{1}{32}+\frac{1}{8}+\frac{1}{2} \]
+<p>下端 \(x=-\tfrac12\) を代入：</p>
+\[ \frac{(-1/2)^{4}}{2}+\left(-\tfrac12\right)^{3}+\left(-\tfrac12\right)=\frac{1}{32}-\frac{1}{8}-\frac{1}{2} \]
+<p>上端 − 下端：</p>
+\[ I_{\text{exact}}=\left(\frac{1}{32}+\frac{1}{8}+\frac{1}{2}\right)-\left(\frac{1}{32}-\frac{1}{8}-\frac{1}{2}\right) \]
+\[ I_{\text{exact}}=\frac{2}{8}+\frac{2}{2}=\frac{1}{4}+1=\frac{5}{4}=1.25 \]
+
+<p><strong>Step 2. 変数変換 \([-\tfrac12,\tfrac12]\to[-1,1]\)</strong></p>
+<p>区間 \([\alpha,\beta]\to[-1,1]\) の線形変換は</p>
+\[ x=\frac{\beta-\alpha}{2}\,t+\frac{\alpha+\beta}{2} \]
+<p>\(\alpha=-\tfrac12,\ \beta=\tfrac12\) を代入すると \(\dfrac{\beta-\alpha}{2}=\dfrac{1}{2},\ \dfrac{\alpha+\beta}{2}=0\) なので</p>
+\[ x=\frac{t}{2},\qquad \frac{dx}{dt}=\frac{1}{2}\ \Rightarrow\ dx=\frac{1}{2}\,dt \]
+<p>積分に代入する（\(x=\pm\tfrac12\) が \(t=\pm1\) に対応）：</p>
+\[ \int_{-1/2}^{1/2}f(x)\,dx=\int_{-1}^{1}f\!\left(\frac{t}{2}\right)\cdot\frac{1}{2}\,dt=\int_{-1}^{1}g(t)\,dt \]
+<p>\(g(t)\) を展開する：</p>
+\[ f\!\left(\frac{t}{2}\right)=2\left(\frac{t}{2}\right)^{3}+3\left(\frac{t}{2}\right)^{2}+1=\frac{2t^{3}}{8}+\frac{3t^{2}}{4}+1=\frac{t^{3}}{4}+\frac{3t^{2}}{4}+1 \]
+\[ g(t)=\frac{1}{2}f\!\left(\frac{t}{2}\right)=\frac{t^{3}}{8}+\frac{3t^{2}}{8}+\frac{1}{2} \]
+
+<p><strong>Step 3. \(n=2\) Gauss-Legendre 公式の適用</strong></p>
+<p>節点（\(P_2(t)=\tfrac12(3t^2-1)\) の零点）と重み：</p>
+\[ t_{1,2}=\pm\frac{1}{\sqrt3}\approx\pm0.5773502692,\qquad w_1=w_2=1 \]
+\[ I_{\text{num}}=w_1\,g(t_1)+w_2\,g(t_2)=g\!\left(-\frac{1}{\sqrt3}\right)+g\!\left(\frac{1}{\sqrt3}\right) \]
+<p>\(t^{2}=\dfrac13,\ t^{3}=\pm\dfrac{1}{3\sqrt3}\) を用いて節点値を計算：</p>
+\[ g\!\left(+\tfrac{1}{\sqrt3}\right)=\frac{1}{8}\cdot\frac{1}{3\sqrt3}+\frac{3}{8}\cdot\frac{1}{3}+\frac{1}{2}=0.0240563+0.125+0.5=0.6490563 \]
+\[ g\!\left(-\tfrac{1}{\sqrt3}\right)=-\frac{1}{8}\cdot\frac{1}{3\sqrt3}+\frac{3}{8}\cdot\frac{1}{3}+\frac{1}{2}=-0.0240563+0.125+0.5=0.6009437 \]
+\[ I_{\text{num}}=0.6490563+0.6009437=1.25 \]
+<p>別解：奇関数 \(t^3\) の項は2節点で打ち消し合うので、暗算でも確認できる：</p>
+\[ I_{\text{num}}=2\left(\frac{3}{8}\cdot\frac{1}{3}+\frac{1}{2}\right)=2\left(\frac{1}{8}+\frac{1}{2}\right)=\frac{1}{4}+1=\frac{5}{4}=1.25 \]
+
+<p><strong>Step 4. 比較</strong></p>
+\[ I_{\text{num}}=1.25,\qquad I_{\text{exact}}=1.25,\qquad |I_{\text{num}}-I_{\text{exact}}|=0 \]
+<p>完全に一致。</p>
+
+<h4>グラフ（描画内容の指定）</h4>
+<p><strong>図1：\(f(x)=2x^{3}+3x^{2}+1\)（区間 \([-\tfrac12,\tfrac12]\)）</strong><br>
+横軸 \(x\in[-0.5,0.5]\)、縦軸 \(f(x)\)。特徴点3つ：</p>
+<ul>
+<li>左端 \(x=-0.5\)：\(f=1.5\)</li>
+<li>中央 \(x=0\)：\(f=1.0\)（区間内最小値。\(f'(x)=6x(x+1)\) が \(x=0\) で負→正）</li>
+<li>右端 \(x=0.5\)：\(f=2.0\)</li>
+</ul>
+<p>→ \(x=0\) を底とする谷型の曲線。</p>
+
+<p><strong>図2：変換後 \(g(t)=\dfrac{t^{3}}{8}+\dfrac{3t^{2}}{8}+\dfrac12\)（区間 \([-1,1]\)）</strong><br>
+横軸 \(t\in[-1,1]\)、縦軸 \(g(t)\)。特徴点：</p>
+<ul>
+<li>左端 \(t=-1\)：\(g=0.75\)</li>
+<li>中央 \(t=0\)：\(g=0.5\)（最小）</li>
+<li>右端 \(t=1\)：\(g=1.0\)</li>
+</ul>
+<p><strong>節点 \(t=\pm\tfrac{1}{\sqrt3}\approx\pm0.577\) を黒丸で明示</strong>し、高さ \(g(-0.577)=0.601,\ g(+0.577)=0.649\) を書き込む（合計が \(I_{\text{num}}=1.25\)）。図1と図2は同じ面積で、横幅2倍・高さ半分の関係（\(dx=\tfrac12 dt\)）。</p>
+
+<div class="key-point"><strong>詳しい解説:</strong> Gauss-Legendre のキモは<strong>節点と重みを最適化し、少ない点数で高次多項式を厳密に積分する</strong>こと。台形則やSimpson則は節点を等間隔に固定するが、Gauss法は節点位置も変数として最適化し、\(n\) 点公式で \(2n-1\) 次以下の多項式を<strong>誤差ゼロ</strong>で積分できる。\(n=2\) なら3次まで厳密なので、今回の一致は「たまたま」ではなく<strong>必然</strong>。<br><br>
+節点 \(\pm1/\sqrt3\) は2次のLegendre多項式 \(P_2(t)=\tfrac12(3t^{2}-1)\) の零点。「\(n\) 点公式の節点＝\(P_n\) の零点、重み＝対応する積分値」とすると自動的に \(2n-1\) 次精度が得られる。<br><br>
+変数変換をする理由は、Gauss-Legendreの節点・重み表が標準区間 \([-1,1]\) 用に作られているから。どの区間 \([\alpha,\beta]\) も線形変換で \([-1,1]\) に規格化してから同じ表を使う。</div>
+
+<div class="example"><strong>具体例・アナロジー:</strong> 電気回路で言えば、Gauss-Legendre は<strong>最小本数のプローブで波形の面積（電荷量）を正確に測る</strong>技術。等間隔サンプリング（＝台形則）は点数を増やさないと精度が出ないが、最適位置 \(\pm1/\sqrt3\) を2点測るだけで3次までの波形なら誤差ゼロで面積が出る。A/D変換のコスト削減と同じ発想。<br><br>
+奇数次の項（\(2x^3\) や \(t^3/8\)）が消えるのは、節点が原点対称 \(\pm1/\sqrt3\) に配置され重みが等しいため。奇関数を対称な2点で足すと必ず打ち消し合う——交流の正負半周期が平均ゼロになるのと同じ対称性。</div>
+
+<div class="caution"><strong>つまずきやすい点:</strong>
+<ol>
+<li><strong>ヤコビアン \(dx=\tfrac12 dt\) を掛け忘れる。</strong> 忘れると答えが2倍（2.5）になる。\(g(t)\) の定義に \(\tfrac12\) が入っているのはこのため。</li>
+<li><strong>「\(f(t/2)\) をそのまま積分」してしまう。</strong> 積分するのは \(g(t)=\tfrac12 f(t/2)\) であって \(f(t/2)\) ではない。</li>
+<li><strong>重みを \(w=1/2\) や \(w=2\) と勘違い。</strong> 正しくは両方 \(w=1\)（合計2＝区間長 \([-1,1]\)）。</li>
+<li><strong>節点を \(\pm1/3\) や \(\pm1/\sqrt2\) と取り違える。</strong> 正しくは \(\pm1/\sqrt3\approx0.5774\)。</li>
+<li><strong>一致したことを逆に不安がって桁を疑う。</strong> 3次関数×2点公式は厳密一致が正解。一致しなければ計算ミス。</li>
+</ol></div>
+
+<p class="check"><strong>検算:</strong> 3通りで確認する。</p>
+<ol>
+<li><strong>理論値の別計算（対称性利用）：</strong> 奇関数 \(2x^3\) は対称区間で積分ゼロ。残りは \(\int_{-1/2}^{1/2}(3x^2+1)dx=[x^3+x]_{-1/2}^{1/2}=(\tfrac18+\tfrac12)-(-\tfrac18-\tfrac12)=\tfrac14+1=\tfrac54\)。一致。</li>
+<li><strong>節点値の直接和：</strong> \(g(+1/\sqrt3)+g(-1/\sqrt3)=0.6490563+0.6009437=1.2500000\)。理論値 \(1.25\) と小数第7位まで一致。</li>
+<li><strong>変換の整合性チェック：</strong> \(\int_{-1}^{1}g(t)dt\) を解析的に計算しても \(\int_{-1}^{1}\left(\tfrac{t^3}{8}+\tfrac{3t^2}{8}+\tfrac12\right)dt=0+\tfrac38\cdot\tfrac23+\tfrac12\cdot2=\tfrac14+1=\tfrac54\)。変換前の理論値と一致し、変数変換が正しいことを確認。</li>
+</ol>
+
+</details>
+</div>
+</section>
+
+<section class="round" id="no5">
+<h2>No5 偏微分方程式・ラプラス方程式(差分近似) <span class="topic">(講義内課題)</span></h2>
+
+<!-- ===================== 課題1 ===================== -->
+<div class="assignment" id="no5-a1">
+  <p class="q-title"><span class="qnum">課題1</span> 例題A(2次元ラプラス場)の差分解と解析解の比較 <span class="src">出典: 提出レポート課題 report_No5.html / 例題A設定はスライドp3, 課題はスライドp10</span></p>
+
+  <div class="q-statement">
+    <p>矩形領域 \(0\le x\le a,\ 0\le y\le b\) における2次元ラプラス場 \(V(x,y)\) を求める。</p>
+    \[ \nabla^2 V=\frac{\partial^2 V}{\partial x^2}+\frac{\partial^2 V}{\partial y^2}=0 \]
+    <p>境界条件は次の通り。3辺は接地、上辺のみ正弦波状の電圧を与える。</p>
+    \[ V(x,0)=0,\quad V(0,y)=0,\quad V(a,y)=0,\quad V(x,b)=V_0\sin\!\left(\frac{\pi x}{a}\right) \]
+    <p>解析解(資料に既出)は</p>
+    \[ V(x,y)=\frac{V_0}{\sinh\!\left(\frac{b}{a}\pi\right)}\,\sin\!\left(\frac{\pi}{a}x\right)\sinh\!\left(\frac{\pi}{a}y\right). \]
+    <p>これを5点差分(\(h=k\) のとき \(f_{i,j}=\tfrac14(f_{i+1,j}+f_{i-1,j}+f_{i,j+1}+f_{i,j-1})\))で数値的に解き、各格子点で解析解と比較して精度を検証せよ。パラメータは学籍番号 1Y25F098 の下3桁 \(0,9,8\) から \(a=\dfrac{0+9+8+1}{3}=6\)、\(b=a=6\)、\(V_0=100\) とする(分割は任意)。</p>
+  </div>
+
+  <figure class="slide-cut"><img src="../No5_260519/slides/p10.png" alt="第5回 課題スライド"><figcaption>講義スライド 第5回 p.10 — 課題の該当箇所</figcaption></figure>
+
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+
+    <p class="ans"><span class="ans-tag">答え</span> 3等分格子(\(h=k=2\))の数値解は
+    \(f(2,4)=f(4,4)=\dfrac{75\sqrt3}{4}\approx 32.48\)、
+    \(f(2,2)=f(4,2)=\dfrac{25\sqrt3}{4}\approx 10.83\)。
+    対応する解析解は \(29.99,\ 9.37\) で、絶対誤差はそれぞれ \(+2.49,\ +1.46\)。差分は2次精度 \(O(h^2)\) なので、分割を細かくすると誤差は系統的に \(1/4\) ずつ減っていく。</p>
+
+    <h4>方針</h4>
+    <ul>
+      <li>① ラプラス方程式を5点差分で離散化する</li>
+      <li>② 粗い格子(3等分)で内点の連立一次方程式を立てて解く</li>
+      <li>③ 同じ格子点の解析解を評価し、差を比較する</li>
+    </ul>
+    <p>粗い格子を手で解くのは差分法の仕組みを理解するため。実際のレポートでは同じ手順を細かい格子でプログラムに回すだけでよい。</p>
+
+    <h4>解答(途中式)</h4>
+
+    <p><strong>ステップ0:離散化。</strong> 2階中心差分を \(\nabla^2V=0\) に代入する。</p>
+    \[ \frac{V_{i+1,j}-2V_{i,j}+V_{i-1,j}}{h^2}+\frac{V_{i,j+1}-2V_{i,j}+V_{i,j-1}}{k^2}=0 \]
+    <p>\(h=k\) とすると \(V_{i,j}\) について解けて</p>
+    \[ V_{i,j}=\frac14\bigl(V_{i+1,j}+V_{i-1,j}+V_{i,j+1}+V_{i,j-1}\bigr). \]
+
+    <p><strong>ステップ1:格子を切る。</strong> 各辺を3等分すると \(h=k=6/3=2\)、格子点は \(x,y\in\{0,2,4,6\}\)。内点は \(2\times2\) の4点。</p>
+    \[ f_1=V(2,4),\quad f_2=V(4,4),\quad f_3=V(2,2),\quad f_4=V(4,2). \]
+
+    <p><strong>ステップ2:境界値。</strong> 上辺 \(y=6\) 上の格子点は</p>
+    \[ V(2,6)=100\sin\frac{\pi\cdot2}{6}=100\sin\frac{\pi}{3}=50\sqrt3, \]
+    \[ V(4,6)=100\sin\frac{\pi\cdot4}{6}=100\sin\frac{2\pi}{3}=50\sqrt3. \]
+    <p>残る3辺の格子点はすべて \(0\)(\(V(0,y)=V(6,y)=V(x,0)=0\))。</p>
+
+    <p><strong>ステップ3:各内点で「中心=4隣接点の平均」を立てる。</strong> 両辺を4倍し、既知(境界)を右辺へ残す。</p>
+    \[ 4f_1=\underbrace{V(2,6)}_{50\sqrt3}+\underbrace{V(0,4)}_{0}+f_2+f_3=50\sqrt3+f_2+f_3 \]
+    \[ 4f_2=\underbrace{V(4,6)}_{50\sqrt3}+\underbrace{V(6,4)}_{0}+f_1+f_4=50\sqrt3+f_1+f_4 \]
+    \[ 4f_3=\underbrace{V(2,0)}_{0}+\underbrace{V(0,2)}_{0}+f_1+f_4=f_1+f_4 \]
+    \[ 4f_4=\underbrace{V(4,0)}_{0}+\underbrace{V(6,2)}_{0}+f_2+f_3=f_2+f_3 \]
+
+    <p><strong>ステップ4:対称性で2変数に落とす。</strong> 境界条件は \(x=3\) について左右対称(\(\sin\) は \(x=3\) が山の頂点)。よって \(f_1=f_2\equiv\alpha\)、\(f_3=f_4\equiv\beta\) とおける。第1式に代入:</p>
+    \[ 4\alpha=50\sqrt3+\alpha+\beta \;\Longrightarrow\; 3\alpha-\beta=50\sqrt3 \quad\text{(I)} \]
+    <p>第3式に代入:</p>
+    \[ 4\beta=\alpha+\beta \;\Longrightarrow\; 3\beta=\alpha \;\Longrightarrow\; \alpha=3\beta \quad\text{(II)} \]
+
+    <p><strong>ステップ5:連立を解く。</strong> (II) を (I) に代入。</p>
+    \[ 3(3\beta)-\beta=50\sqrt3 \]
+    \[ 9\beta-\beta=8\beta=50\sqrt3 \]
+    \[ \beta=\frac{50\sqrt3}{8}=\frac{25\sqrt3}{4}=6.25\sqrt3\approx10.83 \]
+    \[ \alpha=3\beta=\frac{75\sqrt3}{4}=18.75\sqrt3\approx32.48 \]
+    <p>したがって数値解は</p>
+    \[ f_1=f_2\approx32.48,\qquad f_3=f_4\approx10.83. \]
+
+    <p><strong>ステップ6:解析解を評価する。</strong> \(b=a\) なので \(\sinh(b\pi/a)=\sinh\pi\approx11.549\)。必要な値は</p>
+    \[ \sin\frac{\pi}{3}=0.8660,\quad \sin\frac{2\pi}{3}=0.8660,\quad \sinh\frac{2\pi}{3}\approx3.9987,\quad \sinh\frac{\pi}{3}\approx1.2494. \]
+    <p>\(V(2,4)\) の計算:</p>
+    \[ V(2,4)=\frac{100}{11.549}\cdot\sin\frac{\pi}{3}\cdot\sinh\frac{2\pi}{3}=8.6590\times0.8660\times3.9987\approx29.99. \]
+    <p>\(V(2,2)\) の計算:</p>
+    \[ V(2,2)=\frac{100}{11.549}\cdot\sin\frac{\pi}{3}\cdot\sinh\frac{\pi}{3}=8.6590\times0.8660\times1.2494\approx9.37. \]
+    <p>左右対称より \(V(4,4)=V(2,4)\)、\(V(4,2)=V(2,2)\)。</p>
+
+    <h4>比較表</h4>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>点 \((x,y)\)</th><th>数値解 \(f\)</th><th>解析解 \(V\)</th><th>絶対誤差</th><th>相対誤差</th></tr></thead>
+      <tbody>
+        <tr><td>(2, 4)</td><td>32.48</td><td>29.99</td><td>+2.49</td><td>8.3%</td></tr>
+        <tr><td>(4, 4)</td><td>32.48</td><td>29.99</td><td>+2.49</td><td>8.3%</td></tr>
+        <tr><td>(2, 2)</td><td>10.83</td><td>&nbsp;9.37</td><td>+1.46</td><td>15.6%</td></tr>
+        <tr><td>(4, 2)</td><td>10.83</td><td>&nbsp;9.37</td><td>+1.46</td><td>15.6%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>数値解はどの点でも解析解よりやや大きい。原因は3分割という極端に粗い格子(内点4つのみ)。差分は2次精度 \(O(h^2)\) なので、分割を2倍にすれば誤差はおよそ \(1/4\) に減り、細かくするほど解析解に収束する。</p>
+
+    <div class="key-point"><strong>詳しい解説:</strong>
+    <ul>
+      <li>差分法の核は「\(V_{i,j}=\)(4隣接点の平均)」という1式。連続な \(\nabla^2V=0\) が表す「各点の電位は周囲の平均に等しい」という平均値性を、格子上でそのまま表現したもの。</li>
+      <li>ただし右辺の4隣接点も未知なので、全内点で同じ形の式を立てて<em>連立一次方程式</em>として解く。今回は内点4つで手計算できたが、20分割なら未知数は \(19\times19=361\) 個になり行列で解く(次回No6のテーマ)。</li>
+      <li>解析解は変数分離 \(V=X(x)Y(y)\) から導く。3辺が0という境界条件で \(X=\sin(\pi x/a)\)、\(Y=\sinh(\pi y/a)\) が選ばれ、上辺が \(\sin\) 1項だけなので級数にならず、\(y=b\) で高さを合わせる規格化因子 \(1/\sinh(b\pi/a)\) が付いて閉じた式になる。</li>
+    </ul>
+    </div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong>
+    上辺だけに \(100\sin\) の電圧をかけた金属箱をイメージする。上辺中央(\(x=3\))が最大 \(100\,\)V で、下に行くほど電位は0へ緩やかに沈む。\(y=4\) の値(\(32.48\))が \(y=2\) の値(\(10.83\))の約3倍なのは、\(\sinh\) が上辺に近いほど急激に立ち上がるため。
+    </div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+    <ul>
+      <li><strong>隣接点の取り違え(最頻ミス)。</strong> \(f_3=V(2,2)\) の上隣は \(f_1\)、右隣は \(f_4\) なので \(4f_3=f_1+f_4\)。誤って \(4f_3=f_1+f_2\) とすると \(\alpha=2\beta\) となり \(f_1\approx34.64,\ f_3\approx17.32\) という誤答になる(市販の解答例にもある典型ミス)。正しくは \(\alpha=3\beta\)。</li>
+      <li><strong>対称性の適用範囲。</strong> 成り立つのは左右対称(\(f_1=f_2,\ f_3=f_4\))のみ。上下は非対称(上辺だけ電圧)なので \(f_1\ne f_3\)。</li>
+      <li><strong>境界点を未知数に数えない。</strong> 上辺の \(50\sqrt3\) などは既知値。未知は内点4つだけ。</li>
+      <li><strong>\(\sinh\) と \(\sin\) の混同。</strong> \(x\) 方向は \(\sin\)(振動)、\(y\) 方向は \(\sinh\)(単調増加)。電卓はラジアンモードで。</li>
+    </ul>
+    </div>
+
+    <p class="check"><strong>検算:</strong>
+    得た \(\alpha=32.476,\ \beta=10.825\) を元の4式へ代入して確認する。<br>
+    第1式:\(4\alpha=129.90\)、右辺 \(=50\sqrt3+\alpha+\beta=86.60+32.48+10.83=129.90\)。一致。<br>
+    第3式:\(4\beta=43.30\)、右辺 \(=\alpha+\beta=32.48+10.83=43.30\)。一致。<br>
+    さらに厳密値 \(\beta=25\sqrt3/4\):\(8\beta=8\cdot25\sqrt3/4=50\sqrt3\) で (I)(II) を満たす。数値・厳密の両方で整合。</p>
+
+  </details>
+</div>
+
+<!-- ===================== 課題2 ===================== -->
+<div class="assignment" id="no5-a2">
+  <p class="q-title"><span class="qnum">課題2</span> 与えられた境界値から内部4点の連立一次方程式を立てる <span class="src">出典: 講義スライドp9「練習」 / study_No5.html 深掘り9</span></p>
+
+  <div class="q-statement">
+    <p>矩形領域の格子に、内部の未知点が \(2\times2\) に並ぶ:\(f_1\)(左上)、\(f_2\)(右上)、\(f_3\)(左下)、\(f_4\)(右下)。周囲の境界値は次の通り与えられている。</p>
+    <ul>
+      <li>上辺(左から右):\(1000,\ 1000,\ 1000,\ 1000\)</li>
+      <li>左辺:上側 \(2000\)(\(f_1\) の行)、下側 \(2000\)(\(f_3\) の行)</li>
+      <li>右辺:上側 \(500\)(\(f_2\) の行)、下側 \(0\)(\(f_4\) の行)</li>
+      <li>下辺(左から右):\(1000,\ 500,\ 0,\ 0\)</li>
+    </ul>
+    <p>各内点に離散ラプラス式「中心=4隣接点の平均」を適用し、隣接する境界値(既知)を用いて \(f_1=,\ f_2=,\ f_3=,\ f_4=\) の各式を書け。最終的に係数行列を用いた行列方程式 \([A][f_1\ f_2\ f_3\ f_4]^{\mathsf T}=[b]\) の形にまとめよ。</p>
+  </div>
+
+  <figure class="slide-cut"><img src="../No5_260519/slides/p09.png" alt="第5回 課題スライド"><figcaption>講義スライド 第5回 p.9 — 課題の該当箇所</figcaption></figure>
+
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+
+    <p class="ans"><span class="ans-tag">答え</span> 各内点の式は
+    \(4f_1=f_2+f_3+3000\)、\(4f_2=f_1+f_4+1500\)、\(4f_3=f_1+f_4+2500\)、\(4f_4=f_2+f_3\)。
+    行列方程式は
+    \[ \begin{pmatrix}4&-1&-1&0\\-1&4&0&-1\\-1&0&4&-1\\0&-1&-1&4\end{pmatrix}\!\begin{pmatrix}f_1\\f_2\\f_3\\f_4\end{pmatrix}=\begin{pmatrix}3000\\1500\\2500\\0\end{pmatrix}. \]
+    (発展として解くと \(f_1\approx1208.3,\ f_2\approx791.7,\ f_3\approx1041.7,\ f_4\approx458.3\)。)</p>
+
+    <h4>方針</h4>
+    <p>手順は機械的:各内点で「\(4\times\)(中心)=(4隣接点の和)」を書き、隣が<em>内点</em>ならそのまま文字で、隣が<em>境界</em>なら与えられた数値に置き換える。既知は右辺へまとめる。4点分並べれば連立方程式、係数を抜き出せば行列。</p>
+
+    <h4>解答(途中式)</h4>
+
+    <p><strong>ステップ1:各内点の隣接関係を読む。</strong> \(2\times2\) 配置では、各内点は横・縦に1つずつ内点、残り2方向が境界に接する。</p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>内点</th><th>上</th><th>下</th><th>左</th><th>右</th></tr></thead>
+      <tbody>
+        <tr><td>\(f_1\)(左上)</td><td>境界 1000</td><td>\(f_3\)</td><td>境界 2000</td><td>\(f_2\)</td></tr>
+        <tr><td>\(f_2\)(右上)</td><td>境界 1000</td><td>\(f_4\)</td><td>\(f_1\)</td><td>境界 500</td></tr>
+        <tr><td>\(f_3\)(左下)</td><td>\(f_1\)</td><td>境界 500</td><td>境界 2000</td><td>\(f_4\)</td></tr>
+        <tr><td>\(f_4\)(右下)</td><td>\(f_2\)</td><td>境界 0</td><td>\(f_3\)</td><td>境界 0</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p><strong>ステップ2:各内点で「\(4f=\)(4隣接の和)」を書く。</strong></p>
+    <p>\(f_1\)(隣接=境界上1000・境界左2000・内点 \(f_2\)・内点 \(f_3\)):</p>
+    \[ 4f_1=1000+2000+f_2+f_3=f_2+f_3+3000 \]
+    <p>\(f_2\)(隣接=境界上1000・境界右500・内点 \(f_1\)・内点 \(f_4\)):</p>
+    \[ 4f_2=1000+500+f_1+f_4=f_1+f_4+1500 \]
+    <p>\(f_3\)(隣接=境界左2000・境界下500・内点 \(f_1\)・内点 \(f_4\)):</p>
+    \[ 4f_3=2000+500+f_1+f_4=f_1+f_4+2500 \]
+    <p>\(f_4\)(隣接=境界下0・境界右0・内点 \(f_2\)・内点 \(f_3\)):</p>
+    \[ 4f_4=0+0+f_2+f_3=f_2+f_3 \]
+
+    <p><strong>ステップ3:未知を左辺・既知を右辺に移項する。</strong></p>
+    \[ 4f_1-f_2-f_3=3000 \]
+    \[ -f_1+4f_2-f_4=1500 \]
+    \[ -f_1+4f_3-f_4=2500 \]
+    \[ -f_2-f_3+4f_4=0 \]
+
+    <p><strong>ステップ4:行列方程式にまとめる。</strong></p>
+    \[ \begin{pmatrix}4&-1&-1&0\\-1&4&0&-1\\-1&0&4&-1\\0&-1&-1&4\end{pmatrix}\begin{pmatrix}f_1\\f_2\\f_3\\f_4\end{pmatrix}=\begin{pmatrix}3000\\1500\\2500\\0\end{pmatrix} \]
+
+    <p><strong>ステップ5(発展):実際に解く。</strong> 手計算の消去で解く。まず (2)式−(3)式:</p>
+    \[ 4f_2-4f_3=1500-2500 \;\Rightarrow\; f_2-f_3=-250 \;\Rightarrow\; f_2=f_3-250 \]
+    <p>(1)より \(4f_1=3000+f_2+f_3=3000+(f_3-250)+f_3=2750+2f_3\)、すなわち \(f_1=687.5+0.5f_3\)。</p>
+    <p>(4)より \(4f_4=f_2+f_3=2f_3-250\)、すなわち \(f_4=0.5f_3-62.5\)。</p>
+    <p>これらを (3) \(-f_1+4f_3-f_4=2500\) に代入:</p>
+    \[ -(687.5+0.5f_3)+4f_3-(0.5f_3-62.5)=2500 \]
+    \[ -625+3f_3=2500 \;\Rightarrow\; f_3=\frac{3125}{3}\approx1041.7 \]
+    <p>戻して</p>
+    \[ f_2=f_3-250=\frac{2375}{3}\approx791.7,\quad f_1=687.5+0.5f_3=\frac{3625}{3}\approx1208.3,\quad f_4=0.5f_3-62.5=\frac{1375}{3}\approx458.3. \]
+
+    <div class="key-point"><strong>詳しい解説:</strong>
+    <p>係数行列 \(A\) には差分法の特徴がそのまま表れる。</p>
+    <ul>
+      <li>対角成分は必ず \(+4\)(中心を4倍したもの)。</li>
+      <li>非対角は隣接する内点どうしだけ \(-1\)、それ以外は \(0\)。\(f_1\) と \(f_4\)、\(f_2\) と \(f_3\) は斜めで隣接しないため \(0\)。</li>
+      <li>右辺は各内点に隣接する境界値の和(\(f_4\) は境界が0のみなので \(0\))。</li>
+    </ul>
+    <p>この \(A\) は対称・疎(sparse)・対角優位。対角優位だから Jacobi 法や Gauss–Seidel 法といった反復法が必ず収束する。これが次回No6「反復法で大規模な差分行列を解く」につながる。</p>
+    </div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong>
+    抵抗ネットワークの節点電圧を Kirchhoff で解く問題と同じ形。各内点を4方向に等しい抵抗でつながった節点とみなせば、「節点電圧=周囲4つの平均」は電流保存則そのもの。境界値が電圧源、\(f_i\) が求めたい節点電圧に対応する。最も高い境界(上1000・左2000)に挟まれた左上の \(f_1\approx1208\) が最大なのも直感と一致する。
+    </div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+    <ul>
+      <li><strong>境界値の拾い方。</strong> 使うのは内点に直接隣接する境界点だけ。\(f_1\) の下・右は内点(\(f_3,f_2\))なので、下辺・右辺の数値は \(f_1\) の式に入らない。</li>
+      <li><strong>移項の符号。</strong> 行列形にする際 \(f_2,f_3\) を左辺へ移すと \(-1\)。符号を落とすと \(A\) が壊れる。</li>
+      <li><strong>対称性は仮定しない。</strong> 課題1と違い境界値が四方バラバラなので、4つとも別値。</li>
+      <li><strong>既出の誤答に注意。</strong> \(f_1=1125,f_2=625,f_3=875,f_4=375\) とする誤答が出回っているが(2)式を満たさない。正しくは \(1208.3,791.7,1041.7,458.3\)。</li>
+    </ul>
+    </div>
+
+    <p class="check"><strong>検算:</strong> 求めた解を4式すべてに代入する。<br>
+    (1) \(4(1208.3)-791.7-1041.7=4833.3-1833.3=3000\)。✓<br>
+    (2) \(-1208.3+4(791.7)-458.3=-1208.3+3166.7-458.3=1500\)。✓<br>
+    (3) \(-1208.3+4(1041.7)-458.3=-1208.3+4166.7-458.3=2500\)。✓<br>
+    (4) \(-791.7-1041.7+4(458.3)=-1833.3+1833.3=0\)。✓<br>
+    4式すべて成立。行列方程式・解ともに正しい。</p>
+
+  </details>
+</div>
+
+</section>
+
+<section class="round" id="no6">
+<h2>No6 連立一次方程式 <span class="topic">(講義内課題)</span></h2>
+
+<!-- ===================== 課題1 ===================== -->
+<div class="assignment" id="no6-a1">
+  <p class="q-title"><span class="qnum">課題1</span> 差分法で得られる係数行列の非ゼロ成分の数え上げと疎密度 <span class="src">出典: 講義スライド p.5</span></p>
+  <div class="q-statement">
+    <p>正方領域を \(n\times n\) に分割して差分化すると、対角成分がすべて 4、上下左右の隣接点に対応する成分が \(-1\)(そのうち 2 本は「\(n\) 個離れた位置」に現れる)、他はほぼ 0 の、対称・対角優位な疎な帯行列 \(A\) が得られる。境界(橙色の破線)に接する点では、境界条件に対応する成分は既知なので右辺へ移される。スライドの点 \(f_1\)(角)、\(f_2\)(左辺上)、\(f_3\)(内部)について次に答えよ。</p>
+    <ol>
+      <li>第1行(\(f_1\))の非ゼロ成分は何個か?</li>
+      <li>第2行(\(f_2\))の非ゼロ成分は何個か?</li>
+      <li>第3行(\(f_3\))の非ゼロ成分は何個か?</li>
+      <li>分割数を \(n=101\) としたとき、行列全要素中で非ゼロ成分が占める割合は何%か?</li>
+    </ol>
+  </div>
+  <figure class="slide-cut"><img src="../No6_260526/slides/p05.png" alt="第6回 課題スライド"><figcaption>講義スライド 第6回 p.5 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span> ① 第1行 = <strong>3個</strong>、② 第2行 = <strong>4個</strong>、③ 第3行 = <strong>5個</strong>、④ \(n=101\) では非ゼロは全体の <strong>約 0.05%(厳密には 0.0496%)</strong>。約 99.95% がゼロの超スカスカ行列。</p>
+
+    <h4>方針</h4>
+    <p>5 点差分では 1 つの式に現れる未知数は「自分 + 上下左右の 4 隣接」で最大 5 個。よって 1 行の非ゼロも最多 5 個。ただし境界に接する隣は既知値として右辺へ移り、行列からは消える。角・辺・内部のどれかで非ゼロ数が決まるので、1 点ずつ数えればよい。</p>
+
+    <h4>解答(途中式)</h4>
+    <p><strong>① 第1行 \(f_1\)(左上の角の点):</strong></p>
+    <p>上・左が境界(既知)→ 右辺へ移動。残るのは対角の自分 + 内部側の隣 2 本(右・下)。</p>
+    \[ \underbrace{1}_{\text{自分(対角=4)}} + \underbrace{2}_{\text{右・下の隣(}-1\text{)}} = 3 \ \text{個} \]
+
+    <p><strong>② 第2行 \(f_2\)(左辺の上、角ではない辺上の点):</strong></p>
+    <p>左だけが境界 → 右辺へ移動。残るのは自分 + 内部側の隣 3 本(上・右・下)。</p>
+    \[ \underbrace{1}_{\text{自分}} + \underbrace{3}_{\text{上・右・下}} = 4 \ \text{個} \]
+
+    <p><strong>③ 第3行 \(f_3\)(境界に触れない内部の点):</strong></p>
+    <p>4 隣接はすべて内部の未知数 → 右辺に移るものは無し。残るのは自分 + 4 隣接すべて。</p>
+    \[ \underbrace{1}_{\text{自分}} + \underbrace{4}_{\text{上・下・左・右}} = 5 \ \text{個} \]
+
+    <p><strong>④ \(n=101\) のときの疎密度:</strong></p>
+    <p>境界を除く内部格子点(未知数)は各辺 \(n-1\) 個なので、</p>
+    \[ N=(n-1)^2 \]
+    \[ n=101 \ \Rightarrow\ N=(101-1)^2=100^2=10{,}000 \]
+    <p>行列 \(A\) は \(N\times N\) なので、全要素数は</p>
+    \[ N^2 = 10{,}000\times 10{,}000 = 10^8 \ \text{個} \]
+    <p>非ゼロは 1 行最大 5 個なので、総数は高々</p>
+    \[ 5N = 5\times 10{,}000 = 50{,}000 \ \text{個} \]
+    <p>よって非ゼロの割合は</p>
+    \[ \frac{5N}{N^2}=\frac{5}{N}=\frac{5}{10{,}000}=5\times10^{-4}=0.05\% \]
+    <p>(厳密に数えると検算のとおり 49,600 個 = 0.0496%。結論は変わらず約 0.05%。)</p>
+
+    <div class="key-point"><strong>詳しい解説:</strong> 差分式 \(f_{i,j}=\tfrac14(f_{i+1,j}+f_{i-1,j}+f_{i,j+1}+f_{i,j-1})\) は「隣り合う点としか関係しない」局所性を表す。未知数が 1 万個あっても 1 つの式に登場するのは最大 5 個で、行列のほとんどは 0 になる。「\(n\) 個離れた位置」に \(-1\) が現れるのは、格子を 1 本の番号列に並べ替える(2 次元→1 次元)と上下の隣が番号で \(n\) 個(1 行分)離れるため。これが対称帯行列の帯幅を決める。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> 電気回路の<strong>節点方程式(ノードアドミッタンス行列)</strong>と同じ構造。節点の電位は配線でつながった隣としか直接関係せず、行列も疎になる。SPICE などが疎行列専用ソルバを使うのはこのため。10,000 節点でも非ゼロは 5 万個程度(0.05%)で済み、\(10^8\) 個をベタ配列で持つ必要はない。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+    <ul>
+      <li><strong>\(f_3\) を「辺上の点」と勘違いして 4 と答える誤り。</strong> \(f_3\)(赤丸)は内部点で 4 隣接すべてが内部 → <strong>5 個</strong>。第1・2・3 問は角(3)・辺(4)・内部(5)の 3 パターンを問うている。</li>
+      <li><strong>\(N=n^2\) とする誤り。</strong> \(n\) 分割なら格子線は \(n+1\) 本、内部点は各辺 \(n-1\) 個で \(N=(n-1)^2\)。\(n=101\) なら \(100^2=10{,}000\)。</li>
+      <li>割合の分母は行列の全要素 \(N^2\)。未知数 \(N\) ではない。</li>
+    </ul>
+    </div>
+
+    <p class="check"><strong>検算:</strong> 位置ごとに厳密に数えて合計する(\(N=10{,}000\)、各辺 \(m=100\) 点)。<br>
+    ・角の点:4 個 × 3 = 12<br>
+    ・辺上の点(角を除く):\(4(m-2)=392\) 個 × 4 = 1,568<br>
+    ・内部の点:\((m-2)^2=98^2=9{,}604\) 個 × 5 = 48,020<br>
+    合計 \(=12+1{,}568+48{,}020=49{,}600\) 個。公式 \(m^2+4m(m-1)=10{,}000+4\cdot100\cdot99=49{,}600\) とも一致。<br>
+    割合 \(=49{,}600/10^8=0.0496\%\)。上限 \(5N=50{,}000\)(0.05%)ともほぼ一致し、答えは妥当。</p>
+  </details>
+</div>
+
+<!-- ===================== 課題2 ===================== -->
+<div class="assignment" id="no6-a2">
+  <p class="q-title"><span class="qnum">課題2</span> 直接法(ガウス消去法)の特徴 — 良い点と留意する点 <span class="src">出典: 講義スライド p.7</span></p>
+  <div class="q-statement">
+    <p>直前のスライドでは、4×4 の連立方程式 \(A\mathbf{f}=\mathbf{b}\) をガウスの消去法(前進消去で上三角化 → 後退代入)で解いている。前進消去後の上三角化された系は</p>
+    \[
+    \begin{pmatrix}
+    1 & -0.250 & -0.250 & 0 \\
+    0 & 1 & -0.067 & -0.267 \\
+    0 & 0 & 1 & -0.286 \\
+    0 & 0 & 0 & 1
+    \end{pmatrix}
+    \begin{pmatrix} f_1\\ f_2\\ f_3\\ f_4 \end{pmatrix}
+    =
+    \begin{pmatrix} 750.000\\ 600.000\\ 910.714\\ 458.333 \end{pmatrix}
+    \]
+    <p>この直接法の特徴を「良い点」と「留意する点」の両面から論述せよ。</p>
+  </div>
+  <figure class="slide-cut"><img src="../No6_260526/slides/p07.png" alt="第6回 課題スライド"><figcaption>講義スライド 第6回 p.7 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span>
+    <strong>良い点:</strong> ①有限回の演算で(丸め誤差の範囲で)厳密解が必ず得られる ②収束判定や反復回数を気にしなくてよい(手順が決定的)。
+    <strong>留意する点:</strong> ①演算量 \(O(N^3)\)・記憶量 \(O(N^2)\) が大きく大規模問題で破綻 ②消去の途中で 0 の位置が非ゼロに埋まる fill-in で疎性が失われる(③対角に 0/極小値が出るとピボット交換が必要)。</p>
+
+    <h4>方針</h4>
+    <p>後退代入を実行して「有限回で厳密解が出る」ことを確認し、長所・短所を演算量・記憶量・疎性・安定性の観点で整理する。論述は「良い点 2 つ・留意点 2 つ」の軸でまとめると採点に強い。</p>
+
+    <h4>解答(途中式)</h4>
+    <p>上三角系を下から順に代入(後退代入)。係数 \(-0.067,-0.267,-0.286\) は \(-\tfrac1{15},-\tfrac4{15},-\tfrac27\) の丸め表示。</p>
+    \[ f_4 = 458.333 \]
+    \[ f_3 = 910.714-(-0.286)\,f_4 = 910.714+0.2857\times458.333 = 1041.667 \]
+    \[ f_2 = 600.000-(-0.067)\,f_3-(-0.267)\,f_4 = 600+\tfrac1{15}(1041.667)+\tfrac4{15}(458.333) = 791.667 \]
+    \[ f_1 = 750.000-(-0.250)\,f_2-(-0.250)\,f_3 = 750+0.25(791.667)+0.25(1041.667) = 1208.333 \]
+    <p>よって \((f_1,f_2,f_3,f_4)=(1208.333,\ 791.667,\ 1041.667,\ 458.333)\)。有限回(4 段)の代入で厳密解が確定した。</p>
+
+    <p><strong>論述(良い点):</strong></p>
+    <ul>
+      <li>前進消去 + 後退代入の<strong>有限回の演算</strong>で(丸め誤差の範囲の)<strong>厳密解</strong>が求まる。</li>
+      <li>反復法と異なり<strong>収束判定・反復回数・初期値を気にしなくてよく</strong>、手順が決定的。理論的にも扱いやすい。</li>
+    </ul>
+    <p><strong>論述(留意する点):</strong></p>
+    <ul>
+      <li><strong>演算量 \(O(N^3)\)・記憶量 \(O(N^2)\)。</strong> 課題1 の \(N=10^4\) では演算 \(10^{12}\)・記憶 \(10^8\) となり実質破綻。</li>
+      <li><strong>fill-in(疎性の破壊)。</strong> 消去の途中で元は 0 だった位置に非ゼロが埋まり、疎行列が密行列化する。</li>
+      <li><strong>ピボット選択。</strong> 対角要素が 0/極小だと割り算が破綻するため行入れ替え(部分ピボット選択)が必要(今回は対角優位で起きにくい)。</li>
+    </ul>
+
+    <div class="key-point"><strong>詳しい解説:</strong> 直接法は決まった回数の演算で必ず答えに到達する方式で、小・中規模の密行列には最強。しかし PDE の差分行列のような大きく疎な行列では、(1) 計算量が \(N^3\) で爆発し、(2) 消去過程で疎性が壊れメモリも \(N^2\) 食う、という二重苦になる。これが次に反復法を学ぶ動機で、課題1 の "0.05%" に直結する。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> 直接法は「手順どおりに変形すれば必ず解に到達するレシピ」。回路解析では少数節点なら直接解くのが速いが、LSI のように 10 万節点規模だと \(O(N^3)\) が非現実的になり、反復法や疎行列直接法(fill-in 抑制の並べ替え付き)へ移行する。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong> 後退代入で符号を落としがちな点に注意。上三角系の行は「\(f_i-(\cdots)=b_i\)」の形なので、移項すると<strong>右辺に \(+\) で戻る</strong>(例:\(-(-0.286)f_4=+0.286f_4\))。「厳密解」も<strong>丸め誤差の範囲</strong>での話で、無限精度ではない点も論述に触れると良い。</div>
+
+    <p class="check"><strong>検算:</strong> 得た解を元の連立式に代入する。例えば \(f_1\) の式 \(4f_1-f_2-f_3=3000\):<br>
+    \(4(1208.333)-791.667-1041.667=4833.333-1833.333=3000\) ✓。<br>
+    \(f_4\) の式 \(-f_2-f_3+4f_4=0\):\(-791.667-1041.667+4(458.333)=-1833.333+1833.333=0\) ✓。<br>
+    さらにこの解は課題3 の反復法の収束値と完全一致する(直接法と反復法が同じ答えに到達)。</p>
+  </details>
+</div>
+
+<!-- ===================== 課題3 ===================== -->
+<div class="assignment" id="no6-a3">
+  <p class="q-title"><span class="qnum">課題3</span> 反復法(ヤコビ / ガウス・ザイデル)の特徴と、工夫して例題を解く <span class="src">出典: 講義スライド p.10-11</span></p>
+  <div class="q-statement">
+    <p>反復法による行列計算の特徴は(良い点と留意する点)? また、反復法で工夫して次の例題を解け。4×4 格子(内部 4 点 \(f_1\) 左上・\(f_2\) 右上・\(f_3\) 左下・\(f_4\) 右下)の差分式は</p>
+    \[ f_1=\tfrac14(f_2+f_3+2000+1000) \]
+    \[ f_2=\tfrac14(f_1+f_4+1000+500) \]
+    \[ f_3=\tfrac14(f_1+f_4+2000+500) \]
+    \[ f_4=\tfrac14(f_2+f_3+0+0) \]
+    <p>工夫として、各内部点の近傍境界値から作った良い初期推定値 \((f_1,f_2,f_3,f_4)=(1187.5,\ 812.5,\ 1062.5,\ 437.5)\) を用いよ。</p>
+  </div>
+  <figure class="slide-cut"><img src="../No6_260526/slides/p11.png" alt="第6回 課題スライド"><figcaption>講義スライド 第6回 p.11 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span>
+    <strong>良い点:</strong> ①1 反復が \(O(\text{非ゼロ数})=O(N)\) と軽く、記憶も \(O(N)\)(行列を明示せず更新式だけ持てばよい) ②消去しないので疎性が壊れない(fill-in なし)→ 大規模疎行列に好適。
+    <strong>留意点:</strong> ①必ず収束するとは限らない(対角優位/正定値対称なら収束) ②近似解なので収束判定が要り、反復回数が初期値・行列の性質に依存する。
+    <strong>工夫した求解:</strong> 「良い初期値 + ガウス・ザイデル(最新値を即使用)」で約 8 反復で収束し、直接法と同じ \((1208.333,\ 791.667,\ 1041.667,\ 458.333)\) を得る。</p>
+
+    <h4>方針</h4>
+    <p>反復法は差分式(平均の式)を漸化式として繰り返す方式。長所・短所を直接法と対比し、(1) 良い初期推定値、(2) ガウス・ザイデル法(更新済みの最新値を即使う)の 2 工夫を効かせて反復を回す。</p>
+
+    <h4>解答(途中式)</h4>
+    <p><strong>ヤコビ法とガウス・ザイデル法の違い(式で):</strong></p>
+    <p>ヤコビ法は右辺に「1 つ前の反復値 \((k)\)」だけを使う:</p>
+    \[ f_2^{(k+1)}=\tfrac14\big(f_1^{(k)}+f_4^{(k)}+1500\big) \]
+    <p>ガウス・ザイデル法は同じ掃引内で更新済みの最新値 \((k+1)\) を即使う:</p>
+    \[ f_2^{(k+1)}=\tfrac14\big(\underbrace{f_1^{(k+1)}}_{\text{更新済み}}+f_4^{(k)}+1500\big) \]
+    <p>→ ガウス・ザイデルの方が収束が速く、記憶も 1 組で済む。</p>
+
+    <p><strong>工夫した反復(良い初期値 + ガウス・ザイデル、更新順 \(f_1\to f_2\to f_3\to f_4\)):</strong></p>
+    <p>初期値 \(k=0:\ (1187.5,\ 812.5,\ 1062.5,\ 437.5)\)。</p>
+    <p>\(k=1\):</p>
+    \[ f_1^{(1)}=\tfrac14(f_2^{(0)}+f_3^{(0)}+3000)=\tfrac14(812.5+1062.5+3000)=\tfrac{4875}{4}=1218.750 \]
+    \[ f_2^{(1)}=\tfrac14(f_1^{(1)}+f_4^{(0)}+1500)=\tfrac14(1218.750+437.5+1500)=\tfrac{3156.25}{4}=789.063 \]
+    \[ f_3^{(1)}=\tfrac14(f_1^{(1)}+f_4^{(0)}+2500)=\tfrac14(1218.750+437.5+2500)=\tfrac{4156.25}{4}=1039.063 \]
+    \[ f_4^{(1)}=\tfrac14(f_2^{(1)}+f_3^{(1)}+0)=\tfrac14(789.063+1039.063)=\tfrac{1828.125}{4}=457.031 \]
+    <p>\(k=2\):</p>
+    \[ f_1^{(2)}=\tfrac14(789.063+1039.063+3000)=\tfrac{4828.125}{4}=1207.031 \]
+    \[ f_2^{(2)}=\tfrac14(1207.031+457.031+1500)=\tfrac{3164.063}{4}=791.016 \]
+    \[ f_3^{(2)}=\tfrac14(1207.031+457.031+2500)=\tfrac{4164.063}{4}=1041.016 \]
+    \[ f_4^{(2)}=\tfrac14(791.016+1041.016)=\tfrac{1832.031}{4}=458.008 \]
+    <p>以降も同様に繰り返すと、収束の様子は次の表のとおり(スライド p.11):</p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>\(k\)</th><th>\(f_1\)</th><th>\(f_2\)</th><th>\(f_3\)</th><th>\(f_4\)</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>1187.500</td><td>812.500</td><td>1062.500</td><td>437.500</td></tr>
+        <tr><td>1</td><td>1218.750</td><td>789.063</td><td>1039.063</td><td>457.031</td></tr>
+        <tr><td>2</td><td>1207.031</td><td>791.016</td><td>1041.016</td><td>458.008</td></tr>
+        <tr><td>3</td><td>1208.008</td><td>791.504</td><td>1041.504</td><td>458.252</td></tr>
+        <tr><td>4</td><td>1208.252</td><td>791.626</td><td>1041.626</td><td>458.313</td></tr>
+        <tr><td>5</td><td>1208.313</td><td>791.656</td><td>1041.656</td><td>458.328</td></tr>
+        <tr><td>6</td><td>1208.328</td><td>791.664</td><td>1041.664</td><td>458.332</td></tr>
+        <tr><td>7</td><td>1208.332</td><td>791.666</td><td>1041.666</td><td>458.333</td></tr>
+        <tr><td>8</td><td><strong>1208.333</strong></td><td><strong>791.667</strong></td><td><strong>1041.667</strong></td><td><strong>458.333</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>約 8 反復で \((1208.333,\ 791.667,\ 1041.667,\ 458.333)\) に収束。これは課題2 の直接法の解と完全一致する。</p>
+
+    <p><strong>論述(良い点):</strong></p>
+    <ul>
+      <li>1 反復の計算は非ゼロ成分の数だけ、すなわち \(O(N)\) と軽い。記憶も \(O(N)\)。</li>
+      <li>行列を組み立てず<strong>更新式(平均の式)</strong>だけ持てばよく、消去しないので疎性が保たれ fill-in が起きない → <strong>大規模疎行列(課題1 の \(N=10^4\))に実用的</strong>。</li>
+    </ul>
+    <p><strong>論述(留意する点):</strong></p>
+    <ul>
+      <li><strong>収束保証はない。</strong> 対角優位または正定値対称なら収束する(今回は対角 4・非対角の和 2〜3 で対角優位 → 収束)。</li>
+      <li><strong>近似解</strong>のため<strong>収束判定</strong>が必要で、反復回数は初期値と行列の性質に依存する。</li>
+    </ul>
+
+    <div class="key-point"><strong>詳しい解説:</strong> 反復法は差分式 \(f=\tfrac14(\text{隣の平均})\) を繰り返し更新するだけの方式で、熱や電位が周囲になじむ物理を模している。工夫が効く理由は 2 つ。(1) 良い初期値 — ゼロから始めると多くの掃引が必要だが、近傍境界値の平均を初期値にすると答えの近くから始まり反復回数がほぼ半分に(ゼロ初期値の約 16 回 → 良い初期値で約 8 回)。(2) ガウス・ザイデル — 更新済みの最新値を即使うため情報が 1 掃引で先へ伝わり、ヤコビより速く収束する。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> 違いは「うわさの伝わり方」。ヤコビは全員が"昨日の状態"を見て一斉更新(情報は 1 日 1 歩)。ガウス・ザイデルは先に更新した人の"今の状態"を次の人がすぐ参照(情報が同じ日のうちに駆け抜ける)。だから同じ回数でもガウス・ザイデルの方が早く近づく。良い初期値は「スタート地点をゴールの近くに置く」効果。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+    <ul>
+      <li>スライド p.11 の表は「良い初期値 + <strong>ガウス・ザイデル法</strong>」で純粋なヤコビではない。見分け方:\(f_2^{(1)}\) はヤコビなら \(f_1^{(0)}=1187.5\) を使い \(781.25\) になるが、表は \(789.063\) → 更新済みの \(f_1^{(1)}=1218.75\) を使っている(=ガウス・ザイデル)。</li>
+      <li>ヤコビ法は 1 掃引ぶんの値を全部そろえてから一斉更新し、途中で上書きしない。最新値を混ぜるとガウス・ザイデルになる。試験の穴埋めでは \((k)\) か \((k+1)\) かの判別が頻出。</li>
+    </ul>
+    </div>
+
+    <p class="check"><strong>検算:</strong> 収束値を差分式に代入して自己無撞着かを確認する。<br>
+    \(f_1=\tfrac14(791.667+1041.667+3000)=\tfrac14(4833.333)=1208.333\) ✓<br>
+    \(f_4=\tfrac14(791.667+1041.667+0)=\tfrac14(1833.333)=458.333\) ✓<br>
+    4 式すべてが左辺=右辺で成り立ち、かつ課題2(直接法)の解と一致するので、収束値は正しい。</p>
+  </details>
+</div>
+
+</section>
+
+<section class="round" id="no7">
+<h2>No7 熱伝導方程式(陽解法・時間発展) <span class="topic">(講義内課題)</span></h2>
+
+<!-- ============ 課題1 ============ -->
+<div class="assignment" id="no7-a1">
+  <p class="q-title"><span class="qnum">課題1</span> u(x,t) の振る舞いをシミュレーションしてみよう <span class="src">出典: 提出レポート課題 / スライドp9</span></p>
+
+  <div class="q-statement">
+    <p>1次元熱伝導方程式</p>
+    \[ \frac{\partial u}{\partial t} = \frac{1}{2}\,\frac{\partial^2 u}{\partial x^2} \]
+    <p>を陽解法(時間は前進差分、空間は中心2階差分)でシミュレーションし、\(u(x,t)\) の時間発展を数表に埋める。</p>
+    <ul>
+      <li>領域: \(0 \le x \le 4\)</li>
+      <li>境界条件(両端固定): \(u(0,t)=0,\ u(4,t)=0\)(\(T_1=0,\ T_2=0\))</li>
+      <li>初期条件: \(u(x,0)=x(4-x)\)</li>
+      <li>空間刻み \(\Delta x = 1\) としたとき、時間刻み \(\Delta t = ?\)(空欄。これも求める)</li>
+    </ul>
+    <p>\(x=0,1,2,3,4\)、\(t=0,1,2,\dots\) の格子表を漸化式で埋めよ。</p>
+  </div>
+
+  <figure class="slide-cut"><img src="../No7_260602/slides/p09.png" alt="第7回 課題スライド"><figcaption>講義スライド 第7回 p.09 — 課題の該当箇所</figcaption></figure>
+
+  <details class="sol">
+    <summary>解答・詳しい解説を開く</summary>
+
+    <p class="ans"><span class="ans-tag">答え</span> \(\Delta t = 1\)。漸化式は \(u_{i,j+1}=\dfrac{u_{i-1,j}+u_{i+1,j}}{2}\)。時間発展は下表のとおり(山型 (0,3,4,3,0) がだんだん平らになり、\(t\to\infty\) で全体が 0 に収束する)。</p>
+
+    <table class="grid-t">
+      <tr><th>t \ x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+      <tr><td>0</td><td class="bc">0</td><td class="init">3</td><td class="init">4</td><td class="init">3</td><td class="bc">0</td></tr>
+      <tr><td>1</td><td class="bc">0</td><td class="filled">2</td><td class="filled">3</td><td class="filled">2</td><td class="bc">0</td></tr>
+      <tr><td>2</td><td class="bc">0</td><td class="filled">1.5</td><td class="filled">2</td><td class="filled">1.5</td><td class="bc">0</td></tr>
+      <tr><td>3</td><td class="bc">0</td><td class="filled">1</td><td class="filled">1.5</td><td class="filled">1</td><td class="bc">0</td></tr>
+      <tr><td>4</td><td class="bc">0</td><td class="filled">0.75</td><td class="filled">1</td><td class="filled">0.75</td><td class="bc">0</td></tr>
+      <tr><td>5</td><td class="bc">0</td><td class="filled">0.5</td><td class="filled">0.75</td><td class="filled">0.5</td><td class="bc">0</td></tr>
+    </table>
+
+    <h4>方針</h4>
+    <p>熱伝導方程式を有限差分で近似する。時間微分は未来の1点 \(u_{i,j+1}\) だけを含む<b>前進差分</b>、空間2階微分は<b>中心差分</b>(2次精度)を使うと、次の時刻の値が既知の現在値だけで計算できる(=陽解法)。拡散数 \(r=k^2\Delta t/\Delta x^2\) を \(1/2\) に選べば自分自身の項が消え、「両隣の平均」だけで数表を1行ずつ埋められる。</p>
+
+    <h4>解答(途中式)</h4>
+    <p>左辺(時間)は前進差分で近似:</p>
+    \[ \frac{\partial u}{\partial t}\bigg|_{i,j} \approx \frac{u_{i,j+1}-u_{i,j}}{\Delta t} \]
+    <p>右辺(空間)は中心2階差分:</p>
+    \[ \frac{\partial^2 u}{\partial x^2}\bigg|_{i,j} \approx \frac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{\Delta x^2} \]
+    <p>PDE \(\partial u/\partial t = k^2\,\partial^2 u/\partial x^2\)(ここで \(k^2=1/2\))に代入:</p>
+    \[ \frac{u_{i,j+1}-u_{i,j}}{\Delta t} = k^2\,\frac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{\Delta x^2} \]
+    <p>両辺に \(\Delta t\) を掛けて \(u_{i,j+1}\) について解く:</p>
+    \[ u_{i,j+1} = u_{i,j} + \frac{k^2\Delta t}{\Delta x^2}\big(u_{i+1,j}-2u_{i,j}+u_{i-1,j}\big) \]
+    <p>拡散数 \(r=\dfrac{k^2\Delta t}{\Delta x^2}\) でまとめると:</p>
+    \[ u_{i,j+1} = (1-2r)\,u_{i,j} + r\,(u_{i+1,j}+u_{i-1,j}) \]
+
+    <p><b>Δt の決定。</b>\(r=1/2\) なら \((1-2r)=0\) となり自分の項が消える。この \(r\) となる \(\Delta t\) は</p>
+    \[ r=\frac{k^2\Delta t}{\Delta x^2}=\frac12 \;\Longrightarrow\; \Delta t=\frac{\Delta x^2}{2k^2} \]
+    \[ \Delta t=\frac{1^2}{2\cdot(1/2)}=\frac{1}{1}=1 \]
+    <p>よって \(\boxed{\Delta t = 1}\)、漸化式は</p>
+    \[ u_{i,j+1}=\frac{u_{i-1,j}+u_{i+1,j}}{2} \]
+
+    <p><b>初期行(t=0)。</b>\(u(x,0)=x(4-x)\) を代入:</p>
+    \[ u(0,0)=0\cdot4=0,\quad u(1,0)=1\cdot3=3,\quad u(2,0)=2\cdot2=4 \]
+    \[ u(3,0)=3\cdot1=3,\quad u(4,0)=4\cdot0=0 \]
+    <p>→ 初期分布 \((0,\,3,\,4,\,3,\,0)\)。両端の列は毎行 0(境界条件)。</p>
+
+    <p><b>t=1 行</b>(直上の左右2点の平均):</p>
+    \[ u_{1,1}=\frac{u_{0,0}+u_{2,0}}{2}=\frac{0+4}{2}=2 \]
+    \[ u_{2,1}=\frac{u_{1,0}+u_{3,0}}{2}=\frac{3+3}{2}=3 \]
+    \[ u_{3,1}=\frac{u_{2,0}+u_{4,0}}{2}=\frac{4+0}{2}=2 \]
+    <p>→ \((0,\,2,\,3,\,2,\,0)\)</p>
+
+    <p><b>t=2 行</b>:</p>
+    \[ u_{1,2}=\frac{0+3}{2}=1.5,\quad u_{2,2}=\frac{2+2}{2}=2,\quad u_{3,2}=\frac{3+0}{2}=1.5 \]
+    <p>→ \((0,\,1.5,\,2,\,1.5,\,0)\)</p>
+
+    <p><b>t=3 行</b>:</p>
+    \[ u_{1,3}=\frac{0+2}{2}=1,\quad u_{2,3}=\frac{1.5+1.5}{2}=1.5,\quad u_{3,3}=\frac{2+0}{2}=1 \]
+    <p>→ \((0,\,1,\,1.5,\,1,\,0)\)</p>
+
+    <p><b>t=4 行</b>:</p>
+    \[ u_{1,4}=\frac{0+1.5}{2}=0.75,\quad u_{2,4}=\frac{1+1}{2}=1,\quad u_{3,4}=\frac{1.5+0}{2}=0.75 \]
+    <p>→ \((0,\,0.75,\,1,\,0.75,\,0)\)</p>
+
+    <p><b>t=5 行</b>:</p>
+    \[ u_{1,5}=\frac{0+1}{2}=0.5,\quad u_{2,5}=\frac{0.75+0.75}{2}=0.75,\quad u_{3,5}=\frac{1+0}{2}=0.5 \]
+    <p>→ \((0,\,0.5,\,0.75,\,0.5,\,0)\)(この t=5 行の値は課題2で使う)</p>
+
+    <div class="key-point">
+      <strong>詳しい解説:</strong> 時間微分を前進差分にすると未来値 \(u_{i,j+1}\) が式に1つだけ現れ、他はすべて既知の現在値になる。移項するだけで未来が「陽に」求まる ―― これが陽解法の心臓部。時間も中心差分にすると \(u_{i,j+1}\) と \(u_{i,j-1}\) の2時刻が同時に入り、初期条件1行だけでは解けない。空間は未来・過去の区別がないので、誤差の小さい中心差分(2次精度)を使う。<br>
+      漸化式は「自分と両隣の重みづけ平均」。\(r=1/2\) は自分の重み \((1-2r)\) をちょうど 0 にする特別な値で、これを狙って \(\Delta t\) を決めている。
+    </div>
+
+    <div class="example">
+      <strong>具体例・アナロジー:</strong> RC 回路の過渡応答と同じ構造。コンデンサの電圧が周囲との差に比例して変化し定常値へ落ち着くように、棒の各点の温度も「両隣の平均」に引っ張られてなだらかになる。山の頂点「4」が t=1 で「3」に、t=5 で「0.75」まで下がるのは、熱が高い所から低い所へ拡散して平準化する様子そのもの。\(t\to\infty\) で全体は 0 に収束し、同じ境界条件のラプラス方程式の定常解と一致する。
+    </div>
+
+    <div class="caution">
+      <strong>つまずきやすい点:</strong>
+      <ul>
+        <li>\(k^2\) は「\(k\) の2乗」ではなく拡散係数を表す<b>1つの記号</b>(値 \(1/2\))。\(\Delta t=\Delta x^2/(2k^2)=1/(2\cdot\tfrac12)=1\)。</li>
+        <li>\(r=1/2\) では「直上の左右2点」だけを使う。自分を含む3点で計算するミスが多い(\(r\neq1/2\) なら3点全部使う)。</li>
+        <li>両端の 0 を毎行書き忘れると隣の平均がズレて全滅する。</li>
+        <li>対称性より全時刻で \(u_{1,j}=u_{3,j}\) が成り立つはず。崩れたら計算ミスのサイン。</li>
+      </ul>
+    </div>
+
+    <p class="check"><strong>検算:</strong> ① 対称性: 各行で列1と列3が一致(2=2, 1.5=1.5, 1=1, 0.75=0.75, 0.5=0.5)。OK。② 総和は毎ステップ減少し発散しない(3+4+3=10 → 2+3+2=7 → 1.5+2+1.5=5 → …)、両端0の吸収境界として妥当な挙動。③ 安定性: \(r=1/2\le1/2\) で von Neumann 安定条件を満たす(境界ギリギリ)。\(\Delta t\) をこれより大きく取ると \(r>1/2\) で解が振動・発散する。</p>
+  </details>
+</div>
+
+<!-- ============ 課題2 ============ -->
+<div class="assignment" id="no7-a2">
+  <p class="q-title"><span class="qnum">課題2</span> 逆問題(両端温度を当てる) <span class="src">出典: 提出レポート課題 / スライドp10</span></p>
+
+  <div class="q-statement">
+    <p>課題1の続き。\(t=5\) 以降、棒の両端の温度を、同じある値(一定値 \(T\))に上昇させた。その結果、\(t=10\) のときの \(x=2\) の温度が、ちょうど \(1\,^{\circ}\mathrm{C}\) となった。\(t=5\) 以降、棒の両端の温度を何度にしたか?</p>
+    <p>数表の条件:</p>
+    <ul>
+      <li>\(t=0\): \((0,\,3,\,4,\,3,\,0)\)(課題1の初期条件)</li>
+      <li>\(t=1\)〜\(4\): 両端 \(x=0,\,x=4\) は 0(課題1の続きで内部を発展)</li>
+      <li>\(t=5\)〜\(10\): 両端 \(x=0,\,x=4\) は求める一定値 \(T\)</li>
+      <li>\(t=10,\ x=2\)(黄色セル)\(=1\)</li>
+    </ul>
+    <p>漸化式 \(u_{i,j+1}=\dfrac{u_{i-1,j}+u_{i+1,j}}{2}\) を用いて \(t=5\) 以降を \(T\) の関数として発展させ、\(u_{2,10}=1\) となる \(T\) を逆算せよ。</p>
+  </div>
+
+  <figure class="slide-cut"><img src="../No7_260602/slides/p10.png" alt="第7回 課題スライド"><figcaption>講義スライド 第7回 p.10 — 課題の該当箇所</figcaption></figure>
+
+  <details class="sol">
+    <summary>解答・詳しい解説を開く</summary>
+
+    <p class="ans"><span class="ans-tag">答え</span> \(T=\dfrac{7}{6}\approx 1.17\,^{\circ}\mathrm{C}\)(\(=1.1\overline{6}\,^{\circ}\mathrm{C}\))。両端温度は約 \(1.17\,^{\circ}\mathrm{C}\) に上げた。</p>
+
+    <h4>方針</h4>
+    <p>これは<b>逆問題</b>(出力 \(u_{2,10}=1\) から境界温度 \(T\) を求める)。\(T\) を文字のまま順問題(シミュレーション)を実行し、\(u_{2,10}\) を \(T\) の1次式で表して方程式を解く。PDE が線形なので \(u_{2,10}=($定数$)+($係数$)\cdot T\) の形になり、\(=1\) と置けば \(T\) が求まる。\(t=5\) の内部値は課題1の結果 \((0.5,\,0.75,\,0.5)\) をそのまま使える(t=4 まで両端0なので境界変更の影響を受けない)。</p>
+
+    <h4>解答(途中式)</h4>
+    <p><b>t=5 行の準備。</b>内部 \(x=1,2,3\) は課題1の t=5 と同じ、両端を \(T\) に上げる:</p>
+    \[ (u_{0,5},u_{1,5},u_{2,5},u_{3,5},u_{4,5})=(T,\ 0.5,\ 0.75,\ 0.5,\ T) \]
+
+    <p><b>t=6 行</b>(\(u_{i,j+1}=(u_{i-1,j}+u_{i+1,j})/2\)、両端は \(T\)):</p>
+    \[ u_{1,6}=\frac{u_{0,5}+u_{2,5}}{2}=\frac{T+0.75}{2}=0.5T+0.375 \]
+    \[ u_{2,6}=\frac{u_{1,5}+u_{3,5}}{2}=\frac{0.5+0.5}{2}=0.5 \]
+    \[ u_{3,6}=\frac{u_{2,5}+u_{4,5}}{2}=\frac{0.75+T}{2}=0.5T+0.375 \]
+
+    <p><b>t=7 行</b>:</p>
+    \[ u_{1,7}=\frac{T+0.5}{2}=0.5T+0.25 \]
+    \[ u_{2,7}=\frac{(0.5T+0.375)+(0.5T+0.375)}{2}=0.5T+0.375 \]
+    \[ u_{3,7}=0.5T+0.25 \]
+
+    <p><b>t=8 行</b>:</p>
+    \[ u_{1,8}=\frac{T+(0.5T+0.375)}{2}=\frac{1.5T+0.375}{2}=0.75T+0.1875 \]
+    \[ u_{2,8}=\frac{(0.5T+0.25)+(0.5T+0.25)}{2}=0.5T+0.25 \]
+    \[ u_{3,8}=0.75T+0.1875 \]
+
+    <p><b>t=9 行</b>:</p>
+    \[ u_{1,9}=\frac{T+(0.5T+0.25)}{2}=\frac{1.5T+0.25}{2}=0.75T+0.125 \]
+    \[ u_{2,9}=\frac{(0.75T+0.1875)+(0.75T+0.1875)}{2}=0.75T+0.1875 \]
+    \[ u_{3,9}=0.75T+0.125 \]
+
+    <p><b>t=10 行の \(x=2\)</b>:</p>
+    \[ u_{2,10}=\frac{u_{1,9}+u_{3,9}}{2}=\frac{(0.75T+0.125)+(0.75T+0.125)}{2}=0.75T+0.125 \]
+
+    <p><b>方程式を解く。</b>\(u_{2,10}=1\) より:</p>
+    \[ 0.75T+0.125=1 \]
+    \[ 0.75T=0.875 \]
+    \[ T=\frac{0.875}{0.75}=\frac{7}{6}\approx 1.17 \]
+    <p>よって \(\boxed{T=\dfrac{7}{6}\approx 1.17\,^{\circ}\mathrm{C}}\)。</p>
+
+    <p><b>この \(T\) で埋めた数表</b>(\(T=7/6\approx1.1667\)、対称なので列1=列3):</p>
+    <table class="grid-t">
+      <tr><th>t \ x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+      <tr><td>0</td><td class="bc">0</td><td class="init">3</td><td class="init">4</td><td class="init">3</td><td class="bc">0</td></tr>
+      <tr><td>1</td><td class="bc">0</td><td>2</td><td>3</td><td>2</td><td class="bc">0</td></tr>
+      <tr><td>2</td><td class="bc">0</td><td>1.5</td><td>2</td><td>1.5</td><td class="bc">0</td></tr>
+      <tr><td>3</td><td class="bc">0</td><td>1</td><td>1.5</td><td>1</td><td class="bc">0</td></tr>
+      <tr><td>4</td><td class="bc">0</td><td>0.75</td><td>1</td><td>0.75</td><td class="bc">0</td></tr>
+      <tr><td>5</td><td class="bc">1.1667</td><td>0.5</td><td>0.75</td><td>0.5</td><td class="bc">1.1667</td></tr>
+      <tr><td>6</td><td class="bc">1.1667</td><td>0.9583</td><td>0.5</td><td>0.9583</td><td class="bc">1.1667</td></tr>
+      <tr><td>7</td><td class="bc">1.1667</td><td>0.8333</td><td>0.9583</td><td>0.8333</td><td class="bc">1.1667</td></tr>
+      <tr><td>8</td><td class="bc">1.1667</td><td>1.0625</td><td>0.8333</td><td>1.0625</td><td class="bc">1.1667</td></tr>
+      <tr><td>9</td><td class="bc">1.1667</td><td>1.0</td><td>1.0625</td><td>1.0</td><td class="bc">1.1667</td></tr>
+      <tr><td>10</td><td class="bc">1.1667</td><td>1.1146</td><td class="filled">1</td><td>1.1146</td><td class="bc">1.1667</td></tr>
+    </table>
+
+    <div class="key-point">
+      <strong>詳しい解説:</strong> \(u_{2,10}\) が \(T\) の1次式になるのは、PDE(差分漸化式)が<b>線形</b>だから(重ね合わせの原理: 入力を2倍すれば出力も2倍)。境界を \(T\) にした結果は「\(T\) に比例する分」と「\(T\) によらない分」の和になり、\(u_{2,10}=0.125+0.75\,T\) という直線になる。逆問題とは、この直線が観測値 1 と交わる点を探す作業。<br>
+      定数項 0.125 は両端0のまま(T=0)自然に冷えたときの t=10 中央温度。係数 0.75 は両端を1℃上げたときに中央を押し上げる効き目。目標の1℃に対し不足分 0.875 を効き目 0.75 で割ると \(T=7/6\) が出る。
+    </div>
+
+    <div class="example">
+      <strong>具体例・アナロジー:</strong> 逆問題=最適化の縮図。順問題は「境界温度→シミュレーション→中央温度」の1方向計算、逆問題は「欲しい中央温度(1℃)から境界温度を逆算」する。今回は線形なので目的関数 \((u_{2,10}-1)^2\) は下に凸の放物線(単峰)になり、方程式1本で厳密解が出る ―― いちばん素直なケース。現実の非線形な逆問題では、この「順問題を回して出力を目標に近づける」ループを勾配法などで繰り返す(次回以降の最適化・非線形方程式へ直結)。電気系で言えば、観測波形からフィルタ係数を同定する「システム同定」と同じ発想。
+    </div>
+
+    <div class="caution">
+      <strong>つまずきやすい点:</strong>
+      <ul>
+        <li>境界(両端の列)だけが \(T\)。t=5 の<b>内部</b> (0.5, 0.75, 0.5) は t=4(両端0時代)の既知値で、境界を上げても即座には変わらない。</li>
+        <li>「t=5 以降」なので t=5 の行から両端が \(T\)、t=4 までは 0。1行ズレると答えが変わる。</li>
+        <li>\(0.875/0.75\) を早く丸めない。正確には \(7/6=1.1\overline{6}\)。計算は \(1.16667\) 程度で扱い、最後に \(\approx1.17\) と示す。</li>
+        <li>対称性 \(u_{1,j}=u_{3,j}\) は両端温度が等しい限り t=5 以降も保たれる。崩れたら計算ミス。</li>
+      </ul>
+    </div>
+
+    <p class="check"><strong>検算:</strong>
+    <b>別解(重ね合わせ)</b>で \(u_{2,10}=0.125+0.75T\) を独立に確認する。<br>
+    ① <em>両端0のまま課題1を t=10 まで継続</em>(=定数項): t=5(0,0.5,0.75,0.5,0) → t=6(0,0.375,0.5,0.375,0) → t=7(0,0.25,0.375,0.25,0) → t=8(0,0.1875,0.25,0.1875,0) → t=9(0,0.125,0.1875,0.125,0) → \(u_{2,10}=(0.125+0.125)/2=0.125\)。✓<br>
+    ② <em>内部を全て0、両端を1にした系</em>(=\(T\) の係数): t=5(1,0,0,0,1) → t=6(1,0.5,0,0.5,1) → t=7(1,0.5,0.5,0.5,1) → t=8(1,0.75,0.5,0.75,1) → t=9(1,0.75,0.75,0.75,1) → \(u_{2,10}=(0.75+0.75)/2=0.75\)。よって係数 0.75。✓<br>
+    合わせて \(u_{2,10}=0.125+0.75T\)。\(T=7/6\) を代入すると \(0.125+0.75\cdot\frac76=0.125+0.875=1\)。目標値 1 に一致。✓</p>
+  </details>
+</div>
+
+</section>
+
+<section class="round" id="no8">
+<h2>No8 非線形方程式 <span class="topic">(ニュートン・ラフソン法)</span></h2>
+
+<div class="assignment" id="no8-a1">
+  <p class="q-title"><span class="qnum">課題1</span> 3次関数のニュートン・ラフソン法(初期値依存の考察) <span class="src">出典: 講義スライド p8</span></p>
+  <div class="q-statement">
+    <p>次の方程式をニュートン・ラフソン法(NR法)で解いてみよう。各自、自由に考察すること。</p>
+    \[ f(x) = \tfrac{1}{2}\left(x^3 + x^2 - 10x + 8\right) = 0 \]
+    <p>(グラフは \(x\) 軸を2か所以上で横切る3次関数の概形。見出しの「注意!」は、NR法が<strong>初期値の取り方によって収束先が変わる・振動する・発散する</strong>という落とし穴を考察させる趣旨。)</p>
+  </div>
+  <figure class="slide-cut"><img src="../No8_260609/slides/p08.png" alt="第8回 課題スライド"><figcaption>講義スライド 第8回 p.8 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span> 真の解は \(x=-4,\;1,\;2\) の3つ。NR法は初期値 \(x_0\) に応じてこのいずれかに収束する。例えば \(x_0=3\Rightarrow x=2\)、\(x_0=0\Rightarrow x=1\)、\(x_0=-3\Rightarrow x=-4\)。ただし \(x_0\) を極値点(\(f'=0\) となる \(x\approx 1.52,\,-2.19\))の近くに取ると、接線がほぼ水平になり遠くの解へ飛ぶ・発散するので注意(例: \(x_0=1.5\Rightarrow\) いきなり \(-4\) に飛ぶ)。</p>
+
+    <h4>方針</h4>
+    <p>NR法は「接線と \(x\) 軸の交点」を次の推定値とする方法。1変数の反復式は次の通り。</p>
+    \[ x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)} \]
+    <p>手順: ①因数分解で真の解を確認 → ②複数の初期値で反復 → ③初期値による挙動の違いを考察。</p>
+
+    <h4>解答(途中式)</h4>
+    <p><strong>(1) 真の解を求める(答え合わせ用)</strong></p>
+    \[ x^3 + x^2 - 10x + 8 = (x-1)(x-2)(x+4) \]
+    <p>展開して検算する。</p>
+    \[ (x-1)(x-2) = x^2 - 3x + 2 \]
+    \[ (x^2-3x+2)(x+4) = x^3 + 4x^2 - 3x^2 - 12x + 2x + 8 = x^3 + x^2 - 10x + 8 \quad\checkmark \]
+    \[ \therefore\; x = 1,\; 2,\; -4 \]
+
+    <p><strong>(2) 導関数</strong>(係数 \(\tfrac12\) は \(f/f'\) で約分されて消えるので、以後 \(g(x)=x^3+x^2-10x+8\) と \(g'(x)=3x^2+2x-10\) で反復してよい)</p>
+    \[ f'(x) = \tfrac{1}{2}\left(3x^2 + 2x - 10\right) \]
+    \[ x_{k+1} = x_k - \frac{\tfrac12 g(x_k)}{\tfrac12 g'(x_k)} = x_k - \frac{g(x_k)}{g'(x_k)} \]
+
+    <p><strong>(3) 反復計算 その1: 初期値 \(x_0 = 3\)(解 \(x=2\) に収束)</strong></p>
+    <p>\(k=0\):</p>
+    \[ g(3) = 27 + 9 - 30 + 8 = 14 \]
+    \[ g'(3) = 27 + 6 - 10 = 23 \]
+    \[ x_1 = 3 - \frac{14}{23} = 3 - 0.60870 = 2.39130 \]
+    <p>\(k=1\):</p>
+    \[ g(2.39130) = 13.67432 + 5.71834 - 23.91304 + 8 = 3.47962 \]
+    \[ g'(2.39130) = 17.15501 + 4.78261 - 10 = 11.93761 \]
+    \[ x_2 = 2.39130 - \frac{3.47962}{11.93761} = 2.39130 - 0.29148 = 2.09982 \]
+    <p>\(k=2\):</p>
+    \[ g(2.09982) = 9.25854 + 4.40925 - 20.99824 + 8 = 0.66955 \]
+    \[ g'(2.09982) = 13.22773 + 4.19965 - 10 = 7.42738 \]
+    \[ x_3 = 2.09982 - \frac{0.66955}{7.42738} = 2.09982 - 0.09015 = 2.00966 \]
+    <p>\(k=3\):</p>
+    \[ g(2.00966) = 8.11648 + 4.03874 - 20.09659 + 8 = 0.05863 \]
+    \[ g'(2.00966) = 12.11621 + 4.01932 - 10 = 6.13553 \]
+    \[ x_4 = 2.00966 - \frac{0.05863}{6.13553} = 2.00966 - 0.00956 = 2.00011 \]
+    <p>以降 \(x_5 \approx 2.000000\) で収束。誤差はほぼ2乗で減少(2次収束)。</p>
+    <div style="overflow-x:auto;">
+    <table>
+      <tr><th>\(k\)</th><th>\(x_k\)</th><th>\(g(x_k)\)</th></tr>
+      <tr><td>0</td><td>3.000000</td><td>14.0</td></tr>
+      <tr><td>1</td><td>2.391304</td><td>3.47962</td></tr>
+      <tr><td>2</td><td>2.099824</td><td>0.66955</td></tr>
+      <tr><td>3</td><td>2.009659</td><td>0.05863</td></tr>
+      <tr><td>4</td><td>2.000107</td><td>0.00066</td></tr>
+      <tr><td>5</td><td>2.000000</td><td>≈0</td></tr>
+    </table>
+    </div>
+
+    <p><strong>(4) 反復計算 その2: 初期値 \(x_0 = 0\)(解 \(x=1\) に収束)</strong></p>
+    \[ g(0) = 8,\qquad g'(0) = -10 \]
+    \[ x_1 = 0 - \frac{8}{-10} = 0.80000 \]
+    \[ g(0.8) = 0.512 + 0.64 - 8 + 8 = 1.152,\qquad g'(0.8) = 1.92 + 1.6 - 10 = -6.48 \]
+    \[ x_2 = 0.8 - \frac{1.152}{-6.48} = 0.8 + 0.17778 = 0.97778 \]
+    <p>以降 \(x_3 = 0.99962 \to x_4 = 1.00000\) で解 \(x=1\) に収束。</p>
+
+    <p><strong>(5) 考察の目玉: 初期値 \(x_0 = 1.5\)(解 \(1\) と \(2\) のあいだ)</strong></p>
+    \[ g(1.5) = 3.375 + 2.25 - 15 + 8 = -1.375 \]
+    \[ g'(1.5) = 6.75 + 3 - 10 = -0.25 \quad(\text{ほぼ 0!}) \]
+    \[ x_1 = 1.5 - \frac{-1.375}{-0.25} = 1.5 - 5.5 = -4.0 \]
+    <p>近くの解(1, 2)を飛び越え、遠くの \(x=-4\) にいきなり着地(たまたま厳密解なので即収束)。これが「注意!」の正体。</p>
+
+    <div class="key-point"><strong>詳しい解説:</strong> NR法の1ステップは「\(x_k\) で関数を接線(1次近似)に置き換え、その根を次の \(x_{k+1}\) とする」操作。式の分母 \(f'\) は接線の傾き。傾きが急なら次の点は近くに収まるが、緩い(\(f'\approx 0\))と \(f/f'\) が巨大化し大きく飛ぶ。3次関数の極大・極小(\(f'=0\) の2点)を境に接線の向きが変わるため、初期値の位置で収束先が変わる。これが「解の吸引域(basin of attraction)」という考え方。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> ダイオードの動作点をNR法で求める場合、指数関数的な \(I\!-\!V\) 特性の平坦な領域(微分コンダクタンスが小さい)から始めると、1歩で電圧推定値が数十Vも飛んで発散する。SPICEが「初期推定値」や「gminステッピング」を用意するのは、この \(f'\approx0\) 事故を避けるため。傾き0の場所では「下り坂の方向」が分からず遠くを指してしまう、というイメージ。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+      <ul>
+        <li><strong>係数 \(\tfrac12\) は不要。</strong> \(f/f'\) で約分されるので \(g=x^3+x^2-10x+8\)、\(g'=3x^2+2x-10\) で回してよい。ただし収束判定 \(|f(x_k)|<\varepsilon\) は \(\tfrac12\) 付きの \(f\) で行う。</li>
+        <li><strong>極値点 \(x=\tfrac{-2\pm\sqrt{124}}{6}\approx 1.523,\,-2.189\) を初期値にしない。</strong> \(f'=0\) でゼロ割りになる上、近くでも遠くへ飛ぶ危険がある。</li>
+        <li><strong>「一番近い解に収束する」は誤解。</strong> (5)のように間の解を飛び越えて遠い解に行くこともある。</li>
+        <li>収束したら必ず元の \(f(x)=0\) に代入して確かめること。</li>
+      </ul>
+    </div>
+
+    <p class="check"><strong>検算:</strong> 解を元式に代入。
+    \[ g(2)=8+4-20+8=0,\quad g(1)=1+1-10+8=0,\quad g(-4)=-64+16+40+8=0 \]
+    すべて \(0\) で3つとも解と確認。因数分解の展開も(1)と一致。極値点は \(3x^2+2x-10=0\Rightarrow x=\dfrac{-2\pm\sqrt{4+120}}{6}=\dfrac{-1\pm\sqrt{31}}{3}\approx 1.523,\,-2.189\) で、解 \(1,2\) と \(-4\) の間にあり、グラフの山・谷の位置と一致する。</p>
+  </details>
+</div>
+
+<div class="assignment" id="no8-a2">
+  <p class="q-title"><span class="qnum">課題2</span> 多変数ニュートン・ラフソン法(ヤコビ行列) <span class="src">出典: 講義スライド p9・p10</span></p>
+  <div class="q-statement">
+    <p>次の連立非線形方程式をニュートン・ラフソン法で解いてみよう。</p>
+    \[ \begin{cases} f(x_1,x_2) = -5x_1 + x_2^{\,2} - 5 = 0 \\[4pt] g(x_1,x_2) = -x_1 + 3x_2 - 3 = 0 \end{cases} \]
+    <p>推定値の初期値は \(\begin{bmatrix}x_{1e}^{(0)}\\ x_{2e}^{(0)}\end{bmatrix}=\begin{bmatrix}-1\\ 1\end{bmatrix}\)、収束判定は \(\left|f(x_{1e}^{(k)},x_{2e}^{(k)})\right|<0.01\) かつ \(\left|g(x_{1e}^{(k)},x_{2e}^{(k)})\right|<0.01\) とする。</p>
+    <p>(スライドの図では放物線と直線の交点として解が示される。図中の直線ラベルは「\(-x_1+2x_2-2=0\)」と表記されているが、本文の式 \(g=-x_1+3x_2-3=0\) が正しいものとして扱う。)</p>
+  </div>
+  <figure class="slide-cut"><img src="../No8_260609/slides/p09.png" alt="第8回 課題スライド"><figcaption>講義スライド 第8回 p.9 — 課題の該当箇所</figcaption></figure>
+  <details class="sol"><summary>解答・詳しい解説を開く</summary>
+    <p class="ans"><span class="ans-tag">答え</span> \(\begin{bmatrix}x_1\\ x_2\end{bmatrix} \approx \begin{bmatrix}-0.9022\\ 0.6993\end{bmatrix}\)。初期値 \((-1,1)\) から2回の反復(\(k=0,1\))で修正し、\(k=2\) の時点で \(|f|,|g|<0.01\) を満たして収束する。</p>
+
+    <h4>方針</h4>
+    <p>1変数の \(x_{k+1}=x_k-f/f'\) を多変数に拡張: 「\(1/f'\) で割る」代わりにヤコビ行列 \(J\) の逆行列を掛ける。各式をテイラー展開し1次で打ち切ると、修正量 \(\Delta\mathbf{x}=[\Delta x_1,\Delta x_2]^\top\) は次の連立1次式で決まる(スライドp10)。</p>
+    \[ J\,\Delta\mathbf{x} = -\begin{bmatrix} f \\ g \end{bmatrix},\qquad
+       J = \begin{bmatrix} \dfrac{\partial f}{\partial x_1} & \dfrac{\partial f}{\partial x_2} \\[6pt] \dfrac{\partial g}{\partial x_1} & \dfrac{\partial g}{\partial x_2} \end{bmatrix} \]
+    <p>各ステップ: (i) \(f,g\) を計算 → (ii) \(J\) を計算 → (iii) 連立式を解き \(\Delta\mathbf{x}\) を求める → (iv) \(\mathbf{x}\leftarrow\mathbf{x}+\Delta\mathbf{x}\) で更新。</p>
+
+    <h4>解答(途中式)</h4>
+    <p><strong>(0) ヤコビ行列を用意する</strong></p>
+    \[ \frac{\partial f}{\partial x_1}=-5,\quad \frac{\partial f}{\partial x_2}=2x_2,\quad \frac{\partial g}{\partial x_1}=-1,\quad \frac{\partial g}{\partial x_2}=3 \]
+    \[ J = \begin{bmatrix} -5 & 2x_2 \\ -1 & 3 \end{bmatrix} \]
+
+    <p><strong>反復 \(k=0\): \((x_1,x_2)=(-1,\,1)\)</strong></p>
+    <p>関数値:</p>
+    \[ f = -5(-1) + 1^2 - 5 = 5 + 1 - 5 = 1 \]
+    \[ g = -(-1) + 3(1) - 3 = 1 + 3 - 3 = 1 \]
+    <p>ヤコビ行列(\(x_2=1\)):</p>
+    \[ J = \begin{bmatrix} -5 & 2 \\ -1 & 3 \end{bmatrix},\qquad \det J = (-5)(3)-(2)(-1) = -15+2 = -13 \]
+    <p>連立式 \(J\,\Delta\mathbf{x} = -[f;g] = \begin{bmatrix}-1\\ -1\end{bmatrix}\) を逆行列で解く:</p>
+    \[ J^{-1} = \frac{1}{-13}\begin{bmatrix} 3 & -2 \\ 1 & -5 \end{bmatrix} \]
+    \[ \Delta\mathbf{x} = \frac{1}{-13}\begin{bmatrix} 3 & -2 \\ 1 & -5 \end{bmatrix}\begin{bmatrix}-1\\ -1\end{bmatrix}
+       = \frac{1}{-13}\begin{bmatrix} -3+2 \\ -1+5 \end{bmatrix}
+       = \frac{1}{-13}\begin{bmatrix} -1 \\ 4 \end{bmatrix}
+       = \begin{bmatrix} 0.076923 \\ -0.307692 \end{bmatrix} \]
+    <p>更新:</p>
+    \[ \begin{bmatrix}x_1\\ x_2\end{bmatrix} = \begin{bmatrix}-1\\ 1\end{bmatrix} + \begin{bmatrix}0.076923\\ -0.307692\end{bmatrix} = \begin{bmatrix}-0.923077\\ 0.692308\end{bmatrix} \]
+
+    <p><strong>反復 \(k=1\): \((x_1,x_2)=(-0.923077,\,0.692308)\)</strong></p>
+    <p>関数値:</p>
+    \[ f = -5(-0.923077) + (0.692308)^2 - 5 = 4.615385 + 0.479290 - 5 = 0.094675 \]
+    \[ g = -(-0.923077) + 3(0.692308) - 3 = 0.923077 + 2.076924 - 3 = 0.000001 \approx 0 \]
+    <p>\(|f|=0.0947>0.01\) なのでまだ収束していない(\(g\) はすでに 0)。ヤコビ行列(\(x_2=0.692308\)):</p>
+    \[ J = \begin{bmatrix} -5 & 1.384615 \\ -1 & 3 \end{bmatrix},\qquad \det J = -15 + 1.384615 = -13.615385 \]
+    \[ \Delta\mathbf{x} = \frac{1}{-13.615385}\begin{bmatrix} 3 & -1.384615 \\ 1 & -5 \end{bmatrix}\begin{bmatrix}-0.094675\\ 0\end{bmatrix} \]
+    \[ = \frac{1}{-13.615385}\begin{bmatrix} 3(-0.094675) \\ 1(-0.094675) \end{bmatrix}
+       = \frac{1}{-13.615385}\begin{bmatrix} -0.284025 \\ -0.094675 \end{bmatrix}
+       = \begin{bmatrix} 0.020860 \\ 0.006953 \end{bmatrix} \]
+    <p>更新:</p>
+    \[ \begin{bmatrix}x_1\\ x_2\end{bmatrix} = \begin{bmatrix}-0.923077\\ 0.692308\end{bmatrix} + \begin{bmatrix}0.020860\\ 0.006953\end{bmatrix} = \begin{bmatrix}-0.902217\\ 0.699261\end{bmatrix} \]
+
+    <p><strong>反復 \(k=2\): \((x_1,x_2)=(-0.902217,\,0.699261)\) — 収束判定</strong></p>
+    \[ f = -5(-0.902217) + (0.699261)^2 - 5 = 4.511085 + 0.488966 - 5 = 0.000051 \]
+    \[ g = -(-0.902217) + 3(0.699261) - 3 = 0.902217 + 2.097783 - 3 = 0.000000 \]
+    \[ |f| = 0.00005 < 0.01,\qquad |g| = 0.00000 < 0.01 \quad\Rightarrow\quad \text{収束!} \]
+    <p>反復のまとめ:</p>
+    <div style="overflow-x:auto;">
+    <table>
+      <tr><th>\(k\)</th><th>\(x_1^{(k)}\)</th><th>\(x_2^{(k)}\)</th><th>\(f\)</th><th>\(g\)</th></tr>
+      <tr><td>0</td><td>-1.000000</td><td>1.000000</td><td>1.000000</td><td>1.000000</td></tr>
+      <tr><td>1</td><td>-0.923077</td><td>0.692308</td><td>0.094675</td><td>0.000000</td></tr>
+      <tr><td>2</td><td>-0.902217</td><td>0.699261</td><td>0.000051</td><td>0.000000</td></tr>
+    </table>
+    </div>
+    \[ \boxed{\;(x_1,\,x_2) \approx (-0.9022,\;0.6993)\;} \]
+
+    <div class="key-point"><strong>詳しい解説:</strong> 多変数NR法は「傾きで割る」を「ヤコビ行列の逆行列を掛ける」に置き換えたもの。\(J\) は各方程式・各変数の傾きを並べた行列で、曲面を接平面(1次近似)に置き換えた係数行列にあたる。\(J\Delta\mathbf{x}=-[f;g]\) は「接平面の交点まで、いまの推定値からどれだけ動くか(\(\Delta\mathbf{x}\))」を求める式で、1歩ごとに近似し直しながら真の交点へ寄っていく。<br>
+    本問は \(g\) がもともと1次式(直線)なので、最初の1歩で \(g=0\) が厳密に達成され、以後ずっと \(g=0\)。残る非線形項は \(f\) の \(x_2^2\) だけなので、実質「直線上を動きながら \(f=0\)(放物線)へ寄せる」1次元的な収束になり、2〜3回で高精度に収束する。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> 回路のDC解析がまさにこれ。抵抗式(線形)とダイオード式(指数関数=非線形)を連立させ、SPICEは各ノード方程式のヤコビ行列(各素子の微分コンダクタンス \(\partial I/\partial V\) を並べた行列)を作り、\(J\Delta V=-\mathbf{I}_{\text{誤差}}\) を各反復で解く。本問で「線形な \(g\) が一発で満たされる」のは、「抵抗部分は最初から厳密に解け、非線形素子まわりだけ反復が要る」状況に対応する。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+      <ul>
+        <li><strong>右辺の符号に注意。</strong> \(J\Delta\mathbf{x}=-[f;g]\) のマイナスを忘れると逆方向に発散する(1変数の \(-f/f'\) と同じ)。</li>
+        <li><strong>\(J\) は毎ステップ作り直す。</strong> \(\partial f/\partial x_2 = 2x_2\) は \(x_2\) 依存なので \(k=0\) で \(2\)、\(k=1\) で \(1.3846\) と変化する。前のステップの \(J\) を使い回さない。</li>
+        <li><strong>\(\Delta\mathbf{x}\) は増分。</strong> 現在値に足す(\(x=x_e+\Delta x\))。\(\Delta\mathbf{x}\) 自体を新しい解と誤解しない。</li>
+        <li><strong>収束判定は \(|f|,|g|\) の値で行う</strong>(本問は \(|f|,|g|<0.01\) 指定)。\(x\) の値そのものと \(0.01\) を比べるのではない。</li>
+        <li>図の直線ラベル \(-x_1+2x_2-2=0\) は誤植。本文の \(g=-x_1+3x_2-3=0\) で計算する(指示どおり)。</li>
+      </ul>
+    </div>
+
+    <p class="check"><strong>検算:</strong>
+    <br>(1) 得た解を元の式へ代入:
+    \[ f(-0.9022,0.6993) = -5(-0.9022) + (0.6993)^2 - 5 = 4.5110 + 0.4890 - 5 = 0.0000\;\checkmark \]
+    \[ g(-0.9022,0.6993) = 0.9022 + 3(0.6993) - 3 = 0.9022 + 2.0979 - 3 = 0.0001\;\checkmark \]
+    (2) 解析解と照合: \(g\) から \(x_1 = 3x_2-3\)。これを \(f\) に代入すると
+    \[ -5(3x_2-3) + x_2^2 - 5 = x_2^2 - 15x_2 + 10 = 0 \]
+    \[ x_2 = \frac{15 - \sqrt{225-40}}{2} = \frac{15-\sqrt{185}}{2} = \frac{15-13.6015}{2} = 0.69926 \]
+    \[ x_1 = 3(0.69926) - 3 = -0.90222 \]
+    反復で得た \((-0.9022,\,0.6993)\) と一致。(他方の根 \(x_2=\tfrac{15+\sqrt{185}}{2}\approx14.30\) は初期値から遠く、この初期値では選ばれない。)</p>
+  </details>
+</div>
+
+</section>
+
+<section class="round" id="no9">
+<h2>No9 連立一次方程式 <span class="topic">(最急降下法／講義内課題)</span></h2>
+
+<div class="assignment" id="no9-a1">
+  <p class="q-title"><span class="qnum">課題1</span> 疎行列のゼロ成分にメモリ確保が必要か <span class="src">出典: レポート課題 report_No9.html / スライド p11</span></p>
+
+  <div class="q-statement">
+    <p>最急降下法で連立一次方程式を解く過程で、行列 \(A\) の成分がゼロの要素に関して、計算機のメモリを確保しておく必要があるか、それともないか。言い換えると、<strong>非ゼロ成分のみ記憶しておけば十分か</strong>。理由とともに考えよ。</p>
+    <p>ヒント: 最急降下法のアルゴリズムでは、行列 \(A\) は次の反復式のなかにしか現れない。</p>
+    \[ \mathbf{r}_k = \mathbf{b} - A\,\mathbf{y}_k, \qquad s_k = \frac{(\mathbf{r}_k,\mathbf{r}_k)}{(\mathbf{r}_k,\,A\,\mathbf{r}_k)}, \qquad \mathbf{y}_{k+1} = \mathbf{y}_k + s_k\,\mathbf{r}_k \]
+  </div>
+
+  <figure class="slide-cut"><img src="../No9_260616/slides/p11.png" alt="第9回 課題スライド"><figcaption>講義スライド 第9回 p.11 — 課題の該当箇所</figcaption></figure>
+
+  <details class="sol">
+    <summary>解答・詳しい解説を開く</summary>
+
+    <p class="ans"><span class="ans-tag">答え</span> <strong>ゼロ成分にメモリを確保する必要はない。非ゼロ成分だけを記憶しておけば十分である。</strong> 理由は、最急降下法で \(A\) は「行列-ベクトル積 \(A\mathbf{v}\)」の形でしか使われず、この積にゼロ成分は一切寄与しない(掛けても足しても値は変わらない)からである。</p>
+
+    <h4>方針</h4>
+    <p>\(A\) がどこで使われるかを洗い出す。最急降下法で \(A\) が登場するのは次の2箇所だけである。</p>
+    <ul>
+      <li>残差 \(\mathbf{r}_k = \mathbf{b} - A\mathbf{y}_k\) の計算 → \(A\mathbf{y}_k\) という行列-ベクトル積</li>
+      <li>ステップ幅 \(s_k\) の分母 \((\mathbf{r}_k, A\mathbf{r}_k)\) の計算 → \(A\mathbf{r}_k\) という行列-ベクトル積</li>
+    </ul>
+    <p>いずれも <strong>「行列 × ベクトル」</strong> の形のみで、\(A\) の逆行列 \(A^{-1}\) や \(A^2\) は一切登場しない。これが結論の鍵になる。</p>
+
+    <h4>解答(理由の展開)</h4>
+    <p>行列-ベクトル積 \(A\mathbf{v}\) の第 \(i\) 成分は、定義より</p>
+    \[ (A\mathbf{v})_i = \sum_{j=1}^{n} a_{ij}\, v_j \]
+    <p>\(a_{ij}=0\) の項は</p>
+    \[ a_{ij}\, v_j = 0 \cdot v_j = 0 \]
+    <p>となり和に何も足さない。つまり <strong>ゼロ成分は積の結果を一切変えない</strong>。</p>
+    <p>したがって和を取るときにゼロ成分を最初から飛ばしても答えは同じになる。非ゼロ成分をその位置 \((i,j)\) の情報とともに記憶しておけば、行列-ベクトル積は完全に再現できる。</p>
+    \[ (A\mathbf{v})_i = \sum_{\substack{j \,:\, a_{ij}\neq 0}} a_{ij}\, v_j \]
+    <p>最急降下法では \(A\) がこの積の形でしか使われないので、ゼロ成分の保存もそのためのメモリ確保も不要である。</p>
+
+    <div class="key-point"><strong>詳しい解説:</strong> 「\(A\) をどう使うか」で必要な記憶方法が決まる。
+      <ul>
+        <li>直接法(ガウス消去など \(A^{-1}\) を作る解法): 消去の途中でゼロだった位置に非ゼロ値が生まれる「フィルイン(fill-in)」が起きるため、ゼロ成分の位置もメモリで管理せざるを得ない。</li>
+        <li>反復法(最急降下法・共役勾配法など): \(A\) を掛けるだけで書き換えない。元々ゼロの成分は最後までゼロのままで、非ゼロ成分だけで足りる。</li>
+      </ul>
+      大規模問題ほどこの差は決定的になる。\(n\times n\) の密な配列で全部持つとメモリは \(O(n^2)\)。しかし現実の \(A\)(有限要素法・回路方程式・グラフのラプラシアンなど)は各行の非ゼロが数個の「疎行列(sparse matrix)」で、非ゼロ数は \(O(n)\) 程度。非ゼロだけ記憶すれば \(O(n^2)\) が \(O(n)\) に激減し、\(n=10^6\) のような問題も普通のPCで解ける。反復法が大規模計算の主役である理由の一つ。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> 電気回路の節点方程式(修正節点解析)が好例。ノード数 \(n\) が大きくても各ノードは隣接する数本の枝としか繋がっておらず、係数行列 \(A\) の1行あたり非ゼロはせいぜい数個。「どのノードとどのノードが繋がっていてアドミタンスがいくつか」という非ゼロだけ持てばよく、これはグラフの隣接リストと同じ発想。SPICEのような回路シミュレータが巨大回路を扱えるのもこの疎行列格納のおかげ。<br><br>データ構造としては CSR(Compressed Sparse Row)や COO(座標形式)が使われ、「値・列番号・行の区切り」だけを配列で持つ。ゼロは1個も保存しない。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong> 「ゼロは足しても影響しないから省ける」のは、\(A\) を <em>掛け算にしか使わない</em> 反復法だからこそ成り立つ。「連立一次方程式なら常に非ゼロだけでよい」と一般化するのは誤り。直接法(LU分解・ガウス消去)ではフィルインでゼロ位置に値が入るため素朴には省けず、フィルインを減らすオーダリング(並べ替え)が別途必要になる。また非ゼロ「だけ」保存すると言っても、値だけでなく <strong>その成分がどの行・列にあるか(位置情報)</strong> も一緒に持たないと積が計算できない点に注意。</div>
+
+    <p class="check"><strong>検算:</strong> 課題2の \(A=\begin{pmatrix}4&1&1\\1&3&1\\1&1&2\end{pmatrix}\) は3×3で非ゼロだが、仮に1行目に \(a_{14}=0\) のような成分があったとすると、\((A\mathbf{v})_1\) に加わる項は \(0\cdot v_4=0\) で和は変わらない。大きな疎行列でも「全成分で計算した \(A\mathbf{v}\)」と「非ゼロだけで計算した \(A\mathbf{v}\)」は常に一致する。これは \(0\times(\text{任意})=0\) という定義そのものからの帰結であり、反例は存在しない。</p>
+  </details>
+</div>
+
+<div class="assignment" id="no9-a2">
+  <p class="q-title"><span class="qnum">課題2</span> 最急降下法で \(A\mathbf{x}=\mathbf{b}\) を解く <span class="src">出典: レポート課題 report_No9.html / スライド p11–p13</span></p>
+
+  <div class="q-statement">
+    <p>最急降下法で次の連立一次方程式 \(A\mathbf{x}=\mathbf{b}\) を解け。収束判定は \(|\mathbf{r}_k| < 0.1\) とする。</p>
+    \[ A=\begin{pmatrix} 4 & 1 & 1 \\ 1 & 3 & 1 \\ 1 & 1 & 2 \end{pmatrix}, \qquad \mathbf{b}=\begin{pmatrix} 16.41 \\ 10.42 \\ 12.44 \end{pmatrix}, \qquad \mathbf{y}_0=\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} \]
+    <p>反復スキーム: \(\displaystyle \mathbf{r}_k=\mathbf{b}-A\mathbf{y}_k,\quad s_k=\frac{(\mathbf{r}_k,\mathbf{r}_k)}{(\mathbf{r}_k,A\mathbf{r}_k)},\quad \mathbf{y}_{k+1}=\mathbf{y}_k+s_k\mathbf{r}_k\)。反復表(\(k=0\) から)に \(\mathbf{y}_k,\ A\mathbf{y}_k,\ \mathbf{r}_k,\ A\mathbf{r}_k,\ s_k,\ |\mathbf{r}_k|\) を埋めていく。</p>
+  </div>
+
+  <figure class="slide-cut"><img src="../No9_260616/slides/p13.png" alt="第9回 課題スライド"><figcaption>講義スライド 第9回 p.13 — 課題の該当箇所</figcaption></figure>
+
+  <details class="sol">
+    <summary>解答・詳しい解説を開く</summary>
+
+    <p class="ans"><span class="ans-tag">答え</span> \(k=5\) で \(|\mathbf{r}_5|\approx 0.0526 < 0.1\) となり収束。近似解は
+    \[ \mathbf{y}_5 \approx \begin{pmatrix} 2.754 \\ 1.152 \\ 4.253 \end{pmatrix} \approx \begin{pmatrix} 2.75 \\ 1.13 \\ 4.28 \end{pmatrix} = \tilde{\mathbf{x}} \ (\text{真の解}) \]
+    (\(k=0,1,\dots,5\) の計6回の反復で収束条件 \(|\mathbf{r}_k|<0.1\) を満たす。)</p>
+
+    <h4>方針</h4>
+    <p>最急降下法は「2次形式 \(f(\mathbf{y})=\tfrac12(\mathbf{y},A\mathbf{y})-(\mathbf{b},\mathbf{y})\) の最小化 = \(A\mathbf{x}=\mathbf{b}\) を解く」という同値性を使う反復法。\(A\) が <strong>対称正定値</strong>(この \(A\) は対称・対角優位で正定値)ならお椀型の谷底は一つで、そこが解になる。各ステップで最も急に下る向き、すなわち残差 \(\mathbf{r}_k=\mathbf{b}-A\mathbf{y}_k=-\nabla f(\mathbf{y}_k)\)(最急降下方向)に、\(f\) を最小にする歩幅 \(s_k\) だけ進む。以下、各 \(k\) で「残差 → 大きさ → \(A\mathbf{r}_k\) と \(s_k\) → 更新」の4ステップを計算する。</p>
+
+    <h4>解答(途中式)</h4>
+
+    <p><strong>■ k = 0</strong></p>
+    <p>まず \(A\mathbf{y}_0\)(各行と \(\mathbf{y}_0=(1,1,1)^T\) の内積):</p>
+    \[ A\mathbf{y}_0 = \begin{pmatrix} 4+1+1 \\ 1+3+1 \\ 1+1+2 \end{pmatrix} = \begin{pmatrix} 6 \\ 5 \\ 4 \end{pmatrix} \]
+    <p>残差 \(\mathbf{r}_0 = \mathbf{b}-A\mathbf{y}_0\):</p>
+    \[ \mathbf{r}_0 = \begin{pmatrix} 16.41-6 \\ 10.42-5 \\ 12.44-4 \end{pmatrix} = \begin{pmatrix} 10.41 \\ 5.42 \\ 8.44 \end{pmatrix} \]
+    <p>残差の大きさの2乗 \((\mathbf{r}_0,\mathbf{r}_0)\):</p>
+    \[ (\mathbf{r}_0,\mathbf{r}_0) = 10.41^2 + 5.42^2 + 8.44^2 \]
+    \[ = 108.3681 + 29.3764 + 71.2336 = 208.9781 \]
+    \[ |\mathbf{r}_0| = \sqrt{208.9781} \approx 14.456 \ (>0.1,\ \text{継続}) \]
+    <p>\(A\mathbf{r}_0\)(各行と \(\mathbf{r}_0\) の内積):</p>
+    \[ (A\mathbf{r}_0)_1 = 4(10.41)+1(5.42)+1(8.44) = 41.64+5.42+8.44 = 55.50 \]
+    \[ (A\mathbf{r}_0)_2 = 1(10.41)+3(5.42)+1(8.44) = 10.41+16.26+8.44 = 35.11 \]
+    \[ (A\mathbf{r}_0)_3 = 1(10.41)+1(5.42)+2(8.44) = 10.41+5.42+16.88 = 32.71 \]
+    <p>分母 \((\mathbf{r}_0,A\mathbf{r}_0)\):</p>
+    \[ (\mathbf{r}_0,A\mathbf{r}_0) = 10.41(55.50)+5.42(35.11)+8.44(32.71) \]
+    \[ = 577.755 + 190.296 + 276.072 = 1044.124 \]
+    <p>ステップ幅 \(s_0\):</p>
+    \[ s_0 = \frac{208.9781}{1044.124} \approx 0.2001 \]
+    <p>更新 \(\mathbf{y}_1 = \mathbf{y}_0 + s_0\mathbf{r}_0\):</p>
+    \[ \mathbf{y}_1 = \begin{pmatrix}1\\1\\1\end{pmatrix} + 0.2001\begin{pmatrix}10.41\\5.42\\8.44\end{pmatrix} = \begin{pmatrix} 1+2.084 \\ 1+1.085 \\ 1+1.689 \end{pmatrix} = \begin{pmatrix} 3.084 \\ 2.085 \\ 2.689 \end{pmatrix} \]
+
+    <p><strong>■ k = 1</strong>(以降は同じ4ステップを繰り返す)</p>
+    \[ A\mathbf{y}_1 \approx \begin{pmatrix}17.108\\12.027\\10.547\end{pmatrix},\quad \mathbf{r}_1 = \mathbf{b}-A\mathbf{y}_1 \approx \begin{pmatrix}-0.698\\-1.607\\1.893\end{pmatrix} \]
+    \[ (\mathbf{r}_1,\mathbf{r}_1)\approx 6.655,\quad |\mathbf{r}_1|\approx 2.580\ (>0.1) \]
+    \[ A\mathbf{r}_1 \approx \begin{pmatrix}-2.507\\-3.626\\1.481\end{pmatrix},\quad (\mathbf{r}_1,A\mathbf{r}_1)\approx 10.382 \]
+    \[ s_1 = \frac{6.655}{10.382}\approx 0.6410,\quad \mathbf{y}_2 \approx \begin{pmatrix}2.636\\1.055\\3.903\end{pmatrix} \]
+
+    <p><strong>■ k = 2</strong></p>
+    \[ \mathbf{r}_2 \approx \begin{pmatrix}0.909\\0.717\\0.944\end{pmatrix},\quad |\mathbf{r}_2|\approx 1.494\ (>0.1) \]
+    \[ (\mathbf{r}_2,\mathbf{r}_2)\approx 2.231,\quad (\mathbf{r}_2,A\mathbf{r}_2)\approx 10.998,\quad s_2\approx 0.2028 \]
+    \[ \mathbf{y}_3 \approx \begin{pmatrix}2.820\\1.200\\4.094\end{pmatrix} \]
+
+    <p><strong>■ k = 3</strong></p>
+    \[ \mathbf{r}_3 \approx \begin{pmatrix}-0.165\\-0.095\\0.231\end{pmatrix},\quad |\mathbf{r}_3|\approx 0.300\ (>0.1) \]
+    \[ (\mathbf{r}_3,\mathbf{r}_3)\approx 0.0899,\quad (\mathbf{r}_3,A\mathbf{r}_3)\approx 0.1544,\quad s_3\approx 0.5819 \]
+    \[ \mathbf{y}_4 \approx \begin{pmatrix}2.724\\1.145\\4.229\end{pmatrix} \]
+
+    <p><strong>■ k = 4</strong></p>
+    \[ \mathbf{r}_4 \approx \begin{pmatrix}0.140\\0.032\\0.114\end{pmatrix},\quad |\mathbf{r}_4|\approx 0.183\ (>0.1) \]
+    \[ (\mathbf{r}_4,\mathbf{r}_4)\approx 0.0336,\quad (\mathbf{r}_4,A\mathbf{r}_4)\approx 0.1559,\quad s_4\approx 0.2156 \]
+    \[ \mathbf{y}_5 \approx \begin{pmatrix}2.754\\1.152\\4.253\end{pmatrix} \]
+
+    <p><strong>■ k = 5</strong>(収束判定)</p>
+    \[ \mathbf{r}_5 \approx \begin{pmatrix}-0.012\\-0.043\\0.027\end{pmatrix},\quad (\mathbf{r}_5,\mathbf{r}_5)\approx 0.00277 \]
+    \[ |\mathbf{r}_5| = \sqrt{0.00277} \approx 0.0526 < 0.1 \quad\Longrightarrow\quad \textbf{収束} \]
+    <p>よって近似解は \(\mathbf{y}_5 \approx (2.754,\ 1.152,\ 4.253)^T\)。真の解 \(\tilde{\mathbf{x}}=(2.75,\ 1.13,\ 4.28)^T\) にほぼ一致する。</p>
+
+    <h4>反復表(まとめ)</h4>
+    <div style="overflow-x:auto">
+    <table border="1" cellpadding="4" style="border-collapse:collapse;font-size:0.9em">
+      <tr><th>\(k\)</th><th>\(\mathbf{y}_k\)</th><th>\(\mathbf{r}_k=\mathbf{b}-A\mathbf{y}_k\)</th><th>\((\mathbf{r}_k,\mathbf{r}_k)\)</th><th>\((\mathbf{r}_k,A\mathbf{r}_k)\)</th><th>\(s_k\)</th><th>\(|\mathbf{r}_k|\)</th></tr>
+      <tr><td>0</td><td>(1, 1, 1)</td><td>(10.41, 5.42, 8.44)</td><td>208.978</td><td>1044.124</td><td>0.2001</td><td>14.456</td></tr>
+      <tr><td>1</td><td>(3.084, 2.085, 2.689)</td><td>(−0.698, −1.607, 1.893)</td><td>6.655</td><td>10.382</td><td>0.6410</td><td>2.580</td></tr>
+      <tr><td>2</td><td>(2.636, 1.055, 3.903)</td><td>(0.909, 0.717, 0.944)</td><td>2.231</td><td>10.998</td><td>0.2028</td><td>1.494</td></tr>
+      <tr><td>3</td><td>(2.820, 1.200, 4.094)</td><td>(−0.165, −0.095, 0.231)</td><td>0.0899</td><td>0.1544</td><td>0.5819</td><td>0.300</td></tr>
+      <tr><td>4</td><td>(2.724, 1.145, 4.229)</td><td>(0.140, 0.032, 0.114)</td><td>0.0336</td><td>0.1559</td><td>0.2156</td><td>0.183</td></tr>
+      <tr><td>5</td><td>(2.754, 1.152, 4.253)</td><td>(−0.012, −0.043, 0.027)</td><td>0.00277</td><td>0.0057</td><td>0.4837</td><td><strong>0.0526</strong></td></tr>
+    </table>
+    </div>
+
+    <div class="key-point"><strong>詳しい解説:</strong> 各ステップの意味を押さえると計算が迷子にならない。<br>
+    (1) <strong>残差 \(\mathbf{r}_k=\mathbf{b}-A\mathbf{y}_k\)</strong>: 現在の \(\mathbf{y}_k\) を代入したときの「食い違い」。\(\mathbf{r}_k=\mathbf{0}\) なら完全解。目的関数 \(f\) の傾き \(-\nabla f\) に等しく、最も速く谷を下れる方向を指す。<br>
+    (2) <strong>ステップ幅 \(s_k=(\mathbf{r}_k,\mathbf{r}_k)/(\mathbf{r}_k,A\mathbf{r}_k)\)</strong>: その方向に沿って \(f\) を1次元最小化する最適な歩幅(直線探索の厳密解)。分母 \(A\mathbf{r}_k\) は方向のきつさに応じて歩幅を自動調整する。<br>
+    (3) <strong>更新 \(\mathbf{y}_{k+1}=\mathbf{y}_k+s_k\mathbf{r}_k\)</strong>: 最適歩幅で一歩進む。<br>
+    表の \(|\mathbf{r}_k|\) は \(14.5\to2.6\to1.5\to0.30\to0.18\to0.053\) と単調に減少し、真の解に着実に近づく。減り方が途中でジグザグに鈍るのは最急降下法の弱点で、これを改善したのが探索方向を賢く選ぶ<strong>共役勾配法</strong>(次の話題)。</div>
+
+    <div class="example"><strong>具体例・アナロジー:</strong> お椀(2次形式のグラフ)の内側に置いたビー玉を谷底へ転がす操作そのもの。残差 \(\mathbf{r}_k\) は「その地点での最急の下り坂の向き」、\(s_k\) は「行き過ぎず・届かなさすぎずのちょうどいい歩幅」。電気系のアナロジーなら、抵抗ネットワークの消費エネルギー(2次形式)を最小化する平衡状態を、少しずつエネルギーを下げながら探しに行くイメージ。制御・信号処理の <em>LMS(最小2乗)適応フィルタ</em> も同じ勾配降下の家系で、\(\mathbf{r}_k\) が誤差信号、\(s_k\) がステップサイズ(学習率)に対応する。機械学習の勾配降下法とも兄弟。</div>
+
+    <div class="caution"><strong>つまずきやすい点:</strong>
+    <ul>
+      <li><strong>収束判定は \(|\mathbf{r}_k|\)(残差の大きさ=平方和の平方根)で行う。</strong> \((\mathbf{r}_k,\mathbf{r}_k)\)(平方和のまま)と混同しないこと。\(k=5\) では \((\mathbf{r}_5,\mathbf{r}_5)=0.0028\) だが判定に使うのは \(|\mathbf{r}_5|=\sqrt{0.0028}=0.0526\)。両方とも \(0.1\) 未満だが意味が違うので取り違え注意。</li>
+      <li><strong>\(s_k\) の分子と分母を逆にしない。</strong> 分子は \((\mathbf{r}_k,\mathbf{r}_k)\)、分母は \((\mathbf{r}_k,A\mathbf{r}_k)\)。逆にすると歩幅が発散気味になり答えが合わない。</li>
+      <li><strong>\(A\mathbf{r}_k\) は \(A\mathbf{y}_k\) と別物。</strong> 毎ステップ「\(\mathbf{y}_k\) への \(A\) 積」と「\(\mathbf{r}_k\) への \(A\) 積」の2回、行列-ベクトル積が必要。手計算でどちらを掛けているか都度確認する。</li>
+      <li>途中で丸めると誤差が蓄積する。各成分を小数4桁程度まで保つと、最終的に真の解と小数2桁で一致する。</li>
+    </ul>
+    </div>
+
+    <p class="check"><strong>検算:</strong> 得られた \(\mathbf{y}_5\approx(2.754,1.152,4.253)^T\) を元の方程式に代入し、\(A\mathbf{y}_5\) が \(\mathbf{b}\) にほぼ一致するか確認する。
+    \[ (A\mathbf{y}_5)_1 = 4(2.754)+1.152+4.253 = 11.016+1.152+4.253 = 16.421 \ (\approx 16.41) \]
+    \[ (A\mathbf{y}_5)_2 = 2.754+3(1.152)+4.253 = 2.754+3.456+4.253 = 10.463 \ (\approx 10.42) \]
+    \[ (A\mathbf{y}_5)_3 = 2.754+1.152+2(4.253) = 2.754+1.152+8.506 = 12.412 \ (\approx 12.44) \]
+    各成分の食い違いは \(0.01\sim0.03\) 程度で、これは残差 \(\mathbf{r}_5\)(大きさ \(0.0526\))の中身と一致し、解は妥当。<br>
+    また、真の解を厳密に解くと \(\tilde{\mathbf{x}}=(2.75,\,1.13,\,4.28)^T\) で、反復解 \(\mathbf{y}_5\) はこれに小数第2位まで一致しており、独立な確認が取れている。</p>
+  </details>
+</div>
+
+</section>
+
+<section class="round" id="no10">
+<h2>No10 常微分方程式(オイラー・中点・RK2・RK4) <span class="topic">(講義内課題)</span></h2>
+
+<div class="assignment" id="no10-a1">
+<p class="q-title"><span class="qnum">課題1</span> オイラー法による非線形RL回路のシミュレーション(穴埋め表) <span class="src">出典: 講義スライド p.05</span></p>
+
+<div class="q-statement">
+<p>「電流の振る舞いをオイラー法でシミュレーションしてみよう」。次の非線形RL回路をオイラー法で解き、資料の表の空欄を埋めよ。</p>
+<ul>
+<li>インダクタンス \(L=1\)、非線形抵抗 \(R = 1 + 3i^2\)(電流が大きいほど抵抗が増える)</li>
+<li>電源 \(v(t)\) はランプ立ち上がり:\(0\le t\le 0.2\) で \(0\to 1.0\) に線形増加、\(t\ge 0.2\) で \(1.0\) 一定</li>
+<li>初期条件 \(i(0)=0\)、刻み幅 \(\Delta t = 0.025\)</li>
+</ul>
+<p>支配方程式は</p>
+\[ L\frac{di}{dt} + R\,i = v(t) \;\Longrightarrow\; \frac{di}{dt} = \frac{1}{L}\bigl(v(t) - R\,i(t)\bigr) = v(t) - (1+3i^2)\,i = f(i,t). \]
+<p>積分形は \( i(t_{k+1}) = i(t_k) + \displaystyle\int_{t_k}^{t_{k+1}} f\bigl(i(t_k),t_k\bigr)\,dt \)、オイラー法の更新式は</p>
+\[ i(t_{k+1}) = i(t_k) + \left.\frac{di}{dt}\right|_{t_k}\!\!\cdot \Delta t, \qquad \left.\frac{di}{dt}\right|_{t_k} = v(t_k) - \bigl(1+3\,i(t_k)^2\bigr)\,i(t_k). \]
+<p>与えられている既知値:\(k=0\!:\ t=0,\ v=0,\ i(t_0)=0\);\(k=1\!:\ t=0.025,\ v=0.125\);\(k=2\!:\ t=0.05,\ v=0.25\);\(k=3\!:\ t=0.075,\ v=0.375\)。空欄は各行の \(i(t_k)\ (k=1,2,3)\)・\(di/dt\)(全行)・\(i(t_{k+1})\)(全行)。\(k=0,1,2,3\) の順に計算して埋めよ。</p>
+</div>
+
+<figure class="slide-cut"><img src="../No10_260623/slides/p05.png" alt="第10回 課題スライド"><figcaption>講義スライド 第10回 p.05 — 課題の該当箇所</figcaption></figure>
+
+<details class="sol"><summary>解答・詳しい解説を開く</summary>
+
+<p class="ans"><span class="ans-tag">答え</span> 完成した表(小数はおよそ7桁)</p>
+<div style="overflow-x:auto">
+<table border="1" cellpadding="6" style="border-collapse:collapse; text-align:center">
+<tr><th>\(k\)</th><th>\(t\)</th><th>\(v(t)\)</th><th>\(i(t_k)\)</th><th>\(\dfrac{di}{dt}=v-(1+3i^2)i\)</th><th>\(i(t_{k+1})=i(t_k)+\dfrac{di}{dt}\Delta t\)</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0.025</td><td>0.125</td><td>0</td><td>0.125</td><td>0.003125</td></tr>
+<tr><td>2</td><td>0.05</td><td>0.25</td><td>0.003125</td><td>0.2468749</td><td>0.0092969</td></tr>
+<tr><td>3</td><td>0.075</td><td>0.375</td><td>0.0092969</td><td>0.3657007</td><td>0.0184394</td></tr>
+</table>
+</div>
+
+<h4>方針</h4>
+<p>オイラー法は「今の傾き \(di/dt\) だけを使い、直線的に \(\Delta t\) 先へ進む」素朴な数値積分法。各行で次の3手順を繰り返す。</p>
+<ul>
+<li>(1) \(i(t_k)\) を確定(前の行の \(i(t_{k+1})\) を持ってくる)</li>
+<li>(2) \(i(t_k),\ v(t_k)\) から傾き \(di/dt\) を計算</li>
+<li>(3) \(i(t_{k+1}) = i(t_k) + (di/dt)\Delta t\) で次の電流を求める</li>
+</ul>
+<p>(3) の結果が次行の \(i(t_k)\) になる。バケツリレー式に埋めていく。</p>
+
+<h4>解答(途中式)</h4>
+
+<p><strong>■ \(k=0\)(\(t=0\))</strong></p>
+\[ i(t_0) = 0 \quad(\text{初期条件}) \]
+\[ \left.\frac{di}{dt}\right|_{t_0} = v(t_0) - (1+3\,i(t_0)^2)\,i(t_0) = 0 - (1+3\cdot 0^2)\cdot 0 = 0 \]
+\[ i(t_1) = i(t_0) + \left.\frac{di}{dt}\right|_{t_0}\cdot\Delta t = 0 + 0\times 0.025 = 0 \]
+
+<p><strong>■ \(k=1\)(\(t=0.025,\ v=0.125\))</strong></p>
+\[ i(t_1) = 0 \quad(\text{直前の } i(t_1) \text{ を継承}) \]
+\[ \left.\frac{di}{dt}\right|_{t_1} = 0.125 - (1+3\cdot 0^2)\cdot 0 = 0.125 - 0 = 0.125 \]
+\[ i(t_2) = i(t_1) + 0.125\times 0.025 = 0 + 0.003125 = 0.003125 \]
+
+<p><strong>■ \(k=2\)(\(t=0.05,\ v=0.25\))</strong></p>
+\[ i(t_2) = 0.003125 \]
+\[ i(t_2)^2 = 0.003125^2 = 9.765625\times 10^{-6} \]
+\[ 1 + 3\,i(t_2)^2 = 1 + 3\times 9.765625\times 10^{-6} = 1.0000293 \]
+\[ (1+3i^2)\,i = 1.0000293 \times 0.003125 = 0.0031251 \]
+\[ \left.\frac{di}{dt}\right|_{t_2} = 0.25 - 0.0031251 = 0.2468749 \]
+\[ i(t_3) = 0.003125 + 0.2468749\times 0.025 = 0.003125 + 0.0061719 = 0.0092969 \]
+
+<p><strong>■ \(k=3\)(\(t=0.075,\ v=0.375\))</strong></p>
+\[ i(t_3) = 0.0092969 \]
+\[ i(t_3)^2 = 0.0092969^2 = 8.6432\times 10^{-5} \]
+\[ 1 + 3\,i(t_3)^2 = 1 + 3\times 8.6432\times 10^{-5} = 1.0002593 \]
+\[ (1+3i^2)\,i = 1.0002593 \times 0.0092969 = 0.0092993 \]
+\[ \left.\frac{di}{dt}\right|_{t_3} = 0.375 - 0.0092993 = 0.3657007 \]
+\[ i(t_4) = 0.0092969 + 0.3657007\times 0.025 = 0.0092969 + 0.0091425 = 0.0184394 \]
+
+<div class="key-point"><strong>詳しい解説:</strong>
+<p>\(k=0,1\) で非線形項 \(3i^2\) が効かない理由:\(i=0\) なら \((1+3i^2)\cdot i = 0\) になるため。電流が流れ始める前は抵抗降下がゼロで、傾きは電源電圧 \(v\) そのもの。物理的には「スイッチ直後はインダクタが電流変化を嫌い \(i\approx0\)、電圧が丸ごとインダクタにかかり \(di/dt=v\)」という状態に対応する。</p>
+<p>\(k=2,3\) で \(i\) が育つと抵抗降下が傾きを削り始める。ただし \(i\sim0.01\) では \(3i^2\sim3\times10^{-4}\) とごく小さく、抵抗はほぼ \(R\approx1\) の線形抵抗として振る舞う。非線形性が顕著になるのは \(i\) が \(0.1\) 以上に育ってから。表の4行はまだ立ち上がり初期のみ。</p>
+</div>
+
+<div class="example"><strong>具体例・アナロジー:</strong>
+<p>オイラー法はカーナビの推測航法(dead reckoning)に似ている。今の速度計(=傾き \(di/dt\))だけを見て、\(\Delta t\) の間はその速度のまま直進すると仮定する。実際は途中で速度・向きが変わるため、\(\Delta t\) が大きいほど誤差が広がる。</p>
+</div>
+
+<div class="caution"><strong>つまずきやすい点:</strong>
+<ul>
+<li><strong>行の取り違え:</strong> \(i(t_k)\) は前の行で計算した \(i(t_{k+1})\) を持ってくる値。1行ずれると以降すべて狂う(例:\(i(t_2)=0.003125\) は \(k=1\) 行の結果)。</li>
+<li><strong>\(v\) と \(i\) の時刻混同:</strong> \(di/dt|_{t_k}\) には同じ \(k\) の \(v(t_k)\) と \(i(t_k)\) を使う。\(k=1\) は \(v=0.125,\ i=0\) という組み合わせが正しい。</li>
+<li><strong>抵抗項の書き間違い:</strong> \((1+3i^2)\cdot i = i + 3i^3\) であり、\(i\) が余分に1個掛かる。</li>
+<li><strong>\(k=0\) 行の飛ばし:</strong> \(di/dt=0,\ i(t_1)=0\) もきちんと計算して埋める(結果が0なだけ)。</li>
+</ul>
+</div>
+
+<p class="check"><strong>検算:</strong>
+<p>(1) <em>キルヒホッフ電圧則:</em> \(L\,di/dt + (1+3i^2)i = v\)。\(k=2\): \(0.2468749+0.0031251=0.25=v(t_2)\) ✓。\(k=3\): \(0.3657007+0.0092993=0.375=v(t_3)\) ✓。</p>
+<p>(2) <em>単調増加の整合:</em> 立ち上がり区間は \(v\) が増加、抵抗降下も小さいため \(i\) は増え続けるはず。実際 \(0<0.003125<0.0092969<0.0184394\) で矛盾なし。</p>
+<p>(3) <em>傾き \(\approx v\) の確認:</em> \(i\ll1\) の間 \(di/dt\approx v\)。\(k=2\) では \(0.2468749\approx0.25\)(差 \(0.0031\) が抵抗降下分)。</p>
+</p>
+
+</details>
+</div>
+
+
+<div class="assignment" id="no10-a2">
+<p class="q-title"><span class="qnum">課題2</span> 2次ルンゲ・クッタ法の係数導出(穴埋め) <span class="src">出典: 講義スライド p.09–p.13</span></p>
+
+<div class="q-statement">
+<p>2次ルンゲ・クッタ法(RK2)の係数 \(\alpha,\ \beta,\ \gamma_1,\ \gamma_2\) を、真の解のテーラー展開と 2 次の項まで一致させる条件から導け。RK2 の表現は</p>
+\[ \text{①}\quad i(t_{k+1}) = i(t_k) + \alpha\,d_1 + \beta\,d_2 \]
+\[ \text{②}\quad d_1 = \Delta t\, f\bigl(i(t_k),\,t_k\bigr) \]
+\[ \text{③}\quad d_2 = \Delta t\, f\bigl(i(t_k)+\gamma_1 d_1,\ t_k+\gamma_2\Delta t\bigr) \]
+<p><strong>手順:</strong></p>
+<ol>
+<li>③を \((i(t_k),t_k)\) のまわりで 2 変数テーラー展開し
+\[ \text{④}\quad d_2 = \Delta t\Bigl\{ f(i(t_k),t_k) + \gamma_1 d_1\left.\tfrac{\partial f}{\partial i}\right|_{i(t_k)} + \gamma_2\Delta t\left.\tfrac{\partial f}{\partial t}\right|_{t_k} + (\text{高次項}) \Bigr\} \]
+を得る。</li>
+<li>②④を①に代入して
+\[ \text{⑤}\quad i(t_{k+1}) = i(t_k) + \boxed{\ \ }\,\Delta t\, f + \boxed{\ \ }\,\Delta t^2 f\left.\tfrac{\partial f}{\partial i}\right|_{i(t_k)} + \boxed{\ \ }\,\Delta t^2\left.\tfrac{\partial f}{\partial t}\right|_{t_k} \]
+の 3 つの空欄□(各項の係数)を埋めよ(ここで \(f=f(i(t_k),t_k)\))。</li>
+<li>真の解のテーラー展開は \(\dfrac{d^2 i}{dt^2} = \dfrac{\partial f}{\partial t} + \dfrac{\partial f}{\partial i}f\) を用いて
+\[ \text{⑥}\quad i(t_{k+1}) = i(t_k) + \Delta t\, f + \tfrac{1}{2}\Delta t^2\!\left( \left.\tfrac{\partial f}{\partial t}\right|_{t_k} + \left.\tfrac{\partial f}{\partial i}\right|_{i(t_k)} f \right). \]</li>
+<li>⑤と⑥を比較して係数を対応させ、\(\alpha = 1-\dfrac{1}{2\gamma_1}=?\)、\(\beta = \dfrac{1}{2\gamma_1}=?\)、\(\gamma_1=\gamma_2=?\) を求めよ(未知数 4 個・条件式 3 本で 1 自由度が残ることを確認する)。</li>
+</ol>
+</div>
+
+<figure class="slide-cut"><img src="../No10_260623/slides/p10.png" alt="第10回 課題スライド"><figcaption>講義スライド 第10回 p.10 — 課題の該当箇所</figcaption></figure>
+
+<details class="sol"><summary>解答・詳しい解説を開く</summary>
+
+<p class="ans"><span class="ans-tag">答え</span></p>
+<ul>
+<li>⑤の 3 つの空欄:1 次項 \(=\boxed{\alpha+\beta}\)、2 次項 \(f\,\partial f/\partial i\) の係数 \(=\boxed{\beta\gamma_1}\)、2 次項 \(\partial f/\partial t\) の係数 \(=\boxed{\beta\gamma_2}\)。</li>
+<li>一致条件:\(\alpha+\beta=1,\quad \beta\gamma_1=\tfrac12,\quad \beta\gamma_2=\tfrac12\)。</li>
+<li>解: \(\displaystyle \beta=\frac{1}{2\gamma_1},\quad \alpha=1-\frac{1}{2\gamma_1},\quad \gamma_1=\gamma_2\ (\text{自由パラメータ})\)。</li>
+<li>未知数 4 個・条件 3 本 → 1 自由度が残る(\(\gamma_1\) を自由に選べる)。中点法は \(\gamma_1=\gamma_2=\tfrac12,\ \alpha=0,\ \beta=1\)、ホイン法(改良オイラー)は \(\gamma_1=\gamma_2=1,\ \alpha=\beta=\tfrac12\)。</li>
+</ul>
+
+<h4>方針</h4>
+<p>RK2の狙いは \(\Delta t^2\)(2次)まで真の解と一致させ、オイラー法(1次)より精度を1桁上げること。手順は2つ。</p>
+<ul>
+<li>(A) ①をテーラー展開し \(\Delta t\) のべきで整理する(⑤)</li>
+<li>(B) 真の解の展開⑥と \(\Delta t^0,\Delta t^1,\Delta t^2\) の係数を突き合わせる</li>
+</ul>
+<p>係数比較は、多項式の恒等式条件を出す常套手段。</p>
+
+<h4>解答(途中式)</h4>
+
+<p><strong>(1) ②④を①に代入して⑤の係数を出す</strong>(以下 \(f\equiv f(i(t_k),t_k)\)、偏微分も \(t_k,i(t_k)\) で評価)</p>
+<p>まず①に②(\(d_1=\Delta t f\))と④を代入:</p>
+\[ i(t_{k+1}) = i(t_k) + \alpha\,d_1 + \beta\,d_2 \]
+\[ = i(t_k) + \alpha(\Delta t f) + \beta\,\Delta t\Bigl\{ f + \gamma_1 d_1\tfrac{\partial f}{\partial i} + \gamma_2\Delta t\tfrac{\partial f}{\partial t} \Bigr\} \]
+<p>中括弧内の \(d_1\) をさらに \(\Delta t f\) に置き換える:</p>
+\[ = i(t_k) + \alpha\Delta t f + \beta\Delta t f + \beta\Delta t\,\gamma_1(\Delta t f)\tfrac{\partial f}{\partial i} + \beta\Delta t\,\gamma_2\Delta t\tfrac{\partial f}{\partial t} \]
+<p>\(\Delta t\) のべきごとにまとめる:</p>
+\[ = i(t_k) + (\alpha+\beta)\,\Delta t f + \beta\gamma_1\,\Delta t^2 f\tfrac{\partial f}{\partial i} + \beta\gamma_2\,\Delta t^2\tfrac{\partial f}{\partial t} \]
+<p>よって⑤の 3 つの空欄は</p>
+\[ \boxed{\alpha+\beta},\qquad \boxed{\beta\gamma_1},\qquad \boxed{\beta\gamma_2}. \]
+
+<p><strong>(2) ⑤と⑥を次数ごとに比較</strong></p>
+<p>⑥を同じ形に並べると</p>
+\[ i(t_{k+1}) = i(t_k) + \underbrace{1}_{}\cdot\Delta t f + \underbrace{\tfrac12}_{}\cdot\Delta t^2 f\tfrac{\partial f}{\partial i} + \underbrace{\tfrac12}_{}\cdot\Delta t^2\tfrac{\partial f}{\partial t}. \]
+<p>⑤と⑥で同じ項の係数を等値:</p>
+\[ \Delta t f\ \text{の項}:\qquad \alpha+\beta = 1 \tag{I} \]
+\[ \Delta t^2 f\,\partial f/\partial i\ \text{の項}:\qquad \beta\gamma_1 = \tfrac12 \tag{II} \]
+\[ \Delta t^2 \partial f/\partial t\ \text{の項}:\qquad \beta\gamma_2 = \tfrac12 \tag{III} \]
+
+<p><strong>(3) 係数を解く</strong></p>
+<p>(II) より</p>
+\[ \beta = \frac{1}{2\gamma_1}. \]
+<p>(I) に代入して</p>
+\[ \alpha = 1 - \beta = 1 - \frac{1}{2\gamma_1}. \]
+<p>(II) と (III) を辺々割ると \(\beta\gamma_1/(\beta\gamma_2)=1\)、すなわち</p>
+\[ \gamma_1 = \gamma_2. \]
+
+<p><strong>(4) 自由度の確認</strong></p>
+<p>未知数は \(\alpha,\beta,\gamma_1,\gamma_2\) の 4 個、独立な条件式は (I)(II)(III) の 3 本。\(4-3=1\) 自由度が残る。つまり \(\gamma_1\)(\(=\gamma_2\))を好きに選べて、それに応じて \(\alpha,\beta\) が決まる 1 パラメータ族になる。</p>
+
+<p><strong>代表的な選び方</strong></p>
+\[ \gamma_1=\gamma_2=\tfrac12 \;\Rightarrow\; \beta=\frac{1}{2\cdot\frac12}=1,\quad \alpha=1-1=0 \quad(\text{中点法}) \]
+\[ \gamma_1=\gamma_2=1 \;\Rightarrow\; \beta=\frac{1}{2\cdot 1}=\tfrac12,\quad \alpha=1-\tfrac12=\tfrac12 \quad(\text{ホイン法／改良オイラー}) \]
+
+<div class="key-point"><strong>詳しい解説:</strong>
+<p><strong>なぜ次数ごとに係数を合わせるのか:</strong> \(\Delta t\) はいくらでも小さくできる自由な量なので、⑤と⑥が任意の \(\Delta t\) で一致するには \(1,\ \Delta t,\ \Delta t^2\) の各次数で係数が揃う必要がある(多項式の恒等式 ⟺ 各べきの係数が等しい)。\(\Delta t^0\) は自明に一致、\(\Delta t^1\) が (I)、\(\Delta t^2\) が (II)(III)。\(\Delta t^3\) 以上は高次項として切り捨てるため、この方法は2次精度どまり。</p>
+<p><strong>1自由度が残る意味:</strong> 2次精度を満たすRK2は無数に存在する。2回目の傾きをどこ(\(\gamma_2\Delta t\) 先)で評価するかが自由パラメータ \(\gamma_1=\gamma_2\)。中点法は区間の真ん中で測り直す(\(\gamma=1/2\))、ホイン法は区間の端まで飛んで出発点と平均する(\(\gamma=1\))。どちらも2次精度だが、誤差係数(3次項の残り方)は異なる。</p>
+<p><strong>\(d_1,d_2\) の意味(p.13参照):</strong> \(d_1\) は出発点 \(t_k\) の傾きによる増分(オイラー法の一歩)。\(d_2\) は \(\gamma_1 d_1\) だけ進んだ中間点で傾きを測り直した増分。\(\alpha d_1+\beta d_2\) で重み付き平均を取ることで、区間内の傾きの変化をオイラーより精度よく捉える。</p>
+</div>
+
+<div class="example"><strong>具体例・アナロジー:</strong>
+<p>登山に例えると、オイラー法(課題1)は「今の斜度だけ見て1時間直進」。RK2は「斜度からまず中間地点を見積り(\(d_1\))、そこで斜度を測り直し(\(d_2\))、2つを平均して進む」。中点法は"半分先の斜度で本番を進む"、ホイン法は"最後まで行ってから出発点と到着点の斜度を平均する"流儀。</p>
+</div>
+
+<div class="caution"><strong>つまずきやすい点:</strong>
+<ul>
+<li><strong>\(d_1\) の置換忘れ:</strong> ④の \(\gamma_1 d_1\,\partial f/\partial i\) は \(d_1=\Delta t f\)(②)を代入して初めて \(\Delta t^2\) 項になる。忘れると次数が1つずれる。</li>
+<li><strong>即断ミス:</strong> 決まるのは積 \(\beta\gamma_1=1/2\) であり、\(\gamma_1\) 単独の値ではない。\(\gamma_1\) は自由パラメータ。</li>
+<li><strong>条件本数の誤解:</strong> 条件は (I)(II)(III) の計3本(\(\Delta t^0\) は自明で数えない)。だから1自由度が残る。</li>
+<li><strong>中点法の係数取り違え:</strong> \(\gamma=1/2\) では \(\alpha=0,\ \beta=1\)(逆ではない)。\(d_1\) は中間点を求めるためだけに使い、進行には \(d_2\) を使う。</li>
+</ul>
+</div>
+
+<p class="check"><strong>検算:</strong>
+<p>(1) <em>中点法を逆代入:</em> \(\gamma_1=\gamma_2=1/2,\ \alpha=0,\ \beta=1\) → (I)(II)(III) すべて成立。</p>
+<p>(2) <em>ホイン法を逆代入:</em> \(\gamma_1=\gamma_2=1,\ \alpha=\beta=1/2\) → (I)(II)(III) すべて成立。別の \(\gamma\) でも成り立ち、1パラメータ族であることを確認。</p>
+<p>(3) <em>公式の整合:</em> \(\alpha+\beta=\bigl(1-\tfrac{1}{2\gamma_1}\bigr)+\tfrac{1}{2\gamma_1}=1\) となり、常に (I) を満たす。</p>
+</p>
+
+</details>
+</div>
+
+</section>
+
+<section class="round" id="no11">
+<h2>No11 誤差解析(丸め・桁落ち・情報埋没) <span class="topic">(講義内課題)</span></h2>
+
+<div class="assignment" id="no11-a1">
+<p class="q-title"><span class="qnum">課題1</span> 例題: 桁落ちが起きる2次方程式を有効数字7桁で解く <span class="src">出典: 講義スライド p.5–p.6</span></p>
+<div class="q-statement">
+<p>次の2次方程式を有効数字7桁で解け。</p>
+\[ 2.718282\,x^2 - 684.4566\,x + 0.3161592 = 0 \]
+<p>解の公式で素朴に計算すると</p>
+\[ x_1=\frac{-b+\sqrt{b^2-4ac}}{2a},\qquad x_2=\frac{-b-\sqrt{b^2-4ac}}{2a} \]
+<p>となるが、\(b=-684.4566\)、\(\sqrt{b^2-4ac}\approx 684.4541\) なので、\(x_2\) の分子 \(-b-\sqrt{b^2-4ac}=684.4566-684.4541\) で桁落ちが発生し有効桁数が失われる。そこで「根と係数の関係」を用いる。桁落ちの起きない側で \(x_1=251.7971\) を求め、もう一方の \(x_2\) を根と係数の関係から求めよ。</p>
+</div>
+<figure class="slide-cut"><img src="../No11_260630/slides/p05.png" alt="第11回 課題スライド"><figcaption>講義スライド 第11回 p.05 — 課題の該当箇所</figcaption></figure>
+<details class="sol"><summary>解答・詳しい解説を開く</summary>
+<p class="ans"><span class="ans-tag">答え</span> \(x_1 = 251.7971\)、\(x_2 = 0.0004619\)(\(=4.619\times10^{-4}\))</p>
+
+<h4>方針</h4>
+<p>\(x_1\) は分子が同符号の和 \(-b+\sqrt{\cdot}\) なので桁落ちせず、公式通りでよい。\(x_2\) は分子が \(684.4566-684.4541\)(ほぼ等しい2数の引き算)で桁落ちする。そこで根と係数の関係 \(x_1 x_2=\dfrac{c}{a}\) を使い、割り算だけで \(x_2\) を求める(割り算は桁落ちしない)。</p>
+
+<h4>解答(途中式)</h4>
+<p>係数を確認する。</p>
+\[ a=2.718282,\quad b=-684.4566,\quad c=0.3161592 \]
+<p>判別式の中身を確認する(参考)。</p>
+\[ b^2 = 684.4566^2 = 468480.8 \]
+\[ 4ac = 4\times2.718282\times0.3161592 = 3.437639 \]
+\[ b^2-4ac = 468480.8 - 3.437639 = 468477.4 \]
+\[ \sqrt{b^2-4ac} = \sqrt{468477.4} = 684.4541 \]
+<p>桁落ちしない側の根(与えられた \(x_1\))。</p>
+\[ x_1=\frac{-b+\sqrt{b^2-4ac}}{2a}=\frac{684.4566+684.4541}{2\times2.718282}=\frac{1368.911}{5.436564}=251.7971 \]
+<p>次に根と係数の関係(2根の積)を使う。</p>
+\[ x_1 x_2=\frac{c}{a} \]
+\[ \therefore\ x_2=\frac{c}{a\,x_1} \]
+<p>まず \(\dfrac{c}{a}\) を計算する(割り算なので桁落ちなし)。</p>
+\[ \frac{c}{a}=\frac{0.3161592}{2.718282}=0.1163085 \]
+<p>これを \(x_1\) で割る。</p>
+\[ x_2=\frac{0.1163085}{251.7971}=0.0004619 \]
+<p>すなわち</p>
+\[ x_2 = 4.619\times10^{-4} \]
+
+<div class="key-point"><strong>詳しい解説:</strong> 桁落ち(cancellation)は、ほぼ等しい2数を引いて結果が急に小さくなる現象。\(684.4566-684.4541=0.0025\) では上位の \(684.454\) が打ち消され、有効桁は2桁程度しか残らない。<br>
+危険なのは「ほぼ等しい2数の引き算」だけなので、引き算を含まない別ルートに変形すれば回避できる。ここでは \(x_1 x_2=c/a\) の関係を使い、割り算だけで \(x_2\) を求めた。割り算・掛け算は相対誤差がそのまま伝わるだけで、桁落ちのような急激な精度崩壊は起きない。</div>
+
+<div class="example"><strong>具体例・アナロジー:</strong> 電気測定にたとえると、桁落ちは「10.000 V と 9.998 V を別々に測って差 0.002 V を求める」状況に似ている。電圧計の精度(±0.001 V)に対し差 0.002 V はほぼ誤差に埋もれる。回避策は差を直接測る差動計測(ブリッジ回路)に切り替えること。式変形で別ルートを使うのは、これと同じ発想にあたる。</div>
+
+<div class="caution"><strong>つまずきやすい点:</strong> 和の関係 \(x_1+x_2=-b/a\) から \(x_2=-b/a-x_1=251.7975-251.7971\) と求めると、<strong>また桁落ちする</strong>(ほぼ等しい2数の引き算に逆戻り)。必ず<em>積</em>の関係 \(x_1 x_2=c/a\)(割り算になる)を使い、和の関係は検算にとどめる。</div>
+
+<p class="check"><strong>検算:</strong> 積の関係で戻す。\(x_1 x_2 = 251.7971\times0.0004619 = 0.116305 \approx c/a=0.1163085\) ✓。念のため公式の \(x_2\) 直接計算 \((684.4566-684.4541)/5.436564=0.0025/5.436564=0.00046\) とも一致(こちらは桁落ちで下位桁が不確か)。高精度計算では \(x_2=0.00046191\) で、上の \(0.0004619\) と合う。</p>
+</details>
+</div>
+
+<div class="assignment" id="no11-a2">
+<p class="q-title"><span class="qnum">課題2</span> 例題: 情報埋没の桁合わせを有効数字7桁で計算 <span class="src">出典: 講義スライド p.7–p.8</span></p>
+<div class="q-statement">
+<p>絶対値が著しく異なる2数の加算を有効数字7桁で計算せよ。</p>
+\[ 0.2465387\times10^{5}\ +\ 0.3825891\times10^{-3} \]
+<p>浮動小数点数の加減算では、指数部を大きい方(\(10^5\))に揃えてから仮数部を足す。桁合わせの過程を書き、和が実質 \(0.2465387\times10^5\) になる(小さい方が情報埋没で消える)ことを示せ。</p>
+</div>
+<figure class="slide-cut"><img src="../No11_260630/slides/p07.png" alt="第11回 課題スライド"><figcaption>講義スライド 第11回 p.07 — 課題の該当箇所</figcaption></figure>
+<details class="sol"><summary>解答・詳しい解説を開く</summary>
+<p class="ans"><span class="ans-tag">答え</span> \(0.2465387\times10^{5}\ +\ 0.3825891\times10^{-3}\ =\ 0.2465387\times10^{5}\ (=24653.87)\)。小さい方は有効数字7桁の枠外に落ちて消える(情報埋没)。</p>
+
+<h4>方針</h4>
+<p>浮動小数点の加算は「①指数を大きい方に揃える → ②仮数部を足す → ③正規化・丸め」の順。指数を揃える際、小さい数の仮数部を右にずらす。ずらした結果が7桁の外へ出れば、その数は0とみなされる。</p>
+
+<h4>解答(途中式)</h4>
+<p>指数を大きい方 \(10^5\) に統一する。差は \(10^{-3-5}=10^{-8}\) なので、小さい方の仮数部を \(10^{-8}\) 倍する。</p>
+\[ 0.3825891\times10^{-3} = 0.3825891\times10^{-8}\times10^{5} \]
+\[ = 0.000000003825891\times10^{5} \]
+<p>2数を指数 \(10^5\) にそろえ、仮数部を縦に並べる。</p>
+\[
+\begin{array}{r}
+0.2465387\phantom{00000000}\times10^{5}\\
++\ 0.000000003825891\times10^{5}\\
+\hline
+\end{array}
+\]
+<p>有効数字7桁では仮数部は小数第7位までしか保持できない。小さい方の仮数部は先頭の非零がすでに小数第9位で、7桁の枠に入らない。</p>
+\[ 0.000000003825891 \;\xrightarrow[\text{7桁に丸め}]{}\; 0.0000000 \]
+<p>よって仮数部の足し算は</p>
+\[ 0.2465387 + 0.0000000 = 0.2465387 \]
+<p>したがって和は</p>
+\[ 0.2465387\times10^{5} = 24653.87 \]
+
+<div class="key-point"><strong>詳しい解説:</strong> 情報埋没(swamping)は、大きさが極端に違う2数を足すときに起こる丸め誤差。有効数字7桁は「先頭から7桁ぶんの物差し」で、\(2.465387\times10^4\) を基準にすると最小目盛りは約 \(10^{-2}\)。足す数 \(0.0003825891\) はこれより小さく、測れずに0として扱われる。<br>
+桁落ちは「引き算で上位が消える」、情報埋没は「足し算で下位が消える」現象。どちらも有効桁数が有限だから起こる。</div>
+
+<div class="example"><strong>具体例・アナロジー:</strong> センサ信号にたとえると、\(0.2465387\times10^5\) は直流バイアス、\(0.3825891\times10^{-3}\) は微小信号。ADC(A/D変換器)の分解能が7桁しかないと、微小信号はバイアスに埋もれて消える。実務ではバイアスを差し引いてから増幅する。大小が混ざる和には工夫が要る(課題4参照)。</div>
+
+<div class="caution"><strong>つまずきやすい点:</strong> 指数を小さい方(\(10^{-3}\))に揃えないこと。大きい方の仮数部を左へずらすと桁あふれし手順が破綻する。必ず指数の大きい方に統一し、小さい方を右シフトする。指数計算 \(-3-5=-8\) を \(-3+5\) と間違えないよう注意。</div>
+
+<p class="check"><strong>検算:</strong> 真の和は \(24653.87 + 0.0003825891 = 24653.8703825891\)。これを有効数字7桁(仮数部7桁)に丸めると \(2.465387\times10^4 = 24653.87\) で、計算結果と一致 ✓。加えた \(0.0003825891\) は末尾の第8桁以降にしか効かず、7桁表示には全く残らないことが確認できる。</p>
+</details>
+</div>
+
+<div class="assignment" id="no11-a3">
+<p class="q-title"><span class="qnum">課題3</span> 桁落ちが生じる事例と回避方法を各自考える <span class="src">出典: 講義スライド p.6</span></p>
+<div class="q-statement">
+<p>本例題以外に〔桁落ち〕が生じる事例を、その回避方法とあわせて各自考えてみよう。</p>
+</div>
+<figure class="slide-cut"><img src="../No11_260630/slides/p06.png" alt="第11回 課題スライド"><figcaption>講義スライド 第11回 p.06 — 課題の該当箇所</figcaption></figure>
+<details class="sol"><summary>解答・詳しい解説を開く</summary>
+<p class="ans"><span class="ans-tag">答え</span> 事例:平方根の差 \(\sqrt{x+\delta}-\sqrt{x}\)(\(\delta\) が小さいとき桁落ち)。回避:分子を有理化して \(\dfrac{\delta}{\sqrt{x+\delta}+\sqrt{x}}\) に変形し、引き算をなくす。</p>
+
+<h4>方針</h4>
+<p>桁落ちは「ほぼ等しい2数の引き算」で起こる。(a)そのような引き算を含む式を1つ挙げ、(b)代数変形で引き算を和・積・商に組み替えて回避する、の2点を示す。</p>
+
+<h4>解答(事例と回避)</h4>
+<p><strong>事例:平方根の差</strong> \(x\) が大きく \(\delta\) が小さいとき</p>
+\[ f=\sqrt{x+\delta}-\sqrt{x} \]
+<p>は \(\sqrt{x+\delta}\approx\sqrt{x}\) でほぼ等しい2数の引き算になり桁落ちする。例えば \(x=10000,\ \delta=1\) なら \(\sqrt{10001}-\sqrt{10000}=100.005000-100.000000\) で、先頭 \(100.00\) が打ち消され有効桁が激減する。</p>
+<p><strong>回避:分子の有理化</strong>。分子・分母に \((\sqrt{x+\delta}+\sqrt{x})\) を掛ける。</p>
+\[ \sqrt{x+\delta}-\sqrt{x}=\frac{(\sqrt{x+\delta}-\sqrt{x})(\sqrt{x+\delta}+\sqrt{x})}{\sqrt{x+\delta}+\sqrt{x}} \]
+\[ =\frac{(x+\delta)-x}{\sqrt{x+\delta}+\sqrt{x}}=\frac{\delta}{\sqrt{x+\delta}+\sqrt{x}} \]
+<p>右辺は「和」と「商」だけで引き算が消えたので桁落ちしない。\(x=10000,\ \delta=1\) では</p>
+\[ \frac{1}{\sqrt{10001}+\sqrt{10000}}=\frac{1}{100.005+100.000}=\frac{1}{200.005}=0.00499988 \]
+<p>と有効桁を保ったまま求まる。</p>
+
+<div class="key-point"><strong>詳しい解説:</strong> 桁落ち回避の定石は「引き算を含む式を、恒等変形で引き算のない等価な式に書き換える」こと。代表的な3パターン:<br>
+(1) <strong>有理化</strong>:\(\sqrt{x+\delta}-\sqrt{x}=\dfrac{\delta}{\sqrt{x+\delta}+\sqrt{x}}\)。<br>
+(2) <strong>半角公式</strong>:\(1-\cos\theta=2\sin^2\dfrac{\theta}{2}\)(\(\theta\) 小のとき左辺は桁落ちするが右辺は引き算なし)。<br>
+(3) <strong>2次方程式の小さい根</strong>:課題1の \(x_2=\dfrac{c}{a\,x_1}\)。<br>
+共通するのは「答えは同じで、引き算が消えるルートに組み替える」ことである。</div>
+
+<div class="example"><strong>具体例・アナロジー:</strong> 三角関数の例は信号処理で頻出。位相差 \(\theta\) が小さいときの \(1-\cos\theta\) は素朴計算だと桁落ちするが、\(2\sin^2(\theta/2)\) に直せば精度を保てる。指数関数でも \(e^{x}-1\)(\(x\) 小)は桁落ちするため、多くのライブラリは専用関数 <code>expm1(x)</code> を用意している。</div>
+
+<div class="caution"><strong>つまずきやすい点:</strong> 「引き算はすべて危険」と誤解しないこと。危険なのはほぼ等しい2数の引き算だけで、大きさが違う数どうし(例:\(1000-1\))は桁落ちしない。変形後も別の場所に新たな桁落ちが生じていないか確認する(有理化は分母が和なので安全)。</div>
+
+<p class="check"><strong>検算:</strong> 素朴計算 \(\sqrt{10001}-\sqrt{10000}=100.0049999-100=0.0049999\) と、有理化 \(0.00499988\) が一致 ✓。ただし前者は先頭3桁が打ち消され下位が不安定、後者は全桁信頼できる。真値 \(1/200.005000=0.004999875\) と有理化側がよく一致する。</p>
+</details>
+</div>
+
+<div class="assignment" id="no11-a4">
+<p class="q-title"><span class="qnum">課題4</span> 数値積分で情報埋没を回避する工夫を各自考える <span class="src">出典: 講義スライド p.8</span></p>
+<div class="q-statement">
+<p>数値積分で〔情報埋没〕を回避するために、どのような工夫が考えられるか、各自考えてみよう。</p>
+</div>
+<figure class="slide-cut"><img src="../No11_260630/slides/p08.png" alt="第11回 課題スライド"><figcaption>講義スライド 第11回 p.08 — 課題の該当箇所</figcaption></figure>
+<details class="sol"><summary>解答・詳しい解説を開く</summary>
+<p class="ans"><span class="ans-tag">答え</span> 主な工夫:(1) 絶対値の小さい項から順に足す、(2) 区間を分けて部分和を作り最後に合算する(分割統治・ペアワイズ加算)、(3) 補正項で丸め誤差を回収するカハン(Kahan)加算を使う。</p>
+
+<h4>方針</h4>
+<p>数値積分 \(\displaystyle\int f\,dx\approx\sum_k f(x_k)\Delta x\) は多数の項の総和。和 \(S\) が大きく育つと、後から足す項 \(f(x_k)\Delta x\) は相対的に小さくなり、課題2と同じ情報埋没で消える。「大きな和に小さな項を足す」状況をいかに避けるかが核心。</p>
+
+<h4>解答(工夫の説明)</h4>
+<p><strong>工夫1:小さい順に足す(昇順加算)。</strong> 絶対値の小さい項から加えれば、和がまだ小さいうちに取り込め埋没しにくい。順序を変えるだけで精度が上がる。</p>
+<p><strong>工夫2:部分和に分けて最後に合算(ペアワイズ加算/分割統治)。</strong> 区間を小ブロックに分け、各ブロックの部分和 \(S_1,S_2,\dots\) を作ってから最後に合算する。</p>
+\[ S=\Big(\sum_{k\in B_1}f_k\Delta x\Big)+\Big(\sum_{k\in B_2}f_k\Delta x\Big)+\cdots \]
+<p>各部分和は近い大きさの数どうしの和になるため埋没が減り、誤差はおおむね \(O(n)\) から \(O(\log n)\) 程度に改善する。</p>
+<p><strong>工夫3:カハンの補正加算(Kahan summation)。</strong> 丸めで失われた端数を補正変数 \(c\) に蓄え、次の項に足し戻す。手順は</p>
+\[ y = x_k - c,\quad t = S + y,\quad c = (t - S) - y,\quad S = t \]
+<p>この \(c\) が「今回の足し算で埋没した分」を保持し、次回に回収する。順序を変えずに精度だけ大幅に上げられる。</p>
+
+<div class="key-point"><strong>詳しい解説:</strong> 根っこは課題2と同じ「大きい数+小さい数で小さい方が消える」こと。和 \(S\) が育つほど後半の項ほど埋没しやすい。<br>
+工夫1・2は「足す順序・組み方を変え、なるべく同じ大きさどうしを足す」戦略。工夫3は「消えた分を別に取り後で戻す」戦略で、順序を変えられない逐次計算でも効く。<br>
+別の方向として、項数 \(n\) を減らせる高次公式(台形則→シンプソン則)の採用も有効。少ない分点で高精度なら加算回数自体が減り、情報埋没の機会も減る。</div>
+
+<div class="example"><strong>具体例・アナロジー:</strong> 貯金にたとえると、逐次加算は「大きな残高に毎日1円ずつ足す」方式で、桁が足りないと1円が消える。ペアワイズ加算は「個人ごとに小計を作り最後に合計する」割り勘方式。カハン加算は「端数をメモして次の入金に上乗せする」方式。いずれも「大きな数に小さな数を直接足さない」工夫である。</div>
+
+<div class="caution"><strong>つまずきやすい点:</strong> 「Δx を細かくすれば常に精度が上がる」と考えないこと。分点を増やすと打ち切り誤差は減るが、加算回数が増え丸め誤差(情報埋没)は増える。両者はトレードオフで、細かくしすぎるとかえって悪化する最適点がある。加算方法の工夫はこの丸め側の悪化を抑える対策である。</div>
+
+<p class="check"><strong>検算:</strong> 効果の確認法。同じ被積分関数を(a)単純逐次加算、(b)昇順加算またはカハン加算で計算し、解析解(既知の積分値)と比べる。項数を大きくするほど(a)は解析解からずれるが、(b)はずれが小さいまま保たれることで、情報埋没の回避効果が定量的に確認できる。</p>
+</details>
+</div>
+</section>
+
+<section class="round" id="no12">
+<h2>No12 オイラー法による非線形RL回路シミュレーション <span class="topic">(提出レポート課題)</span></h2>
+
+<div class="intro">
+<p>この回は回路方程式(常微分方程式)を数値的に解く課題。共通の土台を先に整理する。</p>
+
+<p><strong>共通の設定。</strong> 電圧源 \(v(t)\)、抵抗 \(R\)、インダクタ \(L=1\) の直列 RL 回路。\(t=0\) でスイッチ投入。KVL より支配方程式は</p>
+\[ L\frac{di}{dt} + R\,i = v(t), \qquad i(0)=0 \]
+<p>抵抗は電流依存の<strong>非線形抵抗</strong>で 2 パターン。</p>
+\[ R_a = 1 + 3i^2, \qquad R_b = 1 + i^3 \]
+<p>入力電圧 \(v(t)\) はランプ波形:\(t=0\) から線形に増え \(t=0.2\) で \(1.0\) に達し以後一定。</p>
+\[ v(t) = \begin{cases} \dfrac{t}{0.2} & (0 \le t < 0.2) \\[4pt] 1.0 & (t \ge 0.2) \end{cases} \]
+
+<p><strong>オイラー法(陽解法)。</strong> 支配方程式を \(di/dt\) について解くと</p>
+\[ \frac{di}{dt} = \frac{v(t) - R(i)\,i}{L} \]
+<p>「傾き×刻み幅」で前進させると更新則は</p>
+\[ i_{n+1} = i_n + \frac{h}{L}\bigl(v(t_n) - R(i_n)\,i_n\bigr) \]
+<p>各時刻の抵抗電圧・インダクタ電圧は</p>
+\[ v_R(t) = R(i)\,i, \qquad v_L(t) = L\frac{di}{dt} = v(t) - v_R(t) \]
+<p>本課題では刻み幅 \(h = 1.0\times10^{-4}\,\mathrm{s}\) を使う。</p>
+
+<div class="key-point"><strong>詳しい解説(なぜ \(v_R+v_L=v\) になるのか):</strong>
+偶然でなく KVL そのもの。定義より \(v_L = L\,di/dt\)。支配方程式 \(L\,di/dt + Ri = v\) を移項すると \(v_L = v - v_R\)、両辺に \(v_R\) を足せば \(v_R + v_L = v\) が<strong>常に厳密に</strong>成立する。電源電圧を抵抗とコイルで分け合うだけの話。グラフでも \(v_R\) と \(v_L\) は \(v(t)\) を挟んで上下に分かれ、足すと \(v(t)\) に一致する。</div>
+
+<div class="example"><strong>直感(水流アナロジー):</strong>
+電流 \(i\) を川の流れとすると、\(L\) は勢い(慣性)を蓄える水車、\(R\) は流れを妨げる砂利。投入直後は \(i\approx0\) で \(v_R\approx0\)、電圧はほぼ \(v_L\) に集中する。\(i\) が育つと \(v_R\) が増え \(v_L\) が減る。この「主役の交代」を数値で追うのが本課題。</div>
+</div>
+
+<!-- ===================== 課題1 ===================== -->
+<div class="assignment" id="no12-a1">
+<p class="q-title"><span class="qnum">課題1</span> \(R_a=1+3i^2\) の場合の電圧波形(オイラー法) <span class="src">出典: レポート課題 (12数値解析_260707課題.pdf) / 設問1</span></p>
+<div class="q-statement">
+<p>抵抗値が \(R_a=1+3i^2\) の時、抵抗にかかる電圧 \(v_R\) およびインダクタにかかる電圧 \(v_L\) の時間変化を、\(v(t)\) とともにグラフ化せよ。両者を足すと \(v(t)\) と等しくなることに注意せよ。オイラー法(\(h=1.0\times10^{-4}\))、初期条件 \(i(0)=0\)。</p>
+</div>
+<figure class="slide-cut"><img src="../No12_260707/slides/p01.png" alt="第12回 課題(RL回路シミュレーション)"><figcaption>講義配布 第12回 課題PDF(RL回路・非線形抵抗)</figcaption></figure>
+<details class="sol"><summary>解答・詳しい解説を開く</summary>
+
+<p class="ans"><span class="ans-tag">答え</span> 更新則 \(i_{n+1}=i_n+h\bigl(v(t_n)-(1+3i_n^2)i_n\bigr)\) を回すと、\(v_L\) は \(t=0^{+}\) でほぼ \(v\)(コイル優位)、電流増加とともに \(v_R\) が上昇し \(v_L\) は低下する。常に \(v_R+v_L=v\) を満たし、\(t\ge0.2\) 以降でやがて交差する。代表値:\(t=0.2\) で \(i\approx0.0935,\ v_R\approx0.096,\ v_L\approx0.904\)。\(t=0.5\) で \(v_R\approx0.415,\ v_L\approx0.585\)。</p>
+
+<h4>方針</h4>
+<p>非線形抵抗なので解析解はない。前進オイラー法で \(i\) を数値的に更新し、各ステップで \(v_R=R_a i\)、\(v_L=v-v_R\) を計算してプロットする。まず粗い刻み \(h=0.05\) で手計算し、そのあと本番 \(h=10^{-4}\) の結果を示す。</p>
+
+<h4>解答(途中式)</h4>
+<p>更新則(\(L=1\)):</p>
+\[ i_{n+1} = i_n + h\bigl(v(t_n) - (1+3i_n^{2})\,i_n\bigr) \]
+
+<p>手計算のデモ(\(h=0.05\))。まず \(t_0=0\):</p>
+\[ v(0)=0,\quad R_a(0)=1+3\cdot0^2=1,\quad R_a i = 0 \]
+\[ i_1 = 0 + 0.05\,(0 - 0) = 0 \]
+<p>\(t_1=0.05\)(\(v=0.05/0.2=0.25\)):</p>
+\[ R_a(i_1)=1,\quad R_a i_1 = 0 \]
+\[ i_2 = 0 + 0.05\,(0.25 - 0) = 0.012500 \]
+<p>\(t_2=0.10\)(\(v=0.5\)):</p>
+\[ R_a(i_2)=1+3(0.0125)^2 = 1.000469 \]
+\[ R_a i_2 = 1.000469 \times 0.0125 = 0.012506 \]
+\[ i_3 = 0.0125 + 0.05\,(0.5 - 0.012506) = 0.0125 + 0.024375 = 0.036875 \]
+<p>\(t_3=0.15\)(\(v=0.75\)):</p>
+\[ R_a(i_3)=1+3(0.036875)^2 = 1.004079 \]
+\[ R_a i_3 = 1.004079 \times 0.036875 = 0.037025 \]
+\[ i_4 = 0.036875 + 0.05\,(0.75 - 0.037025) = 0.036875 + 0.035649 = 0.072524 \]
+<p>\(t_4=0.20\) での抵抗・インダクタ電圧(\(v=1.0\)):</p>
+\[ v_R = R_a(i_4)\,i_4 = (1+3(0.072524)^2)(0.072524) = 1.015779 \times 0.072524 = 0.07367 \]
+\[ v_L = v - v_R = 1.0 - 0.07367 = 0.92633 \]
+
+<p>本番の刻み \(h=10^{-4}\) での代表値(数値計算):</p>
+\[
+\begin{array}{c|ccc}
+t & i & v_R=R_a i & v_L=v-v_R \\ \hline
+0.10 & 0.0242 & 0.0242 & 0.4758 \\
+0.20 & 0.0935 & 0.0960 & 0.9040 \\
+0.30 & 0.1790 & 0.1962 & 0.8038 \\
+0.50 & 0.3182 & 0.4148 & 0.5852 \\
+0.577 & 0.3600 & 0.5000 & 0.5000
+\end{array}
+\]
+<p>グラフ(文章で説明):横軸 \(t\)、縦軸 電圧。\(v(t)\) は \(t=0.2\) まで直線的に上昇し以後水平。\(v_L\) は高い位置から出発し<strong>単調に減少</strong>、\(v_R\) は \(0\) から<strong>単調に増加</strong>。両曲線は常に \(v(t)\) を上下に挟み、足すと \(v(t)\) に一致する。\(t\approx0.577\) で交差する(縦位置はともに \(0.5\))。</p>
+
+<div class="key-point"><strong>詳しい解説:</strong>
+初期 \(i=0\) で \(v_R=0\)、電源電圧はすべて \(v_L\) にかかる。コイルは電流を急変させたくない素子なので電圧を一手に引き受ける。\(i\) が育つと \(v_R=R_a i\) が増え、その分だけ \(v_L=v-v_R\) が減る。\(t<0.2\) は \(v\) 自体が増えるため \(v_L\) も一度は増えるが、\(t\ge0.2\) で \(v\) が頭打ちになると以後は \(v_R\) の増加ぶんだけ \(v_L\) が単調に減っていく。</div>
+
+<div class="example"><strong>具体例・アナロジー:</strong>
+\(3i^2\) は「電流が増えると抵抗自身が急激に大きくなる」効果(電球のフィラメントが熱で抵抗上昇するのと同じ向き)。少しの電流増加で \(v_R\) が加速度的に立ち上がり、\(v_L\) の低下も速い。</div>
+
+<div class="caution"><strong>つまずきやすい点:</strong>
+(1) \(v_L\) を \(L\,di/dt\) の数値微分で求めるとギザギザになる。<strong>\(v_L=v-v_R\) の引き算</strong>で求めれば \(v_R+v_L=v\) を恒等的に保証できる。(2) 抵抗を定数 \(1\) と誤解しない。毎ステップ \(R_a(i_n)=1+3i_n^2\) を計算し直す。(3) 更新に使う電圧は現時刻の \(v(t_n)\)(陽解法)。次時刻を使うと陰解法になる。(4) \(t=0.2\) の場合分けを忘れると \(t>0.2\) でも電圧が増え続けてしまう。</div>
+
+<p class="check"><strong>検算:</strong>
+各時刻で \(v_R+v_L=v(t)\)(例:\(t=0.5\) で \(0.4148+0.5852=1.0000\)、\(t=0.2\) で \(0.0960+0.9040=1.0000\))。定義 \(v_L=v-v_R\) の当然の帰結で、実装が正しい証拠。定常状態(\(di/dt=0\))では \(R_a i=v=1\)、すなわち \(i+3i^3=1\)。二分法で \(i_\infty\approx0.5366\)。数値解の \(i\) がこれに収束すれば整合。</p>
+</details>
+</div>
+
+<!-- ===================== 課題2 ===================== -->
+<div class="assignment" id="no12-a2">
+<p class="q-title"><span class="qnum">課題2</span> \(R_b=1+i^3\) の場合の電圧波形 <span class="src">出典: レポート課題 (12数値解析_260707課題.pdf) / 設問2</span></p>
+<div class="q-statement">
+<p>抵抗値が \(R_b=1+i^3\) の時、\(v_R\)、\(v_L\)、\(v(t)\) について課題1と同様のグラフを描け。</p>
+</div>
+<details class="sol"><summary>解答・詳しい解説を開く</summary>
+
+<p class="ans"><span class="ans-tag">答え</span> 更新則 \(i_{n+1}=i_n+h\bigl(v(t_n)-(1+i_n^3)i_n\bigr)\)。波形の形は課題1と同じだが、\(R_b\) は抵抗の増え方が緩やかで \(v_R\) の立ち上がり・\(v_L\) の低下が遅い。代表値:\(t=0.5\) で \(v_R\approx0.339,\ v_L\approx0.661\)、交差は \(t\approx0.723\)。</p>
+
+<h4>方針</h4>
+<p>抵抗式を \(R_b=1+i^3\) に差し替えるだけで手順は課題1と同じ。非線形項の効き方の違いが、同じ時刻での数値比較に表れる。</p>
+
+<h4>解答(途中式)</h4>
+<p>更新則:</p>
+\[ i_{n+1} = i_n + h\bigl(v(t_n) - (1+i_n^{3})\,i_n\bigr) \]
+
+<p>序盤(\(i\lesssim0.05\))は \(i^3\)、\(3i^2\) とも極小で \(R_a\approx R_b\approx1\)、挙動は課題1とほぼ同じ。数値計算では:</p>
+\[
+\begin{array}{c|ccc}
+t & i & v_R=R_b i & v_L=v-v_R \\ \hline
+0.10 & 0.0242 & 0.0242 & 0.4758 \\
+0.20 & 0.0936 & 0.0937 & 0.9063 \\
+0.30 & 0.1798 & 0.1809 & 0.8191 \\
+0.50 & 0.3276 & 0.3391 & 0.6609 \\
+0.723 & 0.4565 & 0.5000 & 0.5000
+\end{array}
+\]
+<p>課題1と比べ、\(t=0.5\) の \(v_R\) は \(0.415\)(\(R_a\))から \(0.339\)(\(R_b\))と<strong>小さい</strong>。非線形項が弱く、同じ電流でも \(v_R\) が伸びないため。</p>
+<p>グラフの配置は課題1と同じだが、\(v_R\) 曲線がより寝ており(緩やかに上昇)、\(v_L\) 曲線も高めを長く維持する。交差点は課題1より<strong>右(遅い時刻)</strong>にずれる。</p>
+
+<div class="key-point"><strong>詳しい解説:</strong>
+電流範囲 \(0\lt i\lt 0.5\) では常に \(3i^2 \gt i^3\)(例:\(i=0.4\) で \(0.48\) vs \(0.064\))。\(R_a\) のほうが電流増加に対する抵抗の増大度が強く、同じ電流でも \(v_R=Ri\) が大きく出るため \(v_R\) の上昇が速い。</div>
+
+<div class="example"><strong>具体例・アナロジー:</strong>
+\(i<1\) では次数の高い \(i^3\) のほうが \(3i^2\) より小さい(係数 3 の影響もある)。渋滞に例えると \(R_a\) は車が増えるとすぐ詰まる幹線道路、\(R_b\) は広い道路。同じ流量でも \(R_a\) のほうが早く渋滞(抵抗)を感じる。</div>
+
+<div class="caution"><strong>つまずきやすい点:</strong>
+(1) 抵抗式を \(R_a\) のまま回さない。差し替えは \(3i^2 \to i^3\) の 1 箇所だが必須。(2) 序盤がほぼ同じなのは正常(\(i\) が小さく非線形項が眠っている)。差は電流が育つ後半に現れる。(3) 交差時刻は課題3で使うのでここで読み取っておく。</div>
+
+<p class="check"><strong>検算:</strong>
+\(t=0.2\):\(0.0937+0.9063=1.0000\)、\(t=0.5\):\(0.3391+0.6609=1.0000\)。恒等式が成立。定常状態は \(R_b i=1\)、すなわち \(i+i^4=1\)。二分法で \(i_\infty\approx0.7245\)。\(R_a\) の \(0.5366\) より大きく、抵抗が小さいぶん最終電流が多いのは物理的に妥当。</p>
+</details>
+</div>
+
+<!-- ===================== 課題3 ===================== -->
+<div class="assignment" id="no12-a3">
+<p class="q-title"><span class="qnum">課題3</span> \(v_R=v_L\) となる時刻の比較と時間差 <span class="src">出典: レポート課題 (12数値解析_260707課題.pdf) / 設問3</span></p>
+<div class="q-statement">
+<p>抵抗およびインダクタにかかる電圧値が等しくなる時刻は、抵抗値が \(R_a\)、\(R_b\) いずれの場合が早いか? 両者の時間差はどの程度か?</p>
+</div>
+<details class="sol"><summary>解答・詳しい解説を開く</summary>
+
+<p class="ans"><span class="ans-tag">答え</span> <strong>\(R_a\)(=\(1+3i^2\))のほうが早い。</strong> 交差時刻は \(R_a\):\(t_a\approx0.577\,\mathrm{s}\)、\(R_b\):\(t_b\approx0.723\,\mathrm{s}\)。時間差は \(\Delta t = t_b - t_a \approx 0.15\,\mathrm{s}\)(約 \(0.146\,\mathrm{s}\))。</p>
+
+<h4>方針</h4>
+<p>\(v_R=v_L\) になる時刻を数値解から読み取る。交差点では \(v_R=v_L\) かつ \(v_R+v_L=v\) なので \(v_R=v_L=v/2\)。交差は \(t>0.2\)(\(v=1\) 一定域)で起きるため条件は \(v_R=R\,i=0.5\)。「\(R\,i=0.5\) を最初に満たす時刻」を各ケースで求める。</p>
+
+<h4>解答(途中式)</h4>
+<p><strong>ステップ1:交差の必要電流を求める。</strong> 交差条件 \(R(i)\,i=0.5\) を各抵抗で解く。</p>
+<p>\(R_a\) の場合:</p>
+\[ (1+3i^2)\,i = 0.5 \;\Longrightarrow\; i + 3i^3 = 0.5 \]
+\[ i=0.360:\quad 0.360 + 3(0.360)^3 = 0.360 + 0.139968 = 0.499968 \approx 0.5 \]
+\[ \therefore\ i_a^{*} \approx 0.3600 \]
+<p>\(R_b\) の場合:</p>
+\[ (1+i^3)\,i = 0.5 \;\Longrightarrow\; i + i^4 = 0.5 \]
+\[ i=0.4565:\quad 0.4565 + (0.4565)^4 = 0.4565 + 0.043427 = 0.499927 \approx 0.5 \]
+\[ \therefore\ i_b^{*} \approx 0.4565 \]
+
+<p><strong>ステップ2:各電流への到達時刻を数値解から読む。</strong> \(i(t)\) は単調増加なので必要電流が小さいほど早く到達する。オイラー数値解(\(h=10^{-4}\))で \(R\,i\) が \(0.5\) を横切る時刻を線形補間で読むと:</p>
+\[ t_a \approx 0.5771\,\mathrm{s} \quad(\text{このとき } i\approx0.3600,\ v_R=v_L=0.5000) \]
+\[ t_b \approx 0.7226\,\mathrm{s} \quad(\text{このとき } i\approx0.4565,\ v_R=v_L=0.5000) \]
+
+<p><strong>ステップ3:時間差。</strong></p>
+\[ \Delta t = t_b - t_a = 0.7226 - 0.5771 = 0.1455 \approx 0.15\,\mathrm{s} \]
+
+<p>したがって <strong>\(R_a\) のほうが約 \(0.15\,\mathrm{s}\) 早く</strong> 抵抗電圧とインダクタ電圧が等しくなる。</p>
+
+<div class="key-point"><strong>詳しい解説(なぜ \(R_a\) が早いか):</strong>
+交差は抵抗が電源電圧の半分を受け持つ瞬間。必要電流は \(R_a\) が \(i_a^{*}\approx0.36\) と<strong>小さく</strong>、\(R_b\) は \(i_b^{*}\approx0.46\) と<strong>大きい</strong>。\(R_a\) は電流増加で抵抗が急増するため少ない電流で \(R_a i\) が \(0.5\) に届き、\(R_b\) は増えが緩く多くの電流が要る。電流の立ち上がりは両ケースで序盤ほぼ同じなので、<strong>低い目標電流を先にクリアできる \(R_a\) が早い</strong>。「抵抗が電流とともに強く育つ回路ほど、抵抗が主役になる時刻が早い」と覚えるとよい。</div>
+
+<div class="example"><strong>具体例・アナロジー:</strong>
+マラソンで体力の半分を消費した瞬間を比べるイメージ。\(R_a\) は坂がきつく消耗の早いコース、\(R_b\) はなだらかなコース。走り出し(電流の立ち上がり)が同じなら、消耗の早い \(R_a\) のほうが先に「半々の地点」に着く。</div>
+
+<div class="caution"><strong>つまずきやすい点:</strong>
+(1) 交差が \(t<0.2\)(ランプの途中)で起きると思い込まない。序盤は \(v_L\) が圧倒的に大きく \(v_R\) は微小なので、交差は必ず \(t>0.2\) で起き、条件を \(R i=0.5\) に固定できる。(2) \(i_a^{*}\lt i_b^{*}\)(必要電流は \(R_a\) が小)なのに「\(R_a\) が早い」となる論理を混同しない。早さを決めるのは必要電流の小ささで、それが小さい \(R_a\) が先。(3) 時間差はオイラーの刻み幅 \(h\) に依存する。\(h=10^{-4}\) 程度なら \(0.15\,\mathrm{s}\) は安定した値だが、\(h\) を粗くすると誤差が乗る。(4) 「どちらが早いか」と「時間差」の両方に答える(設問が2つ)。</div>
+
+<p class="check"><strong>検算:</strong>
+交差点で \(v_R=v_L\) を確認。\(R_a\):\(t=0.5771\) で \(v_R=0.4999,\ v_L=0.5000\)(和 \(0.9999\approx v=1\))。\(R_b\):\(t=0.7226\) で同様に \(v_R\approx v_L\approx0.5\)。手計算の必要電流 \(i_a^{*}=0.3600,\ i_b^{*}=0.4565\) が数値解の交差時電流と一致していることも、両アプローチが同じ答えを指す確認になる。</p>
+</details>
+</div>
+
+</section>
+
+<div class="footer-links">
+関連資料:
+<a href="index.html">index.html(まとめ)</a>
+<a href="exam-review.html">exam-review.html(試験対策)</a>
+<a href="exercises.html">exercises.html(演習)</a>
+<a href="kakomon2023_問題と解答.html">kakomon2023(過去問)</a>
+</div>
+
+</body>
+</html>

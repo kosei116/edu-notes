@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数値解析 - 2023年度 期末試験 完全再現 (問題と解答)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 780px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.55em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.3em;
+  margin-top: 2.2em;
+  color: #333;
+  border-left: 5px solid #1976d2;
+  padding-left: 0.5em;
+}
+h3 {
+  font-size: 1.05em;
+  margin-top: 1.2em;
+  color: #444;
+}
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.4em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #999; padding: 0.4em 0.7em; text-align: left; }
+th { background: #f0f0f0; }
+.ref {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  font-size: 0.92em;
+}
+.setup {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+.problem {
+  background: #f5f5f5;
+  border-left: 4px solid #424242;
+  padding: 0.6em 1em;
+  margin: 0.6em 0;
+  border-radius: 4px;
+  white-space: pre-wrap;
+}
+details.answer {
+  background: #fff8ef;
+  border: 1px solid #f9a825;
+  border-left: 4px solid #fb8c00;
+  padding: 0.6em 1em;
+  margin: 0.6em 0 1.5em 0;
+  border-radius: 4px;
+}
+details.answer summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e65100;
+  padding: 0.2em 0;
+  user-select: none;
+}
+details.answer summary:hover { color: #bf360c; }
+details.answer[open] summary {
+  margin-bottom: 0.6em;
+  border-bottom: 1px dashed #ffb74d;
+  padding-bottom: 0.3em;
+}
+.banner {
+  background: #e3f2fd;
+  border-left: 4px solid #1e88e5;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  font-size: 0.94em;
+}
+.caution {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  font-size: 0.94em;
+}
+.mistakes {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  font-size: 0.94em;
+}
+.mistakes strong { color: #b71c1c; }
+.corrected-note {
+  background: #fff8e1;
+  border-left: 4px solid #f9a825;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  font-size: 0.92em;
+}
+.figbox {
+  background: #fafafa;
+  border: 1px dashed #bbb;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  font-size: 0.92em;
+  color: #444;
+}
+.figbox .cap { color: #777; font-size: 0.85em; }
+figure.slide-cut { margin: 1em 0; text-align: center; }
+figure.slide-cut img { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+figure.slide-cut figcaption { font-size: 0.85em; color: #777; margin-top: 0.3em; }
+.badge, .type-badge, .diff-badge {
+  display: inline-block;
+  font-size: 0.72em;
+  padding: 0.12em 0.6em;
+  border-radius: 10px;
+  margin-left: 0.3em;
+  vertical-align: middle;
+  color: #fff;
+}
+.star3 { background: #e53935; }
+.star2 { background: #fb8c00; }
+.star1 { background: #9e9e9e; }
+.type-badge { background: #1e88e5; }
+.diff-badge { background: #5e35b1; }
+nav.nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 2em 0;
+  padding: 0.8em 0;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  font-size: 0.95em;
+}
+a { color: #1565c0; text-decoration: none; border-bottom: 1px dotted #1565c0; }
+a:hover { color: #0d47a1; border-bottom-style: solid; background: #e3f2fd; }
+mjx-container, mjx-container * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text;
+}
+.boxed { border: 1.5px solid #333; padding: 0.05em 0.4em; border-radius: 3px; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)'],['$','$']], displayMath: [['\\[','\\]'],['$$','$$']] },
+  options: { menuOptions: { settings: { texHints: true, semantics: true } } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>2023年度 数値解析 期末試験 完全再現(問1〜問8)</h1>
+<p>電気・情報生命工学科 / 担当: 若尾 &nbsp;|&nbsp; 形式: 記述式・持ち込み不可・関数電卓持参 &nbsp;|&nbsp; 2026年度試験日: 7/21</p>
+
+<nav class="nav">
+  <a href="index.html">← 試験対策ハブ (index)</a>
+  <a href="exam-review.html">解説資料 (トピック別)</a>
+  <a href="exercises.html">予想演習ドリル →</a>
+</nav>
+
+<div class="banner">
+  <strong>使い方</strong>: まず問題文だけを見て白紙に解き、そのあと「解答・解説」を開いて<strong>方針 → ステップ → 検算</strong>の順で答え合わせする。若尾先生は途中式に配点する。最終結果だけでなく<strong>各ステップの式を書く</strong>ことが得点の要。誤答は各問末の <span style="color:#b71c1c">よくある失点</span> と <a href="../mistakes.md">mistakes.md</a> で潰す。
+</div>
+
+<!-- ============ 参考(配布相当の公式) ============ -->
+<section>
+  <h2>参考 — 試験で配布される相当の公式・武器</h2>
+  <div class="ref">
+    <p style="margin-top:0"><strong>暗記ではなく「使い方」を習得する。</strong>下の一本道を頭出しで持っておけば各問は復元できる。</p>
+    <ul>
+      <li><strong>ラグランジュ補間基底</strong>: \(\displaystyle N_i(x)=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}\)、性質 \(N_i(x_j)=\delta_{ij}\)、\(\sum_i N_i(x)=1\)</li>
+      <li><strong>数値積分の範囲変換</strong>: \(\displaystyle x=\frac{b-a}{2}\,t+\frac{a+b}{2},\quad dx=\frac{b-a}{2}\,dt\)(\([a,b]\to[-1,1]\))</li>
+      <li><strong>Gauss–Legendre</strong>: \(n\) 点で <strong>\(2n-1\) 次</strong>まで厳密。\(n=2\): \(t=\pm\frac{1}{\sqrt3}\), 重み \(1,1\)。\(n=3\): \(t=0,\pm\sqrt{3/5}\), 重み \(\frac89,\frac59,\frac59\)</li>
+      <li><strong>Newton–Raphson</strong>: \(\displaystyle x^{(k+1)}=x^{(k)}-\frac{f(x^{(k)})}{f'(x^{(k)})}\)、増分 \(\Delta x=-f/f'\)</li>
+      <li><strong>2階中心差分</strong>: \(\displaystyle f_{xx}\approx\frac{f_{i+1,j}-2f_{i,j}+f_{i-1,j}}{h^2}\)(精度 \(O(h^2)\))</li>
+      <li><strong>ラプラス方程式の差分(</strong>\(h=k\)<strong>)</strong>: \(\displaystyle f_{i,j}=\frac{f_{i+1,j}+f_{i-1,j}+f_{i,j+1}+f_{i,j-1}}{4}\)(4点平均)</li>
+      <li><strong>最急降下法</strong>: 残差 \(r_k=b-Ay_k\)、歩幅 \(\displaystyle s_k=\frac{(r_k,r_k)}{(r_k,Ar_k)}\)、更新 \(y_{k+1}=y_k+s_k r_k\)</li>
+      <li><strong>桁落ち回避</strong>(2次方程式): 大きい根 \(x_1\) を先に求め、小さい根は \(x_2=\dfrac{c}{a\,x_1}\)(引き算を避ける)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 問1 補間 ============ -->
+<section>
+  <h2 id="p1">問1 ラグランジュ補間・多次元要素
+    <span class="badge star3">最優先</span><span class="type-badge">式+図示</span></h2>
+
+  <div class="setup">
+    <p style="margin-top:0"><strong>(与件・1次元)</strong> 5 個の節点 \(x_0,x_1,x_2,x_3,x_4\)(相異なる)における値 \(f_0,\dots,f_4\) が与えられている。これらを通る 4 次補間多項式を、ラグランジュ基底 \(N_i(x)\) を用いて
+    \[ f(x)=\sum_{i=0}^{4}N_i(x)\,f_i \]
+    と表す。</p>
+    <p><strong>(与件・2次元)</strong> 頂点 \(P_0,P_1,P_2\) をもつ三角形要素の上で、値を
+    \[ f(x,y)=N_0 f_0+N_1 f_1+N_2 f_2 \]
+    と線形補間する。\(N_0,N_1,N_2\) は各頂点で 1、他頂点で 0 となる形状関数(面積座標)である。</p>
+  </div>
+
+  <h3 id="p1-a">(a) 基底 \(N_3(x)\) を式で示し、そのグラフの概形を描け</h3>
+  <div class="problem">4 次補間の基底のうち、節点 \(x_3\) に対応する \(N_3(x)\) を \(N_i=\prod_{j\ne i}\dots\) の形で書き下し、\(x_0\) から \(x_4\) までのグラフの概形を描け。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 「自分の節点で 1、他の全節点で 0」を満たす関数を、根が \(x_0,x_1,x_2,x_4\) の 4 次式として組み、\(x=x_3\) で 1 になるよう分母で正規化する。</p>
+
+    <p><strong>ステップ1: 分子(他の 4 節点を根にする)</strong></p>
+    <p>\(N_3\) は \(i=3\) を除く \(j=0,1,2,4\) すべてで 0。よって分子は</p>
+    \[ (x-x_0)(x-x_1)(x-x_2)(x-x_4) \]
+
+    <p><strong>ステップ2: 分母(\(x=x_3\) で 1 に正規化)</strong></p>
+    <p>分子に \(x=x_3\) を入れた値で割る:</p>
+    \[
+    \boxed{\;N_3(x)=\frac{(x-x_0)(x-x_1)(x-x_2)(x-x_4)}{(x_3-x_0)(x_3-x_1)(x_3-x_2)(x_3-x_4)}\;}
+    \]
+
+    <p><strong>ステップ3: グラフの概形(答案では手描き)</strong></p>
+    <p>4 次曲線で、次の 5 点を必ず通る。</p>
+    <ul>
+      <li>\(x=x_0,x_1,x_2,x_4\) で \(N_3=0\)(横軸と 4 回交わる)</li>
+      <li>\(x=x_3\) で \(N_3=1\)(唯一のピーク)</li>
+    </ul>
+    <p>節点間で正負に波打つ緩やかな 4 次曲線を描き、\(x_3\) だけ高さ 1 に達する山を描く。区分線形の「ハット関数」(下図(a))と違い、<strong>1本の滑らかな曲線が 5 節点全体に広がる</strong>のが大域的ラグランジュ基底の特徴。</p>
+
+    <!-- スライド差し替え候補: notes/No2_260421/slides/p04.png(ハット関数=区分線形), p09.png(ラグランジュ基底 n=3)。整備後に figure.slide-cut へ差し替え。 -->
+    <div class="figbox">
+      <strong>描くべき図</strong>: 横軸 \(x\) に \(x_0,x_1,x_2,x_3,x_4\) を等間隔で刻む。<br>
+      (a) 区分線形ハット関数 … 三角形の山、\(x_3\) で 1、隣接 \(x_2,x_4\) で 0、その外は 0(局所的)。<br>
+      (b) 4 次ラグランジュ基底 \(N_3\) … \(x_0,x_1,x_2,x_4\) を貫き \(x_3\) で 1 に達する、全域に波打つ 1 本の曲線(大域的)。<br>
+      <span class="cap">※ 講義スライド No2 p04(ハット)/p09(ラグランジュ基底)に対応。</span>
+    </div>
+
+    <p><strong>確認</strong>: すべての \(N_i\) を足すと定数 1(\(\sum_i N_i(x)=1\))。定数関数 \(f\equiv1\) を補間すれば \(f(x)=\sum N_i\cdot1=1\) に戻るはず、という一貫性チェックが効く。</p>
+
+    <div class="banner">
+      導出の詳細と \(\sum N_i=1\) の証明は <a href="exam-review.html">解説資料 §1 ラグランジュ補間</a>。数値替え練習は <a href="exercises.html">ドリル T1</a>。
+    </div>
+  </details>
+
+  <h3 id="p1-b">(b) 2次元三角形要素で \(N_0(x,y)=0\) となる箇所を説明せよ</h3>
+  <div class="problem">三角形要素 \(f(x,y)=N_0 f_0+N_1 f_1+N_2 f_2\) において、形状関数 \(N_0(x,y)\) が 0 になる場所を(図を用いてよい)説明せよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: 面積座標 \(N_0=S_{\triangle P P_1 P_2}/S_{\triangle P_0 P_1 P_2}\)(点 \(P\) と対辺 \(P_1P_2\) が作る小三角形の面積比)で考える。</p>
+
+    <p><strong>ステップ1: \(N_0\) の意味</strong></p>
+    <p>\(N_0\) は頂点 \(P_0\) で 1、\(P_1,P_2\) で 0 になる 1 次関数。面積座標では</p>
+    \[ N_0(x,y)=\frac{S(P,P_1,P_2)}{S(P_0,P_1,P_2)} \]
+    <p>で、分子は「注目点 \(P\) と、\(P_0\) の対辺 \(P_1P_2\)」が張る小三角形の面積。</p>
+
+    <p><strong>ステップ2: 0 になる条件</strong></p>
+    <p>分子 \(S(P,P_1,P_2)=0\) となるのは、\(P\) が \(P_1\) と \(P_2\) を結ぶ<strong>直線上</strong>に乗るとき(高さ 0 で面積が消える)。</p>
+
+    <p><strong>結論</strong></p>
+    \[ \boxed{\;N_0(x,y)=0 \iff P\text{ が頂点 }P_0\text{ の対辺 }P_1P_2\text{(を含む直線)上にある}\;} \]
+    <p>三角形の内部では \(P_1P_2\) に近づくほど \(N_0\) が 0 に近づき、\(P_0\) に近づくほど 1 に近づく。図では、辺 \(P_1P_2\) を太線で示し「この辺上で \(N_0=0\)、対頂点 \(P_0\) で \(N_0=1\)」と書き添える。</p>
+
+    <!-- スライド差し替え候補: notes/No2_260421/slides/p10.png(2次元三角形要素)。整備後に figure.slide-cut へ。 -->
+    <div class="figbox">
+      <strong>描くべき図</strong>: 三角形 \(P_0P_1P_2\)。辺 \(P_1P_2\) を太線にして「\(N_0=0\)」、頂点 \(P_0\) に「\(N_0=1\)」を付す。等高線を引くなら \(P_1P_2\) に平行な線群として描く。<br>
+      <span class="cap">※ 講義スライド No2 p10(2次元三角形要素)に対応。</span>
+    </div>
+
+    <div class="banner">
+      同様に \(N_1=0\) は辺 \(P_2P_0\) 上、\(N_2=0\) は辺 \(P_0P_1\) 上。3次元四面体なら \(N_i=V_i/V\)(体積比)で、\(N_0=0\) は \(P_0\) の対面(三角形面)上。→ <a href="exam-review.html">解説資料 §1</a>
+    </div>
+  </details>
+
+  <div class="mistakes">
+    <strong>よくある失点</strong>
+    <ul>
+      <li>\(N_3\) の分母を書き忘れる(分子だけだと \(x_3\) で 1 にならない)。正規化の分母は必須。</li>
+      <li>グラフをハット関数(三角形)で描いてしまう。4 次基底は<strong>全域に波打つ曲線</strong>。</li>
+      <li>2次元で「\(N_0=0\) は点」と答える。正しくは<strong>対辺(直線)上すべて</strong>。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 問2 数値積分 ============ -->
+<section>
+  <h2 id="p2">問2 Gauss–Legendre 数値積分
+    <span class="badge star3">最重量</span><span class="type-badge">値+導出</span></h2>
+
+  <div class="setup">
+    <p style="margin-top:0"><strong>(前半・穴埋め)</strong> \(n\) 次ルジャンドル多項式の零点に立てた \(n\) 本の柱(\(n\) 点公式)を用いると、何次までの多項式を厳密に積分できるか。</p>
+    <p><strong>(後半・計算)</strong> 関数
+    \[ f(x)=\tfrac18\left(x^3-15x^2+56x+4\right) \]
+    を、区間 \([1,9]\) で 2 点 Gauss–Legendre 公式(分点 \(t=\pm\sqrt{1/3}\)、重み \(1,1\))を用いて積分せよ。<strong>積分範囲の変換式を明記し、途中過程も示すこと。</strong></p>
+  </div>
+
+  <h3 id="p2-a">(a) 何次まで厳密に積分できるか</h3>
+  <div class="problem">\(n\) 点 Gauss–Legendre 公式が厳密に積分できる多項式の最高次数を答えよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p><strong>結論</strong>: \(n\) 点で自由度は「分点 \(n\) 個 + 重み \(n\) 個 = \(2n\) 個」あり、\(2n\) 個の係数をもつ多項式(=次数 \(2n-1\) の多項式)まで合わせられる。</p>
+    \[ \boxed{\;2n-1\ \text{次}\;} \]
+    <p><strong>確認</strong>: \(n=2\) なら 3 次まで厳密。この後の後半でまさに 3 次多項式を扱うので、2 点公式でも誤差ゼロになるはず。</p>
+  </details>
+
+  <h3 id="p2-b">(b) \(\int_1^9 f(x)\,dx\) を 2 点公式で求めよ</h3>
+  <div class="problem">範囲変換を明記して、2 点 Gauss–Legendre 公式で \(\displaystyle\int_1^9 f(x)\,dx\) を計算せよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>方針</strong>: Gauss 公式は \([-1,1]\) 用。まず \([1,9]\to[-1,1]\) に変数変換し、被積分関数を \(t\) の式に直してから 2 分点を代入する。</p>
+
+    <p><strong>ステップ1: 範囲変換</strong></p>
+    <p>\(a=1,\ b=9\) なので</p>
+    \[ x=\frac{b-a}{2}t+\frac{a+b}{2}=\frac{8}{2}t+\frac{10}{2}=4t+5,\qquad dx=4\,dt \]
+    <p>この \(dx=4\,dt\) の係数 4 を落とすのが最頻出の失点。</p>
+
+    <p><strong>ステップ2: 被積分関数を \(t\) で書き直す</strong></p>
+    <p>\(x=4t+5\) を代入。まず</p>
+    \[ (4t+5)^3=64t^3+240t^2+300t+125 \]
+    \[ -15(4t+5)^2=-15(16t^2+40t+25)=-240t^2-600t-375 \]
+    \[ 56(4t+5)=224t+280 \]
+    <p>これらと \(+4\) を足すと \(t^2\) が消え、</p>
+    \[ x^3-15x^2+56x+4 = 64t^3-76t+34 \]
+    <p>したがって</p>
+    \[ g(t):=f(4t+5)=\frac18\left(64t^3-76t+34\right)=8t^3-9.5\,t+4.25 \]
+
+    <p><strong>ステップ3: 積分を \(t\) の形にまとめる</strong></p>
+    \[ \int_1^9 f(x)\,dx=\int_{-1}^{1} g(t)\cdot 4\,dt = 4\int_{-1}^1\bigl(8t^3-9.5t+4.25\bigr)dt \]
+
+    <p><strong>ステップ4: 2 点公式を適用</strong></p>
+    <p>\(\displaystyle\int_{-1}^1 g\,dt\approx w_1 g(t_1)+w_2 g(t_2)=g\!\left(\tfrac{1}{\sqrt3}\right)+g\!\left(-\tfrac{1}{\sqrt3}\right)\)。</p>
+    <p>\(8t^3\) と \(-9.5t\) は<strong>奇関数</strong>なので \(t=+\frac1{\sqrt3}\) と \(t=-\frac1{\sqrt3}\) で打ち消し合う。残るのは定数項だけ:</p>
+    \[ g\!\left(\tfrac1{\sqrt3}\right)+g\!\left(-\tfrac1{\sqrt3}\right)=2\times 4.25=8.5 \]
+
+    <p><strong>ステップ5: 係数 4 を掛ける</strong></p>
+    \[ \int_1^9 f(x)\,dx = 4\times 8.5=\boxed{34} \]
+
+    <div class="banner">
+      <strong>検算</strong>: \(g(t)\) は 3 次式で、2 点公式は \(2n-1=3\) 次まで厳密(前半の答えと一致)。だから近似ではなく<strong>厳密値</strong>。手計算の直接積分でも \(\int_{-1}^1(8t^3-9.5t+4.25)dt=[2t^4-4.75t^2+4.25t]_{-1}^1=8.5\)、\(\times4=34\) で一致。別題 \(\int_0^4(x^3-2x)dx=48\) も 2 点公式で厳密に出る(<a href="exercises.html">ドリル T2</a>)。
+    </div>
+  </details>
+
+  <div class="mistakes">
+    <strong>よくある失点</strong>
+    <ul>
+      <li><strong>\(dx=4\,dt\) の係数 4 を落とす</strong> → 答えが \(8.5\) で止まる。範囲変換のヤコビアンを必ず掛ける。</li>
+      <li>範囲変換の中心を間違える(\((a+b)/2=5\)、\((b-a)/2=4\))。</li>
+      <li>分点を \(\pm1/3\) と書く。正しくは \(\pm 1/\sqrt3\)。</li>
+      <li>奇関数相殺を使わず代入計算して符号ミス。相殺に気づけば定数項だけで済む。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 問3 ニュートン法 ============ -->
+<section>
+  <h2 id="p3">問3 Newton–Raphson 法
+    <span class="badge star3">最優先</span><span class="type-badge">穴埋め+値</span></h2>
+
+  <div class="setup">
+    非線形方程式 \(f(x)=x^3-11=0\) を Newton–Raphson(接線)法で解く。反復の漸化式は
+    \[ x^{(k+1)}=x^{(k)}+(\quad\ ) \]
+    の形に書ける。初期値は \(x^{(0)}=2\) とする。
+  </div>
+
+  <h3 id="p3-a">(a) 漸化式の空欄を埋めよ</h3>
+  <div class="problem">\(x^{(k+1)}=x^{(k)}+(\ \ )\) の空欄に入る増分 \(\Delta x^{(k)}\) を \(f,f'\) で表せ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p><strong>方針</strong>: 点 \(x^{(k)}\) での接線 \(y=f(x^{(k)})+f'(x^{(k)})(x-x^{(k)})\) が \(x\) 軸と交わる点を次の近似値にする。</p>
+    <p>接線が \(y=0\) となる \(x\) を解くと \(x-x^{(k)}=-f/f'\)。よって</p>
+    \[ \boxed{\;\Delta x^{(k)}=-\frac{f(x^{(k)})}{f'(x^{(k)})}\;},\qquad x^{(k+1)}=x^{(k)}-\frac{f(x^{(k)})}{f'(x^{(k)})} \]
+    <p>符号は <strong>マイナス</strong>。ここで \(f'(x)=3x^2\)。</p>
+  </details>
+
+  <h3 id="p3-b">(b) \(\Delta x^{(0)},\ x^{(1)},\ x^{(2)}\) を求めよ(途中過程つき)</h3>
+  <div class="problem">\(x^{(0)}=2\) から出発し、\(\Delta x^{(0)}\)、\(x^{(1)}\)、\(x^{(2)}\) を途中式つきで求めよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+
+    <p><strong>ステップ1: \(\Delta x^{(0)}\)(\(x^{(0)}=2\))</strong></p>
+    \[ f(2)=2^3-11=8-11=-3,\qquad f'(2)=3\cdot 2^2=12 \]
+    \[ \Delta x^{(0)}=-\frac{f(2)}{f'(2)}=-\frac{-3}{12}=\boxed{0.25} \]
+
+    <p><strong>ステップ2: \(x^{(1)}\)</strong></p>
+    \[ x^{(1)}=x^{(0)}+\Delta x^{(0)}=2+0.25=\boxed{2.25} \]
+
+    <p><strong>ステップ3: \(x^{(2)}\)(\(x^{(1)}=2.25\))</strong></p>
+    \[ f(2.25)=2.25^3-11=11.390625-11=0.390625 \]
+    \[ f'(2.25)=3\cdot 2.25^2=3\cdot 5.0625=15.1875 \]
+    \[ \Delta x^{(1)}=-\frac{0.390625}{15.1875}=-0.0257202 \]
+    \[ x^{(2)}=2.25-0.0257202=\boxed{2.22428} \]
+
+    <p><strong>図(答案では手描き)</strong>: 曲線 \(y=x^3-11\) に \(x^{(0)}=2\) で接線を引き、\(x\) 軸との交点が \(x^{(1)}=2.25\)。そこで再び接線を引くと交点が \(x^{(2)}\approx2.224\)。真の根 \(\sqrt[3]{11}\approx 2.22398\) に急速に寄る。</p>
+
+    <!-- スライド差し替え候補: notes/No8_260609/slides/p07.png(NR 接線)。整備後に figure.slide-cut へ。 -->
+
+    <div class="banner">
+      <strong>検算</strong>: \(\sqrt[3]{11}=2.223980\dots\)。\(x^{(2)}=2.22428\) は既に小数第 3 位まで一致し、2 次収束(誤差が毎回およそ2乗で縮む)を確認できる。導出の幾何は <a href="exam-review.html">解説資料 §6 ニュートン法</a>。多変数版 \(J\Delta x=-F\) は <a href="exercises.html">ドリル T6</a>。
+    </div>
+  </details>
+
+  <div class="mistakes">
+    <strong>よくある失点</strong>
+    <ul>
+      <li>増分の<strong>符号を \(+f/f'\)</strong> にする。正しくは \(-f/f'\)。</li>
+      <li>\(f'(x)=3x^2\) を \(3x\) など微分ミス。</li>
+      <li>\(2.25^3\) の計算ミス(\(=11.390625\))。関数電卓で確実に。</li>
+      <li>途中式を書かずに \(x^{(2)}\) だけ書く → 若尾式では大幅減点。各行の \(f,f',\Delta x\) を残す。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 問4 誤差用語 ============ -->
+<section>
+  <h2 id="p4">問4 誤差解析の用語(穴埋め)
+    <span class="badge star2">頻出</span><span class="type-badge">定義穴埋め</span></h2>
+
+  <div class="setup">
+    次の定義文に当てはまる誤差の用語を答えよ。
+    <ol>
+      <li>実数を有限の桁数で表現するために、下位の桁を切り捨て・切り上げ・四捨五入することで生じる誤差。</li>
+      <li>ほぼ等しい 2 つの数の差をとったとき、上位の桁が相殺されて有効数字が大きく失われる現象。</li>
+      <li>絶対値が大きく異なる 2 数を加減算するとき、桁を合わせる過程で小さい数の下位桁(情報)が失われる現象。</li>
+    </ol>
+  </div>
+
+  <div class="problem">(1)〜(3) の定義に対応する用語をそれぞれ答えよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <table>
+      <tr><th>番号</th><th>用語</th><th>ひとことで</th></tr>
+      <tr><td>(1)</td><td><strong>丸め誤差</strong>(rounding error)</td><td>有限桁に丸めることで出る誤差</td></tr>
+      <tr><td>(2)</td><td><strong>桁落ち</strong>(cancellation)</td><td>近い数どうしの<strong>差</strong>で有効数字が消える</td></tr>
+      <tr><td>(3)</td><td><strong>情報落ち(情報埋没)</strong></td><td>大小差の大きい数の<strong>和</strong>で小さい数が消える</td></tr>
+    </table>
+
+    <div class="caution">
+      <strong>桁落ち vs 情報落ちの向きの違い</strong>(最重要):
+      <ul>
+        <li><strong>桁落ち</strong> … <em>近い大きさ</em>の数の<strong>引き算</strong>。有効桁数そのものが減る。例: \(1.2345-1.2344\)。</li>
+        <li><strong>情報落ち</strong> … <em>桁が大きく違う</em>数の<strong>足し算</strong>。小さい数の下位桁が桁合わせで消える。例: \(1.0\times10^{8}+1.0\times10^{-2}\)。</li>
+      </ul>
+    </div>
+
+    <div class="banner">
+      関連用語: <strong>オーバーフロー</strong>(表現可能な最大値超過)/<strong>アンダーフロー</strong>(最小値未満で 0 とみなす)も同じ回で問われうる。桁落ちの回避策(問7・2次方程式の \(x_2=c/(ax_1)\))と合わせて <a href="exam-review.html">解説資料 §9 誤差解析</a>、計算実演は <a href="exercises.html">ドリル T9</a>。
+    </div>
+  </details>
+
+  <div class="mistakes">
+    <strong>よくある失点</strong>
+    <ul>
+      <li>桁落ちと情報落ちを取り違える。<strong>桁落ち=差</strong>、<strong>情報落ち=和</strong>で区別。</li>
+      <li>「丸め誤差」を「打ち切り誤差」と混同(打ち切りは級数・反復の途中終了による誤差で別物)。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 問5 ラプラス差分 ============ -->
+<section>
+  <h2 id="p5">問5 ラプラス方程式の差分近似(最長記述)
+    <span class="badge star3">最優先</span><span class="type-badge">式+図+導出+論述</span></h2>
+
+  <div class="setup">
+    2 次元ラプラス方程式
+    \[ \nabla^2 f=f_{xx}+f_{yy}=0 \tag{1} \]
+    を、\(x\) 方向刻み \(\Delta x=h\)、\(y\) 方向刻み \(\Delta y=k\) の格子上で有限差分近似する。格子点を \(f_{i,j}\)(\(i\):\(x\) 方向、\(j\):\(y\) 方向)と書く。
+  </div>
+
+  <h3 id="p5-a">(a) \(f_{xx}\) を有限差分で表せ</h3>
+  <div class="problem">2 階偏微分 \(f_{xx}\) を、格子値 \(f_{i-1,j},f_{i,j},f_{i+1,j}\) と刻み \(h\) で表せ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p><strong>方針</strong>: \(f_{i\pm1,j}\) をテイラー展開して足すと、奇数次(1階・3階)が消え 2 階が残る。</p>
+    \[ f_{i+1,j}=f_{i,j}+h f_x+\tfrac{h^2}{2}f_{xx}+\tfrac{h^3}{6}f_{xxx}+\cdots \]
+    \[ f_{i-1,j}=f_{i,j}-h f_x+\tfrac{h^2}{2}f_{xx}-\tfrac{h^3}{6}f_{xxx}+\cdots \]
+    <p>2 式を足すと \(f_x,f_{xxx}\) が消えて \(f_{i+1,j}+f_{i-1,j}=2f_{i,j}+h^2 f_{xx}+O(h^4)\)。\(f_{xx}\) について解いて</p>
+    \[ \boxed{\;f_{xx}\approx\frac{f_{i+1,j}-2f_{i,j}+f_{i-1,j}}{h^2}\;}\qquad(\text{精度 }O(h^2)) \]
+  </details>
+
+  <h3 id="p5-b">(b) \(f_{xx}\) が「へこみ度合い」を表す理由を図で説明せよ</h3>
+  <div class="problem">上の差分式が、その点の「へこみ(凹凸)の度合い」を表すことを、図を用いて説明せよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p><strong>核心: 分子を「平均 − 自分」に読み替える。</strong></p>
+    \[ f_{xx}\approx\frac{f_{i+1,j}-2f_{i,j}+f_{i-1,j}}{h^2}
+       =\frac{2}{h^2}\left(\underbrace{\frac{f_{i+1,j}+f_{i-1,j}}{2}}_{\text{両隣の平均}}-\underbrace{f_{i,j}}_{\text{自分}}\right) \]
+    <p>つまり \(f_{xx}\) は「<strong>両隣の平均が、自分よりどれだけ上にあるか</strong>」を(正の係数 \(2/h^2\) 倍で)測る量。</p>
+    <ul>
+      <li>自分が両隣の平均より<strong>低い</strong>(下にへこんでいる)→ \(f_{xx}>0\)(下に凸)</li>
+      <li>自分が両隣の平均より<strong>高い</strong>(上に出っ張る)→ \(f_{xx}<0\)(上に凸)</li>
+      <li>ちょうど平均(直線上)→ \(f_{xx}=0\)</li>
+    </ul>
+
+    <!-- スライド差し替え候補: notes/No7_260602/slides/p06.png(温度分布 下に凸=へこみ), No5_260519/slides/p04.png(格子テイラー展開)。整備後に figure.slide-cut へ。 -->
+    <div class="figbox">
+      <strong>描くべき図</strong>: 横軸に \(x_{i-1},x_i,x_{i+1}\)。両隣の点 \(f_{i-1,j},f_{i+1,j}\) を直線で結び、その中点(=両隣の平均)を取る。自分 \(f_{i,j}\) がその中点より<strong>下</strong>にあれば谷型(へこみ、\(f_{xx}>0\))、<strong>上</strong>にあれば山型(\(f_{xx}<0\))。矢印で「平均 − 自分」の差を示す。<br>
+      <span class="cap">※ 講義スライド No7 p06(下に凸の温度分布)、No5 p04(格子テイラー展開)に対応。</span>
+    </div>
+  </details>
+
+  <h3 id="p5-c">(c) 式(1)全体を差分化せよ(\(h=k\))</h3>
+  <div class="problem">\(h=k\) のとき、式(1) 全体を差分化し、\(f_{i,j}\) について整理せよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p><strong>ステップ1: \(f_{yy}\) も同様に</strong></p>
+    \[ f_{yy}\approx\frac{f_{i,j+1}-2f_{i,j}+f_{i,j-1}}{k^2} \]
+    <p><strong>ステップ2: (1) に代入(\(h=k\))</strong></p>
+    \[ \frac{f_{i+1,j}-2f_{i,j}+f_{i-1,j}}{h^2}+\frac{f_{i,j+1}-2f_{i,j}+f_{i,j-1}}{h^2}=0 \]
+    <p>\(h^2\) を払うと</p>
+    \[ f_{i+1,j}+f_{i-1,j}+f_{i,j+1}+f_{i,j-1}-4f_{i,j}=0 \]
+    <p><strong>ステップ3: \(f_{i,j}\) について解く</strong></p>
+    \[ \boxed{\;f_{i,j}=\frac{f_{i+1,j}+f_{i-1,j}+f_{i,j+1}+f_{i,j-1}}{4}\;} \]
+    <p>各内部点の値は<strong>上下左右 4 点の平均</strong>に等しい(4点平均・平均値の性質)。</p>
+    <div class="banner">
+      この関係を全格子で連立させると \(Ax=b\) 型の一次方程式になり、ヤコビ法・ガウス–ザイデル法で反復的に解ける。例: \(4f_1-f_2=70,\ -f_1+4f_2=20\Rightarrow(f_1,f_2)=(20,10)\)(<a href="exercises.html">ドリル T5</a>)。反復の詳細は <a href="exam-review.html">解説資料 §4・§5</a>。
+    </div>
+  </details>
+
+  <h3 id="p5-d">(d) 極大点・極小点の観点から性質を説明せよ</h3>
+  <div class="problem">(c) の結果を用いて、ラプラス方程式の解がもつ性質を、極大点・極小点の観点から説明せよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p><strong>結論(最大値原理)</strong>: 領域内部に<strong>極大点も極小点も存在しない</strong>。解の最大値・最小値は必ず<strong>境界(端)</strong>に現れる。</p>
+    <p><strong>理由</strong>: (c) より各内部点 \(f_{i,j}\) は周囲 4 点の平均。ある内部点が周囲より真に大きい(=極大)と仮定すると、平均は必ず最大値より小さくなり「自分=平均」に矛盾する。極小についても同様。よって内部点は周囲より真に大きくも小さくもなれない。</p>
+    <p>したがって値の増減の「山・谷」は内部に立たず、最大・最小は境界条件で与えられた端点に押し出される。物理的には「熱源のない定常温度分布は、内部にホットスポット/コールドスポットを作らず、いちばん熱い/冷たい場所は必ず境界」ということ。</p>
+    <div class="banner">
+      これはラプラス方程式(ポテンシャル・定常温度・静電場)に共通する<strong>最大値原理</strong>。差分の 4 点平均という離散版がそのまま連続版の性質を写している。→ <a href="exam-review.html">解説資料 §4</a>
+    </div>
+  </details>
+
+  <div class="mistakes">
+    <strong>よくある失点</strong>
+    <ul>
+      <li>(b) を「\(f_{xx}\) は 2 階微分だから凹凸を表す」と<strong>符号だけ</strong>で片付ける。分子を「平均 − 自分」に変形し、図で谷/山を示すこと。</li>
+      <li>(c) で \(-4f_{i,j}\) の係数 4 を落とす、または平均の分母 4 を忘れる。</li>
+      <li>(d) で「境界に最大最小がある」だけ書いて<strong>理由(4点平均だから極値が立たない)</strong>を書かない。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 問6 最急降下法 ============ -->
+<section>
+  <h2 id="p6">問6 最急降下法と係数行列の条件
+    <span class="badge star3">最優先</span><span class="type-badge">論述(理由)</span></h2>
+
+  <div class="setup">
+    連立一次方程式 \(Ax=b\) を<strong>最急降下法</strong>で解くことを考える。二次形式
+    \[ \phi(x)=\tfrac12\,x^{\mathsf T}Ax-b^{\mathsf T}x \]
+    を最小化する反復として定式化する。
+  </div>
+
+  <div class="problem">最急降下法で \(Ax=b\) を解くとき、係数行列 \(A\) はどのような行列であるべきか。理由をつけて説明せよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p><strong>結論</strong></p>
+    \[ \boxed{\;A\ \text{は対称正定値(symmetric positive definite)行列であるべき}\;} \]
+
+    <p><strong>理由1: 対称性 \(A=A^{\mathsf T}\) — 最小化問題と \(Ax=b\) が一致する</strong></p>
+    <p>\(\phi(x)=\frac12 x^{\mathsf T}Ax-b^{\mathsf T}x\) の勾配は \(\nabla\phi=\frac12(A+A^{\mathsf T})x-b\)。\(A\) が対称なら \(\nabla\phi=Ax-b\) となり、\(\nabla\phi=0\iff Ax=b\)。対称でないと最小化しても解きたい \(Ax=b\) に一致しない。</p>
+
+    <p><strong>理由2: 正定値性 \(x^{\mathsf T}Ax>0\) — 最小点が唯一に存在する</strong></p>
+    <p>正定値なら \(\phi\) は下に凸な「お椀型」で、最小点が 1 つだけ。だから最小化=方程式の解に必ず到達する。正定値でないと谷底がなく(鞍点や発散)反復が収束しない。</p>
+
+    <p><strong>理由3: 歩幅 \(s_k\) が正で well-defined</strong></p>
+    <p>歩幅 \(s_k=\dfrac{(r_k,r_k)}{(r_k,Ar_k)}\) の分母 \((r_k,Ar_k)=r_k^{\mathsf T}Ar_k>0\)(正定値より)。ゼロ割りや負の歩幅にならず、各反復で必ず \(\phi\) を減らせる。</p>
+
+    <div class="banner">
+      <strong>数値例(検算つき)</strong>: \(A=\begin{pmatrix}4&1&1\\1&3&1\\1&1&2\end{pmatrix}\)(対称)、\(b=(16.41,10.42,12.44)\)。\(y_0=(1,1,1)\) から1ステップ:
+      \(Ay_0=(6,5,4)\)、\(r_0=b-Ay_0=(10.41,5.42,8.44)\)、\((r_0,r_0)\approx208.98\)、\(Ar_0\approx(55.50,35.11,32.71)\)、\((r_0,Ar_0)\approx1044.12\)、\(s_0\approx0.200\)、
+      \[ y_1=y_0+s_0 r_0\approx(3.08,\,2.08,\,2.69). \]
+      真の解は \(x=(2.75,\,1.13,\,4.28)\)(\(Ax\) を計算すると \((16.41,10.42,12.44)=b\) で一致 ✓)。反復手順は <a href="exercises.html">ドリル T7</a>、導出は <a href="exam-review.html">解説資料 §7</a>。
+    </div>
+
+    <div class="corrected-note">
+      <strong>検証で修正した数値</strong>: 旧版に載っていた「真の解 \((3.41,2.42,4.44)\)」は誤り。\(A(3.41,2.42,4.44)^{\mathsf T}\ne b\) となる。正しい真の解は \((2.75,1.13,4.28)\)(上記で \(Ax=b\) を満たすことを確認済み)。本資料はこちらを採用する。
+    </div>
+  </details>
+
+  <div class="mistakes">
+    <strong>よくある失点</strong>
+    <ul>
+      <li>「正定値」だけ、または「対称」だけ書く。<strong>両方</strong>必要(対称で \(Ax=b\) と一致、正定値で最小点が存在)。</li>
+      <li>理由を書かず用語だけ書く。若尾式では「なぜ SPD か」の説明で加点される。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 問7 心構え論述 ============ -->
+<section>
+  <h2 id="p7">問7 計算結果への心構え(論述)
+    <span class="badge star2">論述</span><span class="type-badge">自由記述</span></h2>
+
+  <div class="problem">自分ではよく仕組みが分からないシステム(計算機・ソフトウェア)が出した計算結果に対して、どのような心構えで接するべきか、あなたの考えを述べよ。</div>
+  <details class="answer">
+    <summary>解答・解説(模範キーワードと構成)</summary>
+    <p><strong>方針</strong>: 「結果を鵜呑みにしない」を軸に、(i) 誤差の存在を疑う、(ii) 別ルートで検算する、の 2 本柱で書くと外さない。問4・問8と地続き。</p>
+
+    <p><strong>盛り込むべき論点</strong></p>
+    <ul>
+      <li>計算機の結果には必ず<strong>誤差</strong>が伴う。丸め誤差・桁落ち・情報落ちが蓄積している可能性を疑う(問4と接続)。</li>
+      <li>結果の<strong>桁(オーダー)や符号が物理的直感・概算と合うか</strong>を確かめる。封筒の裏の概算(back-of-the-envelope)で当たりをつけておく(問8と接続)。</li>
+      <li><strong>別の手法・別の刻み幅</strong>で解き直し、値が一致するか確認する(例: 数値積分を厳密積分やシンプソン則と照合、ODE を刻み半分で再計算)。</li>
+      <li>問題が<strong>悪条件(条件数が大きい)</strong>なら、入力の小さな誤差が出力で増幅される。感度を見積もる。</li>
+      <li>反復解法なら<strong>収束・安定性</strong>(残差が減っているか、安定条件を満たすか)を点検する。</li>
+    </ul>
+
+    <p><strong>まとめの一文(例)</strong>: システムの内部が分からないほど、出力を無批判に信じるのではなく、誤差の可能性を前提に、概算・別手法・オーダー確認で結果を検証する姿勢が必要である。</p>
+
+    <div class="banner">
+      キーワード(桁落ち・条件数・概算・別手法検算)は問4(誤差用語)と問8(概算の価値)から供給できる。3 問をセットで押さえると論述が厚くなる。→ <a href="exam-review.html">解説資料 §10</a>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 問8 英文和訳 ============ -->
+<section>
+  <h2 id="p8">問8 英文和訳
+    <span class="badge star1">和訳</span><span class="type-badge">和訳</span></h2>
+
+  <div class="setup">
+    次の英文を和訳せよ。<br><br>
+    “Back-of-the-envelope calculations and cranking out prototype after prototype are no longer practical methods in developing new electronic devices.”
+  </div>
+
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p><strong>訳例</strong></p>
+    <p style="padding:0.4em 0.8em;border-left:3px solid #43a047;background:#e8f5e9">「概算(封筒の裏で行うような大まかな手計算)や、試作品を次々に作り続けるやり方は、新しい電子デバイスを開発するうえで、もはや現実的な手法ではない。」</p>
+
+    <p><strong>専門用語・熟語の対応</strong></p>
+    <table>
+      <tr><th>英語</th><th>訳</th></tr>
+      <tr><td>back-of-the-envelope calculation</td><td>概算、封筒の裏でやるような大まかな見積もり計算</td></tr>
+      <tr><td>crank out prototype after prototype</td><td>試作品を次から次へと作り出す</td></tr>
+      <tr><td>no longer practical</td><td>もはや現実的でない/実用的でない</td></tr>
+      <tr><td>developing new electronic devices</td><td>新しい電子デバイスの開発</td></tr>
+    </table>
+    <p>文脈: 手計算の概算や試作の反復に頼る旧来のやり方では追いつかない → だから<strong>数値シミュレーション(数値解析)が必要</strong>、という導入文。この授業の存在意義を述べている。</p>
+
+    <div class="banner">
+      問7(概算・検算の心構え)とつながる。「概算」は捨てるべき手法ではなく、シミュレーション結果を検証する武器としても価値がある、という二面性を押さえると論述に流用できる。
+    </div>
+  </details>
+
+  <div class="mistakes">
+    <strong>よくある失点</strong>
+    <ul>
+      <li>“back-of-the-envelope” を直訳して意味不明にする。<strong>概算</strong>という定訳を当てる。</li>
+      <li>“no longer” を「〜ない」とだけ訳し「<strong>もはや</strong>」の含意を落とす。</li>
+      <li>“crank out” を「クランクを回す」と誤訳。「(大量に)作り出す」。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 参考: 練習版で出た追加問 ============ -->
+<section>
+  <h2>参考 — 穴埋め練習版で出た追加問</h2>
+  <div class="problem">オイラー法の概要を、図を用いて説明せよ。</div>
+  <details class="answer">
+    <summary>解答・解説</summary>
+    <p><strong>要点</strong>: 常微分方程式 \(\dfrac{di}{dt}=f(t,i)\) の解を、現在の点での<strong>接線(傾き \(f\))で刻み幅 \(\Delta t\) だけ直線的に延ばす</strong>ことで次の値を予測する 1 次の方法。</p>
+    \[ i_{n+1}=i_n+\Delta t\,f(t_n,i_n) \]
+    <p><strong>図(答案では手描き)</strong>: なめらかな真の解曲線に対し、各ステップで接線を引いて折れ線で追いかける。刻み幅が大きいほど真の曲線からズレる(1 次精度、局所誤差 \(O(\Delta t^2)\))。</p>
+
+    <!-- スライド差し替え候補: notes/No10_260623/slides/p04.png(接線で延ばす+RL回路)。整備後に figure.slide-cut へ。 -->
+    <div class="figbox">
+      <strong>描くべき図</strong>: 真の解曲線(なめらか)と、接線をつないだ折れ線(オイラー近似)を重ね描き。両者の差(ズレ)を矢印で示す。RL 回路 \(\frac{di}{dt}=1-i\) が題材。<br>
+      <span class="cap">※ 講義スライド No10 p04(接線で延ばす+RL回路)に対応。</span>
+    </div>
+
+    <div class="banner">
+      <strong>検算</strong>: \(\frac{di}{dt}=1-i,\ i_0=0,\ \Delta t=0.1\) → \(i_1=0.1,\ i_2=0.19,\ i_3=0.271,\ i_4=0.3439\)。中点法なら \(i_1=0.095\)、RK4 なら \(i_1=0.0951625\)(真値 \(0.0951626\))。高次法ほど真値に近い。→ <a href="exam-review.html">解説資料 §8 ODE</a>、<a href="exercises.html">ドリル T8</a>
+    </div>
+  </details>
+</section>
+
+<nav class="nav">
+  <a href="index.html">← 試験対策ハブ (index)</a>
+  <a href="exam-review.html">解説資料 (トピック別)</a>
+  <a href="exercises.html">予想演習ドリル →</a>
+</nav>
+<p style="font-size:0.9em;color:#777">前日見直しは <a href="../mistakes.md">mistakes.md</a> を通読 → 各問の「よくある失点」を再確認。</p>
+
+</body>
+</html>

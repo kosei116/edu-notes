@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数値解析 試験対策ハブ (2026-07-21 若尾)</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.7;max-width:800px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.7em;border-bottom:3px solid #1976d2;padding-bottom:.3em;}
+h2{font-size:1.3em;margin-top:2.2em;border-left:5px solid #1976d2;padding-left:.5em;color:#333;}
+h3{font-size:1.08em;margin-top:1.4em;color:#444;}
+a{color:#1565c0;}
+ol,ul{padding-left:1.5em;}li{margin:.4em 0;}
+code{background:#f4f4f4;padding:.1em .3em;border-radius:3px;font-size:.9em;}
+mjx-container{user-select:text;}
+.warn-big{background:#fff3e0;border:2px solid #f9a825;padding:1em 1.2em;margin:1.2em 0;border-radius:6px;}
+.warn-big strong{color:#e65100;}
+.flow{background:#f3e5f5;border:2px solid #8e24aa;border-radius:8px;padding:1em 1.2em;margin:1.2em 0;font-size:.96em;}
+.flow code{background:#ede7f6;padding:.1em .3em;border-radius:3px;}
+.ref{background:#e3f2fd;border-left:4px solid #1e88e5;padding:.8em 1em;margin:1.2em 0;border-radius:4px;font-size:.95em;}
+.ref .lead{font-weight:bold;color:#0d47a1;}
+.ref ul{margin:.5em 0 0;}
+.banner{background:#e8eaf6;border-left:4px solid #3949ab;padding:.6em 1em;margin:1em 0;font-size:.93em;border-radius:4px;}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;}
+th,td{border:1px solid #bbb;padding:.45em .6em;vertical-align:top;text-align:left;}
+th{background:#e3f2fd;}
+td.q{white-space:nowrap;font-weight:bold;}
+.badge{display:inline-block;font-size:.75em;padding:.1em .5em;border-radius:10px;color:#fff;font-weight:bold;}
+.badge.star3{background:#e53935;}
+.badge.star2{background:#fb8c00;}
+.badge.star1{background:#9e9e9e;}
+.type-badge{display:inline-block;font-size:.75em;padding:.1em .5em;border-radius:10px;background:#1e88e5;color:#fff;}
+.diff-badge{display:inline-block;font-size:.75em;padding:.1em .5em;border-radius:10px;background:#7e57c2;color:#fff;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:6px;}
+.roadmap{padding-left:1.2em;}
+.roadmap li{margin:.8em 0;}
+.roadmap .why{font-size:.9em;color:#666;display:inline-block;margin-top:.2em;}
+.status-warn{color:#c62828;font-weight:bold;font-size:.9em;}
+.cards{display:grid;grid-template-columns:1fr;gap:.8em;margin:1em 0;}
+.card{display:block;border:1px solid #ccc;border-radius:8px;padding:.9em 1.1em;background:#fafafa;text-decoration:none;color:#222;transition:.15s;}
+.card:hover{background:#f0f7ff;border-color:#1976d2;}
+.card .title{font-weight:bold;font-size:1.08em;color:#1565c0;}
+.card .desc{color:#555;font-size:.93em;margin-top:.3em;}
+.tag{display:inline-block;font-size:.75em;padding:.1em .5em;border-radius:4px;margin-left:.4em;vertical-align:middle;}
+.tag.heavy{background:#ffcdd2;color:#b71c1c;}
+.tag.mid{background:#fff9c4;color:#795548;}
+.tag.light{background:#c8e6c9;color:#1b5e20;}
+.tag.star{background:#1976d2;color:#fff;}
+.phase{border:1px solid #ddd;border-radius:6px;padding:.9em 1.2em;margin:.9em 0;background:#fafafa;}
+.phase h3{margin-top:0;color:#1565c0;}
+.phase .time{font-size:.9em;color:#666;float:right;}
+.spine{background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:1px solid #fb8c00;border-radius:8px;padding:1em 1.2em;margin:1.2em 0;}
+.spine strong{color:#e65100;}
+.nav{display:flex;justify-content:space-between;margin:1.5em 0;padding:.5em 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;flex-wrap:wrap;gap:.4em;}
+.nav a{color:#1565c0;text-decoration:none;padding:.3em .6em;border-radius:4px;background:#f5f5f5;}
+.nav a:hover{background:#e3f2fd;}
+.note{font-size:.9em;color:#666;}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>数値解析 期末対策 — 学習ハブ</h1>
+
+<div class="warn-big">
+<strong>期末試験: 2026/07/21 (火) 筆記</strong>　担当: 若尾<br>
+<strong>範囲</strong>: 第1〜14回の全範囲(補間・数値積分から誤差解析まで)　<strong>配点</strong>: 成績の80%<br>
+<strong>形式</strong>: 記述式・全8問・持ち込み不可・関数電卓持参。<strong>途中式で部分点が付く</strong>ので、答えだけでなく操作を1行ずつ書く。図示要求(問1・問5)も頻出。<br>
+<span class="note">直前の弱点つぶしは <a href="../mistakes.md">mistakes.md</a> を通読して起点にする。</span>
+</div>
+
+<div class="flow">
+<strong>全体ストーリー — 「関数を離散化して解く」の一本道</strong><br>
+関数を節点の値で表す(<code>補間 No1</code>)→ その基底で面積を測る(<code>数値積分 No2-3</code>)→ 微分方程式を格子上の差分に置き換える(<code>ラプラス No5</code> / <code>熱伝導 No7</code>)→ 離散化で生まれた連立一次方程式を解く(<code>直接法・反復法 No6</code> / <code>最急降下 No9</code>)→ 非線形方程式は接線で線形化する(<code>ニュートン法 No8</code>)→ 常微分方程式は時間を刻んで前進する(<code>Euler・RK No10</code>)→ どの計算にも誤差がついて回る(<code>誤差解析 No11</code>)。全部が「連続の問題を離散に落として解く」でつながっている。
+</div>
+
+<h2>過去問の固定パターン(2023年度 実物・全8問)</h2>
+<p>2023年度は下の8問構成だった。問1〜問6は講義箇所と直接対応し、<strong>6問は数値を差し替えれば復元できる</strong>。全範囲化で中盤(ガウス消去・熱伝導・ODEなど)も同じ重みで対象になる点に注意。</p>
+<table>
+<thead><tr><th>問</th><th>トピック</th><th>講義回</th><th>想定される変化(全範囲化)</th></tr></thead>
+<tbody>
+<tr><td class="q">問1</td><td>ラグランジュ補間・2次元三角形要素 <span class="badge star3">★★★</span></td><td>No1</td><td>節点数nの差し替え / 3次元四面体 \(N_i=V_i/V\) への拡張</td></tr>
+<tr><td class="q">問2</td><td>数値積分(Gauss-Legendre) <span class="badge star3">★★★</span></td><td>No2-3</td><td>分点数 n=2→n=3 / 別の被積分関数・積分区間</td></tr>
+<tr><td class="q">問3</td><td>ニュートン法 <span class="badge star3">★★★</span></td><td>No8</td><td>1変数→多変数 \(J\,\Delta x=-F\) / 別の方程式・初期値</td></tr>
+<tr><td class="q">問4</td><td>誤差解析(用語穴埋め) <span class="badge star2">★★</span></td><td>No11</td><td>穴埋め→桁落ち回避の計算問題へ</td></tr>
+<tr><td class="q">問5</td><td>ラプラス方程式・差分近似 <span class="badge star3">★★★</span></td><td>No5</td><td>最大値原理の論述 / 熱伝導(時間発展)への拡張</td></tr>
+<tr><td class="q">問6</td><td>最急降下法(SPD条件) <span class="badge star3">★★★</span></td><td>No9</td><td>論述→3×3の反復計算(\(s_k\)導出込み)へ</td></tr>
+<tr><td class="q">問7</td><td>計算結果への心構え(論述) <span class="badge star1">★</span></td><td>No11</td><td>問4と連結。別手法での検算・条件数に言及</td></tr>
+<tr><td class="q">問8</td><td>英文和訳 <span class="badge star1">★</span></td><td>—</td><td>別の技術英文。専門用語対応で拾う</td></tr>
+</tbody>
+</table>
+
+<h2>出題予測(問題タイプ × トピック × 部分点)</h2>
+<p>若尾式は途中式配点。<strong>正解に届かなくても操作を書けば点が積む</strong>ので、下の「部分点の付き方」を意識して書き方を固定する。</p>
+<table>
+<thead><tr><th>問題タイプ</th><th>該当トピック</th><th>重要度</th><th>若尾式・部分点の付き方</th></tr></thead>
+<tbody>
+<tr><td><span class="type-badge">定義穴埋め</span></td><td>誤差5用語(問4)</td><td><span class="badge star2">★★</span></td><td>用語1つずつに配点。全問正解で満点</td></tr>
+<tr><td><span class="type-badge">計算再現</span></td><td>数値積分・ニュートン法・最急降下(問2/3/6)</td><td><span class="badge star3">★★★</span></td><td>方針で4割 → 途中式で+3割 → 最終値で+2割</td></tr>
+<tr><td><span class="type-badge">導出論証</span></td><td>ラプラス差分・最大値原理(問5)</td><td><span class="badge star3">★★★</span></td><td>差分式の導出・4点平均・境界に極値、の各段で加点</td></tr>
+<tr><td><span class="type-badge">図示</span></td><td>補間の4次曲線・へこみ(問1/問5)</td><td><span class="badge star3">★★★</span></td><td>零点の位置・凹凸の向きが合っていれば加点</td></tr>
+<tr><td><span class="type-badge">自由記述</span></td><td>計算結果への心構え(問7)</td><td><span class="badge star1">★</span></td><td>キーワード(検算・桁落ち・条件数)ごとに加点</td></tr>
+<tr><td><span class="type-badge">和訳</span></td><td>技術英文(問8)</td><td><span class="badge star1">★</span></td><td>専門用語の対応が取れていれば大部分の点</td></tr>
+</tbody>
+</table>
+
+<div class="ref">
+<span class="lead">核の武器サマリ(この9本で全問の骨格を復元できる。暗記不要・使い方を習得)</span>
+<ul>
+<li>積分の範囲変換: \(x=\dfrac{b-a}{2}\,t+\dfrac{a+b}{2},\quad dx=\dfrac{b-a}{2}\,dt\)(この係数落としが問2の最頻失点)</li>
+<li>Gauss-Legendre(n=2): 分点 \(t=\pm\tfrac{1}{\sqrt3}\)、重み \(1,1\)、精度 \(2n-1\) 次</li>
+<li>ニュートン法: \(\Delta x=-\dfrac{f}{f'},\quad x^{(k+1)}=x^{(k)}-\dfrac{f}{f'}\)(符号 \(-f/f'\) を忘れない)</li>
+<li>中心差分: \(f_{xx}\approx\dfrac{f_{i+1}-2f_i+f_{i-1}}{h^2}\)(\(2/h^2\times\)(前後平均\(-\)自分)=へこみ度合い)</li>
+<li>ラプラス(\(h=k\)): \(f_{i,j}=\dfrac{f_{i+1,j}+f_{i-1,j}+f_{i,j+1}+f_{i,j-1}}{4}\)(周囲4点の平均→極値は境界のみ)</li>
+<li>最急降下: \(r=b-Ay,\quad s_k=\dfrac{(r,r)}{(r,Ar)}\)、\(A\)は対称正定値であること</li>
+<li>RK2 の次数条件: \(\alpha+\beta=1,\quad \beta\gamma=\tfrac12\)(これから係数を復元)</li>
+<li>熱伝導 陽解法の安定条件: \(r=\dfrac{k^2\,\Delta t}{\Delta x^2}=\dfrac12\ \Rightarrow\ \Delta t=\dfrac{\Delta x^2}{2k^2}\)</li>
+<li>桁落ち回避: \(x_2=\dfrac{c}{a\,x_1}\)(大きい方の根 \(x_1\) から積で求める)</li>
+</ul>
+</div>
+
+<div class="spine">
+<strong>暗記を捨てる一本道:</strong> 上の9本は丸暗記ではなく導出の入口として持つ。差分は<strong>テイラー展開1本</strong>から前進・後退・中心と精度次数まで全部出る。RK2は<strong>次数条件</strong>から係数を戻す。最急降下の \(s_k\) は<strong>1変数最小化を1行</strong>で解けば出る。試験当日の思考順序は「範囲変換の係数 → 符号 \(-f/f'\) → へこみは図で → 対称かつ正定値の両方 → オイラー図に真の解曲線も描く」。
+</div>
+
+<h2>推奨学習フロー</h2>
+<p>順番は <strong>解説で型を入れる → 過去問を白紙で解く → 予想演習で数値替え・全範囲化を潰す</strong>。理解→再現→拡張の3段で回す。</p>
+
+<section class="roadmap-section">
+<h3>学習ロードマップ(前提依存の順)</h3>
+<ol class="roadmap">
+<li><strong>No1 ラグランジュ補間 <span class="badge star3">★★★</span></strong> — 関数を節点値で表す出発点。問1直撃<br>
+<span class="why">なぜ最初: 補間の基底 \(N_i\) が数値積分(問2)の土台になる</span></li>
+<li><strong>No2-3 数値積分 Gauss-Legendre <span class="badge star3">★★★</span></strong> — 範囲変換と分点。問2直撃・最重量<br>
+<span class="why">なぜここ: 補間基底の積分。範囲変換 \(dx=\frac{b-a}{2}dt\) の係数が得点源</span></li>
+<li><strong>No5/6/7 差分と連立方程式 <span class="badge star3">★★★</span>/<span class="badge star2">★★</span></strong> — ラプラス差分(問5直撃)+ガウス消去・ヤコビ/GS・熱伝導<br>
+<span class="why">なぜここ: 微分方程式を離散化すると連立方程式になる。<span class="status-warn">ガウス消去・反復法・熱伝導は実物未出だが講義空欄=穴埋め候補</span></span></li>
+<li><strong>No8 ニュートン法 <span class="badge star3">★★★</span></strong> — 接線で線形化。問3直撃<br>
+<span class="why">なぜここ: 非線形を1次近似で解く。多変数化 \(J\Delta x=-F\) も同じ発想</span></li>
+<li><strong>No9 最急降下法 <span class="badge star3">★★★</span></strong> — SPD条件と \(s_k\)。問6直撃<br>
+<span class="why">なぜここ: 連立方程式(No6)を最小化問題として解く別ルート</span></li>
+<li><strong>No10 常微分方程式 Euler/中点/RK <span class="badge star2">★★</span></strong> — 時間刻みで前進<br>
+<span class="why">なぜここ: <span class="status-warn">実物未出だが図示筆頭。オイラー図に真の解曲線を描き忘れない</span></span></li>
+<li><strong>No11 誤差解析 <span class="badge star2">★★</span></strong> — 桁落ち・情報埋没・丸め。問4/問7直撃<br>
+<span class="why">なぜ最後: 全手法に共通する土台。問7の論述にも直結</span></li>
+</ol>
+</section>
+
+<h2>資料リンク(この順で使う)</h2>
+<div class="cards">
+<a class="card" href="exam-review.html">
+<div class="title">1. 解説 — トピック別 要点と導出テンプレ<span class="tag heavy">重</span></div>
+<div class="desc">No1〜11を単元型で統一解説。各トピックの「なぜ」と導出の一本道、電気情報系アナロジー、本人が間違えやすい点まで。まずここで型を入れる。</div></a>
+
+<a class="card" href="kakomon2023_問題と解答.html">
+<div class="title">2. 過去問 — 2023年度 完全再現(問1〜問8)<span class="tag star">★最重要</span><span class="tag heavy">重</span></div>
+<div class="desc">実物8問を「問題→折りたたみ解答(方針→ステップ→検算)」で収録。若尾式の途中式採点に最も効く。白紙で解いてから答えを開く。</div></a>
+
+<a class="card" href="exercises.html">
+<div class="title">3. 予想演習 — テーマ別ドリル+本番形式模試+1日プラン<span class="tag mid">中</span></div>
+<div class="desc">過去問と重複しない数値替え・拡張の新作で全範囲を網羅。テーマ別ドリル→模試A(標準)→模試B(応用ひねり)。採点ポイントとよくある誤答つき。</div></a>
+</div>
+
+<h2>直前1日プラン(簡易版)</h2>
+<p class="note">詳細と時間配分は <a href="exercises.html">予想演習</a> の1日プランを参照。ここは全体の流れだけ。</p>
+
+<div class="phase">
+<h3>Phase 1 — 過去問の白紙再現<span class="time">目安 60分</span></h3>
+<p>2023過去問(問1〜8)を何も見ずに解く。書けなかった問を印にして解説へ戻る。</p></div>
+<div class="phase">
+<h3>Phase 2 — 解説の通読<span class="time">目安 60分</span></h3>
+<p>詰まったトピックの解説を読み、導出テンプレ(spine)を頭に入れ直す。</p></div>
+<div class="phase">
+<h3>Phase 3 — テーマ別ドリル<span class="time">目安 90分</span></h3>
+<p>予想演習のドリルで数値替え・全範囲化(熱伝導・連立・ODE)を潰す。</p></div>
+<div class="phase">
+<h3>Phase 4 — 本番形式で時間計測<span class="time">目安 60分</span></h3>
+<p>模試A/Bを時間を測って解き、途中式込みで自己採点する。</p></div>
+<div class="phase">
+<h3>前日 — mistakes 通読<span class="time">目安 15分</span></h3>
+<p>就寝前に <a href="../mistakes.md">mistakes.md</a> を通読。同じミスを本番で繰り返さない。</p></div>
+
+<div class="banner">
+検算の連携: 最急降下の真の解は \((2.75,\,1.13,\,4.28)\)、1反復目 \(y_1\approx(3.08,2.08,2.69)\)。問2の Gauss(n=2) は \(\boxed{34}\)、問3のニュートン法は \(x_2\approx 2.22428\)。各資料の解答末でこれらの一致を確認する。
+</div>
+
+<nav class="nav">
+<a href="exam-review.html">解説 →</a>
+<a href="kakomon2023_問題と解答.html">過去問2023 →</a>
+<a href="exercises.html">予想演習 →</a>
+</nav>
+
+</body>
+</html>

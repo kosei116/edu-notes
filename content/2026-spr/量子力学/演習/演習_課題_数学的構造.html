@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>量子力学 §4 数学的構造 演習ドリル (第8回演習・全9問=試験範囲)</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 780px;
+  margin: 2em auto;
+  padding: 0 1em;
+  color: #222;
+  background: #fff;
+}
+h1 {
+  font-size: 1.5em;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3em;
+}
+h2 {
+  font-size: 1.25em;
+  margin-top: 2.6em;
+  color: #222;
+  border-left: 6px solid #1e6091;
+  padding-left: 0.6em;
+}
+h3 { font-size: 1.05em; margin-top: 1.4em; color: #333; }
+h4 { font-size: 0.98em; margin-top: 1.1em; color: #444; }
+ol, ul { padding-left: 1.5em; }
+li { margin: 0.35em 0; }
+code {
+  background: #f4f4f4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.usage {
+  background: #e3f2fd;
+  border-left: 4px solid #1565c0;
+  padding: 0.9em 1.1em;
+  margin: 1.2em 0;
+  border-radius: 4px;
+}
+.scope {
+  background: #fff8e1;
+  border: 2px solid #f9a825;
+  padding: 0.9em 1.1em;
+  margin: 1.2em 0;
+  border-radius: 4px;
+}
+.problem {
+  background: #f5f5f5;
+  border: 1px solid #ccc;
+  border-left: 5px solid #455a64;
+  padding: 0.9em 1.1em;
+  margin: 1em 0;
+  border-radius: 4px;
+}
+.problem .tag {
+  display: inline-block;
+  font-size: 0.8em;
+  color: #fff;
+  background: #455a64;
+  padding: 0.1em 0.6em;
+  border-radius: 3px;
+  margin-bottom: 0.4em;
+}
+details {
+  border: 1px solid #b0bec5;
+  border-radius: 4px;
+  margin: 1em 0;
+  padding: 0 1em;
+  background: #fafcff;
+}
+details[open] { padding-bottom: 0.6em; }
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0.6em 0;
+  color: #1e6091;
+  user-select: none;
+}
+summary:hover { color: #124a73; }
+.grading {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.grading h4 { margin-top: 0; color: #2e7d32; }
+.pitfall {
+  background: #ffebee;
+  border-left: 4px solid #e53935;
+  padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.pitfall h4 { margin-top: 0; color: #c62828; }
+.note {
+  font-size: 0.92em;
+  color: #555;
+  border-top: 1px dashed #ccc;
+  margin-top: 1em;
+  padding-top: 0.5em;
+}
+table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+th, td { border: 1px solid #aaa; padding: 0.4em 0.7em; vertical-align: top; }
+th { background: #f0f0f0; }
+.pill {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border-radius: 10px;
+  font-size: 0.8em;
+  background: #eee;
+  margin-left: 0.3em;
+}
+.pill.teiji { background: #e1f5fe; color: #01579b; }
+.pill.shomei { background: #f3e5f5; color: #6a1b9a; }
+.pill.keisan { background: #fff3e0; color: #e65100; }
+.pill.zushi { background: #e8f5e9; color: #2e7d32; }
+hr { border: none; border-top: 1px solid #ddd; margin: 2.5em 0; }
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>量子力学 §4 数学的構造 演習ドリル<br>— 第8回演習・全9問 (=試験範囲そのもの)</h1>
+
+<div class="scope">
+  <strong>この演習ドリルの位置づけ</strong>
+  <p style="margin:0.5em 0 0">教授は「<strong>試験は課題として出た問題だけ</strong>」と明言している。ここに収録した9問は <strong>第8回演習問題</strong> そのもので、これが <strong>試験範囲の全て</strong>。<strong>§4「無限障壁量子井戸(2): 量子力学の数学的構造」に限定</strong>している。スピン・剛体回転子・過去問由来の別テーマは範囲外なので一切含まない。この9問を導出まで完全再現できる状態にすれば試験は取れる。</p>
+</div>
+
+<div class="usage">
+  <strong>使い方</strong>
+  <ol style="margin:0.5em 0 0">
+    <li>各問の <span class="pill teiji">問題文</span> を読み、まず <strong>紙に自力で解く</strong>。折りたたみは開かない。</li>
+    <li>詰まったら「解答を開く」をクリック。<strong>導出は省略していない</strong>ので、どの行で詰まったかを特定する。</li>
+    <li><span class="pill" style="background:#e8f5e9;color:#2e7d32">採点ポイント</span> で、答案に必ず書くべき要素を確認 (ここが書けていないと減点)。</li>
+    <li><span class="pill" style="background:#ffebee;color:#c62828">よくある誤答</span> で自分の答案の穴をチェック。</li>
+  </ol>
+</div>
+
+<h3>問題タイプ別インデックス</h3>
+<table>
+  <tr><th>タイプ</th><th>該当問</th></tr>
+  <tr><td><span class="pill teiji">定義・記述</span></td><td>問7①②③④</td></tr>
+  <tr><td><span class="pill shomei">証明・導出</span></td><td>問1, 問2, 問3, 問4, 問7⑤, 問8, 問9</td></tr>
+  <tr><td><span class="pill keisan">計算 (数値)</span></td><td>問5, 問6</td></tr>
+  <tr><td><span class="pill zushi">行列で例示</span></td><td>問6</td></tr>
+</table>
+
+<hr>
+
+<!-- ============ 問1 ============ -->
+<h2>問1 <span class="pill shomei">証明</span></h2>
+<div class="problem">
+  <span class="tag">第八回演習 問1</span>
+  <p style="margin:0">式 (4.16) が成立することを示しなさい。すなわち標準無限障壁量子井戸の固有関数 \(u_n(x)=\sqrt{2/a}\,\sin(n\pi x/a)\) について</p>
+  \[ \langle u_n|u_n\rangle = \frac{2}{a}\int_0^a \sin^2\!\left(\frac{n\pi x}{a}\right)dx = 1 \]
+  <p style="margin:0">を確かめよ (規格化)。</p>
+</div>
+
+<details>
+<summary>解答を開く</summary>
+<p>\(u_n(x)=\sqrt{2/a}\,\sin(n\pi x/a)\) を内積の定義に代入する。</p>
+\[ \langle u_n|u_n\rangle = \frac{2}{a}\int_0^a \sin^2\!\left(\frac{n\pi x}{a}\right)dx \]
+<p>半角公式 \(\sin^2\theta = (1-\cos 2\theta)/2\) で被積分関数を書き換える。</p>
+\[ \langle u_n|u_n\rangle = \frac{2}{a}\cdot\frac{1}{2}\int_0^a\!\left[1-\cos\!\left(\frac{2n\pi x}{a}\right)\right]dx \]
+\[ = \frac{1}{a}\left[\,x - \frac{a}{2n\pi}\sin\!\left(\frac{2n\pi x}{a}\right)\right]_0^a \]
+<p>第2項は \(x=0,a\) のどちらでも \(\sin(2n\pi)=\sin 0=0\) なので消える (\(n\) は整数)。第1項だけ残り</p>
+\[ \langle u_n|u_n\rangle = \frac{1}{a}\cdot a = 1 \]
+<p>よって規格化されている。■</p>
+</details>
+
+<div class="grading">
+  <h4>採点ポイント</h4>
+  <ul>
+    <li>係数 \(2/a\) を最初から付けている (これが規格化因子。忘れると \(a/2\) になる)</li>
+    <li>半角公式で \(\sin^2\) を1次に落とす一手が書けている</li>
+    <li>振動項 \(\sin(2n\pi)=0\) が消える理由 (\(n\) が整数) に触れている</li>
+  </ul>
+</div>
+<div class="pitfall">
+  <h4>よくある誤答</h4>
+  <ul>
+    <li>\(2/a\) を付け忘れて \(\int_0^a\sin^2 = a/2\) のまま「\(=a/2\)」で止める → 規格化の意味を取り違え</li>
+    <li>積分区間を \([-\infty,\infty]\) や \([-a,a]\) にしてしまう → <strong>標準</strong>井戸は \([0,a]\) (対称井戸ではない)</li>
+    <li>\(\sin^2\) を \(1-\cos^2\) に直して行き詰まる → 半角公式が正攻法</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- ============ 問2 ============ -->
+<h2>問2 <span class="pill shomei">証明</span></h2>
+<div class="problem">
+  <span class="tag">第八回演習 問2</span>
+  <p style="margin:0">式 (4.17) が成立することを示しなさい。すなわち</p>
+  \[ \langle u_n|u_m\rangle = \frac{2}{a}\int_0^a \sin\!\left(\frac{n\pi x}{a}\right)\sin\!\left(\frac{m\pi x}{a}\right)dx = \delta_{n,m} \]
+  <p style="margin:0">を確かめよ (直交性)。</p>
+</div>
+
+<details>
+<summary>解答を開く</summary>
+<p>\(n\neq m\) の場合を示せば十分 (\(n=m\) は問1で \(1\))。積和公式 \(\sin A\sin B = \tfrac{1}{2}[\cos(A-B)-\cos(A+B)]\) を使う。</p>
+\[ \langle u_n|u_m\rangle = \frac{2}{a}\int_0^a \sin\!\left(\frac{n\pi x}{a}\right)\sin\!\left(\frac{m\pi x}{a}\right)dx \]
+\[ = \frac{1}{a}\int_0^a\!\left[\cos\!\left(\frac{(n-m)\pi x}{a}\right)-\cos\!\left(\frac{(n+m)\pi x}{a}\right)\right]dx \]
+<p>\(n\neq m\) なら \(n-m,\ n+m\) はともに <strong>非零の整数</strong> \(k\)。この \(k\) について</p>
+\[ \int_0^a \cos\!\left(\frac{k\pi x}{a}\right)dx = \left[\frac{a}{k\pi}\sin\!\left(\frac{k\pi x}{a}\right)\right]_0^a = \frac{a}{k\pi}\big(\sin(k\pi)-0\big)=0 \]
+<p>が両方の項に効くので \(\langle u_n|u_m\rangle = 0\ (n\neq m)\)。\(n=m\) のときは問1より \(1\)。まとめると</p>
+\[ \langle u_n|u_m\rangle = \delta_{n,m} \]
+<p>これが (4.17) である。■</p>
+</details>
+
+<div class="grading">
+  <h4>採点ポイント</h4>
+  <ul>
+    <li>積和公式で積を「和・差の \(\cos\)」に分ける一手</li>
+    <li>\(n-m\) と \(n+m\) が <strong>非零整数</strong> だから \(\sin(k\pi)=0\)、という根拠</li>
+    <li>\(n=m\) の場合を別扱いし、最終的に \(\delta_{n,m}\) にまとめている</li>
+  </ul>
+</div>
+<div class="pitfall">
+  <h4>よくある誤答</h4>
+  <ul>
+    <li>\(n=m\) の場合を書かず「\(=0\)」だけで終える → \(\delta_{n,m}\) を示したことにならない</li>
+    <li>\(n+m\) の項を忘れて片方だけ積分する → 積和公式の展開ミス</li>
+    <li>「直交するのは三角関数の性質だから」で済ませる → §4の主張は「<strong>\(\hat H\) がエルミートだから</strong>直交する」。設問は具体計算を要求しているので積分を実行する</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- ============ 問3 ============ -->
+<h2>問3 <span class="pill shomei">証明</span></h2>
+<div class="problem">
+  <span class="tag">第八回演習 問3</span>
+  <p style="margin:0">式 (4.22) から式 (4.23) を導出しなさい。ここで \(\hat A\) はエルミート演算子で</p>
+  \[ \hat A\psi_a = a\psi_a,\qquad \hat A\psi_b = b\psi_b,\qquad a\neq b\ (\text{ともに実数}) \]
+  <p style="margin:0.4em 0 0">(4.22) は任意のエルミート演算子について \(\ \langle\psi|\hat A|\phi\rangle^* = \langle\phi|\hat A|\psi\rangle\)。導出すべき (4.23) は</p>
+  \[ 0 = \langle\psi_a|\hat A|\psi_b\rangle - \langle\psi_b|\hat A|\psi_a\rangle^* = (b-a)\langle\psi_a|\psi_b\rangle \]
+</div>
+
+<details>
+<summary>解答を開く</summary>
+<p>目標は「2つの量の差がゼロ」であることと「その差が \((b-a)\langle\psi_a|\psi_b\rangle\) に等しい」ことの両方を示すこと。</p>
+
+<p><strong>ステップ1: 2つの量を固有値方程式で書き下す。</strong></p>
+<p>\(\hat A\psi_b = b\psi_b\) より</p>
+\[ \langle\psi_a|\hat A|\psi_b\rangle = b\,\langle\psi_a|\psi_b\rangle \]
+<p>\(\hat A\psi_a = a\psi_a\) より</p>
+\[ \langle\psi_b|\hat A|\psi_a\rangle = a\,\langle\psi_b|\psi_a\rangle \]
+
+<p><strong>ステップ2: 2番目の複素共役を取る。</strong> \(a\) は実数 (\(a^*=a\))、内積の性質 (4.4) \(\langle\psi_b|\psi_a\rangle^* = \langle\psi_a|\psi_b\rangle\) を使う。</p>
+\[ \langle\psi_b|\hat A|\psi_a\rangle^* = a^*\langle\psi_b|\psi_a\rangle^* = a\,\langle\psi_a|\psi_b\rangle \]
+
+<p><strong>ステップ3: 差を作る。</strong></p>
+\[ \langle\psi_a|\hat A|\psi_b\rangle - \langle\psi_b|\hat A|\psi_a\rangle^* = b\,\langle\psi_a|\psi_b\rangle - a\,\langle\psi_a|\psi_b\rangle = (b-a)\langle\psi_a|\psi_b\rangle \]
+
+<p><strong>ステップ4: この差がゼロであることを (4.22) で示す。</strong> (4.22) を \(\psi=\psi_b,\ \phi=\psi_a\) に適用すると</p>
+\[ \langle\psi_b|\hat A|\psi_a\rangle^* = \langle\psi_a|\hat A|\psi_b\rangle \]
+<p>すなわち左辺の2項は等しく、差はゼロ。よって</p>
+\[ 0 = \langle\psi_a|\hat A|\psi_b\rangle - \langle\psi_b|\hat A|\psi_a\rangle^* = (b-a)\langle\psi_a|\psi_b\rangle \]
+<p>これが (4.23) である。さらに \(a\neq b\) なので \(\langle\psi_a|\psi_b\rangle = 0\)、つまり異なる固有値の固有関数は直交する ((4.24))。■</p>
+</details>
+
+<div class="grading">
+  <h4>採点ポイント</h4>
+  <ul>
+    <li>固有値方程式で \(a,b\) を内積の外に出す2本の式</li>
+    <li>複素共役で使う2つの事実を明記: (i) 固有値 \(a\) が <strong>実数</strong>、(ii) \(\langle\psi_b|\psi_a\rangle^* = \langle\psi_a|\psi_b\rangle\) (式4.4)</li>
+    <li>(4.22) を「差=0」に、固有値方程式を「差=\((b-a)\langle\psi_a|\psi_b\rangle\)」に、と <strong>2つの経路</strong>を使い分けている</li>
+  </ul>
+</div>
+<div class="pitfall">
+  <h4>よくある誤答</h4>
+  <ul>
+    <li>固有値が実数であることを使わずに \(a^*\) のまま放置 → \((b-a)\) の形に到達できない</li>
+    <li>(4.23) の目的を「\(\langle\psi_a|\psi_b\rangle=0\) を示すこと」と誤解 → 設問は <strong>(4.23) の等式の導出</strong>。直交は (4.24) で最後に出る帰結</li>
+    <li>\(\langle\psi_b|\psi_a\rangle^* = \langle\psi_b|\psi_a\rangle\) と共役を落とす → \(\langle\psi_a|\psi_b\rangle\) に <strong>入れ替わる</strong> のが正しい</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- ============ 問4 ============ -->
+<h2>問4 <span class="pill shomei">証明</span></h2>
+<div class="problem">
+  <span class="tag">第八回演習 問4</span>
+  <p style="margin:0">式 (4.30) を導出しなさい。すなわち固有状態展開 (4.25) \(\ \psi(x,t)=\sum_n a_n u_n(x)e^{-iE_n t/\hbar}\ \) の状態に対し、エネルギー演算子 \(\hat E=\hat H\) の期待値が</p>
+  \[ \langle\hat E\rangle = \langle\psi|\hat E|\psi\rangle = \sum_n |a_n|^2 E_n \]
+  <p style="margin:0">となることを示せ。</p>
+</div>
+
+<details>
+<summary>解答を開く</summary>
+<p>固有関数はエネルギー固有値方程式 \(\hat H u_n = E_n u_n\) を満たす。まず \(\hat E\psi\) を計算する。</p>
+\[ \hat E\,\psi(x,t) = \sum_m a_m\,E_m\,u_m(x)\,e^{-iE_m t/\hbar} \]
+<p>期待値の定義に代入する。</p>
+\[ \langle\hat E\rangle = \int_0^a dx\,\psi^*(x,t)\,\hat E\,\psi(x,t) \]
+\[ = \int_0^a dx\left(\sum_n a_n u_n e^{-iE_n t/\hbar}\right)^{\!*}\left(\sum_m a_m E_m u_m e^{-iE_m t/\hbar}\right) \]
+<p>和の外に出して整理する。共役側は \(e^{+iE_n t/\hbar}\) になる点に注意。</p>
+\[ = \sum_{n,m} a_n^* a_m E_m\, e^{-i(E_m-E_n)t/\hbar}\int_0^a dx\, u_n^*(x)\,u_m(x) \]
+<p>ここで直交性 (4.17) \(\displaystyle\int_0^a u_n^* u_m\,dx = \delta_{n,m}\) が効く。\(m=n\) の項だけが残り、指数も \(e^{0}=1\) になる。</p>
+\[ \langle\hat E\rangle = \sum_n a_n^* a_n E_n = \sum_n |a_n|^2 E_n \]
+<p>これが (4.30)。時間依存の指数因子が消えるので <strong>エネルギー期待値は時間に依存しない</strong> (エネルギー保存の反映)。■</p>
+<p class="note">補足: 同じ計算で \(\hat E\to 1\) とすれば (4.26)〜(4.29) の \(\langle\psi|\psi\rangle=\sum_n|a_n|^2=1\) が出る。\(|a_n|^2\) は「エネルギー測定で \(E_n\) を得る確率」で、その総和が1になるという規格化条件。</p>
+</details>
+
+<div class="grading">
+  <h4>採点ポイント</h4>
+  <ul>
+    <li>\(\hat H u_m = E_m u_m\) を使って \(E_m\) を和の外へ出す一手</li>
+    <li>二重和 \(\sum_{n,m}\) を立て、直交性 \(\delta_{n,m}\) で1重和に潰す流れ</li>
+    <li>\(m=n\) で指数因子が \(1\) になり消えることを明記 (→ 時間非依存)</li>
+  </ul>
+</div>
+<div class="pitfall">
+  <h4>よくある誤答</h4>
+  <ul>
+    <li>和の添字を両方 \(n\) にしてしまう → 交差項 (\(n\neq m\)) を落とせず直交性の議論ができない。必ず \(n,m\) の <strong>別文字</strong>で書く</li>
+    <li>共役側の指数の符号を \(e^{-iE_n t/\hbar}\) のままにする → 複素共役で \(+\) に反転する</li>
+    <li>\(|a_n|^2\) と \(E_n\) の対応を逆に (\(\sum a_n E_n\) など) → 確率は必ず絶対値2乗 \(|a_n|^2\)</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- ============ 問5 ============ -->
+<h2>問5 <span class="pill keisan">計算</span></h2>
+<div class="problem">
+  <span class="tag">第八回演習 問5</span>
+  <p style="margin:0">規格化されていない、次式で与えられる標準無限障壁井戸内の量子状態を考える。</p>
+  \[ \psi(x,t) = N\big\{\,2\,u_1(x)e^{-iE_1 t/\hbar} + (1-2i)\,u_2(x)e^{-iE_2 t/\hbar} - 3i\,u_3(x)e^{-iE_3 t/\hbar}\,\big\} \]
+  <p style="margin:0">ここで \(E_n = \hbar^2\pi^2 n^2/(2ma^2)\)。</p>
+  <ol style="margin:0.4em 0 0">
+    <li>規格化因子 \(N\) を求めなさい。</li>
+    <li>量子数 \(n=1,2,3\) で指定される量子状態の存在確率を求めなさい。</li>
+    <li>エネルギー演算子の期待値を求めなさい。</li>
+  </ol>
+</div>
+
+<details>
+<summary>解答を開く</summary>
+
+<h4>① 規格化因子 \(N\)</h4>
+<p>\(\{u_n\}\) は規格直交系なので、\(\langle\psi|\psi\rangle\) では異なる \(n\) の交差項がすべて消え、時間指数も消える (問4と同じ機構)。残るのは各係数の絶対値2乗の和。</p>
+\[ \langle\psi|\psi\rangle = |N|^2\big(|2|^2 + |1-2i|^2 + |-3i|^2\big) \]
+<p>複素係数の絶対値2乗を計算する: \(|2|^2=4\)、\(|1-2i|^2 = 1^2+2^2 = 5\)、\(|-3i|^2 = 3^2 = 9\)。</p>
+\[ \langle\psi|\psi\rangle = |N|^2(4+5+9) = 18|N|^2 \]
+<p>規格化条件 \(\langle\psi|\psi\rangle=1\) より \(|N|^2 = 1/18\)。位相を実正に取れば</p>
+\[ N = \frac{1}{\sqrt{18}} = \frac{1}{3\sqrt{2}} \]
+
+<h4>② 各量子数の存在確率</h4>
+<p>量子数 \(n\) を測る確率は \(|N c_n|^2\)。係数は \(c_1=2,\ c_2=1-2i,\ c_3=-3i\)。</p>
+\[ P_1 = \frac{|2|^2}{18} = \frac{4}{18} = \frac{2}{9} \]
+\[ P_2 = \frac{|1-2i|^2}{18} = \frac{5}{18} \]
+\[ P_3 = \frac{|-3i|^2}{18} = \frac{9}{18} = \frac{1}{2} \]
+<p>検算: \(\dfrac{2}{9}+\dfrac{5}{18}+\dfrac{1}{2} = \dfrac{4+5+9}{18} = \dfrac{18}{18} = 1\)。確率の和が1で整合。</p>
+
+<h4>③ エネルギー期待値</h4>
+<p>(4.30) より \(\langle\hat E\rangle = \sum_n |a_n|^2 E_n = \sum_n P_n E_n\)。\(E_n = \hbar^2\pi^2 n^2/(2ma^2)\) を代入 (\(E_n\propto n^2\))。</p>
+\[ \langle\hat E\rangle = \frac{\hbar^2\pi^2}{2ma^2}\left(1\cdot\frac{2}{9} + 4\cdot\frac{5}{18} + 9\cdot\frac{1}{2}\right) \]
+<p>括弧内を分母18にそろえる。</p>
+\[ 1\cdot\frac{2}{9} + 4\cdot\frac{5}{18} + 9\cdot\frac{1}{2} = \frac{4}{18}+\frac{20}{18}+\frac{81}{18} = \frac{105}{18} = \frac{35}{6} \]
+<p>したがって</p>
+\[ \langle\hat E\rangle = \frac{\hbar^2\pi^2}{2ma^2}\cdot\frac{35}{6} = \frac{35\,\hbar^2\pi^2}{12\,ma^2} \]
+</details>
+
+<div class="grading">
+  <h4>採点ポイント</h4>
+  <ul>
+    <li>直交性で交差項が消えることを (暗黙でも) 使い、\(4+5+9=18\) を出している</li>
+    <li>\(|1-2i|^2 = 5\) を実部・虚部の2乗和で正しく計算 (\(|z|^2 = z^*z\))</li>
+    <li>③で \(E_n\propto n^2\) を代入し、\(1,4,9\) の重みを付けている</li>
+    <li>最終値 \(\langle\hat E\rangle = 35\hbar^2\pi^2/(12ma^2)\)</li>
+  </ul>
+</div>
+<div class="pitfall">
+  <h4>よくある誤答</h4>
+  <ul>
+    <li>\(|1-2i|^2\) を \((1-2i)^2 = 1-4i-4 = -3-4i\) と計算 → 絶対値2乗は \(z^*z\)。虚数は残らない。正しくは \(1^2+2^2=5\)</li>
+    <li>\(N=1/18\) としてしまう → 求めるのは \(N\) であって \(|N|^2\)。平方根を取り \(N=1/\sqrt{18}\)</li>
+    <li>③で \(E_n\) の \(n^2\) を付け忘れ、確率だけの重み付け平均にする → \(E_2\) は \(E_1\) の4倍、\(E_3\) は9倍</li>
+    <li>期待値に時間依存項を残す → 直交性で指数は消え、時間に依存しない</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- ============ 問6 ============ -->
+<h2>問6 <span class="pill keisan">計算</span> <span class="pill zushi">行列</span></h2>
+<div class="problem">
+  <span class="tag">第八回演習 問6</span>
+  <p style="margin:0">三次元デカルト座標系を考える。三つの独立した方向を向く長さ1の単位ベクトルを</p>
+  \[ \hat x_1 = \begin{pmatrix}1\\0\\0\end{pmatrix},\quad \hat x_2 = \begin{pmatrix}0\\1\\0\end{pmatrix},\quad \hat x_3 = \begin{pmatrix}0\\0\\1\end{pmatrix} \]
+  <p style="margin:0.4em 0 0">と定義する。</p>
+  <ol style="margin:0.4em 0 0">
+    <li>内積 \(\hat x_i\cdot\hat x_j = \hat x_i^T\hat x_j\) が \(\hat x_i\cdot\hat x_j = \delta_{i,j}\) を満たすことを示せ (\(\delta_{i,j}\) はクロネッカーのデルタ)。</li>
+    <li>ダイアディック積 \(\hat x_i:\hat x_j = \hat x_i\hat x_j^T\) について、\(\displaystyle\sum_{i=1}^3 \hat x_i:\hat x_i = \mathbf 1\) (3次元の単位行列) を示せ。この条件式は3次元デカルト座標系が完備系であることを意味する。</li>
+    <li>任意のベクトル \(\mathbf A = (a_1,a_2,a_3)^T\) に対し、\(\ \mathbf A = \mathbf 1\mathbf A = \big(\sum_{i=1}^3 \hat x_i:\hat x_i\big)\mathbf A\ \) を計算せよ。</li>
+  </ol>
+</div>
+
+<details>
+<summary>解答を開く</summary>
+
+<h4>① \(\hat x_i\cdot\hat x_j = \delta_{i,j}\)</h4>
+<p>\(\hat x_i\) の第 \(k\) 成分は \(\delta_{i,k}\) と書ける。定義通り成分で内積を計算する。</p>
+\[ \hat x_i^T\hat x_j = \sum_{k=1}^3 \delta_{i,k}\,\delta_{j,k} = \delta_{i,j} \]
+<p>(和のうち \(k=i\) かつ \(k=j\) の項だけが \(1\)、それ以外は \(0\)。\(i=j\) のとき \(1\)、\(i\neq j\) のとき \(0\)。)</p>
+<p>具体例: \(\hat x_1^T\hat x_2 = (1\ 0\ 0)(0,1,0)^T = 0\)、\(\hat x_1^T\hat x_1 = (1\ 0\ 0)(1,0,0)^T = 1\)。矛盾しない。</p>
+
+<h4>② \(\sum_i \hat x_i\hat x_i^T = \mathbf 1\)</h4>
+<p>ダイアディック \(\hat x_i\hat x_i^T\) は、第 \((i,i)\) 成分だけが \(1\) で他が \(0\) の \(3\times3\) 行列になる。例えば</p>
+\[ \hat x_1\hat x_1^T = \begin{pmatrix}1\\0\\0\end{pmatrix}(1\ 0\ 0) = \begin{pmatrix}1&0&0\\0&0&0\\0&0&0\end{pmatrix} \]
+\[ \hat x_2\hat x_2^T = \begin{pmatrix}0&0&0\\0&1&0\\0&0&0\end{pmatrix},\qquad \hat x_3\hat x_3^T = \begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix} \]
+<p>3つを足すと対角成分がすべて \(1\) になり</p>
+\[ \sum_{i=1}^3 \hat x_i\hat x_i^T = \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix} = \mathbf 1 \]
+<p>これが完備性条件。</p>
+
+<h4>③ \(\mathbf A = (\sum_i \hat x_i\hat x_i^T)\mathbf A\)</h4>
+<p>行列積を結合し直すと、\(\hat x_i^T\mathbf A\) は <strong>スカラー</strong>で \(\mathbf A\) の第 \(i\) 成分 \(a_i\) に等しい。</p>
+\[ \left(\sum_{i=1}^3 \hat x_i\hat x_i^T\right)\mathbf A = \sum_{i=1}^3 \hat x_i\,(\hat x_i^T\mathbf A) = \sum_{i=1}^3 a_i\,\hat x_i = \begin{pmatrix}a_1\\a_2\\a_3\end{pmatrix} = \mathbf A \]
+<p>流れは「\(\hat x_i^T\mathbf A = a_i\) で第 \(i\) 成分を <strong>射影</strong>して取り出し、\(a_i\hat x_i\) で <strong>再構成</strong>する」。完備性はこの「分解して足し直すと元に戻る」を保証する。■</p>
+</details>
+
+<div class="grading">
+  <h4>採点ポイント</h4>
+  <ul>
+    <li>①で成分表示 \(\delta_{i,k}\) を使い、\(\sum_k\delta_{i,k}\delta_{j,k}=\delta_{i,j}\) を導く (具体例だけでなく一般式)</li>
+    <li>②で \(\hat x_i\hat x_i^T\) が「第\((i,i)\)成分のみ1の行列」だと押さえ、3つの和が単位行列</li>
+    <li>③で \(\hat x_i^T\mathbf A = a_i\) (スカラー) を分離し「射影→再構成」の構造を示す</li>
+  </ul>
+</div>
+<div class="pitfall">
+  <h4>よくある誤答</h4>
+  <ul>
+    <li>①と②を混同: \(\hat x_i^T\hat x_j\) (スカラー=内積) と \(\hat x_i\hat x_j^T\) (\(3\times3\)行列=ダイアディック) は別物。掛ける順序で結果の型が変わる</li>
+    <li>③で \(\hat x_i^T\mathbf A\) をベクトルと思う → これはスカラー \(a_i\)</li>
+    <li>これは §4 の bra-ket との対応の伏線 (問7)。\(\hat x_i\leftrightarrow|\psi_i\rangle\)、\(\hat x_i^T\leftrightarrow\langle\psi_i|\) の橋渡し</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- ============ 問7 ============ -->
+<h2>問7 <span class="pill teiji">定義・記述</span> <span class="pill shomei">証明</span></h2>
+<div class="problem">
+  <span class="tag">第八回演習 問7</span>
+  <p style="margin:0">固有値方程式 \(\hat A\psi_i(x)=a_i\psi_i(x)\) を考える。\(\hat A\) はエルミート演算子、\(a_i\) は実数。波動関数 \(\psi_i(x)\) はボルンの解釈に従い規格化されている。量子状態 \(\psi_i(x)\) を状態ベクトル \(|\psi_i\rangle\) と見なして、以下に答えよ。</p>
+  <ol style="margin:0.4em 0 0">
+    <li>\(\langle\psi_i|\psi_j\rangle\) の定義式を書け。</li>
+    <li>\(\{\psi_i\}\) が規格直交基底関数系を構成するとき、\(\langle\psi_i|\psi_j\rangle\) が満たすべき条件を答えよ。</li>
+    <li>ベクトル空間の規格直交基底 \(\hat x_i\cdot\hat x_j = \hat x_i^T\hat x_j = \delta_{i,j}\) (問6) と②を比較する。ケット \(|\psi_i\rangle\) を縦ベクトルと見なすとき、ブラ \(\langle\psi_i|\) は何ベクトルと見なすべきか。また2つのベクトルはどんな関係にあるべきか。</li>
+    <li>状態ベクトルが完備性を備えていることを示す条件式はどうあるべきか。</li>
+    <li>④の条件式を用いて、任意の状態ベクトル \(|\psi\rangle\) が \(|\psi_i\rangle\) で展開可能であることを示せ。</li>
+  </ol>
+</div>
+
+<details>
+<summary>解答を開く</summary>
+
+<h4>① 内積の定義式</h4>
+\[ \langle\psi_i|\psi_j\rangle = \int_{-\infty}^{\infty}\psi_i^*(x)\,\psi_j(x)\,dx \]
+
+<h4>② 規格直交条件</h4>
+<p>\(\{\psi_i\}\) が規格直交基底なら、同じもの同士で \(1\)、異なるもの同士で \(0\)。</p>
+\[ \langle\psi_i|\psi_j\rangle = \delta_{i,j} \]
+
+<h4>③ ブラは何ベクトルか</h4>
+<p>問6① の \(\hat x_i^T\hat x_j=\delta_{i,j}\) と②の \(\langle\psi_i|\psi_j\rangle=\delta_{i,j}\) を見比べる。\(|\psi_j\rangle\) が <strong>縦ベクトル</strong> \(\hat x_j\) に対応するなら、左側の \(\langle\psi_i|\) は <strong>横ベクトル</strong> \(\hat x_i^T\) に対応する。ただし内積の定義①では複素共役 \(\psi_i^*\) が取られている。したがってブラは単なる転置ではなく、<strong>複素共役と転置を合わせたエルミート共役</strong>。</p>
+\[ \langle\psi_i| = \big(|\psi_i\rangle\big)^\dagger \]
+<p>すなわちブラはケットの <strong>エルミート共役 (双対ベクトル)</strong> であり、\(\hat x_i^T\) の対応物にあたる。</p>
+
+<h4>④ 完備性の条件式</h4>
+<p>問6② の \(\sum_i \hat x_i\hat x_i^T=\mathbf 1\) に対応させる。\(\hat x_i\to|\psi_i\rangle\)、\(\hat x_i^T\to\langle\psi_i|\) と置き換えると</p>
+\[ \sum_i |\psi_i\rangle\langle\psi_i| = \hat{\mathbf 1} \]
+<p>\(\hat{\mathbf 1}\) は恒等演算子。これが状態ベクトルの完備性条件。</p>
+
+<h4>⑤ 展開可能性の証明</h4>
+<p>任意の \(|\psi\rangle\) に④の恒等演算子を左から作用させる。</p>
+\[ |\psi\rangle = \hat{\mathbf 1}|\psi\rangle = \left(\sum_i |\psi_i\rangle\langle\psi_i|\right)|\psi\rangle = \sum_i |\psi_i\rangle\,\langle\psi_i|\psi\rangle \]
+<p>\(c_i\equiv\langle\psi_i|\psi\rangle\) (スカラー) と置けば</p>
+\[ |\psi\rangle = \sum_i c_i\,|\psi_i\rangle,\qquad c_i = \langle\psi_i|\psi\rangle \]
+<p>これは任意の状態が基底 \(\{|\psi_i\rangle\}\) で展開できることを示す。展開係数 \(c_i\) は \(|\psi\rangle\) を \(|\psi_i\rangle\) 方向に射影した内積。問6③ で \(\mathbf A=\sum_i a_i\hat x_i\)、\(a_i=\hat x_i^T\mathbf A\) となったのと同じ構造。■</p>
+</details>
+
+<div class="grading">
+  <h4>採点ポイント</h4>
+  <ul>
+    <li>①の積分に \(\psi_i^*\) (共役) が入っている</li>
+    <li>③でブラ=<strong>エルミート共役</strong> \(\dagger\) と答える (「転置」だけでは不十分、共役が要る)</li>
+    <li>④で \(\sum_i|\psi_i\rangle\langle\psi_i|=\hat{\mathbf 1}\) (ケット・ブラの順=外積) を書く</li>
+    <li>⑤で「恒等演算子を作用させる→\(c_i=\langle\psi_i|\psi\rangle\)」の流れ</li>
+  </ul>
+</div>
+<div class="pitfall">
+  <h4>よくある誤答</h4>
+  <ul>
+    <li>③で「横ベクトル (転置)」で止める → 複素数なので <strong>共役転置 (\(\dagger\))</strong> まで言う必要がある</li>
+    <li>④を \(\sum_i\langle\psi_i|\psi_i\rangle\) や \(\sum_i|\psi_i\rangle\langle\psi_i|=1\) の <strong>ブラ・ケットの順序ミス</strong>: 完備性は \(|\ \rangle\langle\ |\) (外積=演算子)、内積 \(\langle\ |\ \rangle\) はスカラーで別物</li>
+    <li>⑤で完備性を使わず、いきなり \(|\psi\rangle=\sum c_i|\psi_i\rangle\) と書く → 設問は④の条件式を <strong>用いて示す</strong>こと</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- ============ 問8 ============ -->
+<h2>問8 <span class="pill shomei">証明</span></h2>
+<div class="problem">
+  <span class="tag">第八回演習 問8</span>
+  <p style="margin:0">式 (A.2) から式 (A.4) に至る計算過程を確認しなさい。すなわち、パリティ演算子 \(\hat P\) (\(\hat P\psi(x)=\psi(-x)\)) がエルミートであること</p>
+  \[ \int_{-\infty}^{\infty}\!dx\,\psi^*(x)\hat P\psi(x) - \left(\int_{-\infty}^{\infty}\!dx\,\psi^*(x)\hat P\psi(x)\right)^{\!*} = 0 \]
+  <p style="margin:0">を、変数変換を用いて示せ。</p>
+</div>
+
+<details>
+<summary>解答を開く</summary>
+<p>パリティ演算子の定義 \(\hat P\psi(x)=\psi(-x)\) を使う。(A.2) の第1項は</p>
+\[ \int_{-\infty}^{\infty}dx\,\psi^*(x)\hat P\psi(x) = \int_{-\infty}^{\infty}dx\,\psi^*(x)\psi(-x) \]
+<p>第2項 (その複素共役) は、\((\psi^*)^*=\psi\) より</p>
+\[ \left(\int_{-\infty}^{\infty}dx\,\psi^*(x)\psi(-x)\right)^{\!*} = \int_{-\infty}^{\infty}dx\,\psi(x)\psi^*(-x) = \int_{-\infty}^{\infty}dx\,\psi^*(-x)\psi(x) \]
+<p>ここまでで (A.2) は次の差 (A.3) になる。</p>
+\[ \int_{-\infty}^{\infty}dx\,\psi^*(x)\psi(-x) - \int_{-\infty}^{\infty}dx\,\psi^*(-x)\psi(x) \]
+<p><strong>第2項で変数変換</strong> \(y=-x\) を行う。\(dy=-dx\)、積分区間は \(x:-\infty\to\infty\) が \(y:\infty\to-\infty\) に反転する。符号は \(\int_{\infty}^{-\infty}=-\int_{-\infty}^{\infty}\) で戻り、\(dx\) の \(-\) と打ち消す。</p>
+\[ \int_{-\infty}^{\infty}dx\,\psi^*(-x)\psi(x) = \int_{-\infty}^{\infty}dy\,\psi^*(y)\psi(-y) \]
+<p>ダミー変数を \(y\to x\) と書き換えれば第1項と完全に一致する。したがって差はゼロ (A.4)。</p>
+\[ \int_{-\infty}^{\infty}dx\,\psi^*(x)\hat P\psi(x) - \left(\int_{-\infty}^{\infty}dx\,\psi^*(x)\hat P\psi(x)\right)^{\!*} = 0 \]
+<p>(4.8) の意味で \(\hat P\) はエルミート。■</p>
+</details>
+
+<div class="grading">
+  <h4>採点ポイント</h4>
+  <ul>
+    <li>\(\hat P\psi(x)=\psi(-x)\) を第1・第2項に正しく適用</li>
+    <li>複素共役で \(\psi^*(x)\psi(-x)\to\psi^*(-x)\psi(x)\) に移る手順</li>
+    <li>変数変換 \(y=-x\) で <strong>積分区間の反転と \(dx\) の符号が打ち消す</strong>ことを明記</li>
+    <li>ダミー変数を戻して第1項と一致 → 差=0</li>
+  </ul>
+</div>
+<div class="pitfall">
+  <h4>よくある誤答</h4>
+  <ul>
+    <li>\(y=-x\) で積分区間を反転させず、符号 \(-\) を残す → 「差が \(-2\times\)積分」になり0にならない。<strong>区間反転と \(dx\) の符号は打ち消し合う</strong></li>
+    <li>複素共役を取るとき \(\psi^*\) を \(\psi\) に戻し忘れる</li>
+    <li>「偶関数だから明らか」で済ませる → 一般の \(\psi\) について示す。偶奇分解 (A.10) は別の話</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- ============ 問9 ============ -->
+<h2>問9 <span class="pill shomei">証明</span></h2>
+<div class="problem">
+  <span class="tag">第八回演習 問9</span>
+  <p style="margin:0">式 (A.14) が成立することを確かめなさい。すなわち交換子 \([\hat A,\hat B]=\hat A\hat B-\hat B\hat A\) について、次の2性質を示せ。</p>
+  \[ [\hat A,\hat B] = -[\hat B,\hat A]\qquad(\text{反対称性}) \]
+  \[ [\alpha\hat A+\beta\hat B,\ \hat C] = \alpha[\hat A,\hat C]+\beta[\hat B,\hat C]\qquad(\text{線形性}) \]
+</div>
+
+<details>
+<summary>解答を開く</summary>
+
+<h4>反対称性</h4>
+<p>交換子の定義 \([\hat A,\hat B]=\hat A\hat B-\hat B\hat A\) で \(\hat A,\hat B\) を入れ替える。</p>
+\[ [\hat B,\hat A] = \hat B\hat A - \hat A\hat B = -(\hat A\hat B - \hat B\hat A) = -[\hat A,\hat B] \]
+<p>よって \([\hat A,\hat B]=-[\hat B,\hat A]\)。</p>
+
+<h4>線形性</h4>
+<p>定義に代入して展開する。演算子の積は分配法則に従う (順序は保つ)。</p>
+\[ [\alpha\hat A+\beta\hat B,\ \hat C] = (\alpha\hat A+\beta\hat B)\hat C - \hat C(\alpha\hat A+\beta\hat B) \]
+\[ = \alpha\hat A\hat C + \beta\hat B\hat C - \alpha\hat C\hat A - \beta\hat C\hat B \]
+<p>\(\alpha,\beta\) でくくり直す。</p>
+\[ = \alpha(\hat A\hat C - \hat C\hat A) + \beta(\hat B\hat C - \hat C\hat B) = \alpha[\hat A,\hat C] + \beta[\hat B,\hat C] \]
+<p>両性質とも示せた。■</p>
+</details>
+
+<div class="grading">
+  <h4>採点ポイント</h4>
+  <ul>
+    <li>反対称性: \(\hat A,\hat B\) を入れ替えて全体に \(-\) が出る</li>
+    <li>線形性: 定義に代入 → 分配 → \(\alpha,\beta\) でくくる、の3段</li>
+    <li>演算子の積の <strong>順序を保つ</strong> (\(\hat C\hat A\ne\hat A\hat C\) を勝手に交換しない)</li>
+  </ul>
+</div>
+<div class="pitfall">
+  <h4>よくある誤答</h4>
+  <ul>
+    <li>展開の途中で \(\hat C\hat A\) を \(\hat A\hat C\) と交換してしまう → 演算子は一般に非可換。<strong>順序を勝手に変えない</strong> (もし可換なら交換子はそもそも0)</li>
+    <li>スカラー \(\alpha,\beta\) を演算子と一緒に交換子内に押し込めない → スカラーは自由に前後に出せるが、演算子は不可</li>
+    <li>「線形性は自明」で計算を書かない → 設問は「確かめる」なので展開を書く</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- ============ 直前チェック ============ -->
+<h2>試験直前チェックリスト</h2>
+<p>この9問=試験範囲。以下を「見ずに紙で再現できる」まで仕上げる。</p>
+<ul>
+  <li>[ ] 問1: \(2/a\) 付き + 半角公式で \(\langle u_n|u_n\rangle=1\)</li>
+  <li>[ ] 問2: 積和公式で \(\langle u_n|u_m\rangle=\delta_{n,m}\)、\(n=m\)を別扱い</li>
+  <li>[ ] 問3: (4.22)から \((b-a)\langle\psi_a|\psi_b\rangle=0\) を「差=0」と「差=(b-a)…」の2経路で</li>
+  <li>[ ] 問4: 二重和 → 直交性 \(\delta_{n,m}\) → \(\langle\hat E\rangle=\sum|a_n|^2 E_n\)</li>
+  <li>[ ] 問5: \(N=1/\sqrt{18}\)、\(P=(2/9,\,5/18,\,1/2)\)、\(\langle\hat E\rangle=35\hbar^2\pi^2/(12ma^2)\)</li>
+  <li>[ ] 問6: 内積 (スカラー) とダイアディック (行列) を区別、\(\sum\hat x_i\hat x_i^T=\mathbf 1\)</li>
+  <li>[ ] 問7: ブラ=エルミート共役 \(\dagger\)、完備性 \(\sum|\psi_i\rangle\langle\psi_i|=\hat{\mathbf 1}\)、展開の導出</li>
+  <li>[ ] 問8: \(y=-x\) の変数変換で区間反転と符号が打ち消し、差=0</li>
+  <li>[ ] 問9: 反対称性・線形性、演算子の順序を保つ</li>
+</ul>
+
+<p class="note">出典: 第8回講義スライド (#8.pdf) 末尾「第八回演習問題」全9問、および §4.1〜4.3.1 の式番号 (4.16)(4.17)(4.22)(4.23)(4.30)、付録 (A.2)〜(A.4)(A.14)。数値・導出は第9回演習問題レポート (土井康生・提出済) で裏取り済み。</p>
+
+</body>
+</html>

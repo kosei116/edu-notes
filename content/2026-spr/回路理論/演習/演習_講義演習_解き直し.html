@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回路理論A 講義演習の解き直し(第21〜26講)</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.8;max-width:820px;margin:2em auto;padding:0 1em;color:#222;background:#fff;}
+h1{font-size:1.55em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.2em;margin-top:2.5em;color:#fff;background:#1565c0;padding:.4em .7em;border-radius:4px;}
+h3{font-size:1.05em;margin-top:1.8em;color:#1565c0;border-bottom:1px solid #ddd;padding-bottom:.2em;}
+h4{font-size:.98em;margin:1.2em 0 .3em;color:#333;}
+ol,ul{padding-left:1.5em;}li{margin:.3em 0;}
+.usage{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.point-box{background:#fff3e0;border:1px dashed #f57c00;padding:.6em 1em;margin:.8em 0;font-size:.96em;border-radius:4px;}
+.point-box strong{color:#e65100;}
+.trap{background:#fce4ec;border-left:3px solid #c2185b;padding:.6em 1em;margin:.6em 0;font-size:.94em;}
+.trap strong{color:#880e4f;}
+.approach{background:#e8f5e9;border-left:4px solid #43a047;padding:.6em 1em;margin:.6em 0;font-size:.96em;}
+.approach strong{color:#2e7d32;}
+.problem{background:#e3f2fd;border:2px solid #1565c0;padding:.9em 1.1em;margin:1.1em 0;border-radius:6px;}
+.meta{font-size:.85em;color:#0d47a1;margin-bottom:.5em;font-weight:bold;}
+figure{margin:1em auto;text-align:center;}
+figure img{max-width:100%;border:1px solid #ccc;border-radius:4px;background:#fff;}
+figcaption{font-size:.82em;color:#666;margin-top:.3em;}
+.fig-small img{max-width:300px;}
+.fig-mid img{max-width:400px;}
+.toc{background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:.6em 1.4em;font-size:.94em;}
+.toc a{color:#1565c0;text-decoration:none;}
+.toc a:hover{text-decoration:underline;}
+hr{border:none;border-top:1px dashed #ccc;margin:1.5em 0;}
+details.ans{margin:.9em 0;border:1px solid #555;border-radius:4px;background:#fafafa;}
+details.ans>summary{cursor:pointer;padding:.7em 1em;font-weight:bold;background:#eee;border-radius:4px;list-style:none;}
+details.ans>summary::-webkit-details-marker{display:none;}
+details.ans>summary::before{content:"▶ 解答・解説を開く";color:#1565c0;}
+details.ans[open]>summary::before{content:"▼ 解答・解説";}
+details.ans[open]>summary{background:#e3f2fd;border-radius:4px 4px 0 0;}
+details.ans>div.body{padding:.5em 1.2em 1em;}
+.eq{overflow-x:auto;}
+@media print{h2{color:#000;background:#eee;}.problem{page-break-inside:avoid;}details.ans>summary{display:none;}details.ans>div.body{padding:0;}details.ans{border:none;background:none;}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>回路理論A 講義演習の解き直し(第21〜26講)</h1>
+
+<div class="usage">
+<strong>この資料について:</strong> 実際に配布された<strong>講義中課題(第21・23・25講)と演習問題(EX No.22・24・26)の全15問</strong>を解き直すためのもの。問題文はそのまま書き起こし、回路図は配布PDFから切り出して貼ってある。<strong>解答は配布された公式解答の「行間」を埋めて</strong>、途中の変形や「なぜそうするのか」を補ってある。まず自分で解いてから「▶ 解答・解説を開く」を押すこと。
+</div>
+
+<div class="toc">
+<strong>目次(全15問)</strong>
+<ul>
+<li><a href="#L21">第21講 講義中課題</a> — 問1(四端子行列)</li>
+<li><a href="#EX22">第22講 演習問題</a> — 問1(縦続行列)/問2(基本回路への分解)/問3(RLC並列の軌跡)</li>
+<li><a href="#L23">第23講 講義中課題</a> — 問1(Δ結線の線電流)/問2(対称三相の証明)</li>
+<li><a href="#EX24">第24講 演習問題</a> — 問1(Y結線の相電流)/問2(Y・Δの電流電力比)/問3(Δ負荷の電流)/問4(不平衡Yと中性線電流)</li>
+<li><a href="#L25">第25講 講義中課題</a> — 問1(Y結線の電力)/問2(瞬時電力の無脈動)</li>
+<li><a href="#EX26">第26講 演習問題</a> — 問1(縦続行列の合成回路)/問2(三相電力・無効電力)/問3(不平衡三相と接地)</li>
+</ul>
+</div>
+
+<!-- ============================================================= 第21講 -->
+<h2 id="L21">第21講 講義中課題</h2>
+
+<h3>問1 — 四端子行列を求める</h3>
+<div class="problem">
+<div class="meta">回路理論A 第21講 講義中課題 問1</div>
+<p>図1の回路の四端子行列を求めよ。</p>
+<figure class="fig-mid"><img src="fig/fig_L21_zu1.png" alt="図1: Rが並列、jωLが直列、1/jωCが並列の回路"><figcaption>図1</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> 四端子行列(縦続行列/F行列)は \(\begin{bmatrix}V_1\\I_1\end{bmatrix}=\begin{bmatrix}A&B\\C&D\end{bmatrix}\begin{bmatrix}V_2\\-I_2\end{bmatrix}\) で定義される。4つの定数は「出力を開放(\(I_2=0\))」と「出力を短絡(\(V_2=0\))」の2つの条件で、電圧比・電流比として1つずつ取り出す。<br>
+・\(A=\left.\dfrac{V_1}{V_2}\right|_{I_2=0}\)、\(C=\left.\dfrac{I_1}{V_2}\right|_{I_2=0}\)(開放)<br>
+・\(B=\left.\dfrac{V_1}{-I_2}\right|_{V_2=0}\)、\(D=\left.\dfrac{I_1}{-I_2}\right|_{V_2=0}\)(短絡)</div>
+
+<h4>① 出力開放(\(I_2=0\))で A と C</h4>
+<p>出力を開放すると、直列の \(j\omega L\) の先(出力側の \(1/j\omega C\))には外部電流が流れない。まず \(A\) は \(V_1\) から \(V_2\) への電圧の伝わり方で、\(j\omega L\) と \(1/j\omega C\) が分圧回路になっている。出力電圧 \(V_2\) は \(1/j\omega C\) の両端電圧だから、分圧比より</p>
+<div class="eq">\[ V_2=\frac{\dfrac{1}{j\omega C}}{\,j\omega L+\dfrac{1}{j\omega C}\,}\,V_1 =\frac{1}{\,j\omega L\cdot j\omega C+1\,}\,V_1=\frac{1}{1-\omega^2 LC}\,V_1 \]</div>
+<p>分母は \(j\omega L\cdot j\omega C=j^2\omega^2 LC=-\omega^2 LC\) を使った。これを \(V_1/V_2\) の形に直すと</p>
+<div class="eq">\[ \boxed{A=\left.\frac{V_1}{V_2}\right|_{I_2=0}=1-\omega^2 LC} \]</div>
+<p>次に \(C\)。入力電流 \(I_1\) は入力の並列 \(R\) に流れる分と、\(j\omega L\to 1/j\omega C\) の枝に流れる分に分かれる。\(1/j\omega C\) に流れる電流(=枝電流)を \(I_1'\) とおくと、\(R\) と「\(j\omega L+1/j\omega C\)」の並列での分流だから</p>
+<div class="eq">\[ I_1'=\frac{\left(j\omega L+\dfrac{1}{j\omega C}\right)^{-1}}{\dfrac{1}{R}+\left(j\omega L+\dfrac{1}{j\omega C}\right)^{-1}}\,I_1 =\frac{j\omega C R}{1-\omega^2 LC+j\omega C R}\,I_1 \]</div>
+<p>ここで出力電圧は \(1/j\omega C\) の両端電圧なので \(V_2=\dfrac{1}{j\omega C}I_1'\)。上式を代入すると</p>
+<div class="eq">\[ V_2=\frac{1}{j\omega C}\cdot\frac{j\omega C R}{1-\omega^2 LC+j\omega C R}\,I_1=\frac{R}{1-\omega^2 LC+j\omega C R}\,I_1 \]</div>
+<p>したがって</p>
+<div class="eq">\[ \boxed{C=\left.\frac{I_1}{V_2}\right|_{I_2=0}=\frac{1-\omega^2 LC+j\omega C R}{R}} \]</div>
+
+<h4>② 出力短絡(\(V_2=0\))で B と D</h4>
+<p>出力を短絡すると、出力側の \(1/j\omega C\) は両端が短絡されて電流が流れない(電圧0なので)。よって回路は「\(R\) と \(j\omega L\) が入力から見て並列」になる。まず \(D\)。短絡した出力に流れ出る電流 \(-I_2\) は \(j\omega L\) を通る電流で、入力電流 \(I_1\) が \(R\) と \(j\omega L\) に分流したうちの \(j\omega L\) 側:</p>
+<div class="eq">\[ I_2=-\frac{\dfrac{1}{j\omega L}}{\dfrac{1}{R}+\dfrac{1}{j\omega L}}\,I_1=-\frac{R}{R+j\omega L}\,I_1 \]</div>
+<p>(マイナスは \(I_2\) の向きの定義による。)よって</p>
+<div class="eq">\[ \boxed{D=\left.\frac{I_1}{-I_2}\right|_{V_2=0}=\frac{R+j\omega L}{R}} \]</div>
+<p>次に \(B\)。入力電圧 \(V_1\) は「\(R\) と \(j\omega L\) の並列インピーダンス」に \(I_1\) が流れたもの。並列合成は \(\left(\dfrac1R+\dfrac{1}{j\omega L}\right)^{-1}\) だから、上の \(I_1=-\dfrac{R+j\omega L}{R}I_2\) を使って</p>
+<div class="eq">\[ V_1=-\left(\frac1R+\frac{1}{j\omega L}\right)^{-1}\frac{R+j\omega L}{R}\,I_2=-j\omega L\,I_2 \]</div>
+<p>(並列合成 \(\dfrac{R\cdot j\omega L}{R+j\omega L}\) と \(\dfrac{R+j\omega L}{R}\) が打ち消し合って \(j\omega L\) だけ残る。)したがって</p>
+<div class="eq">\[ \boxed{B=\left.\frac{V_1}{-I_2}\right|_{V_2=0}=j\omega L} \]</div>
+
+<h4>まとめ</h4>
+<div class="eq">\[ \begin{bmatrix}A&B\\C&D\end{bmatrix}=\begin{bmatrix}1-\omega^2 LC & j\omega L\\[4pt] \dfrac{1-\omega^2 LC+j\omega C R}{R} & \dfrac{R+j\omega L}{R}\end{bmatrix} \]</div>
+
+<div class="point-box"><strong>検算:</strong> 受動・可逆回路なら必ず \(AD-BC=1\)。実際 \(AD-BC=(1-\omega^2 LC)\dfrac{R+j\omega L}{R}-j\omega L\dfrac{1-\omega^2 LC+j\omega CR}{R}=\dfrac{R}{R}=1\) となり、計算ミスがないことを確認できる。求め終わったら毎回この検算をする。</div>
+<div class="trap"><strong>つまずき:</strong> 「\(A,C\)は開放、\(B,D\)は短絡」の対応を混同しないこと。また分母の \(j\omega L\cdot j\omega C=-\omega^2LC\)(\(j^2=-1\))で符号が変わる所を落とすと \(A=1+\omega^2LC\) のような誤答になる。</div>
+
+</div></details>
+
+<!-- ============================================================= 第22講 -->
+<h2 id="EX22">第22講 演習問題</h2>
+
+<h3>問1 — 縦続行列を直接求める</h3>
+<div class="problem">
+<div class="meta">回路理論A 第22講 演習問題 問1</div>
+<p>図1の縦続行列を求めよ。</p>
+<figure class="fig-mid"><img src="fig/fig_EX22_zu1.png" alt="図1: Rが直列、1/jωCが並列、jωLが直列の回路"><figcaption>図1</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> 問題は縦続行列 \(\begin{bmatrix}V_1\\I_1\end{bmatrix}=\begin{bmatrix}A&B\\C&D\end{bmatrix}\begin{bmatrix}V_2\\I_2\end{bmatrix}\) の定義(この問題では出力電流を \(I_2\) の向きで測る形)で、開放・短絡から4定数を出す。今回の回路は「\(R\)直列 → \(1/j\omega C\)並列 → \(j\omega L\)直列」の順。</div>
+
+<h4>① 出力開放(\(I_2=0\))で A と C</h4>
+<p>出力開放だと \(j\omega L\) には電流が流れず(先が開いている)、電圧降下ゼロなので \(V_2\) は \(1/j\omega C\) の両端電圧に等しい。入力から見ると \(R\) と \(1/j\omega C\) の分圧:</p>
+<div class="eq">\[ V_2\big|_{I_2=0}=\frac{\dfrac{1}{j\omega C}}{R+\dfrac{1}{j\omega C}}\,V_1,\qquad V_2\big|_{I_2=0}=\frac{1}{j\omega C}\,I_1 \]</div>
+<p>1つ目の式を \(V_1\) について解くと</p>
+<div class="eq">\[ V_1\big|_{I_2=0}=\frac{R+\dfrac{1}{j\omega C}}{\dfrac{1}{j\omega C}}\,V_2=(1+j\omega C R)\,V_2 \quad\Rightarrow\quad \boxed{A=1+j\omega C R} \]</div>
+<p>2つ目の式から \(I_1=j\omega C\,V_2\) なので</p>
+<div class="eq">\[ \boxed{C=\left.\frac{I_1}{V_2}\right|_{I_2=0}=j\omega C} \]</div>
+
+<h4>② 出力短絡(\(V_2=0\))で B と D</h4>
+<p>出力を短絡すると、\(1/j\omega C\) と \(j\omega L\) が並列になる。入力から流れ込む \(I_1\) は</p>
+<div class="eq">\[ I_1\big|_{V_2=0}=\frac{V_1}{R+\dfrac{\dfrac{1}{j\omega C}\cdot j\omega L}{\dfrac{1}{j\omega C}+j\omega L}} \]</div>
+<p>この \(I_1\) が \(1/j\omega C\) と \(j\omega L\) に分流し、\(j\omega L\) に流れる分が出力電流 \(I_2\)。分流の式を整理すると(\(\dfrac{1}{j\omega C}\cdot j\omega L=\dfrac{L}{C}\)、分母 \(\dfrac{1}{j\omega C}+j\omega L=\dfrac{1-\omega^2LC}{j\omega C}\) を使う)</p>
+<div class="eq">\[ I_2\big|_{V_2=0}=\frac{\dfrac{1}{j\omega C}}{j\omega L+\dfrac{1}{j\omega C}}\,I_1=\frac{1}{1-\omega^2 LC}\cdot\frac{V_1}{R+\dfrac{j\omega L}{1-\omega^2LC}}=\frac{V_1}{R(1-\omega^2 LC)+j\omega L} \]</div>
+<p>よって \(V_1=\{R(1-\omega^2LC)+j\omega L\}I_2\) となり</p>
+<div class="eq">\[ \boxed{B=\left.\frac{V_1}{I_2}\right|_{V_2=0}=R(1-\omega^2 LC)+j\omega L} \]</div>
+<p>また \(I_1\) が分流して \(j\omega L\) に流れる電流 \(I_2\) の関係から \(I_1=(1-\omega^2LC)I_2\)、したがって</p>
+<div class="eq">\[ \boxed{D=\left.\frac{I_1}{I_2}\right|_{V_2=0}=1-\omega^2 LC} \]</div>
+
+<h4>まとめ</h4>
+<div class="eq">\[ \begin{bmatrix}A&B\\C&D\end{bmatrix}=\begin{bmatrix}1+j\omega C R & R(1-\omega^2 LC)+j\omega L\\ j\omega C & 1-\omega^2 LC\end{bmatrix} \]</div>
+<div class="point-box"><strong>要点:</strong> この回路は第21講の図とは素子の並び順が違う(こちらは \(R\)直列が先)。並び順が変わると F 行列も変わる。<strong>問2ではこれを「基本ブロックの積」で求め直す</strong>ので、直接計算のこの答えと一致するか照合できる。</div>
+
+</div></details>
+
+<h3>問2 — 基本ブロックに分解して縦続行列を組み立てる</h3>
+<div class="problem">
+<div class="meta">回路理論A 第22講 演習問題 問2</div>
+<p>二端子対回路に関する以下の問いに答えよ。</p>
+<p>(1) 以下の図2および図3の縦続行列を求めよ。</p>
+<p>(2) (1)の結果を利用して、図1の回路の縦続行列を求めよ。</p>
+<figure class="fig-mid"><img src="fig/fig_EX22_zu23.png" alt="図2: Z1が並列。図3: Z2が直列。"><figcaption>図2(並列インピーダンス \(Z_1\))・図3(直列インピーダンス \(Z_2\))</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> 「直列インピーダンス1個」「並列インピーダンス1個」という最も単純な二端子対回路の F 行列は暗記レベルで出せる。複雑な回路はこれらを掛け算(縦続接続)で組み立てる。<strong>問2は「前問(1)の結果を利用して」と明示されているので、答案では必ず基本ブロックの積の形を書くこと。</strong></div>
+
+<h4>(1) 図2(並列 \(Z_1\))</h4>
+<p>b-b'を開放すると、入力電流 \(I_1\) はすべて \(Z_1\) に流れ、\(I_1=V_2/Z_1\)(\(V_2\) は \(Z_1\) 両端電圧)。また直列素子がないので \(V_1=V_2\)。b-b'を短絡すると \(Z_1\) は短絡され \(I_1=I_2\)、\(V_1=0\)。以上より</p>
+<div class="eq">\[ \begin{bmatrix}A&B\\C&D\end{bmatrix}_{\text{図2}}=\begin{bmatrix}1&0\\ \dfrac{1}{Z_1}&1\end{bmatrix} \]</div>
+<h4>(1) 図3(直列 \(Z_2\))</h4>
+<p>b-b'を開放すると \(I_3=0\)、直列 \(Z_2\) に電流が流れず \(V_3=V_4\)。短絡すると \(I_3=I_4\)、\(V_3=Z_2 I_4\)。以上より</p>
+<div class="eq">\[ \begin{bmatrix}A&B\\C&D\end{bmatrix}_{\text{図3}}=\begin{bmatrix}1&Z_2\\0&1\end{bmatrix} \]</div>
+
+<h4>(2) 図1を分解して組み立てる</h4>
+<p>図1は「\(R\)(直列)→ \(1/j\omega C\)(並列)→ \(j\omega L\)(直列)」の順。これは<strong>図3型(直列)で図2型(並列)を挟んだ縦続接続</strong>。入力側から順に行列を掛ける:</p>
+<ul>
+<li>1個目:直列 \(R\) → 図3型で \(Z_2=R\) : \(\begin{bmatrix}1&R\\0&1\end{bmatrix}\)</li>
+<li>2個目:並列 \(1/j\omega C\) → 図2型で \(Z_1=1/j\omega C\)、つまり \(1/Z_1=j\omega C\) : \(\begin{bmatrix}1&0\\ j\omega C&1\end{bmatrix}\)</li>
+<li>3個目:直列 \(j\omega L\) → 図3型で \(Z_2=j\omega L\) : \(\begin{bmatrix}1&j\omega L\\0&1\end{bmatrix}\)</li>
+</ul>
+<div class="eq">\[ \begin{bmatrix}A&B\\C&D\end{bmatrix}=\begin{bmatrix}1&R\\0&1\end{bmatrix}\begin{bmatrix}1&0\\ j\omega C&1\end{bmatrix}\begin{bmatrix}1&j\omega L\\0&1\end{bmatrix} \]</div>
+<p>まず左2つを掛ける:</p>
+<div class="eq">\[ \begin{bmatrix}1&R\\0&1\end{bmatrix}\begin{bmatrix}1&0\\ j\omega C&1\end{bmatrix}=\begin{bmatrix}1+j\omega C R & R\\ j\omega C & 1\end{bmatrix} \]</div>
+<p>これに3つ目を掛ける(右から):</p>
+<div class="eq">\[ \begin{bmatrix}1+j\omega C R & R\\ j\omega C & 1\end{bmatrix}\begin{bmatrix}1&j\omega L\\0&1\end{bmatrix}=\begin{bmatrix}1+j\omega C R & (1+j\omega CR)j\omega L+R\\ j\omega C & j\omega C\cdot j\omega L+1\end{bmatrix} \]</div>
+<p>右上成分を整理すると \((1+j\omega CR)j\omega L+R=R+j\omega L+j\omega CR\cdot j\omega L=R-\omega^2LCR+j\omega L=R(1-\omega^2LC)+j\omega L\)。右下は \(1-\omega^2LC\)。よって</p>
+<div class="eq">\[ \begin{bmatrix}A&B\\C&D\end{bmatrix}=\begin{bmatrix}1+j\omega C R & R(1-\omega^2 LC)+j\omega L\\ j\omega C & 1-\omega^2 LC\end{bmatrix} \]</div>
+<p>問1の直接計算と<strong>完全に一致</strong>した。</p>
+<div class="point-box"><strong>要点:</strong> 行列の積は順番が命(非可換)。回路の並び順どおり、入力側の素子から左詰めで掛ける。基本ブロックは直列 \(\begin{bmatrix}1&Z\\0&1\end{bmatrix}\)・並列 \(\begin{bmatrix}1&0\\1/Z&1\end{bmatrix}\) の2つだけ覚えればよい。</div>
+<div class="trap"><strong>つまずき(自分の癖):</strong> 「(1)の結果を利用して」と言われているのに、答案で図1をまた直接計算してしまうと設問の意図を外す。必ず3つの基本ブロックの積の形を明示してから計算する。</div>
+
+</div></details>
+
+<h3>問3 — RLC並列回路のインピーダンス・アドミタンス軌跡</h3>
+<div class="problem">
+<div class="meta">回路理論A 第22講 演習問題 問3</div>
+<p>図4に示す回路について、電源角周波数の変化に対する電源から見込んだインピーダンスおよびアドミタンスの軌跡を示せ。</p>
+<figure class="fig-mid"><img src="fig/fig_EX22_zu4.png" alt="図4: L, R, Cが電源に並列に接続された回路"><figcaption>図4</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> 並列回路なので<strong>アドミタンス \(Y\) から考える</strong>のが定石(並列はアドミタンスの足し算で済む)。\(Y\) の軌跡はまず素直に出て、\(Z=1/Y\) は「\(Y\)の直線を反転すると円になる」という関係で求める。</div>
+
+<h4>アドミタンス \(Y\) の軌跡(先に求める)</h4>
+<p>\(R,L,C\) が電源に並列なので、電源から見込んだアドミタンスは各素子のアドミタンスの和:</p>
+<div class="eq">\[ Y=\frac{1}{R}+j\omega C+\frac{1}{j\omega L}=\frac{1}{R}+j\left(\omega C-\frac{1}{\omega L}\right) \]</div>
+<p>実部は \(\mathrm{Re}(Y)=1/R\) で \(\omega\) によらず<strong>一定</strong>。虚部だけが \(\omega\) とともに \(-\infty\)(\(\omega\to0\))から \(+\infty\)(\(\omega\to\infty\))まで動く。したがって \(Y\) の軌跡は、実軸上の点 \(1/R\) を通り虚軸に平行な<strong>垂直な直線</strong>。共振角周波数 \(\omega_0=1/\sqrt{LC}\) で虚部がゼロになり \(Y=1/R\)(実軸上)。</p>
+
+<h4>インピーダンス \(Z=1/Y\) の軌跡</h4>
+<p>\(Z=r+jx\) とおく。\(Y=1/Z=1/(r+jx)\) の実部は</p>
+<div class="eq">\[ \mathrm{Re}(Y)=\frac{1}{R}=\frac{r}{r^2+x^2} \]</div>
+<p>(\(1/(r+jx)=(r-jx)/(r^2+x^2)\) の実部)。この式を \(r,x\) の関係式に整理する。両辺に \(R(r^2+x^2)\) を掛けると \(r^2+x^2=R r\)、すなわち \(r^2-Rr+x^2=0\)。左辺を平方完成すると</p>
+<div class="eq">\[ \left(r-\frac{R}{2}\right)^2+x^2=\left(\frac{R}{2}\right)^2 \]</div>
+<p>これは<strong>中心 \((R/2,\,0)\)、半径 \(R/2\) の円</strong>。原点 \((0,0)\) も通る(\(\omega\to0,\infty\) で \(Z\to0\))。共振点 \(\omega_0\) では \(Y=1/R\) なので \(Z=R\)、これは円の最も右(実軸上、原点から最遠)の点。</p>
+
+<figure class="fig-mid"><img src="fig/fig_EX22_locus.png" alt="Z軌跡(円)とY軌跡(垂直な直線)の複素平面図"><figcaption>配布解答の軌跡図。青が \(Z\) の円軌跡(中心 \(R/2\)、半径 \(R/2\))、赤が \(Y\) の垂直直線(実部 \(1/R\))。</figcaption></figure>
+
+<h4>別解(\(Z\) を直接計算)</h4>
+<p>\(Z=1/Y\) を有理化して実部 \(r\)・虚部 \(x\) を \(\omega\) の式で書き、\(\omega\) を消去しても同じ円の式 \(\left(r-\frac{R}{2}\right)^2+x^2=\left(\frac{R}{2}\right)^2\) が得られる(配布解答の「別解」)。</p>
+
+<div class="point-box"><strong>要点:</strong> 直列RLC(第21講で扱う型)は \(Z\) が直線・\(Y\) が円だが、<strong>並列RLC はその逆で \(Y\) が直線・\(Z\) が円</strong>。「実部が一定になる量」を先に見つけ、その逆数側が円になる、と押さえる。共振点は円が実軸と交わる2点のうち原点と反対側。</div>
+<div class="trap"><strong>つまずき:</strong> 並列なのに \(Z=1/R+\dots\) のように書き始めると破綻する。まず \(Y=\)(各アドミタンスの和)を立ててから \(Z=1/Y\) に反転する順番を守る。</div>
+
+</div></details>
+
+<!-- ============================================================= 第23講 -->
+<h2 id="L23">第23講 講義中課題</h2>
+
+<h3>問1 — Δ結線の相電流から線電流を求める</h3>
+<div class="problem">
+<div class="meta">回路理論A 第23講 講義中課題 問1</div>
+<p>図1の回路において、\(I_{ab}=-200\,[\mathrm{A}]\)、\(I_{bc}=100+j100\sqrt3\,[\mathrm{A}]\)、\(I_{ca}=100-j100\sqrt3\,[\mathrm{A}]\) であるとき、線電流フェーザ \(I_a,\,I_b,\,I_c\) を求めよ。</p>
+<figure class="fig-mid"><img src="fig/fig_L23_zu1.png" alt="図1: Δ結線。Zab,Zbc,Zcaと相電流Iab,Ibc,Ica、線電流Ia,Ib,Ic"><figcaption>図1</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> Δ結線の各頂点でキルヒホッフの電流則(KCL)を立てるだけ。頂点a では「流れ込む相電流 \(I_{ab}\) と流れ出る相電流 \(I_{ca}\)」の差が線電流 \(I_a\) になる。巡回の向きは \(I_a=I_{ab}-I_{ca}\)、\(I_b=I_{bc}-I_{ab}\)、\(I_c=I_{ca}-I_{bc}\)。</div>
+
+<h4>\(I_a\)</h4>
+<div class="eq">\[ I_a=I_{ab}-I_{ca}=(-200)-(100-j100\sqrt3)=-300+j100\sqrt3 \]</div>
+<p>極形式にする。大きさは \(|I_a|=\sqrt{300^2+(100\sqrt3)^2}=\sqrt{90000+30000}=\sqrt{120000}=200\sqrt3\)。実部が負・虚部が正なので<strong>第2象限</strong>。参照角は \(\tan^{-1}\dfrac{100\sqrt3}{300}=\tan^{-1}\dfrac{1}{\sqrt3}=30^\circ\) なので、第2象限の角度は \(180^\circ-30^\circ=150^\circ=\dfrac{5\pi}{6}\)。</p>
+<div class="eq">\[ I_a=200\sqrt3\left(-\frac{\sqrt3}{2}+j\frac12\right)=\boxed{200\sqrt3\,\angle\,\tfrac{5\pi}{6}\;[\mathrm{A}]} \]</div>
+
+<h4>\(I_b\)</h4>
+<div class="eq">\[ I_b=I_{bc}-I_{ab}=(100+j100\sqrt3)-(-200)=300+j100\sqrt3 \]</div>
+<p>大きさは同様に \(200\sqrt3\)。実部・虚部とも正の<strong>第1象限</strong>で、参照角 \(30^\circ\) がそのまま角度。</p>
+<div class="eq">\[ I_b=\boxed{200\sqrt3\,\angle\,\tfrac{\pi}{6}\;[\mathrm{A}]} \]</div>
+
+<h4>\(I_c\)</h4>
+<div class="eq">\[ I_c=I_{ca}-I_{bc}=(100-j100\sqrt3)-(100+j100\sqrt3)=-j200\sqrt3 \]</div>
+<p>純虚数(負)なので \(200\sqrt3\,\angle\,(-\pi/2)\)。</p>
+<div class="eq">\[ I_c=\boxed{200\sqrt3\,\angle\left(-\tfrac{\pi}{2}\right)\;[\mathrm{A}]} \]</div>
+
+<div class="point-box"><strong>要点:</strong> 3つの線電流はどれも大きさ \(200\sqrt3\) で、位相が \(150^\circ,30^\circ,-90^\circ\) と互いに \(120^\circ\) ずれた対称三相になっている。相電流の大きさ(この問題では位相ごとに違うが)に対し線電流が \(\sqrt3\) 倍というΔ結線の性質もヒントになる。</div>
+<div class="trap"><strong>つまずき(自分の癖):</strong> ① \(I_a=I_{ca}-I_{ab}\) のように引く順番を逆にすると符号が全部反転する。図の矢印で「入る-出る」を確認する。② 極形式変換で、実部が負のとき \(\tan^{-1}\) の値をそのまま角度にしない。<strong>実部・虚部の符号から象限を先に決め、第2象限なら \(180^\circ-\theta_0\)</strong> と補正する。</div>
+
+</div></details>
+
+<h3>問2 — 対称三相電圧であることの証明</h3>
+<div class="problem">
+<div class="meta">回路理論A 第23講 講義中課題 問2</div>
+<p>次の3つの電圧フェーザ \(E_a,E_b,E_c\) が対称三相電圧であることを証明せよ。</p>
+<div class="eq">\[ E_a=50\sqrt3+j50\;[\mathrm{V}],\quad E_b=-j100\;[\mathrm{V}],\quad E_c=-50\sqrt3+j50\;[\mathrm{V}] \]</div>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> 「対称三相」の定義は<strong>3条件</strong>:①振幅(実効値)がすべて等しい、②位相が互いに \(120^\circ(=2\pi/3)\) ずつずれている、③(等価だが)ベクトル和がゼロ。①②を示せば十分。極形式に直して大きさと偏角を並べる。</div>
+
+<h4>各電圧の実効値と位相</h4>
+<p><strong>\(E_a=50\sqrt3+j50\)</strong>:実部・虚部とも正で第1象限。</p>
+<div class="eq">\[ |E_a|=\sqrt{(50\sqrt3)^2+50^2}=\sqrt{7500+2500}=\sqrt{10000}=100,\qquad \theta_a=\tan^{-1}\frac{50}{50\sqrt3}=\tan^{-1}\frac{1}{\sqrt3}=\frac{\pi}{6} \]</div>
+<p><strong>\(E_b=-j100\)</strong>:純虚数(負)なので</p>
+<div class="eq">\[ |E_b|=100,\qquad \theta_b=-\frac{\pi}{2} \]</div>
+<p><strong>\(E_c=-50\sqrt3+j50\)</strong>:実部が負・虚部が正で<strong>第2象限</strong>。参照角は \(\tan^{-1}\dfrac{50}{50\sqrt3}=\dfrac{\pi}{6}\) だが、第2象限なので偏角は \(\pi-\dfrac{\pi}{6}=\dfrac{5\pi}{6}\)。配布解答では負角で \(-\dfrac{7\pi}{6}\) と書いている(\(\dfrac{5\pi}{6}\) と同じ向き。\(-\dfrac{7\pi}{6}+2\pi=\dfrac{5\pi}{6}\))。</p>
+<div class="eq">\[ |E_c|=100,\qquad \theta_c=\frac{5\pi}{6}\;\left(=-\frac{7\pi}{6}\right) \]</div>
+
+<h4>3条件の確認</h4>
+<p><strong>①振幅:</strong> \(|E_a|=|E_b|=|E_c|=100\,[\mathrm{V}]\) で等しい。<br>
+<strong>②位相差:</strong> \(\theta_a-\theta_b=\dfrac{\pi}{6}-\left(-\dfrac{\pi}{2}\right)=\dfrac{2\pi}{3}\)、\(\theta_b-\theta_c=-\dfrac{\pi}{2}-\left(-\dfrac{7\pi}{6}\right)=\dfrac{2\pi}{3}\)。互いに \(\dfrac{2\pi}{3}\) ずつずれている。<br>
+<strong>③(検算)ベクトル和:</strong> \(E_a+E_b+E_c=(50\sqrt3-50\sqrt3)+j(50-100+50)=0\)。</p>
+<p>以上より、各相の電圧は実効値が等しく位相が \(2\pi/3\) ずつ異なるので、この電圧は対称三相電圧である。∎</p>
+
+<div class="point-box"><strong>要点:</strong> 「実効値が等しい」+「\(120^\circ\)ずつずれる」が言えれば証明完了。ベクトル和ゼロは補足の検算に使うと確実。負角と正角(\(-7\pi/6\) と \(5\pi/6\))は同じ向きなので、どちらで書いても差が \(2\pi/3\) になることを確認すればよい。</div>
+
+</div></details>
+
+<!-- ============================================================= 第24講 -->
+<h2 id="EX24">第24講 演習問題</h2>
+
+<h3>問1 — 対称三相Y結線の各相電流(一般式)</h3>
+<div class="problem">
+<div class="meta">回路理論A 第24講 演習問題 問1</div>
+<p>各相の負荷が抵抗 \(R\) と誘導リアクタンス \(X\) の直列回路である対称三相Y結線負荷において、線間電圧実効値が \(V\) であるとき、各相の電流を求めよ。</p>
+<figure class="fig-small"><img src="fig/fig_EX24_Ytri.png" alt="Y結線負荷(各相R+jX)と力率三角形"><figcaption>各相のインピーダンスと力率三角形(配布解答の図)</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> Y結線では「相電圧 = 線間電圧 / \(\sqrt3\)」。相電流 = 相電圧 / 相インピーダンス。相インピーダンスは \(R+jX\)。相電圧を位相の基準(角度0)にとって計算する。</div>
+
+<h4>各相電流</h4>
+<p>相電圧の大きさは \(V/\sqrt3\)。相インピーダンスは \(R+jX=\sqrt{R^2+X^2}\,\angle\tan^{-1}\dfrac{X}{R}\)。相電圧を基準にとると、相電流は</p>
+<div class="eq">\[ I=\frac{\dfrac{V}{\sqrt3}}{\sqrt{R^2+X^2}}\,\angle\left(-\tan^{-1}\frac{X}{R}\right) =\frac{\dfrac{V}{\sqrt3}}{\sqrt{R^2+X^2}}\,\exp\!\left\{j\left(-\tan^{-1}\frac{X}{R}\right)\right\} \]</div>
+<p>誘導性負荷なので電流は電圧より \(\tan^{-1}(X/R)\) だけ<strong>遅れる</strong>(位相が負)。3相の相電流は大きさが同じで互いに \(120^\circ\) ずれる。</p>
+<h4>力率(補足)</h4>
+<p>右図の力率三角形(隣辺 \(R\)、対辺 \(X\)、斜辺 \(\sqrt{R^2+X^2}\))より</p>
+<div class="eq">\[ \cos\theta=\frac{R}{\sqrt{R^2+X^2}} \]</div>
+<div class="point-box"><strong>要点:</strong> 「三相で電圧・電流とだけ書かれていれば線間電圧・線電流の実効値」を指すのが約束。Y結線は<strong>相電圧=線間電圧/√3</strong>、線電流=相電流(直列だから同じ)。まずこの換算を最初にやる。</div>
+
+</div></details>
+
+<h3>問2 — 同じ負荷をY結線・Δ結線にしたときの電流・電力の比</h3>
+<div class="problem">
+<div class="meta">回路理論A 第24講 演習問題 問2</div>
+<p>同一のインピーダンス \(Z\) を持つ3つの回路を三相平衡負荷として三相平衡電源に接続するとき、Y結線にした場合はΔ結線にした場合に比べて、電源の各相の電流実効値および三相の全電力は何倍になるか。</p>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> 同じ \(Z\) でも、Y結線だと各相に「相電圧 \(V\)」が、Δ結線だと「線間電圧 \(\sqrt3 V\)」がかかる。この印加電圧の違いから電流・電力の比が決まる。インピーダンスは抵抗 \(R\) だけと考えても題意には十分。</div>
+
+<h4>全電力について</h4>
+<p>線間電圧を \(\sqrt3 V\) とする(相電圧が \(V\))。</p>
+<ul>
+<li><strong>Δ結線</strong>:各抵抗には線間電圧 \(\sqrt3 V\) がかかる → 1相の電力 \(P_d=\dfrac{(\sqrt3 V)^2}{R}=\dfrac{3V^2}{R}\)</li>
+<li><strong>Y結線</strong>:各抵抗には相電圧 \(V\) がかかる → 1相の電力 \(P_s=\dfrac{V^2}{R}\)</li>
+</ul>
+<p>三相の全電力はどちらも1相の3倍なので、比は1相の比と同じ。よって<strong>Y結線の全電力はΔ結線の \(1/3\)</strong>。</p>
+
+<h4>電源の各相電流実効値について</h4>
+<p>負荷電流は \(I=(\text{印加電圧})/|Z|\):</p>
+<ul>
+<li>Δ結線:負荷(相)電流 \(|I_d|=\dfrac{\sqrt3 V}{|Z|}\)。電源(線)電流はさらに \(\sqrt3\) 倍で \(|I_{ds}|=\sqrt3|I_d|=\dfrac{3V}{|Z|}\)</li>
+<li>Y結線:負荷電流=線電流 \(|I_s|=\dfrac{V}{|Z|}\)。電源電流も同じ \(|I_{ss}|=\dfrac{V}{|Z|}\)</li>
+</ul>
+<p>したがって \(|I_{ds}|=3|I_{ss}|\)、すなわち<strong>Y結線の電源電流はΔ結線の \(1/3\)</strong>。</p>
+
+<div class="point-box"><strong>要点:</strong> 電流も電力も「Y結線はΔ結線の \(1/3\)」。これは <strong>Y-Δ等価変換 \(Z_Y=Z_\Delta/3\)</strong> と表裏一体。「同じ負荷をΔからYに繋ぎ替えると各素子への電圧が \(1/\sqrt3\) になり、電流が \(1/\sqrt3\)、さらに線電流換算でもう \(1/\sqrt3\) で合計 \(1/3\)」とイメージすると覚えやすい。</div>
+
+</div></details>
+
+<h3>問3 — Δ負荷の各相電流と線電流</h3>
+<div class="problem">
+<div class="meta">回路理論A 第24講 演習問題 問3</div>
+<p>図aは平衡三相負荷であり、\(Z_{ab}=\dfrac{\sqrt3}{2}+j\dfrac12\,[\Omega]\) である。この負荷にY結線された実効値電圧 \(200/\sqrt3\,[\mathrm{V}]\) の電源をつないだ。このとき各相の負荷電流フェーザ \(I_{ab},I_{bc},I_{ca}\) と、電源の各相の電流フェーザ \(I_a,I_b,I_c\) を求めよ。</p>
+<figure class="fig-mid"><img src="fig/fig_EX24_zua.png" alt="図a: Δ結線負荷 Zab,Zbc,Zca と線電流Ia,Ib,Ic"><figcaption>図a</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> Δ負荷にかかるのは線間電圧。電源が \(200/\sqrt3\,\mathrm{V}\)(相電圧)なので線間電圧は \(\sqrt3\times200/\sqrt3=200\,\mathrm{V}\)。ab間電圧を基準位相にとり、負荷相電流 \(I_{ab}=V_{ab}/Z_{ab}\)。残りの相電流は \(120^\circ\) ずつずらす。線電流はΔのKCLで \(I_a=I_{ab}-I_{ca}\)。</div>
+
+<h4>負荷の相電流</h4>
+<p>まず \(Z_{ab}=\dfrac{\sqrt3}{2}+j\dfrac12\) を極形式に。大きさ \(\left|Z_{ab}\right|=\sqrt{(\sqrt3/2)^2+(1/2)^2}=\sqrt{3/4+1/4}=1\)、偏角 \(\tan^{-1}\dfrac{1/2}{\sqrt3/2}=\tan^{-1}\dfrac{1}{\sqrt3}=\dfrac{\pi}{6}\)。よって \(Z_{ab}=1\,\angle\dfrac{\pi}{6}=\exp\!\left(j\dfrac{\pi}{6}\right)\)。ab間電圧 \(V_{ab}=200\)(基準)なので</p>
+<div class="eq">\[ I_{ab}=\frac{200}{\dfrac{\sqrt3}{2}+j\dfrac12}=\frac{200}{1\cdot\exp\!\left(j\frac{\pi}{6}\right)}=200\,\exp\!\left(-j\frac{\pi}{6}\right)\,[\mathrm{A}] \]</div>
+<p>残り2相は対称三相なので \(120^\circ=2\pi/3\) ずつ遅らせる:</p>
+<div class="eq">\[ I_{bc}=I_{ab}\exp\!\left(-j\frac{2\pi}{3}\right)=200\exp\!\left(-j\frac{5\pi}{6}\right),\qquad I_{ca}=I_{ab}\exp\!\left(-j\frac{4\pi}{3}\right)=200\exp\!\left(-j\frac{3\pi}{2}\right)\,[\mathrm{A}] \]</div>
+
+<h4>線電流(電源の相電流)</h4>
+<p>ΔのKCLで各線電流を求める。計算すると大きさは相電流の \(\sqrt3\) 倍(\(200\sqrt3\))、位相は相電流より \(\pi/6\) 遅れる:</p>
+<div class="eq">\[ I_a=I_{ab}-I_{ca}=200\sqrt3\,\exp\!\left(-j\frac{\pi}{3}\right),\quad I_b=I_{bc}-I_{ab}=200\sqrt3\,\exp(-j\pi),\quad I_c=I_{ca}-I_{bc}=200\sqrt3\,\exp\!\left(-j\frac{5\pi}{3}\right)\,[\mathrm{A}] \]</div>
+<div class="point-box"><strong>要点:</strong> Δ結線では「線電流 = \(\sqrt3\times\)相電流、位相は \(30^\circ(\pi/6)\) 遅れ」。この関係を使えば KCL の複素計算をせずとも大きさ・位相が出せる(検算にも使える)。位相基準は好きにとってよく、フェーザ間の相対位相さえ合っていれば正解。</div>
+<div class="trap"><strong>つまずき:</strong> \(I_{bc},I_{ca}\) の位相を \(-2\pi/3,-4\pi/3\) と一貫した符号で書く。ここで \(I_{ca}\) だけ符号を反転させると対称性が崩れる。</div>
+
+</div></details>
+
+<h3>問4 — 不平衡Y結線+中性線の各線電流と中性線電流</h3>
+<div class="problem">
+<div class="meta">回路理論A 第24講 演習問題 問4</div>
+<p>図bの回路において、各線に流れる電流の実効値 \(|I_a|,|I_b|,|I_c|,|I_n|\) を求めよ。ただし、各線と中性点との間の電圧実効値を \(|E|=100\,[\mathrm{V}]\) とし、\(R_a=4\,[\Omega]\)、\(R_b=5\,[\Omega]\)、\(R_c=10\,[\Omega]\) とする。</p>
+<figure class="fig-mid"><img src="fig/fig_EX24_zub.png" alt="図b: 不平衡Y結線 Ra,Rb,Rc と中性線電流In"><figcaption>図b</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> 中性線がある(三相4線式)ので各相は独立。各相はオームの法則で電流の大きさが出る。中性線電流は3つの線電流のベクトル和 \(I_n=I_a+I_b+I_c\)(KCL)。相電圧は対称(\(120^\circ\) ずつずれ)とみなして \(I_a\) を基準にする。</div>
+
+<h4>各線電流の大きさ</h4>
+<div class="eq">\[ |I_a|=\frac{|E|}{R_a}=\frac{100}{4}=25\,[\mathrm{A}],\quad |I_b|=\frac{100}{5}=20\,[\mathrm{A}],\quad |I_c|=\frac{100}{10}=10\,[\mathrm{A}] \]</div>
+
+<h4>中性線電流</h4>
+<p>各相電圧が対称三相なので、\(I_a\) を基準(角度0)にとると \(I_b\) は \(-2\pi/3\)、\(I_c\) は \(-4\pi/3\) の位相。直交形式に直す:</p>
+<div class="eq">\[ I_a=25,\qquad I_b=20\,\angle\!\left(-\tfrac{2\pi}{3}\right)=20\!\left(-\tfrac12-j\tfrac{\sqrt3}{2}\right)=-10-j10\sqrt3 \]</div>
+<div class="eq">\[ I_c=10\,\angle\!\left(-\tfrac{4\pi}{3}\right)=10\!\left(-\tfrac12+j\tfrac{\sqrt3}{2}\right)=-5+j5\sqrt3 \]</div>
+<p>KCLで和をとる:</p>
+<div class="eq">\[ I_n=I_a+I_b+I_c=(25-10-5)+j(-10\sqrt3+5\sqrt3)=10-j5\sqrt3 \]</div>
+<div class="eq">\[ |I_n|=\sqrt{10^2+(5\sqrt3)^2}=\sqrt{100+75}=\sqrt{175}=\boxed{5\sqrt7\,[\mathrm{A}]\;(\approx13.2\,\mathrm{A})} \]</div>
+<div class="point-box"><strong>要点:</strong> 平衡なら \(I_n=0\)(3つの対称電流の和はゼロ)。この問題は<strong>負荷が不平衡(\(R\)が相ごとに違う)なので中性線に電流が流れる</strong>。中性線電流は「不平衡の度合い」を表す。</div>
+<div class="trap"><strong>つまずき:</strong> \(\angle(-4\pi/3)\) は \(\angle(+2\pi/3)\) と同じ向き。\(\cos(-4\pi/3)=-1/2\)、\(\sin(-4\pi/3)=+\sqrt3/2\) と符号を正しく取る。ここを間違えると虚部が消えず \(|I_n|\) が変わる。</div>
+
+</div></details>
+
+<!-- ============================================================= 第25講 -->
+<h2 id="L25">第25講 講義中課題</h2>
+
+<h3>問1 — 対称三相Y結線負荷の各相電力・全電力</h3>
+<div class="problem">
+<div class="meta">回路理論A 第25講 講義中課題 問1</div>
+<p>各相の負荷が抵抗 \(R\) と誘導リアクタンス \(X\) の直列回路である対称三相Y結線負荷において、線間電圧実効値が \(V\) であるとき、各相の電力、全電力を求めよ。</p>
+<figure class="fig-small"><img src="fig/fig_L25_Ytri.png" alt="Y結線負荷(各相R+jX)と力率三角形"><figcaption>各相のインピーダンスと力率三角形(配布解答の図)</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> 有効電力は \(P=(\text{相電圧})\times(\text{相電流})\times(\text{力率})\)。第24講問1で相電流と力率が出ているので、それを掛けるだけ。全電力は1相の3倍。</div>
+
+<h4>各相の電力</h4>
+<p>相電圧 \(V/\sqrt3\)、相電流 \(\dfrac{V/\sqrt3}{\sqrt{R^2+X^2}}\)、力率 \(\cos\theta=\dfrac{R}{\sqrt{R^2+X^2}}\) を掛ける:</p>
+<div class="eq">\[ P_{\text{1相}}=\frac{V}{\sqrt3}\times\frac{\dfrac{V}{\sqrt3}}{\sqrt{R^2+X^2}}\times\frac{R}{\sqrt{R^2+X^2}}=\frac{R\,\dfrac{V^2}{3}}{R^2+X^2} \]</div>
+<h4>全電力</h4>
+<p>これを3倍して</p>
+<div class="eq">\[ P_{\text{全}}=3\times\frac{R\,\dfrac{V^2}{3}}{R^2+X^2}=\boxed{\frac{R\,V^2}{R^2+X^2}} \]</div>
+<p><strong>別の求め方:</strong> 相電流の実効値 \(I=\dfrac{V/\sqrt3}{\sqrt{R^2+X^2}}\) を使い、抵抗での消費電力 \(P_{\text{1相}}=R I^2=\dfrac{R\,V^2/3}{R^2+X^2}\) としても同じ(電力を消費するのは抵抗 \(R\) だけ、という見方)。</p>
+<div class="point-box"><strong>要点:</strong> 有効電力を消費するのは抵抗成分だけ。\(P=RI^2\)(1相)で出しても、\(P=VI\cos\theta\) で出しても一致する。全電力は必ず1相の3倍。</div>
+
+</div></details>
+
+<h3>問2 — 三相平衡回路の瞬時電力に脈動がないことの証明</h3>
+<div class="problem">
+<div class="meta">回路理論A 第25講 講義中課題 問2</div>
+<p>三相平衡回路の瞬時電力に脈動がないことを示せ。</p>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> 各相の瞬時電圧・電流(時間の関数)を \(120^\circ\) ずつずらして設定し、瞬時電力 \(p=e_ai_a+e_bi_b+e_ci_c\) を計算する。積和公式で各項を「一定項 + \(2\omega t\) の振動項」に分け、3つの振動項が打ち消し合うことを示す。</div>
+
+<h4>電圧・電流の設定</h4>
+<div class="eq">\[ e_a=\sqrt2 E\sin\omega t,\quad e_b=\sqrt2 E\sin\!\left(\omega t-\tfrac{2}{3}\pi\right),\quad e_c=\sqrt2 E\sin\!\left(\omega t-\tfrac{4}{3}\pi\right) \]</div>
+<div class="eq">\[ i_a=\sqrt2 I\sin(\omega t-\theta),\quad i_b=\sqrt2 I\sin\!\left(\omega t-\tfrac{2}{3}\pi-\theta\right),\quad i_c=\sqrt2 I\sin\!\left(\omega t-\tfrac{4}{3}\pi-\theta\right) \]</div>
+
+<h4>瞬時電力</h4>
+<p>各相の積に積和公式 \(2\sin A\sin B=\cos(A-B)-\cos(A+B)\) を使う。例えば a 相:</p>
+<div class="eq">\[ e_ai_a=2EI\sin\omega t\,\sin(\omega t-\theta)=EI\{\cos\theta-\cos(2\omega t-\theta)\} \]</div>
+<p>b 相・c 相も同様に、\(A-B=\theta\)(共通)、\(A+B\) だけが位相分ずれる:</p>
+<div class="eq">\[ e_bi_b=EI\!\left\{\cos\theta-\cos\!\left(2\omega t-\tfrac{4}{3}\pi-\theta\right)\right\},\quad e_ci_c=EI\!\left\{\cos\theta-\cos\!\left(2\omega t-\tfrac{8}{3}\pi-\theta\right)\right\} \]</div>
+<p>3つを足すと、一定項は \(3EI\cos\theta\)。振動項は</p>
+<div class="eq">\[ -EI\Big\{\cos(2\omega t-\theta)+\cos\!\left(2\omega t-\tfrac{4}{3}\pi-\theta\right)+\cos\!\left(2\omega t-\tfrac{8}{3}\pi-\theta\right)\Big\} \]</div>
+<p>この3つの余弦は、角周波数 \(2\omega\) で振幅が同じ、位相が \(\dfrac{4}{3}\pi\)(\(=\dfrac{2\pi}{3}\) と同等)ずつずれた正弦波の和。<strong>互いに \(120^\circ\) ずれた同振幅の正弦波の和はゼロ</strong>になる。よって振動項は消え</p>
+<div class="eq">\[ p=e_ai_a+e_bi_b+e_ci_c=3EI\cos\theta\;(\text{一定}) \]</div>
+<p>時間 \(t\) に依存しない一定値になるので、三相平衡回路の瞬時電力には脈動がない。∎</p>
+<div class="point-box"><strong>要点:</strong> 単相の瞬時電力は \(EI\cos\theta - EI\cos(2\omega t-\theta)\) と \(2\omega\) で脈動する。三相ではこの脈動項が3相で打ち消し合って消えるのが本質で、これが三相が送電・動力に使われる理由(トルクが一定になる等)。</div>
+
+</div></details>
+
+<!-- ============================================================= 第26講 -->
+<h2 id="EX26">第26講 演習問題</h2>
+
+<h3>問1 — 指定の縦続行列を実現する回路</h3>
+<div class="problem">
+<div class="meta">回路理論A 第26講 演習問題 問1</div>
+<p>図2(a)および(b)を組み合わせて、縦続行列 \(\begin{bmatrix}2&3\\3&5\end{bmatrix}\) を実現する具体的な回路の一例を示せ。(a),(b)はそれぞれ複数回使ってもよい。</p>
+<figure class="fig-mid"><img src="fig/fig_EX26_zu2ab.png" alt="図2(a): アドミタンスYが並列。図2(b): インピーダンスZが直列。"><figcaption>図2(a)(並列アドミタンス \(Y\))・図2(b)(直列インピーダンス \(Z\))</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> 逆問題。基本ブロック(並列 \(Y\)・直列 \(Z\))の F 行列は分かっているので、それらを縦続に並べて積が \(\begin{bmatrix}2&3\\3&5\end{bmatrix}\) になるよう素子値を決める。定石は「並列 \(Y\) → 直列 \(Z\) → 並列 \(Y'\)」の3段(π形)。</p></div>
+
+<h4>基本ブロックの F 行列</h4>
+<div class="eq">\[ \text{図2(a) 並列 }Y:\begin{bmatrix}1&0\\Y&1\end{bmatrix},\qquad \text{図2(b) 直列 }Z:\begin{bmatrix}1&Z\\0&1\end{bmatrix} \]</div>
+
+<h4>π形(並列 \(Y\)・直列 \(Z\)・並列 \(Y'\))で組む</h4>
+<div class="eq">\[ F=\begin{bmatrix}1&0\\Y&1\end{bmatrix}\begin{bmatrix}1&Z\\0&1\end{bmatrix}\begin{bmatrix}1&0\\Y'&1\end{bmatrix} =\begin{bmatrix}1+ZY' & Z\\ Y+YY'Z+Y' & YZ+1\end{bmatrix} \]</div>
+<p>これを \(\begin{bmatrix}2&3\\3&5\end{bmatrix}\) と成分ごとに等しいとおく:</p>
+<ul>
+<li>右上 \(Z=3\)</li>
+<li>右下 \(YZ+1=5 \Rightarrow 3Y+1=5 \Rightarrow Y=\dfrac{4}{3}\)</li>
+<li>左上 \(1+ZY'=2 \Rightarrow 3Y'=1 \Rightarrow Y'=\dfrac{1}{3}\)</li>
+</ul>
+<p>左下も検算:\(Y+YY'Z+Y'=\dfrac43+\dfrac43\cdot\dfrac13\cdot3+\dfrac13=\dfrac43+\dfrac43+\dfrac13=3\) ✓。よって</p>
+<div class="eq">\[ \boxed{Z=3,\quad Y=\frac{4}{3},\quad Y'=\frac{1}{3}} \]</div>
+<figure class="fig-small"><img src="fig/fig_EX26_comb.png" alt="並列Y-直列Z-並列Y'の合成回路"><figcaption>実現回路の一例(配布解答の図):左に \(Y\)、中央上に直列 \(Z\)、右に \(Y'\)。</figcaption></figure>
+<div class="point-box"><strong>要点:</strong> 与えられた行列の行列式は \(2\times5-3\times3=1\) なので可逆回路として実現可能。3段(π形)にすると未知数が \(Z,Y,Y'\) の3つになり、4成分の式(1つは検算)でちょうど決まる。素子を先に置いて積を展開 → 成分比較、が逆問題の定石。</div>
+
+</div></details>
+
+<h3>問2 — 三相星形の各相電流・力率・全電力・無効電力</h3>
+<div class="problem">
+<div class="meta">回路理論A 第26講 演習問題 問2</div>
+<p>三相星形電源を星形負荷に接続する。線間電圧は200Vで、負荷1相の抵抗 \(20\,\Omega\)、誘導性リアクタンス \(30\,\Omega\)、容量性リアクタンス \(10\,\Omega\) が直列接続されている。各相の電流および力率、三相消費される全電力および三相分合計の無効電力を求めよ。</p>
+<figure class="fig-small"><img src="fig/fig_EX26_zu3.png" alt="図3: Y結線負荷、各相に20, j30, -j10が直列"><figcaption>図3</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> まず1相のインピーダンスを合成。誘導性 \(+j30\) と容量性 \(-j10\) は虚部で足すと \(+j20\)。相電圧は線間200Vの \(1/\sqrt3\)。相電流 = 相電圧 / インピーダンス。電力は複素電力 \(P=\mathrm{Re}\{V\bar I\}\)、無効電力は \(\mathrm{Im}\)。</div>
+
+<h4>相インピーダンスと相電流</h4>
+<p>1相のインピーダンスは \(Z=20+j30-j10=20+j20\)。大きさ \(|Z|=\sqrt{20^2+20^2}=20\sqrt2\)、偏角 \(\tan^{-1}\dfrac{20}{20}=\dfrac{\pi}{4}\)。相電圧を基準にとると相電流は</p>
+<div class="eq">\[ I=\frac{V}{Z}=\frac{\dfrac{200}{\sqrt3}}{20\sqrt2\,\angle\frac{\pi}{4}}=\frac{10}{\sqrt6}\,\exp\!\left\{j\left(-\frac{\pi}{4}\right)\right\}\,[\mathrm{A}] \]</div>
+<p>力率は \(\cos\dfrac{\pi}{4}=\dfrac{1}{\sqrt2}\)(遅れ)。</p>
+
+<h4>各相の電力・全電力</h4>
+<p>1相の有効電力は \(P=\mathrm{Re}\{V\bar I\}=(\text{相電圧})(\text{相電流})\cos\theta\):</p>
+<div class="eq">\[ P=\frac{200}{\sqrt3}\times\frac{10}{\sqrt6}\times\cos\frac{\pi}{4}=\frac{200}{\sqrt3}\times\frac{10}{\sqrt6}\times\frac{1}{\sqrt2}=\frac{1000}{3}\,[\mathrm{W}] \]</div>
+<p>(\(\sqrt3\cdot\sqrt6\cdot\sqrt2=\sqrt{36}=6\) より \(\dfrac{2000}{6}=\dfrac{1000}{3}\)。)三相分は3倍:</p>
+<div class="eq">\[ 3P=\boxed{1000\,[\mathrm{W}]} \]</div>
+
+<h4>無効電力(三相分)</h4>
+<p>1相の無効電力は \(\sin\) を使う。三相分は</p>
+<div class="eq">\[ 3Q=3\,\mathrm{Im}\{V\bar I\}=3\times\frac{200}{\sqrt3}\times\frac{10}{\sqrt6}\times\sin\frac{\pi}{4}=\boxed{1000\,[\mathrm{Var}]} \]</div>
+<p>(力率角が \(\pi/4\) なので \(\cos=\sin=1/\sqrt2\) で有効・無効が同じ値になる。)</p>
+<div class="point-box"><strong>要点:</strong> 誘導性 \(+jX_L\) と容量性 \(-jX_C\) は必ず<strong>符号込みで足す</strong>(\(j30-j10=j20\))。ここを \(j40\) などにしないこと。相電圧 = 線間 / √3 の換算を最初に。</div>
+<div class="trap"><strong>つまずき:</strong> \(\dfrac{200}{\sqrt3}\cdot\dfrac{10}{\sqrt6}\cdot\dfrac{1}{\sqrt2}\) の分母 \(\sqrt3\sqrt6\sqrt2=\sqrt{36}=6\) を一気に処理する。ルートの掛け算を丁寧に。</div>
+
+</div></details>
+
+<h3>問3 — 不平衡三相と中性線・接地</h3>
+<div class="problem">
+<div class="meta">回路理論A 第26講 演習問題 問3</div>
+<p>\(E_a=100e^{j0}\,[\mathrm{V}]\)、\(E_b=100e^{-j\frac{2}{3}\pi}\,[\mathrm{V}]\)、\(E_c=100e^{-j\frac{4}{3}\pi}\,[\mathrm{V}]\) とし、\(R_a=10\,[\Omega]\)、\(R_b=5\,[\Omega]\)、\(R_c=5\,[\Omega]\) とする。</p>
+<p>(1) 右図のような回路で中性線電流 \(I_n\,[\mathrm{A}]\) を求めよ。および各相の電流 \(I_a,I_b,I_c\,[\mathrm{A}]\) を求めよ。</p>
+<p>(2) 中性線を取り去り、電源中性点を接地(電位0Vとした場合)場合の各相の電流 \(I_a',I_b',I_c'\,[\mathrm{A}]\) を求めよ。</p>
+<p>(3) 中性線を取り去り、負荷中性点を接地(電位0Vとした場合)場合の各相の電流 \(I_a'',I_b'',I_c''\,[\mathrm{A}]\) を求めよ。</p>
+<figure class="fig-mid"><img src="fig/fig_EX26_zu3circ.png" alt="不平衡三相回路: 電源Ea,Eb,Ecと負荷Ra,Rb,Rc、中性線In"><figcaption>問3の回路(配布問題の図)</figcaption></figure>
+</div>
+<details class="ans"><summary></summary><div class="body">
+
+<div class="approach"><strong>方針:</strong> (1)中性線があると各相独立でオームの法則。中性線電流は3線電流の和。(2)中性線を外して電源中性点を0Vにすると、負荷中性点に電位 \(V_n\) が現れる。KCL(\(\sum I=0\))から \(V_n\) を先に求め、各相電流を出す。(3)は「負荷にかかる電圧は(2)と変わらない」ことに気づけば計算不要。</div>
+
+<h4>(1) 中性線あり</h4>
+<p>各相独立にオームの法則(\(E-RI=0\)):</p>
+<div class="eq">\[ I_a=\frac{E_a}{R_a}=\frac{100}{10}=10,\quad I_b=\frac{E_b}{R_b}=\frac{100e^{-j\frac{2}{3}\pi}}{5}=20e^{-j\frac{2}{3}\pi},\quad I_c=\frac{E_c}{R_c}=\frac{100e^{-j\frac{4}{3}\pi}}{5}=20e^{-j\frac{4}{3}\pi} \]</div>
+<p>中性点 n に流れ込む線電流の総和が中性線電流(KCL):\(I_n=I_a+I_b+I_c\)。値を代入すると</p>
+<div class="eq">\[ I_n=10+20\!\left(-\tfrac12-j\tfrac{\sqrt3}{2}\right)+20\!\left(-\tfrac12+j\tfrac{\sqrt3}{2}\right)=10+(-10-j10\sqrt3)+(-10+j10\sqrt3)=\boxed{-10\,[\mathrm{A}]} \]</div>
+<p>(不平衡なので \(I_n\neq0\)。虚部は打ち消し、実部だけ残る。)</p>
+
+<h4>(2) 中性線なし・電源中性点接地</h4>
+<p>負荷中性点の電位を \(V_n\) とおく。各相は \(E-RI'-V_n=0\) すなわち</p>
+<div class="eq">\[ I_a'=\frac{E_a-V_n}{R_a},\quad I_b'=\frac{E_b-V_n}{R_b},\quad I_c'=\frac{E_c-V_n}{R_c},\qquad I_a'+I_b'+I_c'=0 \]</div>
+<p>和がゼロの条件に代入すると \(\dfrac{E_a-V_n}{R_a}+\dfrac{E_b-V_n}{R_b}+\dfrac{E_c-V_n}{R_c}=0\)。これを \(V_n\) について解く(ミルマンの定理):</p>
+<div class="eq">\[ V_n=\frac{\dfrac{E_a}{R_a}+\dfrac{E_b}{R_b}+\dfrac{E_c}{R_c}}{\dfrac{1}{R_a}+\dfrac{1}{R_b}+\dfrac{1}{R_c}}=\frac{1}{5}(E_a+2E_b+2E_c) \]</div>
+<p>(分母 \(\dfrac1{10}+\dfrac15+\dfrac15=\dfrac12\)、分子を通分すると \(\dfrac{1}{10}(E_a+2E_b+2E_c)\)、割って \(\dfrac15(E_a+2E_b+2E_c)\)。)数値では \(E_a+2E_b+2E_c=100+2(-50-j50\sqrt3)+2(-50+j50\sqrt3)=100-100-100=-100\)、よって \(V_n=-20\,\mathrm{V}\)。各相電流は</p>
+<div class="eq">\[ I_a'=\frac{E_a-V_n}{R_a}=\frac{100-(-20)}{10}=\boxed{12\,[\mathrm{A}]} \]</div>
+<div class="eq">\[ I_b'=\frac{E_b-V_n}{R_b}=\frac{(-50-j50\sqrt3)+20}{5}=\frac{-30-j50\sqrt3}{5}=\boxed{-6-j10\sqrt3\,[\mathrm{A}]} \]</div>
+<div class="eq">\[ I_c'=\frac{E_c-V_n}{R_c}=\frac{(-50+j50\sqrt3)+20}{5}=\frac{-30+j50\sqrt3}{5}=\boxed{-6+j10\sqrt3\,[\mathrm{A}]} \]</div>
+
+<h4>(3) 中性線なし・負荷中性点接地</h4>
+<p>接地点を電源中性点から負荷中性点に変えても、<strong>負荷 \(R_a,R_b,R_c\) の両端にかかる電圧は(2)と変わらない</strong>(基準電位をどこに置くかの違いだけで、素子間の電位差は不変)。よって電流も同じ:</p>
+<div class="eq">\[ I_a''=I_a'=12,\quad I_b''=I_b'=-6-j10\sqrt3,\quad I_c''=I_c'=-6+j10\sqrt3\,[\mathrm{A}] \]</div>
+<div class="point-box"><strong>要点:</strong> (1)の \(I_n=-10\,\mathrm{A}\) は「電源と負荷の中性点を両方接地すれば、その電流を監視して不平衡を検出できる」ことを意味する。(2)は<strong>ミルマンの定理</strong>(複数の枝が1つの節点に集まるときの節点電位)そのもの。(3)は「電流は電位差で決まり、基準点(接地点)の取り方には依存しない」という一般原則で計算不要。</div>
+<div class="trap"><strong>つまずき:</strong> \(E_b=100e^{-j2\pi/3}=100(-\tfrac12-j\tfrac{\sqrt3}{2})=-50-j50\sqrt3\)。指数形と直交形の変換で \(\sin,\cos\) の符号を正確に。(2)で \(V_n\) を求めずにいきなり各相を計算しようとすると解けない — <strong>先に節点電位 \(V_n\) を出す</strong>のが鍵。</div>
+
+</div></details>
+
+<hr>
+<p style="color:#666;font-size:.9em;">全15問。問題文は配布PDFから書き起こし、図は配布PDFから切り出して掲載。解答は配布された公式解答をもとに途中式・理由づけを補ったもの。間違えた問題は <a href="../mistakes.md">mistakes.md</a> に記録して直前見直しで再出題すること。</p>
+
+</body>
+</html>

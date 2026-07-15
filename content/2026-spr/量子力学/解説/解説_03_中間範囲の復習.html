@@ -2,41 +2,45 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>量子力学 - 中間範囲の期末向け圧縮復習 (§1〜3.1.2)</title>
+<title>量子力学 §1〜§3.1.2 中間範囲の圧縮復習 — 期末対策</title>
 <style>
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
   font-size: 16px;
-  line-height: 1.7;
-  max-width: 760px;
+  line-height: 1.75;
+  max-width: 780px;
   margin: 2em auto;
   padding: 0 1em;
   color: #222;
   background: #fff;
 }
 h1 {
-  font-size: 1.6em;
+  font-size: 1.7em;
   border-bottom: 2px solid #333;
   padding-bottom: 0.3em;
 }
 h2 {
-  font-size: 1.3em;
-  margin-top: 2em;
+  font-size: 1.35em;
+  margin-top: 2.5em;
   color: #333;
-  border-left: 5px solid #1976d2;
+  border-left: 6px solid #1976d2;
   padding-left: 0.5em;
 }
 h3 {
   font-size: 1.1em;
-  margin-top: 1.5em;
+  margin-top: 1.6em;
   color: #444;
 }
-h4 { font-size: 1.0em; color: #555; margin-top: 1.2em; }
-ol, ul { padding-left: 1.5em; }
-li { margin: 0.35em 0; }
+h4 {
+  font-size: 1.0em;
+  margin-top: 1.2em;
+  color: #555;
+}
+ol, ul { padding-left: 1.6em; }
+li { margin: 0.4em 0; }
 code {
   background: #f4f4f4;
-  padding: 0.1em 0.3em;
+  padding: 0.1em 0.35em;
   border-radius: 3px;
   font-size: 0.9em;
 }
@@ -56,6 +60,12 @@ code {
   background: #ffebee;
   border-left: 4px solid #e53935;
   padding: 0.8em 1em;
+  margin: 1em 0;
+}
+.derivation {
+  background: #f3f8ff;
+  border-left: 4px solid #1976d2;
+  padding: 0.8em 1.1em;
   margin: 1em 0;
 }
 .roadmap-section {
@@ -80,490 +90,521 @@ code {
   padding-top: 0.5em;
   border-top: 1px dashed #ccc;
 }
-table { border-collapse: collapse; margin: 1em 0; width: 100%; font-size: 0.95em; }
-th, td { border: 1px solid #999; padding: 0.4em 0.8em; text-align: left; vertical-align: top; }
+table { border-collapse: collapse; margin: 1em 0; font-size: 0.95em; }
+th, td { border: 1px solid #999; padding: 0.4em 0.8em; }
 th { background: #f0f0f0; }
-.tag {
+.badge {
   display: inline-block;
+  background: #1976d2;
+  color: #fff;
   font-size: 0.75em;
   padding: 0.1em 0.5em;
   border-radius: 3px;
-  vertical-align: middle;
   margin-left: 0.3em;
+  vertical-align: middle;
 }
-.tag-hot { background: #d32f2f; color: #fff; }
-.tag-mid { background: #f57c00; color: #fff; }
-.tag-low { background: #757575; color: #fff; }
-.answer-template {
-  background: #e3f2fd;
-  border-left: 4px solid #1976d2;
-  padding: 0.8em 1em;
-  margin: 1em 0;
-  font-size: 0.95em;
+.badge.star3 { background: #e53935; }
+.badge.star2 { background: #fb8c00; }
+.badge.star1 { background: #757575; }
+.spine {
+  background: linear-gradient(90deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%);
+  border: 2px solid #f57c00;
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  margin: 1.5em 0;
 }
-.answer-template h4 { color: #1565c0; margin-top: 0; }
-.derivation {
+.spine h4 { margin-top: 0; color: #e65100; }
+.problem {
   background: #fafafa;
-  border: 1px solid #ddd;
-  padding: 0.8em 1em;
-  margin: 1em 0;
-  border-radius: 4px;
-}
-.derivation ol { padding-left: 1.4em; }
-.compact-box {
-  background: #f9f9f9;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  padding: 0.8em 1em;
+  border: 1px dashed #999;
+  padding: 0.8em 1.1em;
   margin: 1em 0;
 }
-.compact-box h4 { margin: 0 0 0.4em 0; }
+.problem strong { color: #1565c0; }
+.solstep { margin: 0.6em 0; padding-left: 0.6em; border-left: 3px solid #90caf9; }
+.template {
+  background: #ede7f6;
+  border-left: 4px solid #5e35b1;
+  padding: 0.8em 1.1em;
+  margin: 1em 0;
+}
+.template h4 { margin-top: 0; color: #4527a0; }
 </style>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 
-<h1>量子力学 中間範囲 (§1〜3.1.2) — 期末向け圧縮復習</h1>
+<h1>量子力学 §1〜§3.1.2 中間範囲の圧縮復習 — 期末対策</h1>
+<div style="border:2px solid #c0392b; background:#fdecea; color:#922b21; padding:12px 16px; border-radius:8px; margin:12px 0; font-weight:bold;">⚠️ 参考資料（課題外）：中間範囲（Born解釈・Ehrenfest・確率流など）は第8〜11回の課題に含まれないため、今年の期末（課題として出た問題のみ）の試験範囲には入りません。参考用に残しています。</div>
 
-<p>第1〜7回の内容を <strong>期末で問われる所だけ</strong> に絞って再構成。中間で既習なので、<strong>頻出 (Born・Ehrenfest・確率流・無限井戸) を厚く、道具立ては要点だけ</strong> に圧縮する。</p>
+<p>担当: 宗田／電生2年。第1〜7回（波の数学 → Schrödinger方程式 → 確率解釈 → 期待値 → 無限井戸）の圧縮復習。<strong>期末でもこの範囲から「問1: Born解釈＋制約」と「Ehrenfest型の期待値時間発展」が毎年ヒットする。</strong>この2本を厚く、道具立て（波の数学・SE構築・期待値定義）は要点だけに絞った。</p>
+
+<div class="spine">
+<h4>この範囲を貫く「マスター技」— 1つの操作で3つの定理が出る</h4>
+<p>連続の式・Ehrenfest定理・エルミート性は、全部<strong>同じ4手順</strong>で証明できる。丸暗記ではなくこの手順を紙で追えば復元できる:</p>
+<ol>
+<li><strong>時間微分</strong>: 求めたい量（\(P=|\psi|^2\) や \(\langle\hat O\rangle\)）を \(t\) で微分し、\(\partial_t\psi\) と \(\partial_t\psi^*\) を出す</li>
+<li><strong>SE代入</strong>: \(\partial_t\psi=\dfrac{1}{i\hbar}\hat H\psi=\dfrac{i\hbar}{2m}\partial_x^2\psi-\dfrac{i}{\hbar}V\psi\)（と複素共役）で時間微分を空間微分に置換</li>
+<li><strong>部分積分</strong>: \(\partial_x^2\) を \(\psi^*\) 側へ移す</li>
+<li><strong>境界項ゼロ・V項相殺</strong>: \(|x|\to\infty\) で \(\psi\to0\) だから境界項は消え、\(V\) が実数だから \(V^*-V=0\) で消える</li>
+</ol>
+<p>「\(\partial_t\psi\) を SE で置き換える → 部分積分 → 境界とVが消える」。この一連が本範囲の証明問題の <strong>ほぼ全て</strong>。</p>
+</div>
 
 <!-- ============ 学習ロードマップ ============ -->
 <section class="roadmap-section">
   <h2 style="border:none;padding:0;margin-top:0;">学習ロードマップ</h2>
-  <p>期末頻出度と依存関係から決めた順序。<strong>頻出3本 (Born・Ehrenfest・確率流) は導出まで再現できるように</strong>。井戸は導出3手順のパターン化。他は要点＋式のみ。</p>
-
+  <p>下の順で進む。<strong>前提依存を最優先</strong>に並べた（道具立て → 確率解釈 → その時間発展 → 束縛状態）。★★★は過去問で毎年出る最重要、★は圧縮のみ。</p>
   <ol class="roadmap">
     <li>
-      <strong>1. Born解釈とその制約 <span class="tag tag-hot">★★★ 期末問1 鉄板</span></strong> — \(|\psi|^2\)=確率密度。規格化・可積分性から4条件が出る。<br>
-      <span class="why">なぜ最初: 期末問1でほぼ確実に出る。文章で書ける定型を最優先。</span>
+      <strong>波の数学（道具立て）</strong><span class="badge star1">★ 圧縮</span><br>
+      波動方程式・分散関係 \(\omega=vk\)・フーリエ変換・\(\delta\) 関数。定在波 \(\to\) 波数量子化の原型。<br>
+      <span class="why">なぜ最初: 「波を重ね合わせる数学」が量子力学の土台。以降すべての前提</span>
     </li>
     <li>
-      <strong>2. 確率の連続の式・確率流 <span class="tag tag-hot">★★★</span></strong> — \(\partial_t P + \partial_x j = 0\)。Bornの規格化が全時刻で保たれる根拠。<br>
-      <span class="why">なぜここ: Bornの「制約」の裏付け。導出は連立問題として頻出。</span>
+      <strong>Schrödinger方程式の構築</strong><span class="badge star2">★★ 圧縮</span><br>
+      演算子置換 \(\hat p=\frac{\hbar}{i}\partial_x,\ \hat E=i\hbar\partial_t\) で古典波動方程式から SE を作る。<br>
+      <span class="why">なぜここ: 以降の全導出で使う SE の出所を押さえる</span>
     </li>
     <li>
-      <strong>3. 期待値と Ehrenfest 型 <span class="tag tag-hot">★★★ 2006/2007/2018本試</span></strong> — \(\frac{d\langle x\rangle}{dt}=\frac{\langle\hat p\rangle}{m}\)、\(\frac{d\langle\hat p\rangle}{dt}=-\langle\frac{dV}{dx}\rangle\)。<br>
-      <span class="why">なぜここ: 期末問2の別型で毎年のように出る。導出のパーツは確率流と同じ (SE代入＋部分積分)。</span>
+      <strong>Born解釈とその制約</strong><span class="badge star3">★★★ 問1鉄板</span><br>
+      \(|\psi|^2\)＝位置測定の確率密度。制約は確率解釈（可積分性）が課す。<br>
+      <span class="why">なぜここ: 期末問1で毎年出題。答案定型文を丸ごと用意する</span>
     </li>
     <li>
-      <strong>4. 無限障壁井戸 (標準・対称) <span class="tag tag-mid">★★</span></strong> — 3手順で解ける。エネルギー式と規格化定数の場合分けだけ暗記。<br>
-      <span class="why">なぜここ: パターン化さえできれば安定得点源。期末では2電子問題の前提として登場。</span>
+      <strong>確率の連続の式・確率流・保存3条件</strong><span class="badge star3">★★★</span><br>
+      \(j=\frac{\hbar}{2mi}(\psi^*\partial_x\psi-\partial_x\psi^*\psi)\)、\(\partial_tP+\partial_xj=0\)。マスター技の完全導出。<br>
+      <span class="why">なぜここ: Born解釈の帰結（規格化が時間で保たれる根拠）。導出そのものが得点源</span>
     </li>
     <li>
-      <strong>5. 道具立て (波動方程式・FT・δ・SE構築・不確定性) <span class="tag tag-low">要点のみ</span></strong> — 式一覧と使いどころだけ。<br>
-      <span class="why">なぜ最後: 単独で問われる可能性は低い。他の要点の道具として動員される。</span>
+      <strong>期待値の定義と不確定性</strong><span class="badge star2">★★ 圧縮</span><br>
+      \(\langle\hat O\rangle=\int\psi^*\hat O\psi\,dx\)、\(\Delta x\,\Delta p\ge\hbar/2\)。<br>
+      <span class="why">なぜここ: Ehrenfest の前提道具。期待値の書き方を確定させる</span>
+    </li>
+    <li>
+      <strong>Ehrenfest型の期待値時間発展</strong><span class="badge star3">★★★ 頻出</span><br>
+      \(\frac{d\langle x\rangle}{dt}=\frac{\langle\hat p\rangle}{m}\)、\(\frac{d\langle\hat p\rangle}{dt}=-\langle\frac{dV}{dx}\rangle\)、\(m\frac{d^2\langle x\rangle}{dt^2}=-\langle\frac{dV}{dx}\rangle\)。<br>
+      <span class="why">なぜここ: 期末で頻出の証明問題。期待値が古典Newton方程式に従うことを示す</span>
+    </li>
+    <li>
+      <strong>無限障壁量子井戸（範囲の到達点）</strong><span class="badge star3">★★★ 最重要ヤマ</span><br>
+      標準井戸 \(u_n=\sqrt{2/a}\sin(n\pi x/a)\)、\(E_n=\frac{\hbar^2n^2\pi^2}{2ma^2}\)、対称井戸の偶奇。<br>
+      <span class="why">なぜ最後: 時間に依存しないSE＋境界条件＋規格化の総合問題。範囲の最終目的地</span>
     </li>
   </ol>
-
-  <h3>出題予測 (期末での問われ方)</h3>
+  <h3>出題予測（宗田・電生、過去問より）</h3>
   <table>
-    <tr><th>問題タイプ</th><th>該当要点</th><th>典拠</th></tr>
-    <tr><td>語句説明・論述</td><td>Born解釈＋制約</td><td>2006-2018全年度の問1</td></tr>
-    <tr><td>導出 (期待値の時間微分)</td><td>Ehrenfest 3式</td><td>2006(3), 2007(2), 2018本試(3)</td></tr>
-    <tr><td>導出 (確率保存)</td><td>連続の式・確率流</td><td>Born解釈の制約の根拠として</td></tr>
-    <tr><td>計算 (井戸の \(u_n, E_n\))</td><td>無限障壁井戸</td><td>2008(4), 2018救済(4) の1粒子部分</td></tr>
-    <tr><td>短答 (交換子・不確定性・演算子形)</td><td>道具立て</td><td>穴埋め・小問での動員</td></tr>
+    <tr><th>問題タイプ</th><th>該当要点</th><th>出典</th></tr>
+    <tr><td>説明問題（最頻出）</td><td>要点3: Born解釈とその制約</td><td>2006〜2018 全年度の問1</td></tr>
+    <tr><td>証明問題（頻出）</td><td>要点6: Ehrenfest型 \(d\langle x\rangle/dt,\ d\langle p\rangle/dt\)、保存量条件</td><td>2006(3), 2007(2), 2018本試(3)</td></tr>
+    <tr><td>導出問題</td><td>要点4: 連続の式・確率流 \(j\)</td><td>第4回演習3〜7（範囲の核）</td></tr>
+    <tr><td>計算問題</td><td>要点7: 無限井戸の \(E_n,u_n\)（境界条件＋規格化）</td><td>第7回演習 Q7, Q8</td></tr>
+    <tr><td>短答・穴埋め</td><td>要点1,2,5: 分散関係、演算子置換、\(\Delta x\Delta p\ge\hbar/2\)</td><td>各回演習</td></tr>
   </table>
 </section>
 
-<!-- ============ 深掘り 1: Born解釈 ============ -->
+<!-- ============ 1 ============ -->
 <section>
-  <h2>1. Born解釈とその制約 <span class="tag tag-hot">★★★</span></h2>
+  <h2>1. 波の数学（道具立て） <span class="badge star1">★ 圧縮</span></h2>
 
   <div class="key-point">
-    <strong>Born解釈:</strong> 波動関数 \(\psi(x,t)\) の絶対値の2乗 \(|\psi(x,t)|^2 = \psi^*\psi\) は、時刻 \(t\) に位置 \(x\) で粒子を見出す<strong>確率密度</strong>である。
-  </div>
-
-  <h3>アナロジー (電気系)</h3>
-  <div class="example">
-    <p>電磁気の \(|E|^2\) が電磁波のエネルギー密度に対応するのと同じ構造。<strong>場の振幅の2乗が「観測される密度」</strong>。ただしBornでは「エネルギー密度」ではなく「確率密度」に読み替える。振幅 \(\psi\) 自体は複素で直接観測できないが、絶対値2乗は実数の観測量になる、という点も電磁波と同じ。</p>
-  </div>
-
-  <h3>Bornが要求する \(\psi\) への制約 (4つ)</h3>
-  <p>「\(|\psi|^2\) が確率密度である」と言うためには、\(\psi\) が数学的にちゃんとしていないといけない。この制約は <strong>Schrödinger方程式が課すのではなく、確率解釈 (可積分性) が課す</strong> 点が最重要ポイント。</p>
-
-  <div class="compact-box">
-    <h4>制約4条件 (答案に書く順)</h4>
-    <ol>
-      <li><strong>規格化可能</strong>: \(\displaystyle \int_{-\infty}^{\infty}|\psi(x,t)|^2\,dx = 1\) が有限で全時刻で成立。全空間で粒子は必ず見つかる、という要請。</li>
-      <li><strong>無限遠での消失</strong>: \(|x|\to\infty\) で \(\psi\to 0\)。①の可積分性の必要条件。</li>
-      <li><strong>連続性</strong>: \(\psi(x,t)\) と \(\partial_x\psi(x,t)\) が \(x\) について連続。運動エネルギー \(-\frac{\hbar^2}{2m}\partial_x^2\psi\) が定義できるため。</li>
-      <li><strong>一価性</strong>: \(\psi(x,t)\) は各 \((x,t)\) で1つの値。確率密度が1つに決まるため。</li>
-    </ol>
-  </div>
-
-  <h3>典型問題と答案パターン</h3>
-
-  <div class="answer-template">
-    <h4>答案定型 (期末問1「Bornの解釈を述べ、それが波動関数にもたらす制約について記述しなさい」)</h4>
-    <p>波動関数 \(\psi(x,t)\) に対する Born の解釈とは、\(|\psi(x,t)|^2 = \psi^*(x,t)\psi(x,t)\) が時刻 \(t\) に粒子を位置 \(x\) の近傍 \(dx\) に見出す確率密度を表す、というものである。すなわち区間 \([a,b]\) で粒子が観測される確率は</p>
-    \[
-    P([a,b],t) = \int_a^b |\psi(x,t)|^2\, dx
-    \]
-    <p>で与えられる。この確率解釈が成立するためには、\(\psi\) は次の制約を満たす必要がある:</p>
-    <ol>
-      <li>全空間で規格化可能であること: \(\int_{-\infty}^{\infty}|\psi|^2\,dx = 1\)。</li>
-      <li>\(|x|\to\infty\) で \(\psi\to 0\) となること (可積分性)。</li>
-      <li>\(\psi\) およびその導関数 \(\partial_x\psi\) が連続であること。</li>
-      <li>\(\psi\) が一価関数であること。</li>
-    </ol>
-    <p>これらは Schrödinger 方程式が数学的に要求するものではなく、\(|\psi|^2\) を確率密度と解釈する要請から従うものである。</p>
-  </div>
-
-  <div class="caution">
-    <strong>誤解しやすい点:</strong>
+    <strong>この節の要点（暗記の最小セット）:</strong>
     <ul>
-      <li>「制約はSchrödinger方程式から出る」と書くと減点。<strong>確率解釈 (可積分性) が課す</strong>と書く。</li>
-      <li>平面波 \(e^{i(kx-\omega t)}\) は SE を満たすが \(\int|\psi|^2 dx=\infty\) で規格化不能 → 単独では Born解釈が成り立たない。波束にして初めて意味を持つ。</li>
-      <li>\(|\psi|^2\) は「確率」ではなく<strong>確率密度</strong>。次元は \([x]^{-1}\)。「確率」は積分してはじめて得られる。</li>
+      <li>弦の波動方程式 \(\partial_t^2A=v^2\partial_x^2A\)、\(v=\sqrt{T/\rho}\)（\(T\): 張力、\(\rho\): 線密度）</li>
+      <li>平面波 \(e^{i(kx-\omega t)}\) を代入 \(\Rightarrow\) 分散関係 \(\omega=vk\)</li>
+      <li>固定端の定在波 \(\sin kL=0\Rightarrow k_n=\dfrac{n\pi}{L}\)（<strong>量子化の原型</strong>）</li>
+      <li>フーリエ変換対と \(\delta\) 関数（下記）</li>
     </ul>
   </div>
 
-  <p class="bridge">→ この「規格化 \(\int|\psi|^2 dx=1\) が全時刻で成立する」という制約は自明ではない。時間発展させても本当に1のまま保たれるのか? それを保証するのが次の <strong>確率の連続の式</strong>。</p>
+  <h3>フーリエ変換と \(\delta\) 関数（対称規約）</h3>
+
+  \[ f(x)=\frac{1}{\sqrt{2\pi}}\int A(k)\,e^{ikx}\,dk \]
+  \[ A(k)=\frac{1}{\sqrt{2\pi}}\int f(x)\,e^{-ikx}\,dx \]
+  \[ \delta(k-k')=\frac{1}{2\pi}\int_{-\infty}^{\infty} e^{i(k-k')x}\,dx \]
+  \[ \int_{-\infty}^{\infty}\delta(x)\,dx=1,\qquad \int A(k)\,\delta(k-k')\,dk=A(k') \]
+
+  <p>Parseval（規格化保存の根拠）:</p>
+  \[ \int |f(x)|^2\,dx=\int |A(k)|^2\,dk \]
+
+  <div class="example">
+    <strong>電気系アナロジー:</strong> 弦の定在波 \(k_n=n\pi/L\) は、両端短絡した伝送線路に立つ定在波と同じ。線路長 \(L\) に半波長の整数倍が収まる条件から、共振周波数が飛び飛びになる。「境界条件が波数を離散化する」というこの構図が、後の無限井戸のエネルギー量子化にそっくりそのまま効いてくる。
+  </div>
+
+  <div class="example">
+    <strong>de Broglie で「波の数学」を粒子へ:</strong> \(p=\hbar k\)（\(\hbar\): 換算プランク定数）を波数分布に代入すると、フーリエ変換の帯域-時間不確定性 \(\Delta x\cdot\Delta k\gtrsim1\) がそのまま
+    \[ \Delta x\cdot\Delta p>\hbar \]
+    になる。不確定性原理はまず「波の広がりの数学的事実」として現れる。
+  </div>
+
+  <div class="caution">
+    <strong>混同しやすい規約:</strong> フーリエ変換は順逆とも \(1/\sqrt{2\pi}\)（対称規約）だが、\(\delta\) 関数の積分表示は \(1/2\pi\)。係数の \(2\pi\) の割り振りを取り違えないこと。
+  </div>
+
+  <p class="bridge">→ 次: この「波の数学」に de Broglie/Einstein を接続し、演算子置換で Schrödinger 方程式を組み立てる。</p>
 </section>
 
-<!-- ============ 深掘り 2: 確率の連続の式 ============ -->
+<!-- ============ 2 ============ -->
 <section>
-  <h2>2. 確率の連続の式・確率流 <span class="tag tag-hot">★★★</span></h2>
+  <h2>2. Schrödinger方程式の構築 <span class="badge star2">★★ 圧縮</span></h2>
 
   <div class="key-point">
-    <strong>連続の式:</strong> \(\displaystyle \partial_t P + \partial_x j = 0\)、ここで <br>
-    <strong>確率流密度:</strong> \(\displaystyle j(x,t) = \frac{\hbar}{2mi}\left(\psi^*\partial_x\psi - \partial_x\psi^*\cdot\psi\right)\)。<br>
-    これが成立すれば、全空間の確率 \(\int|\psi|^2 dx\) は時間によらず一定 (=1のまま)。
+    <strong>核心の道具 — 演算子置換:</strong>
+    \[ \hat p=\frac{\hbar}{i}\frac{\partial}{\partial x},\qquad \hat E=i\hbar\frac{\partial}{\partial t} \]
+    <p>これを「エネルギー-運動量の関係式」に代入すれば、波動方程式が機械的に作れる。</p>
   </div>
 
-  <h3>アナロジー (電磁気)</h3>
-  <div class="example">
-    <p>電荷保存則 \(\partial_t\rho + \nabla\cdot\mathbf{J} = 0\) と<strong>まったく同じ形</strong>。「電荷密度 \(\rho\) と電流密度 \(\mathbf{J}\)」を「確率密度 \(P=|\psi|^2\) と確率流 \(j\)」に置き換えたもの。ある領域で確率が減った分は、境界を流れ出す確率流でちょうど補われる。</p>
-    <p>参考: 平面波 \(\psi = A_p e^{i(px-Et)/\hbar}\) を代入すると \(j = \frac{p}{m}|A_p|^2 = v \cdot P\)。<strong>確率流=確率密度×速度</strong>となり古典的な直感と一致。</p>
-  </div>
+  <h3>作り方（3ステップ）</h3>
 
-  <h3>導出 (期末で頻出) — 7ステップ</h3>
   <div class="derivation">
-    <ol>
-      <li><strong>時間微分</strong>: \(\partial_t P = \partial_t(\psi^*\psi) = (\partial_t\psi^*)\psi + \psi^*(\partial_t\psi)\)</li>
-      <li><strong>SE で \(\partial_t\psi\) を書き換える</strong>: \(i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\partial_x^2\psi + V\psi\) より
-      \[ \partial_t\psi = \frac{i\hbar}{2m}\partial_x^2\psi - \frac{i}{\hbar}V\psi \]
-      複素共役を取って
-      \[ \partial_t\psi^* = -\frac{i\hbar}{2m}\partial_x^2\psi^* + \frac{i}{\hbar}V^*\psi^* \]</li>
-      <li><strong>代入して整理</strong>: 上2式を1に代入
-      \[ \partial_t P = \frac{i\hbar}{2m}\left(\psi^*\partial_x^2\psi - \partial_x^2\psi^*\cdot\psi\right) - \frac{i}{\hbar}(V-V^*)|\psi|^2 \]</li>
-      <li><strong>Vの実数性 \(V^*=V\)</strong> より第2項が消える。</li>
-      <li><strong>全微分形に書く</strong>: 恒等式
-      \[ \partial_x(\psi^*\partial_x\psi - \partial_x\psi^*\cdot\psi) = \psi^*\partial_x^2\psi - \partial_x^2\psi^*\cdot\psi \]
-      (中間の交差項 \(\partial_x\psi^*\partial_x\psi\) が相殺される) を使う。よって
-      \[ \partial_t P = \frac{i\hbar}{2m}\partial_x\left(\psi^*\partial_x\psi - \partial_x\psi^*\cdot\psi\right) \]</li>
-      <li><strong>確率流 \(j\) を定義</strong>: 符号を整えて \(-\partial_x j\) の形に
-      \[ j := \frac{\hbar}{2mi}\left(\psi^*\partial_x\psi - \partial_x\psi^*\cdot\psi\right) = -\frac{i\hbar}{2m}\left(\psi^*\partial_x\psi - \partial_x\psi^*\cdot\psi\right) \]
-      と置くと \(\partial_t P + \partial_x j = 0\)。</li>
-      <li><strong>全空間積分</strong>: 両辺を \(-\infty\to\infty\) で積分。\(\psi\to 0\) at \(|x|\to\infty\) なので \(j(\pm\infty)=0\)。よって
-      \[ \frac{d}{dt}\int_{-\infty}^{\infty}|\psi|^2 dx = -[j]_{-\infty}^{\infty} = 0 \]
-      規格化が保たれる。</li>
-    </ol>
+    <p><strong>(1)</strong> 平面波 \(\phi=Ae^{i(kx-\omega t)}\) に \(E=\hbar\omega,\ p=\hbar k\) を入れると位相が \(\dfrac{px-Et}{\hbar}\) になり</p>
+    \[ \phi=A\,e^{i(px-Et)/\hbar} \]
+    <p><strong>(2)</strong> この \(\phi\) に演算子置換を作用させると \(\hat p\phi=p\phi\)、\(\hat E\phi=E\phi\)（固有値方程式）。</p>
+    <p><strong>(3)</strong> 非相対論のエネルギー関係 \(E=\dfrac{p^2}{2m}\) に置換を当てはめる（両辺を \(\psi\) に作用させる）と自由粒子の SE:</p>
+    \[ i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} \]
+    <p>ポテンシャル \(V(x)\) を加える（\(E=\frac{p^2}{2m}+V\)）と一般の SE:</p>
+    \[ i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V(x)\psi \]
   </div>
 
-  <div class="compact-box">
-    <h4>確率保存が成立する3条件 (暗記)</h4>
+  <div class="example">
+    <strong>情報系アナロジー:</strong> 演算子置換は「時間領域 \(\leftrightarrow\) 周波数領域」の対応と同じ。フーリエ変換で \(\partial_t\to i\omega\) と置くのと同型で、微分演算が観測量（エネルギー・運動量）に化ける。SE は「確率振幅 \(\psi\) の伝搬方程式」で、拡散方程式に虚数単位 \(i\) が付いた形（拡散ではなく位相回転で広がる）。
+  </div>
+
+  <div class="caution">
+    <strong>誤解しやすい点:</strong> ステップ(3)で「\(\phi\) で割る」＝非自明解を前提にしている。また質量ゼロ \(E=pc\) だと Klein-Gordon 型（相対論）になり SE とは別物。中間範囲は非相対論の SE。
+  </div>
+
+  <p class="bridge">→ 次: この \(\psi\) を「確率の波」と読み替える。ここから期末の本命ゾーン。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2>3. Born解釈とその制約 <span class="badge star3">★★★ 問1で毎年出る</span></h2>
+
+  <div class="key-point">
+    <strong>Born解釈:</strong>
+    \[ P(x,t)=|\psi(x,t)|^2=\psi^*\psi \]
+    は、時刻 \(t\) に粒子を位置 \(x\sim x+dx\) に見出す<strong>確率密度</strong>。\(\psi\) 自体は観測できず、絶対値2乗のみが物理的意味を持つ。
+  </div>
+
+  <div class="template">
+    <h4>答案定型文（そのまま書ける形）</h4>
+    <p>波動関数 \(\psi(x,t)\) に対し、\(|\psi(x,t)|^2\,dx\) は時刻 \(t\) に粒子を位置 \(x\sim x+dx\) の範囲に見出す確率を表す（確率密度）。この確率解釈が成立するために \(\psi\) には次の制約が課される:</p>
+    <ol>
+      <li><strong>規格化可能（自乗可積分）:</strong> \(\displaystyle\int_{-\infty}^{\infty}|\psi|^2\,dx=1\)（全確率が1に規格化できる）</li>
+      <li><strong>局在性:</strong> \(|x|\to\infty\) で \(\psi\to0\)（さもなくば積分が発散する）</li>
+      <li><strong>連続性:</strong> \(\psi\) および \(\partial_x\psi\) が連続（確率密度・確率流が滑らかに定義される）</li>
+      <li><strong>一価性:</strong> \(\psi\) は各点で一意（同一点で2つの値を取らない）</li>
+    </ol>
+    <p><strong>要点（採点で効く一文）:</strong> これらの制約は Schrödinger 方程式そのものが課すのではなく、<strong>確率解釈（可積分性の要請）から</strong>導かれる。</p>
+  </div>
+
+  <div class="example">
+    <strong>なぜ制約が必要か（具体）:</strong> 平面波 \(\psi=Ae^{i(px-Et)/\hbar}\) は \(|\psi|^2=|A|^2\)＝一定で、\(\int|\psi|^2dx=\infty\)。全空間で確率が発散するので<strong>規格化不能＝そのままでは物理的状態でない</strong>。だから現実の粒子は必ず「局在した波束」（多数の平面波の重ね合わせ）で表す。規格化可能な \(\psi\) なら \(\tilde\psi=\psi/\sqrt{C}\)（\(C=\int|\psi|^2dx\)）で規格化する。
+  </div>
+
+  <div class="caution">
+    <strong>試験での落とし穴:</strong>
+    <ul>
+      <li>「\(\psi\) が確率」と書く \(\to\) 誤り。確率密度は \(|\psi|^2\)。\(\psi\) は確率<em>振幅</em>。</li>
+      <li>制約の出所を「SE が要求する」と書く \(\to\) 減点。<strong>確率解釈（可積分性）が要求する</strong>と明記する。</li>
+      <li>\(\partial_x\psi\) の連続性は、無限大ポテンシャルの壁では要求されない（無限井戸の端で \(\psi'\) が飛ぶのはこのため）。一言添えると加点。</li>
+    </ul>
+  </div>
+
+  <p class="bridge">→ 次: 制約①「規格化=1」が<strong>時間が経っても</strong>保たれることを示す。これが確率の連続の式。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2>4. 確率の連続の式・確率流・保存3条件 <span class="badge star3">★★★</span></h2>
+
+  <div class="key-point">
+    <strong>確率流密度:</strong>
+    \[ j(x,t)=\frac{\hbar}{2mi}\left(\psi^*\frac{\partial\psi}{\partial x}-\frac{\partial\psi^*}{\partial x}\,\psi\right) \]
+    <strong>確率の連続の式:</strong>
+    \[ \frac{\partial P}{\partial t}+\frac{\partial j}{\partial x}=0 \]
+    <p>電荷保存の連続の式 \(\partial_t\rho+\partial_x J=0\) と全く同じ形。\(P\) が「確率の密度」、\(j\) が「確率の流れ」。</p>
+  </div>
+
+  <h3>完全導出（マスター技の代表例）</h3>
+
+  <div class="derivation">
+    <p><strong>手順1（時間微分）:</strong> \(P=\psi^*\psi\) を \(t\) で微分:</p>
+    \[ \frac{\partial P}{\partial t}=\frac{\partial\psi^*}{\partial t}\psi+\psi^*\frac{\partial\psi}{\partial t} \]
+    <p><strong>手順2（SE代入）:</strong> SE から \(\partial_t\psi=\dfrac{i\hbar}{2m}\partial_x^2\psi-\dfrac{i}{\hbar}V\psi\)、複素共役は \(\partial_t\psi^*=-\dfrac{i\hbar}{2m}\partial_x^2\psi^*+\dfrac{i}{\hbar}V^*\psi^*\)。代入すると</p>
+    \[ \frac{\partial P}{\partial t}=\frac{i\hbar}{2m}\bigl(\psi^*\partial_x^2\psi-\partial_x^2\psi^*\,\psi\bigr)+\frac{i}{\hbar}\bigl(V^*-V\bigr)\psi^*\psi \]
+    <p><strong>手順3（V項相殺）:</strong> ポテンシャルは実数 \(V^*=V\) なので第2項は消える。</p>
+    <p><strong>手順4（全微分形に）:</strong> 恒等式 \(\psi^*\partial_x^2\psi-\partial_x^2\psi^*\,\psi=\partial_x(\psi^*\partial_x\psi-\partial_x\psi^*\,\psi)\)（交差項 \(\partial_x\psi^*\partial_x\psi\) が相殺）を使う:</p>
+    \[ \frac{\partial P}{\partial t}=\frac{i\hbar}{2m}\,\partial_x\bigl(\psi^*\partial_x\psi-\partial_x\psi^*\,\psi\bigr)=-\frac{\partial j}{\partial x} \]
+    <p>ここで \(\dfrac{i\hbar}{2m}=-\dfrac{\hbar}{2mi}\) を使い \(j=\dfrac{\hbar}{2mi}(\psi^*\partial_x\psi-\partial_x\psi^*\psi)\) とまとめると連続の式 \(\partial_tP+\partial_xj=0\) を得る。\(\Box\)</p>
+  </div>
+
+  <h3>規格化の時間保存（連続の式の帰結）</h3>
+
+  <div class="derivation">
+    <p>全空間で積分:</p>
+    \[ \frac{d}{dt}\int_{-\infty}^{\infty}P\,dx=-\int_{-\infty}^{\infty}\frac{\partial j}{\partial x}\,dx=-\bigl[\,j\,\bigr]_{-\infty}^{\infty} \]
+    <p>Born解釈の制約から \(|x|\to\infty\) で \(\psi\to0\)、ゆえに \(j(\pm\infty)=0\)。したがって</p>
+    \[ \frac{d}{dt}\int_{-\infty}^{\infty}|\psi|^2\,dx=0 \]
+    <p>つまり<strong>一度 \(=1\) に規格化すれば、その後もずっと \(=1\)</strong>。全確率が時間で漏れない。</p>
+  </div>
+
+  <div class="key-point">
+    <strong>確率保存の3条件（暗記）:</strong>
     <ol>
       <li>\(\psi\) が Schrödinger 方程式を満たす</li>
-      <li>\(\psi\) が規格化可能 (\(|x|\to\infty\) で \(\psi\to 0\))</li>
-      <li>ポテンシャル \(V\) が実数 (\(V^*=V\))</li>
+      <li>\(\psi\) が規格化可能（\(|x|\to\infty\) で局在し \(j(\pm\infty)=0\)）</li>
+      <li>ポテンシャルが実数 \(V^*=V\)（手順3で使った）</li>
     </ol>
+  </div>
+
+  <div class="example">
+    <strong>電気系アナロジー:</strong> \(\partial_tP+\partial_xj=0\) は電荷保存則 \(\partial_t\rho+\nabla\!\cdot\mathbf J=0\) そのもの。閉領域内の電荷が減るのは境界から電流が流れ出たぶんだけ。ここでは「確率」が保存電荷、\(j\) が確率電流。平面波なら \(j=\dfrac{p}{m}|A_p|^2=(\text{速度})\times(\text{確率密度})\) で、まさに「密度×速度＝流束」。
   </div>
 
   <div class="caution">
-    <strong>誤解しやすい点:</strong>
+    <strong>試験での落とし穴:</strong>
     <ul>
-      <li>符号: \(\frac{i\hbar}{2m} = -\frac{\hbar}{2mi}\) なので \(j\) の定義の \(\frac{\hbar}{2mi}\) と外に出す \(-\) の符号を混同しない。</li>
-      <li>step5 の交差項相殺の恒等式は明示的に書いた方がよい。省くと減点。</li>
-      <li>\(V\) が虚数だと確率が保存しない (吸収体などのモデル)。</li>
+      <li>符号 \(\dfrac{i\hbar}{2m}=-\dfrac{\hbar}{2mi}\) の変換を落とすと \(j\) の符号が逆になる。</li>
+      <li>手順4の「交差項が相殺して全微分になる」を明示しないと導出が飛ぶ。恒等式を1行書く。</li>
+      <li>もし \(V\) が<strong>虚数</strong>を含むと \(V^*\ne V\) で第2項が残り、確率が保存しない（吸収・生成を表す模型になる）。「実数ポテンシャルだから保存」を必ず言う。</li>
     </ul>
   </div>
 
-  <p class="bridge">→ 位置 \(x\) の確率分布を扱ったので、次は「位置の期待値 \(\langle x\rangle\)」がどう時間発展するかを見る。これが Ehrenfest 型。導出は連続の式と同じ「SE代入＋部分積分」パターン。</p>
+  <p class="bridge">→ 次: 確率密度から「平均値（期待値）」を定義し、不確定性関係を押さえる。Ehrenfest の準備。</p>
 </section>
 
-<!-- ============ 深掘り 3: 期待値と Ehrenfest ============ -->
+<!-- ============ 5 ============ -->
 <section>
-  <h2>3. 期待値と Ehrenfest 型 <span class="tag tag-hot">★★★</span></h2>
+  <h2>5. 期待値の定義と不確定性 <span class="badge star2">★★ 圧縮</span></h2>
 
   <div class="key-point">
-    <strong>期待値の定義:</strong> \(\displaystyle \langle\hat O\rangle_t = \int_{-\infty}^{\infty}\psi^*(x,t)\,\hat O\,\psi(x,t)\, dx\)。<br>
-    <strong>演算子:</strong> 座標 \(\hat x = x\)、運動量 \(\hat p = \frac{\hbar}{i}\partial_x\)、エネルギー \(\hat E = i\hbar\partial_t\)、Hamiltonian \(\hat H = \frac{\hat p^2}{2m}+V(x)\)。
+    <strong>期待値（平均値）の定義:</strong>
+    \[ \langle\hat O\rangle=\int_{-\infty}^{\infty}\psi^*\,\hat O\,\psi\,dx \]
+    <p>順序は必ず <strong>\(\psi^*\)・演算子・\(\psi\)</strong>。位置なら \(\langle x\rangle=\int x|\psi|^2dx\)、運動量なら \(\langle\hat p\rangle=\int\psi^*\frac{\hbar}{i}\partial_x\psi\,dx\)。</p>
   </div>
 
-  <h3>Ehrenfest 3式 (期末で導出させられる本命)</h3>
-  <p>期待値の時間微分は古典力学と同じ形を取る。</p>
-  \[
-  \boxed{\ \frac{d\langle x\rangle}{dt} = \frac{\langle\hat p\rangle}{m},\qquad \frac{d\langle\hat p\rangle}{dt} = -\left\langle\frac{dV}{dx}\right\rangle,\qquad m\frac{d^2\langle x\rangle}{dt^2} = -\left\langle\frac{dV}{dx}\right\rangle\ }
-  \]
+  <h3>ゆらぎ（標準偏差）と不確定性関係</h3>
 
-  <h3>アナロジー (制御・信号)</h3>
+  \[ \Delta x=\sqrt{\langle x^2\rangle-\langle x\rangle^2},\qquad \Delta p=\sqrt{\langle\hat p^2\rangle-\langle\hat p\rangle^2} \]
+  \[ \Delta x\cdot\Delta p\ge\frac{\hbar}{2} \]
+
+  <p>等号（最小不確定）は Gauss 波束の \(t=0\) で成立。時間が経つと Gauss 波束は広がり \(\Delta x\,\Delta p=\dfrac{\hbar}{2}\sqrt{1+t^2/t_0^2}\ge\dfrac{\hbar}{2}\)。</p>
+
   <div class="example">
-    <p><strong>質点の運動方程式 \(m\ddot x = -dV/dx\) が「期待値レベルで」量子力学でも成り立つ</strong>という命題。<br>
-    信号処理でいえば、確率的にゆらぐ信号の <strong>アンサンブル平均</strong> が古典的な運動方程式に従う、ということ。個々の測定値はゆらぐが、期待値は決定論的に古典軌道を描く。</p>
-  </div>
-
-  <h3>導出 (3式まとめ)</h3>
-
-  <h4>(a) \(\frac{d\langle x\rangle}{dt} = \frac{\langle\hat p\rangle}{m}\)</h4>
-  <div class="derivation">
-    <ol>
-      <li>定義: \(\langle x\rangle = \int \psi^* x\, \psi\, dx\)。\(x\) は時間に依存しない演算子。</li>
-      <li>時間微分: \(\frac{d\langle x\rangle}{dt} = \int (\partial_t\psi^*)\, x\, \psi\, dx + \int \psi^* x\, (\partial_t\psi)\, dx\)</li>
-      <li>SE から
-      \(\partial_t\psi = \frac{i\hbar}{2m}\partial_x^2\psi - \frac{i}{\hbar}V\psi,\quad \partial_t\psi^* = -\frac{i\hbar}{2m}\partial_x^2\psi^* + \frac{i}{\hbar}V\psi^*\) を代入。
-      <strong>\(V\) 項は \(-\frac{i}{\hbar}Vx|\psi|^2 + \frac{i}{\hbar}Vx|\psi|^2 = 0\) で相殺</strong>。</li>
-      <li>残りは
-      \[
-      \frac{d\langle x\rangle}{dt} = \frac{i\hbar}{2m}\int\left(-\partial_x^2\psi^*\cdot x\psi + \psi^* x\partial_x^2\psi\right)dx
-      \]</li>
-      <li>各項を <strong>部分積分</strong> (境界項は \(\psi\to 0\) at \(|x|\to\infty\) でゼロ)。1回目の部分積分で \(\partial_x\) を \(x\psi\) 側に押しつける:
-      \[
-      \int -\partial_x^2\psi^*\cdot x\psi\, dx = \int \partial_x\psi^* \cdot \partial_x(x\psi)\, dx = \int \partial_x\psi^* \cdot (\psi + x\partial_x\psi)\, dx
-      \]
-      同様に第2項も部分積分。</li>
-      <li>整理すると \(\partial_x\psi^*\cdot x\partial_x\psi\) の項が相殺し、残るのは \(\int\psi^*\partial_x\psi\, dx\) の項のみ。係数を整えると
-      \[
-      \frac{d\langle x\rangle}{dt} = \frac{1}{m}\int\psi^*\left(\frac{\hbar}{i}\partial_x\right)\psi\, dx = \frac{\langle\hat p\rangle}{m}
-      \]</li>
-    </ol>
-  </div>
-
-  <h4>(b) \(\frac{d\langle\hat p\rangle}{dt} = -\langle dV/dx\rangle\)</h4>
-  <div class="derivation">
-    <ol>
-      <li>定義: \(\langle\hat p\rangle = \int\psi^* \frac{\hbar}{i}\partial_x\psi\, dx\)。</li>
-      <li>時間微分し、SEで \(\partial_t\psi, \partial_t\psi^*\) を書き換える。</li>
-      <li>運動エネルギー項 (\(\partial_x^2\)) は<strong>部分積分で消える</strong> (\(\hat p\) と \(\hat p^2\) は交換するので \([\hat p^2, \hat p]=0\)、つまり \(\hat p\) と運動項の commutator ゼロを直接使ってもよい)。</li>
-      <li>残るのはポテンシャル項:
-      \[
-      \frac{d\langle\hat p\rangle}{dt} = \int\psi^*\left[-\frac{\hbar}{i}\partial_x, V\right]\psi\, dx \cdot \frac{i}{\hbar} = -\int\psi^*\frac{dV}{dx}\psi\, dx = -\left\langle\frac{dV}{dx}\right\rangle
-      \]
-      (ここで \([V, \partial_x]\psi = V\partial_x\psi - \partial_x(V\psi) = -(\partial_x V)\psi\) を使った。)</li>
-    </ol>
-  </div>
-
-  <h4>(c) \(m\frac{d^2\langle x\rangle}{dt^2} = -\langle dV/dx\rangle\)</h4>
-  <p>(a) を時間で1回微分して (b) を代入するだけ。</p>
-  \[
-  m\frac{d^2\langle x\rangle}{dt^2} = m \cdot \frac{d}{dt}\left(\frac{\langle\hat p\rangle}{m}\right) = \frac{d\langle\hat p\rangle}{dt} = -\left\langle\frac{dV}{dx}\right\rangle
-  \]
-
-  <h3>一般公式 (2006・2018本試で問われた)</h3>
-  <p>あらわに時間に依存する演算子 \(\hat A(t)\) について、より一般に</p>
-  \[
-  \frac{d\langle\hat A\rangle_t}{dt} = \left\langle\frac{\partial\hat A}{\partial t}\right\rangle_t + \frac{i}{\hbar}\left\langle[\hat H, \hat A]\right\rangle_t
-  \]
-  <p>Ehrenfest はこの特別な場合 (\(\hat A = x\) or \(\hat p\)、\(\partial_t\hat A=0\))。<strong>保存量の条件</strong>は \(\partial_t\hat A=0\) かつ \([\hat H,\hat A]=0\)。</p>
-
-  <div class="derivation">
-    <h4>一般公式の証明 (簡略)</h4>
-    \[
-    \frac{d}{dt}\int\psi^*\hat A\psi\, dx = \int(\partial_t\psi^*)\hat A\psi + \psi^*(\partial_t\hat A)\psi + \psi^*\hat A(\partial_t\psi)\, dx
-    \]
-    <p>SE から \(\partial_t\psi = \frac{1}{i\hbar}\hat H\psi\)、\(\partial_t\psi^* = -\frac{1}{i\hbar}\hat H\psi^*\) (Hermitian の下)。代入して整理:</p>
-    \[
-    = \left\langle\frac{\partial\hat A}{\partial t}\right\rangle + \frac{i}{\hbar}\left(\langle\hat H\hat A\rangle - \langle\hat A\hat H\rangle\right) = \left\langle\frac{\partial\hat A}{\partial t}\right\rangle + \frac{i}{\hbar}\langle[\hat H,\hat A]\rangle
-    \]
+    <strong>信号処理アナロジー:</strong> \(\Delta x\,\Delta p\ge\hbar/2\) は、信号の「時間幅×帯域幅 \(\ge\) 一定」（ガボール限界）と数学的に同一。パルスを時間的に鋭くするほど周波数スペクトルが広がる、あの関係。位置＝時間、運動量＝周波数（\(p=\hbar k\) で対応）。
   </div>
 
   <div class="caution">
-    <strong>誤解しやすい点:</strong>
-    <ul>
-      <li>境界項 (部分積分で出る \([\cdot]_{-\infty}^{\infty}\)) を「\(\psi\to 0\) なのでゼロ」と<strong>明記</strong>する。無言で消すと減点。</li>
-      <li>Vが実数であることを暗黙に使う。答案で断らないと後半が破綻する。</li>
-      <li>期待値は「\(\psi^*\)・演算子・\(\psi\)」の順序厳守。\(\int\hat O|\psi|^2 dx\) と書くと演算子と \(\psi\) の作用順序が乱れて誤答になる (特に \(\hat p\) など微分演算子の場合)。</li>
-    </ul>
+    <strong>エルミート演算子:</strong> 物理量（オブザーバブル）に対応する演算子は期待値が実数 \(\langle\hat O\rangle=\langle\hat O\rangle^*\) でなければならない \(\Rightarrow\) エルミート性 \(\hat O^\dagger=\hat O\)。\(\hat x,\hat p,\hat E,\hat H\) はすべてエルミート。証明は「複素共役をとって部分積分」＝マスター技の一種。
   </div>
 
-  <p class="bridge">→ ここまでで「一般の \(\psi\) の時間発展」の道具立てが揃った。次は、時間発展が単純になる<strong>定常状態</strong>を扱う典型例として無限障壁井戸を解く。</p>
+  <p class="bridge">→ 次: この期待値が<strong>時間とともにどう動くか</strong>。答えは「古典 Newton 方程式に従う」——Ehrenfest 定理。</p>
 </section>
 
-<!-- ============ 深掘り 4: 無限障壁井戸 ============ -->
+<!-- ============ 6 ============ -->
 <section>
-  <h2>4. 無限障壁井戸 (標準・対称) <span class="tag tag-mid">★★</span></h2>
+  <h2>6. Ehrenfest型の期待値時間発展 <span class="badge star3">★★★ 頻出</span></h2>
 
   <div class="key-point">
-    <strong>解法3手順:</strong> ① 時間に依存しないSE \(\hat H\psi_E = E\psi_E\) を書く → ② 境界条件で量子化エネルギーを出す → ③ 規格化。<br>
-    <strong>覚える結果:</strong>
-    <ul style="margin:0.5em 0 0 0;">
-      <li>標準井戸 \([0,a]\): \(u_n = \sqrt{2/a}\,\sin(n\pi x/a),\ E_n = \frac{\hbar^2 n^2\pi^2}{2ma^2}\)</li>
-      <li>対称井戸 \([-a,a]\) 偶 (cos): \(u_n^{(+)} = \frac{1}{\sqrt a}\cos\frac{(n-1/2)\pi x}{a},\ E_n^{(+)} = \frac{\hbar^2(2n-1)^2\pi^2}{8ma^2}\)</li>
-      <li>対称井戸 \([-a,a]\) 奇 (sin): \(u_n^{(-)} = \frac{1}{\sqrt a}\sin\frac{n\pi x}{a},\ E_n^{(-)} = \frac{\hbar^2 n^2\pi^2}{2ma^2}\)</li>
+    <strong>証明する3式（過去問 2007(2)）:</strong>
+    \[ \frac{d}{dt}\langle x\rangle=\frac{\langle\hat p\rangle}{m} \]
+    \[ \frac{d}{dt}\langle\hat p\rangle=-\left\langle\frac{dV}{dx}\right\rangle \]
+    \[ m\frac{d^2}{dt^2}\langle x\rangle=-\left\langle\frac{dV}{dx}\right\rangle \]
+    <p>意味: <strong>期待値は古典力学の運動方程式（\(m\ddot x=-dV/dx\)＝Newton）にそのまま従う</strong>。量子と古典の橋渡し（対応原理）。</p>
+  </div>
+
+  <h3>まず一般公式を1回だけ導く（これが親、3式は子）</h3>
+
+  <p>過去問 2006(3)・2018本試(3) では、この一般形の証明が直接問われる。マスター技（SE代入＋部分積分＝エルミート性）で導ける。</p>
+
+  <div class="derivation">
+    <p>時間に依存する演算子 \(\hat A\) の期待値を微分:</p>
+    \[ \frac{d}{dt}\langle\hat A\rangle=\int\left[\frac{\partial\psi^*}{\partial t}\hat A\psi+\psi^*\frac{\partial\hat A}{\partial t}\psi+\psi^*\hat A\frac{\partial\psi}{\partial t}\right]dx \]
+    <p>SE \(i\hbar\,\partial_t\psi=\hat H\psi\) より \(\partial_t\psi=\dfrac{1}{i\hbar}\hat H\psi\)、\(\partial_t\psi^*=-\dfrac{1}{i\hbar}(\hat H\psi)^*\)。第1・3項に代入:</p>
+    \[ \frac{d}{dt}\langle\hat A\rangle=\left\langle\frac{\partial\hat A}{\partial t}\right\rangle+\frac{1}{i\hbar}\int\bigl[\psi^*\hat A\hat H\psi-(\hat H\psi)^*\hat A\psi\bigr]dx \]
+    <p>\(\hat H\) はエルミートだから \(\int(\hat H\psi)^*\hat A\psi\,dx=\int\psi^*\hat H\hat A\psi\,dx\)（部分積分で \(\hat H\) を右へ移す）。よって</p>
+    \[ \frac{d}{dt}\langle\hat A\rangle=\left\langle\frac{\partial\hat A}{\partial t}\right\rangle+\frac{1}{i\hbar}\langle[\hat A,\hat H]\rangle=\left\langle\frac{\partial\hat A}{\partial t}\right\rangle+\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle \]
+    <p>（\(\frac{1}{i\hbar}[\hat A,\hat H]=\frac{i}{\hbar}[\hat H,\hat A]\)。これが一般 Ehrenfest 定理。\(\Box\)）</p>
+  </div>
+
+  <h3>3式を親から導く（交換子を計算するだけ）</h3>
+
+  <div class="derivation">
+    <p>準備の交換子（テスト関数に作用させて計算）:</p>
+    \[ [\hat x,\hat p]=i\hbar \]
+    \[ [\hat H,\hat x]=\Bigl[\frac{\hat p^2}{2m},\hat x\Bigr]=\frac{1}{2m}\bigl(\hat p[\hat p,\hat x]+[\hat p,\hat x]\hat p\bigr)=-\frac{i\hbar}{m}\hat p \]
+    \[ [\hat H,\hat p]=[V(x),\hat p]=i\hbar\frac{dV}{dx} \]
+    <p>（最後は \([V,\hat p]\psi=V\frac{\hbar}{i}\psi'-\frac{\hbar}{i}(V'\psi+V\psi')=-\frac{\hbar}{i}V'\psi=i\hbar V'\psi\)。）</p>
+    <p><strong>① \(\hat A=x\)</strong>（\(\partial_t x=0\)）:</p>
+    \[ \frac{d}{dt}\langle x\rangle=\frac{i}{\hbar}\langle[\hat H,\hat x]\rangle=\frac{i}{\hbar}\Bigl(-\frac{i\hbar}{m}\Bigr)\langle\hat p\rangle=\frac{\langle\hat p\rangle}{m} \]
+    <p><strong>② \(\hat A=\hat p\)</strong>（\(\partial_t\hat p=0\)）:</p>
+    \[ \frac{d}{dt}\langle\hat p\rangle=\frac{i}{\hbar}\langle[\hat H,\hat p]\rangle=\frac{i}{\hbar}\Bigl(i\hbar\Bigr)\left\langle\frac{dV}{dx}\right\rangle=-\left\langle\frac{dV}{dx}\right\rangle \]
+    <p><strong>③ ①を \(t\) でもう一度微分し②を代入:</strong></p>
+    \[ m\frac{d^2}{dt^2}\langle x\rangle=m\frac{d}{dt}\frac{\langle\hat p\rangle}{m}=\frac{d}{dt}\langle\hat p\rangle=-\left\langle\frac{dV}{dx}\right\rangle \ \Box \]
+  </div>
+
+  <div class="derivation">
+    <h4>別解: ①を「直接」示す（SE代入＋部分積分の生バージョン、2007式(2.61)型）</h4>
+    <p>一般公式を使わず、\(\langle x\rangle=\int\psi^* x\psi\,dx\) を直接微分する。SE代入で \(V\) 項は相殺し、\(\partial_x^2\) を含む項が残る:</p>
+    \[ \frac{d}{dt}\langle x\rangle=\frac{i\hbar}{2m}\int x\,\bigl(\psi^*\partial_x^2\psi-\partial_x^2\psi^*\,\psi\bigr)dx=\frac{i\hbar}{2m}\int x\,\partial_x\bigl(\psi^*\partial_x\psi-\partial_x\psi^*\psi\bigr)dx \]
+    <p>部分積分（境界項ゼロ）で \(x\) の微分を落とすと \(-\int(\psi^*\partial_x\psi-\partial_x\psi^*\psi)dx=-2\int\psi^*\partial_x\psi\,dx\)。よって</p>
+    \[ \frac{d}{dt}\langle x\rangle=-\frac{i\hbar}{m}\int\psi^*\partial_x\psi\,dx=\frac{1}{m}\int\psi^*\frac{\hbar}{i}\partial_x\psi\,dx=\frac{\langle\hat p\rangle}{m} \]
+  </div>
+
+  <div class="key-point">
+    <strong>保存量の条件（過去問 2006(3)②・2018本試(3)②の答え）:</strong> オブザーバブル \(O\) が保存量（\(d\langle\hat O\rangle/dt=0\) が常に成立）であるための条件は
+    <ul>
+      <li>\(\hat O\) があらわに時間に依存しない（\(\partial_t\hat O=0\)）、かつ</li>
+      <li>\(\hat O\) が Hamiltonian と可換 \([\hat H,\hat O]=0\)</li>
+    </ul>
+    <p>例: \([\hat H,\hat H]=0\) だからエネルギーは常に保存。</p>
+  </div>
+
+  <div class="caution">
+    <strong>試験での落とし穴:</strong>
+    <ul>
+      <li>一般公式の符号: \(\dfrac{1}{i\hbar}[\hat A,\hat H]=\dfrac{i}{\hbar}[\hat H,\hat A]\)。\(\hat H\) と \(\hat A\) の順序と \(i\) の符号をセットで管理。</li>
+      <li>\([\hat H,\hat p]=[V,\hat p]\)（\(\hat p\) は \(\hat p^2\) と可換なので運動項は落ちる）を明示。</li>
+      <li>③ を「独立に長々と証明」しない。①②の組み合わせで1〜2行。時間の節約になる。</li>
+      <li>直接法の別解では「V項が相殺」「境界項ゼロ（\(\psi\to0\)）」を必ず一言添える。</li>
     </ul>
   </div>
 
-  <h3>アナロジー (電気・情報)</h3>
-  <div class="example">
-    <p>両端固定の弦 (第1回の弦の波動方程式の定在波) と<strong>まったく同じ数学</strong>。\(\sin(n\pi x/L)\) が両端でゼロになるように波数が量子化される、という構造は古典波と共通。違いは<strong>エネルギーが \(k^2\) に比例</strong>して離散化される点。</p>
-    <p>導波管の伝送モードや FIR フィルタの離散周波数と同じ「有限区間で定常波を作ると波数が離散化される」現象。</p>
+  <p class="bridge">→ 最後: ポテンシャルを具体的に「無限の壁」にして、束縛状態のエネルギーと波動関数を求める。範囲の到達点。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+  <h2>7. 無限障壁量子井戸 <span class="badge star3">★★★ 最重要ヤマ</span></h2>
+
+  <h3>まず土台: 時間に依存しないSEと定常状態</h3>
+
+  <div class="key-point">
+    変数分離 \(\psi(x,t)=\psi_E(x)\,T(t)\) を SE に入れると \(T(t)=e^{-iEt/\hbar}\)、空間部分は<strong>時間に依存しないSE</strong>:
+    \[ \hat H\psi_E=E\psi_E,\qquad \hat H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+V(x) \]
+    <p>この定常状態は \(|\psi|^2=|\psi_E|^2\) が時間に依存せず、エネルギーが確定（\(\Delta E=0\)）。</p>
   </div>
 
-  <h3>標準井戸 [0,a] の完全導出</h3>
+  <h3>標準井戸 \([0,a]\) の解法（3手順）</h3>
+
   <div class="derivation">
-    <ol>
-      <li><strong>SE</strong>: 井戸内 \(V=0\) なので
-      \[ -\frac{\hbar^2}{2m}\psi''(x) = E\psi(x) \quad\Rightarrow\quad \psi'' = -k^2\psi,\ k = \frac{\sqrt{2mE}}{\hbar} \]</li>
-      <li><strong>一般解</strong>: \(\psi(x) = A\sin kx + B\cos kx\)</li>
-      <li><strong>境界条件</strong> \(\psi(0) = 0 \Rightarrow B = 0\)。次に \(\psi(a) = A\sin ka = 0\)。\(A\ne 0\) だから \(\sin ka = 0\)。よって
-      \[ k_n a = n\pi\ (n=1,2,3,\ldots),\quad E_n = \frac{\hbar^2 k_n^2}{2m} = \frac{\hbar^2 n^2\pi^2}{2ma^2} \]</li>
-      <li><strong>規格化</strong>: \(\int_0^a |A|^2 \sin^2(n\pi x/a)\, dx = |A|^2 \cdot a/2 = 1 \Rightarrow A = \sqrt{2/a}\)。よって
-      \[ u_n(x) = \sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a} \]</li>
-      <li>時間依存を含む定常状態: \(\psi_n(x,t) = u_n(x)e^{-iE_n t/\hbar}\)</li>
-    </ol>
+    <p>井戸の内部 \(V=0\)、外部 \(V=\infty\)。内部の時間に依存しないSE:</p>
+    \[ -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}=E\psi\ \Longrightarrow\ \frac{d^2\psi}{dx^2}=-k^2\psi,\quad k=\frac{\sqrt{2mE}}{\hbar} \]
+    <p><strong>手順1（一般解）:</strong> \(\psi(x)=A\sin kx+B\cos kx\)。</p>
+    <p><strong>手順2（境界条件で量子化）:</strong> 壁の外で \(\psi=0\)、連続性から \(\psi(0)=\psi(a)=0\)。</p>
+    <p>\(\psi(0)=0\Rightarrow B=0\)。\(\psi(a)=A\sin ka=0\Rightarrow \sin ka=0\Rightarrow k_na=n\pi\)、すなわち</p>
+    \[ k_n=\frac{n\pi}{a}\quad(n=1,2,3,\dots) \]
+    <p>これをエネルギーに戻す:</p>
+    \[ E_n=\frac{\hbar^2k_n^2}{2m}=\frac{\hbar^2n^2\pi^2}{2ma^2} \]
+    <p><strong>手順3（規格化）:</strong> \(\displaystyle\int_0^a|A|^2\sin^2\frac{n\pi x}{a}\,dx=|A|^2\frac{a}{2}=1\Rightarrow A=\sqrt{2/a}\)。よって</p>
+    \[ u_n(x)=\sqrt{\frac{2}{a}}\,\sin\frac{n\pi x}{a} \]
+    <p>時間込みでは \(\psi_n(x,t)=u_n(x)\,e^{-iE_nt/\hbar}\)。</p>
   </div>
 
-  <h3>対称井戸 [-a,a] のパリティ場合分け</h3>
-  <p>境界条件 \(\psi(\pm a) = 0\) の2式を書くと</p>
-  \[
-  A\sin ka + B\cos ka = 0,\qquad -A\sin ka + B\cos ka = 0
-  \]
-  <p>足し算・引き算で \(A\sin ka = 0\) かつ \(B\cos ka = 0\)。同時に両方非ゼロにはできないので<strong>排反な2ケース</strong>:</p>
+  <div class="example">
+    <strong>波の数学との地続き:</strong> 手順2の \(\sin ka=0\Rightarrow k_n=n\pi/a\) は、要点1の弦の固定端 \(\sin kL=0\Rightarrow k_n=n\pi/L\) と<strong>完全に同じ式</strong>。両端固定の弦に立つ定在波（と伝送線路の共振モード）が、そのまま井戸のエネルギー量子化になっている。「境界条件が離散スペクトルを生む」の最も純粋な例。
+  </div>
+
+  <h3>対称井戸 \([-a,a]\)（偶奇で場合分け）</h3>
+
+  <div class="derivation">
+    <p>区間を原点対称に取ると境界条件は \(\psi(-a)=\psi(a)=0\)。一般解 \(\psi=A\sin kx+B\cos kx\) に両方を課し、和と差を取ると</p>
+    \[ A\sin ka=0\quad\text{かつ}\quad B\cos ka=0 \]
+    <p>両方を同時に満たすには <strong>\(A=0\) か \(B=0\) のどちらか一方</strong>（両方非ゼロは不可）。排反な2系列になる:</p>
+    <p><strong>(i) 偶パリティ（\(A=0\)、\(\cos\) 解）:</strong> \(\cos ka=0\Rightarrow ka=(n-\tfrac12)\pi\)</p>
+    \[ E_n^{(+)}=\frac{\hbar^2(2n-1)^2\pi^2}{8ma^2},\qquad u_n^{(+)}(x)=\frac{1}{\sqrt a}\cos\frac{(n-\frac12)\pi x}{a} \]
+    <p><strong>(ii) 奇パリティ（\(B=0\)、\(\sin\) 解）:</strong> \(\sin ka=0\Rightarrow ka=n\pi\)</p>
+    \[ E_n^{(-)}=\frac{\hbar^2n^2\pi^2}{2ma^2},\qquad u_n^{(-)}(x)=\frac{1}{\sqrt a}\sin\frac{n\pi x}{a} \]
+    <p>規格化は区間幅 \(2a\) の \(\int_{-a}^a|u|^2dx=1\) から \(1/\sqrt a\)。</p>
+  </div>
 
   <table>
-    <tr><th>パリティ</th><th>条件</th><th>量子化</th><th>エネルギー</th><th>固有関数</th></tr>
-    <tr>
-      <td>偶 (cos解)</td>
-      <td>\(A=0\), \(\cos ka=0\)</td>
-      <td>\(k_n = (n-\tfrac{1}{2})\pi/a\)</td>
-      <td>\(E_n^{(+)} = \frac{\hbar^2(2n-1)^2\pi^2}{8ma^2}\)</td>
-      <td>\(\frac{1}{\sqrt a}\cos\frac{(n-1/2)\pi x}{a}\)</td>
-    </tr>
-    <tr>
-      <td>奇 (sin解)</td>
-      <td>\(B=0\), \(\sin ka=0\)</td>
-      <td>\(k_n = n\pi/a\)</td>
-      <td>\(E_n^{(-)} = \frac{\hbar^2 n^2\pi^2}{2ma^2}\)</td>
-      <td>\(\frac{1}{\sqrt a}\sin\frac{n\pi x}{a}\)</td>
-    </tr>
+    <tr><th></th><th>標準井戸 \([0,a]\)</th><th>対称井戸 \([-a,a]\)（偶）</th><th>対称井戸 \([-a,a]\)（奇）</th></tr>
+    <tr><td>波数条件</td><td>\(\sin ka=0\)</td><td>\(\cos ka=0\)</td><td>\(\sin ka=0\)</td></tr>
+    <tr><td>\(E_n\)</td><td>\(\dfrac{\hbar^2n^2\pi^2}{2ma^2}\)</td><td>\(\dfrac{\hbar^2(2n-1)^2\pi^2}{8ma^2}\)</td><td>\(\dfrac{\hbar^2n^2\pi^2}{2ma^2}\)</td></tr>
+    <tr><td>\(u_n\)</td><td>\(\sqrt{\tfrac{2}{a}}\sin\tfrac{n\pi x}{a}\)</td><td>\(\tfrac{1}{\sqrt a}\cos\tfrac{(n-1/2)\pi x}{a}\)</td><td>\(\tfrac{1}{\sqrt a}\sin\tfrac{n\pi x}{a}\)</td></tr>
+    <tr><td>規格化定数</td><td>\(\sqrt{2/a}\)（幅 \(a\)）</td><td>\(1/\sqrt a\)（幅 \(2a\)）</td><td>\(1/\sqrt a\)（幅 \(2a\)）</td></tr>
+    <tr><td>パリティ</td><td>—（原点非対称）</td><td>偶 \(+1\)</td><td>奇 \(-1\)</td></tr>
   </table>
 
-  <p>規格化定数は \(1/\sqrt a\) (区間幅 \(2a\)、\(\int_{-a}^a \cos^2 dx = a\) より)。</p>
+  <div class="key-point">
+    <strong>ゼロ点エネルギー:</strong> 最低状態 \(n=1\) でも \(E_1=\dfrac{\hbar^2\pi^2}{2ma^2}>0\)。「箱に閉じ込めると必ず正のエネルギーが残る」＝<strong>不確定性原理の帰結</strong>（\(\Delta x\lesssim a\) なら \(\Delta p\gtrsim\hbar/a\) で運動エネルギーがゼロにできない）。
+  </div>
 
-  <h3>典型問題</h3>
-  <ul>
-    <li>「境界条件から \(E_n, u_n\) を求めよ」 → 上記3手順をそのまま。</li>
-    <li>「基底状態 \(E_1\) を求めよ」 → \(n=1\) を代入。標準井戸なら \(E_1 = \hbar^2\pi^2/(2ma^2)\)。</li>
-    <li>「ゼロ点エネルギーの物理的意味」 → \(E_1 \ne 0\) は不確定性 \(\Delta x \Delta p \ge \hbar/2\) の帰結。粒子は必ず動いている。</li>
-    <li>「2電子問題 (期末頻出)」 → 1粒子の \(u_n\) を使って対称化・反対称化。ここは範囲外 (第8回以降) だが、\(u_n\) 自体は本節の内容。</li>
-  </ul>
+  <div class="example">
+    <strong>古典極限（\(P_{CL}\)）:</strong> 量子数 \(n\) が大きいと \(|u_n|^2\) の激しい振動が平均化され、古典的な一様分布 \(P_{CL}(x)=1/2a\)（等速で往復するので滞在確率一定）に近づく。運動量空間でも巨視極限で \(|\phi_n(p)|^2\to P_{CL}(p)\)。これも対応原理。
+  </div>
 
   <div class="caution">
-    <strong>誤解しやすい点:</strong>
+    <strong>試験での落とし穴（ここが最頻の減点源）:</strong>
     <ul>
-      <li>標準井戸 (0からa) と対称井戸 (-aからa) で<strong>区間幅が違う</strong>。エネルギー式の分母が \(2ma^2\) と \(8ma^2\) で異なる。</li>
-      <li>対称井戸で「偶と奇の両方を同時に持つ解は存在しない」。パリティで完全に分かれる。</li>
-      <li>規格化定数: 標準は \(\sqrt{2/a}\)、対称は \(1/\sqrt a\)。混同しやすい。</li>
-      <li>\(n=0\) は解ではない (自明解 \(\psi\equiv 0\))。\(n\) は 1 から。</li>
+      <li>標準井戸（\(\sin\) のみ、規格化 \(\sqrt{2/a}\)）と対称井戸（偶=\(\cos\)・奇=\(\sin\) の2系列、規格化 \(1/\sqrt a\)）の<strong>エネルギー式と規格化定数が違う</strong>。表を丸ごと区別。</li>
+      <li>対称井戸で「\(A\sin ka=0\) かつ \(B\cos ka=0\)」を1つの条件で処理しない。<strong>\(A=0\) 系列と \(B=0\) 系列に分ける</strong>のが核心。</li>
+      <li>偶の波数 \(k_n=(n-\frac12)\pi/a\) の \(-\frac12\) を落とさない。</li>
+      <li>壁は \(V=\infty\) なので \(\psi'\) の連続は要求されない（\(\psi\) の連続だけ）。要点3の制約の但し書きと整合。</li>
     </ul>
   </div>
-
-  <p class="bridge">→ ここまでで期末頻出パートは終わり。残りは「これらの前提となる道具立て」を式一覧で圧縮する。</p>
 </section>
 
-<!-- ============ 深掘り 5: 道具立て圧縮 ============ -->
+<!-- ============ まとめ ============ -->
 <section>
-  <h2>5. 道具立て (要点のみ圧縮) <span class="tag tag-low">要点のみ</span></h2>
+  <h2>まとめ: 試験当日の思考順序</h2>
 
-  <p>単独で長文問題にはなりにくいが、他の問題の中で頻繁に呼び出される。<strong>式と使いどころだけ</strong>押さえる。</p>
-
-  <h3>5.1 波動方程式・分散関係 (第1回)</h3>
-  <div class="compact-box">
-    <ul>
-      <li>弦の波動方程式: \(\partial_t^2 A = v^2 \partial_x^2 A,\ v = \sqrt{T/\rho}\)</li>
-      <li>平面波 \(e^{i(kx-\omega t)}\) を代入 → 分散関係 \(\omega = vk\)</li>
-      <li>定在波: \(2A\sin kx\cos\omega t\)、固定端 \(\sin kL = 0 \Rightarrow k_n = n\pi/L\) (量子化の原型)</li>
-      <li>うなり: \(\Delta x \cdot \Delta k \gtrsim \mathcal{O}(1)\) (純粋に波の数学。de Broglie と組み合わせて不確定性へ)</li>
-    </ul>
-    <p>使いどころ: 井戸の \(k_n = n\pi/a\) の由来を書くとき、この定在波の量子化を引き合いに出す。</p>
-  </div>
-
-  <h3>5.2 フーリエ級数・変換・δ関数 (第2回)</h3>
-  <div class="compact-box">
-    <ul>
-      <li>FT対 (対称規約): \(f(x) = \frac{1}{\sqrt{2\pi}}\int A(k)e^{ikx}\, dk,\quad A(k) = \frac{1}{\sqrt{2\pi}}\int f(x)e^{-ikx}\, dx\)</li>
-      <li>δ関数の積分表示: \(\delta(k-k') = \frac{1}{2\pi}\int e^{i(k-k')x}\, dx\)</li>
-      <li>δ関数の性質: \(\int\delta(x)\, dx = 1\)、\(\int A(k)\delta(k-k')\, dk = A(k')\)</li>
-      <li>Parseval: \(\int|f|^2 dx = \int|A|^2 dk\) (規格化の位置↔運動量表現の対応)</li>
-      <li>群速度 \(v_g = d\omega/dk\) vs 位相速度 \(v_p = \omega/k\)。波束の伝播は \(v_g\)。</li>
-    </ul>
-    <p>使いどころ: 運動量表現 \(\phi(p)\) との関係、\(\int|\phi(p)|^2 dp = 1\) の根拠が Parseval。</p>
-  </div>
-
-  <h3>5.3 Schrödinger方程式の構築 (第3回)</h3>
-  <div class="compact-box">
-    <p><strong>3ステップで構築</strong>:</p>
+  <div class="spine">
+    <h4>「Born解釈を説明せよ」が出たら</h4>
     <ol>
-      <li>de Broglie \(p = \hbar k\) と Einstein \(E = \hbar\omega\) で \(kx - \omega t = (px - Et)/\hbar\)。 → 平面波 \(\phi = A e^{i(px-Et)/\hbar}\)</li>
-      <li>この平面波に作用させて固有値 \(p, E\) を出す演算子を探すと <strong>演算子置換</strong>:
-      \[ \hat p = \frac{\hbar}{i}\partial_x,\quad \hat E = i\hbar\partial_t \]</li>
-      <li>古典分散関係 \(E = p^2/(2m) + V(x)\) に演算子置換を適用 → 一般 Schrödinger 方程式:
-      \[ i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\partial_x^2\psi + V(x)\psi = \hat H\psi \]</li>
+      <li>\(|\psi|^2\,dx\)＝位置測定の確率密度、と定義を1文</li>
+      <li>制約4つ: 規格化可能 / 局在（\(|x|\to\infty\) で \(\psi\to0\)）/ \(\psi,\psi'\) 連続 / 一価</li>
+      <li>締めの一文: <strong>「これらは SE ではなく確率解釈（可積分性）が課す」</strong></li>
     </ol>
-    <p>使いどころ: 「SEを導け」と直接問われることは減るが、演算子置換 (2.8) は毎年書かされる。</p>
   </div>
 
-  <h3>5.4 変数分離と定常状態 (第6回)</h3>
-  <div class="compact-box">
-    <ul>
-      <li>\(\psi(x,t) = \psi_E(x) T(t)\) を SE に代入 → \(T(t) = e^{-iEt/\hbar}\)、\(\hat H\psi_E = E\psi_E\) (時間に依存しないSE)</li>
-      <li>定常状態: \(P = |\psi_E|^2\) は時間不変、任意の演算子の期待値 \(\langle\hat O\rangle\) も時間不変</li>
-      <li>各エネルギー固有状態は \(\Delta E = 0\)、2状態重ね合わせでは \(\Delta E = |E_1-E_2|/2 \ne 0\) で干渉項 \(\cos((E_1-E_2)t/\hbar)\) が出る</li>
-      <li>基本交換子: \([x, \hat p] = i\hbar\) (テスト関数 \(\psi\) に作用させて \(\hat p(x\psi) - x\hat p\psi = \frac{\hbar}{i}\psi\) から)</li>
-      <li>派生: \([x, \hat p^2] = 2i\hbar\hat p\)、\([\hat E, t] = i\hbar\)、\([\hat E, x] = 0\)</li>
-    </ul>
-    <p>使いどころ: Ehrenfest の一般公式 \(\frac{d\langle\hat A\rangle}{dt} = \frac{i}{\hbar}\langle[\hat H,\hat A]\rangle\) の実際の計算で交換子が動員される。</p>
+  <div class="spine">
+    <h4>「Ehrenfest（期待値の時間発展）を示せ」が出たら</h4>
+    <ol>
+      <li>期待値を \(t\) 微分 → SE で \(\partial_t\psi\) 置換 → 部分積分（境界項ゼロ）→ 一般公式 \(\frac{d}{dt}\langle\hat A\rangle=\langle\partial_t\hat A\rangle+\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle\)</li>
+      <li>\([\hat H,x]=-\frac{i\hbar}{m}\hat p\Rightarrow d\langle x\rangle/dt=\langle\hat p\rangle/m\)</li>
+      <li>\([\hat H,\hat p]=i\hbar\,dV/dx\Rightarrow d\langle\hat p\rangle/dt=-\langle dV/dx\rangle\)</li>
+      <li>①を再微分＋②で \(m\,d^2\langle x\rangle/dt^2=-\langle dV/dx\rangle\)</li>
+      <li>保存量条件を問われたら \(\partial_t\hat O=0\) かつ \([\hat H,\hat O]=0\)</li>
+    </ol>
   </div>
 
-  <h3>5.5 不確定性原理 (第2・5回)</h3>
-  <div class="compact-box">
-    <ul>
-      <li>\(\Delta x \cdot \Delta p \ge \hbar/2\) (Heisenberg)。等号は Gauss 波束の \(t=0\) で成立。</li>
-      <li>\(\Delta O = \sqrt{\langle\hat O^2\rangle - \langle\hat O\rangle^2}\) (標準偏差)</li>
-      <li>Gauss 波束は時間で広がる: \(\Delta x(t) = \Delta x(0)\sqrt{1 + t^2/t_0^2}\) (自由粒子)。初期幅小ほど早く広がる (波数分布が広いため)。</li>
-    </ul>
+  <div class="spine">
+    <h4>「連続の式・確率流を導け」が出たら</h4>
+    <ol>
+      <li>\(\partial_tP=(\partial_t\psi^*)\psi+\psi^*\partial_t\psi\)</li>
+      <li>SE代入 → \(V^*=V\) で V項消滅</li>
+      <li>恒等式で全微分形 \(\partial_tP=-\partial_xj\)、\(j=\frac{\hbar}{2mi}(\psi^*\partial_x\psi-\partial_x\psi^*\psi)\)</li>
+      <li>全空間積分＋\(j(\pm\infty)=0\)で \(\frac{d}{dt}\int|\psi|^2dx=0\)</li>
+      <li>保存3条件: SEを満たす / 局在 / \(V\) 実数</li>
+    </ol>
   </div>
 
-  <h3>5.6 エルミート演算子 (第5回)</h3>
-  <div class="compact-box">
-    <ul>
-      <li>期待値が実数 \(\Leftrightarrow\) \(\langle\hat O\rangle = \langle\hat O\rangle^*\) \(\Leftrightarrow\) 演算子がエルミート</li>
-      <li>エルミート条件: \(\int\psi^*(\hat O\phi)dx = \int(\hat O\psi)^*\phi\, dx\)</li>
-      <li>\(\hat p, \hat E, \hat H\) はエルミート (部分積分＋境界項ゼロで示す)</li>
-    </ul>
+  <div class="spine">
+    <h4>「無限井戸の \(E_n,u_n\) を求めよ」が出たら</h4>
+    <ol>
+      <li>内部で \(\psi''=-k^2\psi\)、\(k=\sqrt{2mE}/\hbar\)、一般解 \(A\sin kx+B\cos kx\)</li>
+      <li>境界条件で量子化（標準: \(\sin ka=0\) / 対称: \(A,B\) 排反2系列）</li>
+      <li>\(E_n\) を \(k_n\) から、規格化で係数（標準 \(\sqrt{2/a}\)・対称 \(1/\sqrt a\)）</li>
+      <li>ゼロ点エネルギー \(E_1>0\)＝不確定性、を一言</li>
+    </ol>
   </div>
-</section>
 
-<!-- ============ 期末直前チェックリスト ============ -->
-<section>
-  <h2>期末直前チェックリスト</h2>
+  <h3>暗記の最小セット（これ以外は導出で復元）</h3>
 
   <div class="key-point">
-    <strong>試験開始10分で確実に取るために</strong> — 次のことを白紙で再現できるようにしておく。
-  </div>
-
-  <ol>
-    <li><strong>Born解釈の答案定型</strong> (要点1の青ボックス) を丸ごと書ける。</li>
-    <li><strong>Ehrenfest 3式</strong> (\(d\langle x\rangle/dt, d\langle\hat p\rangle/dt, m d^2\langle x\rangle/dt^2\)) を導出できる。SE代入 → \(V\) 項相殺 → 部分積分で \(\hat p\) を分離、の流れ。</li>
-    <li><strong>一般公式</strong> \(\frac{d\langle\hat A\rangle}{dt} = \langle\partial_t\hat A\rangle + \frac{i}{\hbar}\langle[\hat H,\hat A]\rangle\) を短く証明できる。保存量条件は \(\partial_t\hat A=0\) かつ \([\hat H,\hat A]=0\)。</li>
-    <li><strong>確率の連続の式</strong> の7ステップを一気に書ける。\(V\) の実数性を明示する。</li>
-    <li><strong>確率保存3条件</strong> (SEを満たす・可積分・\(V\) 実数) を列挙できる。</li>
-    <li><strong>無限井戸の3手順</strong> (SE書き下し → 境界条件 → 規格化) で標準・対称の \(E_n, u_n\) を出せる。対称井戸の偶奇場合分けを間違えない。</li>
-    <li><strong>演算子形</strong> \(\hat p=\frac{\hbar}{i}\partial_x, \hat E=i\hbar\partial_t\) と<strong>期待値定義</strong> \(\langle\hat O\rangle=\int\psi^*\hat O\psi\, dx\)、<strong>基本交換子</strong> \([x,\hat p]=i\hbar\) を即座に書ける。</li>
-    <li><strong>不確定性</strong> \(\Delta x\Delta p\ge\hbar/2\) と \(\Delta O\) の定義を書ける。</li>
-  </ol>
-
-  <div class="caution">
-    <strong>この試験で減点されがちなポイント</strong>
-    <ul>
-      <li>Born解釈で「制約はSEが要求」と書く → 減点。<strong>確率解釈が要求</strong>。</li>
-      <li>Ehrenfestで境界項ゼロを明記しない → 減点。</li>
-      <li>連続の式で \(V^*=V\) を使う場面を明示しない → 減点。</li>
-      <li>期待値を \(\int\hat O|\psi|^2 dx\) と書く → 演算子の作用順序が乱れて誤答。\(\int\psi^*\hat O\psi\, dx\) を厳守。</li>
-      <li>井戸の規格化定数を \(\sqrt{2/a}\) と \(1/\sqrt a\) を取り違える。</li>
-    </ul>
+    <ol>
+      <li>演算子置換 \(\hat p=\frac{\hbar}{i}\partial_x,\ \hat E=i\hbar\partial_t\)、一般SE \(i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\partial_x^2\psi+V\psi\)</li>
+      <li>Born: \(P=|\psi|^2\)＋制約4つ（可積分・局在・連続・一価）</li>
+      <li>確率流 \(j=\frac{\hbar}{2mi}(\psi^*\partial_x\psi-\partial_x\psi^*\psi)\)、連続の式 \(\partial_tP+\partial_xj=0\)</li>
+      <li>Ehrenfest一般形 \(\frac{d}{dt}\langle\hat A\rangle=\langle\partial_t\hat A\rangle+\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle\)、交換子 \([x,\hat p]=i\hbar\)</li>
+      <li>無限井戸 \(E_n=\frac{\hbar^2n^2\pi^2}{2ma^2}\)、\(u_n=\sqrt{2/a}\sin\frac{n\pi x}{a}\)</li>
+    </ol>
+    この5つを起点にすれば、本範囲の証明・計算はすべてその場で再構成できる。
   </div>
 </section>
 
