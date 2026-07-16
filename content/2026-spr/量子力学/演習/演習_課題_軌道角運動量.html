@@ -138,6 +138,16 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 証明・導出問題なので、<strong>答えの式が合っているだけでは不十分</strong>。「どの前提から」「どの順で」導いたかの筋を再現できるかを毎回チェックすること。
 </div>
 
+<div style="background:#fffdf5;border-left:5px solid #f39c12;padding:0.9em 1.3em;margin:1.2em 0;border-radius:6px;">
+<strong style="color:#b9770e;">星 (★) の凡例 — テスト出題可能性</strong>
+<ul style="margin:0.5em 0 0">
+<li><span style="color:#f39c12;font-weight:bold;">★★★</span> = 出る可能性が高い (独立した証明・計算問題になりやすい核心)</li>
+<li><span style="color:#f39c12;font-weight:bold;">★★</span> = 標準 (基礎計算・概念・準備)</li>
+<li><span style="color:#f39c12;font-weight:bold;">★</span> = 優先度低 (準備計算のみ、または球面調和の複雑計算で後回し)</li>
+</ul>
+<p style="margin:0.5em 0 0;font-size:0.9em;color:#555;">※全問「課題として出た問題」＝試験範囲内。星は核心度・単独設問になりやすさの目安。</p>
+</div>
+
 <div class="scope">
 <strong>範囲（§6 軌道角運動量に限定）</strong><br>
 本ドリルは<strong>第11回演習全6問</strong>まで扱う。すなわち<strong>演算子の座標変換・代数関係</strong>(問1–12)に加え、<strong>昇降演算子を固有関数に作用させた係数 (6.89)–(6.90)</strong>(問13)と<strong>剛体回転子の応用</strong>(問14)まで。副産物として量子化 \(-l\le m\le l\)、固有値 \(l(l+1)\hbar^2,\ m\hbar\) もここで確立する。
@@ -148,27 +158,27 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 <h2>全14問マップ</h2>
 <div class="nav">
 <ol>
-<li><a href="#q1">2体問題→換算質量→相対運動の方程式 (6.1)→(6.4)</a></li>
-<li><a href="#q2">デカルト⇔球座標変換 (6.9)–(6.14)</a></li>
-<li><a href="#q3">ラプラシアンの球座標表示 (6.15)→(6.16)</a></li>
-<li><a href="#q4">\(\hat{\mathbf L}=\mathbf r\times\hat{\mathbf p}\) の成分（行列式） (6.17)→(6.18)–(6.20)</a></li>
-<li><a href="#q5">\(\hat{\mathbf L}\) の球座標表示 (6.18)–(6.20)→(6.21)–(6.23)</a></li>
-<li><a href="#q6">\(\hat L^2\) の角度部分 (6.29)</a></li>
-<li><a href="#q7">デカルト表示の交換関係 (6.47)–(6.49)</a></li>
-<li><a href="#q8">\([\hat L_i,\hat L^2]=0\) (6.50)–(6.52)</a></li>
-<li><a href="#q9">昇降演算子のエルミート共役 (6.77)–(6.78)</a></li>
-<li><a href="#q10">\(\hat L^2=\hat L_\pm\hat L_\mp+\hat L_z^2\mp\hbar\hat L_z\) (6.79)–(6.80)</a></li>
-<li><a href="#q11">\([\hat L_+,\hat L_-]\) 等の交換関係 (6.81)–(6.83)</a></li>
-<li><a href="#q12">\([\hat L_\pm,\hat L^2]=0\) (6.84)</a></li>
-<li><a href="#q13">\(\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\,|Y_{l,m\pm1}\rangle\) (6.89)–(6.90)</a></li>
-<li><a href="#q14">剛体回転子（規格化・確率・時間発展・エネルギー/パリティ期待値）</a> <span style="color:#c0392b;font-weight:bold;">⚠️球面調和関数を使う→出ない可能性</span></li>
+<li><a href="#q1">2体問題→換算質量→相対運動の方程式 (6.1)→(6.4)</a> <span style="color:#f39c12;font-weight:bold;">★★</span></li>
+<li><a href="#q2">デカルト⇔球座標変換 (6.9)–(6.14)</a> <span style="color:#f39c12;font-weight:bold;">★</span></li>
+<li><a href="#q3">ラプラシアンの球座標表示 (6.15)→(6.16)</a> <span style="color:#f39c12;font-weight:bold;">★★</span></li>
+<li><a href="#q4">\(\hat{\mathbf L}=\mathbf r\times\hat{\mathbf p}\) の成分（行列式） (6.17)→(6.18)–(6.20)</a> <span style="color:#f39c12;font-weight:bold;">★★</span></li>
+<li><a href="#q5">\(\hat{\mathbf L}\) の球座標表示 (6.18)–(6.20)→(6.21)–(6.23)</a> <span style="color:#f39c12;font-weight:bold;">★★</span></li>
+<li><a href="#q6">\(\hat L^2\) の角度部分 (6.29)</a> <span style="color:#f39c12;font-weight:bold;">★★</span></li>
+<li><a href="#q7">デカルト表示の交換関係 (6.47)–(6.49)</a> <span style="color:#f39c12;font-weight:bold;">★★★</span></li>
+<li><a href="#q8">\([\hat L_i,\hat L^2]=0\) (6.50)–(6.52)</a> <span style="color:#f39c12;font-weight:bold;">★★★</span></li>
+<li><a href="#q9">昇降演算子のエルミート共役 (6.77)–(6.78)</a> <span style="color:#f39c12;font-weight:bold;">★★★</span></li>
+<li><a href="#q10">\(\hat L^2=\hat L_\pm\hat L_\mp+\hat L_z^2\mp\hbar\hat L_z\) (6.79)–(6.80)</a> <span style="color:#f39c12;font-weight:bold;">★★★</span></li>
+<li><a href="#q11">\([\hat L_+,\hat L_-]\) 等の交換関係 (6.81)–(6.83)</a> <span style="color:#f39c12;font-weight:bold;">★★★</span></li>
+<li><a href="#q12">\([\hat L_\pm,\hat L^2]=0\) (6.84)</a> <span style="color:#f39c12;font-weight:bold;">★★★</span></li>
+<li><a href="#q13">\(\hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\,|Y_{l,m\pm1}\rangle\) (6.89)–(6.90)</a> <span style="color:#f39c12;font-weight:bold;">★★★</span></li>
+<li><a href="#q14">剛体回転子（規格化・確率・時間発展・エネルギー/パリティ期待値）</a> <span style="color:#f39c12;font-weight:bold;">★</span><span style="color:#f39c12;font-size:0.85em;">（①等の基本は★★）</span> <span style="color:#c0392b;font-weight:bold;">⚠️球面調和関数を使う→出ない可能性</span></li>
 </ol>
 </div>
 <p style="font-size:0.9em;color:#555;">問1〜8＝第10回演習、問9〜14＝第11回演習(全6問)。第11回の問5=昇降演算子の係数 (6.89)–(6.90) が本ドリルの問13、問6=剛体回転子が問14。ここまでで課題（＝試験範囲）を完全に網羅する。</p>
 
 <!-- ==================== 問1 ==================== -->
 <div class="qcard" id="q1">
-<div class="qhead"><span class="badge">第10回-1</span><h2>問1. 相対運動の Schrödinger 方程式</h2></div>
+<div class="qhead"><span class="badge">第10回-1</span><h2>問1. 相対運動の Schrödinger 方程式 <span style="color:#f39c12;font-weight:bold;">★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.1)から式(6.4)を導出しなさい。〔Hint: 量子力学第9回補遺〕<br>
 (6.1) \(\displaystyle \hat H=\frac{\hat p_1^2}{2m_1}+\frac{\hat p_2^2}{2m_2}+V(\mathbf r_1-\mathbf r_2)\)、
@@ -230,7 +240,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問2 ==================== -->
 <div class="qcard" id="q2">
-<div class="qhead"><span class="badge">第10回-2</span><h2>問2. デカルト⇔球座標変換</h2></div>
+<div class="qhead"><span class="badge">第10回-2</span><h2>問2. デカルト⇔球座標変換 <span style="color:#f39c12;font-weight:bold;">★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> デカルト座標系の独立変数と球座標系の独立変数の間に、式(6.9)–(6.14)が成立することを確認しなさい。<br>
 (6.9)–(6.11): \(x=r\sin\theta\cos\phi,\ y=r\sin\theta\sin\phi,\ z=r\cos\theta\)。
@@ -268,7 +278,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問3 ==================== -->
 <div class="qcard" id="q3">
-<div class="qhead"><span class="badge">第10回-3</span><h2>問3. ラプラシアンの球座標表示</h2></div>
+<div class="qhead"><span class="badge">第10回-3</span><h2>問3. ラプラシアンの球座標表示 <span style="color:#f39c12;font-weight:bold;">★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.15)から式(6.16)を導出しなさい。<br>
 (6.15) \(\displaystyle \hat T=-\frac{\hbar^2}{2m}\!\left(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}\right)\)、
@@ -333,7 +343,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問4 ==================== -->
 <div class="qcard" id="q4">
-<div class="qhead"><span class="badge">第10回-4</span><h2>問4. 外積の行列式による成分表示</h2></div>
+<div class="qhead"><span class="badge">第10回-4</span><h2>問4. 外積の行列式による成分表示 <span style="color:#f39c12;font-weight:bold;">★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.17) \(\hat{\mathbf L}=\mathbf r\times\hat{\mathbf p}\) の成分表示が式(6.18)–(6.20)で与えられることを、外積の行列式計算法を用いて示しなさい。<br>
 (6.18)–(6.20): \(\hat L_x=y\hat p_z-z\hat p_y,\ \hat L_y=z\hat p_x-x\hat p_z,\ \hat L_z=x\hat p_y-y\hat p_x\)。
@@ -374,7 +384,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問5 ==================== -->
 <div class="qcard" id="q5">
-<div class="qhead"><span class="badge">第10回-5</span><h2>問5. 角運動量の球座標表示</h2></div>
+<div class="qhead"><span class="badge">第10回-5</span><h2>問5. 角運動量の球座標表示 <span style="color:#f39c12;font-weight:bold;">★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.18)–(6.20)を変数変換して、式(6.21)–(6.23)を導出しなさい。<br>
 (6.21) \(\hat L_z=\dfrac{\hbar}{i}\dfrac{\partial}{\partial\phi}\)、
@@ -425,7 +435,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問6 ==================== -->
 <div class="qcard" id="q6">
-<div class="qhead"><span class="badge">第10回-6</span><h2>問6. \(\hat L^2\) の角度部分</h2></div>
+<div class="qhead"><span class="badge">第10回-6</span><h2>問6. \(\hat L^2\) の角度部分 <span style="color:#f39c12;font-weight:bold;">★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.29)を導出しなさい。<br>
 (6.29) \(\displaystyle \hat L^2=-\hbar^2\!\left(\frac{\partial^2}{\partial\theta^2}+\cot\theta\frac{\partial}{\partial\theta}+\frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)\)。
@@ -469,7 +479,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問7 ==================== -->
 <div class="qcard" id="q7">
-<div class="qhead"><span class="badge">第10回-7</span><h2>問7. デカルト表示の交換関係</h2></div>
+<div class="qhead"><span class="badge">第10回-7</span><h2>問7. デカルト表示の交換関係 <span style="color:#f39c12;font-weight:bold;">★★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> デカルト座標系表示を用いて、式(6.47)–(6.49)を導出しなさい。<br>
 (6.47) \([\hat L_x,\hat L_y]=i\hbar\hat L_z\)、(6.48) \([\hat L_y,\hat L_z]=i\hbar\hat L_x\)、(6.49) \([\hat L_z,\hat L_x]=i\hbar\hat L_y\)。
@@ -511,7 +521,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問8 ==================== -->
 <div class="qcard" id="q8">
-<div class="qhead"><span class="badge">第10回-8</span><h2>問8. \([\hat L_i,\hat L^2]=0\)</h2></div>
+<div class="qhead"><span class="badge">第10回-8</span><h2>問8. \([\hat L_i,\hat L^2]=0\) <span style="color:#f39c12;font-weight:bold;">★★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.50)–(6.52)を導出しなさい。<br>
 (6.50) \([\hat L_x,\hat L^2]=0\)、(6.51) \([\hat L_y,\hat L^2]=0\)、(6.52) \([\hat L_z,\hat L^2]=0\)。
@@ -552,7 +562,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問9 ==================== -->
 <div class="qcard" id="q9">
-<div class="qhead"><span class="badge r11">第11回-1</span><h2>問9. 昇降演算子のエルミート共役</h2></div>
+<div class="qhead"><span class="badge r11">第11回-1</span><h2>問9. 昇降演算子のエルミート共役 <span style="color:#f39c12;font-weight:bold;">★★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.77)と式(6.78)が成立することを示しなさい。<br>
 昇降演算子 \(\hat L_+\equiv\hat L_x+i\hat L_y,\ \hat L_-\equiv\hat L_x-i\hat L_y\) について、
@@ -590,7 +600,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問10 ==================== -->
 <div class="qcard" id="q10">
-<div class="qhead"><span class="badge r11">第11回-2</span><h2>問10. \(\hat L^2\) と昇降演算子の関係</h2></div>
+<div class="qhead"><span class="badge r11">第11回-2</span><h2>問10. \(\hat L^2\) と昇降演算子の関係 <span style="color:#f39c12;font-weight:bold;">★★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.79)と式(6.80)が成立することを示しなさい。<br>
 (6.79) \(\hat L^2=\hat L_+\hat L_-+\hat L_z^2-\hbar\hat L_z\)、
@@ -635,7 +645,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問11 ==================== -->
 <div class="qcard" id="q11">
-<div class="qhead"><span class="badge r11">第11回-3</span><h2>問11. 昇降演算子の交換関係</h2></div>
+<div class="qhead"><span class="badge r11">第11回-3</span><h2>問11. 昇降演算子の交換関係 <span style="color:#f39c12;font-weight:bold;">★★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.81)–(6.83)が成立することを示しなさい。<br>
 (6.81) \([\hat L_+,\hat L_-]=2\hbar\hat L_z\)、(6.82) \([\hat L_+,\hat L_z]=-\hbar\hat L_+\)、(6.83) \([\hat L_-,\hat L_z]=\hbar\hat L_-\)。
@@ -676,7 +686,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問12 ==================== -->
 <div class="qcard" id="q12">
-<div class="qhead"><span class="badge r11">第11回-4</span><h2>問12. \([\hat L_\pm,\hat L^2]=0\)（到達点）</h2></div>
+<div class="qhead"><span class="badge r11">第11回-4</span><h2>問12. \([\hat L_\pm,\hat L^2]=0\)（到達点） <span style="color:#f39c12;font-weight:bold;">★★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.84)を証明しなさい。<br>
 (6.84) \([\hat L_+,\hat L^2]=[\hat L_-,\hat L^2]=0\)。
@@ -712,7 +722,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問13 ==================== -->
 <div class="qcard" id="q13">
-<div class="qhead"><span class="badge r11">第11回-5</span><h2>問13. \(\hat L_\pm|Y_{l,m}\rangle\) の係数（証明の主役）</h2></div>
+<div class="qhead"><span class="badge r11">第11回-5</span><h2>問13. \(\hat L_\pm|Y_{l,m}\rangle\) の係数（証明の主役） <span style="color:#f39c12;font-weight:bold;">★★★</span></h2></div>
 <div class="problem">
 <span class="ptitle">問題:</span> 式(6.89)と式(6.90)を証明しなさい。すなわち<br>
 \[ \hat L_\pm|Y_{l,m}\rangle=\hbar\sqrt{l(l+1)-m(m\pm1)}\,|Y_{l,m\pm1}\rangle \]
@@ -777,7 +787,7 @@ mjx-container { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ==================== 問14 ==================== -->
 <div class="qcard" id="q14">
-<div class="qhead"><span class="badge r11">第11回-6</span><h2>問14. 剛体回転子（総合応用）</h2></div>
+<div class="qhead"><span class="badge r11">第11回-6</span><h2>問14. 剛体回転子（総合応用） <span style="color:#f39c12;font-weight:bold;">★</span><span style="color:#f39c12;font-size:0.85em;">（①規格化・固有値・パリティの基本は★★）</span></h2></div>
 <div style="border:2px solid #e67e22; background:#fef5e7; color:#9c640c; padding:10px 14px; border-radius:8px; margin:8px 0; font-weight:bold;">⚠️ 「球面調和関数は<u>基本的な問題は出そう／複雑なものは出ない</u>」との情報。この剛体回転子の<strong>重い計算（②の確率を全部・③時間発展・④⑤期待値）は優先度低</strong>。ただし <strong>①規格化・固有値 \(l(l+1)\hbar^2,\ m\hbar\) の判定・パリティ \((-1)^l\) といった基本は押さえる</strong>こと。</div>
 <div class="problem">
 <span class="ptitle">問題:</span> ハミルトニアン \(\hat H=\hat{\mathbf L}^2/2I\)（\(I\) は慣性モーメント）の系で、波動関数が

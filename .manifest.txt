@@ -84,6 +84,7 @@
 2026-spr/確率統計/notes/session4-CLT.html
 2026-spr/確率統計/notes/session5-Bayes.html
 2026-spr/確率統計/notes/session6-大問2演習集中.html
+2026-spr/統計熱力学/notes/統計熱力学-写真スライド3枚-notes.html
 2026-spr/統計熱力学/演習_A_熱力学.html
 2026-spr/統計熱力学/演習_B_統計力学.html
 2026-spr/統計熱力学/演習_R_レポート課題ベース.html

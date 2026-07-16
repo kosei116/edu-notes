@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>統計熱力学 — 写真スライド3枚の特定と解説</title>
+<style>
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+  font-size:16px;line-height:1.7;max-width:760px;margin:2em auto;padding:0 1em;
+  color:#222;background:#fff;
+}
+h1{font-size:1.6em;border-bottom:2px solid #333;padding-bottom:.3em;}
+h2{font-size:1.3em;margin-top:2.2em;color:#333;border-bottom:1px solid #ddd;padding-bottom:.2em;}
+h3{font-size:1.08em;margin-top:1.5em;}
+ol,ul{padding-left:1.5em;}
+li{margin:.4em 0;}
+code{background:#f4f4f4;padding:.1em .3em;border-radius:3px;font-size:.9em;}
+.key-point{background:#fff8e1;border-left:4px solid #f9a825;padding:.8em 1em;margin:1em 0;}
+.example{background:#e8f5e9;border-left:4px solid #43a047;padding:.8em 1em;margin:1em 0;}
+.caution{background:#ffebee;border-left:4px solid #e53935;padding:.8em 1em;margin:1em 0;}
+.roadmap-section{background:#f5f5f5;border:1px solid #ddd;padding:1em 1.5em;margin:1em 0 2em;border-radius:4px;}
+.roadmap{padding-left:1.2em;}
+.roadmap li{margin:.8em 0;}
+.roadmap .why{font-size:.9em;color:#666;display:inline-block;margin-top:.2em;}
+.bridge{font-size:.95em;color:#555;margin-top:1.5em;padding-top:.5em;border-top:1px dashed #ccc;}
+table{border-collapse:collapse;margin:1em 0;width:100%;}
+th,td{border:1px solid #999;padding:.4em .8em;font-size:.95em;}
+th{background:#f0f0f0;}
+figure.slide-cut{margin:1.2em 0;}
+figure.slide-cut img{max-width:100%;border:1px solid #ccc;border-radius:4px;}
+figure.slide-cut figcaption{font-size:.85em;color:#666;margin-top:.3em;}
+.recon{background:#eef3fb;border:1px solid #b9cdea;border-radius:4px;padding:.8em 1.1em;margin:1.2em 0;}
+.recon .rt{font-weight:bold;color:#1a4a8a;display:block;margin-bottom:.3em;}
+.tag{display:inline-block;font-size:.78em;background:#333;color:#fff;border-radius:3px;padding:.1em .5em;margin-right:.4em;vertical-align:middle;}
+.tag.htmlref{background:#2e7d32;}
+.section-head-meta{font-size:.9em;color:#555;margin:.2em 0 1em;}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h1>写真スライド3枚 — 特定と解説</h1>
+<p>送ってもらった手書きメモ入りの3枚を、講義スライドと <code>要点整理_統計熱力学.html</code> の該当箇所に紐づけて、内容を解説する。</p>
+
+<!-- ============ 対応表 ============ -->
+<h2>0. どのスライドか(対応表)</h2>
+<table>
+<thead>
+<tr><th>写真</th><th>内容</th><th>講義</th><th>スライド原本</th><th>要点整理HTMLの該当箇所</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td>画像1</td>
+  <td>量子調和振動子の平均エネルギー \(\langle\hat H\rangle\) と比熱 \(C(T)\) の温度依存</td>
+  <td><strong>第10回</strong></td>
+  <td><code>slides/lec10/p-13</code>(エネルギー)<br><code>slides/lec10/p-14</code>(比熱)</td>
+  <td><strong>第16節</strong>「量子調和振動子と比熱の温度依存」</td>
+</tr>
+<tr>
+  <td>画像2</td>
+  <td>相互作用する2スピン系の磁化率 \(\chi(\beta)\)(\(J\gtrless0\) の極限)</td>
+  <td><strong>第12回</strong></td>
+  <td><code>slides/lec12/p-11</code>(\(\chi\) 導出)<br><code>slides/lec12/p-12</code>(高温・低温極限)</td>
+  <td><strong>第14節</strong>「2準位系」の〈スピンが2つ、相互作用あり〉以降</td>
+</tr>
+<tr>
+  <td>画像3</td>
+  <td>ヘルムホルツ自由エネルギー \(F=U-TS\) と各微分公式</td>
+  <td><strong>第8回</strong></td>
+  <td><code>slides/lec08/p-05</code>(本体)<br><code>slides/lec08/p-04</code>(上部のエントロピー加法性)</td>
+  <td><strong>第10節</strong>「ヘルムホルツの自由エネルギー」</td>
+</tr>
+</tbody>
+</table>
+
+<div class="caution">
+<strong>画像3について一言:</strong> 要点整理HTMLの第10節は、もともと「<strong>第8回の実スライドが手元に無いため田崎『熱力学』から推定補完</strong>」と注記されていた箇所。今回<strong>アーカイブから第8回PDFを取り込み</strong>(<code>slides/lec08/</code>)、下の第1節に実スライド(p.5)を貼った。推定補完だった結論(\(S=-\partial F/\partial T\)、\(p=-\partial F/\partial V\)、\(-\Delta F=\)最大取り出し仕事、\(U=F-T\,\partial F/\partial T\)、\(C_V=-T\,\partial^2F/\partial T^2\))は<strong>実スライドと完全に一致</strong>していた。
+</div>
+
+<!-- ============ 学習ロードマップ ============ -->
+<section class="roadmap-section">
+<h2 style="border:none;margin-top:0;">学習ロードマップ</h2>
+<p>写真は 画像1→2→3 の順だが、理解の順序としては「熱力学の土台(第8回)→ 統計力学の応用(第10回・第12回)」で読むと繋がる。</p>
+<ol class="roadmap">
+  <li>
+    <strong>画像3 / 第8回 ヘルムホルツ自由エネルギー [★★★]</strong> — \(F=U-TS\)。等温操作の中心量。<br>
+    <span class="why">なぜ最初: 後半の統計力学で出す \(F=-\tfrac1\beta\log Z\) と直結する土台。マクロ側の論理の締め。</span>
+  </li>
+  <li>
+    <strong>画像1 / 第10回 量子調和振動子と比熱 [★★★]</strong> — 離散エネルギー \(\Rightarrow\) 零点エネルギーと比熱の凍結。<br>
+    <span class="why">なぜここ: カノニカル分布の代表的な計算例①。等比級数と極限操作の練習。</span>
+  </li>
+  <li>
+    <strong>画像2 / 第12回 2スピン系の磁化率 [★★]</strong> — 交換相互作用 \(J\) が磁化率に効く。<br>
+    <span class="why">なぜここ: カノニカル分布の応用②。1スピン(キュリー則)を相互作用ありに拡張した発展形。</span>
+  </li>
+</ol>
+<h3>出題予測</h3>
+<ul>
+  <li>定義・導出:\(F\equiv U-TS\) と \(S=-\partial F/\partial T,\ p=-\partial F/\partial V\)(第8回)</li>
+  <li>計算+極限:調和振動子の \(Z,\langle\hat H\rangle\) と高温・低温極限(第10回)</li>
+  <li>計算+場合分け:2スピンの \(\chi(\beta)\) と \(J>0/J<0\) の温度依存(第12回)</li>
+</ul>
+</section>
+
+
+<!-- ============ 1. 第8回 ヘルムホルツ ============ -->
+<section>
+<h2>1. 画像3 → 第8回:ヘルムホルツの自由エネルギー</h2>
+<p class="section-head-meta">
+<span class="tag">講義</span>第8回(アーカイブから取り込み)
+<span class="tag htmlref">要点整理</span>第10節 <code>#sec10</code>
+</p>
+
+<figure class="slide-cut">
+  <img src="../slides/lec08/p-04.png" alt="エントロピーの加法性(前ページ)">
+  <figcaption>第8回スライド p.4 ── エントロピーの加法性 \(S\bigl((T_1;X_1)|(T_2;X_2)\bigr)=S(T_1;X_1,\tilde X_2)\)(写真3の上部に写っていた式)</figcaption>
+</figure>
+<figure class="slide-cut">
+  <img src="../slides/lec08/p-05.png" alt="ヘルムホルツの自由エネルギー(本体スライド)">
+  <figcaption>第8回スライド p.5 ── ヘルムホルツの自由エネルギー本体(写真3の本体)。青枠・手のカーソルはスライドのアニメーション、右側の手書きはあなたのメモ</figcaption>
+</figure>
+
+<div class="recon">
+<span class="rt">▶ スライドの式を清書(実スライドはアニメの重ね書きで読みにくいため)</span>
+前ページ(第8回 p.4)からの<strong>エントロピーの加法性</strong>を受けて:
+\[
+S\bigl((T_1';X_1')\,\big|\,(T_2';X_2')\bigr)=S(T_1';X_1')+S(T_2';X_2')=S(T_1';X_1',X_2')
+\]
+<strong>定義と主要公式:</strong>
+\[
+\begin{aligned}
+&F[T;X]\equiv U(T;X)-T\,S(T;X)\\[.3em]
+&F[T;X]-F[T;X']=\{U(T;X)-U(T;X')\}+Q_{\max}(T{:}X\!\to\!X')=W_{\max}(T{:}X\!\to\!X')\\[.3em]
+&\boxed{\ \frac{\partial F[T;X]}{\partial T}=-S(T;X)\ }\qquad
+ U(T;X)=F[T;X]-T\,\frac{\partial F[T;X]}{\partial T}=-T^{2}\,\frac{\partial}{\partial T}\!\left\{\frac{F[T;X]}{T}\right\}\\[.3em]
+&F[T;V,N]-F[T;V+\Delta V,N]=W_{\max}\bigl((T;V,N)\!\to\!(V+\Delta V,N)\bigr)=p(T;V,N)\,\Delta V+O(\Delta V^2)\\[.3em]
+&\boxed{\ p(T;V,N)=-\frac{\partial F[T;V,N]}{\partial V}\ }\qquad
+ C_V(T;X)=\frac{\partial U}{\partial T}=-T\,\frac{\partial^2 F[T;X]}{\partial T^2}
+\end{aligned}
+\]
+<small>記法:\(F[T;X]\) は「温度 \(T\)・力学変数 \(X\)(体積 \(V\) など)で指定した状態」の自由エネルギー。原山/田崎の記法。</small>
+</div>
+
+<div class="key-point">
+<strong>覚える核:</strong> \(F\equiv U-TS\)。ここから \(T\) 微分でエントロピー、\(V\) 微分で圧力が出る。
+\[
+S=-\left(\frac{\partial F}{\partial T}\right)_{V,N},\qquad p=-\left(\frac{\partial F}{\partial V}\right)_{T,N}.
+\]
+等温で系から<strong>取り出せる最大仕事</strong>は \(W_{\max}=-\Delta F\)。
+</div>
+
+<h3>式の意味を1つずつ</h3>
+<ul>
+<li><strong>\(F=U-TS\)(ルジャンドル変換)</strong>:独立変数を \((S,V,N)\to(T,V,N)\) に切り替えた量。\(S\) は測りにくいが \(T\) は測れるので、実験と対応させるには \(F\) が便利。</li>
+<li><strong>\(-\Delta F=W_{\max}\)</strong>:等温で \(W=-\Delta U+Q\)、可逆なら \(Q_{\max}=T\Delta S\)。だから \(W_{\max}=-\Delta U+T\Delta S=-\Delta(U-TS)=-\Delta F\)。内部エネルギー \(U\) 全部は仕事にできず、\(TS\)(熱として逃げる分)を差し引いた「自由に取り出せる分」が \(F\)。</li>
+<li><strong>\(S=-\partial F/\partial T\)</strong>:\(dF=dU-T\,dS-S\,dT\) に可逆第一法則 \(dU=T\,dS-p\,dV\) を代入すると \(dS\) が消えて \(dF=-S\,dT-p\,dV\)。係数を読めば \(S,p\) の式が出る。</li>
+<li><strong>\(U=F-T\,\partial F/\partial T\)(ギブズ–ヘルムホルツ)</strong>:\(S=-\partial F/\partial T\) を \(F=U-TS\) に戻しただけ。\(F\) さえ分かれば \(U\) が復元できる。</li>
+<li><strong>\(C_V=-T\,\partial^2F/\partial T^2\)</strong>:\(C_V=\partial U/\partial T\) にギブズ–ヘルムホルツを入れる。\(C_V\ge0\) は「\(F\) が \(T\) について上に凸(\(\partial^2F/\partial T^2\le0\))」= 熱的安定性の言い換え。</li>
+</ul>
+
+<div class="example">
+<p><strong>電気系アナロジー(電池):</strong> 起電力 \(\varepsilon\) の電池から可逆に取り出せる電気仕事は \(W_{\max}=-\Delta F\)。反応の \(\Delta U\) 全部が電気になるのではなく、\(T\Delta S\) の分は熱として出入りする。燃料電池の理論最大効率がこれで決まる。</p>
+</div>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> \(-\Delta F=W_{\max}\) は<strong>等温操作でだけ</strong>成り立つ(断熱なら仕事の上限は \(-\Delta U\))。「自由」は「自由に仕事に取り出せる」の意味で、\(F=0\) が基準ではない。\(TS>0\) なので普通 \(F<U\)。
+</div>
+
+<p class="bridge">→ ここまでがマクロ(熱力学)側。後半の統計力学では分配関数 \(Z\) から \(F=-\tfrac1\beta\log Z\) が出て、この \(F\) と同じものになる。次の第10回・第12回はその \(Z\) を実際に計算する応用例。</p>
+</section>
+
+
+<!-- ============ 2. 第10回 調和振動子 ============ -->
+<section>
+<h2>2. 画像1 → 第10回:量子調和振動子と比熱</h2>
+<p class="section-head-meta">
+<span class="tag">講義</span>第10回
+<span class="tag htmlref">要点整理</span>第16節 <code>#sec16</code>
+</p>
+
+<figure class="slide-cut">
+  <img src="../slides/lec10/p-13.png" alt="平均エネルギーの温度依存と高温・低温極限">
+  <figcaption>第10回スライド p.13 ── \(\langle\hat H\rangle\) の高温・低温極限とグラフ(写真の上半分)</figcaption>
+</figure>
+<figure class="slide-cut">
+  <img src="../slides/lec10/p-14.png" alt="比熱 C(T) の温度依存と高温・低温極限">
+  <figcaption>第10回スライド p.14 ── 比熱 \(C(T)\) の極限とグラフ(写真の下半分)</figcaption>
+</figure>
+
+<div class="key-point">
+質量 \(m\)・角振動数 \(\omega\) の1次元調和振動子。準位は \(E_n=(n+\tfrac12)\hbar\omega\)。
+\[
+Z(\beta)=\frac{e^{-\beta\hbar\omega/2}}{1-e^{-\beta\hbar\omega}},\qquad
+\langle\hat H\rangle=\frac{\hbar\omega}{2}+\frac{\hbar\omega}{e^{\beta\hbar\omega}-1}.
+\]
+比熱 \(C(T)\equiv \dfrac{d}{dT}\langle\hat H\rangle\)。
+</div>
+
+<h3>写真の流れ(極限操作)</h3>
+<p><strong>平均エネルギー</strong>は \(\langle\hat H\rangle=-\partial\log Z/\partial\beta\) から。写真の2つの極限:</p>
+<table>
+<thead><tr><th>極限</th><th>条件</th><th>\(\langle\hat H\rangle\)</th><th>\(C(T)\)</th></tr></thead>
+<tbody>
+<tr>
+  <td>低温 (i)</td>
+  <td>\(\beta\hbar\omega\gg1\)<br>\((k_\mathrm{B}T\ll\hbar\omega)\)</td>
+  <td>\(\approx\dfrac{\hbar\omega}{2}=E_0\)<br>(零点エネルギーだけ残る)</td>
+  <td>\(\approx\dfrac{(\hbar\omega)^2}{k_\mathrm{B}T^2}e^{-\hbar\omega/k_\mathrm{B}T}\)<br><strong>指数的に0(凍結)</strong></td>
+</tr>
+<tr>
+  <td>高温 (ii)</td>
+  <td>\(\beta\hbar\omega\ll1\)<br>\((k_\mathrm{B}T\gg\hbar\omega)\)</td>
+  <td>\(\approx\dfrac1\beta=k_\mathrm{B}T\)<br>(古典等分配)</td>
+  <td>\(\approx k_\mathrm{B}\)<br>(古典デュロン–プティ)</td>
+</tr>
+</tbody>
+</table>
+<p>高温の途中式:\(e^{\beta\hbar\omega}\approx1+\beta\hbar\omega+\tfrac12(\beta\hbar\omega)^2\) なので \(e^{\beta\hbar\omega}-1\approx\beta\hbar\omega\)、よって第2項 \(\approx1/\beta=k_\mathrm{B}T\)。零点 \(\hbar\omega/2\) は \(k_\mathrm{B}T\) に比べ無視。</p>
+
+<div class="example">
+<p><strong>グラフの読み(写真右側):</strong> \(\langle\hat H\rangle\) は低温で \(\hbar\omega/2\) の水平線、\(k_\mathrm{B}T\sim\hbar\omega\) から立ち上がり高温で直線 \(k_\mathrm{B}T\) に漸近。比熱 \(C(T)\) は低温で0、\(k_\mathrm{B}T\sim\hbar\omega\) 付近で立ち上がり、高温で \(k_\mathrm{B}\) に飽和する<strong>階段状</strong>。この立ち上がりが量子効果(エネルギー離散化)の指紋。</p>
+<p><strong>身近な例:</strong> 固体比熱のアインシュタイン模型、二原子分子の比熱が低温 \(3R/2\)→高温で回転・振動が「解凍」されて段階的に増える現象。</p>
+</div>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> <strong>零点エネルギー \(\hbar\omega/2\)</strong> は \(T\to0\) でも残る(量子効果)。古典では \(T\to0\) でエネルギー0。\(Z\) の計算は等比級数 \(\sum_{n\ge0}r^n=1/(1-r)\)(\(r=e^{-\beta\hbar\omega}<1\))が要。比熱が「凍結」するのは、励起1段 \(\hbar\omega\) が \(k_\mathrm{B}T\) より大きくて励起できないため。
+</div>
+</section>
+
+
+<!-- ============ 3. 第12回 2スピン ============ -->
+<section>
+<h2>3. 画像2 → 第12回:相互作用する2スピン系の磁化率</h2>
+<p class="section-head-meta">
+<span class="tag">講義</span>第12回
+<span class="tag htmlref">要点整理</span>第14節 <code>#sec14</code>(「スピンが2つ、相互作用あり」以降)
+</p>
+
+<figure class="slide-cut">
+  <img src="../slides/lec12/p-11.png" alt="2スピン系の期待値と磁化率の導出">
+  <figcaption>第12回スライド p.11 ── \(\langle\hat\sigma_1+\hat\sigma_2\rangle\) から磁化率 \(\chi(\beta)\) を導く(写真の左パネル)</figcaption>
+</figure>
+<figure class="slide-cut">
+  <img src="../slides/lec12/p-12.png" alt="磁化率の高温・低温極限と J の符号依存">
+  <figcaption>第12回スライド p.12 ── \(\chi(\beta)\) の高温・低温極限と \(J>0/J<0\) のグラフ(写真の右パネル)</figcaption>
+</figure>
+
+<div class="key-point">
+ペアを組む2スピンのエネルギー \(E_{(\sigma_1,\sigma_2)}=-J\sigma_1\sigma_2-\mu_0 H(\sigma_1+\sigma_2)\)、\(\sigma=\pm1\)。
+4状態を足して分配関数と磁化率:
+\[
+Z_2=2\{e^{\beta J}\cosh(2\beta\mu_0 H)+e^{-\beta J}\},\qquad
+\boxed{\ \chi(\beta)=\frac{2\mu_0^{2}\beta}{1+e^{-2\beta J}}\ }.
+\]
+\(J\):<strong>交換相互作用定数</strong>。\(J>0\) 強磁性的(同じ向き有利)、\(J<0\) 反強磁性的(逆向き有利)。
+</div>
+
+<h3>写真の流れ</h3>
+<p>磁気モーメント和の期待値 \(\langle\hat\sigma_1+\hat\sigma_2\rangle\) を出し、磁化 \(\langle\hat m\rangle\) を \(H\) で微分して \(H\to0\):\(\chi\equiv \partial\langle\hat m\rangle/\partial H\big|_{H=0}\)。これを温度と \(J\) の符号で場合分けしたのが写真右側。</p>
+<table>
+<thead><tr><th>極限</th><th>条件</th><th>\(\chi(\beta)\)</th><th>意味</th></tr></thead>
+<tbody>
+<tr>
+  <td>高温</td>
+  <td>\(\beta|J|\ll1\)<br>\((T\gg|J|/k_\mathrm{B})\)</td>
+  <td>\(\approx\mu_0^2\beta=\dfrac{\mu_0^2}{k_\mathrm{B}T}\)</td>
+  <td>相互作用が効かず <strong>キュリー則</strong> に一致</td>
+</tr>
+<tr>
+  <td>低温 \(J>0\)</td>
+  <td>\(\beta J\gg1\)</td>
+  <td>\(\approx2\mu_0^2\beta=\dfrac{2\mu_0^2}{k_\mathrm{B}T}\)</td>
+  <td>2スピンが揃って動き実効モーメント2倍 → <strong>2倍のキュリー則</strong></td>
+</tr>
+<tr>
+  <td>低温 \(J<0\)</td>
+  <td>\(\beta|J|\gg1\)</td>
+  <td>\(\approx2\mu_0^2\beta\,e^{-2\beta|J|}\)</td>
+  <td>反強磁性的に打ち消し合い <strong>指数的に0</strong></td>
+</tr>
+</tbody>
+</table>
+
+<div class="example">
+<p><strong>グラフの読み(写真右側の2枚):</strong> 横軸 \(k_\mathrm{B}T/J\)。
+<strong>左(\(J>0\))</strong>:低温で発散に近づく(強磁性の兆候)、高温は \(1/T\) 減衰。
+<strong>右(\(J<0\))</strong>:低温で0、中間温度で<strong>ピーク(山型)</strong>、高温で \(1/T\) に漸近。どちらも高温では同じキュリー則 \(\mu_0^2/k_\mathrm{B}T\) に収束する。</p>
+<p><strong>身近な例:</strong> MRI/NMR の信号は磁化 \(\langle\hat m\rangle\propto1/T\)(キュリー則)。ハードディスクは強磁性体(\(J>0\))の残留磁化を0/1に使う。</p>
+</div>
+
+<div class="caution">
+<strong>誤解しやすい点:</strong> \(\chi=2\mu_0^2\beta/(1+e^{-2\beta J})\) の分母を「高温で \(e^{-2\beta J}\to1\)」とすると \(1+1=2\) で分子の2と約分 → キュリー則 \(\mu_0^2\beta\)。低温 \(J>0\) では \(e^{-2\beta J}\to0\) で分母1 → 2倍。<strong>符号で低温挙動が真逆</strong>(発散 vs 消失)になるのがポイント。1スピン単独の磁化率(キュリー則)との違いを押さえる。
+</div>
+</section>
+
+<p class="bridge" style="margin-top:2.5em;">
+まとめ:写真は「マクロの締め=<strong>第8回 \(F\)</strong>」と「ミクロの応用=<strong>第10回 調和振動子・第12回 スピン</strong>」。後者2つは \(Z\to\langle\hat H\rangle,\langle\hat m\rangle\) を計算し、極限操作で古典/量子・強磁性/反強磁性の違いを引き出す、という共通の型。詳しい典型問題は <code>要点整理_統計熱力学.html</code> の第10・14・16節に載っている。
+</p>
+
+</body>
+</html>
